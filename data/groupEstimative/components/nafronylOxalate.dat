@@ -11,16 +11,8 @@ formula     C26H35NO7;
 CAS         3200-06-4;
 InChIKey    SSAJNPNVUYMUCI-UHFFFAOYSA-N;
 MW          473.566;      // g/mol [origin=calculated method=formula-sum]
-Tc          1535.23;      // K   [origin=predictive method=joback]
-Pc          12.048;      // bar [origin=predictive method=joback]
-omega       1.0983;      // -   [origin=predictive method=lee-kesler]
-Tb          1249.99;      // K   [origin=predictive method=joback]
-HvapTb      126499.0;      // J/mol [origin=predictive method=joback]
+// Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
 
-vaporPressure
-{
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
-}
 idealGasHeatCapacity
 {
     model         polynomial;   // J/(mol K), T in K [est: joback_gc]
@@ -35,6 +27,7 @@ groups
 aliases     ( "2-(diethylamino)ethyl 2-(naphthalen-1-ylmethyl)-3-(oxolan-2-yl)propanoate;ethanedioic acid" "naftidrofuryl oxalate" "2-(diethylamino)ethyl 3-(naphthalen-1-yl)-2-((tetrahydrofuran-2-yl)methyl)propanoate oxalate" "dubimax" "dusodril" "praxilene" "iridus" "nafronyl oxalate (usan)" "alpha-[1-naphthylmethyl]-2-tetrahydrofuranpropionic acid diethylaminoethyl ester" "clarantin" "praxilene (tn)" "prestwick_696" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1302550.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1117.31;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-666710.0
 }

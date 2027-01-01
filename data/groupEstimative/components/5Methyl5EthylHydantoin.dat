@@ -1,0 +1,57 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 5-methyl-5-ethyl hydantoin  (C6H10N2O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        5Methyl5EthylHydantoin;
+formula     C6H10N2O2;
+reviewStatus interim;
+InChIKey    VSJRBQDMBFFHMC-UHFFFAOYSA-N;
+MW          142.158;      // g/mol [origin=calculated method=formula-sum]
+Tc          908.39;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          47.628;      // bar [origin=predictive method=joback]
+omega       0.6338;      // -   [origin=derived method=lee-kesler]
+Tb          631.71;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      68816.2;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.4743201  2216.8797  -135.611);
+    Trange        (200.0  651.7);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1623.0519 -1.5426693 0.00054654541);
+    Trange        (200.0  631.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.0769268  0.00165645  0);
+    Trange        (200.0  631.7);
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.3637156;
+        D     -0.00093137;
+        E     0;
+        Tmin  200.0;
+        Tmax  631.7;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.075949911;
+    B     0;
+    Tc    971.87;
+    n     1.31536;
+    Tmin  200.0;
+    Tmax  631.7;
+}

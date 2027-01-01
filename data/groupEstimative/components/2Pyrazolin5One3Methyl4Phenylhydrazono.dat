@@ -1,0 +1,29 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-Pyrazolin-5-one, 3-methyl-4-phenylhydrazono-  (C10H10N4O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        2Pyrazolin5One3Methyl4Phenylhydrazono;
+formula     C10H10N4O;
+reviewStatus interim;
+InChIKey    MGDOTRWUUKVZBO-UHFFFAOYSA-N;
+MW          202.217;      // g/mol [origin=calculated method=formula-sum]
+Tc          801.46;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          42.775;      // bar [origin=predictive method=joback]
+omega       0.9965;      // -   [origin=derived method=lee-kesler]
+Tb          591.76;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      40507.8;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (3.1530821  1639.4532  -70.8649);
+    Trange        (200.0  611.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.4515591  0.00137695  0);
+    Trange        (200.0  591.8);
+}

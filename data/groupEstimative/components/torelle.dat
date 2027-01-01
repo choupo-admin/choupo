@@ -1,0 +1,38 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Torelle  (C7H7Cl3NO4P)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        torelle;
+formula     C7H7Cl3NO4P;
+reviewStatus interim;
+InChIKey    XCBOKUAJQWDYNI-UHFFFAOYSA-N;
+MW          306.460;      // g/mol [origin=calculated method=formula-sum]
+Tb          633.68;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      60148.8;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.1422421  2186.9528  -104.99);
+    Trange        (200.0  653.7);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1905.8409 -1.7859459 0.00062545872);
+    Trange        (200.0  633.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.6514976  0.00114702  0);
+    Trange        (200.0  633.7);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (83.651412 0.56267175 -0.00027686242 2.3480158e-08);
+    Trange        (298.15  1000);
+}

@@ -1,0 +1,64 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Benz[a]acridine  (C17H11N)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        benzAAcridine;
+formula     C17H11N;
+reviewStatus interim;
+InChIKey    JEGZRTMZYUDVBF-UHFFFAOYSA-N;
+MW          229.282;      // g/mol [origin=calculated method=formula-sum]
+Tc          996.27;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          30.423;      // bar [origin=predictive method=joback]
+omega       0.7105;      // -   [origin=derived method=lee-kesler]
+Tb          725.29;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      62327.9;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.7581038  2275.1242  -118.976);
+    Trange        (410.0  745.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.4753444  0.00116705  0);
+    Trange        (410.0  725.3);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.633605;
+        B     2692.9597;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  410.0;
+        Tmax  725.3;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.057201174;
+    B     0;
+    Tc    1115.83;
+    n     1.24274;
+    Tmin  410.0;
+    Tmax  725.3;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-102.5563 1.458258 -0.0011977846 3.9673303e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   325594.0;      // J/mol ideal gas [network, indicative only]
+    s_298     483.127;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 99961.0; }
+}

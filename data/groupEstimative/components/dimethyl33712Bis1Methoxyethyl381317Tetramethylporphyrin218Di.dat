@@ -1,0 +1,17 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: dimethyl 3,3'-[7,12-bis(1-methoxyethyl)-3,8,13,17-tetramethylporphyrin-2,18-diyl]dipropanoate  (C38H46N4O6)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        dimethyl33712Bis1Methoxyethyl381317Tetramethylporphyrin218Di;
+formula     C38H46N4O6;
+reviewStatus interim;
+InChIKey    CUTDADSGRZYNSN-OPYFMCDVSA-N;
+MW          654.808;      // g/mol [origin=calculated method=formula-sum]
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  7.3875226  -0.00055559  0);
+    Trange        (200.0  550.0);
+}

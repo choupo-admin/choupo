@@ -1,0 +1,83 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1-fluorononane  (C9H19F)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        1Fluorononane;
+formula     C9H19F;
+reviewStatus interim;
+InChIKey    ITPAUTYYXIENLO-UHFFFAOYSA-N;
+MW          146.249;      // g/mol [origin=calculated method=formula-sum]
+Tc          617.13;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          22.104;      // bar [origin=predictive method=joback]
+omega       0.5071;      // -   [origin=derived method=lee-kesler]
+Tb          446.25;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      43019.6;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.1864207  1548.9501  -75.7493);
+    Trange        (200.0  466.2);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1185.9185 -1.4282681 0.00064438418);
+    Trange        (200.0  446.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.1652862  0.00177886  0);
+    Trange        (200.0  446.2);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.468988;
+        B     1360.4661;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  446.2;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.4748034;
+        D     -0.00195013;
+        E     0;
+        Tmin  200.0;
+        Tmax  446.2;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.07093989;
+    B     0;
+    Tc    686.54;
+    n     1.80198;
+    Tmin  200.0;
+    Tmax  446.2;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, expected within the project tolerance at 298.15 K; group-contribution shape
+    coefficients  (-41.418594 1.0673697 -0.0006915622 1.8464068e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -411595.5;      // J/mol ideal gas [network, indicative only]
+    s_298     540.622;      // J/(mol K) absolute [network, expected within the project tolerance]
+    vaporisation { dH_298 53294.7; }
+}

@@ -30,11 +30,13 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 2; } { group CH2; count 4; } { group CH; count 1; } { group CH2=CH; count 2; } { group CH3COO; count 1; } { group CH2O; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 4; } { group CH; count 1; } { group CH2=CH; count 2; } { group CH3COO; count 1; } { group CH2O; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 3; } { group CH2; count 5; } { group CH; count 1; } { group dCH2; count 2; } { group dCH; count 2; } { group O; count 1; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "3-(ethenoxymethyl)heptane;ethenyl ethanoate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -647830.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     852.83;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-279890.0
 }

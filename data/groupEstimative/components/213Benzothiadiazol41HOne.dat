@@ -1,0 +1,57 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,1,3-Benzothiadiazol-4(1H)-one  (C6H4N2OS)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        213Benzothiadiazol41HOne;
+formula     C6H4N2OS;
+reviewStatus interim;
+InChIKey    YVLAPQNFKHKUGW-UHFFFAOYSA-N;
+MW          152.171;      // g/mol [origin=calculated method=formula-sum]
+Tc          970.99;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          62.988;      // bar [origin=predictive method=joback]
+omega       0.5781;      // -   [origin=derived method=lee-kesler]
+Tb          654.74;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      60096.8;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.0591303  2243.7659  -101.19);
+    Trange        (200.0  674.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.0367502  0.00164302  0);
+    Trange        (200.0  654.7);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.502084;
+        B     2993.2261;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  654.7;
+    }
+}
+surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
+{
+    A     0.095305504;
+    B     0;
+    Tc    1007.29;
+    n     1.69195;
+    Tmin  200.0;
+    Tmax  654.7;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-4.4140281 0.52987873 -0.00038591317 1.0288526e-07);
+    Trange        (298.15  1000);
+}

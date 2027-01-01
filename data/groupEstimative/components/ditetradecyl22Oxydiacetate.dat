@@ -1,0 +1,65 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: ditetradecyl 2,2'-oxydiacetate  (C32H62O5)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        ditetradecyl22Oxydiacetate;
+formula     C32H62O5;
+reviewStatus interim;
+InChIKey    CMIIQYZYMPXCNH-UHFFFAOYSA-N;
+MW          526.843;      // g/mol [origin=calculated method=formula-sum]
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1167.2435 -0.89754096 0.00026767605);
+    Trange        (310.0  550.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  6.6537195  0.00108844  0);
+    Trange        (310.0  550.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.501865;
+        B     2622.0388;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  310.0;
+        Tmax  550.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.6542222;
+        D     -0.00065589;
+        E     0;
+        Tmin  310.0;
+        Tmax  550.0;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.07411681;
+    B     0;
+    Tc    1153.85;
+    n     2.72601;
+    Tmin  310.0;
+    Tmax  550.0;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -1447577.5;      // J/mol ideal gas [network, indicative only]
+    s_298     1536.458;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 151894.0; }
+}

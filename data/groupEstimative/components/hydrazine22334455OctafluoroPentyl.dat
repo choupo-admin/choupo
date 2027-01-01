@@ -1,0 +1,70 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: hydrazine, (2,2,3,3,4,4,5,5-octafluoro)pentyl-  (C5H6F8N2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        hydrazine22334455OctafluoroPentyl;
+formula     C5H6F8N2;
+reviewStatus interim;
+InChIKey    UZPAEHFZWPKMIT-UHFFFAOYSA-N;
+MW          246.101;      // g/mol [origin=calculated method=formula-sum]
+Tc          598.91;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          27.042;      // bar [origin=predictive method=joback]
+omega       0.7230;      // -   [origin=derived method=lee-kesler]
+Tb          440.72;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      46317.3;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.6184121  1708.2154  -70.3914);
+    Trange        (200.0  460.7);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (2092.8537 -2.2326039 0.0009170567);
+    Trange        (200.0  440.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.3009077  0.00176535  0);
+    Trange        (200.0  440.7);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -13.760003;
+        B     2522.9836;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  440.7;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -2.0282916;
+        D     -0.00119262;
+        E     0;
+        Tmin  200.0;
+        Tmax  440.7;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.073514115;
+    B     0;
+    Tc    678.03;
+    n     1.80862;
+    Tmin  200.0;
+    Tmax  440.7;
+}

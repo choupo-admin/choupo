@@ -35,6 +35,7 @@ groups
 aliases     ( "2-oct-7-ynoxyoxane" "2h-pyran, tetrahydro-2-(7-octynyloxy)-" "2h-pyran, tetrahydro-2-(7-octyn-1-yloxy)-" "tetrahydro-2-(7-octynyloxy)-2h-pyran" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -229650.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     561.35;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=114980.0
 }

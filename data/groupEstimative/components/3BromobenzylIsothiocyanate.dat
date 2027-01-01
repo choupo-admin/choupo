@@ -1,0 +1,80 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3-Bromobenzyl isothiocyanate  (C8H6BrNS)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        3BromobenzylIsothiocyanate;
+formula     C8H6BrNS;
+reviewStatus interim;
+InChIKey    GQMVUQXETLLUBC-UHFFFAOYSA-N;
+MW          228.107;      // g/mol [origin=calculated method=formula-sum]
+Tb          594.84;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      60817.5;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.5078546  2257.6476  -93.3767);
+    Trange        (200.0  614.8);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (2007.0359 -1.830869 0.00063454557);
+    Trange        (200.0  594.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.1306583  0.00133741  0);
+    Trange        (200.0  594.8);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -12.063324;
+        B     2020.1062;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  594.8;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.9522788;
+        D     -0.00064336;
+        E     0;
+        Tmin  200.0;
+        Tmax  594.8;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.078571656;
+    B     0;
+    Tc    915.14;
+    n     1.45177;
+    Tmin  200.0;
+    Tmax  594.8;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-22.332066 0.73819476 -0.000588571 1.8527269e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   298814.5;      // J/mol ideal gas [network, indicative only]
+    s_298     436.127;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 69121.0; }
+}

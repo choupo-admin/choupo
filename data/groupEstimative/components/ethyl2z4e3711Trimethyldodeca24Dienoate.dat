@@ -14,7 +14,7 @@ MW          266.425;      // g/mol [origin=calculated method=formula-sum]
 Tc          836.30;      // K   [origin=predictive method=joback]
 Pc          13.516;      // bar [origin=predictive method=joback]
 omega       0.7731;      // -   [origin=predictive method=lee-kesler]
-Tb          654.10;      // K   [origin=predictive method=joback]
+Tb          654.10;      // K   [origin=predictive method=joback]  indicative only: Joback runs 40-60 K high here
 HvapTb      60063.0;      // J/mol [origin=predictive method=joback]
 
 vaporPressure
@@ -30,11 +30,13 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 5; } { group CH2; count 5; } { group CH; count 2; } { group CH=CH; count 1; } { group CH=C; count 1; } { group COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 5; } { group CH2; count 5; } { group CH; count 2; } { group CH=CH; count 1; } { group CH=C; count 1; } { group COO; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 5; } { group CH2; count 5; } { group CH; count 2; } { group dCH; count 3; } { group dC; count 1; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "ethyl 3,7,11-trimethyldodeca-2,4-dienoate" "2,4-dodecadienoic acid, 3,7,11-trimethyl-, ethyl ester, (z,z)-" "2,4-dodecadienoic acid, 3,7,11-trimethyl-, ethyl ester, (2e,4e)-" "2,4-dodecadienoic acid, 3,7,11-trimethyl-, ethyl ester, (2e,4e,7s)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -497400.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     833.1;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-71100.0
 }

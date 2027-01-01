@@ -1,0 +1,58 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: N-phenylcarbazole  (C18H13N)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        nPhenylcarbazole;
+formula     C18H13N;
+reviewStatus interim;
+InChIKey    VIJYEGDOKCKUOL-UHFFFAOYSA-N;
+MW          243.309;      // g/mol [origin=calculated method=formula-sum]
+Tc          991.52;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          27.789;      // bar [origin=predictive method=joback]
+omega       0.7212;      // -   [origin=derived method=lee-kesler]
+Tb          727.92;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      57689.5;      // J/mol [origin=derived method=Clapeyron]
+Tm          311.35;      // K   [origin=measured doi=10.1016/j.jct.2018.12.032]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.5239196  2176.5423  -109.273);
+    Trange        (311.4  747.9);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1418.0011 -0.89822826 0.00022070324);
+    Trange        (311.4  727.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.5453978  0.00111271  0);
+    Trange        (311.4  727.9);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.684583;
+        B     2720.9182;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  311.4;
+        Tmax  727.9;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.060037779;
+    B     0;
+    Tc    1119.88;
+    n     1.31475;
+    Tmin  311.4;
+    Tmax  727.9;
+}

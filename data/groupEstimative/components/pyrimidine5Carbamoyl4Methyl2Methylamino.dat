@@ -1,0 +1,17 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyrimidine, 5-carbamoyl-4-methyl-2-methylamino-  (C7H10N4O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        pyrimidine5Carbamoyl4Methyl2Methylamino;
+formula     C7H10N4O;
+reviewStatus interim;
+InChIKey    YHHMPUVFNNFOQW-UHFFFAOYSA-N;
+MW          166.184;      // g/mol [origin=calculated method=formula-sum]
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.4835161  0.00112596  0);
+    Trange        (200.0  550.0);
+}

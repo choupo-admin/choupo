@@ -1,0 +1,44 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,2-Benzenediol, 3-amino-  (C6H7NO2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        12Benzenediol3Amino;
+formula     C6H7NO2;
+reviewStatus interim;
+InChIKey    MGBKJKDRMRAZKC-UHFFFAOYSA-N;
+MW          125.127;      // g/mol [origin=calculated method=formula-sum]
+Tc          836.54;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          81.456;      // bar [origin=predictive method=joback]
+omega       0.8990;      // -   [origin=derived method=lee-kesler]
+Tb          585.05;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      67970.7;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.8811277  2291.5508  -115.023);
+    Trange        (200.0  605.0);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1797.6016 -1.953858 0.00077824882);
+    Trange        (200.0  585.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.0466155  0.00159942  0);
+    Trange        (200.0  585.0);
+}
+surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
+{
+    A     0.077784698;
+    B     0;
+    Tc    900.07;
+    n     0.887467;
+    Tmin  200.0;
+    Tmax  585.0;
+}

@@ -14,7 +14,7 @@ MW          226.378;      // g/mol [origin=calculated method=formula-sum]
 Tc          865.57;      // K   [origin=predictive method=joback]
 Pc          22.187;      // bar [origin=predictive method=joback]
 omega       0.8833;      // -   [origin=predictive method=lee-kesler]
-Tb          659.89;      // K   [origin=predictive method=joback]
+Tb          659.89;      // K   [origin=predictive method=joback]  indicative only: Joback runs 40-60 K high here
 HvapTb      67906.0;      // J/mol [origin=predictive method=joback]
 
 vaporPressure
@@ -30,11 +30,13 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 4; } { group CH2; count 2; } { group CH; count 1; } { group C; count 1; } { group CH2=C; count 1; } { group OH; count 1; } { group C_C; count 1; } { group CH2S; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 4; } { group CH2; count 2; } { group CH; count 1; } { group C; count 1; } { group CH2=C; count 1; } { group CtripleC; count 1; } { group OH_t; count 1; } { group CH2S; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 4; } { group CH2; count 3; } { group CH; count 1; } { group C; count 1; } { group dCH2; count 1; } { group dC; count 1; } { group tC; count 2; } { group OH; count 1; } { group S; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2,3,6-trimethyl-1-propylsulfanyl-hept-6-en-4-yn-3-ol" "1-(propylthio)-2,3,6-trimethyl-6-hepten-4-yn-3-ol" "2,3,6-trimethyl-1-propylsulfanylhept-6-en-4-yn-3-ol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -48100.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     689.25;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=237370.0
 }

@@ -1,0 +1,51 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Imidazole-2-carboxaldehyde  (C4H4N2O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        imidazole2Carboxaldehyde;
+formula     C4H4N2O;
+reviewStatus interim;
+InChIKey    XYHKNCXZYYTLRG-UHFFFAOYSA-N;
+MW          96.089;      // g/mol [origin=calculated method=formula-sum]
+Tc          908.31;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          65.884;      // bar [origin=predictive method=joback]
+omega       0.5103;      // -   [origin=derived method=lee-kesler]
+Tb          602.05;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      60372.1;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.4252835  2245.1256  -94.055);
+    Trange        (490.0  622.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.6722346  0.0017729  0);
+    Trange        (490.0  602.1);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.112663;
+        B     2636.4209;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  490.0;
+        Tmax  602.1;
+    }
+}
+surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
+{
+    A     0.067995;
+    B     0;
+    Tc    926.23;
+    n     0.966508;
+    Tmin  490.0;
+    Tmax  602.1;
+}

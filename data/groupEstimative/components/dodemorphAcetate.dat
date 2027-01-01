@@ -11,16 +11,8 @@ formula     C20H39NO3;
 CAS         31717-87-0;
 InChIKey    YLJLLELGHSWIDU-UHFFFAOYSA-N;
 MW          341.536;      // g/mol [origin=calculated method=formula-sum]
-Tc          1140.28;      // K   [origin=predictive method=joback]
-Pc          14.283;      // bar [origin=predictive method=joback]
-omega       0.8902;      // -   [origin=predictive method=lee-kesler]
-Tb          899.28;      // K   [origin=predictive method=joback]
-HvapTb      85534.0;      // J/mol [origin=predictive method=joback]
+// Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
 
-vaporPressure
-{
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
-}
 idealGasHeatCapacity
 {
     model         polynomial;   // J/(mol K), T in K [est: joback_gc]
@@ -35,6 +27,7 @@ groups
 aliases     ( "4-cyclododecyl-2,6-dimethyl-morpholine;ethanoic acid" "mehltaumittel" "cyclomorph" "meltox" "milban" "basf mehltaumittel" "dodemorfe [french]" "dodemorph acetate [bsi:iso]" "bas 238f" "acetate de dodemorphe [french]" "4-cyclododecyl-2,6-dimethylmorpholine acetate" "cyclododecyl-2,6-dimethylmorpholine acetate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -924990.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1056.88;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-325800.0
 }

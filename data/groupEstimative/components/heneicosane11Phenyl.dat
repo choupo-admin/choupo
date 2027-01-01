@@ -1,40 +1,91 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: heneicosane, 11-phenyl-  (C27H48, CAS 40775-09-5)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 11-phenylheneicosane  (C27H48)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        heneicosane11Phenyl;
 formula     C27H48;
+reviewStatus interim;
 CAS         40775-09-5;
 InChIKey    NDSAOEARRHEOPX-UHFFFAOYSA-N;
 MW          372.681;      // g/mol [origin=calculated method=formula-sum]
-Tc          1035.08;      // K   [origin=predictive method=joback]
+Tc          883.56;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          8.300;      // bar [origin=predictive method=joback]
-omega       0.7756;      // -   [origin=predictive method=lee-kesler]
-Tb          843.60;      // K   [origin=predictive method=joback]
-HvapTb      77584.0;      // J/mol [origin=predictive method=joback]
+omega       0.7756;      // -   [origin=derived method=lee-kesler]
+Tb          720.11;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      67559.2;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.8229887  2141.2614  -159.17);
+    Trange        (300.0  740.1);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1117.1684 -0.94833906 0.00029430333);
+    Trange        (300.0  720.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  6.3218487  0.00105339  0);
+    Trange        (300.0  720.1);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -13.930582;
+        B     2996.0305;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  300.0;
+        Tmax  720.1;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.6342456;
+        D     -0.00085057;
+        E     0;
+        Tmin  300.0;
+        Tmax  720.1;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.053534791;
+    B     0;
+    Tc    1107.86;
+    n     2.0463;
+    Tmin  300.0;
+    Tmax  720.1;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-57.242 2.49584 -0.0014794 3.351e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-123.58616 2.7964807 -0.0018055591 4.749078e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -372017.0;      // J/mol ideal gas [network, indicative only]
+    s_298     1089.795;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 124132.0; }
 }
 groups
 {
     unifac ( { group CH3; count 2; } { group CH2; count 18; } { group ACH; count 5; } { group ACCH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 18; } { group ACH; count 5; } { group ACCH; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group CH2; count 18; } { group CH; count 1; } { group dCH_ring; count 5; } { group dC_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "henicosan-11-ylbenzene" "benzene, (1-decylundecyl)-" "11-phenylheneicosane" );
-standardThermochemistry
-{
-    dHf_298   -369360.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     1091.77;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=286430.0
-}

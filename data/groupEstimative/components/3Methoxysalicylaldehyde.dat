@@ -1,45 +1,80 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 3-methoxysalicylaldehyde  (C8H8O3, CAS 148-53-8)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
-  WARNING: Joback fragmentation INCOMPLETE -- group atoms do not close the
-  formula C8H8O3 (delta C+1H+1O+1; Joback lacks these groups).  The `joback`
-  block AND every property estimate below are therefore UNRELIABLE for this
-  compound.  Identity and UNIFAC groups are still valid.
+  Component: 2-hydroxy-3-methoxybenzaldehyde  (C8H8O3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        3Methoxysalicylaldehyde;
 formula     C8H8O3;
+reviewStatus interim;
 CAS         148-53-8;
 InChIKey    JJVNINGBHGBWJH-UHFFFAOYSA-N;
-jobackIncomplete   true;   // group atoms do not close the formula
 MW          152.149;      // g/mol [origin=calculated method=formula-sum]
-Tc          718.58;      // K   [origin=predictive method=joback]
-Pc          44.802;      // bar [origin=predictive method=joback]
-omega       0.5430;      // -   [origin=predictive method=lee-kesler]
-Tb          493.76;      // K   [origin=predictive method=joback]
-HvapTb      49391.0;      // J/mol [origin=predictive method=joback]
+// no Joback value: the groups below do not cover the whole molecule
+Tc          749.11;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          46.657;      // bar [origin=predictive method=joback]
+omega       0.7793;      // -   [origin=derived method=lee-kesler]
+Tb          534.11;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      55427.0;      // J/mol [origin=derived method=Clapeyron]
+Tm          313.60;      // K   [origin=measured doi=10.1016/j.fluid.2004.12.012]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.5958887  2076.099  -81.8182);
+    Trange        (313.6  554.1);
 }
-idealGasHeatCapacity
+liquidDensity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-26.91 0.72492 -0.00067392 2.596e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only
+    coefficients  (1557.5934 -1.2040672 0.00036168678);
+    Trange        (313.6  534.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.0745046  0.00156842  0);
+    Trange        (313.6  534.1);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.245741;
+        B     2202.3528;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  313.6;
+        Tmax  534.1;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.7187362;
+        D     -0.00028464;
+        E     0;
+        Tmin  313.6;
+        Tmax  534.1;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.062197169;
+    B     0;
+    Tc    821.71;
+    n     0.740462;
+    Tmin  313.6;
+    Tmax  534.1;
 }
 groups
 {
     unifac ( { group ACH; count 3; } { group AC; count 2; } { group ACOH; count 1; } { group CHO; count 1; } { group CH3O; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 3; } { group AC; count 2; } { group ACOH; count 1; } { group CHO; count 1; } { group CH3O; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group dCH_ring; count 3; } { group dC_ring; count 3; } { group OH_phenol; count 1; } { group O; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "3-methoxy-2-oxidanyl-benzaldehyde" "o-vanillin" "2-hydroxy-3-methoxybenzaldehyde" "6-formylguaiacol" "2-vanillin" "benzaldehyde, 2-hydroxy-3-methoxy-" "o-vanilline" "2-hydroxy-m-anisaldehyde" "m-anisaldehyde, 2-hydroxy-" "orthovanilline" "6-formyl-2-methoxyphenol" "3-methoxy-2-hydroxybenzaldehyde" );
-standardThermochemistry
-{
-    dHf_298   -216470.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     473.63;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-96400.0
-}

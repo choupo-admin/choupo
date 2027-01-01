@@ -30,11 +30,13 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 6; } { group C=C; count 3; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 6; } { group C=C; count 3; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 6; } { group dC; count 3; } { group dC_ring; count 3; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1,2,3-tri(propan-2-ylidene)cyclopropane" "cyclopropane, tris(1-methylethylidene)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   850.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     478.61;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=229350.0
 }

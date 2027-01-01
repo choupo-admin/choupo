@@ -1,0 +1,11 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: cytidine  (C9H13N3O5)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        cytidine;
+formula     C9H13N3O5;
+reviewStatus interim;
+InChIKey    UHDGCWIWMRVCDJ-AYZDMWBASA-N;
+MW          243.219;      // g/mol [origin=calculated method=formula-sum]

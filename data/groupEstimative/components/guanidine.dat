@@ -1,0 +1,20 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: guanidine  (CH5N3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        guanidine;
+formula     CH5N3;
+reviewStatus interim;
+InChIKey    ZRALSGWEFCBTJO-UHFFFAOYSA-N;
+MW          59.072;      // g/mol [origin=calculated method=formula-sum]
+Tb          526.46;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      59734.9;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (5.0319786  2244.067  -79.9874);
+    Trange        (370.0  546.5);
+}

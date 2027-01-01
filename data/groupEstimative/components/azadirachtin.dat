@@ -1,0 +1,12 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: azadirachtin  (C35H44O16)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        azadirachtin;
+formula     C35H44O16;
+reviewStatus interim;
+InChIKey    FTNJWQUOZFUQQJ-NDAWSKJSSA-N;
+MW          720.721;      // g/mol [origin=calculated method=formula-sum]
+Tm          447.15;      // K   [origin=measured doi=10.1021/je200239p]

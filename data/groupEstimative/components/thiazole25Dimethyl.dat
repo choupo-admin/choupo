@@ -1,0 +1,63 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: thiazole, 2,5-dimethyl-  (C5H7NS)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        thiazole25Dimethyl;
+formula     C5H7NS;
+reviewStatus interim;
+InChIKey    WVUHHPQQQLBMOE-UHFFFAOYSA-N;
+MW          113.178;      // g/mol [origin=calculated method=formula-sum]
+Tc          659.44;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          47.694;      // bar [origin=predictive method=joback]
+omega       0.3239;      // -   [origin=derived method=lee-kesler]
+Tb          429.35;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      40654.4;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.452046  1716.1703  -43.3713);
+    Trange        (200.0  449.3);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1428.1981 -1.5000864 0.00061082338);
+    Trange        (200.0  429.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.8862687  0.00141639  0);
+    Trange        (200.0  429.3);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.609063;
+        B     1486.9917;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  429.3;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.069646746;
+    B     0;
+    Tc    660.53;
+    n     1.14447;
+    Tmin  200.0;
+    Tmax  429.3;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-13.058513 0.54252199 -0.00037125916 9.9687658e-08);
+    Trange        (298.15  1000);
+}

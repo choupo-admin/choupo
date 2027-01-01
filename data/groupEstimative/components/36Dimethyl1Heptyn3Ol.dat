@@ -30,11 +30,13 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 3; } { group CH2; count 2; } { group CH; count 1; } { group C; count 1; } { group OH; count 1; } { group CH_C; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 3; } { group CH2; count 2; } { group CH; count 1; } { group C; count 1; } { group CHtripleC; count 1; } { group OH_t; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 3; } { group CH2; count 2; } { group CH; count 1; } { group C; count 1; } { group tCH; count 1; } { group tC; count 1; } { group OH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "3,6-dimethylhept-1-yn-3-ol" "1-heptyn-3-ol, 3,6-dimethyl-" "1-heptyn-3-ol,3,6-dimethyl-" "(1,4-dimethyl-1-hydroxypentyl)acetylene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -103450.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     478.56;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=111550.0
 }

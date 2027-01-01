@@ -1,0 +1,76 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,5-Naphthyridine, 1,2,3,4-tetrahydro-  (C8H10N2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        15Naphthyridine1234Tetrahydro;
+formula     C8H10N2;
+reviewStatus interim;
+InChIKey    OALXTMWCXNPUKJ-UHFFFAOYSA-N;
+MW          134.182;      // g/mol [origin=calculated method=formula-sum]
+Tc          804.42;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          47.171;      // bar [origin=predictive method=joback]
+omega       0.4679;      // -   [origin=derived method=lee-kesler]
+Tb          542.24;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      54158.3;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.4984591  2097.9127  -75.2819);
+    Trange        (200.0  562.2);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1434.876 -1.3077763 0.00045958794);
+    Trange        (200.0  542.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.0156346  0.00154431  0);
+    Trange        (200.0  542.2);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.133318;
+        B     2519.6399;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  542.2;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.7197658;
+        D     -0.00043281;
+        E     0;
+        Tmin  200.0;
+        Tmax  542.2;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.066976588;
+    B     0;
+    Tc    834.21;
+    n     1.00892;
+    Tmin  200.0;
+    Tmax  542.2;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-35.239073 0.7482596 -0.00052781984 1.4802479e-07);
+    Trange        (298.15  1000);
+}

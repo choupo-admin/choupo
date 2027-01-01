@@ -11,16 +11,8 @@ formula     C44H78O3;
 CAS         63665-90-7;
 InChIKey    MDEANXMHFKNOLF-UHFFFAOYSA-N;
 MW          655.105;      // g/mol [origin=calculated method=formula-sum]
-Tc          1827.62;      // K   [origin=predictive method=joback]
-Pc          3.954;      // bar [origin=predictive method=joback]
-omega       -0.3109;      // -   [origin=predictive method=lee-kesler]
-Tb          1343.11;      // K   [origin=predictive method=joback]
-HvapTb      128991.0;      // J/mol [origin=predictive method=joback]
+// Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
 
-vaporPressure
-{
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
-}
 idealGasHeatCapacity
 {
     model         polynomial;   // J/(mol K), T in K [est: joback_gc]
@@ -35,6 +27,7 @@ groups
 aliases     ( "[2,7,8-trimethyl-3-(4,8,12-trimethyltridecyl)-3,4-dihydro-2h-chromen-6-yl] hexadecanoate" "3,4-dihydro-2,7,8-trimethyl-3-(4,8,12-trimethyltridecyl)-2h-1-benzopyran-6-yl hexadecanoate" "hexadecanoic acid, 3,4-dihydro-2,7,8-trimethyl-3-(4,8,12-trimethyltridecyl)-2h-1-benzopyran-6-yl ester" "2,7,8-trimethyl-3-(4,8,12-trimethyltridecyl)-3,4-dihydro-2h-chromen-6-yl hexadecanoate" "hexadecanoic acid,3,4-dihydro-2,7,8-trimethyl-3-(4,8,12-trimethyltridecyl)-2h-1-benzopyran-6-ylester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1179660.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1597.49;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=30620.0
 }

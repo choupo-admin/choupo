@@ -30,11 +30,13 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH2; count 1; } { group CH2SH; count 1; } { group CF3; count 1; } { group CF2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 1; } { group CH2SH; count 1; } { group CF3; count 1; } { group CF2; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2; count 2; } { group C; count 2; } { group F; count 5; } { group SH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "3,3,4,4,4-pentakis(fluoranyl)butane-1-thiol" "perfluoroalkyl (c2-c8)ethyl mercaptan" "thiols, c4-10, gamma-omega-perfluoro" "thiols, c4-20, gamma-omega-perfluoro" "1,1,2,2-tetrahydroperfluoroalkyl (c4-c20) mercaptan" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1085460.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     455.1;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-956180.0
 }

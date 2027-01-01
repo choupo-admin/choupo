@@ -14,7 +14,7 @@ MW          172.268;      // g/mol [origin=calculated method=formula-sum]
 Tc          815.54;      // K   [origin=predictive method=joback]
 Pc          31.811;      // bar [origin=predictive method=joback]
 omega       1.2703;      // -   [origin=predictive method=lee-kesler]
-Tb          631.43;      // K   [origin=predictive method=joback]
+Tb          631.43;      // K   [origin=predictive method=joback]  indicative only: Joback runs 40-60 K high here
 HvapTb      70865.0;      // J/mol [origin=predictive method=joback]
 
 vaporPressure
@@ -30,11 +30,13 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 1; } { group CH2; count 6; } { group CH; count 3; } { group OH; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 1; } { group CH; count 2; } { group c-CH2; count 5; } { group c-CH; count 1; } { group OH_s; count 2; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2; count 1; } { group CH; count 2; } { group CH2_ring; count 5; } { group CH_ring; count 1; } { group OH; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "cyclohexaneethanol, alpha-ethyl-2-hydroxy-" "cyclohexaneethanol, a-ethyl-2-hydroxy-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -510430.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     597.75;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-220750.0
 }

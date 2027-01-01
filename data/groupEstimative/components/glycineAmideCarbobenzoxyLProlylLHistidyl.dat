@@ -1,0 +1,11 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: glycine, amide, carbobenzoxy-L-prolyl-L-histidyl-  (C21H26N6O5)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        glycineAmideCarbobenzoxyLProlylLHistidyl;
+formula     C21H26N6O5;
+reviewStatus interim;
+InChIKey    ZPTWIIJWPCVZNH-IRXDYDNUSA-N;
+MW          442.476;      // g/mol [origin=calculated method=formula-sum]

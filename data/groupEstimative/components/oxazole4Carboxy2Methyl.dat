@@ -1,0 +1,76 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: oxazole, 4-carboxy-2-methyl-  (C5H5NO3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        oxazole4Carboxy2Methyl;
+formula     C5H5NO3;
+reviewStatus interim;
+InChIKey    IARMCEYEYXXEOS-UHFFFAOYSA-N;
+MW          127.099;      // g/mol [origin=calculated method=formula-sum]
+Tc          743.25;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          53.907;      // bar [origin=predictive method=joback]
+omega       0.7721;      // -   [origin=derived method=lee-kesler]
+Tb          524.07;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      57089.9;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.7174121  2044.7066  -90.1106);
+    Trange        (200.0  544.1);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1740.2739 -1.6317495 0.00058957762);
+    Trange        (200.0  524.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.7787778  0.00184671  0);
+    Trange        (200.0  524.1);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.544098;
+        B     2388.7698;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  524.1;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.54787;
+        D     -0.00080815;
+        E     0;
+        Tmin  200.0;
+        Tmax  524.1;
+    }
+}
+surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
+{
+    A     0.070352151;
+    B     0;
+    Tc    806.27;
+    n     1.04699;
+    Tmin  200.0;
+    Tmax  524.1;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (11.851854 0.50335741 -0.0003222012 7.2318634e-08);
+    Trange        (298.15  1000);
+}

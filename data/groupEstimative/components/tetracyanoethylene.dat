@@ -1,0 +1,36 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: tetracyanoethylene  (C6N4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        tetracyanoethylene;
+formula     C6N4;
+reviewStatus interim;
+InChIKey    NLDYACGHTUPAQU-UHFFFAOYSA-N;
+MW          128.094;      // g/mol [origin=calculated method=formula-sum]
+Tc          631.33;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          29.795;      // bar [origin=predictive method=joback]
+omega       0.9106;      // -   [origin=derived method=lee-kesler]
+Tb          472.77;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      44398.7;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.1220261  1633.0247  -76.0478);
+    Trange        (330.0  492.8);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -10.105839;
+        B     1375.7506;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  330.0;
+        Tmax  472.8;
+    }
+}

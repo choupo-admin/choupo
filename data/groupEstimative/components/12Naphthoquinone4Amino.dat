@@ -1,0 +1,17 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,2-Naphthoquinone, 4-amino-  (C10H7NO2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        12Naphthoquinone4Amino;
+formula     C10H7NO2;
+reviewStatus interim;
+InChIKey    IGONFFFOEMASIA-UHFFFAOYSA-N;
+MW          173.171;      // g/mol [origin=calculated method=formula-sum]
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.2237061  0.00153431  0);
+    Trange        (200.0  550.0);
+}

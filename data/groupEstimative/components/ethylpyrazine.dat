@@ -1,0 +1,57 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: ethylpyrazine  (C6H8N2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        ethylpyrazine;
+formula     C6H8N2;
+reviewStatus interim;
+InChIKey    KVFIJIWMDBAGDP-UHFFFAOYSA-N;
+MW          108.144;      // g/mol [origin=calculated method=formula-sum]
+Tc          651.09;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          46.849;      // bar [origin=predictive method=joback]
+omega       0.3842;      // -   [origin=derived method=lee-kesler]
+Tb          430.95;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      40687.1;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.3505675  1649.64  -51.2693);
+    Trange        (320.0  450.9);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1407.0242 -1.5841953 0.00065705931);
+    Trange        (320.0  430.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.8811302  0.00149591  0);
+    Trange        (320.0  430.9);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.97064;
+        B     1638.6121;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  320.0;
+        Tmax  430.9;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.061150146;
+    B     0;
+    Tc    662.99;
+    n     0.956978;
+    Tmin  320.0;
+    Tmax  430.9;
+}

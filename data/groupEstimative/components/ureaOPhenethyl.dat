@@ -1,0 +1,32 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: urea, O-phenethyl-  (C9H12N2O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        ureaOPhenethyl;
+formula     C9H12N2O;
+reviewStatus interim;
+InChIKey    KRDJEDYHEZANIE-UHFFFAOYSA-N;
+MW          164.208;      // g/mol [origin=calculated method=formula-sum]
+Tb          567.75;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      61981.3;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.6884377  2183.1945  -101.522);
+    Trange        (200.0  587.7);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1561.2544 -1.5080982 0.00055091188);
+    Trange        (200.0  567.7);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-30.336039 0.91700855 -0.00061374508 1.5948193e-07);
+    Trange        (298.15  1000);
+}

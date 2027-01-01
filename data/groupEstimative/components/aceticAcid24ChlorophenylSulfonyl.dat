@@ -1,0 +1,38 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: acetic acid, 2-(4-chlorophenyl)sulfonyl-  (C8H7ClO4S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        aceticAcid24ChlorophenylSulfonyl;
+formula     C8H7ClO4S;
+reviewStatus interim;
+InChIKey    IAONCYGNBVHNCT-UHFFFAOYSA-N;
+MW          234.650;      // g/mol [origin=calculated method=formula-sum]
+Tb          703.03;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      64399.0;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.8860774  2212.4184  -132.876);
+    Trange        (200.0  723.0);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (2086.6635 -2.3758086 0.00094604747);
+    Trange        (200.0  703.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.3990588  0.00170715  0);
+    Trange        (200.0  703.0);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (36.171731 0.69827307 -0.00045645505 1.0708003e-07);
+    Trange        (298.15  1000);
+}

@@ -16,20 +16,11 @@ CAS         68198-79-8;
 InChIKey    ZQQNGJKFNRYDGP-UHFFFAOYSA-N;
 jobackIncomplete   true;   // group atoms do not close the formula
 MW          406.613;      // g/mol [origin=calculated method=formula-sum]
-Tc          1056.08;      // K   [origin=predictive method=joback]
-Pc          12.140;      // bar [origin=predictive method=joback]
-omega       0.9862;      // -   [origin=predictive method=lee-kesler]
-Tb          851.15;      // K   [origin=predictive method=joback]
-HvapTb      85371.0;      // J/mol [origin=predictive method=joback]
+// Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
 
-vaporPressure
-{
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
-}
 groups
 {
-    unifac ( { group CH3; count 3; } { group CH2; count 6; } { group CH; count 1; } { group C; count 1; } { group CH3O; count 3; } { group CH2SH; count 1; } { group Si; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
-    // UNRESOLVED unifac subgroup(s) not yet in data/standards/unifac/groups.dat: ?109:2
+    unifac ( { group CH3; count 3; } { group CH2; count 6; } { group CH; count 1; } { group C; count 1; } { group CH3O; count 3; } { group CH2SH; count 1; } { group Si; count 1; } { group NCO; count 2; } );   // NCO is a group of the UNIFAC2 table only
     joback ( { group CH3; count 6; } { group CH2; count 7; } { group CH; count 1; } { group C; count 1; } { group dCd; count 2; } { group O; count 3; } { group dO_oth; count 2; } { group Nd; count 2; } { group SH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1-propanethiol, 3-(trimethoxysilyl)-, polymer with 1,6-diisocyanato-2,2,4(or 2,4,4)-trimethylhexane" "1,6-diisocyanato-2,2,4-trimethylhexane; 3-trimethoxysilylpropane-1-thiol" );

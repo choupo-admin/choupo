@@ -14,7 +14,7 @@ MW          204.266;      // g/mol [origin=calculated method=formula-sum]
 Tc          767.87;      // K   [origin=predictive method=joback]
 Pc          22.893;      // bar [origin=predictive method=joback]
 omega       1.1543;      // -   [origin=predictive method=lee-kesler]
-Tb          600.78;      // K   [origin=predictive method=joback]
+Tb          600.78;      // K   [origin=predictive method=joback]  indicative only: Joback runs 40-60 K high here
 HvapTb      63962.0;      // J/mol [origin=predictive method=joback]
 
 vaporPressure
@@ -30,11 +30,13 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 2; } { group CH2; count 5; } { group CH; count 1; } { group OH; count 1; } { group CH2O; count 1; } { group COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 5; } { group CH; count 1; } { group CH2O; count 1; } { group COO; count 1; } { group OH_s; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group CH2; count 6; } { group CH; count 1; } { group OH; count 1; } { group O; count 1; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "butyl 2-butoxy-2-oxidanyl-ethanoate" "acetic acid, butoxyhydroxy-, butyl ester" "butyl butoxy(hydroxy)acetate" "acetic acid, 2-butoxy-2-hydroxy-, butyl ester" "butyl butoxyhydroxyacetate" "ivwckbuphqkjnh-uhfffaoysa-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -856740.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     649.44;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-521310.0
 }

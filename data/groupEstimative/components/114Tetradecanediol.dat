@@ -1,40 +1,92 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 1,14-tetradecanediol  (C14H30O2, CAS 19812-64-7)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 1,14-tetradecanediol  (C14H30O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        114Tetradecanediol;
 formula     C14H30O2;
+reviewStatus interim;
 CAS         19812-64-7;
 InChIKey    XLKZJJVNBQCVIX-UHFFFAOYSA-N;
 MW          230.392;      // g/mol [origin=calculated method=formula-sum]
-Tc          867.40;      // K   [origin=predictive method=joback]
+Tc          749.37;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          17.684;      // bar [origin=predictive method=joback]
-omega       1.4021;      // -   [origin=predictive method=lee-kesler]
-Tb          704.28;      // K   [origin=predictive method=joback]
-HvapTb      80116.0;      // J/mol [origin=predictive method=joback]
+omega       1.4021;      // -   [origin=derived method=lee-kesler]
+Tb          608.45;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      68945.2;      // J/mol [origin=derived method=Clapeyron]
+Tm          359.20;      // K   [origin=measured doi=10.1016/j.jct.2013.08.019]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.3467079  1937.2174  -162.192);
+    Trange        (359.2  628.5);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1204.4297 -1.0291168 0.00032535263);
+    Trange        (359.2  608.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.7958407  0.00173626  0);
+    Trange        (359.2  608.5);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -17.633366;
+        B     4854.1812;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  359.2;
+        Tmax  608.5;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.0864708;
+        D     -0.00171536;
+        E     0;
+        Tmin  359.2;
+        Tmax  608.5;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.059166966;
+    B     0;
+    Tc    936.08;
+    n     1.49688;
+    Tmin  359.2;
+    Tmax  608.5;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (0.744 1.4018 -0.0007986 1.75e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-38.56335 1.5647335 -0.00092046033 2.0894962e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -620724.0;      // J/mol ideal gas [network, indicative only]
+    s_298     795.484;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 178355.9; }
 }
 groups
 {
     unifac ( { group CH2; count 14; } { group OH; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 14; } { group OH_p; count 2; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2; count 14; } { group OH; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "tetradecane-1,14-diol" "tetradecamethylene glycol" "tetradecane-1,14-diol;" "tetra decamethylene glycol" "s009" );
-standardThermochemistry
-{
-    dHf_298   -636750.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     803.1;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-206640.0
-}

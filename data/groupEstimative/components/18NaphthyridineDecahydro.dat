@@ -1,0 +1,70 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,8-Naphthyridine, decahydro-  (C8H16N2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        18NaphthyridineDecahydro;
+formula     C8H16N2;
+reviewStatus interim;
+InChIKey    PIHAUZGWAXLKCA-UHFFFAOYSA-N;
+MW          140.230;      // g/mol [origin=calculated method=formula-sum]
+Tc          733.88;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          40.261;      // bar [origin=predictive method=joback]
+omega       0.4374;      // -   [origin=derived method=lee-kesler]
+Tb          497.83;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      48754.7;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.1963048  1709.0028  -90.0092);
+    Trange        (200.0  517.8);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1288.1504 -1.0193638 0.00032341675);
+    Trange        (200.0  497.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.1352943  0.00157457  0);
+    Trange        (200.0  497.8);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -14.590744;
+        B     3099.3931;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  497.8;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.7739316;
+        D     -0.00062642;
+        E     0;
+        Tmin  200.0;
+        Tmax  497.8;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.052174226;
+    B     0;
+    Tc    765.89;
+    n     0.743101;
+    Tmin  200.0;
+    Tmax  497.8;
+}

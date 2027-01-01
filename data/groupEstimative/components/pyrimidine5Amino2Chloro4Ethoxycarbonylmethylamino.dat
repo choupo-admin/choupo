@@ -1,0 +1,35 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyrimidine, 5-amino-2-chloro-4-ethoxycarbonylmethylamino-  (C8H11ClN4O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        pyrimidine5Amino2Chloro4Ethoxycarbonylmethylamino;
+formula     C8H11ClN4O2;
+reviewStatus interim;
+InChIKey    LHNHOGZBQDXYQK-UHFFFAOYSA-N;
+MW          230.652;      // g/mol [origin=calculated method=formula-sum]
+Tc          936.85;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          31.456;      // bar [origin=predictive method=joback]
+omega       1.0073;      // -   [origin=derived method=lee-kesler]
+Tb          706.86;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      58824.9;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.6276852  2133.246  -117.883);
+    Trange        (200.0  726.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.7388808  0.00129345  0);
+    Trange        (200.0  706.9);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (11.578835 0.80860534 -0.0004685299 8.3902277e-08);
+    Trange        (298.15  1000);
+}

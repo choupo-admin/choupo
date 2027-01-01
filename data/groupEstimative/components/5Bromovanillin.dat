@@ -1,45 +1,59 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 5-bromovanillin  (C8H7BrO3, CAS 2973-76-4)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
-  WARNING: Joback fragmentation INCOMPLETE -- group atoms do not close the
-  formula C8H7BrO3 (delta C+1H+1O+1; Joback lacks these groups).  The `joback`
-  block AND every property estimate below are therefore UNRELIABLE for this
-  compound.  Identity and UNIFAC groups are still valid.
+  Component: 3-Bromo-4-hydroxy-5-methoxybenzaldehyde  (C8H7BrO3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        5Bromovanillin;
 formula     C8H7BrO3;
+reviewStatus interim;
 CAS         2973-76-4;
 InChIKey    KLSHZDPXXKAHIJ-UHFFFAOYSA-N;
-jobackIncomplete   true;   // group atoms do not close the formula
 MW          231.045;      // g/mol [origin=calculated method=formula-sum]
-Tc          806.16;      // K   [origin=predictive method=joback]
-Pc          48.225;      // bar [origin=predictive method=joback]
-omega       0.6839;      // -   [origin=predictive method=lee-kesler]
-Tb          564.90;      // K   [origin=predictive method=joback]
-HvapTb      56488.0;      // J/mol [origin=predictive method=joback]
+// no Joback value: the groups below do not cover the whole molecule
+Tc          863.92;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          50.299;      // bar [origin=predictive method=joback]
+omega       0.9367;      // -   [origin=derived method=lee-kesler]
+Tb          626.44;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      65662.9;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.4636413  2273.8247  -116.378);
+    Trange        (450.0  646.4);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (2021.9259 -1.682121 0.000508723);
+    Trange        (450.0  626.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.2536412  0.0016627  0);
+    Trange        (450.0  626.4);
+}
+surfaceTension   // network, screening only
+{
+    A     0.067345103;
+    B     0;
+    Tc    963.76;
+    n     0.967586;
+    Tmin  450.0;
+    Tmax  626.4;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-4.42 0.70362 -0.00067828 2.688e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (0.39913865 0.80910364 -0.00059538552 1.7267365e-07);
+    Trange        (298.15  1000);
 }
 groups
 {
     unifac ( { group ACH; count 2; } { group AC; count 3; } { group ACOH; count 1; } { group CHO; count 1; } { group CH3O; count 1; } { group Br; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 2; } { group AC; count 3; } { group ACOH; count 1; } { group CHO; count 1; } { group CH3O; count 1; } { group Br; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group dCH_ring; count 2; } { group dC_ring; count 4; } { group Br; count 1; } { group OH_phenol; count 1; } { group O; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "3-bromanyl-5-methoxy-4-oxidanyl-benzaldehyde" "3-bromo-4-hydroxy-5-methoxybenzaldehyde" "vanillin, 5-bromo-" "benzaldehyde, 3-bromo-4-hydroxy-5-methoxy-" "5-bromo-4-hydroxy-3-methoxybenzaldehyde" "3-bromo-4-hydroxy-5-(methyloxy)benzaldehyde" "5-bromovanilline" "3-bromo-4-hydroxy-5-methoxy-benzaldehyde" "r347" "3-bromo-4-hydroxy-5-methoxy-benzaldehyde;vanillin, 5-bromo-;benzaldehyde, 3-bromo-4-hydroxy-5-methoxy-;5-bromo vanillin;5-bromovanillin 97%;5-bromo-4-hydroxy-3-methoxybenzaldehyde;3-bromo-4-hydroxy-5-methoxybenzaldehyde;" );
-standardThermochemistry
-{
-    dHf_298   -201610.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     518.5;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-91710.0
-}

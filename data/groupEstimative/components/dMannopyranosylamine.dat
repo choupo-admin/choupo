@@ -1,0 +1,17 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: β-D-Mannopyranosylamine-  (C6H13NO5)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        dMannopyranosylamine;
+formula     C6H13NO5;
+reviewStatus interim;
+InChIKey    WCWOEQFAYSXBRK-RWOPYEJCSA-N;
+MW          179.172;      // g/mol [origin=calculated method=formula-sum]
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (41.628375 0.68671056 -0.00029721027 1.3089197e-08);
+    Trange        (298.15  1000);
+}

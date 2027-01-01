@@ -14,7 +14,7 @@ MW          256.342;      // g/mol [origin=calculated method=formula-sum]
 Tc          813.04;      // K   [origin=predictive method=joback]
 Pc          16.418;      // bar [origin=predictive method=joback]
 omega       0.8004;      // -   [origin=predictive method=lee-kesler]
-Tb          628.07;      // K   [origin=predictive method=joback]
+Tb          628.07;      // K   [origin=predictive method=joback]  indicative only: Joback runs 40-60 K high here
 HvapTb      57605.0;      // J/mol [origin=predictive method=joback]
 
 vaporPressure
@@ -30,11 +30,13 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 1; } { group CH2; count 4; } { group C; count 1; } { group CH=CH; count 2; } { group CH3COO; count 1; } { group CH3O; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 4; } { group C; count 1; } { group CH=CH; count 2; } { group CH3COO; count 1; } { group CH3O; count 2; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 4; } { group CH2; count 4; } { group C; count 1; } { group dCH; count 4; } { group O; count 2; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "[2-ethyl-5-methoxy-2-(3-methoxyprop-2-enyl)pent-4-enyl] ethanoate" "1-butanol, 2,2-bis[(2-propen-1-yloxy)methyl]-, 1-acetate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -688320.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     723.13;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-290090.0
 }

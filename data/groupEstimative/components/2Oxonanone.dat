@@ -1,25 +1,80 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 2-oxonanone  (C8H14O2, CAS 5698-29-3)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: octanolactone  (C8H14O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        2Oxonanone;
 formula     C8H14O2;
+reviewStatus interim;
 CAS         5698-29-3;
 InChIKey    ZYDGQQTXLBNSGJ-UHFFFAOYSA-N;
 MW          142.198;      // g/mol [origin=calculated method=formula-sum]
-Tc          686.17;      // K   [origin=predictive method=joback]
+Tc          747.49;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          33.881;      // bar [origin=predictive method=joback]
-omega       0.4088;      // -   [origin=predictive method=lee-kesler]
-Tb          469.35;      // K   [origin=predictive method=joback]
-HvapTb      41719.0;      // J/mol [origin=predictive method=joback]
+omega       0.4088;      // -   [origin=derived method=lee-kesler]
+Tb          511.30;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      50925.9;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.5324066  2013.839  -66.4193);
+    Trange        (200.0  531.3);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1255.7751 -0.81902355 0.00022056333);
+    Trange        (200.0  511.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.9978822  0.00170575  0);
+    Trange        (200.0  511.3);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -11.685913;
+        B     1977.3525;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  511.3;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.6707456;
+        D     -0.00093317;
+        E     0;
+        Tmin  200.0;
+        Tmax  511.3;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.059778218;
+    B     0;
+    Tc    786.62;
+    n     0.927532;
+    Tmin  200.0;
+    Tmax  511.3;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -425958.5;      // J/mol ideal gas [network, indicative only]
+    s_298     499.812;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 63823.0; }
 }
 idealGasHeatCapacity
 {
@@ -30,11 +85,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH2; count 6; } { group CH2COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2COO; count 1; } { group c-CH2; count 6; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2_ring; count 7; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "oxonan-2-one" ".eta.-caprylolactone" "octanoicacid, 8-hydroxy-, lactone (6ci); octanoic acid, 8-hydroxy-, h-lactone (7ci); 8-octanolactone;8-octanolide; oxacyclononan-2-one; h-caprylolactone; w-hydroxyoctanoic acid lactone" );
-standardThermochemistry
-{
-    dHf_298   -457230.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     550.69;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-273830.0
-}

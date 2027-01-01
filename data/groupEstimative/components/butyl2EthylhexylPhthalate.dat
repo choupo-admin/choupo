@@ -1,40 +1,91 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: butyl 2-ethylhexyl phthalate  (C20H30O4, CAS 85-69-8)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: butyl 2-ethylhexyl phthalate  (C20H30O4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        butyl2EthylhexylPhthalate;
 formula     C20H30O4;
+reviewStatus interim;
 CAS         85-69-8;
 InChIKey    AVOLBYOSCILFLL-UHFFFAOYSA-N;
 MW          334.456;      // g/mol [origin=calculated method=formula-sum]
-Tc          1001.59;      // K   [origin=predictive method=joback]
+Tc          824.71;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          12.719;      // bar [origin=predictive method=joback]
-omega       0.9925;      // -   [origin=predictive method=lee-kesler]
-Tb          804.86;      // K   [origin=predictive method=joback]
-HvapTb      77478.0;      // J/mol [origin=predictive method=joback]
+omega       0.9925;      // -   [origin=derived method=lee-kesler]
+Tb          662.72;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      65937.2;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.2268791  2272.1914  -124.435);
+    Trange        (200.0  682.7);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1292.1434 -1.0744596 0.000340065);
+    Trange        (200.0  662.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  6.0465817  0.00117872  0);
+    Trange        (200.0  662.7);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -15.398613;
+        B     3536.9141;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  662.7;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.7976046;
+        D     -0.00050052;
+        E     0;
+        Tmin  200.0;
+        Tmax  662.7;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.056954614;
+    B     0;
+    Tc    1019.57;
+    n     1.75697;
+    Tmin  200.0;
+    Tmax  662.7;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (14.238 1.66176 -0.00084236 1.127e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-54.168605 2.0239288 -0.001297644 3.2804072e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -847124.5;      // J/mol ideal gas [network, indicative only]
+    s_298     852.063;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 106093.0; }
 }
 groups
 {
     unifac ( { group CH3; count 3; } { group CH2; count 8; } { group CH; count 1; } { group ACH; count 4; } { group AC; count 2; } { group COO; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 3; } { group CH2; count 8; } { group CH; count 1; } { group ACH; count 4; } { group AC; count 2; } { group COO; count 2; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 3; } { group CH2; count 8; } { group CH; count 1; } { group dCH_ring; count 4; } { group dC_ring; count 2; } { group COO; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "o1-butyl o2-(2-ethylhexyl) benzene-1,2-dicarboxylate" "1,2-benzenedicarboxylic acid, butyl 2-ethylhexyl ester" "phthalic acid, butyl 2-ethylhexyl ester" "1,2-benzenedicarboxylic acid, 1-butyl 2-(2-ethylhexyl) ester" "2-ethylhexyl butyl phthalate" "1-o-butyl 2-o-(2-ethylhexyl) benzene-1,2-dicarboxylate" "1,2-benzenedicarboxylicacid, 1-butyl 2-(2-ethylhexyl) ester" "1,2-benzenedicarboxylicacid, butyl 2-ethylhexyl ester (9ci); phthalic acid, butyl 2-ethylhexyl ester(6ci,7ci,8ci); butyl 2-ethylhexyl phthalate" );
-standardThermochemistry
-{
-    dHf_298   -870910.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     915.5;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-402880.0
-}

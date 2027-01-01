@@ -1,0 +1,61 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: phenol, 2-methylsulfinyl-  (C7H8O2S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        phenol2Methylsulfinyl;
+formula     C7H8O2S;
+reviewStatus interim;
+InChIKey    VMTHIQRJDDCEQD-UHFFFAOYSA-N;
+MW          156.199;      // g/mol [origin=calculated method=formula-sum]
+Tb          563.67;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      62810.3;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.8192129  2243.8219  -97.5168);
+    Trange        (200.0  583.7);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1686.5707 -1.5741857 0.00056036597);
+    Trange        (200.0  563.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.1273772  0.00166887  0);
+    Trange        (200.0  563.7);
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.6877214;
+        D     -0.00022873;
+        E     0;
+        Tmin  200.0;
+        Tmax  563.7;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.071037799;
+    B     0;
+    Tc    867.18;
+    n     0.950198;
+    Tmin  200.0;
+    Tmax  563.7;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -257999.0;      // J/mol ideal gas [network, indicative only]
+    s_298     411.548;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 81351.0; }
+}

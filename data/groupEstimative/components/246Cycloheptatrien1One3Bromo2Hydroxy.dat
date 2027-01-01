@@ -1,0 +1,77 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,4,6-Cycloheptatrien-1-one, 3-bromo-2-hydroxy-  (C7H5BrO2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        246Cycloheptatrien1One3Bromo2Hydroxy;
+formula     C7H5BrO2;
+reviewStatus interim;
+InChIKey    ZWZVMMDEDBKUEC-UHFFFAOYSA-N;
+MW          201.019;      // g/mol [origin=calculated method=formula-sum]
+Tc          800.37;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          60.940;      // bar [origin=predictive method=joback]
+omega       0.6954;      // -   [origin=derived method=lee-kesler]
+Tb          552.66;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      57351.4;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.5865145  2139.4286  -85.613);
+    Trange        (200.0  572.7);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (2037.6615 -1.4438266 0.00041261094);
+    Trange        (200.0  552.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.9371042  0.00169085  0);
+    Trange        (200.0  552.7);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.142282;
+        B     2315.7375;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  552.7;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -2.0186574;
+        D     -0.00016143;
+        E     0;
+        Tmin  200.0;
+        Tmax  552.7;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.069761474;
+    B     0;
+    Tc    850.24;
+    n     0.882546;
+    Tmin  200.0;
+    Tmax  552.7;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -145963.5;      // J/mol ideal gas [network, indicative only]
+    s_298     366.989;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 66295.0; }
+}

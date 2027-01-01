@@ -1,0 +1,58 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: phenol, 3,5-diiodo-  (C6H4I2O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        phenol35Diiodo;
+formula     C6H4I2O;
+reviewStatus interim;
+InChIKey    KYRNAIDRKAWDLJ-UHFFFAOYSA-N;
+MW          345.905;      // g/mol [origin=calculated method=formula-sum]
+Tc          982.58;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          53.047;      // bar [origin=predictive method=joback]
+omega       0.5141;      // -   [origin=derived method=lee-kesler]
+Tb          662.63;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      62198.2;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.1082403  2274.6364  -108.179);
+    Trange        (380.0  682.6);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.423156;
+        B     2903.9651;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  380.0;
+        Tmax  662.6;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.083720019;
+    B     0;
+    Tc    1019.43;
+    n     1.26313;
+    Tmin  380.0;
+    Tmax  662.6;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-4.7809408 0.66972221 -0.00059428051 2.0883569e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   98305.0;      // J/mol ideal gas [network, indicative only]
+    s_298     402.259;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 89315.0; }
+}

@@ -1,0 +1,77 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: aniline, 2-iodo-4-methylthio-  (C7H8INS)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        aniline2Iodo4Methylthio;
+formula     C7H8INS;
+reviewStatus interim;
+InChIKey    GSOYWOHDSKTUTO-UHFFFAOYSA-N;
+MW          265.112;      // g/mol [origin=calculated method=formula-sum]
+Tc          901.72;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          42.330;      // bar [origin=predictive method=joback]
+omega       0.5319;      // -   [origin=derived method=lee-kesler]
+Tb          621.03;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      57428.6;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.1656948  2224.9899  -86.1735);
+    Trange        (200.0  641.0);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (2268.7213 -1.8856822 0.00060295293);
+    Trange        (200.0  621.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.1207637  0.00169222  0);
+    Trange        (200.0  621.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.173624;
+        B     2724.2927;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  621.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -2.0764136;
+        D     -0.00021137;
+        E     0;
+        Tmin  200.0;
+        Tmax  621.0;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.081563031;
+    B     0;
+    Tc    955.43;
+    n     1.27459;
+    Tmin  200.0;
+    Tmax  621.0;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   198053.0;      // J/mol ideal gas [network, indicative only]
+    s_298     427.291;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 84122.0; }
+}

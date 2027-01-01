@@ -1,0 +1,63 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,7-Diazaindene, 4-methyl-  (C8H8N2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        17Diazaindene4Methyl;
+formula     C8H8N2;
+reviewStatus interim;
+InChIKey    KEBIZMQVCXHCGN-UHFFFAOYSA-N;
+MW          132.166;      // g/mol [origin=calculated method=formula-sum]
+Tc          863.81;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          46.913;      // bar [origin=predictive method=joback]
+omega       0.5010;      // -   [origin=derived method=lee-kesler]
+Tb          586.54;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      61724.2;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.5735234  2226.444  -99.1237);
+    Trange        (200.0  606.5);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1515.1953 -1.4674463 0.00053428224);
+    Trange        (200.0  586.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.9790466  0.00153914  0);
+    Trange        (200.0  586.5);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.687891;
+        B     2783.5144;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  586.5;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.071354819;
+    B     0;
+    Tc    902.38;
+    n     1.22606;
+    Tmin  200.0;
+    Tmax  586.5;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-42.750872 0.81108582 -0.00060276481 1.7825756e-07);
+    Trange        (298.15  1000);
+}

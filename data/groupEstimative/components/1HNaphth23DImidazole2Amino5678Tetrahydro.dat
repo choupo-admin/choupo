@@ -1,0 +1,26 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1H-Naphth[2,3-d]imidazole, 2-amino-5,6,7,8-tetrahydro-  (C11H13N3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        1HNaphth23DImidazole2Amino5678Tetrahydro;
+formula     C11H13N3;
+reviewStatus interim;
+InChIKey    KDDITOVEJPNECU-UHFFFAOYSA-N;
+MW          187.246;      // g/mol [origin=calculated method=formula-sum]
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.6455146  0.00088072  0);
+    Trange        (200.0  550.0);
+}
+surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
+{
+    A     0.11300527;
+    B     0;
+    Tc    1153.85;
+    n     2.72425;
+    Tmin  200.0;
+    Tmax  550.0;
+}

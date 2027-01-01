@@ -1,0 +1,11 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,1-Octanediyidiphosphonic acid  (C8H20O6P2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        11OctanediyidiphosphonicAcid;
+formula     C8H20O6P2;
+reviewStatus interim;
+InChIKey    ROKLPPRTPHAGFK-UHFFFAOYSA-N;
+MW          274.190;      // g/mol [origin=calculated method=formula-sum]

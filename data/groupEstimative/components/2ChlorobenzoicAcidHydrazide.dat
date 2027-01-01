@@ -1,0 +1,63 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-chlorobenzoic acid hydrazide  (C7H7ClN2O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        2ChlorobenzoicAcidHydrazide;
+formula     C7H7ClN2O;
+reviewStatus interim;
+InChIKey    KPPNLSKVTKSSTG-UHFFFAOYSA-N;
+MW          170.596;      // g/mol [origin=calculated method=formula-sum]
+Tc          925.66;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          45.777;      // bar [origin=predictive method=joback]
+omega       0.7909;      // -   [origin=derived method=lee-kesler]
+Tb          662.01;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      55227.1;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.6638828  2033.0669  -106.247);
+    Trange        (400.0  682.0);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1749.4187 -1.78947 0.00063440439);
+    Trange        (400.0  662.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.3439329  0.001295  0);
+    Trange        (400.0  662.0);
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.5071218;
+        D     -0.00063581;
+        E     0;
+        Tmin  400.0;
+        Tmax  662.0;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.071378763;
+    B     0;
+    Tc    1018.47;
+    n     1.55031;
+    Tmin  400.0;
+    Tmax  662.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-10.192888 0.72268696 -0.00050965524 1.3782183e-07);
+    Trange        (298.15  1000);
+}

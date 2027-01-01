@@ -14,7 +14,7 @@ MW          256.342;      // g/mol [origin=calculated method=formula-sum]
 Tc          837.56;      // K   [origin=predictive method=joback]
 Pc          17.714;      // bar [origin=predictive method=joback]
 omega       1.1443;      // -   [origin=predictive method=lee-kesler]
-Tb          666.17;      // K   [origin=predictive method=joback]
+Tb          666.17;      // K   [origin=predictive method=joback]  indicative only: Joback runs 40-60 K high here
 HvapTb      67361.0;      // J/mol [origin=predictive method=joback]
 
 vaporPressure
@@ -30,11 +30,13 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH2; count 4; } { group C; count 1; } { group CH2=CH; count 3; } { group OH; count 1; } { group CH2O; count 3; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 4; } { group C; count 1; } { group CH2=CH; count 3; } { group OH_p; count 1; } { group CH2O; count 3; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2; count 7; } { group C; count 1; } { group dCH2; count 3; } { group dCH; count 3; } { group OH; count 1; } { group O; count 3; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "3-prop-2-enoxy-2,2-bis(prop-2-enoxymethyl)propan-1-ol" "3-(allyloxy)-2,2-bis((allyloxy)methyl)propanol" "pentaerythritol allyl ether" "1-propanol, 3-(2-propenyloxy)-2,2-bis((2-propenyloxy)methyl)-" "1-propanol, 3-(2-propen-1-yloxy)-2,2-bis[(2-propen-1-yloxy)methyl]-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -513640.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     733.36;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-118460.0
 }

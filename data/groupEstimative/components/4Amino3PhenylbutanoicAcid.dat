@@ -14,7 +14,7 @@ MW          179.219;      // g/mol [origin=calculated method=formula-sum]
 Tc          903.99;      // K   [origin=predictive method=joback]
 Pc          34.889;      // bar [origin=predictive method=joback]
 omega       0.9484;      // -   [origin=predictive method=lee-kesler]
-Tb          672.68;      // K   [origin=predictive method=joback]
+Tb          672.68;      // K   [origin=predictive method=joback]  indicative only: Joback runs 40-60 K high here
 HvapTb      67547.0;      // J/mol [origin=predictive method=joback]
 
 vaporPressure
@@ -30,11 +30,13 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH2; count 1; } { group ACH; count 5; } { group ACCH; count 1; } { group CH2NH2; count 1; } { group COOH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 1; } { group ACH; count 5; } { group ACCH; count 1; } { group CH2NH2; count 1; } { group COOH; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2; count 2; } { group CH; count 1; } { group dCH_ring; count 5; } { group dC_ring; count 1; } { group COOH; count 1; } { group NH2; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "4-azanyl-3-phenyl-butanoic acid" "phenibut" "phenylgamma" "fenibut" "fenigam" "fenigama" "phenigam" "phenigama" "phenylgam" "pgaba" "phgaba" "4-amino-3-phenylbutyric acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -334960.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     534.31;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-134170.0
 }

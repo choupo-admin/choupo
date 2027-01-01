@@ -16,20 +16,11 @@ CAS         24801-88-5;
 InChIKey    FRGPKMWIYVTFIQ-UHFFFAOYSA-N;
 jobackIncomplete   true;   // group atoms do not close the formula
 MW          247.366;      // g/mol [origin=calculated method=formula-sum]
-Tc          739.75;      // K   [origin=predictive method=joback]
-Pc          19.321;      // bar [origin=predictive method=joback]
-omega       0.7925;      // -   [origin=predictive method=lee-kesler]
-Tb          563.73;      // K   [origin=predictive method=joback]
-HvapTb      54910.0;      // J/mol [origin=predictive method=joback]
+// no Joback value: the groups below do not cover the whole molecule
 
-vaporPressure
-{
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
-}
 groups
 {
-    unifac ( { group CH3; count 3; } { group CH2; count 3; } { group CH2O; count 3; } { group Si; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
-    // UNRESOLVED unifac subgroup(s) not yet in data/standards/unifac/groups.dat: ?109:1
+    unifac ( { group CH3; count 3; } { group CH2; count 3; } { group CH2O; count 3; } { group Si; count 1; } { group NCO; count 1; } );   // NCO is a group of the UNIFAC2 table only
     joback ( { group CH3; count 3; } { group CH2; count 6; } { group dCd; count 1; } { group O; count 3; } { group dO_oth; count 1; } { group Nd; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "triethoxy(3-isocyanatopropyl)silane" "(3-isocyanatopropyl)triethoxysilane" "silane, triethoxy(3-isocyanatopropyl)-" "isocyanatopropyltriethoxysilane" "3-(triethoxysilyl)propyl isocyanate" "isocyanic acid, 3-(triethoxysilyl)propylester" "icptes" "silane, triethoxy(isocyanatopropyl)-" "n139" "isocyanic acid 3-(triethoxysilyl)propyl ester" "isocyanic acid, 3-(triethoxysilyl)propyl ester" "isocyanic acid, 3-(triethoxysilyl)propyl ester (8ci)" );

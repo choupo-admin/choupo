@@ -1,0 +1,44 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,3,6-Trihydroxynaphthalene  (C10H8O3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        136Trihydroxynaphthalene;
+formula     C10H8O3;
+reviewStatus interim;
+InChIKey    YZEMVBNZFGKQIE-UHFFFAOYSA-N;
+MW          176.171;      // g/mol [origin=calculated method=formula-sum]
+Tc          958.39;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          74.961;      // bar [origin=predictive method=joback]
+omega       1.1717;      // -   [origin=derived method=lee-kesler]
+Tb          697.71;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      74767.4;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.345428  2347.5296  -156.77);
+    Trange        (380.0  717.7);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1982.0493 -2.1351402 0.00078311579);
+    Trange        (380.0  697.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.647335  0.00074209  0);
+    Trange        (380.0  697.7);
+}
+surfaceTension   // network, screening only
+{
+    A     0.08294193;
+    B     0;
+    Tc    1073.40;
+    n     1.27829;
+    Tmin  380.0;
+    Tmax  697.7;
+}

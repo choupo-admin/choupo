@@ -1,0 +1,63 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: quinazoline, 5-fluoro-  (C8H5FN2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        quinazoline5Fluoro;
+formula     C8H5FN2;
+reviewStatus interim;
+InChIKey    LUBKAFBSMFSKFD-UHFFFAOYSA-N;
+MW          148.140;      // g/mol [origin=calculated method=formula-sum]
+Tc          769.03;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          46.403;      // bar [origin=predictive method=joback]
+omega       0.5005;      // -   [origin=derived method=lee-kesler]
+Tb          522.58;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      50930.8;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.4032882  1985.2023  -71.1511);
+    Trange        (200.0  542.6);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1648.7102 -1.4802549 0.00051683169);
+    Trange        (200.0  522.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.9750579  0.00136223  0);
+    Trange        (200.0  522.6);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -12.369106;
+        B     2110.0376;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  522.6;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.072802987;
+    B     0;
+    Tc    803.97;
+    n     1.1486;
+    Tmin  200.0;
+    Tmax  522.6;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-43.620363 0.75960789 -0.00062490062 2.0181525e-07);
+    Trange        (298.15  1000);
+}

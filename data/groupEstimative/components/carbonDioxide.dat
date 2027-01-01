@@ -1,0 +1,40 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: carbon dioxide  (CO2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        carbonDioxide;
+formula     CO2;
+reviewStatus interim;
+InChIKey    CURLTUGMZLYLDI-UHFFFAOYSA-N;
+MW          44.009;      // g/mol [origin=calculated method=formula-sum]
+Tc          304.50;      // K   [origin=measured doi=10.1021/je034127q,10.1021/je049546h,10.1021/je0500882,10.1021/je301209u,10.1021/je700132w]
+Pc          73.799;      // bar [origin=measured doi=10.1021/je034127q,10.1021/je049546h,10.1021/je0500882,10.1021/je301209u]
+omega       0.2894;      // -   [origin=derived method=lee-kesler]
+Tb          189.26;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      18396.9;      // J/mol [origin=derived method=Clapeyron]
+Tm          216.56;      // K   [origin=measured doi=10.1007/s10765-008-0511-0,10.1016/j.fluid.2013.06.019,10.1021/je0603067,10.1021/je700384e]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.6504526  804.16674  -16.125);
+    Trange        (200.0  230.0);
+}
+liquidDensity
+{
+    model         polynomial;   // measured-fit
+    // sources: doi:10.1021/je0497496
+    coefficients  (-2174.1763 30.558975 -0.070643865);
+    Trange        (200.0  230.0);
+}
+surfaceTension   // network, screening only
+{
+    A     0.040052107;
+    B     0;
+    Tc    304.50;
+    n     1.21371;
+    Tmin  200.0;
+    Tmax  230.0;
+}

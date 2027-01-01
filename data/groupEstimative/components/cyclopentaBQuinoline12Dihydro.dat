@@ -1,0 +1,57 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: cyclopenta[b]quinoline, 1,2-dihydro-  (C12H11N)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        cyclopentaBQuinoline12Dihydro;
+formula     C12H11N;
+reviewStatus interim;
+InChIKey    GEBRPJJJIRIALP-UHFFFAOYSA-N;
+MW          169.227;      // g/mol [origin=calculated method=formula-sum]
+Tc          826.38;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          36.290;      // bar [origin=predictive method=joback]
+omega       0.5326;      // -   [origin=derived method=lee-kesler]
+Tb          576.17;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      54927.2;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.2980821  2131.8706  -79.5067);
+    Trange        (200.0  596.2);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1418.5003 -1.1580212 0.00036923398);
+    Trange        (200.0  576.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.1438125  0.00137531  0);
+    Trange        (200.0  576.2);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -12.213927;
+        B     2103.2461;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  576.2;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.066149924;
+    B     0;
+    Tc    886.42;
+    n     1.23144;
+    Tmin  200.0;
+    Tmax  576.2;
+}

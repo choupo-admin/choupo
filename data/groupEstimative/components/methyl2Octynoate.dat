@@ -1,40 +1,88 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: methyl 2-octynoate  (C9H14O2, CAS 111-12-6)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: methyl 2-octynoate  (C9H14O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        methyl2Octynoate;
 formula     C9H14O2;
+reviewStatus interim;
 CAS         111-12-6;
 InChIKey    FRLZQXRXIKQFNS-UHFFFAOYSA-N;
 MW          154.209;      // g/mol [origin=calculated method=formula-sum]
-Tc          665.70;      // K   [origin=predictive method=joback]
-Pc          27.212;      // bar [origin=predictive method=joback]
-omega       0.5045;      // -   [origin=predictive method=lee-kesler]
-Tb          472.74;      // K   [origin=predictive method=joback]
-HvapTb      45187.0;      // J/mol [origin=predictive method=joback]
+Tb          481.30;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      50703.6;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.4733182  1745.7791  -90.5345);
+    Trange        (200.0  501.3);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1263.0511 -1.1888688 0.00043628736);
+    Trange        (200.0  481.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.2605033  0.00146106  0);
+    Trange        (200.0  481.3);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.153585;
+        B     1814.1539;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  481.3;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.4383762;
+        D     -0.00166759;
+        E     0;
+        Tmin  200.0;
+        Tmax  481.3;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.063266541;
+    B     0;
+    Tc    740.46;
+    n     1.45776;
+    Tmin  200.0;
+    Tmax  481.3;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (37.674 0.65424 -0.00027906 1.778e-08);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-25.008687 0.93472409 -0.00061140908 1.6050455e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -243919.0;      // J/mol ideal gas [network, indicative only]
+    s_298     552.134;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 68927.0; }
 }
 groups
 {
     unifac ( { group CH3; count 2; } { group CH2; count 4; } { group C_C; count 1; } { group COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 4; } { group CtripleC; count 1; } { group COO; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group CH2; count 4; } { group tC; count 2; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "methyl oct-2-ynoate" "folione" "methyl heptine carbonate" "2-octynoic acid, methyl ester" "methyl 2-octynate" "methyl 2-octinate" "vert de violette, artificial" "methyl hept-1-yne-1-carboxylate" "methyl pentylacetylenecarboxylate" "octynoic acid, methyl ester" "2-octynoic acid methyl ester" "methyl 1-heptyne-1-carboxylate" );
-standardThermochemistry
-{
-    dHf_298   -274070.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     529.6;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-82670.0
-}

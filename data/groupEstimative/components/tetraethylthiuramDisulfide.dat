@@ -1,0 +1,67 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Tetraethylthiuram disulfide  (C10H20N2S4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        tetraethylthiuramDisulfide;
+formula     C10H20N2S4;
+reviewStatus interim;
+InChIKey    AUZONCFQVSMFAP-UHFFFAOYSA-N;
+MW          296.524;      // g/mol [origin=calculated method=formula-sum]
+Tb          700.62;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      70911.6;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.2413237  2377.5358  -139.297);
+    Trange        (350.0  720.6);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1532.4168 -1.413913 0.00046472511);
+    Trange        (350.0  700.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.8127169  0.0012996  0);
+    Trange        (350.0  700.6);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -15.462914;
+        B     3570.6226;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  350.0;
+        Tmax  700.6;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.6753786;
+        D     -0.00079727;
+        E     0;
+        Tmin  350.0;
+        Tmax  700.6;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.062377066;
+    B     0;
+    Tc    1077.87;
+    n     1.94228;
+    Tmin  350.0;
+    Tmax  700.6;
+}

@@ -1,0 +1,71 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3-chlorophthalic anhydride  (C8H3ClO3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        3ChlorophthalicAnhydride;
+formula     C8H3ClO3;
+reviewStatus interim;
+InChIKey    UERPUZBSSSAZJE-UHFFFAOYSA-N;
+MW          182.559;      // g/mol [origin=calculated method=formula-sum]
+Tc          807.36;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          40.621;      // bar [origin=predictive method=joback]
+omega       0.6809;      // -   [origin=derived method=lee-kesler]
+Tb          572.60;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      55888.2;      // J/mol [origin=derived method=Clapeyron]
+Tm          398.32;      // K   [origin=measured doi=10.1021/acs.jced.5b00526,10.1021/je9008206]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.3576469  2127.108  -83.8221);
+    Trange        (398.3  592.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.0635111  0.0013148  0);
+    Trange        (398.3  572.6);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -11.275789;
+        B     1867.0652;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  398.3;
+        Tmax  572.6;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.842628;
+        D     -0.0003857;
+        E     0;
+        Tmin  398.3;
+        Tmax  572.6;
+    }
+}
+surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
+{
+    A     0.063318757;
+    B     0;
+    Tc    880.92;
+    n     0.922066;
+    Tmin  398.3;
+    Tmax  572.6;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-3.3132191 0.61798836 -0.00051751239 1.684466e-07);
+    Trange        (298.15  1000);
+}

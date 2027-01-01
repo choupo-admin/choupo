@@ -1,0 +1,44 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: N-(Aminocarbonyl)-2-bromo-3-methylbutanamide  (C6H11BrN2O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        nAminocarbonyl2Bromo3Methylbutanamide;
+formula     C6H11BrN2O2;
+reviewStatus interim;
+InChIKey    CMCCHHWTTBEZNM-UHFFFAOYSA-N;
+MW          223.070;      // g/mol [origin=calculated method=formula-sum]
+Tc          848.50;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          43.684;      // bar [origin=predictive method=joback]
+omega       1.0188;      // -   [origin=derived method=lee-kesler]
+Tb          627.30;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      72062.7;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.7281279  2331.3924  -133.611);
+    Trange        (200.0  647.3);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1985.2835 -1.9416949 0.00070419986);
+    Trange        (200.0  627.3);
+}
+surfaceTension   // network, screening only
+{
+    A     0.077347551;
+    B     0;
+    Tc    965.07;
+    n     1.36245;
+    Tmin  200.0;
+    Tmax  627.3;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (14.047849 0.66181508 -0.0003741733 6.8312702e-08);
+    Trange        (298.15  1000);
+}

@@ -30,11 +30,13 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH2; count 6; } { group CH; count 2; } { group C; count 2; } { group Br; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group Br; count 2; } { group c-CH2; count 6; } { group c-CH; count 2; } { group c-C; count 2; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2_ring; count 6; } { group CH_ring; count 2; } { group C_ring; count 2; } { group Br; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1,3-bis(bromanyl)adamantane" "1,3-dibromo adamantane" "1,3-dibromotricyclo[3.3.1.1(3,7)]decane" "adamantane,3-dibromo-" "ambap876-53-9" "tricyclo[3.3.1.13, 1,3-dibromo-" "k566" "tricyclo[3.3.1.13,7]decane,1,3-dibromo-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   25310.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     493.44;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=213420.0
 }

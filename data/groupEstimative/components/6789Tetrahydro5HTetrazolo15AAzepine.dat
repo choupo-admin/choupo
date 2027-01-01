@@ -1,0 +1,57 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 6,7,8,9-Tetrahydro-5H-tetrazolo[1,5-a]azepine  (C6H10N4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        6789Tetrahydro5HTetrazolo15AAzepine;
+formula     C6H10N4;
+reviewStatus interim;
+InChIKey    CWRVKFFCRWGWCS-UHFFFAOYSA-N;
+MW          138.174;      // g/mol [origin=calculated method=formula-sum]
+Tc          863.23;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          56.110;      // bar [origin=predictive method=joback]
+omega       0.5441;      // -   [origin=derived method=lee-kesler]
+Tb          583.18;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      52429.2;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.1263656  2108.7007  -71.4415);
+    Trange        (340.0  603.2);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1420.7628 -1.2433178 0.00040464522);
+    Trange        (340.0  583.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.0272979  0.00156338  0);
+    Trange        (340.0  583.2);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.348198;
+        B     2574.4614;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  340.0;
+        Tmax  583.2;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.064187939;
+    B     0;
+    Tc    897.20;
+    n     1.26772;
+    Tmin  340.0;
+    Tmax  583.2;
+}

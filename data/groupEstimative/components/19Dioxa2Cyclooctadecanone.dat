@@ -1,0 +1,57 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,9-dioxa-2-cyclooctadecanone  (C16H30O3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        19Dioxa2Cyclooctadecanone;
+formula     C16H30O3;
+reviewStatus interim;
+InChIKey    JLZLNIYLBCGCBV-UHFFFAOYSA-N;
+MW          270.413;      // g/mol [origin=calculated method=formula-sum]
+Tc          841.61;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          19.407;      // bar [origin=predictive method=joback]
+omega       0.5933;      // -   [origin=derived method=lee-kesler]
+Tb          623.97;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      57055.6;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (3.9149193  1996.4265  -113.27);
+    Trange        (200.0  644.0);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1219.3929 -0.76537797 0.0001947354);
+    Trange        (200.0  624.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.7943225  0.00156498  0);
+    Trange        (200.0  624.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -14.042858;
+        B     3441.8389;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  624.0;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.062379199;
+    B     0;
+    Tc    959.95;
+    n     1.25198;
+    Tmin  200.0;
+    Tmax  624.0;
+}

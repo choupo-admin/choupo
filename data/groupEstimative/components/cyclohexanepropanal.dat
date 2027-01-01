@@ -30,11 +30,13 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH2; count 7; } { group CH; count 1; } { group CHO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 2; } { group CHO; count 1; } { group c-CH2; count 5; } { group c-CH; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2; count 2; } { group CH2_ring; count 5; } { group CH_ring; count 1; } { group OdCH_al; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "3-cyclohexylpropanal" "cyclohexanepropionaldehyde" "3-cyclohexylpropionaldehyde" "3-cyclohexyl-propionaldehyde" "3-(cyclohexyl)propionaldehyde" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -260350.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     494.72;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-50170.0
 }

@@ -1,0 +1,77 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: trimethylsuccinic anhydride  (C7H10O3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        trimethylsuccinicAnhydride;
+formula     C7H10O3;
+reviewStatus interim;
+InChIKey    KVUMRRVTCYRBGG-UHFFFAOYSA-N;
+MW          142.154;      // g/mol [origin=calculated method=formula-sum]
+Tc          739.99;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          34.279;      // bar [origin=predictive method=joback]
+omega       0.5004;      // -   [origin=derived method=lee-kesler]
+Tb          515.17;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      53013.3;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.7388962  2147.2153  -61.5204);
+    Trange        (200.0  535.2);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1391.8811 -0.98188917 0.00028208855);
+    Trange        (200.0  515.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.0359371  0.00151588  0);
+    Trange        (200.0  515.2);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -11.76148;
+        B     1834.9556;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  515.2;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.6063056;
+        D     -0.00084452;
+        E     0;
+        Tmin  200.0;
+        Tmax  515.2;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.058740686;
+    B     0;
+    Tc    792.57;
+    n     0.900126;
+    Tmin  200.0;
+    Tmax  515.2;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -617386.5;      // J/mol ideal gas [network, indicative only]
+    s_298     423.032;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 60011.0; }
+}

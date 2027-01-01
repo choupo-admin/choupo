@@ -30,11 +30,13 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 1; } { group CH2; count 5; } { group CH; count 1; } { group CCl2; count 1; } { group COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 4; } { group CCl2; count 1; } { group COO; count 1; } { group c-CH2; count 1; } { group c-CH; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2; count 4; } { group CH2_ring; count 1; } { group CH_ring; count 1; } { group C_ring; count 1; } { group Cl; count 2; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "3,3-bis(chloranyl)-5-pentyl-oxolan-2-one" "2(3h)-furanone, 3,3-dichlorodihydro-5-pentyl-" "2,2-dichloro-gamma-nonalactone" "3,3-dichloro-5-pentyloxolan-2-one" "3,3-dichlorodihydro-5-pentylfuran-2(3h)-one" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -510150.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     561.6;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-261780.0
 }

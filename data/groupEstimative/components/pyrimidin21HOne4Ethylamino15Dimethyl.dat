@@ -1,0 +1,49 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyrimidin-2(1H)-one, 4-ethylamino-1,5-dimethyl-  (C8H13N3O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        pyrimidin21HOne4Ethylamino15Dimethyl;
+formula     C8H13N3O;
+reviewStatus interim;
+InChIKey    UKDLMYNFIRTYRF-UHFFFAOYSA-N;
+MW          167.212;      // g/mol [origin=calculated method=formula-sum]
+Tc          993.51;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          34.765;      // bar [origin=predictive method=joback]
+omega       0.7944;      // -   [origin=derived method=lee-kesler]
+Tb          724.87;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      66580.1;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.9166395  2310.8894  -133.985);
+    Trange        (200.0  744.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.3586478  0.00140352  0);
+    Trange        (200.0  724.9);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -16.538918;
+        B     4086.3955;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  724.9;
+    }
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -50626.0;      // J/mol ideal gas [network, indicative only]
+    s_298     491.373;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 77834.0; }
+}

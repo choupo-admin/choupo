@@ -1,0 +1,83 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-(1,2-dimethylpropyl)-5,6-dimethylheptenal  (C14H26O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        212Dimethylpropyl56Dimethylheptenal;
+formula     C14H26O;
+reviewStatus interim;
+InChIKey    XSNDAQSPRFJMEY-UHFFFAOYSA-N;
+MW          210.361;      // g/mol [origin=calculated method=formula-sum]
+Tc          696.79;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          17.376;      // bar [origin=predictive method=joback]
+omega       0.6445;      // -   [origin=derived method=lee-kesler]
+Tb          525.28;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      52995.2;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.4171935  1939.8353  -85.5565);
+    Trange        (200.0  545.3);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1100.4695 -0.86987908 0.0002737789);
+    Trange        (200.0  525.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.6481518  0.00131205  0);
+    Trange        (200.0  525.3);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -12.464361;
+        B     2065.8777;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  525.3;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.7423508;
+        D     -0.00105846;
+        E     0;
+        Tmin  200.0;
+        Tmax  525.3;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.045397607;
+    B     0;
+    Tc    808.12;
+    n     1.15218;
+    Tmin  200.0;
+    Tmax  525.3;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-57.561943 1.5667512 -0.00099376171 2.5464337e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -325499.5;      // J/mol ideal gas [network, indicative only]
+    s_298     682.396;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 68971.0; }
+}

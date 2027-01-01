@@ -1,0 +1,57 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Diphenyl maleate  (C16H12O4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        diphenylMaleate;
+formula     C16H12O4;
+reviewStatus interim;
+InChIKey    WTIFDVLCDRBEJK-QXMHVHEDSA-N;
+MW          268.268;      // g/mol [origin=calculated method=formula-sum]
+Tc          848.55;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          24.267;      // bar [origin=predictive method=joback]
+omega       0.8498;      // -   [origin=derived method=lee-kesler]
+Tb          640.11;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      65389.4;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.3411498  2254.8131  -120.016);
+    Trange        (350.0  660.1);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1557.3722 -1.3000837 0.00040148849);
+    Trange        (350.0  640.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.696406  0.00136711  0);
+    Trange        (350.0  640.1);
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -2.0407964;
+        D     0.00044682;
+        E     0;
+        Tmin  350.0;
+        Tmax  640.1;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.062177702;
+    B     0;
+    Tc    984.78;
+    n     1.06876;
+    Tmin  350.0;
+    Tmax  640.1;
+}

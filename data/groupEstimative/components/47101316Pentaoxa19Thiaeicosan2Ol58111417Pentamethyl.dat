@@ -11,16 +11,8 @@ formula     C19H40O6S;
 CAS         72187-30-5;
 InChIKey    CDCOZVHLCQGWRP-UHFFFAOYSA-N;
 MW          396.583;      // g/mol [origin=calculated method=formula-sum]
-Tc          1107.66;      // K   [origin=predictive method=joback]
-Pc          11.337;      // bar [origin=predictive method=joback]
-omega       1.0825;      // -   [origin=predictive method=lee-kesler]
-Tb          904.74;      // K   [origin=predictive method=joback]
-HvapTb      91106.0;      // J/mol [origin=predictive method=joback]
+// Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
 
-vaporPressure
-{
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
-}
 idealGasHeatCapacity
 {
     model         polynomial;   // J/(mol K), T in K [est: joback_gc]
@@ -30,11 +22,13 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 6; } { group CH2; count 1; } { group CH; count 5; } { group CH2O; count 4; } { group C2H4O2; count 1; } { group CH3S; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 6; } { group CH2; count 1; } { group CH; count 6; } { group CH2O; count 5; } { group OH_s; count 1; } { group CH3S; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 7; } { group CH2; count 6; } { group CH; count 6; } { group OH; count 1; } { group O; count 5; } { group S; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1-[1-[1-[1-[1-(1-methylsulfanylpropan-2-yloxy)propan-2-yloxy]propan-2-yloxy]propan-2-yloxy]propan-2-yloxy]propan-2-ol" "5,8,11,14,17-pentaoxa-2-thiaeicosan-19-ol, 4,7,10,13,16-pentamethyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1238630.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1007.59;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-534240.0
 }

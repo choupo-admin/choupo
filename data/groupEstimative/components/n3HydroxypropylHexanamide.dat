@@ -14,7 +14,7 @@ MW          173.256;      // g/mol [origin=calculated method=formula-sum]
 Tc          772.48;      // K   [origin=predictive method=joback]
 Pc          27.297;      // bar [origin=predictive method=joback]
 omega       1.2315;      // -   [origin=predictive method=lee-kesler]
-Tb          601.74;      // K   [origin=predictive method=joback]
+Tb          601.74;      // K   [origin=predictive method=joback]  indicative only: Joback runs 40-60 K high here
 HvapTb      65489.0;      // J/mol [origin=predictive method=joback]
 
 vaporPressure
@@ -30,11 +30,13 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 1; } { group CH2; count 6; } { group OH; count 1; } { group CONHCH2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 6; } { group OH_p; count 1; } { group CONHCH2; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2; count 7; } { group OH; count 1; } { group CdO; count 1; } { group NH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "n-(3-oxidanylpropyl)hexanamide" "amides, c6-16, n-(hydroxypropyl)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -440430.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     624.82;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-151450.0
 }

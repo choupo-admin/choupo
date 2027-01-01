@@ -1,0 +1,45 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-(2-(2-((2-ethylhexoxy(methoxy)phosphoryl)oxy)propoxy)propoxy)propyl 2-ethylhexyl methyl phosphate  (C27H58O10P2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        2222EthylhexoxyMethoxyPhosphorylOxyPropoxyPropoxyPropyl2Ethy;
+formula     C27H58O10P2;
+reviewStatus interim;
+InChIKey    WSLSXKARRIRWML-UHFFFAOYSA-N;
+MW          604.699;      // g/mol [origin=calculated method=formula-sum]
+Tb          695.74;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      42727.4;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (2.835321  1736.5363  -82.0331);
+    Trange        (200.0  715.7);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1384.6221 -1.3248332 0.0004636202);
+    Trange        (200.0  695.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  6.7011217  0.00099994  0);
+    Trange        (200.0  695.7);
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.8999762;
+        D     -0.00023184;
+        E     0;
+        Tmin  200.0;
+        Tmax  695.7;
+    }
+}

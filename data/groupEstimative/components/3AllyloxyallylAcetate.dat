@@ -30,11 +30,13 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH2; count 1; } { group CH2=CH; count 1; } { group CH=CH; count 1; } { group CH3COO; count 1; } { group CH2O; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 1; } { group CH2=CH; count 1; } { group CH=CH; count 1; } { group CH3COO; count 1; } { group CH2O; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2; count 2; } { group dCH2; count 1; } { group dCH; count 3; } { group O; count 1; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "[(e)-3-prop-2-enoxyprop-2-enyl] ethanoate" "3-allyloxyallylester kyseliny octove" "[(e)-3-prop-2-enoxyprop-2-enyl] acetate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -415300.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     518.99;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-230830.0
 }

@@ -1,25 +1,73 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 1,2,3-triethylbenzene  (C12H18, CAS 42205-08-3)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 1,2,3-Triethylbenzene  (C12H18)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        123Triethylbenzene;
 formula     C12H18;
+reviewStatus interim;
 CAS         42205-08-3;
 InChIKey    VIDOPANCAUPXNH-UHFFFAOYSA-N;
 MW          162.276;      // g/mol [origin=calculated method=formula-sum]
-Tc          712.46;      // K   [origin=predictive method=joback]
+Tc          680.47;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          23.360;      // bar [origin=predictive method=joback]
-omega       0.4856;      // -   [origin=predictive method=lee-kesler]
-Tb          510.80;      // K   [origin=predictive method=joback]
-HvapTb      45906.0;      // J/mol [origin=predictive method=joback]
+omega       0.4856;      // -   [origin=derived method=lee-kesler]
+Tb          487.86;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      48066.6;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.4079686  1837.1785  -70.5358);
+    Trange        (250.0  507.9);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1144.0066 -1.0092823 0.00034634177);
+    Trange        (250.0  487.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.2831253  0.00155065  0);
+    Trange        (250.0  487.9);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.716413;
+        B     1619.4468;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  250.0;
+        Tmax  487.9;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.6698108;
+        D     -0.00116961;
+        E     0;
+        Tmin  250.0;
+        Tmax  487.9;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.051328182;
+    B     0;
+    Tc    750.56;
+    n     1.16151;
+    Tmin  250.0;
+    Tmax  487.9;
 }
 idealGasHeatCapacity
 {
@@ -27,14 +75,16 @@ idealGasHeatCapacity
     coefficients  (-13.327 0.94596 -0.00052612 1.073e-07);
     Trange        (200 1000);
 }
-groups
-{
-    unifac ( { group CH3; count 3; } { group ACH; count 3; } { group ACCH2; count 3; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
-    joback ( { group CH3; count 3; } { group CH2; count 3; } { group dCH_ring; count 3; } { group dC_ring; count 3; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
-}
-aliases     ( "benzene, 1,2,3-triethyl" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -77420.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     504.67;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=143310.0
 }
+groups
+{
+    unifac ( { group CH3; count 3; } { group ACH; count 3; } { group ACCH2; count 3; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 3; } { group ACH; count 3; } { group ACCH2; count 3; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 3; } { group CH2; count 3; } { group dCH_ring; count 3; } { group dC_ring; count 3; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "benzene, 1,2,3-triethyl" );

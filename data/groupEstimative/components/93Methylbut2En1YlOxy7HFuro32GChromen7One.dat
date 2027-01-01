@@ -1,0 +1,57 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 9-((3-methylbut-2-en-1-yl)oxy)-7H-furo[3,2-g]chromen-7-one  (C16H14O4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        93Methylbut2En1YlOxy7HFuro32GChromen7One;
+formula     C16H14O4;
+reviewStatus interim;
+InChIKey    OLOOJGVNMBJLLR-UHFFFAOYSA-N;
+MW          270.284;      // g/mol [origin=calculated method=formula-sum]
+Tc          930.81;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          23.248;      // bar [origin=predictive method=joback]
+omega       0.9647;      // -   [origin=derived method=lee-kesler]
+Tb          713.76;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      71993.0;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.2186336  2404.4973  -143.011);
+    Trange        (380.0  733.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.8053926  0.00112937  0);
+    Trange        (380.0  713.8);
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.930507;
+        D     0.00020025;
+        E     0;
+        Tmin  380.0;
+        Tmax  713.8;
+    }
+}
+surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
+{
+    A     0.062298367;
+    B     0;
+    Tc    1098.09;
+    n     1.52975;
+    Tmin  380.0;
+    Tmax  713.8;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-48.897671 1.4845782 -0.0010874575 3.1808853e-07);
+    Trange        (298.15  1000);
+}

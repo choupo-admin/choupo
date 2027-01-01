@@ -1,0 +1,83 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: butyl pentyl sulfide  (C9H20S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        butylPentylSulfide;
+formula     C9H20S;
+reviewStatus interim;
+InChIKey    RNEUXBDXTNIASG-UHFFFAOYSA-N;
+MW          160.319;      // g/mol [origin=calculated method=formula-sum]
+Tc          664.90;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          23.451;      // bar [origin=predictive method=joback]
+omega       0.5166;      // -   [origin=derived method=lee-kesler]
+Tb          479.15;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      45579.0;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.2716401  1754.9291  -67.7698);
+    Trange        (200.0  499.2);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1139.7768 -1.1395354 0.00043914737);
+    Trange        (200.0  479.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.3407783  0.00138665  0);
+    Trange        (200.0  479.2);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -11.473383;
+        B     1439.099;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  479.2;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.5369228;
+        D     -0.00161671;
+        E     0;
+        Tmin  200.0;
+        Tmax  479.2;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.06040012;
+    B     0;
+    Tc    737.16;
+    n     1.53873;
+    Tmin  200.0;
+    Tmax  479.2;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-28.327458 1.0409752 -0.00062776143 1.4973718e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -188836.0;      // J/mol ideal gas [network, expected within the project tolerance]
+    s_298     571.046;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 58689.0; }
+}

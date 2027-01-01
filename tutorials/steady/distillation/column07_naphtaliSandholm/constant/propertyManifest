@@ -21,8 +21,8 @@ propertyManifest
     pins
     {
         "chemistry/aceticAcid-dissolution.dat"  "d4ba48829ce261df83d2cfc7f7661e1cd42d3020e0c1b87a1de5a611c4e29f72";
-        "components/isopentane.dat"  "36377e4287254682d082d4cca4918bbc36d575e4bc7de33ca0ff59683b629706";
-        "components/nButane.dat"  "0d9e8835b7ae54290092ef37a26169e8f7186155072230cb1ee8b297e6df2231";
+        "components/isopentane.dat"  "1df443c92de4ea62ddcad6928fc351ce0d1b3a0fb7ec2815c003bc45b222c101";
+        "components/nButane.dat"  "b58c166d6392698591a8cba8b3f13483d1b11a4b8fa2d7f349ff6569ed192b45";
         "components/nPentane.dat"  "e4416f8465ee439e271ee80740cfa1f5411b17220dcd64920882851e63eb345b";
         "parameters/Henry/"  "relevant:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855";
         "parameters/solution/"  "relevant:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855";

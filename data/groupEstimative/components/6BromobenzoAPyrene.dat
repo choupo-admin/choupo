@@ -1,40 +1,54 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 6-bromobenzo(a)pyrene  (C20H11Br, CAS 21248-00-0)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 6-Bromobenzo[a]pyrene  (C20H11Br)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        6BromobenzoAPyrene;
 formula     C20H11Br;
+reviewStatus interim;
 CAS         21248-00-0;
 InChIKey    MJSYSGSEEADMTK-UHFFFAOYSA-N;
 MW          331.212;      // g/mol [origin=calculated method=formula-sum]
-Tc          1111.41;      // K   [origin=predictive method=joback]
-Pc          27.585;      // bar [origin=predictive method=joback]
-omega       0.9244;      // -   [origin=predictive method=lee-kesler]
-Tb          838.18;      // K   [origin=predictive method=joback]
-HvapTb      77397.0;      // J/mol [origin=predictive method=joback]
-
-vaporPressure
+liquidThermalConductivity
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -2.3360104;
+        D     0.00072462;
+        E     0;
+        Tmin  500.0;
+        Tmax  550.0;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.071141873;
+    B     0;
+    Tc    1153.85;
+    n     1.81294;
+    Tmin  500.0;
+    Tmax  550.0;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-107.12 1.6855 -0.00155104 5.668e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-123.20664 1.7584058 -0.0015060054 5.1890801e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   330832.5;      // J/mol ideal gas [network, indicative only]
+    s_298     487.492;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 121993.0; }
 }
 groups
 {
     unifac ( { group ACH; count 11; } { group AC; count 9; } { group Br; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 11; } { group AC; count 9; } { group Br; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group dCH_ring; count 11; } { group dC_ring; count 9; } { group Br; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "6-bromanylbenzo[a]pyrene" "benzo(a)pyrene, 6-bromo-" "6-bromobenzo[a]pyrene" );
-standardThermochemistry
-{
-    dHf_298   479670.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     416.93;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=626570.0
-}

@@ -1,0 +1,29 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Purine-8(1H)-thione  (C5H4N4S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        purine81HThione;
+formula     C5H4N4S;
+reviewStatus interim;
+InChIKey    VABISHCLVYMGAU-UHFFFAOYSA-N;
+MW          152.175;      // g/mol [origin=calculated method=formula-sum]
+Tc          1086.88;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          81.750;      // bar [origin=predictive method=joback]
+omega       0.6509;      // -   [origin=derived method=lee-kesler]
+Tb          729.50;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      54404.2;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.3704156  2120.1158  -99.394);
+    Trange        (200.0  749.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.1990183  0.00144568  0);
+    Trange        (200.0  729.5);
+}

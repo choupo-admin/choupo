@@ -14,7 +14,7 @@ MW          204.31;      // g/mol [origin=calculated method=formula-sum]
 Tc          822.07;      // K   [origin=predictive method=joback]
 Pc          23.293;      // bar [origin=predictive method=joback]
 omega       1.3606;      // -   [origin=predictive method=lee-kesler]
-Tb          653.95;      // K   [origin=predictive method=joback]
+Tb          653.95;      // K   [origin=predictive method=joback]  indicative only: Joback runs 40-60 K high here
 HvapTb      73776.0;      // J/mol [origin=predictive method=joback]
 
 vaporPressure
@@ -30,11 +30,13 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 3; } { group CH2; count 4; } { group CH; count 2; } { group C; count 1; } { group OH; count 2; } { group CH3O; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 3; } { group CH2; count 4; } { group CH; count 2; } { group C; count 1; } { group OH_p; count 1; } { group CH3O; count 1; } { group OH_s; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 4; } { group CH2; count 4; } { group CH; count 2; } { group C; count 1; } { group OH; count 2; } { group O; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "7-methoxy-3,7-dimethyl-octane-1,2-diol" "1,2-octanediol, 7-methoxy-3,7-dimethyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -726360.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     639.6;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-338940.0
 }

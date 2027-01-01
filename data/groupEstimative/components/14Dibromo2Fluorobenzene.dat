@@ -1,40 +1,91 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 1,4-dibromo-2-fluorobenzene  (C6H3Br2F, CAS 1435-52-5)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 1,4-Dibromo-2-fluoro-benzene  (C6H3Br2F)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        14Dibromo2Fluorobenzene;
 formula     C6H3Br2F;
+reviewStatus interim;
 CAS         1435-52-5;
 InChIKey    WNSNPGHNIJOOPM-UHFFFAOYSA-N;
 MW          253.896;      // g/mol [origin=calculated method=formula-sum]
-Tc          748.92;      // K   [origin=predictive method=joback]
+Tc          724.59;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          51.020;      // bar [origin=predictive method=joback]
-omega       0.5000;      // -   [origin=predictive method=lee-kesler]
-Tb          505.11;      // K   [origin=predictive method=joback]
-HvapTb      44603.0;      // J/mol [origin=predictive method=joback]
+omega       0.5000;      // -   [origin=derived method=lee-kesler]
+Tb          488.70;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      45036.7;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.2724835  1848.2924  -55.5194);
+    Trange        (310.0  508.7);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (2728.3795 -2.2472125 0.00071880094);
+    Trange        (310.0  488.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.8038513  0.00127351  0);
+    Trange        (310.0  488.7);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.010659;
+        B     1511.3295;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  310.0;
+        Tmax  488.7;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -2.0557646;
+        D     -0.00120842;
+        E     0;
+        Tmin  310.0;
+        Tmax  488.7;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.078008715;
+    B     0;
+    Tc    751.85;
+    n     1.34743;
+    Tmin  310.0;
+    Tmax  488.7;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (14.6 0.4641 -0.00035892 1.097e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-19.371574 0.6193474 -0.00058895621 2.184038e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -60221.0;      // J/mol ideal gas [network, indicative only]
+    s_298     338.706;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 53794.0; }
 }
 groups
 {
     unifac ( { group ACH; count 3; } { group AC; count 2; } { group Br; count 2; } { group ACF; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 3; } { group AC; count 2; } { group Br; count 2; } { group ACF; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group dCH_ring; count 3; } { group dC_ring; count 3; } { group F; count 1; } { group Br; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1,4-bis(bromanyl)-2-fluoranyl-benzene" "2,5-dibromofluorobenzene" "4-bromo-2-fluorobromobenzene" "2-fluoro-4-bromobromobenzene" "2,5-dibromo-fluorobenzene" "benzene, 1,4-dibromo-2-fluoro-" "2,5-dibromo-1-fluorobenzene" );
-standardThermochemistry
-{
-    dHf_298   -97030.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     404.74;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-73380.0
-}

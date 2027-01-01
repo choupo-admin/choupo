@@ -14,7 +14,7 @@ MW          258.317;      // g/mol [origin=calculated method=formula-sum]
 Tc          907.40;      // K   [origin=predictive method=joback]
 Pc          21.775;      // bar [origin=predictive method=joback]
 omega       0.8056;      // -   [origin=predictive method=lee-kesler]
-Tb          686.30;      // K   [origin=predictive method=joback]
+Tb          686.30;      // K   [origin=predictive method=joback]  indicative only: Joback runs 40-60 K high here
 HvapTb      62992.0;      // J/mol [origin=predictive method=joback]
 
 vaporPressure
@@ -30,11 +30,13 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH2; count 1; } { group ACH; count 10; } { group AC; count 2; } { group CH2O; count 3; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 1; } { group ACH; count 10; } { group AC; count 2; } { group CH2O; count 3; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2; count 4; } { group dCH_ring; count 10; } { group dC_ring; count 2; } { group O; count 3; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-(2-phenoxyethoxy)ethoxybenzene" "[2-(2-phenoxyethoxy)ethoxy]benzene" "benzene, 1,1'-(oxybis(2,1-ethanediyloxy))bis-" "benzene, 1,1'-[oxybis(2,1-ethanediyloxy)]bis-" "benzene,1'-[oxybis(2,1-ethanediyloxy)]bis-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -297170.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     600.22;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-6340.0
 }

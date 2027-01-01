@@ -1,0 +1,39 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 11.alpha.,17-dihydroxyprogesterone  (C21H30O4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        11Alpha17Dihydroxyprogesterone;
+formula     C21H30O4;
+reviewStatus interim;
+InChIKey    LCZBQMKVFQNSJR-CZUPSRJTSA-N;
+MW          346.467;      // g/mol [origin=calculated method=formula-sum]
+Tc          575.05;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          19.753;      // bar [origin=predictive method=joback]
+omega       1.4944;      // -   [origin=derived method=lee-kesler]
+Tb          466.75;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      17186.1;      // J/mol [origin=derived method=Clapeyron]
+Tm          495.81;      // K   [origin=measured doi=10.1016/j.jct.2016.10.046]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (1.8850716  857.14516  -10.6624);
+    Trange        (316.7  486.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  6.8459353  -0.00077075  0);
+    Trange        (316.7  466.7);
+}
+surfaceTension   // network, screening only
+{
+    A     0.07437289;
+    B     0;
+    Tc    718.07;
+    n     1.16329;
+    Tmin  316.7;
+    Tmax  466.7;
+}

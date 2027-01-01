@@ -1,25 +1,73 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 3-(chloromethyl)-3-ethyloxetane  (C6H11ClO, CAS 2177-22-2)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 3-ethyl-3-(chloromethyl)oxetane  (C6H11ClO)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        3Chloromethyl3Ethyloxetane;
 formula     C6H11ClO;
+reviewStatus interim;
 CAS         2177-22-2;
 InChIKey    UKLWXKWTXHHMFK-UHFFFAOYSA-N;
 MW          134.603;      // g/mol [origin=calculated method=formula-sum]
-Tc          617.78;      // K   [origin=predictive method=joback]
+Tc          646.64;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          37.180;      // bar [origin=predictive method=joback]
-omega       0.3385;      // -   [origin=predictive method=lee-kesler]
-Tb          412.51;      // K   [origin=predictive method=joback]
-HvapTb      36779.0;      // J/mol [origin=predictive method=joback]
+omega       0.3385;      // -   [origin=derived method=lee-kesler]
+Tb          431.78;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      40195.6;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.2248518  1580.7092  -57.1317);
+    Trange        (200.0  451.8);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1364.0824 -1.1100865 0.00036685975);
+    Trange        (200.0  431.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.9922618  0.00120393  0);
+    Trange        (200.0  431.8);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.481666;
+        B     1476.3889;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  431.8;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.6059202;
+        D     -0.00160519;
+        E     0;
+        Tmin  200.0;
+        Tmax  431.8;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.065460696;
+    B     0;
+    Tc    664.28;
+    n     1.21755;
+    Tmin  200.0;
+    Tmax  431.8;
 }
 idealGasHeatCapacity
 {
@@ -27,14 +75,16 @@ idealGasHeatCapacity
     coefficients  (-77.708 1.01082 -0.0010155 4.279e-07);
     Trange        (200 1000);
 }
-groups
-{
-    unifac ( { group CH3; count 1; } { group CH2; count 2; } { group C; count 1; } { group FCH2O; count 1; } { group CH2Cl; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
-    joback ( { group CH3; count 1; } { group CH2; count 2; } { group CH2_ring; count 2; } { group C_ring; count 1; } { group Cl; count 1; } { group O_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
-}
-aliases     ( "3-(chloromethyl)-3-ethyl-oxetane" "oxetane, 3-(chloromethyl)-3-ethyl-" "3-ethyl-3-(chloromethyl)-oxetane" "oxetane,3-(chloromethyl)-3-ethyl-" "3-(chloromethyl)-3-ethyloxetane;3-ethyl-3-(chloromethyl)oxacyclobutane; 3-ethyl-3-(chloromethyl)oxetane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -233030.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     371.01;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-55250.0
 }
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2; count 2; } { group C; count 1; } { group FCH2O; count 1; } { group CH2Cl; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 1; } { group c-CH2OCH2; count 1; } { group CH2Cl; count 1; } { group c-C; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH2; count 2; } { group CH2_ring; count 2; } { group C_ring; count 1; } { group Cl; count 1; } { group O_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "3-(chloromethyl)-3-ethyl-oxetane" "oxetane, 3-(chloromethyl)-3-ethyl-" "3-ethyl-3-(chloromethyl)-oxetane" "oxetane,3-(chloromethyl)-3-ethyl-" "3-(chloromethyl)-3-ethyloxetane;3-ethyl-3-(chloromethyl)oxacyclobutane; 3-ethyl-3-(chloromethyl)oxetane" );

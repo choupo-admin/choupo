@@ -1,0 +1,17 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: etidronic acid  (C2H8O7P2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        etidronicAcid;
+formula     C2H8O7P2;
+reviewStatus interim;
+InChIKey    DBVJJBKOTRCVKF-UHFFFAOYSA-N;
+MW          206.027;      // g/mol [origin=calculated method=formula-sum]
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (2622.0015 -3.8941628 0.0018815787);
+    Trange        (380.0  550.0);
+}

@@ -35,6 +35,7 @@ groups
 aliases     ( "[(4s,5s)-5-(aminomethyl)-2,2-dimethyl-1,3-dioxolan-4-yl]methanamine" "[(4s,5s)-5-(aminomethyl)-2,2-dimethyl-1,3-dioxolan-4-yl]methylamine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -349190.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     363.63;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-15640.0
 }

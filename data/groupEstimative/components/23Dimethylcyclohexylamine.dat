@@ -1,40 +1,91 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 2,3-dimethylcyclohexylamine  (C8H17N, CAS 42195-92-6)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 2,3-Dimethylcyclo-hexylamine 595 1,5-Dimethyl-1,5-cyclooctadiene 596 Dimethyl 1,1-cyclo-propanedicarboxy-late  (C8H17N)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        23Dimethylcyclohexylamine;
 formula     C8H17N;
+reviewStatus interim;
 CAS         42195-92-6;
 InChIKey    LKWOOKWVBNSLGN-UHFFFAOYSA-N;
 MW          127.231;      // g/mol [origin=calculated method=formula-sum]
-Tc          679.64;      // K   [origin=predictive method=joback]
+Tc          647.68;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          31.210;      // bar [origin=predictive method=joback]
-omega       0.3811;      // -   [origin=predictive method=lee-kesler]
-Tb          465.38;      // K   [origin=predictive method=joback]
-HvapTb      43854.0;      // J/mol [origin=predictive method=joback]
+omega       0.3811;      // -   [origin=derived method=lee-kesler]
+Tb          443.49;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      41983.4;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.1742539  1558.5284  -69.6146);
+    Trange        (200.0  463.5);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1174.6131 -1.172211 0.00045606872);
+    Trange        (200.0  443.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.9826399  0.00198471  0);
+    Trange        (200.0  443.5);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.174937;
+        B     2136.6562;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  443.5;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.6111842;
+        D     -0.00145274;
+        E     0;
+        Tmin  200.0;
+        Tmax  443.5;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.058595027;
+    B     0;
+    Tc    682.30;
+    n     1.23711;
+    Tmin  200.0;
+    Tmax  443.5;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-51.62 0.89484 -0.000425 4.82e-08);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-32.246828 0.8749267 -0.00054261965 1.3385932e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -151718.5;      // J/mol ideal gas [network, indicative only]
+    s_298     422.832;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 51344.0; }
 }
 groups
 {
     unifac ( { group CH3; count 2; } { group CH2; count 3; } { group CH; count 2; } { group CHNH2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CHNH2; count 1; } { group c-CH2; count 3; } { group c-CH; count 2; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group CH2_ring; count 3; } { group CH_ring; count 3; } { group NH2; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2,3-dimethylcyclohexan-1-amine" "cyclohexanamine, 2,3-dimethyl-" "agn-pc-00hohi" "(1s,2r,3s)-2,3-dimethylcyclohexan-1-amine" );
-standardThermochemistry
-{
-    dHf_298   -161020.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     404.0;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=91960.0
-}

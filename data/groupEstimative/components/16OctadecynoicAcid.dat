@@ -1,0 +1,80 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 16-octadecynoic acid  (C18H32O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        16OctadecynoicAcid;
+formula     C18H32O2;
+reviewStatus interim;
+InChIKey    HLBSMZODWAXZCR-UHFFFAOYSA-N;
+MW          280.452;      // g/mol [origin=calculated method=formula-sum]
+Tb          635.88;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      81185.1;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.8956865  2280.0223  -169.617);
+    Trange        (350.0  655.9);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1207.2643 -1.0589527 0.00034010977);
+    Trange        (350.0  635.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.9413261  0.00146951  0);
+    Trange        (350.0  635.9);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.166566;
+        B     2949.7659;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  350.0;
+        Tmax  635.9;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.3309024;
+        D     -0.00143038;
+        E     0;
+        Tmin  350.0;
+        Tmax  635.9;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.053376459;
+    B     0;
+    Tc    978.28;
+    n     1.53216;
+    Tmin  350.0;
+    Tmax  635.9;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-62.878026 1.9111391 -0.0012019239 3.0143191e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -472581.0;      // J/mol ideal gas [network, indicative only]
+    s_298     901.218;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 131922.0; }
+}

@@ -30,10 +30,6 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 2; } { group CH2; count 4; } { group CH; count 4; } { group C=C; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group C=C; count 1; } { group c-CH2; count 4; } { group c-CH; count 4; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group dC; count 1; } { group CH2_ring; count 4; } { group CH_ring; count 4; } { group dC_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
-}
-standardThermochemistry
-{
-    dHf_298   -26710.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     277.97;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=261610.0
 }

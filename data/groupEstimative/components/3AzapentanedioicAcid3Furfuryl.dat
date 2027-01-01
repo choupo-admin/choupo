@@ -1,0 +1,44 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3-Azapentanedioic acid, 3-furfuryl-  (C9H11NO5)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        3AzapentanedioicAcid3Furfuryl;
+formula     C9H11NO5;
+reviewStatus interim;
+InChIKey    NJOHLYZGKSJHFJ-UHFFFAOYSA-N;
+MW          213.189;      // g/mol [origin=calculated method=formula-sum]
+Tc          835.43;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          36.955;      // bar [origin=predictive method=joback]
+omega       1.3986;      // -   [origin=derived method=lee-kesler]
+Tb          648.29;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      79697.3;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.8805965  2399.2501  -156.126);
+    Trange        (200.0  668.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.5408174  0.00136667  0);
+    Trange        (200.0  648.3);
+}
+surfaceTension   // network, screening only
+{
+    A     0.083823398;
+    B     0;
+    Tc    997.37;
+    n     1.66936;
+    Tmin  200.0;
+    Tmax  648.3;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (17.634526 0.82997586 -0.00049235786 9.8271523e-08);
+    Trange        (298.15  1000);
+}

@@ -1,0 +1,83 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: benzimidazole, (2-aminoethyl)-  (C9H11N3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        benzimidazole2Aminoethyl;
+formula     C9H11N3;
+reviewStatus interim;
+InChIKey    LXZGUUDIJIOTJB-UHFFFAOYSA-N;
+MW          161.208;      // g/mol [origin=calculated method=formula-sum]
+Tc          919.10;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          42.386;      // bar [origin=predictive method=joback]
+omega       0.7155;      // -   [origin=derived method=lee-kesler]
+Tb          653.40;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      60875.0;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.0753811  2223.7794  -106.976);
+    Trange        (200.0  673.4);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1526.5884 -1.5242234 0.00055755249);
+    Trange        (200.0  653.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.3049554  0.00139194  0);
+    Trange        (200.0  653.4);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -15.56122;
+        B     3621.3281;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  653.4;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.639404;
+        D     -0.00035825;
+        E     0;
+        Tmin  200.0;
+        Tmax  653.4;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.080868825;
+    B     0;
+    Tc    1005.24;
+    n     1.67062;
+    Tmin  200.0;
+    Tmax  653.4;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-40.610279 0.94857867 -0.00065364011 1.7446159e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   196936.5;      // J/mol ideal gas [network, indicative only]
+    s_298     490.005;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 91319.0; }
+}

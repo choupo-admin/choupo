@@ -14,7 +14,7 @@ MW          210.276;      // g/mol [origin=calculated method=formula-sum]
 Tc          897.66;      // K   [origin=predictive method=joback]
 Pc          28.750;      // bar [origin=predictive method=joback]
 omega       0.5443;      // -   [origin=predictive method=lee-kesler]
-Tb          639.10;      // K   [origin=predictive method=joback]
+Tb          639.10;      // K   [origin=predictive method=joback]  indicative only: Joback runs 40-60 K high here
 HvapTb      58793.0;      // J/mol [origin=predictive method=joback]
 
 vaporPressure
@@ -35,6 +35,7 @@ groups
 aliases     ( "2-phenyl-3,4-dihydro-2h-chromene" "2-phenylchromane" "2h-1-benzopyran, 3,4-dihydro-2-phenyl-" "3,4-dihydro-2-phenyl-2h-1-benzopyran" "2-phenylchroman" "flavane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   43300.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     399.62;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=253140.0
 }

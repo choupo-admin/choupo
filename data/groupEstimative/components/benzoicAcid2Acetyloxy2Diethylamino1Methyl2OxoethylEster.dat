@@ -1,0 +1,57 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Benzoic acid, 2-(acetyloxy)-, 2-(diethylamino)-1-methyl-2-oxoethyl ester  (C16H21NO5)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        benzoicAcid2Acetyloxy2Diethylamino1Methyl2OxoethylEster;
+formula     C16H21NO5;
+reviewStatus interim;
+InChIKey    OHSFPCVLIJXOLL-UHFFFAOYSA-N;
+MW          307.346;      // g/mol [origin=calculated method=formula-sum]
+Tc          845.87;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          17.970;      // bar [origin=predictive method=joback]
+omega       1.0995;      // -   [origin=derived method=lee-kesler]
+Tb          669.42;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      75577.5;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.6399062  2437.8103  -143.369);
+    Trange        (200.0  689.4);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1485.7645 -1.277084 0.00041415206);
+    Trange        (200.0  669.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.9735695  0.00108442  0);
+    Trange        (200.0  669.4);
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.7397728;
+        D     -0.00038516;
+        E     0;
+        Tmin  200.0;
+        Tmax  669.4;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.066497599;
+    B     0;
+    Tc    1029.87;
+    n     1.7025;
+    Tmin  200.0;
+    Tmax  669.4;
+}

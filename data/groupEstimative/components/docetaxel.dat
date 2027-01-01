@@ -1,0 +1,11 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: docetaxel  (C43H53NO14)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        docetaxel;
+formula     C43H53NO14;
+reviewStatus interim;
+InChIKey    ZDZOTLJHXYCWBA-VCVYQWHSSA-N;
+MW          807.890;      // g/mol [origin=calculated method=formula-sum]

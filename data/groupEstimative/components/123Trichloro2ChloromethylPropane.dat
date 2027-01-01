@@ -29,13 +29,14 @@ idealGasHeatCapacity
 }
 groups
 {
-    unifac ( { group CH2Cl; count 3; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
-    // UNRESOLVED unifac subgroup(s) not yet in data/standards/unifac/groups.dat: ?46:1
+    unifac ( { group CH2Cl; count 3; } { group CCl; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2Cl; count 3; } { group CCl; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2; count 3; } { group C; count 1; } { group Cl; count 4; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1,2,3-tris(chloranyl)-2-(chloromethyl)propane" "propane, 1,2,3-trichloro-2-(chloromethyl)-" "propane,1,2,3-trichloro-2-(chloromethyl)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -197600.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     406.62;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-62080.0
 }

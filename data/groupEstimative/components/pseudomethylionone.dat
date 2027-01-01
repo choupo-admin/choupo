@@ -30,11 +30,13 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 4; } { group CH2; count 2; } { group CH=CH; count 1; } { group CH=C; count 2; } { group CH2CO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 4; } { group CH2; count 2; } { group CH=CH; count 1; } { group CH=C; count 2; } { group CH2CO; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 4; } { group CH2; count 3; } { group dCH; count 4; } { group dC; count 2; } { group CdO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "7,11-dimethyldodeca-4,6,10-trien-3-one" "pseudo methyl ionones" "4,6,10-dodecatrien-3-one, 7,11-dimethyl-" "2,6-dimethyldodeca-2,6,8-trien-10-one" "7,11-dimethyl-4,6,10-dodecatrien-3-one" "4,6,10-dodecatrien-3-one,7,11-dimethyl-" "7,11-dimethyl-4,6,10-dodecatrien-3-one;methylpseudoionone; pseudoionone, n-methyl-; pseudomethylionone" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -112790.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     699.97;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=161640.0
 }

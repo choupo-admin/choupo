@@ -1,0 +1,67 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: S,S-dichloro-N -[tetrafluoro-1-(trifluoromethyl)ethyl]sulfilimine  (C3Cl2F7NS)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        sSDichloroNTetrafluoro1TrifluoromethylEthylSulfilimine;
+formula     C3Cl2F7NS;
+reviewStatus interim;
+InChIKey    VCYXPVJESYKYSC-UHFFFAOYSA-N;
+MW          285.986;      // g/mol [origin=calculated method=formula-sum]
+Tb          355.10;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      31802.0;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (3.9218446  1164.1605  -57.8278);
+    Trange        (200.0  375.1);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (2787.7236 -4.3039152 0.0024382696);
+    Trange        (200.0  355.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.1450816  0.00147505  0);
+    Trange        (200.0  355.1);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -11.220312;
+        B     1236.1434;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  355.1;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.8600446;
+        D     -0.00259442;
+        E     0;
+        Tmin  200.0;
+        Tmax  355.1;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.15343716;
+    B     0;
+    Tc    546.31;
+    n     2.60724;
+    Tmin  200.0;
+    Tmax  355.1;
+}

@@ -30,11 +30,13 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 2; } { group CH2; count 8; } { group CH; count 1; } { group OH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 8; } { group CH; count 1; } { group OH_p; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group CH2; count 8; } { group CH; count 1; } { group OH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-methyldecan-1-ol" "1-decanol, 2-methyl-" "agn-pc-00g7ar" "1-decanol, 2-methyl-;2-methyldecan-1-ol;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -427880.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     625.84;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-97520.0
 }

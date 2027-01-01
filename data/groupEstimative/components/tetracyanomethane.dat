@@ -1,0 +1,29 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: tetracyanomethane  (C5N4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        tetracyanomethane;
+formula     C5N4;
+reviewStatus interim;
+InChIKey    XKGUKYPCHPHAJL-UHFFFAOYSA-N;
+MW          116.083;      // g/mol [origin=calculated method=formula-sum]
+Tc          593.42;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          31.597;      // bar [origin=predictive method=joback]
+omega       0.8473;      // -   [origin=derived method=lee-kesler]
+Tb          439.04;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      37189.0;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (3.850576  1466.9319  -57.5118);
+    Trange        (200.0  459.0);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-34.279929 0.67679393 -0.00057134577 1.6996579e-07);
+    Trange        (298.15  1000);
+}

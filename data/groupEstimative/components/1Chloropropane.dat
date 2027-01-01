@@ -1,25 +1,77 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 1-chloropropane  (C3H7Cl, CAS 540-54-5)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 1-chloropropane  (C3H7Cl)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        1Chloropropane;
 formula     C3H7Cl;
+reviewStatus interim;
 CAS         540-54-5;
 InChIKey    SNMVRZFUUCLYTO-UHFFFAOYSA-N;
 MW          78.539;      // g/mol [origin=calculated method=formula-sum]
-Tc          477.37;      // K   [origin=predictive method=joback]
+Tc          499.12;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          42.002;      // bar [origin=predictive method=joback]
-omega       0.2232;      // -   [origin=predictive method=lee-kesler]
-Tb          305.67;      // K   [origin=predictive method=joback]
-HvapTb      26657.0;      // J/mol [origin=predictive method=joback]
+omega       0.2232;      // -   [origin=derived method=lee-kesler]
+Tb          319.60;      // K   [origin=measured doi=10.1016/j.fluid.2009.01.010]
+HvapTb      29292.4;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network anchored to measurements
+    // sources: doi:10.1016/j.fluid.2009.01.010 doi:10.1016/j.tca.2011.07.023
+    coefficients  (4.095383  1116.5637  -46.5793);
+    Trange        (200.0  339.6);
+}
+liquidDensity
+{
+    model         polynomial;   // measured-fit
+    // sources: doi:10.1016/j.jct.2006.05.003 doi:10.1016/j.jct.2015.07.039 doi:10.1016/j.tca.2011.07.023 doi:10.1021/acs.jced.7b00443
+    //          doi:10.1021/je3003805
+    coefficients  (1189.9687 -0.75241943 -0.00091057773);
+    Trange        (200.0  319.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // measured-fit
+    // sources: doi:10.1021/acs.jced.7b00443 doi:10.1021/je049652j
+    coefficients  (0  0  4.5703055  0.000166442  2.8542e-06);
+    Trange        (200.0  319.6);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -10.611808;
+        B     769.62744;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  319.6;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.3744846;
+        D     -0.00247757;
+        E     0;
+        Tmin  200.0;
+        Tmax  319.6;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.091080388;
+    B     0;
+    Tc    499.12;
+    n     1.59468;
+    Tmin  200.0;
+    Tmax  319.6;
 }
 idealGasHeatCapacity
 {
@@ -27,14 +79,16 @@ idealGasHeatCapacity
     coefficients  (13.052 0.29562 -0.0001598 3.35e-08);
     Trange        (200 1000);
 }
-groups
-{
-    unifac ( { group CH3; count 1; } { group CH2; count 1; } { group CH2Cl; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
-    joback ( { group CH3; count 1; } { group CH2; count 2; } { group Cl; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
-}
-aliases     ( "1-chloranylpropane" "propyl chloride" "propane, 1-chloro-" "n-propyl chloride" "1-chloro-propane" "chloropropane" "chloromethylethane" "1-propyl chloride" "1-chloropropane;propyl chloride;n-propyl chloride;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -120990.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     306.28;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-37550.0
 }
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2; count 1; } { group CH2Cl; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 1; } { group CH2Cl; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH2; count 2; } { group Cl; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1-chloranylpropane" "propyl chloride" "propane, 1-chloro-" "n-propyl chloride" "1-chloro-propane" "chloropropane" "chloromethylethane" "1-propyl chloride" "1-chloropropane;propyl chloride;n-propyl chloride;" );

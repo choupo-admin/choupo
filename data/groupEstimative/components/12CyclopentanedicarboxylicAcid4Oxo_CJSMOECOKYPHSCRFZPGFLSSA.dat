@@ -1,0 +1,38 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,2-Cyclopentanedicarboxylic acid, 4-oxo-  (C7H8O5)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        12CyclopentanedicarboxylicAcid4Oxo_CJSMOECOKYPHSCRFZPGFLSSA;
+formula     C7H8O5;
+reviewStatus interim;
+InChIKey    CJSMOECOKYPHSC-RFZPGFLSSA-N;
+MW          172.136;      // g/mol [origin=calculated method=formula-sum]
+Tc          859.40;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          42.719;      // bar [origin=predictive method=joback]
+omega       1.1789;      // -   [origin=derived method=lee-kesler]
+Tb          647.61;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      75661.1;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.7522447  2390.8429  -143.902);
+    Trange        (200.0  667.6);
+}
+surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
+{
+    A     0.075207893;
+    B     0;
+    Tc    996.32;
+    n     1.12711;
+    Tmin  200.0;
+    Tmax  647.6;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (22.310209 0.58073435 -0.00034715842 7.0818555e-08);
+    Trange        (298.15  1000);
+}

@@ -1,0 +1,70 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-hydroxy-4-butoxybenzophenone  (C17H18O3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        2Hydroxy4Butoxybenzophenone;
+formula     C17H18O3;
+reviewStatus interim;
+InChIKey    IADJBCIKCXGXDN-UHFFFAOYSA-N;
+MW          270.328;      // g/mol [origin=calculated method=formula-sum]
+Tc          869.86;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          24.801;      // bar [origin=predictive method=joback]
+omega       1.0802;      // -   [origin=derived method=lee-kesler]
+Tb          672.11;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      67197.2;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.2876439  2359.714  -121.024);
+    Trange        (200.0  692.1);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1418.8682 -1.1006218 0.00032893299);
+    Trange        (200.0  672.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.7963038  0.00112995  0);
+    Trange        (200.0  672.1);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -14.61829;
+        B     3476.3284;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  672.1;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.9192882;
+        D     9.51e-06;
+        E     0;
+        Tmin  200.0;
+        Tmax  672.1;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.062747818;
+    B     0;
+    Tc    1034.02;
+    n     1.40645;
+    Tmin  200.0;
+    Tmax  672.1;
+}

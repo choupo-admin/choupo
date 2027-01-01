@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Benzylideneacenaphthenone  (C19H12O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        benzylideneacenaphthenone;
+formula     C19H12O;
+reviewStatus interim;
+InChIKey    XBJNICKWRVOQIS-UHFFFAOYSA-N;
+MW          256.304;      // g/mol [origin=calculated method=formula-sum]
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.6341474  0.00108543  0);
+    Trange        (390.0  550.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.109211;
+        B     3140.3555;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  390.0;
+        Tmax  550.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -2.1996704;
+        D     0.00067097;
+        E     0;
+        Tmin  390.0;
+        Tmax  550.0;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.06941469;
+    B     0;
+    Tc    1153.85;
+    n     1.62294;
+    Tmin  390.0;
+    Tmax  550.0;
+}

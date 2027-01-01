@@ -14,7 +14,7 @@ MW          194.274;      // g/mol [origin=calculated method=formula-sum]
 Tc          814.70;      // K   [origin=predictive method=joback]
 Pc          26.031;      // bar [origin=predictive method=joback]
 omega       0.9280;      // -   [origin=predictive method=lee-kesler]
-Tb          617.19;      // K   [origin=predictive method=joback]
+Tb          617.19;      // K   [origin=predictive method=joback]  indicative only: Joback runs 40-60 K high here
 HvapTb      63037.0;      // J/mol [origin=predictive method=joback]
 
 vaporPressure
@@ -30,11 +30,13 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 3; } { group C; count 1; } { group ACH; count 4; } { group AC; count 2; } { group C2H5O2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 3; } { group CH2; count 1; } { group C; count 1; } { group ACH; count 4; } { group AC; count 2; } { group OH_p; count 1; } { group CH2O; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 3; } { group CH2; count 2; } { group C; count 1; } { group dCH_ring; count 4; } { group dC_ring; count 2; } { group OH; count 1; } { group O; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-(p-tert-butylphenoxy)ethanol" "ethanol, 2-(p-tert-butylphenoxy)-" "ethanol, 2-[4-(1,1-dimethylethyl)phenoxy]-" "2-(p-tert-butylphenyloxy)ethanol" "2-(4-(1,1-dimethylethyl)phenoxyl)ethanol" "2-[4-(1,1-dimethylethyl)phenoxyl]ethanol" "ethanol, 2-(4-(1,1-dimethylethyl)phenoxy)-" "beta-(p-tert-butylphenoxy)ethanol" "ethanol,1-dimethylethyl)phenoxy]-" "2-(4-tert-butylphenoxy)ethan-1-ol" ".beta.-(p-tert-butylphenoxy)ethanol" "2-(4-(tert-butyl)-phenoxy)-ethanol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -359150.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     534.12;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-86040.0
 }

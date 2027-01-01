@@ -30,11 +30,13 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 1; } { group CH2; count 3; } { group CH=CH; count 1; } { group COOH; count 1; } { group COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 3; } { group CH=CH; count 1; } { group COOH; count 1; } { group COO; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2; count 3; } { group dCH; count 2; } { group COOH; count 1; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "4-butoxy-4-oxidanylidene-but-2-enoic acid" "2-butenedioic acid (2z)-, 1-butyl ester" "mono-butyl fumarate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -758780.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     565.45;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-557580.0
 }

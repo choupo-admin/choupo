@@ -1,0 +1,29 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,2,3-Cyclohexanetrione, trioxime, 5-methyl-  (C7H11N3O3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        123CyclohexanetrioneTrioxime5Methyl;
+formula     C7H11N3O3;
+reviewStatus interim;
+InChIKey    GXFQUICZWSNYLG-UHFFFAOYSA-N;
+MW          185.183;      // g/mol [origin=calculated method=formula-sum]
+Tc          840.09;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          31.106;      // bar [origin=predictive method=joback]
+omega       1.8164;      // -   [origin=derived method=lee-kesler]
+Tb          678.69;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      76407.9;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.5496181  2382.9388  -154.265);
+    Trange        (200.0  698.7);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1710.9891 -1.7867653 0.00067152045);
+    Trange        (200.0  678.7);
+}

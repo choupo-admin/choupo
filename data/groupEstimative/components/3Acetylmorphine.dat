@@ -11,16 +11,8 @@ formula     C19H21NO4;
 CAS         5140-28-3;
 InChIKey    GMLREHXYJDLZOU-LEPYJNQMSA-N;
 MW          327.38;      // g/mol [origin=calculated method=formula-sum]
-Tc          1104.94;      // K   [origin=predictive method=joback]
-Pc          22.104;      // bar [origin=predictive method=joback]
-omega       1.3795;      // -   [origin=predictive method=lee-kesler]
-Tb          883.15;      // K   [origin=predictive method=joback]
-HvapTb      91101.0;      // J/mol [origin=predictive method=joback]
+// Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
 
-vaporPressure
-{
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
-}
 idealGasHeatCapacity
 {
     model         polynomial;   // J/(mol K), T in K [est: joback_gc]
@@ -35,6 +27,7 @@ groups
 aliases     ( "[(4r,4ar,7s,7ar,12bs)-3-methyl-7-oxidanyl-2,4,4a,7,7a,13-hexahydro-1h-4,12-methanobenzofuro[3,2-e]isoquinoline-9-yl] ethanoate" "morphine, acetyl-" "morphine, monoacetyl-" "o(3)-monoacetylmorphine" "3-monoacetylmorphine" "morphinan-3,6-alpha-diol, 7,8-didehydro-4,5-alpha-epoxy-17-methyl-, acetate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -417310.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     446.91;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=41950.0
 }

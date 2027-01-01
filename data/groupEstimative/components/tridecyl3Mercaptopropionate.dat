@@ -14,7 +14,7 @@ MW          288.49;      // g/mol [origin=calculated method=formula-sum]
 Tc          865.46;      // K   [origin=predictive method=joback]
 Pc          13.871;      // bar [origin=predictive method=joback]
 omega       0.9289;      // -   [origin=predictive method=lee-kesler]
-Tb          686.76;      // K   [origin=predictive method=joback]
+Tb          686.76;      // K   [origin=predictive method=joback]  indicative only: Joback runs 40-60 K high here
 HvapTb      65354.0;      // J/mol [origin=predictive method=joback]
 
 vaporPressure
@@ -30,11 +30,13 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 1; } { group CH2; count 12; } { group CH2COO; count 1; } { group CH2SH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 12; } { group CH2COO; count 1; } { group CH2SH; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2; count 14; } { group COO; count 1; } { group SH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "tridecyl 3-sulfanylpropanoate" "propanoic acid, 3-mercapto-, tridecyl ester" "propanoic acid, 3-mercapto, tridecyl ester" "tridecyl3-mercaptopropionate" "propanoic acid,3-mercapto-, tridecyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -652370.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     893.06;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-197140.0
 }

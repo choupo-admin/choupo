@@ -14,7 +14,7 @@ MW          214.264;      // g/mol [origin=calculated method=formula-sum]
 Tc          878.93;      // K   [origin=predictive method=joback]
 Pc          25.767;      // bar [origin=predictive method=joback]
 omega       0.7526;      // -   [origin=predictive method=lee-kesler]
-Tb          651.83;      // K   [origin=predictive method=joback]
+Tb          651.83;      // K   [origin=predictive method=joback]  indicative only: Joback runs 40-60 K high here
 HvapTb      61154.0;      // J/mol [origin=predictive method=joback]
 
 vaporPressure
@@ -30,11 +30,13 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 1; } { group ACH; count 6; } { group AC; count 4; } { group CH2CO; count 1; } { group CH3O; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group ACH; count 6; } { group AC; count 4; } { group CH2CO; count 1; } { group CH3O; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group CH2; count 1; } { group dCH_ring; count 6; } { group dC_ring; count 4; } { group O; count 1; } { group CdO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1-(6-methoxynaphthalen-2-yl)propan-1-one" "6'-methoxy-2'-propiononaphthone" "2-propionyl-6-methoxy naphthalene" "1-propanone,1-(6-methoxy-2-naphthalenyl)-" "1-(6-methoxy-naphthalen-2-yl)-propan-1-one" "brd-k40437631-001-01-6" "6 inverted exclamation marka-methoxy-2 inverted exclamation marka-propiononaphthone" "promen;6'-methoxy-2'-propionaphthone;ethyl6-methoxy-2-naphthyl ketone;2-methoxy-6-propionylnaphthalene;2-propionyl-6-methoxynaphthalene;6-methoxy-2-propionylnaphthalene;6-methoxynaphth-2-yl ethyl ketone;2'-propionaphthone,6'-methoxy- (6ci,7ci);1-(6-methoxy-2-naphthalenyl)-1-propanone;1-(6-methoxy-2-naphthyl)-1-propanone;1-(6-methoxynaphthalen-2-yl)propan-1-one;1-propanone, 1-(6-methoxy-2-naphthalenyl)-;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -172430.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     511.65;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=32880.0
 }

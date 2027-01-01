@@ -30,11 +30,13 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 1; } { group ACH; count 3; } { group AC; count 1; } { group CH2O; count 1; } { group ACCl; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group ACH; count 3; } { group AC; count 1; } { group CH2O; count 1; } { group ACCl; count 2; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2; count 1; } { group dCH_ring; count 3; } { group dC_ring; count 3; } { group Cl; count 2; } { group O; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2,4-bis(chloranyl)-1-ethoxy-benzene" "2,4-dichloro-1-ethoxybenzene" "phenetole,4-dichloro-" "benzene,4-dichloro-1-ethoxy-" "ethyl 2,4-dichlorophenyl ether" "benzene, 2,4-dichloro1-ethoxy" "benzene,2,4-dichloro-1-ethoxy-" "benzene, 2,4-dichloro-1-ethoxy-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -158560.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     426.97;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-19230.0
 }

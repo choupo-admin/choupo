@@ -1,0 +1,26 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,8-dihydroxyanthraquinone  (C14H8O4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        18Dihydroxyanthraquinone;
+formula     C14H8O4;
+reviewStatus interim;
+InChIKey    QBPFLULOKWLNNW-UHFFFAOYSA-N;
+MW          240.214;      // g/mol [origin=calculated method=formula-sum]
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.6264385  0.00106752  0);
+    Trange        (470.0  550.0);
+}
+surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
+{
+    A     0.082520072;
+    B     0;
+    Tc    1153.85;
+    n     1.85465;
+    Tmin  470.0;
+    Tmax  550.0;
+}

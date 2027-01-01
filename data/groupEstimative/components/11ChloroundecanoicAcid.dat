@@ -14,7 +14,7 @@ MW          220.737;      // g/mol [origin=calculated method=formula-sum]
 Tc          818.10;      // K   [origin=predictive method=joback]
 Pc          20.254;      // bar [origin=predictive method=joback]
 omega       0.9750;      // -   [origin=predictive method=lee-kesler]
-Tb          634.22;      // K   [origin=predictive method=joback]
+Tb          634.22;      // K   [origin=predictive method=joback]  indicative only: Joback runs 40-60 K high here
 HvapTb      61629.0;      // J/mol [origin=predictive method=joback]
 
 vaporPressure
@@ -30,11 +30,13 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH2; count 9; } { group COOH; count 1; } { group CH2Cl; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 9; } { group COOH; count 1; } { group CH2Cl; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2; count 10; } { group Cl; count 1; } { group COOH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "11-chloranylundecanoic acid" "undecanoic acid, 11-chloro-" "11-chloroundecanoicacid" "kyselina 11-chlorundekanova" "undecanoic acid,11-chloro-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -636380.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     671.03;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-314100.0
 }

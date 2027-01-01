@@ -1,0 +1,57 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1-methyl-2-phenylindole  (C15H13N)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        1Methyl2Phenylindole;
+formula     C15H13N;
+reviewStatus interim;
+InChIKey    SFWZZSXCWQTORH-UHFFFAOYSA-N;
+MW          207.276;      // g/mol [origin=calculated method=formula-sum]
+Tc          918.75;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          29.092;      // bar [origin=predictive method=joback]
+omega       0.6104;      // -   [origin=derived method=lee-kesler]
+Tb          660.84;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      58020.6;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.8896477  2173.6867  -101.174);
+    Trange        (330.0  680.8);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1396.9025 -0.97108147 0.00025959979);
+    Trange        (330.0  660.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.3792144  0.00123253  0);
+    Trange        (330.0  660.8);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.450687;
+        B     2432.126;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  330.0;
+        Tmax  660.8;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.057040681;
+    B     0;
+    Tc    1016.67;
+    n     1.06211;
+    Tmin  330.0;
+    Tmax  660.8;
+}

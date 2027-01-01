@@ -1,0 +1,61 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: N-Butyl-1,8-naphthalimide  (C16H15NO2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        nButyl18Naphthalimide;
+formula     C16H15NO2;
+reviewStatus interim;
+InChIKey    LIHVVQORSPIPNB-UHFFFAOYSA-N;
+MW          253.301;      // g/mol [origin=calculated method=formula-sum]
+Tc          911.41;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          24.950;      // bar [origin=predictive method=joback]
+omega       0.9667;      // -   [origin=derived method=lee-kesler]
+Tb          695.56;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      70365.9;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.2803525  2405.189  -132.89);
+    Trange        (200.0  715.6);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1425.8856 -1.0883373 0.00031932622);
+    Trange        (200.0  695.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.5948234  0.00130444  0);
+    Trange        (200.0  695.6);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.352057;
+        B     2888.3533;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  695.6;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.9300524;
+        D     -8.953e-05;
+        E     0;
+        Tmin  200.0;
+        Tmax  695.6;
+    }
+}

@@ -1,0 +1,74 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: diethoxy(methyl)(p-tolyl)silane  (C12H20O2Si)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        diethoxyMethylPTolylSilane;
+formula     C12H20O2Si;
+reviewStatus interim;
+InChIKey    KCYXGTXDSAGGMT-UHFFFAOYSA-N;
+MW          224.375;      // g/mol [origin=calculated method=formula-sum]
+Tb          512.72;      // K   [origin=measured doi=10.1016/j.fluid.2012.08.009]
+HvapTb      51880.5;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network anchored to measurements
+    // sources: doi:10.1016/j.fluid.2012.08.009
+    coefficients  (4.6018472  2048.6277  -66.9257);
+    Trange        (200.0  532.7);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1275.8218 -1.2451629 0.00046600284);
+    Trange        (200.0  512.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.6159413  0.00114071  0);
+    Trange        (200.0  512.7);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.487721;
+        B     1525.047;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  512.7;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.6353772;
+        D     -0.00147479;
+        E     0;
+        Tmin  200.0;
+        Tmax  512.7;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.063653143;
+    B     0;
+    Tc    788.80;
+    n     1.74696;
+    Tmin  200.0;
+    Tmax  512.7;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (4.8585789 0.9721618 -0.00039802836 1.3223976e-08);
+    Trange        (298.15  1000);
+}

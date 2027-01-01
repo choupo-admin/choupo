@@ -1,0 +1,61 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1-(Morpholinyl)-3,5-bis(dimethylamino)-s-triazine  (C11H20N6O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        1Morpholinyl35BisDimethylaminoSTriazine;
+formula     C11H20N6O;
+reviewStatus interim;
+InChIKey    ZESWVANGKAFGLW-UHFFFAOYSA-N;
+MW          252.322;      // g/mol [origin=calculated method=formula-sum]
+Tc          998.04;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          31.847;      // bar [origin=predictive method=joback]
+omega       0.9698;      // -   [origin=derived method=lee-kesler]
+Tb          749.19;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      53735.2;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.2841626  2149.3429  -93.5871);
+    Trange        (200.0  769.2);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1513.1924 -1.4374544 0.00049322364);
+    Trange        (200.0  749.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.675245  0.00142094  0);
+    Trange        (200.0  749.2);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -15.921598;
+        B     3721.1328;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  749.2;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.6573444;
+        D     -0.00065248;
+        E     0;
+        Tmin  200.0;
+        Tmax  749.2;
+    }
+}

@@ -1,40 +1,91 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: n-hexylaniline  (C12H19N, CAS 4746-32-1)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: aniline, N-n-hexyl-  (C12H19N)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        nHexylaniline;
 formula     C12H19N;
+reviewStatus interim;
 CAS         4746-32-1;
 InChIKey    OXHJCNSXYDSOFN-UHFFFAOYSA-N;
 MW          177.291;      // g/mol [origin=calculated method=formula-sum]
-Tc          751.49;      // K   [origin=predictive method=joback]
+Tc          735.90;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          24.362;      // bar [origin=predictive method=joback]
-omega       0.6430;      // -   [origin=predictive method=lee-kesler]
-Tb          551.01;      // K   [origin=predictive method=joback]
-HvapTb      51018.0;      // J/mol [origin=predictive method=joback]
+omega       0.6430;      // -   [origin=derived method=lee-kesler]
+Tb          539.58;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      56020.5;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.4376622  1954.3621  -98.6096);
+    Trange        (200.0  559.6);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1211.5994 -1.0926315 0.00038103028);
+    Trange        (200.0  539.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.4357866  0.00140378  0);
+    Trange        (200.0  539.6);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.94986;
+        B     2286.3713;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  539.6;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.6760624;
+        D     -0.00082548;
+        E     0;
+        Tmin  200.0;
+        Tmax  539.6;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.055354565;
+    B     0;
+    Tc    830.12;
+    n     1.1425;
+    Tmin  200.0;
+    Tmax  539.6;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-43.135 1.14112 -0.0007088 1.676e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-55.931135 1.2078623 -0.00081344533 2.2294819e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -18680.0;      // J/mol ideal gas [network, expected within the project tolerance]
+    s_298     551.623;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 76443.0; }
 }
 groups
 {
     unifac ( { group CH3; count 1; } { group CH2; count 4; } { group ACH; count 5; } { group AC; count 1; } { group CH2NH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 4; } { group ACH; count 5; } { group AC; count 1; } { group CH2NH; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2; count 5; } { group dCH_ring; count 5; } { group dC_ring; count 1; } { group NH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "hexyl-phenyl-amine" );
-standardThermochemistry
-{
-    dHf_298   -1010.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     557.67;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=251960.0
-}

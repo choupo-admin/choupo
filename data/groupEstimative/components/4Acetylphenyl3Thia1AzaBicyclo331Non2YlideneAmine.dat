@@ -1,0 +1,24 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: (4-acetylphenyl)-[3-thia-1-aza-bicyclo[3.3.1]non-2-ylidene]amine  (C15H18N2OS)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        4Acetylphenyl3Thia1AzaBicyclo331Non2YlideneAmine;
+formula     C15H18N2OS;
+reviewStatus interim;
+InChIKey    OPRUPDOTLDZNGN-UHFFFAOYSA-N;
+MW          274.382;      // g/mol [origin=calculated method=formula-sum]
+Tc          988.30;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          23.293;      // bar [origin=predictive method=joback]
+omega       0.8343;      // -   [origin=derived method=lee-kesler]
+Tb          746.37;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      75080.6;      // J/mol [origin=derived method=Clapeyron]
+Tm          398.30;      // K   [origin=measured doi=10.1016/j.jct.2014.06.014]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.1686163  2461.6324  -155.044);
+    Trange        (398.3  766.4);
+}

@@ -1,40 +1,90 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: n,n-dimethyldecylamine  (C12H27N, CAS 1120-24-7)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: N,N-dimethyldecylamine  (C12H27N)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        nNDimethyldecylamine;
 formula     C12H27N;
+reviewStatus interim;
 CAS         1120-24-7;
 InChIKey    YWWNNLPSZSEZNZ-UHFFFAOYSA-N;
 MW          185.355;      // g/mol [origin=calculated method=formula-sum]
-Tc          646.48;      // K   [origin=predictive method=joback]
+Tc          669.58;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          17.773;      // bar [origin=predictive method=joback]
-omega       0.6469;      // -   [origin=predictive method=lee-kesler]
-Tb          486.60;      // K   [origin=predictive method=joback]
-HvapTb      44349.0;      // J/mol [origin=predictive method=joback]
+omega       0.6469;      // -   [origin=derived method=lee-kesler]
+Tb          503.99;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      47582.3;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.1250019  1734.1514  -83.0033);
+    Trange        (200.0  524.0);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1079.9777 -1.1161959 0.00043826578);
+    Trange        (200.0  504.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.5469942  0.00144857  0);
+    Trange        (200.0  504.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.79926;
+        B     1619.8782;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  504.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.5009896;
+        D     -0.00163672;
+        E     0;
+        Tmin  200.0;
+        Tmax  504.0;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.057267091;
+    B     0;
+    Tc    775.36;
+    n     1.59688;
+    Tmin  200.0;
+    Tmax  504.0;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-18.711 1.26776 -0.0007416 1.69e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-48.937371 1.4086534 -0.00084398864 1.9817695e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -223480.0;      // J/mol ideal-gas [origin=predictive method=joback]
+    s_298     639.51;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=160940.0
 }
 groups
 {
     unifac ( { group CH3; count 2; } { group CH2; count 9; } { group CH3N; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 9; } { group CH3N; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 3; } { group CH2; count 9; } { group N; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "n,n-dimethyldecan-1-amine" "decyldimethylamine" "dimethyl-n-decylamine" "1-decanamine, n,n-dimethyl-" "1-(dimethylamino)decane" "n,n-dimethyl-n-decylamine" "decylamine, n,n-dimethyl-" "decyl dimethyl amine" "decylamine,n-dimethyl-" "n-decyldimethylamine" "1-decanamine,n-dimethyl-" "1-decanamine,n,n-dimethyl-" );
-standardThermochemistry
-{
-    dHf_298   -223480.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     639.51;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=160940.0
-}

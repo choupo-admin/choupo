@@ -1,0 +1,41 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,3,5-Triazine, 2-amino-4,6-dimethyl-  (C5H8N4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        135Triazine2Amino46Dimethyl;
+formula     C5H8N4;
+reviewStatus interim;
+InChIKey    VQZRXBOTCNWNLM-UHFFFAOYSA-N;
+MW          124.147;      // g/mol [origin=calculated method=formula-sum]
+Tb          640.73;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      65813.8;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.4104858  2316.9882  -114.708);
+    Trange        (200.0  660.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.0386507  0.00166162  0);
+    Trange        (200.0  640.7);
+}
+surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
+{
+    A     0.081937815;
+    B     0;
+    Tc    985.73;
+    n     1.65393;
+    Tmin  200.0;
+    Tmax  640.7;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-11.597431 0.5718082 -0.0003443876 6.8315647e-08);
+    Trange        (298.15  1000);
+}

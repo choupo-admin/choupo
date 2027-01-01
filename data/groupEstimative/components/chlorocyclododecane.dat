@@ -30,11 +30,13 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH2; count 11; } { group CHCl; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CHCl; count 1; } { group c-CH2; count 11; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2_ring; count 11; } { group CH_ring; count 1; } { group Cl; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "chloranylcyclododecane" "cyclododecane, chloro-" "cyclododecyl chloride" "1-chlorocyclododecane;chlorocyclododecane;cyclododecyl chloride;monochlorocyclododecane;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -289390.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     745.89;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-9920.0
 }

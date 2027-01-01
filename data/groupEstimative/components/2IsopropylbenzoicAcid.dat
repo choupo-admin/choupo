@@ -1,0 +1,77 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-isopropylbenzoic acid  (C10H12O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        2IsopropylbenzoicAcid;
+formula     C10H12O2;
+reviewStatus interim;
+InChIKey    BANZVKGLDQDFDV-UHFFFAOYSA-N;
+MW          164.204;      // g/mol [origin=calculated method=formula-sum]
+Tc          747.08;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          32.100;      // bar [origin=predictive method=joback]
+omega       0.7413;      // -   [origin=derived method=lee-kesler]
+Tb          544.14;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      62750.5;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.8808966  2147.0327  -103.742);
+    Trange        (330.0  564.1);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1370.1978 -1.0451927 0.00030876582);
+    Trange        (330.0  544.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.1538593  0.0016673  0);
+    Trange        (330.0  544.1);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.678732;
+        B     2851.0449;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  330.0;
+        Tmax  544.1;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.7628048;
+        D     -0.00059676;
+        E     0;
+        Tmin  330.0;
+        Tmax  544.1;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.0480947;
+    B     0;
+    Tc    837.14;
+    n     0.800537;
+    Tmin  330.0;
+    Tmax  544.1;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -367309.0;      // J/mol ideal gas [network, expected within the project tolerance]
+    s_298     456.098;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 82763.0; }
+}

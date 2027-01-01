@@ -14,7 +14,7 @@ MW          158.201;      // g/mol [origin=calculated method=formula-sum]
 Tc          830.60;      // K   [origin=predictive method=joback]
 Pc          33.297;      // bar [origin=predictive method=joback]
 omega       1.5965;      // -   [origin=predictive method=lee-kesler]
-Tb          658.64;      // K   [origin=predictive method=joback]
+Tb          658.64;      // K   [origin=predictive method=joback]  indicative only: Joback runs 40-60 K high here
 HvapTb      77055.0;      // J/mol [origin=predictive method=joback]
 
 vaporPressure
@@ -30,11 +30,13 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH2; count 4; } { group OH; count 2; } { group CH2N; count 1; } { group CH2CN; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 4; } { group OH_p; count 2; } { group CH2N; count 1; } { group CH2CN; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2; count 6; } { group OH; count 2; } { group N; count 1; } { group CN; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "3-[bis(2-hydroxyethyl)amino]propanenitrile" "propanenitrile, 3-(bis(2-hydroxyethyl)amino)-" "propionitrile, 3-(bis(2-hydroxyethyl)amino)-" "3-(bis(2-hydroxyethyl)amino)propionitrile" "propanenitrile, 3-[bis(2-hydroxyethyl)amino]-" "3-[bis(2-hydroxyethyl)amino]propionitrile" "3-(bis(2-hydroxyethyl)amino)propanenitrile" "propionitrile, 3-[bis(2-hydroxyethyl)amino]-" "propanenitrile, 3-(bis(2-hydroxyethyl)amino)- (9ci)" "3-(bis(2-hydroxyethyl)amino)propanenitrile; {3-[bis(2-hydroxyethyl)amino]propionitrile}; propanenitrile, {3-[bis(2-hydroxyethyl)amino]-}; propionitrile, {3-[bis(2-hydroxyethyl)amino]-}" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -259860.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     552.62;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-21620.0
 }

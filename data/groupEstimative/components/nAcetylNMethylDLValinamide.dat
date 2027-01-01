@@ -1,0 +1,45 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: N-acetyl-N'-methyl-DL-valinamide  (C8H16N2O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        nAcetylNMethylDLValinamide;
+formula     C8H16N2O2;
+reviewStatus interim;
+InChIKey    CERMWOUCIZTOBO-UHFFFAOYSA-N;
+MW          172.228;      // g/mol [origin=calculated method=formula-sum]
+Tc          849.76;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          30.256;      // bar [origin=predictive method=joback]
+omega       0.9334;      // -   [origin=derived method=lee-kesler]
+Tb          637.39;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      56259.9;      // J/mol [origin=derived method=Clapeyron]
+Tm          496.72;      // K   [origin=measured doi=10.1016/j.jct.2013.12.016]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (3.7366505  1924.414  -121.592);
+    Trange        (496.7  657.4);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1539.6885 -1.4683272 0.00048632642);
+    Trange        (496.7  637.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.5665373  0.00094633  0);
+    Trange        (496.7  637.4);
+}
+surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
+{
+    A     0.051212856;
+    B     0;
+    Tc    980.60;
+    n     1.19471;
+    Tmin  496.7;
+    Tmax  637.4;
+}

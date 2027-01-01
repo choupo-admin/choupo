@@ -1,40 +1,91 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: ethyl 2,3-dibromopropionate  (C5H8Br2O2, CAS 3674-13-3)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: Ethyl 2,3-dibromo-propionate  (C5H8Br2O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        ethyl23Dibromopropionate;
 formula     C5H8Br2O2;
+reviewStatus interim;
 CAS         3674-13-3;
 InChIKey    OENICUBCLXKLJQ-UHFFFAOYSA-N;
 MW          259.925;      // g/mol [origin=calculated method=formula-sum]
-Tc          718.56;      // K   [origin=predictive method=joback]
+Tc          718.32;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          41.785;      // bar [origin=predictive method=joback]
-omega       0.6281;      // -   [origin=predictive method=lee-kesler]
-Tb          504.10;      // K   [origin=predictive method=joback]
-HvapTb      46613.0;      // J/mol [origin=predictive method=joback]
+omega       0.6281;      // -   [origin=derived method=lee-kesler]
+Tb          503.93;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      51320.4;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.6641746  2055.8334  -62.6198);
+    Trange        (200.0  523.9);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (2253.6065 -1.7280886 0.00053342138);
+    Trange        (200.0  503.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.1912456  0.00117601  0);
+    Trange        (200.0  503.9);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.616943;
+        B     2196.4751;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  503.9;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.9141752;
+        D     -0.00104314;
+        E     0;
+        Tmin  200.0;
+        Tmax  503.9;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.070246879;
+    B     0;
+    Tc    775.28;
+    n     1.19384;
+    Tmin  200.0;
+    Tmax  503.9;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (38.452 0.50632 -0.0002996 5.89e-08);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (23.740795 0.55863904 -0.00036538624 9.2946304e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -446269.5;      // J/mol ideal gas [network, indicative only]
+    s_298     500.071;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 63908.0; }
 }
 groups
 {
     unifac ( { group CH3; count 1; } { group CH2; count 2; } { group CH; count 1; } { group Br; count 2; } { group COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 2; } { group CH; count 1; } { group Br; count 2; } { group COO; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2; count 2; } { group CH; count 1; } { group Br; count 2; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "ethyl 2,3-bis(bromanyl)propanoate" "ethyl 2,3-dibromopropanoate" "propanoic acid, 2,3-dibromo-, ethyl ester" "ethyl alpha,beta-dibromopropionate" "propionic acid, 2,3-dibromo-, ethyl ester" "propionic acid, 2,3-dibromo-, ethyl ester (6ci,7ci,8ci)" "ethyl-2,3-dibromopropionate" "2,3-dibromopropionic acid ethyl ester" "ethyl .alpha.,.beta.-dibromopropionate" "2,3-dibromo-propionic acid ethyl ester" "propanoic acid,3-dibromo-, ethyl ester" "propionic acid,3-dibromo-, ethyl ester" );
-standardThermochemistry
-{
-    dHf_298   -416430.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     494.61;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-292950.0
-}

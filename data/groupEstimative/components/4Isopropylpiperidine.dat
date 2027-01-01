@@ -1,25 +1,80 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 4-isopropylpiperidine  (C8H17N, CAS 19678-58-1)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: piperidine, 4-isopropyl-  (C8H17N)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        4Isopropylpiperidine;
 formula     C8H17N;
+reviewStatus interim;
 CAS         19678-58-1;
 InChIKey    YBPWIUSXQXYTSR-UHFFFAOYSA-N;
 MW          127.231;      // g/mol [origin=calculated method=formula-sum]
-Tc          664.26;      // K   [origin=predictive method=joback]
+Tc          654.02;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          32.728;      // bar [origin=predictive method=joback]
-omega       0.3550;      // -   [origin=predictive method=lee-kesler]
-Tb          450.30;      // K   [origin=predictive method=joback]
-HvapTb      40201.0;      // J/mol [origin=predictive method=joback]
+omega       0.3550;      // -   [origin=derived method=lee-kesler]
+Tb          443.36;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      41666.7;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.0061819  1445.4235  -82.0461);
+    Trange        (200.0  463.4);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1161.7214 -1.1299716 0.0004306585);
+    Trange        (200.0  443.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.0170751  0.00172125  0);
+    Trange        (200.0  443.4);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -12.208107;
+        B     1767.3029;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  443.4;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.6693844;
+        D     -0.00144543;
+        E     0;
+        Tmin  200.0;
+        Tmax  443.4;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.056662978;
+    B     0;
+    Tc    682.09;
+    n     1.209;
+    Tmin  200.0;
+    Tmax  443.4;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -122692.5;      // J/mol ideal gas [network, indicative only]
+    s_298     430.191;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 49189.0; }
 }
 idealGasHeatCapacity
 {
@@ -30,11 +85,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 2; } { group CH2; count 3; } { group CH; count 2; } { group CH2NH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH; count 1; } { group CH2NH; count 1; } { group c-CH2; count 3; } { group c-CH; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group CH; count 1; } { group CH2_ring; count 4; } { group CH_ring; count 1; } { group NH_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "4-propan-2-ylpiperidine" "piperidine, 4-(1-methylethyl)-" "4-(1-methylethyl)piperidine" );
-standardThermochemistry
-{
-    dHf_298   -121600.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     421.37;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=126200.0
-}

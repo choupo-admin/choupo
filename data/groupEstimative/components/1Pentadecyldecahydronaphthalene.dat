@@ -1,0 +1,74 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1-pentadecyldecahydronaphthalene  (C25H48)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        1Pentadecyldecahydronaphthalene;
+formula     C25H48;
+reviewStatus interim;
+InChIKey    KAPWPCCFMBDURV-UHFFFAOYSA-N;
+MW          348.659;      // g/mol [origin=calculated method=formula-sum]
+Tc          886.71;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          9.233;      // bar [origin=predictive method=joback]
+omega       0.7728;      // -   [origin=derived method=lee-kesler]
+Tb          715.90;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      66736.8;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.8102899  2128.1176  -156.537);
+    Trange        (200.0  735.9);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1104.416 -0.88463701 0.00026833264);
+    Trange        (200.0  715.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  6.2247861  0.00110305  0);
+    Trange        (200.0  715.9);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -14.203763;
+        B     3134.9058;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  715.9;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.6820198;
+        D     -0.00078371;
+        E     0;
+        Tmin  200.0;
+        Tmax  715.9;
+    }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-108.08481 2.591966 -0.001633638 4.1676691e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -481113.0;      // J/mol ideal gas [network, indicative only]
+    s_298     981.952;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 119027.0; }
+}

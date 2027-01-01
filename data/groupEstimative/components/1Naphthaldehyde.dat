@@ -1,45 +1,85 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 1-naphthaldehyde  (C11H8O, CAS 66-77-3)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
-  WARNING: Joback fragmentation INCOMPLETE -- group atoms do not close the
-  formula C11H8O (delta C+1H+1O+1; Joback lacks these groups).  The `joback`
-  block AND every property estimate below are therefore UNRELIABLE for this
-  compound.  Identity and UNIFAC groups are still valid.
+  Component: 1-naphthaldehyde  (C11H8O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        1Naphthaldehyde;
 formula     C11H8O;
+reviewStatus interim;
 CAS         66-77-3;
 InChIKey    SQAINHDHICKHLX-UHFFFAOYSA-N;
-jobackIncomplete   true;   // group atoms do not close the formula
 MW          156.184;      // g/mol [origin=calculated method=formula-sum]
-Tc          713.16;      // K   [origin=predictive method=joback]
-Pc          35.899;      // bar [origin=predictive method=joback]
-omega       0.3443;      // -   [origin=predictive method=lee-kesler]
-Tb          478.34;      // K   [origin=predictive method=joback]
-HvapTb      42285.0;      // J/mol [origin=predictive method=joback]
+// no Joback value: the groups below do not cover the whole molecule
+Tc          823.44;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          37.226;      // bar [origin=predictive method=joback]
+omega       0.5515;      // -   [origin=derived method=lee-kesler]
+Tb          574.98;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      56126.6;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.2337735  2015.9046  -98.1888);
+    Trange        (310.0  595.0);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1438.7953 -1.0005329 0.00027362229);
+    Trange        (310.0  575.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.0557129  0.00146903  0);
+    Trange        (310.0  575.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.673106;
+        B     2020.269;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  310.0;
+        Tmax  575.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.9754204;
+        D     0.00010327;
+        E     0;
+        Tmin  310.0;
+        Tmax  575.0;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.058675222;
+    B     0;
+    Tc    884.59;
+    n     0.722923;
+    Tmin  310.0;
+    Tmax  575.0;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-77.66 0.9148 -0.00082848 2.981e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-58.085018 0.95178632 -0.00077242954 2.5497812e-07);
+    Trange        (298.15  1000);
 }
 groups
 {
     unifac ( { group ACH; count 7; } { group AC; count 3; } { group CHO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 7; } { group AC; count 3; } { group CHO; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group dCH_ring; count 7; } { group dC_ring; count 3; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "naphthalene-1-carbaldehyde" "1-naphthalenecarboxaldehyde" "1-formylnaphthalene" "alpha-naphthaldehyde" "1-naphthylaldehyde" "alpha-naphthal" "naphthaldehyde" "i-napthaldehyde" ".alpha.-naphthal" "alpha-naphthylaldehyde" ".alpha.-naphthaldehyde" ".alpha.-naphthylaldehyde" );
-standardThermochemistry
-{
-    dHf_298   222210.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     443.86;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=295130.0
-}

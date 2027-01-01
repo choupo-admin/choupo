@@ -1,0 +1,29 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: serine, glycyl-  (C5H10N2O4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        serineGlycyl;
+formula     C5H10N2O4;
+reviewStatus interim;
+InChIKey    BCCRXDTUTZHDEU-VKHMYHEASA-N;
+MW          162.145;      // g/mol [origin=calculated method=formula-sum]
+Tc          895.90;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          52.816;      // bar [origin=predictive method=joback]
+omega       1.7690;      // -   [origin=derived method=lee-kesler]
+Tb          701.67;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      55835.4;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.4790175  2036.5591  -115.328);
+    Trange        (200.0  721.7);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (33.642162 0.53348326 -0.00023202284 6.6447139e-09);
+    Trange        (298.15  1000);
+}

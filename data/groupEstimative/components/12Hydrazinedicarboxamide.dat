@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,2-Hydrazinedicarboxamide  (C2H6N4O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        12Hydrazinedicarboxamide;
+formula     C2H6N4O2;
+reviewStatus interim;
+InChIKey    ULUZGMIUTMRARO-UHFFFAOYSA-N;
+MW          118.096;      // g/mol [origin=calculated method=formula-sum]
+Tc          952.92;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          76.410;      // bar [origin=predictive method=joback]
+omega       1.1750;      // -   [origin=derived method=lee-kesler]
+Tb          693.21;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      76949.6;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.4732014  2386.1767  -159.092);
+    Trange        (530.0  713.2);
+}

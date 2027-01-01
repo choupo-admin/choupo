@@ -1,40 +1,91 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: glycolic acid  (C2H4O3, CAS 79-14-1)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 2-hydroxyethanoic acid  (C2H4O3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        glycolicAcid;
 formula     C2H4O3;
+reviewStatus interim;
 CAS         79-14-1;
 InChIKey    AEMRFAOFKBGASW-UHFFFAOYSA-N;
 MW          76.051;      // g/mol [origin=calculated method=formula-sum]
-Tc          670.48;      // K   [origin=predictive method=joback]
+Tc          718.78;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          66.206;      // bar [origin=predictive method=joback]
-omega       1.0227;      // -   [origin=predictive method=lee-kesler]
-Tb          483.05;      // K   [origin=predictive method=joback]
-HvapTb      53889.0;      // J/mol [origin=predictive method=joback]
+omega       1.0227;      // -   [origin=derived method=lee-kesler]
+Tb          517.85;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      61456.8;      // J/mol [origin=derived method=Clapeyron]
+Tm          350.75;      // K   [origin=measured doi=10.1016/j.jct.2017.01.004]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (5.0293715  2108.2779  -98.1799);
+    Trange        (350.8  537.9);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1657.3165 -1.2930983 0.00038955141);
+    Trange        (350.8  517.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.3232231  0.00210859  0);
+    Trange        (350.8  517.9);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -11.726791;
+        B     2358.1028;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  350.8;
+        Tmax  517.9;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.417237;
+        D     -0.0005938;
+        E     0;
+        Tmin  350.8;
+        Tmax  517.9;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.053364809;
+    B     0;
+    Tc    796.69;
+    n     0.407797;
+    Tmin  350.8;
+    Tmax  517.9;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (10.961 0.2786 -0.000188 5.04e-08);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (24.870464 0.19953506 -8.9503935e-05 5.6395411e-09);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -587110.0;      // J/mol ideal-gas [origin=predictive method=joback]
+    s_298     337.92;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-514770.0
 }
 groups
 {
     unifac ( { group CH2; count 1; } { group OH; count 1; } { group COOH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 1; } { group OH_p; count 1; } { group COOH; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2; count 1; } { group OH; count 1; } { group COOH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-oxidanylethanoic acid" "hydroxyacetic acid" "2-hydroxyacetic acid" "hydroxyethanoic acid" "acetic acid, hydroxy-" "glycollic acid" "glycolate" "glycocide" "alpha-hydroxyacetic acid" "glypure" "glypure 70" "glycollate" );
-standardThermochemistry
-{
-    dHf_298   -587110.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     337.92;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-514770.0
-}

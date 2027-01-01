@@ -1,0 +1,39 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4',5,7-triacetoxyflavanone  (C21H18O8)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        457Triacetoxyflavanone;
+formula     C21H18O8;
+reviewStatus interim;
+InChIKey    HQZXCNZZVRAEPO-UHFFFAOYSA-N;
+MW          398.367;      // g/mol [origin=calculated method=formula-sum]
+Tc          921.33;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          16.852;      // bar [origin=predictive method=joback]
+omega       1.2744;      // -   [origin=derived method=lee-kesler]
+Tb          743.25;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      81797.9;      // J/mol [origin=derived method=Clapeyron]
+Tm          346.95;      // K   [origin=measured doi=10.1021/acs.jced.6b00929]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.4213666  2520.9382  -172.336);
+    Trange        (346.9  763.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  6.3843496  0.00065029  0);
+    Trange        (346.9  743.2);
+}
+surfaceTension   // network, screening only
+{
+    A     0.087824623;
+    B     0;
+    Tc    1143.46;
+    n     2.34275;
+    Tmin  346.9;
+    Tmax  743.2;
+}

@@ -14,7 +14,7 @@ MW          276.42;      // g/mol [origin=calculated method=formula-sum]
 Tc          856.85;      // K   [origin=predictive method=joback]
 Pc          14.048;      // bar [origin=predictive method=joback]
 omega       0.7604;      // -   [origin=predictive method=lee-kesler]
-Tb          667.10;      // K   [origin=predictive method=joback]
+Tb          667.10;      // K   [origin=predictive method=joback]  indicative only: Joback runs 40-60 K high here
 HvapTb      62147.0;      // J/mol [origin=predictive method=joback]
 
 vaporPressure
@@ -30,11 +30,13 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 4; } { group CH2; count 5; } { group CH; count 2; } { group CH=CH; count 1; } { group CH=C; count 1; } { group CH_C; count 1; } { group COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 4; } { group CH2; count 5; } { group CH; count 2; } { group CH=CH; count 1; } { group CH=C; count 1; } { group CHtripleC; count 1; } { group COO; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 4; } { group CH2; count 5; } { group CH; count 2; } { group dCH; count 3; } { group dC; count 1; } { group tCH; count 1; } { group tC; count 1; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "prop-2-ynyl 3,7,11-trimethyldodeca-2,4-dienoate" "2-propynyl 3,7,11-trimethyl-2,4-dodecadienoate" "2,4-dodecadienoic acid, 3,7,11-trimethyl-, 2-propynyl ester" "2,4-dodecadienoic acid, 3,7,11-trimethyl-, 2-propynyl ester, (2e,4e)-" "2,4-dodecadienoicacid, 3,7,11-trimethyl-, 2-propynyl ester, (2e,4e)- (9ci); 2,4-dodecadienoicacid, 3,7,11-trimethyl-, 2-propynyl ester, (e,e)-; ent 70531; enstar;kinoprene; xr 777; zr 77" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -226140.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     841.55;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=160390.0
 }

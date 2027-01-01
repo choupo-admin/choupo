@@ -1,0 +1,48 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: imidazole, 4-(3-carbamoylpropyl)-  (C7H11N3O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        imidazole43Carbamoylpropyl;
+formula     C7H11N3O;
+reviewStatus interim;
+InChIKey    AKZSBPXLCAAWJU-UHFFFAOYSA-N;
+MW          153.185;      // g/mol [origin=calculated method=formula-sum]
+Tc          976.26;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          46.026;      // bar [origin=predictive method=joback]
+omega       0.8393;      // -   [origin=derived method=lee-kesler]
+Tb          702.80;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      72096.4;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.237138  2348.433  -147.806);
+    Trange        (200.0  722.8);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1796.8633 -2.2682604 0.0009746851);
+    Trange        (200.0  702.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.3701209  0.00135211  0);
+    Trange        (200.0  702.8);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -16.280813;
+        B     4718.9761;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  702.8;
+    }
+}

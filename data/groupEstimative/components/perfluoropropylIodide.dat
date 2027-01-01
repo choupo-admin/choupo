@@ -1,40 +1,85 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: perfluoropropyl iodide  (C3F7I, CAS 754-34-7)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 1,1,2,2,3,3,3-heptafluoro-1-iodopropane  (C3F7I)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        perfluoropropylIodide;
 formula     C3F7I;
+reviewStatus interim;
 CAS         754-34-7;
 InChIKey    XTGYEAXBNRVNQU-UHFFFAOYSA-N;
-MW          295.919;      // g/mol [origin=calculated method=formula-sum]
-Tc          514.22;      // K   [origin=predictive method=joback]
+MW          295.923;      // g/mol [origin=calculated method=formula-sum]
+Tc          467.20;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          31.350;      // bar [origin=predictive method=joback]
-omega       0.3142;      // -   [origin=predictive method=lee-kesler]
-Tb          346.58;      // K   [origin=predictive method=joback]
-HvapTb      22038.0;      // J/mol [origin=predictive method=joback]
+omega       0.3142;      // -   [origin=derived method=lee-kesler]
+Tb          314.89;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      28306.5;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (3.9912192  1065.2349  -47.6118);
+    Trange        (210.0  334.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.8757352  0.00197909  0);
+    Trange        (210.0  314.9);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.028963;
+        B     1065.2498;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  210.0;
+        Tmax  314.9;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.7423072;
+        D     -0.00381139;
+        E     0;
+        Tmin  210.0;
+        Tmax  314.9;
+    }
+}
+surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
+{
+    A     0.36004337;
+    B     0;
+    Tc    484.44;
+    n     3.56238;
+    Tmin  210.0;
+    Tmax  314.9;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-18.93 0.7878 -0.000851 3.193e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (0.030902318 0.7185963 -0.00083060477 3.3772475e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -1449243.0;      // J/mol ideal gas [network, indicative only]
+    s_298     446.638;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 30499.0; }
 }
 groups
 {
     unifac ( { group I; count 1; } { group CF3; count 1; } { group CF2; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group I; count 1; } { group CF3; count 1; } { group CF2; count 2; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group C; count 3; } { group F; count 7; } { group I; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1,1,1,2,2,3,3-heptakis(fluoranyl)-3-iodanyl-propane" "heptafluoro-1-iodopropane" "heptafluoropropyl iodide" "1-iodoperfluoropropane" "1-iodoheptafluoropropane" "1,1,1,2,2,3,3-heptafluoro-3-iodopropane" "propane, heptafluoro-1-iodo-" "iodoheptafluoropropane" "1-perfluoropropyl iodide" "propane, heptafluoroiodo-" "n-heptafluoropropyl iodide" "propane, 1,1,1,2,2,3,3-heptafluoro-3-iodo-" );
-standardThermochemistry
-{
-    dHf_298   -1427400.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     433.76;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-1322650.0
-}

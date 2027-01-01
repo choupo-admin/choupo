@@ -23,8 +23,7 @@ vaporPressure
 }
 groups
 {
-    unifac ( { group CCl3; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
-    // UNRESOLVED unifac subgroup(s) not yet in data/standards/unifac/groups.dat: ?109:1
+    unifac ( { group CCl3; count 1; } { group NCO; count 1; } );   // NCO is a group of the UNIFAC2 table only
     joback ( { group C; count 1; } { group dCd; count 1; } { group Cl; count 3; } { group dO_oth; count 1; } { group Nd; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "tris(chloranyl)-isocyanato-methane" "trichloro(isocyanato)methane" "snylbqdjhtqdtauth@" "trichloromethylisocyanate" "methane,trichloroisocyanato-" "methane, trichloroisocyanato-" "isocyanic acid trichloromethyl ester" "isocyanic acid, trichloromethyl ester" "isocyanicacid, trichloromethyl ester (7ci,8ci);trichloromethyl isocyanate;trichloro(isocyanato)methane;" );

@@ -1,0 +1,64 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyrimidine, 2-dimethylamino-4-hydroxy-  (C6H9N3O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        pyrimidine2Dimethylamino4Hydroxy;
+formula     C6H9N3O;
+reviewStatus interim;
+InChIKey    MIEQNBVNRFGOQC-UHFFFAOYSA-N;
+MW          139.158;      // g/mol [origin=calculated method=formula-sum]
+Tc          729.12;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          57.917;      // bar [origin=predictive method=joback]
+omega       0.6984;      // -   [origin=derived method=lee-kesler]
+Tb          505.52;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      52090.7;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.6688411  2042.2919  -67.5522);
+    Trange        (200.0  525.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.9982139  0.00157414  0);
+    Trange        (200.0  505.5);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.024611;
+        B     2280.1924;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  505.5;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.574463;
+        D     -0.0008178;
+        E     0;
+        Tmin  200.0;
+        Tmax  505.5;
+    }
+}
+surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
+{
+    A     0.072105752;
+    B     0;
+    Tc    777.72;
+    n     1.16645;
+    Tmin  200.0;
+    Tmax  505.5;
+}

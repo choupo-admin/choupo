@@ -1,40 +1,85 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 2-thiophenecarboxamide  (C5H5NOS, CAS 5813-89-8)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 2-thienylamide  (C5H5NOS)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        2Thiophenecarboxamide;
 formula     C5H5NOS;
+reviewStatus interim;
 CAS         5813-89-8;
 InChIKey    DENPQNAWGQXKCU-UHFFFAOYSA-N;
 MW          127.161;      // g/mol [origin=calculated method=formula-sum]
-Tc          760.16;      // K   [origin=predictive method=joback]
+Tc          895.41;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          57.917;      // bar [origin=predictive method=joback]
-omega       0.5360;      // -   [origin=predictive method=lee-kesler]
-Tb          511.48;      // K   [origin=predictive method=joback]
-HvapTb      51735.0;      // J/mol [origin=predictive method=joback]
+omega       0.5360;      // -   [origin=derived method=lee-kesler]
+Tb          602.49;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      64093.6;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.6010403  2289.6058  -104.239);
+    Trange        (410.0  622.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.7416345  0.00205426  0);
+    Trange        (410.0  602.5);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.451986;
+        B     2661.3079;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  410.0;
+        Tmax  602.5;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.5356538;
+        D     -0.00040521;
+        E     0;
+        Tmin  410.0;
+        Tmax  602.5;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.076702414;
+    B     0;
+    Tc    926.90;
+    n     1.01074;
+    Tmin  410.0;
+    Tmax  602.5;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-2.55 0.51381 -0.00038192 1.1026e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-1.5003595 0.49559119 -0.00034605152 9.1253703e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -28194.5;      // J/mol ideal gas [network, indicative only]
+    s_298     362.525;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 87288.0; }
 }
 groups
 {
     unifac ( { group CONH2; count 1; } { group C4H3S; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 2; } { group CONH2; count 1; } { group AC2HS; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group dCH_ring; count 3; } { group dC_ring; count 1; } { group CdO; count 1; } { group NH2; count 1; } { group S_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "thiophene-2-carboxamide" "2-thienylamide" "2-thenamide" "thiophenecarboxamide" "2-thienylamide [french]" "2-(aminocarbonyl)thiophene" "thiophen-2-carboxamide" "thiophene-2-carboxylic acid amide" );
-standardThermochemistry
-{
-    dHf_298   4850.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     390.25;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=63160.0
-}

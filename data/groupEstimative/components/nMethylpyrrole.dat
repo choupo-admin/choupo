@@ -1,0 +1,64 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: N-methylpyrrole  (C5H7N)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        nMethylpyrrole;
+formula     C5H7N;
+reviewStatus interim;
+InChIKey    OXHNLMTVIGZXSG-UHFFFAOYSA-N;
+MW          81.118;      // g/mol [origin=calculated method=formula-sum]
+Tc          592.20;      // K   [origin=measured doi=10.1016/j.jct.2017.09.005,10.1021/acs.jced.8b00298]
+Pc          48.225;      // bar [origin=predictive method=joback]
+omega       0.3810;      // -   [origin=derived method=lee-kesler]
+Tb          390.74;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      35599.1;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.1894994  1437.2011  -47.2197);
+    Trange        (220.0  410.7);
+}
+liquidDensity
+{
+    model         polynomial;   // measured-fit
+    // sources: doi:10.1016/j.jct.2017.09.005
+    coefficients  (-308.64258 7.0262365 -0.010550497);
+    Trange        (220.0  390.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.5514362  0.00151522  0);
+    Trange        (220.0  390.7);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.02754;
+        B     1095.9302;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  220.0;
+        Tmax  390.7;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.074676882;
+    B     0;
+    Tc    592.20;
+    n     1.15313;
+    Tmin  220.0;
+    Tmax  390.7;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-27.31151 0.54626207 -0.00039368866 1.1586388e-07);
+    Trange        (298.15  1000);
+}

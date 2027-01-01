@@ -1,0 +1,32 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Chlorpyrifos oxon  (C9H11Cl3NO4P)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        chlorpyrifosOxon;
+formula     C9H11Cl3NO4P;
+reviewStatus interim;
+InChIKey    OTMOUPHCTWPNSL-UHFFFAOYSA-N;
+MW          334.514;      // g/mol [origin=calculated method=formula-sum]
+Tb          653.00;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      61816.3;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.093159  2206.3746  -113.209);
+    Trange        (200.0  673.0);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1795.0983 -1.6603745 0.00057260728);
+    Trange        (200.0  653.0);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (68.407014 0.794736 -0.00042147027 6.0695462e-08);
+    Trange        (298.15  1000);
+}

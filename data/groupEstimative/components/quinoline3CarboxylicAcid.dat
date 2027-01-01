@@ -1,0 +1,70 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Quinoline-3-carboxylic acid  (C10H7NO2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        quinoline3CarboxylicAcid;
+formula     C10H7NO2;
+reviewStatus interim;
+InChIKey    DJXNJVFEFSWHLY-UHFFFAOYSA-N;
+MW          173.171;      // g/mol [origin=calculated method=formula-sum]
+Tc          903.06;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          42.887;      // bar [origin=predictive method=joback]
+omega       0.8566;      // -   [origin=derived method=lee-kesler]
+Tb          654.82;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      71179.6;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.4974954  2326.9062  -136.786);
+    Trange        (550.0  674.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.1208755  0.00163509  0);
+    Trange        (550.0  654.8);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.319959;
+        B     3129.3501;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  550.0;
+        Tmax  654.8;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.7514918;
+        D     -0.00033421;
+        E     0;
+        Tmin  550.0;
+        Tmax  654.8;
+    }
+}
+surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
+{
+    A     0.055669913;
+    B     0;
+    Tc    1007.42;
+    n     1.06096;
+    Tmin  550.0;
+    Tmax  654.8;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-36.60259 0.89747982 -0.00069348692 2.1191139e-07);
+    Trange        (298.15  1000);
+}

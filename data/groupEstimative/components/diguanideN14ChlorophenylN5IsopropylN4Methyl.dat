@@ -1,0 +1,20 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: diguanide, N^1-(4-chlorophenyl)-N^5-isopropyl-N^4-methyl-  (C12H18ClN5)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        diguanideN14ChlorophenylN5IsopropylN4Methyl;
+formula     C12H18ClN5;
+reviewStatus interim;
+InChIKey    IGAAJHYSUVREAU-UHFFFAOYSA-N;
+MW          267.761;      // g/mol [origin=calculated method=formula-sum]
+surfaceTension   // network, screening only
+{
+    A     0.13024702;
+    B     0;
+    Tc    1153.85;
+    n     3.29521;
+    Tmin  200.0;
+    Tmax  550.0;
+}

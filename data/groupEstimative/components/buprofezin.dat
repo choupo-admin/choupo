@@ -1,0 +1,58 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: buprofezin  (C16H23N3OS)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        buprofezin;
+formula     C16H23N3OS;
+reviewStatus interim;
+InChIKey    PRLVTUNWOQKEAI-UHFFFAOYSA-N;
+MW          305.440;      // g/mol [origin=calculated method=formula-sum]
+Tc          939.65;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          18.724;      // bar [origin=predictive method=joback]
+omega       0.8435;      // -   [origin=derived method=lee-kesler]
+Tb          722.16;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      67019.0;      // J/mol [origin=derived method=Clapeyron]
+Tm          377.95;      // K   [origin=measured doi=10.1021/acs.jced.8b01099]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.9380333  2303.6356  -136.337);
+    Trange        (377.9  742.2);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1387.7663 -1.0808834 0.00030884535);
+    Trange        (377.9  722.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.9000279  0.00109011  0);
+    Trange        (377.9  722.2);
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.8941094;
+        D     -0.00023683;
+        E     0;
+        Tmin  377.9;
+        Tmax  722.2;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.054635561;
+    B     0;
+    Tc    1111.01;
+    n     1.71135;
+    Tmin  377.9;
+    Tmax  722.2;
+}

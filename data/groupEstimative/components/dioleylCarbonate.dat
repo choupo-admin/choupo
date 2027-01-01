@@ -1,0 +1,66 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: dioleyl carbonate  (C37H70O3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        dioleylCarbonate;
+formula     C37H70O3;
+reviewStatus interim;
+InChIKey    RCEORVKQNSLBJN-CLFAGFIQSA-N;
+MW          562.964;      // g/mol [origin=calculated method=formula-sum]
+Tm          269.15;      // K   [origin=measured doi=10.1016/j.tca.2017.10.003]
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1138.5113 -0.98427288 0.00032534866);
+    Trange        (269.1  550.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  6.7790992  0.00099701  0);
+    Trange        (269.1  550.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.033863;
+        B     2503.3726;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  269.1;
+        Tmax  550.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.4877994;
+        D     -0.00102353;
+        E     0;
+        Tmin  269.1;
+        Tmax  550.0;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.09172627;
+    B     0;
+    Tc    1153.85;
+    n     3.40134;
+    Tmin  269.1;
+    Tmax  550.0;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -1046705.5;      // J/mol ideal gas [network, indicative only]
+    s_298     1616.793;      // J/(mol K) absolute [network, expected within the project tolerance]
+    vaporisation { dH_298 192957.0; }
+}

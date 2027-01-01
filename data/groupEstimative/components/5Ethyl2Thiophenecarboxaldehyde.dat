@@ -1,45 +1,85 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 5-ethyl-2-thiophenecarboxaldehyde  (C7H8OS, CAS 36880-33-8)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
-  WARNING: Joback fragmentation INCOMPLETE -- group atoms do not close the
-  formula C7H8OS (delta C+1H+1O+1; Joback lacks these groups).  The `joback`
-  block AND every property estimate below are therefore UNRELIABLE for this
-  compound.  Identity and UNIFAC groups are still valid.
+  Component: 2-thiophenecarboxaldehyde, 5-ethyl-  (C7H8OS)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        5Ethyl2Thiophenecarboxaldehyde;
 formula     C7H8OS;
+reviewStatus interim;
 CAS         36880-33-8;
 InChIKey    CLQXZICUPGZTPE-UHFFFAOYSA-N;
-jobackIncomplete   true;   // group atoms do not close the formula
-MW          140.2;      // g/mol [origin=calculated method=formula-sum]
-Tc          629.64;      // K   [origin=predictive method=joback]
-Pc          39.209;      // bar [origin=predictive method=joback]
-omega       0.2798;      // -   [origin=predictive method=lee-kesler]
-Tb          412.24;      // K   [origin=predictive method=joback]
-HvapTb      37089.0;      // J/mol [origin=predictive method=joback]
+MW          140.200;      // g/mol [origin=calculated method=formula-sum]
+// no Joback value: the groups below do not cover the whole molecule
+Tc          732.00;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          40.725;      // bar [origin=predictive method=joback]
+omega       0.4802;      // -   [origin=derived method=lee-kesler]
+Tb          500.54;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      50215.7;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.5486249  1971.3411  -66.6055);
+    Trange        (250.0  520.5);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1449.9383 -1.2378334 0.00041228874);
+    Trange        (250.0  500.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.0091137  0.00151705  0);
+    Trange        (250.0  500.5);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.864395;
+        B     1787.0247;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  250.0;
+        Tmax  500.5;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.5992962;
+        D     -0.00084119;
+        E     0;
+        Tmin  250.0;
+        Tmax  500.5;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.064242441;
+    B     0;
+    Tc    770.07;
+    n     0.987717;
+    Tmin  250.0;
+    Tmax  500.5;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-23.419 0.61853 -0.00055198 2.039e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-17.411365 0.69379978 -0.00049747008 1.4370808e-07);
+    Trange        (298.15  1000);
 }
 groups
 {
     unifac ( { group CH3; count 1; } { group CH2; count 1; } { group CHO; count 1; } { group C4H2S; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 1; } { group ACH; count 2; } { group CHO; count 1; } { group AC2S; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2; count 1; } { group dCH_ring; count 2; } { group dC_ring; count 2; } { group S_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "5-ethylthiophene-2-carbaldehyde" "5-ethyl-2-thiophenecarbaldehyde" "5-ethyl-2-thiophene carboxaldehyde" "2-thiophenecarboxaldehyde, 5-ethyl-" "2-ethyl-5-formylthiophene" "5-ethyl-thiophene-2-carbaldehyde" "5-ethylthiophene-2-carbaldehyde;" "5-ethylthiophene-2-carboxaldehyde" );
-standardThermochemistry
-{
-    dHf_298   107340.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     464.55;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=176800.0
-}

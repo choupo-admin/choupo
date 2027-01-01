@@ -11,16 +11,8 @@ formula     C13H22O8;
 CAS         71010-57-6;
 InChIKey    RKFMDFALFXJQOZ-UHFFFAOYSA-N;
 MW          306.311;      // g/mol [origin=calculated method=formula-sum]
-Tc          1174.18;      // K   [origin=predictive method=joback]
-Pc          19.683;      // bar [origin=predictive method=joback]
-omega       1.5829;      // -   [origin=predictive method=lee-kesler]
-Tb          958.96;      // K   [origin=predictive method=joback]
-HvapTb      104980.0;      // J/mol [origin=predictive method=joback]
+// Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
 
-vaporPressure
-{
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
-}
 idealGasHeatCapacity
 {
     model         polynomial;   // J/(mol K), T in K [est: joback_gc]
@@ -30,11 +22,13 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH2; count 6; } { group CH2=CH; count 1; } { group COOH; count 2; } { group COO; count 1; } { group C2H5O2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 7; } { group CH2=CH; count 1; } { group OH_p; count 1; } { group CH2O; count 1; } { group COOH; count 2; } { group COO; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2; count 8; } { group dCH2; count 1; } { group dCH; count 1; } { group OH; count 1; } { group O; count 1; } { group COOH; count 2; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "hexanedioic acid;2-(2-hydroxyethyloxy)ethyl prop-2-enoate" "hexanedioic acid, polymer with 2,2'-oxybis(ethanol), 2-propenoate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1600110.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     985.15;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-1198350.0
 }

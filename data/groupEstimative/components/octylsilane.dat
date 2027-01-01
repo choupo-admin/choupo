@@ -17,25 +17,10 @@ CAS         871-92-1;
 InChIKey    GHBKQPVRPCGRAQ-UHFFFAOYSA-N;
 jobackIncomplete   true;   // group atoms do not close the formula
 MW          141.309;      // g/mol [origin=calculated method=formula-sum]
-Tc          542.65;      // K   [origin=predictive method=joback]
-Pc          25.663;      // bar [origin=predictive method=joback]
-omega       0.4309;      // -   [origin=predictive method=lee-kesler]
-Tb          381.94;      // K   [origin=predictive method=joback]
-HvapTb      33255.0;      // J/mol [origin=predictive method=joback]
+// no Joback value: the groups below do not cover the whole molecule
 
-idealGasHeatCapacity
-{
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-24.793 0.86692 -0.0006188 1.926e-07);
-    Trange        (200 1000);
-}
 groups
 {
     joback ( { group CH3; count 1; } { group CH2; count 7; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "octylsilicon" "silane, octyl-" );
-standardThermochemistry
-{
-    dHf_298   -152640.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     432.6;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=68860.0
-}

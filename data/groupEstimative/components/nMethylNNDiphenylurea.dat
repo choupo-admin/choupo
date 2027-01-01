@@ -1,0 +1,51 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: N'-Methyl-N, N-diphenylurea  (C14H14N2O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        nMethylNNDiphenylurea;
+formula     C14H14N2O;
+reviewStatus interim;
+InChIKey    IMFYAZJNDOZIFV-UHFFFAOYSA-N;
+MW          226.279;      // g/mol [origin=calculated method=formula-sum]
+Tc          902.20;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          29.992;      // bar [origin=predictive method=joback]
+omega       0.8414;      // -   [origin=derived method=lee-kesler]
+Tb          669.49;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      57957.9;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.7170374  2039.2906  -120.009);
+    Trange        (450.0  689.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.5699477  0.00120339  0);
+    Trange        (450.0  669.5);
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.8559654;
+        D     -0.00011803;
+        E     0;
+        Tmin  450.0;
+        Tmax  669.5;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.056517956;
+    B     0;
+    Tc    1029.98;
+    n     1.3144;
+    Tmin  450.0;
+    Tmax  669.5;
+}

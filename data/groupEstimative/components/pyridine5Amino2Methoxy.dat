@@ -1,0 +1,70 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyridine, 5-amino-2-methoxy-  (C6H8N2O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        pyridine5Amino2Methoxy;
+formula     C6H8N2O;
+reviewStatus interim;
+InChIKey    UUVDJIWRSIJEBS-UHFFFAOYSA-N;
+MW          124.143;      // g/mol [origin=calculated method=formula-sum]
+Tc          763.45;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          48.427;      // bar [origin=predictive method=joback]
+omega       0.5438;      // -   [origin=derived method=lee-kesler]
+Tb          521.54;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      54637.0;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.7283177  2125.7171  -71.4272);
+    Trange        (310.0  541.5);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1580.5061 -1.6248223 0.00061341276);
+    Trange        (310.0  521.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.9921906  0.00163756  0);
+    Trange        (310.0  521.5);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.400131;
+        B     2595.7754;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  310.0;
+        Tmax  521.5;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.502985;
+        D     -0.00051105;
+        E     0;
+        Tmin  310.0;
+        Tmax  521.5;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.071743662;
+    B     0;
+    Tc    802.37;
+    n     0.934211;
+    Tmin  310.0;
+    Tmax  521.5;
+}

@@ -1,0 +1,57 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4,5-Diazaindan  (C7H8N2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        45Diazaindan;
+formula     C7H8N2;
+reviewStatus interim;
+InChIKey    PMPLZTLQJBGDFU-UHFFFAOYSA-N;
+MW          120.155;      // g/mol [origin=calculated method=formula-sum]
+Tc          764.54;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          50.371;      // bar [origin=predictive method=joback]
+omega       0.4255;      // -   [origin=derived method=lee-kesler]
+Tb          507.90;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      50036.6;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.5311102  2021.2871  -61.2435);
+    Trange        (200.0  527.9);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1420.9733 -1.3340945 0.00048479233);
+    Trange        (200.0  507.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.8693645  0.00149339  0);
+    Trange        (200.0  507.9);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.256569;
+        B     1977.2812;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  507.9;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.071884512;
+    B     0;
+    Tc    781.38;
+    n     1.19729;
+    Tmin  200.0;
+    Tmax  507.9;
+}

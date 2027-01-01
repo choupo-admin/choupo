@@ -1,0 +1,63 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 8-(hydroxymethyl)-6-methyl-2-oxo-2H -1-benzopyran-3-carboxylic acid, ethyl ester  (C14H14O5)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        8Hydroxymethyl6Methyl2Oxo2H1Benzopyran3CarboxylicAcidEthylEs;
+formula     C14H14O5;
+reviewStatus interim;
+InChIKey    IZTGEYGVKSPXBF-UHFFFAOYSA-N;
+MW          262.261;      // g/mol [origin=calculated method=formula-sum]
+Tc          908.38;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          24.629;      // bar [origin=predictive method=joback]
+omega       1.3849;      // -   [origin=derived method=lee-kesler]
+Tb          721.50;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      70572.3;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.1106237  2379.579  -141.813);
+    Trange        (430.0  741.5);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1556.7 -1.2940133 0.00038467191);
+    Trange        (430.0  721.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.8722693  0.00099808  0);
+    Trange        (430.0  721.5);
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.690343;
+        D     -0.00026935;
+        E     0;
+        Tmin  430.0;
+        Tmax  721.5;
+    }
+}
+surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
+{
+    A     0.059665869;
+    B     0;
+    Tc    1110.01;
+    n     1.64179;
+    Tmin  430.0;
+    Tmax  721.5;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-19.243677 1.276487 -0.0008764042 2.3474725e-07);
+    Trange        (298.15  1000);
+}

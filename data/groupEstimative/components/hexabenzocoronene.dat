@@ -11,16 +11,8 @@ formula     C48H24;
 CAS         1065-80-1;
 InChIKey    XHJPOZDMDBETDO-UHFFFAOYSA-N;
 MW          600.72;      // g/mol [origin=calculated method=formula-sum]
-Tc          1947.09;      // K   [origin=predictive method=joback]
-Pc          11.276;      // bar [origin=predictive method=joback]
-omega       1.0289;      // -   [origin=predictive method=lee-kesler]
-Tb          1583.96;      // K   [origin=predictive method=joback]
-HvapTb      149772.0;      // J/mol [origin=predictive method=joback]
+// Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
 
-vaporPressure
-{
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
-}
 idealGasHeatCapacity
 {
     model         polynomial;   // J/(mol K), T in K [est: joback_gc]
@@ -30,11 +22,13 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group ACH; count 24; } { group AC; count 24; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 24; } { group AC; count 24; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group dCH_ring; count 24; } { group dC_ring; count 24; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "hexabenzo[a,d,g,j,m,p]coronene" "hexabenzo(a,d,g,j,m,p)coronene" "1:2,3:4,5:6,7:8,9:10,11:12-hexabenzocoronene;hexabenzocoronene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   1232770.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     537.26;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=1622280.0
 }

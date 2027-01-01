@@ -1,0 +1,64 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: benzo[f]quinoline, 10-amino-  (C13H10N2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        benzoFQuinoline10Amino;
+formula     C13H10N2;
+reviewStatus interim;
+InChIKey    ICVQWTIDLZHELN-UHFFFAOYSA-N;
+MW          194.237;      // g/mol [origin=calculated method=formula-sum]
+Tc          1028.27;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          38.245;      // bar [origin=predictive method=joback]
+omega       0.7415;      // -   [origin=derived method=lee-kesler]
+Tb          739.41;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      58711.2;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.4965712  2172.534  -117.063);
+    Trange        (200.0  759.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.4126174  0.00125577  0);
+    Trange        (200.0  739.4);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -14.278513;
+        B     3425.7812;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  739.4;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.9632006;
+        D     0.00032343;
+        E     0;
+        Tmin  200.0;
+        Tmax  739.4;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.076338208;
+    B     0;
+    Tc    1137.56;
+    n     1.55957;
+    Tmin  200.0;
+    Tmax  739.4;
+}

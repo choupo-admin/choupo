@@ -1,0 +1,76 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3,5,7,9-Tetraoxaundecane  (C7H16O4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        3579Tetraoxaundecane;
+formula     C7H16O4;
+reviewStatus interim;
+InChIKey    BCJWVBNBMCOBEX-UHFFFAOYSA-N;
+MW          164.201;      // g/mol [origin=calculated method=formula-sum]
+Tc          616.36;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          26.084;      // bar [origin=predictive method=joback]
+omega       0.6604;      // -   [origin=derived method=lee-kesler]
+Tb          450.68;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      44064.4;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.37732  1686.4579  -64.9021);
+    Trange        (210.0  470.7);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1294.152 -1.1353662 0.00039600122);
+    Trange        (210.0  450.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.5292096  0.00088942  0);
+    Trange        (210.0  450.7);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -11.89096;
+        B     1599.1576;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  210.0;
+        Tmax  450.7;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.5677738;
+        D     -0.00129406;
+        E     0;
+        Tmin  210.0;
+        Tmax  450.7;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.053287446;
+    B     0;
+    Tc    693.35;
+    n     1.16382;
+    Tmin  210.0;
+    Tmax  450.7;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (16.074648 0.75744241 -0.00038323481 5.7952611e-08);
+    Trange        (298.15  1000);
+}

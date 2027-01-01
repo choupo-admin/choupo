@@ -14,7 +14,7 @@ MW          211.308;      // g/mol [origin=calculated method=formula-sum]
 Tc          839.52;      // K   [origin=predictive method=joback]
 Pc          25.050;      // bar [origin=predictive method=joback]
 omega       0.5847;      // -   [origin=predictive method=lee-kesler]
-Tb          608.60;      // K   [origin=predictive method=joback]
+Tb          608.60;      // K   [origin=predictive method=joback]  indicative only: Joback runs 40-60 K high here
 HvapTb      55579.0;      // J/mol [origin=predictive method=joback]
 
 vaporPressure
@@ -30,11 +30,13 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group ACH; count 10; } { group ACCH2; count 2; } { group CH3N; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 10; } { group ACCH2; count 2; } { group CH3N; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2; count 2; } { group dCH_ring; count 10; } { group dC_ring; count 2; } { group N; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "n-methyl-1-phenyl-n-(phenylmethyl)methanamine" "dibemethin" "revoxyl" "benzenemethanamine, n-methyl-n-(phenylmethyl)-" "methyldibenzylamine" "n-benzyl-n-methyl-1-phenylmethanamine" "dbma" "n-methyldibenzylamine" "n,n-dibenzylmethylamine" "n-methyl-n,n-dibenzylamine" "dibemethinum" "dibemetina" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   187660.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     543.53;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=411020.0
 }

@@ -11,16 +11,8 @@ formula     C29H52O8;
 CAS         71549-83-2;
 InChIKey    MEOIVHFTKURYFI-UHFFFAOYSA-N;
 MW          528.727;      // g/mol [origin=calculated method=formula-sum]
-Tc          1523.73;      // K   [origin=predictive method=joback]
-Pc          6.608;      // bar [origin=predictive method=joback]
-omega       0.2154;      // -   [origin=predictive method=lee-kesler]
-Tb          1182.85;      // K   [origin=predictive method=joback]
-HvapTb      119145.0;      // J/mol [origin=predictive method=joback]
+// Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
 
-vaporPressure
-{
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
-}
 idealGasHeatCapacity
 {
     model         polynomial;   // J/(mol K), T in K [est: joback_gc]
@@ -30,11 +22,13 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 2; } { group CH2; count 19; } { group CH; count 1; } { group CH2COO; count 3; } { group COOH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 19; } { group CH; count 1; } { group CH2COO; count 3; } { group COOH; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group CH2; count 22; } { group CH; count 1; } { group COOH; count 1; } { group COO; count 3; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "6-(2-nonanoyloxy-3-undecanoyloxy-propoxy)-6-oxidanylidene-hexanoic acid" "hexanedioic acid mixed esters with nonanoic acid trimethylolpropane and undecanoic acid" "trimethylolpropane ester of nonanoic, undecanoic and hexanedioic acids" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1949280.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1483.07;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-1084160.0
 }

@@ -30,11 +30,13 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH2Cl; count 1; } { group CH2SH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2Cl; count 1; } { group CH2SH; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2; count 2; } { group Cl; count 1; } { group SH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-chloranylethanethiol" "2-chloroethyl mercaptan" "ethanethiol, 2-chloro-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -61870.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     329.87;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-16580.0
 }

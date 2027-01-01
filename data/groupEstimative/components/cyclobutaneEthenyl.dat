@@ -30,11 +30,13 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH2; count 3; } { group CH; count 1; } { group CH2=CH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2=CH; count 1; } { group c-CH2; count 3; } { group c-CH; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group dCH2; count 1; } { group dCH; count 1; } { group CH2_ring; count 3; } { group CH_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "ethenylcyclobutane" "cyclobutane, vinyl-" "cyclobutane,vinyl- (6ci,7ci,8ci); cyclobutylethylene; ethenylcyclobutane; vinylcyclobutane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   24900.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     314.77;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=136130.0
 }

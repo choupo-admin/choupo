@@ -30,11 +30,13 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH2; count 4; } { group ACH; count 5; } { group ACCH2; count 1; } { group CH2Cl; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 4; } { group ACH; count 5; } { group ACCH2; count 1; } { group CH2Cl; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2; count 6; } { group dCH_ring; count 5; } { group dC_ring; count 1; } { group Cl; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "6-chloranylhexylbenzene" "(6-chlorohexyl)benzene" "6-phenylhexylchloride" "6-chlorohexylbenzene" "6-phenyl-n-hexylchloride;6-phenylhexylchloride;(6-chlorohexyl)benzene;1-chloro-6-phenylhexane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -70220.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     550.43;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=150640.0
 }

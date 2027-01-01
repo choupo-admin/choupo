@@ -1,40 +1,93 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: cis-3-hexenyl isobutyrate  (C10H18O2, CAS 41519-23-7)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: cis-3-hexenyl isobutyrate  (C10H18O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        cis3HexenylIsobutyrate;
 formula     C10H18O2;
+reviewStatus interim;
 CAS         41519-23-7;
 InChIKey    OSMAJVWUIUORGC-UHFFFAOYSA-N;
 MW          170.252;      // g/mol [origin=calculated method=formula-sum]
-Tc          670.93;      // K   [origin=predictive method=joback]
+Tc          642.97;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          22.398;      // bar [origin=predictive method=joback]
-omega       0.5779;      // -   [origin=predictive method=lee-kesler]
-Tb          490.34;      // K   [origin=predictive method=joback]
-HvapTb      44831.0;      // J/mol [origin=predictive method=joback]
+omega       0.5779;      // -   [origin=derived method=lee-kesler]
+Tb          469.90;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      46603.4;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.3465733  1709.2391  -76.1487);
+    Trange        (200.0  489.9);
+}
+liquidDensity
+{
+    model         polynomial;   // measured-fit
+    // sources: doi:10.1021/je050001c
+    coefficients  (1180.0306 -1.1368589 0.00042651231);
+    Trange        (200.0  469.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.4242896  0.00127444  0);
+    Trange        (200.0  469.9);
+}
+liquidViscosity
+{
+    chemsepEq101   // measured-fit
+    // sources: doi:10.1021/je050001c
+    {
+        A     -11.781243;
+        B     1434.3815;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  469.9;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.5022044;
+        D     -0.00172498;
+        E     0;
+        Tmin  200.0;
+        Tmax  469.9;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.058728563;
+    B     0;
+    Tc    722.93;
+    n     1.47971;
+    Tmin  200.0;
+    Tmax  469.9;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (3.343 0.92496 -0.0005126 9.76e-08);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-26.469573 1.0642903 -0.00066437379 1.6423792e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -448967.0;      // J/mol ideal gas [network, indicative only]
+    s_298     583.168;      // J/(mol K) absolute [network, expected within the project tolerance]
+    vaporisation { dH_298 57295.0; }
 }
 groups
 {
     unifac ( { group CH3; count 3; } { group CH2; count 3; } { group CH; count 1; } { group CH=CH; count 1; } { group COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 3; } { group CH2; count 3; } { group CH; count 1; } { group CH=CH; count 1; } { group COO; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 3; } { group CH2; count 3; } { group CH; count 1; } { group dCH; count 2; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "hex-3-enyl 2-methylpropanoate" "(e)-hex-3-enyl isobutyrate" "propanoic acid, 2-methyl-, (3z)-3-hexen-1-yl ester" "propanoic acid,2-methyl-, 3-hexen-1-yl ester" "propanoic acid,2-methyl-, (3e)-3-hexen-1-yl ester" "propanoicacid, 2-methyl-, (3e)-3-hexenyl ester (9ci); propanoic acid, 2-methyl-,3-hexenyl ester, (e)-; trans-3-hexenyl isobutyrate" "propanoicacid, 2-methyl-, (3z)-3-hexenyl ester (9ci); propanoic acid, 2-methyl-,3-hexenyl ester, (z)-; (3z)-hexenyl isobutanoate; (z)-3-hexen-1-yl isobutyrate;(z)-3-hexenyl isobutyrate; (z)-3-hexenylisobutyrate; ent 33348; cis-3-hexenyliso-butyrate; cis-3-hexenyl isobutyrate" "propanoicacid, 2-methyl-, 3-hexenyl ester (9ci); 3-hexenyl isobutanoate; 3-hexenylisobutyrate" );
-standardThermochemistry
-{
-    dHf_298   -455070.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     580.7;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-199270.0
-}

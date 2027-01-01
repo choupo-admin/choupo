@@ -11,16 +11,8 @@ formula     C20H39NO2;
 CAS         3282-75-5;
 InChIKey    VPHOSDZKGZRSAI-UHFFFAOYSA-N;
 MW          325.537;      // g/mol [origin=calculated method=formula-sum]
-Tc          975.25;      // K   [origin=predictive method=joback]
-Pc          10.935;      // bar [origin=predictive method=joback]
-omega       0.9833;      // -   [origin=predictive method=lee-kesler]
-Tb          792.11;      // K   [origin=predictive method=joback]
-HvapTb      78120.0;      // J/mol [origin=predictive method=joback]
+// Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
 
-vaporPressure
-{
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
-}
 idealGasHeatCapacity
 {
     model         polynomial;   // J/(mol K), T in K [est: joback_gc]
@@ -30,11 +22,13 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 1; } { group CH2; count 14; } { group CH=CH; count 1; } { group CH2COO; count 1; } { group CH2NH2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 14; } { group CH=CH; count 1; } { group CH2COO; count 1; } { group CH2NH2; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2; count 16; } { group dCH; count 2; } { group COO; count 1; } { group NH2; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "monoethanolamine oleate;9-octadecenoic acid (9z)-, compd. with 2-aminoethanol (1:1);oleic acid, 2-aminoethanol salt (6ci);9-octadecenoic acid (z)-, compd. with 2-aminoethanol;cis-9-octadecenoic acid, ethanolamine salt;oleic acid, ethanolamine salt" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -622400.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1031.35;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-46180.0
 }

@@ -1,0 +1,70 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyrrolidine, 1-(2-hydroxy-3-pyrrolidin-1-yl)propyl-  (C11H22N2O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        pyrrolidine12Hydroxy3Pyrrolidin1YlPropyl;
+formula     C11H22N2O;
+reviewStatus interim;
+InChIKey    IMHRMXJMEAPBMG-UHFFFAOYSA-N;
+MW          198.310;      // g/mol [origin=calculated method=formula-sum]
+Tc          740.74;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          30.796;      // bar [origin=predictive method=joback]
+omega       1.0485;      // -   [origin=derived method=lee-kesler]
+Tb          562.23;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      51602.9;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.0337549  1902.7862  -89.844);
+    Trange        (200.0  582.2);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1268.562 -1.0214185 0.00032323329);
+    Trange        (200.0  562.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.592661  0.00157596  0);
+    Trange        (200.0  562.2);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -18.298706;
+        B     4773.9292;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  562.2;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.5415154;
+        D     -0.00090498;
+        E     0;
+        Tmin  200.0;
+        Tmax  562.2;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.058411737;
+    B     0;
+    Tc    864.97;
+    n     1.16685;
+    Tmin  200.0;
+    Tmax  562.2;
+}

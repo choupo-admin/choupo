@@ -11,16 +11,8 @@ formula     C11H22O6;
 CAS         75507-25-4;
 InChIKey    YHIQMMGCRYKJLB-UHFFFAOYSA-N;
 MW          250.291;      // g/mol [origin=calculated method=formula-sum]
-Tc          968.65;      // K   [origin=predictive method=joback]
-Pc          30.967;      // bar [origin=predictive method=joback]
-omega       1.0643;      // -   [origin=predictive method=lee-kesler]
-Tb          736.19;      // K   [origin=predictive method=joback]
-HvapTb      81286.0;      // J/mol [origin=predictive method=joback]
+// Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
 
-vaporPressure
-{
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
-}
 idealGasHeatCapacity
 {
     model         polynomial;   // J/(mol K), T in K [est: joback_gc]
@@ -35,6 +27,7 @@ groups
 aliases     ( "1,4,7,10,13-pentaoxacyclopentadec-2-ylmethanol" "2-hydroxymethyl-15-crown-5" "2-hydroxymethyl-15-crown-5;" "2-(hydroxymethyl)-15-crown 5-ether" "2-(hydroxymethyl)-15-crown-5-ether" "(2,5,8,11,14-pentaoxacyclopentadecyl)methan-1-ol" "1,4,7,10,13-pentaoxacyclopentadec-2-yl-methanol" "1,4,7,10,13-pentaoxacyclopentadecan-2-ylmethanol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1083720.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     527.61;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-610130.0
 }

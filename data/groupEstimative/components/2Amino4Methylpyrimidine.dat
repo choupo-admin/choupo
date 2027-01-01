@@ -1,0 +1,48 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-amino-4-methylpyrimidine  (C5H7N3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        2Amino4Methylpyrimidine;
+formula     C5H7N3;
+reviewStatus interim;
+InChIKey    GHCFWKFREBNSPC-UHFFFAOYSA-N;
+MW          109.132;      // g/mol [origin=calculated method=formula-sum]
+Tb          640.35;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      72501.6;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.7009302  2386.9525  -131.967);
+    Trange        (440.0  660.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.8843941  0.00164429  0);
+    Trange        (440.0  640.3);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -15.781841;
+        B     3874.7756;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  440.0;
+        Tmax  640.3;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.067547727;
+    B     0;
+    Tc    985.15;
+    n     1.26725;
+    Tmin  440.0;
+    Tmax  640.3;
+}

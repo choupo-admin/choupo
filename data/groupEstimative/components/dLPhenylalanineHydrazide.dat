@@ -1,0 +1,74 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: dL-Phenylalanine, hydrazide-  (C9H13N3O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        dLPhenylalanineHydrazide;
+formula     C9H13N3O;
+reviewStatus interim;
+InChIKey    UHYBQLHLHAROJR-UHFFFAOYSA-N;
+MW          179.223;      // g/mol [origin=calculated method=formula-sum]
+Tc          917.52;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          41.463;      // bar [origin=predictive method=joback]
+omega       1.0066;      // -   [origin=derived method=lee-kesler]
+Tb          679.64;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      69295.9;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.21914  2265.5654  -141.943);
+    Trange        (200.0  699.6);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1756.3244 -2.0724085 0.0008533745);
+    Trange        (200.0  679.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.6303316  0.00097425  0);
+    Trange        (200.0  679.6);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -19.604948;
+        B     5878.9971;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  679.6;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.2820872;
+        D     -0.00086934;
+        E     0;
+        Tmin  200.0;
+        Tmax  679.6;
+    }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-24.559916 0.95103783 -0.00060441762 1.4215957e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   3790.5;      // J/mol ideal gas [network, indicative only]
+    s_298     512.703;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 98079.0; }
+}

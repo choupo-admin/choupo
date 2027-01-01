@@ -1,0 +1,35 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: methylhydrazine  (CH6N2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        methylhydrazine;
+formula     CH6N2;
+reviewStatus interim;
+InChIKey    HDZGCSFEDULWCS-UHFFFAOYSA-N;
+MW          46.073;      // g/mol [origin=calculated method=formula-sum]
+Tc          552.36;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          64.619;      // bar [origin=predictive method=joback]
+omega       0.3852;      // -   [origin=derived method=lee-kesler]
+Tb          356.23;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      37423.5;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.6640829  1408.7099  -53.8209);
+    Trange        (230.0  376.2);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1305.6501 -1.8321234 0.00095258137);
+    Trange        (230.0  356.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.3656374  0.00187407  0);
+    Trange        (230.0  356.2);
+}

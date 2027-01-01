@@ -1,0 +1,35 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: hydrazine, ethyl-  (C2H8N2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        hydrazineEthyl;
+formula     C2H8N2;
+reviewStatus interim;
+InChIKey    WHRIKZCFRVTHJH-UHFFFAOYSA-N;
+MW          60.100;      // g/mol [origin=calculated method=formula-sum]
+Tc          563.75;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          55.692;      // bar [origin=predictive method=joback]
+omega       0.4337;      // -   [origin=derived method=lee-kesler]
+Tb          372.20;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      38638.4;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.5916496  1443.6067  -57.4141);
+    Trange        (200.0  392.2);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1256.6312 -1.6641966 0.00083096885);
+    Trange        (200.0  372.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.530874  0.00199633  0);
+    Trange        (200.0  372.2);
+}

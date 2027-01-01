@@ -1,0 +1,26 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4-Biphenylsulfonic acid  (C12H10O3S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        4BiphenylsulfonicAcid;
+formula     C12H10O3S;
+reviewStatus interim;
+InChIKey    XDTYUYVIGLIFCW-UHFFFAOYSA-N;
+MW          234.269;      // g/mol [origin=calculated method=formula-sum]
+Tb          671.10;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      69014.6;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.3019526  2306.0066  -134.35);
+    Trange        (420.0  691.1);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1801.2176 -1.7112734 0.00057027604);
+    Trange        (420.0  671.1);
+}

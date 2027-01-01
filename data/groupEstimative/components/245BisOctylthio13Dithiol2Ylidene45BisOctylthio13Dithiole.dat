@@ -1,0 +1,26 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-[4,5-bis(octylthio)-1,3-dithiol-2-ylidene]-4,5-bis(octylthio)-1,3-dithiole  (C38H68S8)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        245BisOctylthio13Dithiol2Ylidene45BisOctylthio13Dithiole;
+formula     C38H68S8;
+reviewStatus interim;
+InChIKey    XHPONLZIAMCCOT-UHFFFAOYSA-N;
+MW          781.442;      // g/mol [origin=calculated method=formula-sum]
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  7.2431863  0.00068507  0);
+    Trange        (330.0  550.0);
+}
+surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
+{
+    A     0.16151084;
+    B     0;
+    Tc    1153.85;
+    n     5.24951;
+    Tmin  330.0;
+    Tmax  550.0;
+}

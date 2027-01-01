@@ -1,0 +1,62 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Quinclorac  (C10H5Cl2NO2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        quinclorac;
+formula     C10H5Cl2NO2;
+reviewStatus interim;
+InChIKey    FFSSWMQPCJRCRV-UHFFFAOYSA-N;
+MW          242.055;      // g/mol [origin=calculated method=formula-sum]
+Tc          885.29;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          37.592;      // bar [origin=predictive method=joback]
+omega       0.9905;      // -   [origin=derived method=lee-kesler]
+Tb          658.77;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      64073.8;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.2379814  2322.6094  -109.979);
+    Trange        (550.0  678.8);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.157707;
+        B     2938.8623;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  550.0;
+        Tmax  658.8;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.8953268;
+        D     -0.00051206;
+        E     0;
+        Tmin  550.0;
+        Tmax  658.8;
+    }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-11.167636 0.94565638 -0.00076597862 2.4195405e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -210229.5;      // J/mol ideal gas [network, indicative only]
+    s_298     476.311;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 106934.0; }
+}

@@ -1,0 +1,54 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: aniline, 3-methylsulphonyl-  (C7H9NO2S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        aniline3Methylsulphonyl;
+formula     C7H9NO2S;
+reviewStatus interim;
+InChIKey    MBNPJRQKQLLRIS-UHFFFAOYSA-N;
+MW          171.214;      // g/mol [origin=calculated method=formula-sum]
+Tb          685.75;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      68654.3;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.2364349  2347.1505  -130.961);
+    Trange        (200.0  705.7);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1883.1789 -2.1335363 0.00085078072);
+    Trange        (200.0  685.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.2466102  0.00167764  0);
+    Trange        (200.0  685.7);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -15.064685;
+        B     3938.4736;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  685.7;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.099048621;
+    B     0;
+    Tc    1055.00;
+    n     1.70421;
+    Tmin  200.0;
+    Tmax  685.7;
+}

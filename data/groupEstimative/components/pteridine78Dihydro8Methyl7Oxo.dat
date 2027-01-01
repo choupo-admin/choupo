@@ -1,0 +1,42 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pteridine, 7,8-dihydro-8-methyl-7-oxo-  (C7H6N4O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        pteridine78Dihydro8Methyl7Oxo;
+formula     C7H6N4O;
+reviewStatus interim;
+InChIKey    AUYUOHQABGMBSA-UHFFFAOYSA-N;
+MW          162.152;      // g/mol [origin=calculated method=formula-sum]
+Tc          916.86;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          55.775;      // bar [origin=predictive method=joback]
+omega       0.7248;      // -   [origin=derived method=lee-kesler]
+Tb          640.15;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      56585.6;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (3.9437486  2150.1161  -94.1595);
+    Trange        (200.0  660.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.1993511  0.00148049  0);
+    Trange        (200.0  640.1);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -14.459425;
+        B     3319.1853;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  640.1;
+    }
+}

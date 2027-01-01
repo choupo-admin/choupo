@@ -11,16 +11,8 @@ formula     C22H40O7;
 CAS         66104-67-4;
 InChIKey    LSDNCMFQVGKKGP-UHFFFAOYSA-N;
 MW          416.555;      // g/mol [origin=calculated method=formula-sum]
-Tc          1202.15;      // K   [origin=predictive method=joback]
-Pc          9.555;      // bar [origin=predictive method=joback]
-omega       0.8836;      // -   [origin=predictive method=lee-kesler]
-Tb          978.11;      // K   [origin=predictive method=joback]
-HvapTb      96325.0;      // J/mol [origin=predictive method=joback]
+// Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
 
-vaporPressure
-{
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
-}
 idealGasHeatCapacity
 {
     model         polynomial;   // J/(mol K), T in K [est: joback_gc]
@@ -30,11 +22,13 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 1; } { group CH2; count 14; } { group CH=CH; count 1; } { group CH2O; count 3; } { group COOH; count 1; } { group COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 14; } { group CH=CH; count 1; } { group CH2O; count 3; } { group COOH; count 1; } { group COO; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2; count 17; } { group dCH; count 2; } { group O; count 3; } { group COOH; count 1; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "4-[2-[2-(2-dodecoxyethoxy)ethoxy]ethoxy]-4-oxidanylidene-but-2-enoic acid" "2-butenedioic acid (2z)-, mono[2-[2-[2-(dodecyloxy)ethoxy]ethoxy]ethyl] ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1444400.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1144.6;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-754700.0
 }

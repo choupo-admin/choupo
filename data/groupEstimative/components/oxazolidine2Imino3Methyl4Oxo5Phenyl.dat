@@ -1,0 +1,61 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: oxazolidine, 2-imino-3-methyl-4-oxo-5-phenyl-  (C10H10N2O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        oxazolidine2Imino3Methyl4Oxo5Phenyl;
+formula     C10H10N2O2;
+reviewStatus interim;
+InChIKey    CPQSQPKJKKHGPO-UHFFFAOYSA-N;
+MW          190.202;      // g/mol [origin=calculated method=formula-sum]
+Tb          599.51;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      63942.1;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.5720351  2243.8261  -108.124);
+    Trange        (200.0  619.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.214956  0.00153807  0);
+    Trange        (200.0  599.5);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.390372;
+        B     2386.8735;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  599.5;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.8069016;
+        D     -0.00022432;
+        E     0;
+        Tmin  200.0;
+        Tmax  599.5;
+    }
+}
+surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
+{
+    A     0.077491005;
+    B     0;
+    Tc    922.32;
+    n     1.25889;
+    Tmin  200.0;
+    Tmax  599.5;
+}

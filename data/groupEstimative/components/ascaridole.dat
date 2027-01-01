@@ -1,0 +1,70 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Ascaridole  (C10H16O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        ascaridole;
+formula     C10H16O2;
+reviewStatus interim;
+InChIKey    MGYMHQJELJYRQS-UHFFFAOYSA-N;
+MW          168.236;      // g/mol [origin=calculated method=formula-sum]
+Tc          660.17;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          32.579;      // bar [origin=predictive method=joback]
+omega       0.4178;      // -   [origin=derived method=lee-kesler]
+Tb          453.96;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      41566.6;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.0827081  1577.6694  -66.9886);
+    Trange        (280.0  474.0);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1279.6825 -1.1368238 0.0003928669);
+    Trange        (280.0  454.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.1994791  0.00143807  0);
+    Trange        (280.0  454.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -11.79243;
+        B     1674.2042;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  280.0;
+        Tmax  454.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.7136334;
+        D     -0.00145583;
+        E     0;
+        Tmin  280.0;
+        Tmax  454.0;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.056168672;
+    B     0;
+    Tc    698.40;
+    n     1.27808;
+    Tmin  280.0;
+    Tmax  454.0;
+}

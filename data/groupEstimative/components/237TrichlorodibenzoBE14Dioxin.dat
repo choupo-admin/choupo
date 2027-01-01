@@ -1,0 +1,45 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,3,7-trichlorodibenzo[b,e][1,4]dioxin  (C12H5Cl3O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        237TrichlorodibenzoBE14Dioxin;
+formula     C12H5Cl3O2;
+reviewStatus interim;
+InChIKey    ZSIZNEVHVVRPFF-UHFFFAOYSA-N;
+MW          287.520;      // g/mol [origin=calculated method=formula-sum]
+Tc          856.57;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          31.776;      // bar [origin=predictive method=joback]
+omega       0.7763;      // -   [origin=derived method=lee-kesler]
+Tb          627.47;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      58300.3;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.1524284  2223.1386  -91.3448);
+    Trange        (200.0  647.5);
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -2.1574126;
+        D     -5.677e-05;
+        E     0;
+        Tmin  200.0;
+        Tmax  627.5;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.073791969;
+    B     0;
+    Tc    965.33;
+    n     1.46967;
+    Tmin  200.0;
+    Tmax  627.5;
+}

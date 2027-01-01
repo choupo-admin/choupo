@@ -1,0 +1,64 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 9-anthracenecarbonitrile  (C15H9N)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        9Anthracenecarbonitrile;
+formula     C15H9N;
+reviewStatus interim;
+InChIKey    KEQZHLAEKAVZLY-UHFFFAOYSA-N;
+MW          203.244;      // g/mol [origin=calculated method=formula-sum]
+Tc          969.37;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          27.936;      // bar [origin=predictive method=joback]
+omega       0.7234;      // -   [origin=derived method=lee-kesler]
+Tb          711.61;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      55988.1;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.4747631  2083.7886  -110.926);
+    Trange        (450.0  731.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.3345175  0.00129992  0);
+    Trange        (450.0  711.6);
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -2.1331476;
+        D     0.00045958;
+        E     0;
+        Tmin  450.0;
+        Tmax  711.6;
+    }
+}
+surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
+{
+    A     0.055443832;
+    B     0;
+    Tc    1094.78;
+    n     0.996142;
+    Tmin  450.0;
+    Tmax  711.6;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-99.322079 1.3838177 -0.0011522909 3.8567998e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   373339.0;      // J/mol ideal gas [network, indicative only]
+    s_298     433.247;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 95056.0; }
+}

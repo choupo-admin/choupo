@@ -1,0 +1,65 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-hydroxy-2-(2-iodophenyl)acetic acid  (C8H7IO3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        2Hydroxy22IodophenylAceticAcid;
+formula     C8H7IO3;
+reviewStatus interim;
+InChIKey    OVMORXHSBKENPM-UHFFFAOYSA-N;
+MW          278.045;      // g/mol [origin=calculated method=formula-sum]
+Tc          844.03;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          44.267;      // bar [origin=predictive method=joback]
+omega       1.2446;      // -   [origin=derived method=lee-kesler]
+Tb          638.87;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      69712.4;      // J/mol [origin=derived method=Clapeyron]
+Tm          382.10;      // K   [origin=measured doi=10.1021/je500845d]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.5693733  2334.4567  -127.334);
+    Trange        (382.1  658.9);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (2256.3797 -1.8515884 0.00056054381);
+    Trange        (382.1  638.9);
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.923058;
+        D     -0.00030895;
+        E     0;
+        Tmin  382.1;
+        Tmax  638.9;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.067747701;
+    B     0;
+    Tc    982.87;
+    n     1.0957;
+    Tmin  382.1;
+    Tmax  638.9;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (0.45369795 0.74252311 -0.00055319934 1.6291466e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -398126.5;      // J/mol ideal gas [network, indicative only]
+    s_298     497.482;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 110740.0; }
+}

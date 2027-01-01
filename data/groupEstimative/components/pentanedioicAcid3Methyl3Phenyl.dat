@@ -1,0 +1,63 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pentanedioic acid, 3-methyl-3-phenyl-  (C12H14O4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        pentanedioicAcid3Methyl3Phenyl;
+formula     C12H14O4;
+reviewStatus interim;
+InChIKey    LEHVKCUBJITYCL-UHFFFAOYSA-N;
+MW          222.240;      // g/mol [origin=calculated method=formula-sum]
+Tc          836.04;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          29.473;      // bar [origin=predictive method=joback]
+omega       1.1948;      // -   [origin=derived method=lee-kesler]
+Tb          645.87;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      81541.6;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.9492524  2393.5407  -161.697);
+    Trange        (200.0  665.9);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1658.68 -1.5711582 0.00055300885);
+    Trange        (200.0  645.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.7078846  0.00091475  0);
+    Trange        (200.0  645.9);
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.4036066;
+        D     -0.00102312;
+        E     0;
+        Tmin  200.0;
+        Tmax  645.9;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.065635088;
+    B     0;
+    Tc    993.65;
+    n     1.3112;
+    Tmin  200.0;
+    Tmax  645.9;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-18.003557 1.0761165 -0.00072222336 1.9006264e-07);
+    Trange        (298.15  1000);
+}

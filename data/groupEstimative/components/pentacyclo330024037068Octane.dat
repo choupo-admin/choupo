@@ -30,11 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH; count 8; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group c-CH; count 8; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH_ring; count 8; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "pentacyclo(3.3.0.02,4.03,7.06,8)octane" "cuneane" );
-standardThermochemistry
-{
-    dHf_298   137650.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     -250.24;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=381800.0
-}

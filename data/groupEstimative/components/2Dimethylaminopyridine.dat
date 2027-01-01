@@ -1,25 +1,73 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 2-dimethylaminopyridine  (C7H10N2, CAS 5683-33-0)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: pyridine, 2-dimethylamino-  (C7H10N2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        2Dimethylaminopyridine;
 formula     C7H10N2;
+reviewStatus interim;
 CAS         5683-33-0;
 InChIKey    PSHKMPUSSFXUIA-UHFFFAOYSA-N;
 MW          122.171;      // g/mol [origin=calculated method=formula-sum]
-Tc          674.45;      // K   [origin=predictive method=joback]
+Tc          683.78;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          41.091;      // bar [origin=predictive method=joback]
-omega       0.3961;      // -   [origin=predictive method=lee-kesler]
-Tb          452.58;      // K   [origin=predictive method=joback]
-HvapTb      41705.0;      // J/mol [origin=predictive method=joback]
+omega       0.3961;      // -   [origin=derived method=lee-kesler]
+Tb          458.84;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      44193.9;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.3840568  1748.3571  -59.5211);
+    Trange        (310.0  478.8);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1323.3135 -1.2656065 0.00045958096);
+    Trange        (310.0  458.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.9821056  0.00127899  0);
+    Trange        (310.0  458.8);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.473001;
+        B     1432.6121;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  310.0;
+        Tmax  458.8;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.5434302;
+        D     -0.00121284;
+        E     0;
+        Tmin  310.0;
+        Tmax  458.8;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.060595989;
+    B     0;
+    Tc    705.91;
+    n     1.05444;
+    Tmin  310.0;
+    Tmax  458.8;
 }
 idealGasHeatCapacity
 {
@@ -27,14 +75,16 @@ idealGasHeatCapacity
     coefficients  (-38.01 0.7476 -0.00051006 1.368e-07);
     Trange        (200 1000);
 }
-groups
-{
-    unifac ( { group CH3; count 1; } { group CH3N; count 1; } { group C5H4N; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
-    joback ( { group CH3; count 2; } { group dCH_ring; count 4; } { group dC_ring; count 1; } { group N; count 1; } { group Nd_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
-}
-aliases     ( "n,n-dimethylpyridin-2-amine" "2-dimethylaminopyridin" "dimethylamino-2 pyridine" "2-(dimethylamino)pyridine" "2-dimethylaminopyridine cobalt complex" "2-pyridinamine, n,n-dimethyl-" "dimethylaminopyridin" "pyridine, 2-dimethylamino-" "dimethylaminopyridine" "dimethylamino pyridine" "dimethyl-2-pyridylamine" "(dimethylamino)-2-pyridine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   149040.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     351.02;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=308300.0
 }
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH3N; count 1; } { group C5H4N; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group ACH; count 3; } { group CH3N; count 1; } { group AC2HN; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group dCH_ring; count 4; } { group dC_ring; count 1; } { group N; count 1; } { group Nd_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "n,n-dimethylpyridin-2-amine" "2-dimethylaminopyridin" "dimethylamino-2 pyridine" "2-(dimethylamino)pyridine" "2-dimethylaminopyridine cobalt complex" "2-pyridinamine, n,n-dimethyl-" "dimethylaminopyridin" "pyridine, 2-dimethylamino-" "dimethylaminopyridine" "dimethylamino pyridine" "dimethyl-2-pyridylamine" "(dimethylamino)-2-pyridine" );

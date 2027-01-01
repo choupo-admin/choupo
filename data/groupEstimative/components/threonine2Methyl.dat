@@ -1,0 +1,29 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: threonine, 2-methyl-  (C5H11NO3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        threonine2Methyl;
+formula     C5H11NO3;
+reviewStatus interim;
+InChIKey    NWZTXAMTDLRLFP-WUJLRWPWSA-N;
+MW          133.147;      // g/mol [origin=calculated method=formula-sum]
+Tc          725.87;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          48.698;      // bar [origin=predictive method=joback]
+omega       1.2424;      // -   [origin=derived method=lee-kesler]
+Tb          546.17;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      68399.3;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (5.2028482  2255.2039  -112.24);
+    Trange        (200.0  566.2);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (17.503304 0.61702713 -0.00030906827 4.1322464e-08);
+    Trange        (298.15  1000);
+}

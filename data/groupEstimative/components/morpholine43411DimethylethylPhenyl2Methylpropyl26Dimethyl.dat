@@ -11,16 +11,8 @@ formula     C20H33NO;
 CAS         67306-03-0;
 InChIKey    RYAUSSKQMZRMAI-UHFFFAOYSA-N;
 MW          303.49;      // g/mol [origin=calculated method=formula-sum]
-Tc          948.65;      // K   [origin=predictive method=joback]
-Pc          14.144;      // bar [origin=predictive method=joback]
-omega       0.7263;      // -   [origin=predictive method=lee-kesler]
-Tb          735.19;      // K   [origin=predictive method=joback]
-HvapTb      67869.0;      // J/mol [origin=predictive method=joback]
+// Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
 
-vaporPressure
-{
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
-}
 idealGasHeatCapacity
 {
     model         polynomial;   // J/(mol K), T in K [est: joback_gc]
@@ -35,6 +27,7 @@ groups
 aliases     ( "4-[3-(4-tert-butylphenyl)-2-methyl-propyl]-2,6-dimethyl-morpholine" "4-[3-(4-tert-butylphenyl)-2-methylpropyl]-2,6-dimethylmorpholine" "bas 421f" "(2s,6r)-2,6-dimethyl-4-[2-methyl-3-(4-tert-butylphenyl)propyl]morpholine" "agn-pc-00h3q3" "f964fb6e-261d-4d23-a69a-f826922addb1" "2,6-dimethyl-4-[2-methyl-3-(4-tert-butylphenyl)propyl]morpholine" "(2s,6r)-4-[(2s)-3-(4-tert-butylphenyl)-2-methylpropyl]-2,6-dimethylmorpholine" "morpholine, 4-[3-[4-(1,1-dimethylethyl)phenyl]-2-methylpropyl]-2,6-dimethyl-, cis-" "morpholine, 4-(3-(4-(1,1-dimethylethyl)phenyl)-2-methylpropyl)-2,6-dimethyl-, (4(r)-cis)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -269430.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     646.05;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=274200.0
 }

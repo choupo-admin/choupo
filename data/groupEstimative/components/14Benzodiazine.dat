@@ -1,0 +1,64 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,4-benzodiazine  (C8H6N2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        14Benzodiazine;
+formula     C8H6N2;
+reviewStatus interim;
+InChIKey    XSCHRSMBECNVNS-UHFFFAOYSA-N;
+MW          130.150;      // g/mol [origin=calculated method=formula-sum]
+Tc          755.39;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          50.442;      // bar [origin=predictive method=joback]
+omega       0.4406;      // -   [origin=derived method=lee-kesler]
+Tb          503.47;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      47568.3;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network anchored to measurements
+    // sources: doi:10.1021/je900702t
+    coefficients  (4.4178206  1985.9371  -53.3558);
+    Trange        (310.0  523.5);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1538.2202 -1.4913175 0.00054066439);
+    Trange        (310.0  503.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.9235306  0.00139534  0);
+    Trange        (310.0  503.5);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -12.179416;
+        B     1939.2446;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  310.0;
+        Tmax  503.5;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.066411337;
+    B     0;
+    Tc    774.56;
+    n     0.982082;
+    Tmin  310.0;
+    Tmax  503.5;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-40.667547 0.68839246 -0.00054107234 1.6843418e-07);
+    Trange        (298.15  1000);
+}

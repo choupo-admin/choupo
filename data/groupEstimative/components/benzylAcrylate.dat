@@ -1,40 +1,91 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: benzyl acrylate  (C10H10O2, CAS 2495-35-4)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: acrylic acid, benzyl ester  (C10H10O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        benzylAcrylate;
 formula     C10H10O2;
+reviewStatus interim;
 CAS         2495-35-4;
 InChIKey    GCTPMLUUWLLESL-UHFFFAOYSA-N;
 MW          162.188;      // g/mol [origin=calculated method=formula-sum]
-Tc          724.50;      // K   [origin=predictive method=joback]
+Tc          720.07;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          30.864;      // bar [origin=predictive method=joback]
-omega       0.5134;      // -   [origin=predictive method=lee-kesler]
-Tb          509.98;      // K   [origin=predictive method=joback]
-HvapTb      46867.0;      // J/mol [origin=predictive method=joback]
+omega       0.5134;      // -   [origin=derived method=lee-kesler]
+Tb          506.87;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      52030.4;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.5850635  1982.3719  -73.9714);
+    Trange        (250.0  526.9);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1400.2479 -1.2630976 0.00043892748);
+    Trange        (250.0  506.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.1765405  0.00142477  0);
+    Trange        (250.0  506.9);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.966048;
+        B     1786.0106;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  250.0;
+        Tmax  506.9;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.7024778;
+        D     -0.00086871;
+        E     0;
+        Tmin  250.0;
+        Tmax  506.9;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.061905246;
+    B     0;
+    Tc    779.79;
+    n     1.15619;
+    Tmin  250.0;
+    Tmax  506.9;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-17.689 0.8001 -0.0004797 9.36e-08);
-    Trange        (200 1000);
+    model         polynomial;   // network, expected within the project tolerance at 298.15 K; group-contribution shape
+    coefficients  (-34.934226 0.88071459 -0.00065073762 1.95312e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -209528.0;      // J/mol ideal gas [network, indicative only]
+    s_298     465.169;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 64121.0; }
 }
 groups
 {
     unifac ( { group CH2=CH; count 1; } { group ACH; count 5; } { group ACCH2; count 1; } { group COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2=CH; count 1; } { group ACH; count 5; } { group ACCH2; count 1; } { group COO; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2; count 1; } { group dCH2; count 1; } { group dCH; count 1; } { group dCH_ring; count 5; } { group dC_ring; count 1; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "(phenylmethyl) prop-2-enoate" "2-propenoic acid, phenylmethyl ester" "benzylacrylate" "phenylmethyl prop-2-enoate" "benzyl prop-2-enoate" "acrylic acid, benzyl ester" "benzyl-acrylate" "acrylicacidbenzylester" );
-standardThermochemistry
-{
-    dHf_298   -205050.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     485.79;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-76800.0
-}

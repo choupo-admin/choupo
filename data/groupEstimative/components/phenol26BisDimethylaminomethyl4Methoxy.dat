@@ -1,0 +1,70 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: phenol, 2,6-bis(dimethylaminomethyl)-4-methoxy-  (C13H22N2O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        phenol26BisDimethylaminomethyl4Methoxy;
+formula     C13H22N2O2;
+reviewStatus interim;
+InChIKey    HIXNUSUJXZDHKB-UHFFFAOYSA-N;
+MW          238.331;      // g/mol [origin=calculated method=formula-sum]
+Tc          792.92;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          24.100;      // bar [origin=predictive method=joback]
+omega       0.9751;      // -   [origin=derived method=lee-kesler]
+Tb          607.16;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      63411.0;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.5617718  2310.3432  -100.072);
+    Trange        (200.0  627.2);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1350.3374 -1.1828224 0.00039570473);
+    Trange        (200.0  607.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.693288  0.00133211  0);
+    Trange        (200.0  607.2);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -15.318387;
+        B     3382.3057;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  607.2;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.6908548;
+        D     -0.00068341;
+        E     0;
+        Tmin  200.0;
+        Tmax  607.2;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.061490927;
+    B     0;
+    Tc    934.10;
+    n     1.54496;
+    Tmin  200.0;
+    Tmax  607.2;
+}

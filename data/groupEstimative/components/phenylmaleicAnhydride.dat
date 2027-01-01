@@ -1,0 +1,71 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: phenylmaleic anhydride  (C10H6O3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        phenylmaleicAnhydride;
+formula     C10H6O3;
+reviewStatus interim;
+InChIKey    QZYCWJVSPFQUQC-UHFFFAOYSA-N;
+MW          174.155;      // g/mol [origin=calculated method=formula-sum]
+Tc          837.81;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          37.963;      // bar [origin=predictive method=joback]
+omega       0.6488;      // -   [origin=derived method=lee-kesler]
+Tb          594.09;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      60019.1;      // J/mol [origin=derived method=Clapeyron]
+Tm          393.35;      // K   [origin=measured doi=10.1016/j.jct.2018.12.001]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.3614774  2135.9362  -103.716);
+    Trange        (393.4  614.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.1245474  0.0015762  0);
+    Trange        (393.4  594.1);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -11.644095;
+        B     2093.8108;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  393.4;
+        Tmax  594.1;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.8953612;
+        D     0.00010431;
+        E     0;
+        Tmin  393.4;
+        Tmax  594.1;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.064031904;
+    B     0;
+    Tc    913.98;
+    n     0.842906;
+    Tmin  393.4;
+    Tmax  594.1;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-24.982961 0.72627521 -0.00057602811 1.814139e-07);
+    Trange        (298.15  1000);
+}

@@ -1,0 +1,57 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyrimidine, hexahydro-  (C4H10N2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        pyrimidineHexahydro;
+formula     C4H10N2;
+reviewStatus interim;
+InChIKey    DKYBVKMIZODYKL-UHFFFAOYSA-N;
+MW          86.138;      // g/mol [origin=calculated method=formula-sum]
+Tc          644.07;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          57.917;      // bar [origin=predictive method=joback]
+omega       0.3409;      // -   [origin=derived method=lee-kesler]
+Tb          414.35;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      42790.7;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.313778  1425.6327  -83.4321);
+    Trange        (200.0  434.4);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1293.8974 -1.2233181 0.00045968051);
+    Trange        (200.0  414.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.79624  0.00149912  0);
+    Trange        (200.0  414.4);
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.655974;
+        D     -0.0005818;
+        E     0;
+        Tmin  200.0;
+        Tmax  414.4;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.048814195;
+    B     0;
+    Tc    644.07;
+    n     0.518756;
+    Tmin  200.0;
+    Tmax  414.4;
+}

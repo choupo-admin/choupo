@@ -30,11 +30,13 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH2S; count 5; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2S; count 5; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2_ring; count 5; } { group S_ring; count 5; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1,3,5,7,9-pentathiacyclodecane" "1,3,5,7,9-pentathiecane(7ci,8ci,9ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   129790.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     693.13;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=174280.0
 }

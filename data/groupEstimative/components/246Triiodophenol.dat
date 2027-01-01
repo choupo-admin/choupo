@@ -1,40 +1,53 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 2,4,6-triiodophenol  (C6H3I3O, CAS 609-23-4)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 2,4,6-Triiodophenol  (C6H3I3O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        246Triiodophenol;
 formula     C6H3I3O;
+reviewStatus interim;
 CAS         609-23-4;
 InChIKey    VAPDZNUFNKUROY-UHFFFAOYSA-N;
-MW          471.789;      // g/mol [origin=calculated method=formula-sum]
-Tc          1072.54;      // K   [origin=predictive method=joback]
+MW          471.801;      // g/mol [origin=calculated method=formula-sum]
+Tc          1081.23;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          50.299;      // bar [origin=predictive method=joback]
-omega       0.5649;      // -   [origin=predictive method=lee-kesler]
-Tb          733.56;      // K   [origin=predictive method=joback]
-HvapTb      73683.0;      // J/mol [origin=predictive method=joback]
+omega       0.5649;      // -   [origin=derived method=lee-kesler]
+Tb          739.50;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      65209.8;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.8402771  2360.7451  -123.855);
+    Trange        (430.0  759.5);
+}
+surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
+{
+    A     0.096989379;
+    B     0;
+    Tc    1137.70;
+    n     2.10564;
+    Tmin  430.0;
+    Tmax  739.5;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (18.28 0.6475 -0.00070028 2.887e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (13.446635 0.70523135 -0.00067715709 2.4945507e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   206707.0;      // J/mol ideal gas [network, indicative only]
+    s_298     447.782;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 93912.0; }
 }
 groups
 {
     unifac ( { group ACH; count 2; } { group AC; count 3; } { group ACOH; count 1; } { group I; count 3; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 2; } { group AC; count 3; } { group ACOH; count 1; } { group I; count 3; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group dCH_ring; count 2; } { group dC_ring; count 4; } { group I; count 3; } { group OH_phenol; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2,4,6-tris(iodanyl)phenol" "phenol, 2,4,6-triiodo-" "2,6-triiodophenol" "2,4,6-trijodfenol" "phenol,4,6-triiodo-" "2,4,6-triiodo-phenol" "2,4,6-triiodo-phenol(tip)" "2,4,6-trijodfenol;bobel24;phenol, 2,4,6-triiodo-;2,4,6-triiodophenol, 98+%" );
-standardThermochemistry
-{
-    dHf_298   99720.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     464.28;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=112530.0
-}

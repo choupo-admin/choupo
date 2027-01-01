@@ -1,25 +1,80 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: ethyl 4-dimethylaminobenzoate  (C11H15NO2, CAS 10287-53-3)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: Ethyl 4-dimethylaminobenzoate  (C11H15NO2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        ethyl4Dimethylaminobenzoate;
 formula     C11H15NO2;
+reviewStatus interim;
 CAS         10287-53-3;
 InChIKey    FZUGPQWGEGAKET-UHFFFAOYSA-N;
 MW          193.246;      // g/mol [origin=calculated method=formula-sum]
-Tc          758.52;      // K   [origin=predictive method=joback]
+Tc          800.87;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          26.164;      // bar [origin=predictive method=joback]
-omega       0.6497;      // -   [origin=predictive method=lee-kesler]
-Tb          553.60;      // K   [origin=predictive method=joback]
-HvapTb      52468.0;      // J/mol [origin=predictive method=joback]
+omega       0.6497;      // -   [origin=derived method=lee-kesler]
+Tb          584.51;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      64205.6;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.7582362  2300.9373  -100.357);
+    Trange        (340.0  604.5);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1375.8084 -1.0969882 0.00033180734);
+    Trange        (340.0  584.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.3473911  0.00146818  0);
+    Trange        (340.0  584.5);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -13.121033;
+        B     2491.8975;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  340.0;
+        Tmax  584.5;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.6950688;
+        D     -0.00071001;
+        E     0;
+        Tmin  340.0;
+        Tmax  584.5;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.056454427;
+    B     0;
+    Tc    899.24;
+    n     1.1579;
+    Tmin  340.0;
+    Tmax  584.5;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -327108.5;      // J/mol ideal gas [network, indicative only]
+    s_298     529.338;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 84233.0; }
 }
 idealGasHeatCapacity
 {
@@ -30,11 +85,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 2; } { group CH2; count 1; } { group ACH; count 4; } { group AC; count 2; } { group CH3N; count 1; } { group COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 1; } { group ACH; count 4; } { group AC; count 2; } { group CH3N; count 1; } { group COO; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 3; } { group CH2; count 1; } { group dCH_ring; count 4; } { group dC_ring; count 2; } { group COO; count 1; } { group N; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "ethyl 4-(dimethylamino)benzoate" "parbenate" "benzoic acid, 4-(dimethylamino)-, ethyl ester" "ethyl-p-dimethylaminobenzoate" "ethyl-4-dimethylaminobenzoate" "ethyl p-dimethylaminobenzoate" "m401" "4-(dimethylamino)benzoic acid ethyl ester" "4-(n,n-dimethylamino)benzoic acid ethyl ester" "benzoic acid, p-(dimethylamino)-, ethyl ester" );
-standardThermochemistry
-{
-    dHf_298   -295060.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     539.25;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-55070.0
-}

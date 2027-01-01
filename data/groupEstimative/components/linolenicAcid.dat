@@ -1,25 +1,81 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: linolenic acid  (C18H30O2, CAS 463-40-1)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: all-cis-9,12,15-octadecatrienoic acid  (C18H30O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        linolenicAcid;
 formula     C18H30O2;
+reviewStatus interim;
 CAS         463-40-1;
 InChIKey    DTOSIQBPPRVQHS-PDBXOOCHSA-N;
 MW          278.436;      // g/mol [origin=calculated method=formula-sum]
-Tc          959.75;      // K   [origin=predictive method=joback]
+Tc          756.91;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          13.707;      // bar [origin=predictive method=joback]
-omega       1.0283;      // -   [origin=predictive method=lee-kesler]
-Tb          769.43;      // K   [origin=predictive method=joback]
-HvapTb      72700.0;      // J/mol [origin=predictive method=joback]
+omega       1.0283;      // -   [origin=derived method=lee-kesler]
+Tb          606.82;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      77203.7;      // J/mol [origin=derived method=Clapeyron]
+Tm          262.26;      // K   [origin=measured doi=10.1016/j.tca.2016.02.008,10.1016/j.tca.2017.03.015]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.7032129  2014.9215  -177.881);
+    Trange        (262.3  626.8);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1224.4563 -1.1284883 0.00038709269);
+    Trange        (262.3  606.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.9472354  0.00131883  0);
+    Trange        (262.3  606.8);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.617516;
+        B     2556.6614;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  262.3;
+        Tmax  606.8;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.3294974;
+        D     -0.00147643;
+        E     0;
+        Tmin  262.3;
+        Tmax  606.8;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.057183928;
+    B     0;
+    Tc    933.56;
+    n     1.49903;
+    Tmin  262.3;
+    Tmax  606.8;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -417691.0;      // J/mol ideal gas [network, indicative only]
+    s_298     886.361;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 237064.8; }
 }
 idealGasHeatCapacity
 {
@@ -30,11 +86,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 1; } { group CH2; count 10; } { group CH=CH; count 3; } { group COOH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 10; } { group CH=CH; count 3; } { group COOH; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2; count 10; } { group dCH; count 6; } { group COOH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "(9z,12z,15z)-octadeca-9,12,15-trienoic acid" "alpha-linolenic acid" "linolenate" "9,12,15-octadecatrienoic acid" "alpha-linolenate" "linolenic acid (8ci)" "alpha-lnn" "9-cis,12-cis,15-cis-octadecatrienoic acid" "cis,cis,cis-9,12,15-octadecatrienoic acid" "9,12,15-octadecatrienoic acid, (z,z,z)-" "(9z,12z,15z)-octadecatrienoic acid" "(9,12,15)-linolenic acid" );
-standardThermochemistry
-{
-    dHf_298   -413460.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     890.53;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-2570.0
-}

@@ -1,0 +1,57 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: piperazine, 1-ethoxycarbonyl-  (C7H14N2O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        piperazine1Ethoxycarbonyl;
+formula     C7H14N2O2;
+reviewStatus interim;
+InChIKey    LNOQURRKNJKKBU-UHFFFAOYSA-N;
+MW          158.201;      // g/mol [origin=calculated method=formula-sum]
+Tc          745.10;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          36.776;      // bar [origin=predictive method=joback]
+omega       0.6159;      // -   [origin=derived method=lee-kesler]
+Tb          526.72;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      47695.4;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.0135415  1788.7521  -80.405);
+    Trange        (200.0  546.7);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1373.3018 -1.1271869 0.00036566489);
+    Trange        (200.0  526.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.1714035  0.00162093  0);
+    Trange        (200.0  526.7);
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.5247564;
+        D     -0.00108763;
+        E     0;
+        Tmin  200.0;
+        Tmax  526.7;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.06276696;
+    B     0;
+    Tc    810.34;
+    n     1.12971;
+    Tmin  200.0;
+    Tmax  526.7;
+}

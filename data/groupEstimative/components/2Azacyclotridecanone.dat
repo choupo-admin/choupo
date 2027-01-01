@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-azacyclotridecanone  (C12H23NO)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        2Azacyclotridecanone;
+formula     C12H23NO;
+reviewStatus interim;
+InChIKey    JHWNWJKBPDFINM-UHFFFAOYSA-N;
+MW          197.322;      // g/mol [origin=calculated method=formula-sum]
+Tc          853.55;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          27.789;      // bar [origin=predictive method=joback]
+omega       0.4913;      // -   [origin=derived method=lee-kesler]
+Tb          603.61;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      61202.0;      // J/mol [origin=derived method=Clapeyron]
+Tm          425.95;      // K   [origin=measured doi=10.1021/acs.jced.8b01193]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.2643222  2066.9555  -118.25);
+    Trange        (425.9  623.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.5065176  0.00162195  0);
+    Trange        (425.9  603.6);
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.5464904;
+        D     -0.00091468;
+        E     0;
+        Tmin  425.9;
+        Tmax  603.6;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.049959092;
+    B     0;
+    Tc    928.63;
+    n     0.7789;
+    Tmin  425.9;
+    Tmax  603.6;
+}

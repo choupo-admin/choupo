@@ -1,0 +1,29 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3-Azaheptanedioic acid, 4-carboxy-3-carboxymethyl-  (C9H13NO8)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        3AzaheptanedioicAcid4Carboxy3Carboxymethyl;
+formula     C9H13NO8;
+reviewStatus interim;
+InChIKey    VCVKIIDXVWEWSZ-UHFFFAOYSA-N;
+MW          263.202;      // g/mol [origin=calculated method=formula-sum]
+Tc          891.52;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          33.802;      // bar [origin=predictive method=joback]
+omega       2.0054;      // -   [origin=derived method=lee-kesler]
+Tb          725.28;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      93306.9;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.8064685  2487.5069  -207.129);
+    Trange        (200.0  745.3);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (64.487491 0.82403465 -0.00037927406 2.2508212e-08);
+    Trange        (298.15  1000);
+}

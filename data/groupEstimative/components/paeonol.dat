@@ -1,25 +1,73 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: paeonol  (C9H10O3, CAS 552-41-0)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 1-(2-hydroxy-4-methoxyphenyl)ethan-1-one  (C9H10O3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        paeonol;
 formula     C9H10O3;
+reviewStatus interim;
 CAS         552-41-0;
 InChIKey    UILPJVPSNHJFIK-UHFFFAOYSA-N;
 MW          166.176;      // g/mol [origin=calculated method=formula-sum]
-Tc          822.91;      // K   [origin=predictive method=joback]
+Tc          765.50;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          40.518;      // bar [origin=predictive method=joback]
-omega       0.7968;      // -   [origin=predictive method=lee-kesler]
-Tb          594.09;      // K   [origin=predictive method=joback]
-HvapTb      60736.0;      // J/mol [origin=predictive method=joback]
+omega       0.7968;      // -   [origin=derived method=lee-kesler]
+Tb          552.65;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      61398.1;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.8691811  2252.6066  -89.4801);
+    Trange        (360.0  572.6);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1488.7006 -1.1564085 0.00034364529);
+    Trange        (360.0  552.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.199429  0.00157451  0);
+    Trange        (360.0  552.6);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.736726;
+        B     2521.949;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  360.0;
+        Tmax  552.6;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.7035508;
+        D     -0.00038866;
+        E     0;
+        Tmin  360.0;
+        Tmax  552.6;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.056560142;
+    B     0;
+    Tc    850.23;
+    n     0.75436;
+    Tmin  360.0;
+    Tmax  552.6;
 }
 idealGasHeatCapacity
 {
@@ -27,14 +75,16 @@ idealGasHeatCapacity
     coefficients  (-0.96 0.78384 -0.00055662 1.6576e-07);
     Trange        (200 1000);
 }
-groups
-{
-    unifac ( { group ACH; count 3; } { group AC; count 2; } { group ACOH; count 1; } { group CH3CO; count 1; } { group CH3O; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
-    joback ( { group CH3; count 2; } { group dCH_ring; count 3; } { group dC_ring; count 3; } { group OH_phenol; count 1; } { group O; count 1; } { group CdO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
-}
-aliases     ( "1-(4-methoxy-2-oxidanyl-phenyl)ethanone" "2'-hydroxy-4'-methoxyacetophenone" "1-(2-hydroxy-4-methoxyphenyl)ethanone" "peonol" "2-hydroxy-4-methoxyacetophenone" "ethanone, 1-(2-hydroxy-4-methoxyphenyl)-" "4-o-methylresacetophenone" "resacetophenone-4-methyl ether" "acetophenone, 2'-hydroxy-4'-methoxy-" "1-(2-hydroxy-4-methoxyphenyl)ethan-1-one" "paeonol, peonol" "resacetophenone, 4-o-methyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -426140.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     458.42;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-260860.0
 }
+groups
+{
+    unifac ( { group ACH; count 3; } { group AC; count 2; } { group ACOH; count 1; } { group CH3CO; count 1; } { group CH3O; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 3; } { group AC; count 2; } { group ACOH; count 1; } { group CH3CO; count 1; } { group CH3O; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group dCH_ring; count 3; } { group dC_ring; count 3; } { group OH_phenol; count 1; } { group O; count 1; } { group CdO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1-(4-methoxy-2-oxidanyl-phenyl)ethanone" "2'-hydroxy-4'-methoxyacetophenone" "1-(2-hydroxy-4-methoxyphenyl)ethanone" "peonol" "2-hydroxy-4-methoxyacetophenone" "ethanone, 1-(2-hydroxy-4-methoxyphenyl)-" "4-o-methylresacetophenone" "resacetophenone-4-methyl ether" "acetophenone, 2'-hydroxy-4'-methoxy-" "1-(2-hydroxy-4-methoxyphenyl)ethan-1-one" "paeonol, peonol" "resacetophenone, 4-o-methyl ester" );

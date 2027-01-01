@@ -1,0 +1,44 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: salophen  (C15H13NO4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        salophen;
+formula     C15H13NO4;
+reviewStatus interim;
+InChIKey    TWIIVLKQFJBFPW-UHFFFAOYSA-N;
+MW          271.272;      // g/mol [origin=calculated method=formula-sum]
+Tc          917.85;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          31.526;      // bar [origin=predictive method=joback]
+omega       1.2659;      // -   [origin=derived method=lee-kesler]
+Tb          710.76;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      74716.9;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.328435  2418.7166  -151.219);
+    Trange        (450.0  730.8);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1739.7265 -1.6553382 0.00054370517);
+    Trange        (450.0  710.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.8548377  0.0010314  0);
+    Trange        (450.0  710.8);
+}
+surfaceTension   // network, screening only
+{
+    A     0.06633931;
+    B     0;
+    Tc    1093.47;
+    n     1.47877;
+    Tmin  450.0;
+    Tmax  710.8;
+}

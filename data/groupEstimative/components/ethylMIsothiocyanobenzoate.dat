@@ -1,0 +1,74 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Ethyl m-isothiocyanobenzoate  (C10H9NO2S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        ethylMIsothiocyanobenzoate;
+formula     C10H9NO2S;
+reviewStatus interim;
+InChIKey    MCHONYMFRSKTLR-UHFFFAOYSA-N;
+MW          207.247;      // g/mol [origin=calculated method=formula-sum]
+Tb          595.40;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      61371.4;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.4941465  2227.8832  -99.0401);
+    Trange        (200.0  615.4);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1583.1301 -1.4063541 0.00047724155);
+    Trange        (200.0  595.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.3441566  0.00142907  0);
+    Trange        (200.0  595.4);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.718056;
+        B     2341.1455;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  595.4;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.7531342;
+        D     -0.00056069;
+        E     0;
+        Tmin  200.0;
+        Tmax  595.4;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.073486417;
+    B     0;
+    Tc    916.00;
+    n     1.40974;
+    Tmin  200.0;
+    Tmax  595.4;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -103648.5;      // J/mol ideal gas [network, indicative only]
+    s_298     494.915;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 75827.0; }
+}

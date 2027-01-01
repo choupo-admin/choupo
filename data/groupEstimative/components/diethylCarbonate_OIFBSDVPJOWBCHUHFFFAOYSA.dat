@@ -1,0 +1,90 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: diethyl carbonate  (C5H10O3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        diethylCarbonate_OIFBSDVPJOWBCHUHFFFAOYSA;
+formula     C5H10O3;
+reviewStatus interim;
+InChIKey    OIFBSDVPJOWBCH-UHFFFAOYSA-N;
+MW          118.132;      // g/mol [origin=calculated method=formula-sum]
+Tc          578.15;      // K   [origin=measured doi=10.1016/j.fluid.2018.04.021,10.1021/acs.jced.8b00298]
+Pc          32.130;      // bar [origin=measured doi=10.1016/j.fluid.2018.04.021,10.1021/acs.jced.8b00298]
+omega       0.4369;      // -   [origin=derived method=lee-kesler]
+Tb          399.29;      // K   [origin=measured doi=10.1016/j.jct.2004.09.009,10.1021/acs.jced.6b00905]
+HvapTb      37511.7;      // J/mol [origin=derived method=Clapeyron]
+Tm          196.40;      // K   [origin=measured doi=10.1016/j.jct.2008.05.012,10.1021/acs.jced.7b00295,10.1021/je034134e]
+
+vaporPressure
+{
+    model         Antoine;   // network anchored to measurements
+    // sources: doi:10.1016/j.fluid.2012.11.026 doi:10.1016/j.jct.2004.09.009 doi:10.1016/j.jct.2008.02.012 doi:10.1016/j.jct.2014.07.004
+    //          doi:10.1016/j.jct.2015.07.024 doi:10.1021/acs.jced.5b00064 doi:10.1021/acs.jced.6b00085 doi:10.1021/acs.jced.6b00905
+    //          doi:10.1021/acs.jced.7b00236 doi:10.1021/acs.jced.7b00295 doi:10.1021/acs.jced.9b00068 doi:10.1021/acs.jced.9b00430
+    //          doi:10.1021/je049544x doi:10.1021/je200784y doi:10.1021/je800984q
+    coefficients  (4.0635787  1342.4017  -68.7912);
+    Trange        (200.0  419.3);
+}
+liquidDensity
+{
+    model         polynomial;   // measured-fit
+    // sources: doi:10.1016/j.fluid.2005.05.018 doi:10.1016/j.fluid.2005.06.024 doi:10.1016/j.fluid.2018.09.023 doi:10.1016/j.jct.2003.11.007
+    //          doi:10.1016/j.jct.2004.09.009 doi:10.1016/j.jct.2005.07.020 doi:10.1016/j.jct.2007.02.004 doi:10.1016/j.jct.2007.05.006
+    //          doi:10.1016/j.jct.2008.02.015 doi:10.1016/j.jct.2008.12.010 doi:10.1016/j.jct.2012.11.011 doi:10.1016/j.jct.2012.12.025
+    //          doi:10.1016/j.jct.2014.06.004 doi:10.1016/j.jct.2016.08.001 doi:10.1016/j.jct.2018.10.015 doi:10.1016/j.tca.2014.06.031
+    //          doi:10.1021/acs.jced.5b00064 doi:10.1021/acs.jced.6b00085 doi:10.1021/acs.jced.6b00905 doi:10.1021/acs.jced.8b00591
+    //          doi:10.1021/acs.jced.9b00068 doi:10.1021/acs.jced.9b00430 doi:10.1021/je0201018 doi:10.1021/je034159d
+    //          doi:10.1021/je034274o doi:10.1021/je049544x doi:10.1021/je0496894 doi:10.1021/je0497395
+    //          doi:10.1021/je049895b doi:10.1021/je050183a doi:10.1021/je050414d doi:10.1021/je050444g
+    //          doi:10.1021/je0600808 doi:10.1021/je060137q doi:10.1021/je1013476 doi:10.1021/je800984q
+    //          doi:10.1021/je900307z
+    coefficients  (1234.6216 -0.66861752 -0.00074371243);
+    Trange        (200.0  399.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // measured-fit
+    // sources: doi:10.1021/acs.jced.7b00295 doi:10.1021/je034134e doi:10.1021/je050444g
+    coefficients  (0  0  5.2378083  -0.000184092  2.4798e-06);
+    Trange        (200.0  399.3);
+}
+liquidViscosity
+{
+    chemsepEq101   // measured-fit
+    // sources: doi:10.1016/j.jct.2018.10.015 doi:10.1021/acs.jced.8b00591 doi:10.1021/je020131a doi:10.1021/je034274o
+    //          doi:10.1021/je049895b doi:10.1021/je050183a doi:10.1021/je050414d doi:10.1021/je050444g
+    //          doi:10.1021/je0600808 doi:10.1021/je1013476 doi:10.1021/je800984q doi:10.1021/je900307z
+    {
+        A     -11.284486;
+        B     1220.3693;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  399.3;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.3552168;
+        D     -0.00202981;
+        E     0;
+        Tmin  200.0;
+        Tmax  399.3;
+    }
+}
+surfaceTension   // measured-fit
+{
+    // sources: doi:10.1016/j.fluid.2010.03.040 doi:10.1016/j.jct.2008.12.010 doi:10.1021/je301282p
+    A     0.068047343;
+    B     0;
+    Tc    578.15;
+    n     1.27456;
+    Tmin  200.0;
+    Tmax  399.3;
+}

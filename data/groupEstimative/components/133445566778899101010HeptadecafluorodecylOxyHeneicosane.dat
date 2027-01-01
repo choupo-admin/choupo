@@ -1,0 +1,67 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1-[(3,3,4,4,5,5,6,6,7,7,8,8,9,9,10,10,10-heptadecafluorodecyl)oxy]heneicosane  (C31H47F17O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        133445566778899101010HeptadecafluorodecylOxyHeneicosane;
+formula     C31H47F17O;
+reviewStatus interim;
+InChIKey    CXSQAKCGZDZBQY-UHFFFAOYSA-N;
+MW          758.682;      // g/mol [origin=calculated method=formula-sum]
+Tb          722.91;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      68351.4;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.9137545  2235.5431  -150.868);
+    Trange        (340.0  742.9);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1358.593 -1.0441029 0.00029744762);
+    Trange        (340.0  722.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  6.8739822  0.00100126  0);
+    Trange        (340.0  722.9);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.383657;
+        B     2467.3645;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  340.0;
+        Tmax  722.9;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -2.0644026;
+        D     -3.107e-05;
+        E     0;
+        Tmin  340.0;
+        Tmax  722.9;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.039398078;
+    B     0;
+    Tc    1112.16;
+    n     1.50234;
+    Tmin  340.0;
+    Tmax  722.9;
+}

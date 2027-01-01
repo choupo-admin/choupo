@@ -1,0 +1,29 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: purine, 8-dimethylamino-  (C7H9N5)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        purine8Dimethylamino;
+formula     C7H9N5;
+reviewStatus interim;
+InChIKey    WNLBOWJFJNZYPN-UHFFFAOYSA-N;
+MW          163.184;      // g/mol [origin=calculated method=formula-sum]
+Tc          1007.27;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          53.749;      // bar [origin=predictive method=joback]
+omega       0.7378;      // -   [origin=derived method=lee-kesler]
+Tb          706.58;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      60402.7;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.7582263  2228.1994  -112.786);
+    Trange        (200.0  726.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.3308443  0.00138654  0);
+    Trange        (200.0  706.6);
+}

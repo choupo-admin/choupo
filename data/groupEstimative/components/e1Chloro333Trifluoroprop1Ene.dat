@@ -1,0 +1,88 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: (E)-1-chloro-3,3,3-trifluoroprop-1-ene  (C3H2ClF3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        e1Chloro333Trifluoroprop1Ene;
+formula     C3H2ClF3;
+reviewStatus interim;
+InChIKey    LDTMPQQAWUMPKS-OWOJBTEDSA-N;
+MW          130.493;      // g/mol [origin=calculated method=formula-sum]
+Tc          438.75;      // K   [origin=measured doi=10.1021/je300776s]
+Pc          38.723;      // bar [origin=predictive method=joback]
+omega       0.3281;      // -   [origin=derived method=lee-kesler]
+Tb          291.18;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      26235.4;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network anchored to measurements
+    // sources: doi:10.1021/acs.jced.5b00348 doi:10.1021/acs.jced.6b00916 doi:10.1021/acs.jced.9b00001 doi:10.1021/je300776s
+    coefficients  (4.1466845  1060.9594  -34.9728);
+    Trange        (200.0  311.2);
+}
+liquidDensity
+{
+    model         polynomial;   // measured-fit
+    // sources: doi:10.1021/acs.jced.5b00348 doi:10.1021/acs.jced.7b00841 doi:10.1021/je300776s
+    coefficients  (1464.9537 1.1552108 -0.0061497902);
+    Trange        (200.0  291.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.5456367  0.00170518  0);
+    Trange        (200.0  291.2);
+}
+liquidViscosity
+{
+    chemsepEq101   // measured-fit
+    // sources: doi:10.1016/j.jct.2018.04.001 doi:10.1021/acs.jced.7b00902 doi:10.1021/je300776s
+    {
+        A     -11.59316;
+        B     1069.7751;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  291.2;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // measured-fit
+    // sources: doi:10.1021/acs.jced.7b00106
+    {
+        A     0;
+        B     0;
+        C     -1.7357159;
+        D     -0.001399718;
+        E     -3.7918e-06;
+        Tmin  200.0;
+        Tmax  291.2;
+    }
+}
+surfaceTension   // measured-fit
+{
+    // sources: doi:10.1021/acs.jced.7b00902 doi:10.1021/je300776s
+    A     0.027803449;
+    B     0;
+    Tc    438.75;
+    n     0.574853;
+    Tmin  200.0;
+    Tmax  291.2;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, expected within the project tolerance at 298.15 K; group-contribution shape
+    coefficients  (-7.1331274 0.50091082 -0.00049309685 1.8769663e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -642173.5;      // J/mol ideal gas [network, indicative only]
+    s_298     344.460;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 27635.0; }
+}

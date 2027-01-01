@@ -1,0 +1,70 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: benzaldehyde, 2-chloro-6-hydroxy-  (C7H5ClO2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        benzaldehyde2Chloro6Hydroxy;
+formula     C7H5ClO2;
+reviewStatus interim;
+InChIKey    MVTWVXYIKIVAOJ-UHFFFAOYSA-N;
+MW          156.565;      // g/mol [origin=calculated method=formula-sum]
+Tc          726.85;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          51.906;      // bar [origin=predictive method=joback]
+omega       0.7046;      // -   [origin=derived method=lee-kesler]
+Tb          508.38;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      50640.3;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.4788798  1955.0882  -71.3132);
+    Trange        (200.0  528.4);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1653.8998 -1.144542 0.00032412789);
+    Trange        (200.0  508.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.9594718  0.00151691  0);
+    Trange        (200.0  508.4);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -11.682929;
+        B     1916.0366;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  508.4;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.8342568;
+        D     -0.00032306;
+        E     0;
+        Tmin  200.0;
+        Tmax  508.4;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.062869173;
+    B     0;
+    Tc    782.13;
+    n     0.738052;
+    Tmin  200.0;
+    Tmax  508.4;
+}

@@ -1,0 +1,12 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: dutasteride  (C27H30F6N2O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        dutasteride;
+formula     C27H30F6N2O2;
+reviewStatus interim;
+InChIKey    JWJOTENAMICLJG-QWBYCMEYSA-N;
+MW          528.537;      // g/mol [origin=calculated method=formula-sum]
+Tm          515.00;      // K   [origin=measured doi=10.1021/je900520a]

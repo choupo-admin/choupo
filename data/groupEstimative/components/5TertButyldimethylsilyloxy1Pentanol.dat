@@ -16,30 +16,11 @@ CAS         83067-20-3;
 InChIKey    ZPADIAOSJBISTI-UHFFFAOYSA-N;
 jobackIncomplete   true;   // group atoms do not close the formula
 MW          218.412;      // g/mol [origin=calculated method=formula-sum]
-Tc          734.01;      // K   [origin=predictive method=joback]
-Pc          18.904;      // bar [origin=predictive method=joback]
-omega       0.8488;      // -   [origin=predictive method=lee-kesler]
-Tb          564.05;      // K   [origin=predictive method=joback]
-HvapTb      58167.0;      // J/mol [origin=predictive method=joback]
+// no Joback value: the groups below do not cover the whole molecule
 
-vaporPressure
-{
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
-}
-idealGasHeatCapacity
-{
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (40.025 0.9393 -0.000251 -7.06e-08);
-    Trange        (200 1000);
-}
 groups
 {
     unifac ( { group CH3; count 5; } { group CH2; count 4; } { group C; count 1; } { group OH; count 1; } { group CH2O; count 1; } { group Si; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
     joback ( { group CH3; count 5; } { group CH2; count 5; } { group C; count 1; } { group OH; count 1; } { group O; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "5-[tert-butyl(dimethyl)silyl]oxypentan-1-ol" "5-((tert-butyldimethylsilyl)oxy)pentan-1-ol" "1-pentanol,5-[[(1,1-dimethylethyl)dimethylsilyl]oxy]-" );
-standardThermochemistry
-{
-    dHf_298   -675190.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     734.24;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-302000.0
-}

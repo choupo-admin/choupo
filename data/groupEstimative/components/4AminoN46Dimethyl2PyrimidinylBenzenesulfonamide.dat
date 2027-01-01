@@ -1,0 +1,21 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4-amino-N-(4,6-dimethyl-2-pyrimidinyl)benzenesulfonamide  (C12H14N4O2S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        4AminoN46Dimethyl2PyrimidinylBenzenesulfonamide;
+formula     C12H14N4O2S;
+reviewStatus interim;
+InChIKey    ASWVTGNCAZCNNR-UHFFFAOYSA-N;
+MW          278.330;      // g/mol [origin=calculated method=formula-sum]
+Tm          469.20;      // K   [origin=measured doi=10.1016/j.jct.2016.02.002]
+surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
+{
+    A     0.11477624;
+    B     0;
+    Tc    1153.85;
+    n     3.01783;
+    Tmin  469.2;
+    Tmax  550.0;
+}

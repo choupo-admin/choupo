@@ -1,0 +1,57 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyrazole, 4-iodo-3(5)-methyl-  (C4H5IN2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        pyrazole4Iodo35Methyl;
+formula     C4H5IN2;
+reviewStatus interim;
+InChIKey    SHDMYGCRVXWTGR-UHFFFAOYSA-N;
+MW          208.002;      // g/mol [origin=calculated method=formula-sum]
+Tc          789.41;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          55.443;      // bar [origin=predictive method=joback]
+omega       0.3929;      // -   [origin=derived method=lee-kesler]
+Tb          516.40;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      51154.0;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.523058  2036.5998  -65.5582);
+    Trange        (200.0  536.4);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (2436.1919 -2.2318566 0.00079333878);
+    Trange        (200.0  516.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.8322642  0.00163416  0);
+    Trange        (200.0  516.4);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.814821;
+        B     2402.6726;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  516.4;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.08150894;
+    B     0;
+    Tc    794.46;
+    n     1.11887;
+    Tmin  200.0;
+    Tmax  516.4;
+}

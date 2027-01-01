@@ -14,7 +14,7 @@ MW          266.425;      // g/mol [origin=calculated method=formula-sum]
 Tc          865.15;      // K   [origin=predictive method=joback]
 Pc          15.860;      // bar [origin=predictive method=joback]
 omega       0.7540;      // -   [origin=predictive method=lee-kesler]
-Tb          666.48;      // K   [origin=predictive method=joback]
+Tb          666.48;      // K   [origin=predictive method=joback]  indicative only: Joback runs 40-60 K high here
 HvapTb      62937.0;      // J/mol [origin=predictive method=joback]
 
 vaporPressure
@@ -35,6 +35,7 @@ groups
 aliases     ( "2-dodec-7-ynoxyoxane" "2h-pyran, 2-(7-dodecynyloxy)tetrahydro-" "2h-pyran, 2-(7-dodecyn-1-yloxy)tetrahydro-" "tetrahydropyran-2-yl ether of 7-dodecynol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -331810.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     719.4;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=128390.0
 }

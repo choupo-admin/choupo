@@ -1,0 +1,61 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,1,1-trifluoro-N -[2,2,2-trifluoro-1-(trifluoromethyl)ethylidene]methanesulfenamide  (C4F9NS)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        111TrifluoroN222Trifluoro1TrifluoromethylEthylideneMethanesu;
+formula     C4F9NS;
+reviewStatus interim;
+InChIKey    KGUUCZOBBFDAFI-UHFFFAOYSA-N;
+MW          265.093;      // g/mol [origin=calculated method=formula-sum]
+Tc          452.19;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          24.195;      // bar [origin=predictive method=joback]
+omega       0.5153;      // -   [origin=derived method=lee-kesler]
+Tb          324.94;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      26673.0;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (3.6403058  1001.1473  -49.4913);
+    Trange        (200.0  344.9);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (3306.4203 -7.8933625 0.0062914001);
+    Trange        (200.0  324.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.0880192  0.00175581  0);
+    Trange        (200.0  324.9);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -11.051083;
+        B     928.58984;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  324.9;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.6257028;
+        D     -0.00388406;
+        E     0;
+        Tmin  200.0;
+        Tmax  324.9;
+    }
+}

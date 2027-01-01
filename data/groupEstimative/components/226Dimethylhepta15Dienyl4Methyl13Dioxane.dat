@@ -35,6 +35,7 @@ groups
 aliases     ( "agn-pc-03dcme" "1,3-dioxane, 2-(2,6-dimethyl-1,5-heptadienyl)-4-methyl-" "1,3-dioxane, 2-(2,6-dimethyl-1,5-heptadien-1-yl)-4-methyl-" "(2s,4r)-2-[(1z)-2,6-dimethylhepta-1,5-dienyl]-4-methyl-1,3-dioxane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -347450.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     504.37;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=54840.0
 }

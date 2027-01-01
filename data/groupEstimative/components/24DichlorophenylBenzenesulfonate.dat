@@ -1,0 +1,54 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,4-Dichlorophenyl benzenesulfonate  (C12H8Cl2O3S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        24DichlorophenylBenzenesulfonate;
+formula     C12H8Cl2O3S;
+reviewStatus interim;
+InChIKey    OZFAFGSSMRRTDW-UHFFFAOYSA-N;
+MW          303.153;      // g/mol [origin=calculated method=formula-sum]
+Tb          677.53;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      64628.1;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.1170247  2298.4887  -118.463);
+    Trange        (320.0  697.5);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1879.1837 -1.6763514 0.00054357045);
+    Trange        (320.0  677.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.5514351  0.00142926  0);
+    Trange        (320.0  677.5);
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -2.047697;
+        D     -2.24e-05;
+        E     0;
+        Tmin  320.0;
+        Tmax  677.5;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.074848057;
+    B     0;
+    Tc    1042.35;
+    n     1.72014;
+    Tmin  320.0;
+    Tmax  677.5;
+}

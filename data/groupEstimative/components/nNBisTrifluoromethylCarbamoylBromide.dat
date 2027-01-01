@@ -1,0 +1,70 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: N ,N -bis(trifluoromethyl) carbamoyl bromide  (C3BrF6NO)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        nNBisTrifluoromethylCarbamoylBromide;
+formula     C3BrF6NO;
+reviewStatus interim;
+InChIKey    PVYGWNQGGHZFNL-UHFFFAOYSA-N;
+MW          259.931;      // g/mol [origin=calculated method=formula-sum]
+Tc          504.20;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          38.675;      // bar [origin=predictive method=joback]
+omega       0.6230;      // -   [origin=derived method=lee-kesler]
+Tb          355.48;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      30885.6;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (3.9052575  1191.1332  -50.0291);
+    Trange        (200.0  375.5);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (3123.4555 -5.1820846 0.0031018707);
+    Trange        (200.0  355.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.0340753  0.00137098  0);
+    Trange        (200.0  355.5);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -11.012098;
+        B     1186.2413;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  355.5;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.7427012;
+        D     -0.00297934;
+        E     0;
+        Tmin  200.0;
+        Tmax  355.5;
+    }
+}
+surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
+{
+    A     0.18208523;
+    B     0;
+    Tc    546.90;
+    n     2.93323;
+    Tmin  200.0;
+    Tmax  355.5;
+}

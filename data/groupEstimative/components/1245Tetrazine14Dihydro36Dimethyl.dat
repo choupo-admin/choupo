@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,2,4,5-Tetrazine, 1,4-dihydro-3,6-dimethyl-  (C4H8N4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        1245Tetrazine14Dihydro36Dimethyl;
+formula     C4H8N4;
+reviewStatus interim;
+InChIKey    DPHZUYOKHNJDLR-UHFFFAOYSA-N;
+MW          112.136;      // g/mol [origin=calculated method=formula-sum]
+Tc          898.17;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          62.000;      // bar [origin=predictive method=joback]
+omega       0.5427;      // -   [origin=derived method=lee-kesler]
+Tb          602.09;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      60009.3;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.3874469  2220.4618  -95.3338);
+    Trange        (200.0  622.1);
+}

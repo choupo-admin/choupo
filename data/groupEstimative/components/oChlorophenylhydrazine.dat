@@ -1,0 +1,70 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: o-Chlorophenylhydrazine  (C6H7ClN2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        oChlorophenylhydrazine;
+formula     C6H7ClN2;
+reviewStatus interim;
+InChIKey    GHGPIPTUDQZJJS-UHFFFAOYSA-N;
+MW          142.586;      // g/mol [origin=calculated method=formula-sum]
+Tc          770.98;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          47.892;      // bar [origin=predictive method=joback]
+omega       0.5884;      // -   [origin=derived method=lee-kesler]
+Tb          531.59;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      54680.4;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.5841797  2074.0395  -78.5945);
+    Trange        (330.0  551.6);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1562.8849 -1.3777626 0.00045790452);
+    Trange        (330.0  531.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.0376828  0.00156526  0);
+    Trange        (330.0  531.6);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -14.047945;
+        B     2891.748;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  330.0;
+        Tmax  531.6;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.7360764;
+        D     -0.00032493;
+        E     0;
+        Tmin  330.0;
+        Tmax  531.6;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.06162825;
+    B     0;
+    Tc    817.84;
+    n     0.815678;
+    Tmin  330.0;
+    Tmax  531.6;
+}

@@ -1,0 +1,67 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Bis(4-chlorophenyl) sulfone  (C12H8Cl2O2S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        bis4ChlorophenylSulfone;
+formula     C12H8Cl2O2S;
+reviewStatus interim;
+InChIKey    GPAPPPVRLPGFEQ-UHFFFAOYSA-N;
+MW          287.154;      // g/mol [origin=calculated method=formula-sum]
+Tb          685.60;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      61317.3;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.893641  2218.4224  -115.007);
+    Trange        (430.0  705.6);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1906.1354 -1.806189 0.00059739089);
+    Trange        (430.0  685.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.435013  0.00151987  0);
+    Trange        (430.0  685.6);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.36583;
+        B     2934.5542;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  430.0;
+        Tmax  685.6;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -2.0022608;
+        D     -0.00025261;
+        E     0;
+        Tmin  430.0;
+        Tmax  685.6;
+    }
+}
+surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
+{
+    A     0.068132067;
+    B     0;
+    Tc    1054.77;
+    n     1.76826;
+    Tmin  430.0;
+    Tmax  685.6;
+}

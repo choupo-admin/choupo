@@ -1,0 +1,29 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: oxazolidine, 3-methyl-2-phenylimino-  (C10H12N2O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        oxazolidine3Methyl2Phenylimino;
+formula     C10H12N2O;
+reviewStatus interim;
+InChIKey    BVOCRNXSHAYCCX-UHFFFAOYSA-N;
+MW          176.219;      // g/mol [origin=calculated method=formula-sum]
+Tc          808.90;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          30.933;      // bar [origin=predictive method=joback]
+omega       0.5635;      // -   [origin=derived method=lee-kesler]
+Tb          574.43;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      58239.1;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.4504179  2142.8569  -92.3142);
+    Trange        (200.0  594.4);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1441.3832 -1.1397056 0.00035431225);
+    Trange        (200.0  574.4);
+}

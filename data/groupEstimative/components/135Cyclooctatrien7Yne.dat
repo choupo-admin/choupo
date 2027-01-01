@@ -30,11 +30,13 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH=CH; count 3; } { group C_C; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH=CH; count 3; } { group CtripleC; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group tC; count 2; } { group dCH_ring; count 6; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "cycloocta-1,3,5-trien-7-yne" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   311850.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     339.12;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=341320.0
 }

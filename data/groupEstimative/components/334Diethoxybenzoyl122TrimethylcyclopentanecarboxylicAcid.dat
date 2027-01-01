@@ -1,0 +1,44 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3-(3,4-diethoxybenzoyl)-1,2,2-trimethylcyclopentanecarboxylic acid  (C20H28O5)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        334Diethoxybenzoyl122TrimethylcyclopentanecarboxylicAcid;
+formula     C20H28O5;
+reviewStatus interim;
+InChIKey    RZGZMROQJGGYRE-UHFFFAOYSA-N;
+MW          348.439;      // g/mol [origin=calculated method=formula-sum]
+Tc          922.10;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          15.810;      // bar [origin=predictive method=joback]
+omega       1.1714;      // -   [origin=derived method=lee-kesler]
+Tb          740.90;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      70979.5;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.0024474  2365.0776  -149.147);
+    Trange        (390.0  760.9);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1410.7624 -1.0539875 0.00028981326);
+    Trange        (390.0  740.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  6.3256879  0.0004147  0);
+    Trange        (390.0  740.9);
+}
+surfaceTension   // network, screening only
+{
+    A     0.050360921;
+    B     0;
+    Tc    1139.85;
+    n     1.61488;
+    Tmin  390.0;
+    Tmax  740.9;
+}

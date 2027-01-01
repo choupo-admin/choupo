@@ -14,7 +14,7 @@ MW          154.242;      // g/mol [origin=calculated method=formula-sum]
 Tc          799.89;      // K   [origin=predictive method=joback]
 Pc          61.611;      // bar [origin=predictive method=joback]
 omega       1.3548;      // -   [origin=predictive method=lee-kesler]
-Tb          600.32;      // K   [origin=predictive method=joback]
+Tb          600.32;      // K   [origin=predictive method=joback]  indicative only: Joback runs 40-60 K high here
 HvapTb      70554.0;      // J/mol [origin=predictive method=joback]
 
 vaporPressure
@@ -30,11 +30,13 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH; count 2; } { group OH; count 2; } { group CH2SH; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH; count 2; } { group CH2SH; count 2; } { group OH_s; count 2; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2; count 2; } { group CH; count 2; } { group OH; count 2; } { group SH; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "(2r,3r)-1,4-bis(sulfanyl)butane-2,3-diol" "dithiothreitol" "cleland reagent chiral" "l-(-)-dithiothreitol" "1,4-dithiothreitol" "(2r,3r)-1,4-dimercapto-2,3-butanediol" "l-dithiothreitol" "threo-1,4-dimercapto-2,3-butanediol" "1,4-dithio-dl-threitol" "dithiolthreitol" "threitol, dithio-" "2,3-dihydroxy-1,4-dithiobutane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -363950.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     519.61;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-236940.0
 }

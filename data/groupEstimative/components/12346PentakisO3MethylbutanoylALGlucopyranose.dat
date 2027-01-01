@@ -11,16 +11,8 @@ formula     C31H52O11;
 CAS         64058-47-5;
 InChIKey    QDHUFMQUDACIBI-UBCPROJESA-N;
 MW          600.746;      // g/mol [origin=calculated method=formula-sum]
-Tc          1552.35;      // K   [origin=predictive method=joback]
-Pc          6.052;      // bar [origin=predictive method=joback]
-omega       0.2545;      // -   [origin=predictive method=lee-kesler]
-Tb          1225.60;      // K   [origin=predictive method=joback]
-HvapTb      123398.0;      // J/mol [origin=predictive method=joback]
+// Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
 
-vaporPressure
-{
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
-}
 idealGasHeatCapacity
 {
     model         polynomial;   // J/(mol K), T in K [est: joback_gc]
@@ -35,6 +27,7 @@ groups
 aliases     ( "[(2s,3s,4r,5s,6r)-3,4,5,6-tetrakis(3-methylbutanoyloxy)oxan-2-yl]methyl 3-methylbutanoate" "d-glucopyranose, pentakis(3-methylbutanoate)" "d-glucopyranose, 1,2,3,4,6-pentakis(3-methylbutanoate)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -2455010.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1321.06;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-1446420.0
 }

@@ -1,25 +1,75 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: acetyl triethyl citrate  (C14H22O8, CAS 77-89-4)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: triethyl acetyl citrate  (C14H22O8)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        acetylTriethylCitrate;
 formula     C14H22O8;
+reviewStatus interim;
 CAS         77-89-4;
 InChIKey    WEAPVABOECTMGR-UHFFFAOYSA-N;
 MW          318.322;      // g/mol [origin=calculated method=formula-sum]
-Tc          937.84;      // K   [origin=predictive method=joback]
+Tc          744.81;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          15.710;      // bar [origin=predictive method=joback]
-omega       1.1044;      // -   [origin=predictive method=lee-kesler]
-Tb          749.57;      // K   [origin=predictive method=joback]
-HvapTb      75090.0;      // J/mol [origin=predictive method=joback]
+omega       1.1044;      // -   [origin=derived method=lee-kesler]
+Tb          595.29;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      68164.1;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.8477712  2333.5366  -113.362);
+    Trange        (310.0  615.3);
+}
+liquidDensity
+{
+    model         polynomial;   // measured-fit
+    // sources: doi:10.1016/j.jct.2017.12.021 doi:10.1021/acs.jced.6b00399
+    coefficients  (1450.1481 -1.1522927 0.00034901158);
+    Trange        (310.0  595.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.9200642  0.00144005  0);
+    Trange        (310.0  595.3);
+}
+liquidViscosity
+{
+    chemsepEq101   // measured-fit
+    // sources: doi:10.1016/j.jct.2017.12.021 doi:10.1021/acs.jced.6b00399
+    {
+        A     -20.345335;
+        B     5145.7519;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  310.0;
+        Tmax  595.3;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.7257432;
+        D     -0.00054429;
+        E     0;
+        Tmin  310.0;
+        Tmax  595.3;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.057623175;
+    B     0;
+    Tc    915.84;
+    n     1.34336;
+    Tmin  310.0;
+    Tmax  595.3;
 }
 idealGasHeatCapacity
 {
@@ -27,14 +77,16 @@ idealGasHeatCapacity
     coefficients  (67.325 1.24048 -0.0005312 -1.1e-09);
     Trange        (200 1000);
 }
-groups
-{
-    unifac ( { group CH3; count 3; } { group CH2; count 3; } { group C; count 1; } { group CH3COO; count 1; } { group CH2COO; count 2; } { group COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
-    joback ( { group CH3; count 4; } { group CH2; count 5; } { group C; count 1; } { group COO; count 4; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
-}
-aliases     ( "triethyl 2-acetyloxypropane-1,2,3-tricarboxylate" "citroflex a 2" "atec" "triethyl acetylcitrate" "triethyl o-acetylcitrate" "acetyltriethyl citrate" "o-acetylcitric acid triethyl ester" "citric acid, acetyl triethyl ester" "triethyl citrate, acetate" "1,2,3-propanetricarboxylic acid, 2-(acetyloxy)-, triethyl ester" "citric acid, triethyl ester, acetate" "tricarballylic acid, beta-acetoxytributyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1610160.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     867.6;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-1171640.0
 }
+groups
+{
+    unifac ( { group CH3; count 3; } { group CH2; count 3; } { group C; count 1; } { group CH3COO; count 1; } { group CH2COO; count 2; } { group COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 3; } { group CH2; count 3; } { group C; count 1; } { group CH3COO; count 1; } { group CH2COO; count 2; } { group COO; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 4; } { group CH2; count 5; } { group C; count 1; } { group COO; count 4; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "triethyl 2-acetyloxypropane-1,2,3-tricarboxylate" "citroflex a 2" "atec" "triethyl acetylcitrate" "triethyl o-acetylcitrate" "acetyltriethyl citrate" "o-acetylcitric acid triethyl ester" "citric acid, acetyl triethyl ester" "triethyl citrate, acetate" "1,2,3-propanetricarboxylic acid, 2-(acetyloxy)-, triethyl ester" "citric acid, triethyl ester, acetate" "tricarballylic acid, beta-acetoxytributyl ester" );

@@ -14,7 +14,7 @@ MW          176.234;      // g/mol [origin=calculated method=formula-sum]
 Tc          885.40;      // K   [origin=predictive method=joback]
 Pc          42.330;      // bar [origin=predictive method=joback]
 omega       1.0523;      // -   [origin=predictive method=lee-kesler]
-Tb          658.46;      // K   [origin=predictive method=joback]
+Tb          658.46;      // K   [origin=predictive method=joback]  indicative only: Joback runs 40-60 K high here
 HvapTb      70541.0;      // J/mol [origin=predictive method=joback]
 
 vaporPressure
@@ -30,11 +30,13 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH2; count 3; } { group CONH2; count 2; } { group CH2S; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 3; } { group CONH2; count 2; } { group CH2S; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2; count 4; } { group CdO; count 2; } { group NH2; count 2; } { group S; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "3-(3-azanyl-3-oxidanylidene-propyl)sulfanylpropanamide" "3,3'-thiodipropionamide" "3-[(3-amino-3-oxopropyl)thio]propanamide" ".beta.,.beta.'-thiodipropionamide" "4-thia-dipropionic acid 1,7-diamide" "3,3'-thiobis(propionamide)" "3,3'-thiobis[propionamide]" "3,3'-thiodipropanamide" "3,3'-thiobispropanamide" "propanamide,3'-thiobis-" "3,3'-thiobispropionamide" "propionamide,3'-thiobis-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -282880.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     607.7;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-92180.0
 }

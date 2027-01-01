@@ -1,0 +1,57 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyrimidine-2,4,6(1H,3H,5H)-trione, 5-ethyl-5-pentyl-  (C11H18N2O3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        pyrimidine2461H3H5HTrione5Ethyl5Pentyl;
+formula     C11H18N2O3;
+reviewStatus interim;
+InChIKey    XYGXSCVUMIDZRR-UHFFFAOYSA-N;
+MW          226.276;      // g/mol [origin=calculated method=formula-sum]
+Tc          875.30;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          28.627;      // bar [origin=predictive method=joback]
+omega       0.9805;      // -   [origin=derived method=lee-kesler]
+Tb          662.67;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      74218.2;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.5723525  2362.2248  -145.387);
+    Trange        (200.0  682.7);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1477.9807 -1.3225956 0.00044339473);
+    Trange        (200.0  662.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.5956216  0.00145688  0);
+    Trange        (200.0  662.7);
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.5161816;
+        D     -0.00079692;
+        E     0;
+        Tmin  200.0;
+        Tmax  662.7;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.072274637;
+    B     0;
+    Tc    1019.49;
+    n     1.65033;
+    Tmin  200.0;
+    Tmax  662.7;
+}

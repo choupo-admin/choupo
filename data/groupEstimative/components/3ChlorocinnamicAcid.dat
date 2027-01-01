@@ -1,40 +1,91 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 3-chlorocinnamic acid  (C9H7ClO2, CAS 1866-38-2)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: trans-m-Chlorocinnamic acid  (C9H7ClO2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        3ChlorocinnamicAcid;
 formula     C9H7ClO2;
+reviewStatus interim;
 CAS         1866-38-2;
 InChIKey    FFKGOJWPSXRALK-SNAWJCMRSA-N;
 MW          182.603;      // g/mol [origin=calculated method=formula-sum]
-Tc          863.04;      // K   [origin=predictive method=joback]
+Tc          833.47;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          36.202;      // bar [origin=predictive method=joback]
-omega       0.7546;      // -   [origin=predictive method=lee-kesler]
-Tb          624.28;      // K   [origin=predictive method=joback]
-HvapTb      60073.0;      // J/mol [origin=predictive method=joback]
+omega       0.7546;      // -   [origin=derived method=lee-kesler]
+Tb          602.89;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      68504.4;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.7317356  2268.8383  -122.82);
+    Trange        (440.0  622.9);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1674.4874 -1.4123459 0.00043486164);
+    Trange        (440.0  602.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.1307143  0.00171809  0);
+    Trange        (440.0  602.9);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.184294;
+        B     3029.0146;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  440.0;
+        Tmax  602.9;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.7400394;
+        D     -0.00044418;
+        E     0;
+        Tmin  440.0;
+        Tmax  602.9;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.056181868;
+    B     0;
+    Tc    927.53;
+    n     0.850639;
+    Tmin  440.0;
+    Tmax  602.9;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-21.59 0.798 -0.00060676 1.809e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-20.744589 0.82022824 -0.00063669046 1.9914795e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -242698.5;      // J/mol ideal gas [network, indicative only]
+    s_298     479.636;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 92772.0; }
 }
 groups
 {
     unifac ( { group CH=CH; count 1; } { group ACH; count 4; } { group AC; count 1; } { group COOH; count 1; } { group ACCl; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH=CH; count 1; } { group ACH; count 4; } { group AC; count 1; } { group COOH; count 1; } { group ACCl; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group dCH; count 2; } { group dCH_ring; count 4; } { group dC_ring; count 2; } { group Cl; count 1; } { group COOH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "(e)-3-(3-chlorophenyl)prop-2-enoic acid" "3-(3-chlorophenyl)acrylic acid" "m-chlorocinnamic acid" "(2e)-3-(3-chlorophenyl)acrylic acid" "(e)-3-(3-chlorophenyl)acrylic acid" "3-(3-chlorophenyl)prop-2-enoic acid" "rarechem bk hc t320" "(2e)-3-(3-chlorophenyl)prop-2-enoic acid" "(e)-3-chlorocinnamic acid" "trans-3-(3-chlorophenyl)propenoic acid" "trans-3-chlorocinnamic acid" "2-propenoic acid, 3-(3-chlorophenyl)-" );
-standardThermochemistry
-{
-    dHf_298   -252820.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     473.95;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-147940.0
-}

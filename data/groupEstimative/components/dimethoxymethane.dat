@@ -30,11 +30,13 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH2; count 1; } { group CH3O; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 1; } { group CH3O; count 2; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group CH2; count 1; } { group O; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "methane, dimethoxy-" "methylal" "formal" "dimethyl formal" "formaldehyde dimethyl acetal" "anesthenyl" "2,4-dioxapentane" "bis(methoxy)methane" "methylene dimethyl ether" "methoxymethyl methyl ether" "metylal [polish]" "formaldehyde methyl ketal" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -369690.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     295.41;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-235620.0
 }

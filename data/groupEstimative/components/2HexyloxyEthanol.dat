@@ -1,40 +1,91 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 2-(hexyloxy)ethanol  (C8H18O2, CAS 112-25-4)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 2-hexyloxyethanol  (C8H18O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        2HexyloxyEthanol;
 formula     C8H18O2;
+reviewStatus interim;
 CAS         112-25-4;
 InChIKey    UPGSWASWQBLSKZ-UHFFFAOYSA-N;
-MW          146.23;      // g/mol [origin=calculated method=formula-sum]
-Tc          657.13;      // K   [origin=predictive method=joback]
+MW          146.230;      // g/mol [origin=calculated method=formula-sum]
+Tc          637.81;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          27.383;      // bar [origin=predictive method=joback]
-omega       0.9488;      // -   [origin=predictive method=lee-kesler]
-Tb          497.24;      // K   [origin=predictive method=joback]
-HvapTb      52491.0;      // J/mol [origin=predictive method=joback]
+omega       0.9488;      // -   [origin=derived method=lee-kesler]
+Tb          482.62;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      50124.9;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.5095896  1804.5744  -81.9459);
+    Trange        (230.0  502.6);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1155.4546 -0.99364243 0.00033621196);
+    Trange        (230.0  482.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.2108576  0.00195714  0);
+    Trange        (230.0  482.6);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -13.611301;
+        B     2436.4717;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  230.0;
+        Tmax  482.6;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.484243;
+        D     -0.00123515;
+        E     0;
+        Tmin  230.0;
+        Tmax  482.6;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.054448019;
+    B     0;
+    Tc    742.49;
+    n     1.24829;
+    Tmin  230.0;
+    Tmax  482.6;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (26.407 0.73462 -0.0003308 3.9e-08);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-13.449753 0.91337521 -0.0005253017 1.1424123e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -486296.0;      // J/mol ideal gas [network, expected within the project tolerance]
+    s_298     551.099;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 71177.0; }
 }
 groups
 {
     unifac ( { group CH3; count 1; } { group CH2; count 5; } { group C2H5O2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 6; } { group OH_p; count 1; } { group CH2O; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2; count 7; } { group OH; count 1; } { group O; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-hexoxyethanol" "ethanol, 2-(hexyloxy)-" "n-hexyl cellosolve" "ethylene glycol monohexyl ether" "2-hexyloxyethanol" "hexyl cellosolve" "glycol monohexyl ether" "cellosolve, n-hexyl-" "ethanol, 2-hexyloxy-" "ethylene glycol n-hexyl ether" "ethylene glycol-n-monohexyl ether" "2-hexyloxyethan-1-ol" );
-standardThermochemistry
-{
-    dHf_298   -492900.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     529.78;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-225340.0
-}

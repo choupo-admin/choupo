@@ -1,0 +1,11 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: ofloxacin  (C18H20FN3O4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        ofloxacin;
+formula     C18H20FN3O4;
+reviewStatus interim;
+InChIKey    GSDSWSVVBLHKDQ-UHFFFAOYSA-N;
+MW          361.373;      // g/mol [origin=calculated method=formula-sum]

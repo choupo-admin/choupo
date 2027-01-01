@@ -1,0 +1,44 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2H-Chromen-2-one, 6-hydroxy-4-methyl-  (C10H8O3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        2HChromen2One6Hydroxy4Methyl;
+formula     C10H8O3;
+reviewStatus interim;
+InChIKey    IRUHWRSITUYICV-UHFFFAOYSA-N;
+MW          176.171;      // g/mol [origin=calculated method=formula-sum]
+Tc          893.91;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          41.677;      // bar [origin=predictive method=joback]
+omega       0.8210;      // -   [origin=derived method=lee-kesler]
+Tb          646.28;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      68896.9;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.4840822  2327.7453  -126.508);
+    Trange        (200.0  666.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.3377096  0.00133016  0);
+    Trange        (200.0  646.3);
+}
+surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
+{
+    A     0.07362761;
+    B     0;
+    Tc    994.28;
+    n     1.13261;
+    Tmin  200.0;
+    Tmax  646.3;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-26.512411 0.89043535 -0.00066920614 2.0084592e-07);
+    Trange        (298.15  1000);
+}

@@ -30,11 +30,13 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 1; } { group CH2; count 4; } { group CH=CH; count 1; } { group Cl_C=C_; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 4; } { group CH=CH; count 1; } { group Cl_C=C_; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2; count 4; } { group dCH; count 2; } { group Cl; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1-heptene, 1-chloro-, (z)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -86330.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     455.51;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=76350.0
 }

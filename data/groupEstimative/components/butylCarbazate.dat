@@ -1,0 +1,70 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Butyl carbazate  (C5H12N2O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        butylCarbazate;
+formula     C5H12N2O2;
+reviewStatus interim;
+InChIKey    HBBRVEMMVUOSTL-UHFFFAOYSA-N;
+MW          132.163;      // g/mol [origin=calculated method=formula-sum]
+Tc          729.87;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          37.963;      // bar [origin=predictive method=joback]
+omega       0.7542;      // -   [origin=derived method=lee-kesler]
+Tb          526.11;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      51042.9;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.2391114  1860.5617  -86.6129);
+    Trange        (320.0  546.1);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1401.7055 -1.3241499 0.00046637126);
+    Trange        (320.0  526.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.9975517  0.0020467  0);
+    Trange        (320.0  526.1);
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.3866618;
+        D     -0.00113346;
+        E     0;
+        Tmin  320.0;
+        Tmax  526.1;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.058664981;
+    B     0;
+    Tc    809.40;
+    n     1.12568;
+    Tmin  320.0;
+    Tmax  526.1;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (8.9612766 0.64431706 -0.00032361904 4.2944997e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -252572.5;      // J/mol ideal gas [network, indicative only]
+    s_298     452.092;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 77201.0; }
+}

@@ -1,0 +1,64 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: (difluoroamino) carbonyl fluoride  (CF3NO)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        difluoroaminoCarbonylFluoride;
+formula     CF3NO;
+reviewStatus interim;
+InChIKey    BQPIYDUNTQHZBF-UHFFFAOYSA-N;
+MW          99.011;      // g/mol [origin=calculated method=formula-sum]
+Tc          366.07;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          51.906;      // bar [origin=predictive method=joback]
+omega       0.4165;      // -   [origin=derived method=lee-kesler]
+Tb          242.10;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      22380.8;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.3216139  933.88963  -25.7134);
+    Trange        (200.0  262.1);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (2550.0622 -5.5018367 0.0042526713);
+    Trange        (200.0  242.1);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -10.756758;
+        B     751.44183;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  242.1;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.1674308;
+        D     -0.00335801;
+        E     0;
+        Tmin  200.0;
+        Tmax  242.1;
+    }
+}
+surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
+{
+    A     0.20217704;
+    B     0;
+    Tc    372.46;
+    n     1.95708;
+    Tmin  200.0;
+    Tmax  242.1;
+}

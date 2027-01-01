@@ -1,40 +1,91 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 2,3,5,6-tetrachloroaniline  (C6H3Cl4N, CAS 3481-20-7)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 2,3,5,6-tetrachloroaniline  (C6H3Cl4N)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        2356Tetrachloroaniline;
 formula     C6H3Cl4N;
+reviewStatus interim;
 CAS         3481-20-7;
 InChIKey    YTDHEFNWWHSXSU-UHFFFAOYSA-N;
 MW          230.897;      // g/mol [origin=calculated method=formula-sum]
-Tc          860.93;      // K   [origin=predictive method=joback]
+Tc          850.68;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          38.388;      // bar [origin=predictive method=joback]
-omega       0.6075;      // -   [origin=predictive method=lee-kesler]
-Tb          605.73;      // K   [origin=predictive method=joback]
-HvapTb      62055.0;      // J/mol [origin=predictive method=joback]
+omega       0.6075;      // -   [origin=derived method=lee-kesler]
+Tb          598.52;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      52219.0;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (3.9602926  2053.877  -79.15);
+    Trange        (370.0  618.5);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1890.3546 -1.2739263 0.00033390349);
+    Trange        (370.0  598.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.2408182  0.00126316  0);
+    Trange        (370.0  598.5);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.350769;
+        B     2832.946;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  370.0;
+        Tmax  598.5;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.9069914;
+        D     -0.00052878;
+        E     0;
+        Tmin  370.0;
+        Tmax  598.5;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.06435189;
+    B     0;
+    Tc    920.80;
+    n     1.13856;
+    Tmin  370.0;
+    Tmax  598.5;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (78.78 0.346 -0.00019064 3.31e-08);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (24.940781 0.65367921 -0.0005660294 1.9167428e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -22342.5;      // J/mol ideal gas [network, indicative only]
+    s_298     405.586;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 73564.0; }
 }
 groups
 {
     unifac ( { group ACH; count 1; } { group ACNH2; count 1; } { group ACCl; count 4; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 1; } { group ACNH2; count 1; } { group ACCl; count 4; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group dCH_ring; count 1; } { group dC_ring; count 5; } { group Cl; count 4; } { group NH2; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2,3,5,6-tetrakis(chloranyl)aniline" "aniline, 2,3,5,6-tetrachloro-" "benzenamine, 2,3,5,6-tetrachloro-" "2,3,5,6-tetrachlorophenylamine" "2,5,6-tetrachloroaniline" "aniline,3,5,6-tetrachloro-" "benzenamine,3,5,6-tetrachloro-" "ytdhefnwwhsxsu-uhfffaoysa-" "aniline, 2,3,5,6-tetrachloro- (8ci)" "benzenamine, 2,3,5,6-tetrachloro- (9ci)" );
-standardThermochemistry
-{
-    dHf_298   -5690.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     443.89;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=92260.0
-}

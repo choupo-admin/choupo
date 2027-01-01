@@ -1,0 +1,20 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3-Amino-4-methylbenzenesulphonic-acid  (C7H9NO3S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        3Amino4MethylbenzenesulphonicAcid;
+formula     C7H9NO3S;
+reviewStatus interim;
+InChIKey    DTNODBHGOLWROS-UHFFFAOYSA-N;
+MW          187.213;      // g/mol [origin=calculated method=formula-sum]
+Tb          667.33;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      72687.5;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.5049887  2374.4109  -139.598);
+    Trange        (200.0  687.3);
+}

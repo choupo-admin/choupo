@@ -11,16 +11,8 @@ formula     C33H48O7;
 CAS         77855-81-3;
 InChIKey    BWCRYQGQPDBOAU-WZBVPYLGSA-N;
 MW          556.74;      // g/mol [origin=calculated method=formula-sum]
-Tc          1681.89;      // K   [origin=predictive method=joback]
-Pc          9.663;      // bar [origin=predictive method=joback]
-omega       0.7941;      // -   [origin=predictive method=lee-kesler]
-Tb          1355.55;      // K   [origin=predictive method=joback]
-HvapTb      144067.0;      // J/mol [origin=predictive method=joback]
+// Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
 
-vaporPressure
-{
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
-}
 idealGasHeatCapacity
 {
     model         polynomial;   // J/(mol K), T in K [est: joback_gc]
@@ -35,6 +27,7 @@ groups
 aliases     ( "antibiotic b 41d" "b 41d" "(6r,25)-5-o-demethyl-28-deoxy-6,28-epoxy-25-(1-methylethyl)milbemycin b" "milbemycin b, 5-o-demethyl-28-deoxy-6,28-epoxy-25-(1-methylethyl)-, (6r,25r)-" "5-hydroxymilbemycin beta7" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1338060.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     997.95;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-429960.0
 }

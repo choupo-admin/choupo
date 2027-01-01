@@ -1,0 +1,58 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-methylpyrazine-5-carboxylic acid  (C6H6N2O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        2Methylpyrazine5CarboxylicAcid;
+formula     C6H6N2O2;
+reviewStatus interim;
+InChIKey    RBYJWCRKFLGNDB-UHFFFAOYSA-N;
+MW          138.126;      // g/mol [origin=calculated method=formula-sum]
+Tc          813.65;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          51.981;      // bar [origin=predictive method=joback]
+omega       0.7982;      // -   [origin=derived method=lee-kesler]
+Tb          577.43;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      62342.2;      // J/mol [origin=derived method=Clapeyron]
+Tm          440.35;      // K   [origin=measured doi=10.1021/acs.jced.9b00406]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.6487419  2207.3395  -102.021);
+    Trange        (440.4  597.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.9389158  0.00179141  0);
+    Trange        (440.4  577.4);
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.4640552;
+        D     -0.00085169;
+        E     0;
+        Tmin  440.4;
+        Tmax  577.4;
+    }
+}
+surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
+{
+    A     0.06170615;
+    B     0;
+    Tc    888.35;
+    n     1.03753;
+    Tmin  440.4;
+    Tmax  577.4;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-4.3585614 0.5992384 -0.00039988558 9.6886156e-08);
+    Trange        (298.15  1000);
+}

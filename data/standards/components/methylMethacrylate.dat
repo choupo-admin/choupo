@@ -117,6 +117,7 @@ uniquac
 groups
 {
     unifac ( { group CH2=C; count 1; } { group CH3; count 2; } { group COO; count 1; } );   // derived from structure C=C(C)C(=O)OC by bin/curate/unifac_groups.py
+    unifacDortmund ( { group CH3; count 2; } { group CH2=C; count 1; } { group COO; count 1; } );   // from column modfac of data/groupEstimative/compounds.csv; the atoms add up to the formula
 }
 
 provenance

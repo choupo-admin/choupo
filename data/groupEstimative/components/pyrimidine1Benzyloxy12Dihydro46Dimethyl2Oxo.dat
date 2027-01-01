@@ -1,0 +1,45 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyrimidine, 1-benzyloxy-1,2-dihydro-4,6-dimethyl-2-oxo-  (C13H14N2O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        pyrimidine1Benzyloxy12Dihydro46Dimethyl2Oxo;
+formula     C13H14N2O2;
+reviewStatus interim;
+InChIKey    AOXORXHOYSAGTF-UHFFFAOYSA-N;
+MW          230.267;      // g/mol [origin=calculated method=formula-sum]
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1565.2263 -1.5572645 0.00058523092);
+    Trange        (200.0  550.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.7165876  0.00111008  0);
+    Trange        (200.0  550.0);
+}
+surfaceTension   // network, screening only
+{
+    A     0.096222431;
+    B     0;
+    Tc    1153.85;
+    n     2.7092;
+    Tmin  200.0;
+    Tmax  550.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-40.484116 1.1856478 -0.00082460256 2.2411931e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -55411.5;      // J/mol ideal gas [network, indicative only]
+    s_298     561.867;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 90359.0; }
+}

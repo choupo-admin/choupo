@@ -1,0 +1,73 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1-Methyl-4-(2-methyl-2-propenylsulfonyl)benzene  (C11H14O2S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        1Methyl42Methyl2PropenylsulfonylBenzene;
+formula     C11H14O2S;
+reviewStatus interim;
+InChIKey    KKSRFROTRSZRSD-UHFFFAOYSA-N;
+MW          210.291;      // g/mol [origin=calculated method=formula-sum]
+Tb          625.82;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      61435.2;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.2617721  2210.8164  -106.373);
+    Trange        (380.0  645.8);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1503.3973 -1.3488178 0.00043890101);
+    Trange        (380.0  625.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.3930188  0.00151231  0);
+    Trange        (380.0  625.8);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.772186;
+        B     2834.9565;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  380.0;
+        Tmax  625.8;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.7193978;
+        D     -0.00063016;
+        E     0;
+        Tmin  380.0;
+        Tmax  625.8;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.058246797;
+    B     0;
+    Tc    962.81;
+    n     1.30836;
+    Tmin  380.0;
+    Tmax  625.8;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-24.347886 1.1016684 -0.00074427757 1.9955123e-07);
+    Trange        (298.15  1000);
+}

@@ -1,0 +1,11 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Dithianone  (C14H4N2O2S2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        dithianone;
+formula     C14H4N2O2S2;
+reviewStatus interim;
+InChIKey    PYZSVQVRHDXQSL-UHFFFAOYSA-N;
+MW          296.318;      // g/mol [origin=calculated method=formula-sum]

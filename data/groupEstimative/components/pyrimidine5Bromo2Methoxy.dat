@@ -1,0 +1,63 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyrimidine, 5-bromo-2-methoxy-  (C5H5BrN2O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        pyrimidine5Bromo2Methoxy;
+formula     C5H5BrN2O;
+reviewStatus interim;
+InChIKey    DWVCZDMMGYIULX-UHFFFAOYSA-N;
+MW          189.012;      // g/mol [origin=calculated method=formula-sum]
+Tc          741.30;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          56.703;      // bar [origin=predictive method=joback]
+omega       0.5453;      // -   [origin=derived method=lee-kesler]
+Tb          500.53;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      48114.6;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.4391271  1959.3263  -58.5832);
+    Trange        (200.0  520.5);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (2138.5867 -2.0497563 0.0007588836);
+    Trange        (200.0  500.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.0092972  0.0010903  0);
+    Trange        (200.0  500.5);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.974655;
+        B     1867.8696;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  500.5;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.079465054;
+    B     0;
+    Tc    770.04;
+    n     1.20681;
+    Tmin  200.0;
+    Tmax  500.5;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (1.0206252 0.51236346 -0.00036258428 9.5517981e-08);
+    Trange        (298.15  1000);
+}

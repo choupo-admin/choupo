@@ -1,0 +1,33 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: quinazoline, 2-amino-8-methoxy-  (C9H9N3O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        quinazoline2Amino8Methoxy;
+formula     C9H9N3O;
+reviewStatus interim;
+InChIKey    HZZMAAQLRLRCAG-UHFFFAOYSA-N;
+MW          175.191;      // g/mol [origin=calculated method=formula-sum]
+Tb          742.36;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      71370.6;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.9979964  2356.1309  -152.186);
+    Trange        (200.0  762.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.4028083  0.00127066  0);
+    Trange        (200.0  742.4);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   112697.0;      // J/mol ideal gas [network, indicative only]
+    s_298     437.808;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 53542.0; }
+}

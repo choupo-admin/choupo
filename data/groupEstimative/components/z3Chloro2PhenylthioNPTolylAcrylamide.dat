@@ -1,0 +1,78 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: (Z)-3-chloro-2-phenylthio-N-(p-tolyl)acrylamide  (C16H14ClNOS)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        z3Chloro2PhenylthioNPTolylAcrylamide;
+formula     C16H14ClNOS;
+reviewStatus interim;
+InChIKey    KYKFGJZXOOGJGQ-PTNGSMBKSA-N;
+MW          303.804;      // g/mol [origin=calculated method=formula-sum]
+Tc          973.02;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          25.151;      // bar [origin=predictive method=joback]
+omega       0.9410;      // -   [origin=derived method=lee-kesler]
+Tb          740.02;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      74097.8;      // J/mol [origin=derived method=Clapeyron]
+Tm          381.15;      // K   [origin=measured doi=10.1021/acs.jced.7b01011]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.1454684  2424.8273  -154.278);
+    Trange        (381.1  760.0);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1612.4014 -1.4338185 0.00045114815);
+    Trange        (381.1  740.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.8858441  0.00110927  0);
+    Trange        (381.1  740.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -16.072002;
+        B     4238.2847;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  381.1;
+        Tmax  740.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.8805092;
+        D     -6.559e-05;
+        E     0;
+        Tmin  381.1;
+        Tmax  740.0;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.064128942;
+    B     0;
+    Tc    1138.49;
+    n     1.78536;
+    Tmin  381.1;
+    Tmax  740.0;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   94988.5;      // J/mol ideal gas [network, indicative only]
+    s_298     625.163;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 134571.0; }
+}

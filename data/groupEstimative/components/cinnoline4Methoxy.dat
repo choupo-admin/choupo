@@ -1,0 +1,63 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: cinnoline, 4-methoxy-  (C9H8N2O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        cinnoline4Methoxy;
+formula     C9H8N2O;
+reviewStatus interim;
+InChIKey    XVPKWOIIQKBTFD-UHFFFAOYSA-N;
+MW          160.176;      // g/mol [origin=calculated method=formula-sum]
+Tc          865.50;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          42.386;      // bar [origin=predictive method=joback]
+omega       0.5718;      // -   [origin=derived method=lee-kesler]
+Tb          600.50;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      60757.9;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.4546175  2248.9494  -94.9939);
+    Trange        (200.0  620.5);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1507.0557 -1.2677093 0.0004114104);
+    Trange        (200.0  600.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.1845349  0.0013589  0);
+    Trange        (200.0  600.5);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.457295;
+        B     2689.6626;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  600.5;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.072113671;
+    B     0;
+    Tc    923.85;
+    n     1.30487;
+    Tmin  200.0;
+    Tmax  600.5;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-36.847681 0.87519614 -0.00064497907 1.8632762e-07);
+    Trange        (298.15  1000);
+}

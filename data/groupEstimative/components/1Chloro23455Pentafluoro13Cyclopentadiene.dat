@@ -1,0 +1,64 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1-chloro-2,3,4,5,5-pentafluoro-1,3-cyclopentadiene  (C5ClF5)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        1Chloro23455Pentafluoro13Cyclopentadiene;
+formula     C5ClF5;
+reviewStatus interim;
+InChIKey    HKBUPWDNIQAYRT-UHFFFAOYSA-N;
+MW          190.495;      // g/mol [origin=calculated method=formula-sum]
+Tc          484.26;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          33.684;      // bar [origin=predictive method=joback]
+omega       0.4530;      // -   [origin=derived method=lee-kesler]
+Tb          334.48;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      30157.8;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (3.9228113  1089.748  -56.28);
+    Trange        (200.0  354.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.9607549  0.00115114  0);
+    Trange        (200.0  334.5);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -10.78121;
+        B     1111.5594;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  334.5;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.663232;
+        D     -0.00255365;
+        E     0;
+        Tmin  200.0;
+        Tmax  334.5;
+    }
+}
+surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
+{
+    A     0.14547943;
+    B     0;
+    Tc    514.59;
+    n     2.29578;
+    Tmin  200.0;
+    Tmax  334.5;
+}

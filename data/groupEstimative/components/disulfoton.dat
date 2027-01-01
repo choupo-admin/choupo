@@ -1,0 +1,60 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Disulfoton  (C8H19O2PS3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        disulfoton;
+formula     C8H19O2PS3;
+reviewStatus interim;
+InChIKey    DOFZAZXDOSGAJZ-UHFFFAOYSA-N;
+MW          274.392;      // g/mol [origin=calculated method=formula-sum]
+Tb          597.19;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      55629.3;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.1367026  2094.4674  -90.1724);
+    Trange        (200.0  617.2);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1540.4171 -1.4037691 0.0004858159);
+    Trange        (200.0  597.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.7413407  0.00110064  0);
+    Trange        (200.0  597.2);
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.7754128;
+        D     -0.00073746;
+        E     0;
+        Tmin  200.0;
+        Tmax  597.2;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.064925642;
+    B     0;
+    Tc    918.75;
+    n     1.63691;
+    Tmin  200.0;
+    Tmax  597.2;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (46.29009 0.81154638 -0.00033975564 1.2942136e-08);
+    Trange        (298.15  1000);
+}

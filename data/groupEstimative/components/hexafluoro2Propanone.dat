@@ -1,0 +1,61 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: hexafluoro-2-propanone  (C3F6O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        hexafluoro2Propanone;
+formula     C3F6O;
+reviewStatus interim;
+InChIKey    VBZWSGALLODQNC-UHFFFAOYSA-N;
+MW          166.020;      // g/mol [origin=calculated method=formula-sum]
+Tc          359.62;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          35.643;      // bar [origin=predictive method=joback]
+omega       0.4284;      // -   [origin=derived method=lee-kesler]
+Tb          245.96;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      22000.8;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.0822035  874.81551  -31.3606);
+    Trange        (200.0  266.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.7076772  0.00200154  0);
+    Trange        (200.0  246.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -11.009308;
+        B     818.22302;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  246.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.479263;
+        D     -0.00430655;
+        E     0;
+        Tmin  200.0;
+        Tmax  246.0;
+    }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-2.4635474 0.63573383 -0.00069254719 2.7077087e-07);
+    Trange        (298.15  1000);
+}

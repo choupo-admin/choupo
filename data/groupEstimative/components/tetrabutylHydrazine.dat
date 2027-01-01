@@ -1,0 +1,35 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Tetrabutyl hydrazine  (C16H36N2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        tetrabutylHydrazine;
+formula     C16H36N2;
+reviewStatus interim;
+InChIKey    DFORUGDYJZMRDQ-UHFFFAOYSA-N;
+MW          256.478;      // g/mol [origin=calculated method=formula-sum]
+Tc          717.24;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          13.147;      // bar [origin=predictive method=joback]
+omega       0.8373;      // -   [origin=derived method=lee-kesler]
+Tb          566.20;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      53842.6;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.0396144  1854.8543  -106.381);
+    Trange        (200.0  586.2);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1111.2849 -1.0680266 0.00038877588);
+    Trange        (200.0  566.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.9120294  0.00118346  0);
+    Trange        (200.0  566.2);
+}

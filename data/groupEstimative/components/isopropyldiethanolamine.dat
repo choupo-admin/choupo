@@ -1,40 +1,90 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: isopropyldiethanolamine  (C7H17NO2, CAS 121-93-7)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: propane, 2-(bis-2-hydroxyethyl)amino-  (C7H17NO2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        isopropyldiethanolamine;
 formula     C7H17NO2;
+reviewStatus interim;
 CAS         121-93-7;
 InChIKey    HHRGNKUNRVABBN-UHFFFAOYSA-N;
 MW          147.218;      // g/mol [origin=calculated method=formula-sum]
-Tc          714.88;      // K   [origin=predictive method=joback]
+Tc          688.08;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          34.602;      // bar [origin=predictive method=joback]
-omega       1.3819;      // -   [origin=predictive method=lee-kesler]
-Tb          556.12;      // K   [origin=predictive method=joback]
-HvapTb      66189.0;      // J/mol [origin=predictive method=joback]
+omega       1.3819;      // -   [origin=derived method=lee-kesler]
+Tb          535.27;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      58863.9;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.6636421  2021.7986  -101.218);
+    Trange        (200.0  555.3);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1321.8075 -1.1924647 0.00041647);
+    Trange        (200.0  535.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.2414732  0.0019635  0);
+    Trange        (200.0  535.3);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -19.072762;
+        B     4891.3491;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  535.3;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.4351936;
+        D     -0.00087382;
+        E     0;
+        Tmin  200.0;
+        Tmax  535.3;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.065657047;
+    B     0;
+    Tc    823.50;
+    n     1.38304;
+    Tmin  200.0;
+    Tmax  535.3;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-5.266 0.86664 -0.0005336 1.286e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-3.7220446 0.84546347 -0.00045469241 8.2565303e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -430020.0;      // J/mol ideal-gas [origin=predictive method=joback]
+    s_298     536.99;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-157240.0
 }
 groups
 {
     unifac ( { group CH3; count 2; } { group CH2; count 3; } { group CH; count 1; } { group OH; count 2; } { group CH2N; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 3; } { group CH; count 1; } { group OH_p; count 2; } { group CH2N; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group CH2; count 4; } { group CH; count 1; } { group OH; count 2; } { group N; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-[2-hydroxyethyl(propan-2-yl)amino]ethanol" "2,2'-(isopropylimino)diethanol" "diethanolisopropylamine" "ethanol, 2,2'-[(1-methylethyl)imino]bis-" "ethanol, 2,2'-(isopropylimino)di-" "ethanol, 2,2'-((1-methylethyl)imino)bis-" "ethanol,2'-(isopropylimino)di-" "2,2'-((1-methylethyl)imino)bisethanol" "ethanol,2'-[(1-methylethyl)imino]bis-" "ethanol, 2,2'-(isopropylimino)di- (8ci)" "isopropyldiethanolamine technical grade" );
-standardThermochemistry
-{
-    dHf_298   -430020.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     536.99;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-157240.0
-}

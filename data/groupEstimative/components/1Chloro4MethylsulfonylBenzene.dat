@@ -1,0 +1,80 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1-Chloro-4-(methylsulfonyl)-benzene  (C7H7ClO2S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        1Chloro4MethylsulfonylBenzene;
+formula     C7H7ClO2S;
+reviewStatus interim;
+InChIKey    LMCOQDVJBWVNNI-UHFFFAOYSA-N;
+MW          190.641;      // g/mol [origin=calculated method=formula-sum]
+Tb          612.27;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      60740.2;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.3467817  2226.6689  -99.3411);
+    Trange        (380.0  632.3);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1810.9811 -1.658566 0.00055005258);
+    Trange        (380.0  612.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.0998372  0.00170778  0);
+    Trange        (380.0  612.3);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.458954;
+        B     2856.7014;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  380.0;
+        Tmax  612.3;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.7944062;
+        D     -0.00040109;
+        E     0;
+        Tmin  380.0;
+        Tmax  612.3;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.068207852;
+    B     0;
+    Tc    941.96;
+    n     1.21316;
+    Tmin  380.0;
+    Tmax  612.3;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (11.757036 0.67727705 -0.00047279462 1.283277e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -265294.0;      // J/mol ideal gas [network, indicative only]
+    s_298     413.299;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 83874.0; }
+}

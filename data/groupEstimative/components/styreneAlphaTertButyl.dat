@@ -1,40 +1,90 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: styrene, .alpha.-tert-butyl-  (C12H16, CAS 5676-29-9)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: α-tert-butylstyrene  (C12H16)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        styreneAlphaTertButyl;
 formula     C12H16;
+reviewStatus interim;
 CAS         5676-29-9;
 InChIKey    OJHQXSRIBZMCSR-UHFFFAOYSA-N;
-MW          160.26;      // g/mol [origin=calculated method=formula-sum]
-Tc          715.53;      // K   [origin=predictive method=joback]
+MW          160.260;      // g/mol [origin=calculated method=formula-sum]
+Tc          704.74;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          25.689;      // bar [origin=predictive method=joback]
-omega       0.3409;      // -   [origin=predictive method=lee-kesler]
-Tb          494.17;      // K   [origin=predictive method=joback]
-HvapTb      42696.0;      // J/mol [origin=predictive method=joback]
+omega       0.3409;      // -   [origin=derived method=lee-kesler]
+Tb          486.72;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      46928.7;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.4029725  1868.7007  -61.7537);
+    Trange        (200.0  506.7);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1162.271 -1.0190807 0.0003526089);
+    Trange        (200.0  486.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.2022476  0.00151183  0);
+    Trange        (200.0  486.7);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.40206;
+        B     1505.0344;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  486.7;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.8168926;
+        D     -0.00106877;
+        E     0;
+        Tmin  200.0;
+        Tmax  486.7;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.053572169;
+    B     0;
+    Tc    748.81;
+    n     1.19352;
+    Tmin  200.0;
+    Tmax  486.7;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-69.08 1.17066 -0.0008572 2.482e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-65.72775 1.1768898 -0.00085041797 2.557629e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   52410.0;      // J/mol ideal-gas [origin=predictive method=joback]
+    s_298     469.38;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=244700.0
 }
 groups
 {
     unifac ( { group CH3; count 3; } { group C; count 1; } { group CH2=C; count 1; } { group ACH; count 5; } { group AC; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 3; } { group C; count 1; } { group CH2=C; count 1; } { group ACH; count 5; } { group AC; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 3; } { group C; count 1; } { group dCH2; count 1; } { group dC; count 1; } { group dCH_ring; count 5; } { group dC_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "3,3-dimethylbut-1-en-2-ylbenzene" "benzene, (2,2-dimethyl-1-methylenepropyl)-" "(1-tert-butylvinyl)benzene" "benzene,(2,2-dimethyl-1-methylenepropyl)-" "styrene, a-tert-butyl- (6ci,8ci);1-tert-butyl-1-phenylethylene; 2-phenyl-3,3-dimethyl-1-butene;3,3-dimethyl-2-phenyl-1-butene; 3,3-dimethyl-2-phenylbutene; a-tert-butylstyrene" );
-standardThermochemistry
-{
-    dHf_298   52410.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     469.38;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=244700.0
-}

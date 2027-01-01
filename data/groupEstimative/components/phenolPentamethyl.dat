@@ -1,25 +1,60 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: phenol, pentamethyl-  (C11H16O, CAS 2819-86-5)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: Pentamethylphenol  (C11H16O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        phenolPentamethyl;
 formula     C11H16O;
+reviewStatus interim;
 CAS         2819-86-5;
 InChIKey    WALBTDFSFTVXII-UHFFFAOYSA-N;
 MW          164.248;      // g/mol [origin=calculated method=formula-sum]
-Tc          797.40;      // K   [origin=predictive method=joback]
+Tc          757.80;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          29.092;      // bar [origin=predictive method=joback]
-omega       0.6647;      // -   [origin=predictive method=lee-kesler]
-Tb          578.50;      // K   [origin=predictive method=joback]
-HvapTb      58018.0;      // J/mol [origin=predictive method=joback]
+omega       0.6647;      // -   [origin=derived method=lee-kesler]
+Tb          549.77;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      53562.5;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.3226905  2013.322  -83.3985);
+    Trange        (400.0  569.8);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1261.5809 -0.86670788 0.00023166252);
+    Trange        (400.0  549.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.4526596  0.00123413  0);
+    Trange        (400.0  549.8);
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.7877632;
+        D     -0.00036149;
+        E     0;
+        Tmin  400.0;
+        Tmax  549.8;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.040321808;
+    B     0;
+    Tc    845.80;
+    n     0.537532;
+    Tmin  400.0;
+    Tmax  549.8;
 }
 idealGasHeatCapacity
 {
@@ -27,14 +62,16 @@ idealGasHeatCapacity
     coefficients  (7.26 0.8866 -0.000594 1.787e-07);
     Trange        (200 1000);
 }
-groups
-{
-    unifac ( { group ACCH3; count 5; } { group ACOH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
-    joback ( { group CH3; count 5; } { group dC_ring; count 6; } { group OH_phenol; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
-}
-aliases     ( "2,3,4,5,6-pentamethylphenol" "pentamethylphenol" "phenol, 2,3,4,5,6-pentamethyl-" "pentamethyl-phenol" "2,3,4,5,6-pentamethyl-phenol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -257030.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     479.84;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-38990.0
 }
+groups
+{
+    unifac ( { group ACCH3; count 5; } { group ACOH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACCH3; count 5; } { group ACOH; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 5; } { group dC_ring; count 6; } { group OH_phenol; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2,3,4,5,6-pentamethylphenol" "pentamethylphenol" "phenol, 2,3,4,5,6-pentamethyl-" "pentamethyl-phenol" "2,3,4,5,6-pentamethyl-phenol" );

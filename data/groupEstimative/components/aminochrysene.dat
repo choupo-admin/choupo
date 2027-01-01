@@ -1,0 +1,39 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Aminochrysene  (C18H13N)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        aminochrysene;
+formula     C18H13N;
+reviewStatus interim;
+InChIKey    OQENBJBTQPIZKA-UHFFFAOYSA-N;
+MW          243.309;      // g/mol [origin=calculated method=formula-sum]
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.7327288  0.00083201  0);
+    Trange        (480.0  550.0);
+}
+surfaceTension   // network, screening only
+{
+    A     0.069088296;
+    B     0;
+    Tc    1153.85;
+    n     1.59983;
+    Tmin  480.0;
+    Tmax  550.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-109.55578 1.6119775 -0.0012984046 4.2342608e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   276286.5;      // J/mol ideal gas [network, indicative only]
+    s_298     469.152;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 120789.0; }
+}

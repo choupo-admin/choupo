@@ -1,0 +1,35 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: ethanedial dioxime, 1,2-dichloro-  (C2H2Cl2N2O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        ethanedialDioxime12Dichloro;
+formula     C2H2Cl2N2O2;
+reviewStatus interim;
+InChIKey    KTQVJAPIQPIIPF-UHFFFAOYSA-N;
+MW          156.950;      // g/mol [origin=calculated method=formula-sum]
+Tc          630.62;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          44.444;      // bar [origin=predictive method=joback]
+omega       1.2850;      // -   [origin=derived method=lee-kesler]
+Tb          479.10;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      52971.2;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.8262897  1927.801  -79.1901);
+    Trange        (200.0  499.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.8693182  0.00163274  0);
+    Trange        (200.0  479.1);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (57.25496 0.17236364 -6.6541735e-05 -1.22269e-08);
+    Trange        (298.15  1000);
+}

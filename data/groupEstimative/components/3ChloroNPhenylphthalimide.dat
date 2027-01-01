@@ -1,0 +1,65 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3-chloro-N-phenylphthalimide  (C14H8ClNO2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        3ChloroNPhenylphthalimide;
+formula     C14H8ClNO2;
+reviewStatus interim;
+InChIKey    VVQTYZKVZLDUND-UHFFFAOYSA-N;
+MW          257.673;      // g/mol [origin=calculated method=formula-sum]
+Tc          924.15;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          32.246;      // bar [origin=predictive method=joback]
+omega       0.8695;      // -   [origin=derived method=lee-kesler]
+Tb          684.71;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      61435.2;      // J/mol [origin=derived method=Clapeyron]
+Tm          466.05;      // K   [origin=measured doi=10.1016/j.jct.2016.01.003]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.9029614  2219.0217  -115.328);
+    Trange        (466.1  704.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.4090833  0.00136094  0);
+    Trange        (466.1  684.7);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -11.871058;
+        B     2310.595;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  466.1;
+        Tmax  684.7;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -2.0899886;
+        D     9.808e-05;
+        E     0;
+        Tmin  466.1;
+        Tmax  684.7;
+    }
+}
+surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
+{
+    A     0.059632033;
+    B     0;
+    Tc    1053.40;
+    n     1.36585;
+    Tmin  466.1;
+    Tmax  684.7;
+}

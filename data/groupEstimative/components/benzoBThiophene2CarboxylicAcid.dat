@@ -1,0 +1,71 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: benzo[b]thiophene-2-carboxylic acid  (C9H6O2S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        benzoBThiophene2CarboxylicAcid;
+formula     C9H6O2S;
+reviewStatus interim;
+InChIKey    DYSJMQABFPKAQM-UHFFFAOYSA-N;
+MW          178.205;      // g/mol [origin=calculated method=formula-sum]
+Tc          898.30;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          44.504;      // bar [origin=predictive method=joback]
+omega       0.7847;      // -   [origin=derived method=lee-kesler]
+Tb          643.13;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      67553.0;      // J/mol [origin=derived method=Clapeyron]
+Tm          517.80;      // K   [origin=measured doi=10.1016/j.jct.2016.02.008]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.3959465  2259.3004  -128.507);
+    Trange        (517.8  663.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.0836593  0.00172955  0);
+    Trange        (517.8  643.1);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.959339;
+        B     3002.4822;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  517.8;
+        Tmax  643.1;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.7976304;
+        D     -0.00022088;
+        E     0;
+        Tmin  517.8;
+        Tmax  643.1;
+    }
+}
+surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
+{
+    A     0.058030929;
+    B     0;
+    Tc    989.43;
+    n     0.942332;
+    Tmin  517.8;
+    Tmax  643.1;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-21.045067 0.81515184 -0.00063561273 1.9591082e-07);
+    Trange        (298.15  1000);
+}

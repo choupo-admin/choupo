@@ -30,11 +30,13 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CHO; count 1; } { group COOH; count 1; } { group Cl_C=C_; count 2; } { group C=C; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CHO; count 1; } { group COOH; count 1; } { group Cl_C=C_; count 2; } { group C=C; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group dC; count 2; } { group Cl; count 2; } { group OdCH_al; count 1; } { group COOH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2,3-bis(chloranyl)-4-oxidanylidene-but-2-enoic acid" "(z)-2,3-dichloro-4-oxo-but-2-enoic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -495580.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     435.53;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-421370.0
 }

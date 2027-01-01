@@ -1,0 +1,57 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyrazole, 3(5)-phenyl-  (C9H8N2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        pyrazole35Phenyl;
+formula     C9H8N2;
+reviewStatus interim;
+InChIKey    OEDUIFSDODUDRK-UHFFFAOYSA-N;
+MW          144.177;      // g/mol [origin=calculated method=formula-sum]
+Tc          869.24;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          47.236;      // bar [origin=predictive method=joback]
+omega       0.4833;      // -   [origin=derived method=lee-kesler]
+Tb          587.76;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      57750.1;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.3390031  2150.4973  -91.4905);
+    Trange        (200.0  607.8);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1525.6775 -1.4648841 0.00052957261);
+    Trange        (200.0  587.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.0565272  0.00149936  0);
+    Trange        (200.0  587.8);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.210314;
+        B     2588.7983;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  587.8;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.071981243;
+    B     0;
+    Tc    904.25;
+    n     1.14748;
+    Tmin  200.0;
+    Tmax  587.8;
+}

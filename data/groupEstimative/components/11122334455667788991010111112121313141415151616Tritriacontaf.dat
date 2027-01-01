@@ -14,7 +14,7 @@ MW          974.064;      // g/mol [origin=calculated method=formula-sum]
 Tc          771.04;      // K   [origin=predictive method=joback]
 Pc          5.809;      // bar [origin=predictive method=joback]
 omega       0.4605;      // -   [origin=predictive method=lee-kesler]
-Tb          628.81;      // K   [origin=predictive method=joback]
+Tb          628.81;      // K   [origin=predictive method=joback]  indicative only: Joback runs 40-60 K high here
 HvapTb      17338.0;      // J/mol [origin=predictive method=joback]
 
 vaporPressure
@@ -30,11 +30,13 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH2; count 2; } { group I; count 1; } { group CF3; count 1; } { group CF2; count 15; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 2; } { group I; count 1; } { group CF3; count 1; } { group CF2; count 15; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2; count 2; } { group C; count 16; } { group F; count 33; } { group I; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1,1,1,2,2,3,3,4,4,5,5,6,6,7,7,8,8,9,9,10,10,11,11,12,12,13,13,14,14,15,15,16,16-tritriacontakis(fluoranyl)-18-iodanyl-octadecane" "octadecane, 1,1,1,2,2,3,3,4,4,5,5,6,6,7,7,8,8,9,9,10,10,11,11,12,12,13,13,14,14,15,15,16,16-tritriacontafluoro-18-iodo-" "1,1,2,2-tetrahydroperfluorooctadecyl iodide" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -6949610.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1336.89;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-6224490.0
 }

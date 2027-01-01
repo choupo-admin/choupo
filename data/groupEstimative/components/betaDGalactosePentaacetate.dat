@@ -1,0 +1,29 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: .beta.-D-galactose pentaacetate  (C16H22O11)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        betaDGalactosePentaacetate;
+formula     C16H22O11;
+reviewStatus interim;
+InChIKey    LPTITAGPBXDDGR-LYYZXLFJSA-N;
+MW          390.341;      // g/mol [origin=calculated method=formula-sum]
+Tc          770.80;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          14.080;      // bar [origin=predictive method=joback]
+omega       1.1734;      // -   [origin=derived method=lee-kesler]
+Tb          624.43;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      73263.7;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.8428038  2383.9726  -131.58);
+    Trange        (380.0  644.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  6.2026162  0.00114561  0);
+    Trange        (380.0  624.4);
+}

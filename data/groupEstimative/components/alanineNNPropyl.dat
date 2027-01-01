@@ -1,0 +1,70 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: alanine, N-n-propyl-  (C6H13NO2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        alanineNNPropyl;
+formula     C6H13NO2;
+reviewStatus interim;
+InChIKey    UTIMBUCRNZURQB-YFKPBYRVSA-N;
+MW          131.175;      // g/mol [origin=calculated method=formula-sum]
+Tc          684.18;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          35.263;      // bar [origin=predictive method=joback]
+omega       0.8240;      // -   [origin=derived method=lee-kesler]
+Tb          500.70;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      59674.4;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (5.1365337  2117.362  -88.0274);
+    Trange        (200.0  520.7);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1333.7799 -1.2032932 0.00042437522);
+    Trange        (200.0  500.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.015117  0.0019105  0);
+    Trange        (200.0  500.7);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.774099;
+        B     2772.0688;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  500.7;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.5248366;
+        D     -0.00121392;
+        E     0;
+        Tmin  200.0;
+        Tmax  500.7;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.052533983;
+    B     0;
+    Tc    770.31;
+    n     1.04065;
+    Tmin  200.0;
+    Tmax  500.7;
+}

@@ -11,16 +11,8 @@ formula     C21H42O2;
 CAS         69868-05-9;
 InChIKey    SEVBTWRNJDEVHQ-UHFFFAOYSA-N;
 MW          326.565;      // g/mol [origin=calculated method=formula-sum]
-Tc          1011.96;      // K   [origin=predictive method=joback]
-Pc          10.162;      // bar [origin=predictive method=joback]
-omega       0.9630;      // -   [origin=predictive method=lee-kesler]
-Tb          825.15;      // K   [origin=predictive method=joback]
-HvapTb      79116.0;      // J/mol [origin=predictive method=joback]
+// Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
 
-vaporPressure
-{
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
-}
 idealGasHeatCapacity
 {
     model         polynomial;   // J/(mol K), T in K [est: joback_gc]
@@ -30,11 +22,13 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 2; } { group CH2; count 17; } { group CH; count 1; } { group COOH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 17; } { group CH; count 1; } { group COOH; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group CH2; count 17; } { group CH; count 1; } { group COOH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-ethylnonadecan-1-oic acid" "nonadecanoic acid, 2-ethyl-" "2-ethylnonadecanoicacid" "nonadecanoic acid,2-ethyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -832320.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1017.6;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-220410.0
 }

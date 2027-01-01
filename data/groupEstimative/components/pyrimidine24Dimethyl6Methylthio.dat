@@ -1,0 +1,63 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyrimidine, 2,4-dimethyl-6-methylthio-  (C7H10N2S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        pyrimidine24Dimethyl6Methylthio;
+formula     C7H10N2S;
+reviewStatus interim;
+InChIKey    GGTUMQODIYMFCC-UHFFFAOYSA-N;
+MW          154.231;      // g/mol [origin=calculated method=formula-sum]
+Tc          706.06;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          40.570;      // bar [origin=predictive method=joback]
+omega       0.5024;      // -   [origin=derived method=lee-kesler]
+Tb          485.11;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      47073.5;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.466908  1904.8147  -58.134);
+    Trange        (200.0  505.1);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1437.4983 -1.369189 0.00050668887);
+    Trange        (200.0  485.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.198221  0.00143286  0);
+    Trange        (200.0  485.1);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -13.215965;
+        B     2265.3115;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  485.1;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.067511998;
+    B     0;
+    Tc    746.32;
+    n     1.23472;
+    Tmin  200.0;
+    Tmax  485.1;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-18.554693 0.77347717 -0.00050594354 1.2521054e-07);
+    Trange        (298.15  1000);
+}

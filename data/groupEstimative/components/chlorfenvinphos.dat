@@ -1,0 +1,58 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Chlorfenvinphos  (C12H14Cl3O4P)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        chlorfenvinphos;
+formula     C12H14Cl3O4P;
+reviewStatus interim;
+InChIKey    FSAVDKDHPDSCTO-UHFFFAOYSA-N;
+MW          359.564;      // g/mol [origin=calculated method=formula-sum]
+Tb          656.64;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      70803.0;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.5645009  2423.0176  -125.139);
+    Trange        (200.0  676.6);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1722.046 -1.5811006 0.00054162358);
+    Trange        (200.0  656.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.8901093  0.00115448  0);
+    Trange        (200.0  656.6);
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.9126258;
+        D     -0.00045756;
+        E     0;
+        Tmin  200.0;
+        Tmax  656.6;
+    }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (42.943554 1.0725345 -0.00065307514 1.4395025e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -530274.0;      // J/mol ideal gas [network, indicative only]
+    s_298     674.467;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 98898.0; }
+}

@@ -1,0 +1,29 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: indole, 3-(2-aminoethyl)-5-hydroxy-  (C10H12N2O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        indole32Aminoethyl5Hydroxy;
+formula     C10H12N2O;
+reviewStatus interim;
+InChIKey    QZAYGJVTTNCVMB-UHFFFAOYSA-N;
+MW          176.219;      // g/mol [origin=calculated method=formula-sum]
+Tc          981.43;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          47.760;      // bar [origin=predictive method=joback]
+omega       0.9705;      // -   [origin=derived method=lee-kesler]
+Tb          717.15;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      74963.5;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.2507831  2366.9781  -159.571);
+    Trange        (200.0  737.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.6838877  0.00080003  0);
+    Trange        (200.0  717.2);
+}

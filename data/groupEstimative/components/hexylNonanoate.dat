@@ -14,7 +14,7 @@ MW          242.403;      // g/mol [origin=calculated method=formula-sum]
 Tc          766.00;      // K   [origin=predictive method=joback]
 Pc          14.208;      // bar [origin=predictive method=joback]
 omega       0.8378;      // -   [origin=predictive method=lee-kesler]
-Tb          601.02;      // K   [origin=predictive method=joback]
+Tb          601.02;      // K   [origin=predictive method=joback]  indicative only: Joback runs 40-60 K high here
 HvapTb      56391.0;      // J/mol [origin=predictive method=joback]
 
 vaporPressure
@@ -30,11 +30,13 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 2; } { group CH2; count 11; } { group CH2COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 11; } { group CH2COO; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group CH2; count 12; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "hexyl nonan-1-oate" "hexylnonanoate" "hexyl pelargonate" "nonanoic acid, hexylester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -670210.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     791.57;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-234950.0
 }

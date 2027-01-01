@@ -1,0 +1,27 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: (22E)-ergosta-5,7,22-trien-3.beta.-ol  (C28H44O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        22EErgosta5722Trien3BetaOl;
+formula     C28H44O;
+reviewStatus interim;
+InChIKey    DNVPQKQSNYMLRS-APGDWVJJSA-N;
+MW          396.659;      // g/mol [origin=calculated method=formula-sum]
+Tm          431.00;      // K   [origin=measured doi=10.1021/je800395m]
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  6.7951709  -0.00049291  0);
+    Trange        (431.0  550.0);
+}
+surfaceTension   // network, screening only
+{
+    A     0.056948605;
+    B     0;
+    Tc    1153.85;
+    n     2.23852;
+    Tmin  431.0;
+    Tmax  550.0;
+}

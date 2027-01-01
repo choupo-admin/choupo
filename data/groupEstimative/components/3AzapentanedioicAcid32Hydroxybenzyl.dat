@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3-Azapentanedioic acid, 3-(2-hydroxybenzyl)-  (C11H13NO5)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        3AzapentanedioicAcid32Hydroxybenzyl;
+formula     C11H13NO5;
+reviewStatus interim;
+InChIKey    WEEDGRHKIMNHJA-UHFFFAOYSA-N;
+MW          239.227;      // g/mol [origin=calculated method=formula-sum]
+Tc          875.71;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          38.198;      // bar [origin=predictive method=joback]
+omega       1.6408;      // -   [origin=derived method=lee-kesler]
+Tb          691.36;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      86240.8;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.8049759  2443.9322  -182.125);
+    Trange        (200.0  711.4);
+}

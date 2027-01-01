@@ -1,0 +1,70 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: glycine, N-ethyl-  (C4H9NO2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        glycineNEthyl;
+formula     C4H9NO2;
+reviewStatus interim;
+InChIKey    YPIGGYHFMKJNKV-UHFFFAOYSA-N;
+MW          103.121;      // g/mol [origin=calculated method=formula-sum]
+Tc          704.98;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          44.444;      // bar [origin=predictive method=joback]
+omega       0.7577;      // -   [origin=derived method=lee-kesler]
+Tb          502.73;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      60027.2;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (5.1793894  2157.6293  -85.6941);
+    Trange        (440.0  522.7);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1427.0453 -1.3095889 0.00044052095);
+    Trange        (440.0  502.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.7316662  0.00200353  0);
+    Trange        (440.0  502.7);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.929308;
+        B     2533.2651;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  440.0;
+        Tmax  502.7;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.4221862;
+        D     -0.00119969;
+        E     0;
+        Tmin  440.0;
+        Tmax  502.7;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.046096487;
+    B     0;
+    Tc    773.44;
+    n     0.725637;
+    Tmin  440.0;
+    Tmax  502.7;
+}

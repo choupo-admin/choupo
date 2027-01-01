@@ -1,0 +1,45 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Thiopental  (C11H18N2O2S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        thiopental;
+formula     C11H18N2O2S;
+reviewStatus interim;
+InChIKey    IUJDSEJGGMCXSG-UHFFFAOYSA-N;
+MW          242.337;      // g/mol [origin=calculated method=formula-sum]
+Tb          708.55;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      73510.0;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.255011  2360.8763  -152.953);
+    Trange        (200.0  728.5);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1542.3957 -1.4417215 0.00049388298);
+    Trange        (200.0  708.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.7443594  0.00114293  0);
+    Trange        (200.0  708.5);
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.5354576;
+        D     -0.00074242;
+        E     0;
+        Tmin  200.0;
+        Tmax  708.5;
+    }
+}

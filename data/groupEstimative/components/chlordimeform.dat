@@ -1,0 +1,29 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Chlordimeform  (C10H13ClN2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        chlordimeform;
+formula     C10H13ClN2;
+reviewStatus interim;
+InChIKey    STUSTWKEFDQFFZ-UHFFFAOYSA-N;
+MW          196.678;      // g/mol [origin=calculated method=formula-sum]
+Tc          802.29;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          24.483;      // bar [origin=predictive method=joback]
+omega       0.5539;      // -   [origin=derived method=lee-kesler]
+Tb          579.75;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      58002.7;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.4559573  2197.1219  -86.0439);
+    Trange        (200.0  599.8);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1429.7759 -1.1466355 0.00036007267);
+    Trange        (200.0  579.8);
+}

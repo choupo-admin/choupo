@@ -1,0 +1,67 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Methanesulfonyl fluoride  (CH3FO2S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        methanesulfonylFluoride;
+formula     CH3FO2S;
+reviewStatus interim;
+InChIKey    KNWQLFOXPQZGPX-UHFFFAOYSA-N;
+MW          98.091;      // g/mol [origin=calculated method=formula-sum]
+Tb          396.47;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      36317.0;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.2440237  1488.5082  -45.2691);
+    Trange        (200.0  416.5);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (2052.3293 -2.1683741 0.00089672812);
+    Trange        (200.0  396.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.5116415  0.00127954  0);
+    Trange        (200.0  396.5);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -10.896999;
+        B     1313.3789;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  396.5;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.4745696;
+        D     -0.00117027;
+        E     0;
+        Tmin  200.0;
+        Tmax  396.5;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.072435794;
+    B     0;
+    Tc    609.96;
+    n     1.01771;
+    Tmin  200.0;
+    Tmax  396.5;
+}

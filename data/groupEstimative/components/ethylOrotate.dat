@@ -1,0 +1,17 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Ethyl orotate  (C7H8N2O4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        ethylOrotate;
+formula     C7H8N2O4;
+reviewStatus interim;
+InChIKey    OQIITSDYUWKGGR-UHFFFAOYSA-N;
+MW          184.151;      // g/mol [origin=calculated method=formula-sum]
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1912.0974 -2.3117199 0.0010099971);
+    Trange        (200.0  550.0);
+}

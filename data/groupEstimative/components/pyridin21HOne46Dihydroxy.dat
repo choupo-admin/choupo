@@ -1,0 +1,44 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyridin-2(1H)-one, 4,6-dihydroxy-  (C5H5NO3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        pyridin21HOne46Dihydroxy;
+formula     C5H5NO3;
+reviewStatus interim;
+InChIKey    UQXMYBSUHYOBEK-UHFFFAOYSA-N;
+MW          127.099;      // g/mol [origin=calculated method=formula-sum]
+Tc          937.14;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          122.367;      // bar [origin=predictive method=joback]
+omega       1.0751;      // -   [origin=derived method=lee-kesler]
+Tb          655.40;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      77700.6;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.700413  2332.6932  -158.525);
+    Trange        (510.0  675.4);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1963.6689 -2.0988678 0.0007510358);
+    Trange        (510.0  655.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.1182278  0.00137831  0);
+    Trange        (510.0  655.4);
+}
+surfaceTension   // network, screening only
+{
+    A     0.07528605;
+    B     0;
+    Tc    1008.31;
+    n     1.11199;
+    Tmin  510.0;
+    Tmax  655.4;
+}

@@ -1,40 +1,91 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 3,3-dimethylallyl bromide  (C5H9Br, CAS 870-63-3)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 1-Bromo-3-methyl-2-butene  (C5H9Br)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        33DimethylallylBromide;
 formula     C5H9Br;
+reviewStatus interim;
 CAS         870-63-3;
 InChIKey    LOYZVRIHVZEDMW-UHFFFAOYSA-N;
 MW          149.031;      // g/mol [origin=calculated method=formula-sum]
-Tc          583.18;      // K   [origin=predictive method=joback]
+Tc          608.22;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          40.466;      // bar [origin=predictive method=joback]
-omega       0.3143;      // -   [origin=predictive method=lee-kesler]
-Tb          384.20;      // K   [origin=predictive method=joback]
-HvapTb      33197.0;      // J/mol [origin=predictive method=joback]
+omega       0.3143;      // -   [origin=derived method=lee-kesler]
+Tb          400.69;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      37262.3;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.1350653  1406.5952  -60.0606);
+    Trange        (200.0  420.7);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1678.4517 -1.5762634 0.00059152325);
+    Trange        (200.0  400.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.9279235  0.00092253  0);
+    Trange        (200.0  400.7);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -10.792638;
+        B     1058.4368;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  400.7;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.693446;
+        D     -0.0017872;
+        E     0;
+        Tmin  200.0;
+        Tmax  400.7;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.072725986;
+    B     0;
+    Tc    616.45;
+    n     1.35614;
+    Tmin  200.0;
+    Tmax  400.7;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-7.339 0.53694 -0.0004057 1.316e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-17.748952 0.57724022 -0.00040808346 1.2144462e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -24311.0;      // J/mol ideal gas [network, expected within the project tolerance]
+    s_298     395.882;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 41302.0; }
 }
 groups
 {
     unifac ( { group CH3; count 2; } { group CH2; count 1; } { group CH=C; count 1; } { group Br; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 1; } { group CH=C; count 1; } { group Br; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group CH2; count 1; } { group dCH; count 1; } { group dC; count 1; } { group Br; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1-bromanyl-3-methyl-but-2-ene" "1-bromo-3-methyl-2-butene" "1-bromo-3-methylbut-2-ene" "2-butene, 1-bromo-3-methyl-" "prenyl bromide" "3-methyl-2-butenyl bromide" ".gamma.,.gamma.-dimethylallyl bromide" "dimethylallyl bromide" "gamma-methylcrotyl bromide" "1-propene, 3-bromodimethyl-" "3-methylbut-2-en-1-yl bromide" "loyzvrihvzedmw-uhfffaoysa-" );
-standardThermochemistry
-{
-    dHf_298   -12770.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     391.07;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=77210.0
-}

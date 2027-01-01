@@ -1,0 +1,70 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-(Diethoxymethyl)furan  (C9H14O3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        2DiethoxymethylFuran;
+formula     C9H14O3;
+reviewStatus interim;
+InChIKey    SEILDMUKBMYIEZ-UHFFFAOYSA-N;
+MW          170.208;      // g/mol [origin=calculated method=formula-sum]
+Tc          668.12;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          29.313;      // bar [origin=predictive method=joback]
+omega       0.5848;      // -   [origin=derived method=lee-kesler]
+Tb          478.25;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      48201.3;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.6021782  1919.2983  -60.6867);
+    Trange        (200.0  498.2);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1346.4967 -1.2237423 0.00043695901);
+    Trange        (200.0  478.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.3916811  0.00109214  0);
+    Trange        (200.0  478.2);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.97815;
+        B     1701.3931;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  478.2;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.656655;
+        D     -0.001182;
+        E     0;
+        Tmin  200.0;
+        Tmax  478.2;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.058947924;
+    B     0;
+    Tc    735.76;
+    n     1.31118;
+    Tmin  200.0;
+    Tmax  478.2;
+}

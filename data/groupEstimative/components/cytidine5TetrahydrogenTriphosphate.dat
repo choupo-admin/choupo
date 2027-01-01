@@ -1,0 +1,11 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Cytidine-5'-(tetrahydrogen triphosphate)  (C9H16N3O14P3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        cytidine5TetrahydrogenTriphosphate;
+formula     C9H16N3O14P3;
+reviewStatus interim;
+InChIKey    PCDQPRRSZKQHHS-XVFCMESISA-N;
+MW          483.156;      // g/mol [origin=calculated method=formula-sum]

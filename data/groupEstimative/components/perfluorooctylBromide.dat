@@ -1,25 +1,76 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: perfluorooctyl bromide  (C8BrF17, CAS 423-55-2)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 1-bromoperfluorooctane  (C8BrF17)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        perfluorooctylBromide;
 formula     C8BrF17;
+reviewStatus interim;
 CAS         423-55-2;
 InChIKey    WTWWXOGTJWMJHI-UHFFFAOYSA-N;
 MW          498.958;      // g/mol [origin=calculated method=formula-sum]
-Tc          536.44;      // K   [origin=predictive method=joback]
+Tc          544.86;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          15.623;      // bar [origin=predictive method=joback]
-omega       0.6915;      // -   [origin=predictive method=lee-kesler]
-Tb          410.55;      // K   [origin=predictive method=joback]
-HvapTb      15580.0;      // J/mol [origin=predictive method=joback]
+omega       0.6915;      // -   [origin=derived method=lee-kesler]
+Tb          417.00;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      39273.6;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network anchored to measurements
+    // sources: doi:10.1021/je050056e
+    coefficients  (3.9309995  1306.0383  -84.2717);
+    Trange        (280.0  437.0);
+}
+liquidDensity
+{
+    model         polynomial;   // measured-fit
+    // sources: doi:10.1016/j.jct.2006.11.012 doi:10.1021/je050056e
+    coefficients  (2762.3688 -3.2943677 0.0014524933);
+    Trange        (280.0  417.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.7616918  0.00134039  0);
+    Trange        (280.0  417.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -11.641682;
+        B     1586.3784;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  280.0;
+        Tmax  417.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -2.270541;
+        D     -0.00164045;
+        E     0;
+        Tmin  280.0;
+        Tmax  417.0;
+    }
+}
+surfaceTension   // measured-fit
+{
+    // sources: doi:10.1021/je060199g
+    A     0.044247795;
+    B     0;
+    Tc    641.53;
+    n     1.50531;
+    Tmin  280.0;
+    Tmax  417.0;
 }
 idealGasHeatCapacity
 {
@@ -27,14 +78,16 @@ idealGasHeatCapacity
     coefficients  (-88.43 2.009 -0.002136 7.885e-07);
     Trange        (200 1000);
 }
-groups
-{
-    unifac ( { group Br; count 1; } { group CF3; count 1; } { group CF2; count 7; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
-    joback ( { group C; count 8; } { group F; count 17; } { group Br; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
-}
-aliases     ( "1-bromanyl-1,1,2,2,3,3,4,4,5,5,6,6,7,7,8,8,8-heptadecakis(fluoranyl)octane" "perflubron" "1-bromoperfluorooctane" "1-bromoheptadecafluorooctane" "imagent gi" "perfluoro-n-octyl bromide" "perfluorooctylbromide" "pfob" "oxygent" "liquivent" "oxygent ca" "long's compound" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -3585990.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     746.57;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-3258250.0
 }
+groups
+{
+    unifac ( { group Br; count 1; } { group CF3; count 1; } { group CF2; count 7; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group Br; count 1; } { group CF3; count 1; } { group CF2; count 7; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group C; count 8; } { group F; count 17; } { group Br; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1-bromanyl-1,1,2,2,3,3,4,4,5,5,6,6,7,7,8,8,8-heptadecakis(fluoranyl)octane" "perflubron" "1-bromoperfluorooctane" "1-bromoheptadecafluorooctane" "imagent gi" "perfluoro-n-octyl bromide" "perfluorooctylbromide" "pfob" "oxygent" "liquivent" "oxygent ca" "long's compound" );

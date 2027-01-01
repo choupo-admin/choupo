@@ -1,0 +1,57 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: quinoline, 8-mercapto-7-methyl-  (C10H9NS)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        quinoline8Mercapto7Methyl;
+formula     C10H9NS;
+reviewStatus interim;
+InChIKey    IPYLULDKWAHESO-UHFFFAOYSA-N;
+MW          175.249;      // g/mol [origin=calculated method=formula-sum]
+Tc          911.07;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          40.725;      // bar [origin=predictive method=joback]
+omega       0.5124;      // -   [origin=derived method=lee-kesler]
+Tb          627.01;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      54834.7;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (3.9498592  2135.2434  -85.6387);
+    Trange        (200.0  647.0);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1535.7705 -1.2249074 0.00037843494);
+    Trange        (200.0  627.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.1531091  0.00131992  0);
+    Trange        (200.0  627.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.476301;
+        B     2283.8;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  627.0;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.066956264;
+    B     0;
+    Tc    964.63;
+    n     1.2162;
+    Tmin  200.0;
+    Tmax  627.0;
+}

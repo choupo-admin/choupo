@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,3,5-Triazine-2,4(1H,3H)-dione, 5,6-dihydro-  (C3H5N3O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        135Triazine241H3HDione56Dihydro;
+formula     C3H5N3O2;
+reviewStatus interim;
+InChIKey    YTFXKURWTLWPKK-UHFFFAOYSA-N;
+MW          115.092;      // g/mol [origin=calculated method=formula-sum]
+Tc          1109.03;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          79.294;      // bar [origin=predictive method=joback]
+omega       0.6694;      // -   [origin=derived method=lee-kesler]
+Tb          748.49;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      63970.5;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.6396622  2214.0975  -139.206);
+    Trange        (200.0  768.5);
+}

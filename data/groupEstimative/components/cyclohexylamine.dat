@@ -1,40 +1,95 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: cyclohexylamine  (C6H13N, CAS 108-91-8)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: cyclohexylamine  (C6H13N)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        cyclohexylamine;
 formula     C6H13N;
+reviewStatus interim;
 CAS         108-91-8;
 InChIKey    PAFZNILMFXTMIY-UHFFFAOYSA-N;
 MW          99.177;      // g/mol [origin=calculated method=formula-sum]
-Tc          649.95;      // K   [origin=predictive method=joback]
+Tc          626.80;      // K   [origin=measured doi=10.1021/je0341357]
 Pc          42.607;      // bar [origin=predictive method=joback]
-omega       0.3393;      // -   [origin=predictive method=lee-kesler]
-Tb          428.96;      // K   [origin=predictive method=joback]
-HvapTb      40020.0;      // J/mol [origin=predictive method=joback]
+omega       0.2711;      // -   [origin=derived method=lee-kesler]
+Tb          406.36;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      38414.2;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network anchored to measurements
+    // sources: doi:10.1016/j.fluid.2005.05.003 doi:10.1016/j.jct.2011.08.009 doi:10.1016/j.tca.2015.03.016 doi:10.1021/je050316s
+    coefficients  (4.1029488  1381.5505  -69.1717);
+    Trange        (260.0  426.4);
+}
+liquidDensity
+{
+    model         polynomial;   // measured-fit
+    // sources: doi:10.1007/s10765-010-0752-6 doi:10.1016/j.fluid.2007.07.023 doi:10.1016/j.jct.2014.09.005 doi:10.1016/j.tca.2009.07.002
+    //          doi:10.1016/j.tca.2012.08.011 doi:10.1016/j.tca.2014.06.026 doi:10.1016/j.tca.2016.03.002 doi:10.1021/acs.jced.6b00158
+    coefficients  (1176.9358 -1.1943145 0.0004680996);
+    Trange        (260.0  406.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.7302593  0.00206393  0);
+    Trange        (260.0  406.4);
+}
+liquidViscosity
+{
+    chemsepEq101   // measured-fit
+    // sources: doi:10.1007/s10765-010-0752-6 doi:10.1016/j.jct.2014.09.005 doi:10.1016/j.tca.2014.06.026 doi:10.1016/j.tca.2016.03.002
+    //          doi:10.1021/acs.jced.6b00158
+    {
+        A     -10.662893;
+        B     1308.0057;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  260.0;
+        Tmax  406.4;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.5497778;
+        D     -0.00143826;
+        E     0;
+        Tmin  260.0;
+        Tmax  406.4;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.058702643;
+    B     0;
+    Tc    626.80;
+    n     1.01108;
+    Tmin  260.0;
+    Tmax  406.4;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-61.68 0.7578 -0.000427 8.08e-08);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-22.850049 0.62777997 -0.00039194031 9.7510076e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -79060.0;      // J/mol ideal-gas [origin=predictive method=joback]
+    s_298     410.82;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=90540.0
 }
 groups
 {
     unifac ( { group CH2; count 5; } { group CHNH2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CHNH2; count 1; } { group c-CH2; count 5; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2_ring; count 5; } { group CH_ring; count 1; } { group NH2; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "cyclohexanamine" "aminocyclohexane" "hexahydroaniline" "hexahydrobenzenamine" "aminohexahydrobenzene" "1-aminocyclohexane" "cyclohexyl amine" "1-cyclohexylamine" "aniline, hexahydro-" "benzenamine, hexahydro-" "aminocylcohexane" "1-amino-cyclohexane" );
-standardThermochemistry
-{
-    dHf_298   -79060.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     410.82;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=90540.0
-}

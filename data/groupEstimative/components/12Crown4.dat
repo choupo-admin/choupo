@@ -1,25 +1,74 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 12-crown-4  (C8H16O4, CAS 294-93-9)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 1,4,7,10-tetraoxacyclododecane  (C8H16O4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        12Crown4;
 formula     C8H16O4;
+reviewStatus interim;
 CAS         294-93-9;
 InChIKey    XQQZRZQVBFHBHL-UHFFFAOYSA-N;
 MW          176.212;      // g/mol [origin=calculated method=formula-sum]
-Tc          788.94;      // K   [origin=predictive method=joback]
+Tc          758.99;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          37.454;      // bar [origin=predictive method=joback]
-omega       0.4542;      // -   [origin=predictive method=lee-kesler]
-Tb          540.28;      // K   [origin=predictive method=joback]
-HvapTb      53212.0;      // J/mol [origin=predictive method=joback]
+omega       0.4542;      // -   [origin=derived method=lee-kesler]
+Tb          519.77;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      52992.3;      // J/mol [origin=derived method=Clapeyron]
+Tm          289.00;      // K   [origin=measured doi=10.1021/je300234g]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.59241  2053.3189  -72.0998);
+    Trange        (289.0  539.8);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1376.3864 -0.81661962 0.00019908917);
+    Trange        (289.0  519.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.3028429  0.00145003  0);
+    Trange        (289.0  519.8);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.673512;
+        B     2806.5122;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  289.0;
+        Tmax  519.8;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.7808834;
+        D     -0.00045523;
+        E     0;
+        Tmin  289.0;
+        Tmax  519.8;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.05502868;
+    B     0;
+    Tc    799.64;
+    n     0.717084;
+    Tmin  289.0;
+    Tmax  519.8;
 }
 idealGasHeatCapacity
 {
@@ -27,14 +76,16 @@ idealGasHeatCapacity
     coefficients  (-37.37 0.8428 -0.0002138 -9.24e-08);
     Trange        (200 1000);
 }
-groups
-{
-    unifac ( { group CH2; count 4; } { group FCH2O; count 4; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
-    joback ( { group CH2_ring; count 8; } { group O_ring; count 4; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
-}
-aliases     ( "1,4,7,10-tetraoxacyclododecane" "eoct" "ethylene oxide cyclic tetramer" "12-crown-4 ether" "12-crown 4-ether" "3,6,9,12-tetraoxacyclododecan" "xqqzrzqvbfhbhl-uhfffaoysa-" "wt604" "12-crown-4, lithium ionophore v" "294-93-9 12-crown-4" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -698750.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     393.77;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-368440.0
 }
+groups
+{
+    unifac ( { group CH2; count 4; } { group FCH2O; count 4; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group c-CH2OCH2; count 4; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2_ring; count 8; } { group O_ring; count 4; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1,4,7,10-tetraoxacyclododecane" "eoct" "ethylene oxide cyclic tetramer" "12-crown-4 ether" "12-crown 4-ether" "3,6,9,12-tetraoxacyclododecan" "xqqzrzqvbfhbhl-uhfffaoysa-" "wt604" "12-crown-4, lithium ionophore v" "294-93-9 12-crown-4" );

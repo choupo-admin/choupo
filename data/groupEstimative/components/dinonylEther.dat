@@ -1,40 +1,91 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: dinonyl ether  (C18H38O, CAS 2456-27-1)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: Dinonyl ether  (C18H38O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        dinonylEther;
 formula     C18H38O;
+reviewStatus interim;
 CAS         2456-27-1;
 InChIKey    DKZRLCHWDNEKRH-UHFFFAOYSA-N;
 MW          270.501;      // g/mol [origin=calculated method=formula-sum]
-Tc          793.76;      // K   [origin=predictive method=joback]
+Tc          756.79;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          11.390;      // bar [origin=predictive method=joback]
-omega       0.8372;      // -   [origin=predictive method=lee-kesler]
-Tb          633.86;      // K   [origin=predictive method=joback]
-HvapTb      58072.0;      // J/mol [origin=predictive method=joback]
+omega       0.8372;      // -   [origin=derived method=lee-kesler]
+Tb          604.34;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      58986.8;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.0486069  1937.4975  -125.104);
+    Trange        (200.0  624.3);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1071.5306 -0.97047508 0.00033358441);
+    Trange        (200.0  604.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.9888745  0.001239  0);
+    Trange        (200.0  604.3);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -12.106916;
+        B     1991.7839;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  604.3;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.5194936;
+        D     -0.00132037;
+        E     0;
+        Tmin  200.0;
+        Tmax  604.3;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.055063163;
+    B     0;
+    Tc    929.75;
+    n     1.76415;
+    Tmin  200.0;
+    Tmax  604.3;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (12.026 1.65064 -0.0008444 1.482e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-67.075265 2.0047274 -0.001210639 2.8938157e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -537332.0;      // J/mol ideal gas [network, expected within the project tolerance]
+    s_298     891.040;      // J/(mol K) absolute [network, expected within the project tolerance]
+    vaporisation { dH_298 92144.0; }
 }
 groups
 {
     unifac ( { group CH3; count 2; } { group CH2; count 15; } { group CH2O; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 15; } { group CH2O; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group CH2; count 16; } { group O; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1-nonoxynonane" "nonane, 1-(nonyloxy)-" "nonane,1,1'-oxybis- (9ci);nonyl ether (6ci,7ci,8ci);di-n-nonyl ether;dinonyl ether;" );
-standardThermochemistry
-{
-    dHf_298   -547070.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     868.42;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-4320.0
-}

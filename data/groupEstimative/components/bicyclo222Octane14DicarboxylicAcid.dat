@@ -1,0 +1,38 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Bicyclo[2.2.2]octane-1,4-dicarboxylic acid  (C10H14O4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        bicyclo222Octane14DicarboxylicAcid;
+formula     C10H14O4;
+reviewStatus interim;
+InChIKey    KVOACUMJSXEJQT-UHFFFAOYSA-N;
+MW          198.218;      // g/mol [origin=calculated method=formula-sum]
+Tc          861.21;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          39.062;      // bar [origin=predictive method=joback]
+omega       1.0978;      // -   [origin=derived method=lee-kesler]
+Tb          647.04;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      81259.2;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.9226701  2384.7065  -162.046);
+    Trange        (200.0  667.0);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1633.1151 -1.3909086 0.00045040063);
+    Trange        (200.0  647.0);
+}
+surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
+{
+    A     0.064714041;
+    B     0;
+    Tc    995.45;
+    n     1.20268;
+    Tmin  200.0;
+    Tmax  647.0;
+}

@@ -1,25 +1,75 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 3-diethylaminopropylamine  (C7H18N2, CAS 104-78-9)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: N,N-diethylpropane-1,3-diamine  (C7H18N2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        3Diethylaminopropylamine;
 formula     C7H18N2;
+reviewStatus interim;
 CAS         104-78-9;
 InChIKey    QOHMWDJIBGVPIF-UHFFFAOYSA-N;
 MW          130.235;      // g/mol [origin=calculated method=formula-sum]
-Tc          621.74;      // K   [origin=predictive method=joback]
+Tc          619.85;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          29.698;      // bar [origin=predictive method=joback]
-omega       0.5868;      // -   [origin=predictive method=lee-kesler]
-Tb          444.73;      // K   [origin=predictive method=joback]
-HvapTb      43860.0;      // J/mol [origin=predictive method=joback]
+omega       0.5868;      // -   [origin=derived method=lee-kesler]
+Tb          443.38;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      41528.2;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network anchored to measurements
+    // sources: doi:10.1016/j.jct.2008.01.012 doi:10.1016/j.jct.2010.01.016 doi:10.1016/j.jct.2015.08.023
+    coefficients  (4.1477863  1554.8841  -67.9939);
+    Trange        (210.0  463.4);
+}
+liquidDensity
+{
+    model         polynomial;   // measured-fit
+    // sources: doi:10.1016/j.jct.2010.01.016
+    coefficients  (1151.6454 -1.2657211 0.00053028325);
+    Trange        (210.0  443.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.2631346  0.00155463  0);
+    Trange        (210.0  443.4);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -12.319731;
+        B     1691.0841;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  210.0;
+        Tmax  443.4;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.456761;
+        D     -0.0013736;
+        E     0;
+        Tmin  210.0;
+        Tmax  443.4;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.061358293;
+    B     0;
+    Tc    682.13;
+    n     1.36331;
+    Tmin  210.0;
+    Tmax  443.4;
 }
 idealGasHeatCapacity
 {
@@ -27,14 +77,16 @@ idealGasHeatCapacity
     coefficients  (-7.675 0.85464 -0.000513 1.205e-07);
     Trange        (200 1000);
 }
-groups
-{
-    unifac ( { group CH3; count 2; } { group CH2; count 3; } { group CH2NH2; count 1; } { group CH2N; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
-    joback ( { group CH3; count 2; } { group CH2; count 5; } { group NH2; count 1; } { group N; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
-}
-aliases     ( "n',n'-diethylpropane-1,3-diamine" "3-(diethylamino)propylamine" "n,n-diethyl-1,3-diaminopropane" "n,n-diethyl-1,3-propanediamine" "1,3-propanediamine, n,n-diethyl-" "diethylaminotrimethylenamine" "n,n-diethylpropylenediamine" "n-diethyltrimethylenediamine" "(3-aminopropyl)diethylamine" "n,n-diethyltrimethylenediamine" "n-(3-diethylaminopropyl)amine" "1-(diethylamino)propylamine-3" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -86490.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     496.35;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=185290.0
 }
+groups
+{
+    unifac ( { group CH3; count 2; } { group CH2; count 3; } { group CH2NH2; count 1; } { group CH2N; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 3; } { group CH2NH2; count 1; } { group CH2N; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group CH2; count 5; } { group NH2; count 1; } { group N; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "n',n'-diethylpropane-1,3-diamine" "3-(diethylamino)propylamine" "n,n-diethyl-1,3-diaminopropane" "n,n-diethyl-1,3-propanediamine" "1,3-propanediamine, n,n-diethyl-" "diethylaminotrimethylenamine" "n,n-diethylpropylenediamine" "n-diethyltrimethylenediamine" "(3-aminopropyl)diethylamine" "n,n-diethyltrimethylenediamine" "n-(3-diethylaminopropyl)amine" "1-(diethylamino)propylamine-3" );

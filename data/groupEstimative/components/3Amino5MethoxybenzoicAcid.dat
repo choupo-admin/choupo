@@ -1,0 +1,51 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3-amino-5-methoxybenzoic acid  (C8H9NO3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        3Amino5MethoxybenzoicAcid;
+formula     C8H9NO3;
+reviewStatus interim;
+InChIKey    DBEMTZANGFGKMX-UHFFFAOYSA-N;
+MW          167.164;      // g/mol [origin=calculated method=formula-sum]
+Tc          899.57;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          41.303;      // bar [origin=predictive method=joback]
+omega       0.9737;      // -   [origin=derived method=lee-kesler]
+Tb          663.90;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      74626.8;      // J/mol [origin=derived method=Clapeyron]
+Tm          456.94;      // K   [origin=measured doi=10.1021/je9004036]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.5682129  2353.7476  -148.006);
+    Trange        (456.9  683.9);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1894.3416 -2.0923808 0.00077460898);
+    Trange        (456.9  663.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.2563397  0.00153452  0);
+    Trange        (456.9  663.9);
+}
+surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
+{
+    A     0.075936558;
+    B     0;
+    Tc    1021.38;
+    n     1.30391;
+    Tmin  456.9;
+    Tmax  663.9;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-6.2721424 0.82349108 -0.00054402663 1.3562943e-07);
+    Trange        (298.15  1000);
+}

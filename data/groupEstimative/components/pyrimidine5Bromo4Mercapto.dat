@@ -1,0 +1,51 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyrimidine, 5-bromo-4-mercapto-  (C4H3BrN2S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        pyrimidine5Bromo4Mercapto;
+formula     C4H3BrN2S;
+reviewStatus interim;
+InChIKey    POUIKNLENACUHO-UHFFFAOYSA-N;
+MW          191.046;      // g/mol [origin=calculated method=formula-sum]
+Tc          846.22;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          75.483;      // bar [origin=predictive method=joback]
+omega       0.4921;      // -   [origin=derived method=lee-kesler]
+Tb          553.01;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      51330.2;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.2542996  2058.8756  -68.4067);
+    Trange        (200.0  573.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.8603568  0.00143296  0);
+    Trange        (200.0  553.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.579309;
+        B     2340.167;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  553.0;
+    }
+}
+surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
+{
+    A     0.086719993;
+    B     0;
+    Tc    850.78;
+    n     1.25786;
+    Tmin  200.0;
+    Tmax  553.0;
+}

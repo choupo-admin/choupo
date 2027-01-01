@@ -1,0 +1,92 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: methyl hexadecanoate  (C17H34O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        methylHexadecanoate;
+formula     C17H34O2;
+reviewStatus interim;
+InChIKey    FLIACVVOZYBSBS-UHFFFAOYSA-N;
+MW          270.457;      // g/mol [origin=calculated method=formula-sum]
+Tc          760.00;      // K   [origin=measured doi=10.1016/j.fluid.2014.07.038]
+Pc          11.700;      // bar [origin=measured doi=10.1016/j.fluid.2014.07.038]
+omega       0.7862;      // -   [origin=derived method=lee-kesler]
+Tb          602.36;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      62315.9;      // J/mol [origin=derived method=Clapeyron]
+Tm          302.71;      // K   [origin=measured doi=10.1021/je0499364]
+
+vaporPressure
+{
+    model         Antoine;   // network anchored to measurements
+    // sources: doi:10.1016/j.jct.2016.07.024 doi:10.1016/j.tca.2010.10.002 doi:10.1021/acs.jced.7b00099 doi:10.1021/je3003699
+    coefficients  (4.3155095  2070.5134  -121.941);
+    Trange        (302.7  622.4);
+}
+liquidDensity
+{
+    model         polynomial;   // measured-fit
+    // sources: doi:10.1021/je100042c doi:10.1021/je400122k doi:10.1021/je8003854
+    coefficients  (1072.0636 -0.63138595 -0.00022832375);
+    Trange        (302.7  602.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // measured-fit
+    // sources: doi:10.1021/je0499364
+    coefficients  (0  0  5.985305  0.00116279  0);
+    Trange        (302.7  602.4);
+}
+liquidViscosity
+{
+    chemsepEq101   // measured-fit
+    // sources: doi:10.1021/je100042c doi:10.1021/je600552b
+    {
+        A     -12.270324;
+        B     2087.2864;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  302.7;
+        Tmax  602.4;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.5260666;
+        D     -0.00125642;
+        E     0;
+        Tmin  302.7;
+        Tmax  602.4;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.043507461;
+    B     0;
+    Tc    760.00;
+    n     0.961191;
+    Tmin  302.7;
+    Tmax  602.4;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-53.232874 1.8498514 -0.0011167834 2.6420467e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -697976.0;      // J/mol ideal gas [network, expected within the project tolerance]
+    s_298     878.153;      // J/(mol K) absolute [network, expected within the project tolerance]
+    vaporisation { dH_298 113485.2; }
+}
+groups
+{
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 13; } { group CH2COO; count 1; } );   // modified UNIFAC (Dortmund) groups
+}

@@ -1,40 +1,91 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 2,4,5-trichloroaniline  (C6H4Cl3N, CAS 636-30-6)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 2,4,5-trichloroaniline  (C6H4Cl3N)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        245Trichloroaniline;
 formula     C6H4Cl3N;
+reviewStatus interim;
 CAS         636-30-6;
 InChIKey    GUMCAKKKNKYFEB-UHFFFAOYSA-N;
 MW          196.455;      // g/mol [origin=calculated method=formula-sum]
-Tc          813.90;      // K   [origin=predictive method=joback]
+Tc          813.75;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          40.986;      // bar [origin=predictive method=joback]
-omega       0.5446;      // -   [origin=predictive method=lee-kesler]
-Tb          563.32;      // K   [origin=predictive method=joback]
-HvapTb      57008.0;      // J/mol [origin=predictive method=joback]
+omega       0.5446;      // -   [origin=derived method=lee-kesler]
+Tb          563.22;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      52762.0;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.2838942  2106.6885  -70.792);
+    Trange        (370.0  583.2);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1830.5025 -1.3032446 0.00035965162);
+    Trange        (370.0  563.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.1020293  0.00127184  0);
+    Trange        (370.0  563.2);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.357714;
+        B     2307.4993;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  370.0;
+        Tmax  563.2;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.884553;
+        D     -0.0005309;
+        E     0;
+        Tmin  370.0;
+        Tmax  563.2;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.061442877;
+    B     0;
+    Tc    866.49;
+    n     0.894938;
+    Tmin  370.0;
+    Tmax  563.2;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (51.59 0.3987 -0.00023728 4.9e-08);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (4.9432157 0.65448042 -0.00054151588 1.7803814e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -7895.0;      // J/mol ideal gas [network, indicative only]
+    s_298     381.742;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 70694.0; }
 }
 groups
 {
     unifac ( { group ACH; count 2; } { group ACNH2; count 1; } { group ACCl; count 3; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 2; } { group ACNH2; count 1; } { group ACCl; count 3; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group dCH_ring; count 2; } { group dC_ring; count 4; } { group Cl; count 3; } { group NH2; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2,4,5-tris(chloranyl)aniline" "benzenamine, 2,4,5-trichloro-" "aniline, 2,4,5-trichloro-" "2,4,5-trichlorophenylamine" "2,5-trichloroaniline" "aniline,4,5-trichloro-" "benzenamine,4,5-trichloro-" "2,4,5-trichloro-benzenamine" "aniline, 2,4,5-trichloro- (8ci)" "p327" "1-amino-2,4,5-trichloro-benzene" );
-standardThermochemistry
-{
-    dHf_298   21520.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     416.64;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=113820.0
-}

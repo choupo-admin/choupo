@@ -1,0 +1,29 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,3,7-Triazanaphthalene, 3,4-dihydro-4-hydroxy-  (C7H7N3O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        137Triazanaphthalene34Dihydro4Hydroxy;
+formula     C7H7N3O;
+reviewStatus interim;
+InChIKey    PLIBBGOFHVVAGH-UHFFFAOYSA-N;
+MW          149.153;      // g/mol [origin=calculated method=formula-sum]
+Tc          1003.19;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          62.590;      // bar [origin=predictive method=joback]
+omega       1.0331;      // -   [origin=derived method=lee-kesler]
+Tb          726.22;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      59596.0;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.6257977  2220.24  -112.903);
+    Trange        (200.0  746.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.2180349  0.00144557  0);
+    Trange        (200.0  726.2);
+}

@@ -1,0 +1,20 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Methyl 3,6-diamino-3,6-dideoxy-α-D-altropyranoside  (C7H16N2O4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        methyl36Diamino36DideoxyDAltropyranoside;
+formula     C7H16N2O4;
+reviewStatus interim;
+InChIKey    KIBVVPMJDCDHMT-OVHBTUCOSA-N;
+MW          192.215;      // g/mol [origin=calculated method=formula-sum]
+surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
+{
+    A     0.12937902;
+    B     0;
+    Tc    1153.85;
+    n     2.67912;
+    Tmin  200.0;
+    Tmax  550.0;
+}

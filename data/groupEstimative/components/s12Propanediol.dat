@@ -1,40 +1,112 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: (s)-(+)-1,2-propanediol  (C3H8O2, CAS 4254-15-3)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: (+)-(S)-1,2-propanediol  (C3H8O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        s12Propanediol;
 formula     C3H8O2;
+reviewStatus interim;
 CAS         4254-15-3;
 InChIKey    DNIAPMSPPWPWGF-VKHMYHEASA-N;
 MW          76.095;      // g/mol [origin=calculated method=formula-sum]
-Tc          614.65;      // K   [origin=predictive method=joback]
+Tc          626.74;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          57.917;      // bar [origin=predictive method=joback]
-omega       1.1286;      // -   [origin=predictive method=lee-kesler]
-Tb          452.16;      // K   [origin=predictive method=joback]
-HvapTb      55242.0;      // J/mol [origin=predictive method=joback]
+omega       1.1286;      // -   [origin=derived method=lee-kesler]
+Tb          461.06;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      53943.6;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network anchored to measurements
+    // sources: doi:10.1016/j.fluid.2014.09.015 doi:10.1016/j.jct.2016.01.019 doi:10.1021/acs.jced.5b00064 doi:10.1021/je034096z
+    //          doi:10.1021/je100803e doi:10.1021/je400082c doi:10.1021/je4004993 doi:10.1021/je4009014
+    //          doi:10.1021/je5010824
+    coefficients  (4.9936955  1877.0133  -84.7492);
+    Trange        (270.0  481.1);
+}
+liquidDensity
+{
+    model         polynomial;   // measured-fit
+    // sources: doi:10.1016/j.fluid.2013.06.041 doi:10.1016/j.fluid.2014.04.002 doi:10.1016/j.fluid.2014.12.040 doi:10.1016/j.fluid.2015.05.016
+    //          doi:10.1016/j.fluid.2015.12.007 doi:10.1016/j.fluid.2017.07.006 doi:10.1016/j.jct.2006.06.001 doi:10.1016/j.jct.2007.05.010
+    //          doi:10.1016/j.jct.2008.01.022 doi:10.1016/j.jct.2008.07.005 doi:10.1016/j.jct.2008.12.022 doi:10.1016/j.jct.2012.06.031
+    //          doi:10.1016/j.jct.2012.07.024 doi:10.1016/j.jct.2012.08.014 doi:10.1016/j.jct.2012.12.003 doi:10.1016/j.jct.2016.01.019
+    //          doi:10.1016/j.jct.2016.07.005 doi:10.1016/j.jct.2017.06.004 doi:10.1016/j.tca.2006.08.006 doi:10.1016/j.tca.2013.03.010
+    //          doi:10.1016/j.tca.2013.03.025 doi:10.1021/acs.jced.5b00064 doi:10.1021/acs.jced.5b00964 doi:10.1021/acs.jced.7b00621
+    //          doi:10.1021/acs.jced.8b00028 doi:10.1021/acs.jced.8b00403 doi:10.1021/acs.jced.8b01128 doi:10.1021/je034007i
+    //          doi:10.1021/je0340248 doi:10.1021/je0340755 doi:10.1021/je049960h doi:10.1021/je060086x
+    //          doi:10.1021/je060496l doi:10.1021/je100803e doi:10.1021/je4004993 doi:10.1021/je5010824
+    //          doi:10.1021/je7004374 doi:10.1021/je700499d doi:10.1021/je700577t doi:10.1021/je800633a
+    //          doi:10.1021/je900954y
+    coefficients  (1178.0787 -0.23825605 -0.00083552683);
+    Trange        (270.0  461.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // measured-fit
+    // sources: doi:10.1016/j.fluid.2013.06.041 doi:10.1016/j.fluid.2015.05.016 doi:10.1016/j.tca.2009.01.008
+    coefficients  (0  0  3.9707504  0.006169084  -6.2596e-06);
+    Trange        (270.0  461.1);
+}
+liquidViscosity
+{
+    chemsepEq101   // measured-fit
+    // sources: doi:10.1016/j.fluid.2014.04.002 doi:10.1016/j.fluid.2017.07.006 doi:10.1016/j.jct.2008.01.022 doi:10.1016/j.jct.2008.12.022
+    //          doi:10.1016/j.jct.2012.06.031 doi:10.1016/j.jct.2012.07.024 doi:10.1016/j.jct.2016.07.005 doi:10.1016/j.jct.2017.06.004
+    //          doi:10.1016/j.tca.2013.03.010 doi:10.1016/j.tca.2013.03.025 doi:10.1021/acs.jced.7b00621 doi:10.1021/acs.jced.8b00403
+    //          doi:10.1021/je0340248 doi:10.1021/je0340755 doi:10.1021/je049960h doi:10.1021/je100803e
+    //          doi:10.1021/je800633a doi:10.1021/je900954y
+    {
+        A     -18.70017;
+        B     4639.2585;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  270.0;
+        Tmax  461.1;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // measured-fit
+    // sources: doi:10.1016/j.jct.2014.12.001 doi:10.1021/je049960h
+    {
+        A     0;
+        B     0;
+        C     -1.7240764;
+        D     0.001246374;
+        E     -2.6526e-06;
+        Tmin  270.0;
+        Tmax  461.1;
+    }
+}
+surfaceTension   // measured-fit
+{
+    // sources: doi:10.1016/j.fluid.2014.12.040
+    A     0.043468109;
+    B     0;
+    Tc    709.32;
+    n     0.364043;
+    Tmin  270.0;
+    Tmax  461.1;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (9.061 0.36272 -0.0002034 4.36e-08);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (8.0668489 0.38346726 -0.00020238605 3.6265947e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -414990.0;      // J/mol ideal-gas [origin=predictive method=joback]
+    s_298     365.1;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-301700.0
 }
 groups
 {
     unifac ( { group CH3; count 1; } { group CH2; count 1; } { group CH; count 1; } { group OH; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 1; } { group CH; count 1; } { group OH_p; count 1; } { group OH_s; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2; count 1; } { group CH; count 1; } { group OH; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "(2s)-propane-1,2-diol" "(s)-propane-1,2-diol" "s-1,2-propanediol" "(s)-propylene glycol" "(s)-1,2-propanediol" "(s)-(+)-propylene glycerol" "pgo" "propane-1-2-diol" "(s)-(+)-propylene glycol" "(s)-(+)-1,2-dihydroxypropane" "1,2-propanediol,(s)-(+)- (8ci);(+)-(s)-1,2-propanediol;(+)-1,2-propanediol;(s)-(+)-propane-1,2-diol;(s)-(+)-propylene glycol;(s)-1,2-propanediol;(s)-2-hydroxy-1-propanol;(s)-2-hydroxypropanol;(s)-propylene glycol;1,2(s)-propanediol;3-deoxy-sn-glycerol;l-(+)-propanediol;l-(+)-propyleneglycol;l-1,2-propanediol;d-propylene glycol;" "pgq" );
-standardThermochemistry
-{
-    dHf_298   -414990.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     365.1;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-301700.0
-}

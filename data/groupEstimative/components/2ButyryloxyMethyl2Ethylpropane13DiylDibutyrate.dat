@@ -1,0 +1,77 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-((butyryloxy)methyl)-2-ethylpropane-1,3-diyl dibutyrate  (C18H32O6)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        2ButyryloxyMethyl2Ethylpropane13DiylDibutyrate;
+formula     C18H32O6;
+reviewStatus interim;
+InChIKey    ARDWZUOZBRSWNM-UHFFFAOYSA-N;
+MW          344.448;      // g/mol [origin=calculated method=formula-sum]
+Tc          765.76;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          11.793;      // bar [origin=predictive method=joback]
+omega       1.0094;      // -   [origin=derived method=lee-kesler]
+Tb          619.80;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      68224.5;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.6035518  2278.878  -124.16);
+    Trange        (260.0  639.8);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1341.4762 -1.1817169 0.00039021967);
+    Trange        (260.0  619.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  6.0609373  0.00127363  0);
+    Trange        (260.0  619.8);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.870311;
+        B     2828.4004;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  260.0;
+        Tmax  619.8;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.7056922;
+        D     -0.00078104;
+        E     0;
+        Tmin  260.0;
+        Tmax  619.8;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.054677624;
+    B     0;
+    Tc    953.54;
+    n     1.62321;
+    Tmin  260.0;
+    Tmax  619.8;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -1348467.5;      // J/mol ideal gas [network, indicative only]
+    s_298     982.565;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 105579.0; }
+}

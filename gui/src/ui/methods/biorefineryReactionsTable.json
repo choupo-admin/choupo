@@ -136,7 +136,7 @@
    "terms": { "glucose": -7, "CO2": -6, "succinicAcid": 12, "water": 6 }
   }
  ],
- "notLoaded": "Dictionary 'standardThermochemistry' (): missing scalar entry 's_298'",
+ "notLoaded": "Component 'lacticAcid': `s_298` is missing from standardThermochemistry (the standard entropy at 298.15 K, pureSolid).  Its enthalpy is served; an entropy, a Gibbs energy, an equilibrium constant or an exergy is not, and no value is assumed.  Add `s_298 <J/(mol K)>;`, with its citation, to that block of the component record (or of the case's constant/components/lacticAcid.dat).",
  "maps": [
   {
    "water": 0,

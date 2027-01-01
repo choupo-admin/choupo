@@ -1,25 +1,73 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: thiane  (C5H10S, CAS 1613-51-0)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: thiacyclohexane  (C5H10S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        thiane;
 formula     C5H10S;
+reviewStatus interim;
 CAS         1613-51-0;
 InChIKey    YPWFISCTZQNZAU-UHFFFAOYSA-N;
 MW          102.195;      // g/mol [origin=calculated method=formula-sum]
-Tc          611.43;      // K   [origin=predictive method=joback]
+Tc          664.92;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          46.530;      // bar [origin=predictive method=joback]
-omega       0.2081;      // -   [origin=predictive method=lee-kesler]
-Tb          386.05;      // K   [origin=predictive method=joback]
-HvapTb      33274.0;      // J/mol [origin=predictive method=joback]
+omega       0.2081;      // -   [origin=derived method=lee-kesler]
+Tb          419.82;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      38333.7;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.1728498  1528.5251  -53.016);
+    Trange        (300.0  439.8);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1255.7138 -0.98103384 0.00030662551);
+    Trange        (300.0  419.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.5769613  0.00168466  0);
+    Trange        (300.0  419.8);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -10.487026;
+        B     1210.9287;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  300.0;
+        Tmax  419.8;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.6747318;
+        D     -0.00147166;
+        E     0;
+        Tmin  300.0;
+        Tmax  419.8;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.057581236;
+    B     0;
+    Tc    664.92;
+    n     0.889349;
+    Tmin  300.0;
+    Tmax  419.8;
 }
 idealGasHeatCapacity
 {
@@ -27,14 +75,16 @@ idealGasHeatCapacity
     coefficients  (-51.38 0.64181 -0.0004033 9.49e-08);
     Trange        (200 1000);
 }
-groups
-{
-    unifac ( { group CH2; count 4; } { group CH2S; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
-    joback ( { group CH2_ring; count 5; } { group S_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
-}
-aliases     ( "pentamethylene sulfide" "tetrahydrothiopyran" "2h-thiopyran, tetrahydro-" "tetrahydro-2h-thiopyran" "thiacyclohexane" "tetrahydrothiopyrane" "penthiophane" "tetrahydrothiapyran" "tetrahydro-thiopyran" "pentamethyl ene sulfide" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -26610.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     412.79;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=63240.0
 }
+groups
+{
+    unifac ( { group CH2; count 4; } { group CH2S; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group c-CH2; count 4; } { group CH2S; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2_ring; count 5; } { group S_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "pentamethylene sulfide" "tetrahydrothiopyran" "2h-thiopyran, tetrahydro-" "tetrahydro-2h-thiopyran" "thiacyclohexane" "tetrahydrothiopyrane" "penthiophane" "tetrahydrothiapyran" "tetrahydro-thiopyran" "pentamethyl ene sulfide" );

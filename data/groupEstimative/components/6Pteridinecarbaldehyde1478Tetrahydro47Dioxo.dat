@@ -1,0 +1,11 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 6-Pteridinecarbaldehyde, 1,4,7,8-tetrahydro-4,7-dioxo-  (C7H4N4O3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        6Pteridinecarbaldehyde1478Tetrahydro47Dioxo;
+formula     C7H4N4O3;
+reviewStatus interim;
+InChIKey    VTFNXXWIGNQYSU-UHFFFAOYSA-N;
+MW          192.134;      // g/mol [origin=calculated method=formula-sum]

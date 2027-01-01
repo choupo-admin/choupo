@@ -1,25 +1,73 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: bis(2-chloroethyl)ethylamine  (C6H13Cl2N, CAS 538-07-8)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: ethane, bis(2-chloroethyl)amino-  (C6H13Cl2N)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        bis2ChloroethylEthylamine;
 formula     C6H13Cl2N;
+reviewStatus interim;
 CAS         538-07-8;
 InChIKey    UQZPGHOJMQTOHB-UHFFFAOYSA-N;
 MW          170.077;      // g/mol [origin=calculated method=formula-sum]
-Tc          602.61;      // K   [origin=predictive method=joback]
+Tc          678.18;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          28.597;      // bar [origin=predictive method=joback]
-omega       0.4795;      // -   [origin=predictive method=lee-kesler]
-Tb          424.18;      // K   [origin=predictive method=joback]
-HvapTb      39763.0;      // J/mol [origin=predictive method=joback]
+omega       0.4795;      // -   [origin=derived method=lee-kesler]
+Tb          477.38;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      46499.9;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.4766653  1875.5058  -57.8886);
+    Trange        (240.0  497.4);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1378.7057 -1.0315567 0.00031116123);
+    Trange        (240.0  477.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.3231674  0.00100233  0);
+    Trange        (240.0  477.4);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -12.270783;
+        B     1840.0658;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  240.0;
+        Tmax  477.4;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.6401042;
+        D     -0.00125109;
+        E     0;
+        Tmin  240.0;
+        Tmax  477.4;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.05737361;
+    B     0;
+    Tc    734.42;
+    n     1.1277;
+    Tmin  240.0;
+    Tmax  477.4;
 }
 idealGasHeatCapacity
 {
@@ -27,14 +75,16 @@ idealGasHeatCapacity
     coefficients  (12.525 0.71132 -0.000456 1.156e-07);
     Trange        (200 1000);
 }
-groups
-{
-    unifac ( { group CH3; count 1; } { group CH2; count 2; } { group CH2N; count 1; } { group CH2Cl; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
-    joback ( { group CH3; count 1; } { group CH2; count 5; } { group Cl; count 2; } { group N; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
-}
-aliases     ( "2-chloranyl-n-(2-chloroethyl)-n-ethyl-ethanamine" "ethyl-s" "2-chloro-n-(2-chloroethyl)-n-ethylethanamine" "nitrogen mustard (hn-1)" "2,2'-dichlorotriethylamine" "ethanamine, 2-chloro-n-(2-chloroethyl)-n-ethyl-" "ethylbis(beta-chloroethyl)amine" "hn-1" "triethylamine, 2,2'-dichloro-" "ethylbis(2-chloroethyl)amine" "hn1" "agn-pc-0dajon" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -131120.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     472.64;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=86560.0
 }
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2; count 2; } { group CH2N; count 1; } { group CH2Cl; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 2; } { group CH2N; count 1; } { group CH2Cl; count 2; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH2; count 5; } { group Cl; count 2; } { group N; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2-chloranyl-n-(2-chloroethyl)-n-ethyl-ethanamine" "ethyl-s" "2-chloro-n-(2-chloroethyl)-n-ethylethanamine" "nitrogen mustard (hn-1)" "2,2'-dichlorotriethylamine" "ethanamine, 2-chloro-n-(2-chloroethyl)-n-ethyl-" "ethylbis(beta-chloroethyl)amine" "hn-1" "triethylamine, 2,2'-dichloro-" "ethylbis(2-chloroethyl)amine" "hn1" "agn-pc-0dajon" );

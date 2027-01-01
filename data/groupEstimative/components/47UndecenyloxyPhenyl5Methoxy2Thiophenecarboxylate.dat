@@ -1,0 +1,64 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4-(7-undecenyloxy)phenyl 5-methoxy-2-thiophenecarboxylate  (C23H30O4S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        47UndecenyloxyPhenyl5Methoxy2Thiophenecarboxylate;
+formula     C23H30O4S;
+reviewStatus interim;
+InChIKey    HNFSJSJDJTWHDR-UHFFFAOYSA-N;
+MW          402.549;      // g/mol [origin=calculated method=formula-sum]
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1395.7849 -1.1704615 0.00037142342);
+    Trange        (340.0  550.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  6.3272889  0.00095168  0);
+    Trange        (340.0  550.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -15.853776;
+        B     3969.5818;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  340.0;
+        Tmax  550.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.8270208;
+        D     -0.00016316;
+        E     0;
+        Tmin  340.0;
+        Tmax  550.0;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.073993477;
+    B     0;
+    Tc    1153.85;
+    n     2.35265;
+    Tmin  340.0;
+    Tmax  550.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-62.105823 2.3214683 -0.0015376028 4.0220285e-07);
+    Trange        (298.15  1000);
+}

@@ -11,16 +11,8 @@ formula     C18H20O5;
 CAS         14262-60-3;
 InChIKey    QSBFECWPKSRWNM-UHFFFAOYSA-N;
 MW          316.353;      // g/mol [origin=calculated method=formula-sum]
-Tc          1134.12;      // K   [origin=predictive method=joback]
-Pc          25.100;      // bar [origin=predictive method=joback]
-omega       0.8657;      // -   [origin=predictive method=lee-kesler]
-Tb          855.08;      // K   [origin=predictive method=joback]
-HvapTb      85686.0;      // J/mol [origin=predictive method=joback]
+// Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
 
-vaporPressure
-{
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
-}
 idealGasHeatCapacity
 {
     model         polynomial;   // J/(mol K), T in K [est: joback_gc]
@@ -35,6 +27,7 @@ groups
 aliases     ( "6,7,9,10,17,18-hexahydrodibenzo[b,h][1,4,7,10,13]pentaoxacyclopentadecine" "diabenzo-15-crown-5" "dibenzo-15-crown 5-ether" "5,6,7,8,9,10,11,16,17,18,19-undecahydrodibenzo[a,g][15]annulene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -580870.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     486.88;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-152700.0
 }

@@ -1,0 +1,63 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 5-methoxytetrazole  (C2H4N4O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        5Methoxytetrazole;
+formula     C2H4N4O;
+reviewStatus interim;
+InChIKey    ZWFJRXDXXCBOAC-UHFFFAOYSA-N;
+MW          100.081;      // g/mol [origin=calculated method=formula-sum]
+Tc          888.35;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          78.453;      // bar [origin=predictive method=joback]
+omega       0.5349;      // -   [origin=derived method=lee-kesler]
+Tb          584.33;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      57717.2;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.4382759  2225.1892  -82.3179);
+    Trange        (200.0  604.3);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1750.1367 -2.0131401 0.00083754082);
+    Trange        (200.0  584.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.7843044  0.00146436  0);
+    Trange        (200.0  584.3);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.418139;
+        B     2520.241;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  584.3;
+    }
+}
+surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
+{
+    A     0.089754054;
+    B     0;
+    Tc    898.97;
+    n     1.50896;
+    Tmin  200.0;
+    Tmax  584.3;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (19.664924 0.33492413 -0.00014077412 -8.5898314e-09);
+    Trange        (298.15  1000);
+}

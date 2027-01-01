@@ -1,0 +1,38 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3-[(1-oxooctyl)oxy]-estra-1,3,5(10)-trien-17-one  (C26H36O3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        31OxooctylOxyEstra13510Trien17One;
+formula     C26H36O3;
+reviewStatus interim;
+InChIKey    QWDKZLPKJDGSQR-ONJIFJTESA-N;
+MW          396.571;      // g/mol [origin=calculated method=formula-sum]
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1336.7426 -1.0108192 0.00029484023);
+    Trange        (350.0  550.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  6.4463064  0.00046557  0);
+    Trange        (350.0  550.0);
+}
+surfaceTension   // network, screening only
+{
+    A     0.067678747;
+    B     0;
+    Tc    1153.85;
+    n     2.36336;
+    Tmin  350.0;
+    Tmax  550.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-94.20915 2.4319632 -0.0016340768 4.4314781e-07);
+    Trange        (298.15  1000);
+}

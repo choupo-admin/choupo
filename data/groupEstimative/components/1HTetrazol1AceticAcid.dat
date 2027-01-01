@@ -1,0 +1,29 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1H-tetrazol-1-acetic acid  (C3H4N4O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        1HTetrazol1AceticAcid;
+formula     C3H4N4O2;
+reviewStatus interim;
+InChIKey    GRWAIJBHBCCLGS-UHFFFAOYSA-N;
+MW          128.091;      // g/mol [origin=calculated method=formula-sum]
+Tc          889.67;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          74.831;      // bar [origin=predictive method=joback]
+omega       0.9208;      // -   [origin=derived method=lee-kesler]
+Tb          627.50;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      41962.8;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (3.1730336  1802.1766  -58.5096);
+    Trange        (390.0  647.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.9153775  0.00169846  0);
+    Trange        (390.0  627.5);
+}

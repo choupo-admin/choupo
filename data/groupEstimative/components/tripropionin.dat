@@ -14,7 +14,7 @@ MW          260.286;      // g/mol [origin=calculated method=formula-sum]
 Tc          828.51;      // K   [origin=predictive method=joback]
 Pc          18.154;      // bar [origin=predictive method=joback]
 omega       0.9902;      // -   [origin=predictive method=lee-kesler]
-Tb          648.38;      // K   [origin=predictive method=joback]
+Tb          648.38;      // K   [origin=predictive method=joback]  indicative only: Joback runs 40-60 K high here
 HvapTb      64139.0;      // J/mol [origin=predictive method=joback]
 
 vaporPressure
@@ -30,11 +30,13 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 3; } { group CH2; count 2; } { group CH; count 1; } { group CH2COO; count 3; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 3; } { group CH2; count 2; } { group CH; count 1; } { group CH2COO; count 3; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 3; } { group CH2; count 5; } { group CH; count 1; } { group COO; count 3; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2,3-di(propanoyloxy)propyl propanoate" "propionin, tri-" "glycerol tripropionate" "glyceryl tripropionate" "tripropionine" "1,2,3-propanetriol, tripropanoate" "glycerine tripropionate" "tripropionylglycerol" "glyceryl tripropanoate" "propionic acid triglyceride" "1,2,3-propanetriol, 1,2,3-tripropanoate" "propionin, tri- (8ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1248130.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     767.76;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-883390.0
 }

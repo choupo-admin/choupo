@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: propane, 1-dimethylamino-3-phenyl-3-phenylamidino-  (C18H23N3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        propane1Dimethylamino3Phenyl3Phenylamidino;
+formula     C18H23N3;
+reviewStatus interim;
+InChIKey    XVMXPKVGHMZASQ-UHFFFAOYSA-N;
+MW          281.403;      // g/mol [origin=calculated method=formula-sum]
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  6.0396039  0.00069978  0);
+    Trange        (200.0  550.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -18.455456;
+        B     5155.6289;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  550.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.76527;
+        D     -0.00018395;
+        E     0;
+        Tmin  200.0;
+        Tmax  550.0;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.078338916;
+    B     0;
+    Tc    1153.85;
+    n     2.21724;
+    Tmin  200.0;
+    Tmax  550.0;
+}

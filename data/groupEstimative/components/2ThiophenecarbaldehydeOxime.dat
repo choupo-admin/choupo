@@ -1,0 +1,76 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-Thiophenecarbaldehyde oxime  (C5H5NOS)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        2ThiophenecarbaldehydeOxime;
+formula     C5H5NOS;
+reviewStatus interim;
+InChIKey    GASLBPLHYRZLLT-UHFFFAOYSA-N;
+MW          127.161;      // g/mol [origin=calculated method=formula-sum]
+Tc          714.42;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          47.760;      // bar [origin=predictive method=joback]
+omega       0.7478;      // -   [origin=derived method=lee-kesler]
+Tb          506.12;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      53456.6;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.6830234  2007.005  -77.0268);
+    Trange        (200.0  526.1);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1652.6765 -1.5091324 0.00053660925);
+    Trange        (200.0  506.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.8195407  0.0018739  0);
+    Trange        (200.0  506.1);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.576226;
+        B     2323.2532;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  506.1;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.6214542;
+        D     -0.00034039;
+        E     0;
+        Tmin  200.0;
+        Tmax  506.1;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.073049478;
+    B     0;
+    Tc    778.65;
+    n     0.859474;
+    Tmin  200.0;
+    Tmax  506.1;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-1.4219042 0.46967623 -0.00032795614 8.6481954e-08);
+    Trange        (298.15  1000);
+}

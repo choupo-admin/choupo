@@ -1,0 +1,45 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: L-Cysteine, glycyl-  (C5H10N2O3S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        lCysteineGlycyl;
+formula     C5H10N2O3S;
+reviewStatus interim;
+InChIKey    MFBYPDKTAJXHNI-VKHMYHEASA-N;
+MW          178.206;      // g/mol [origin=calculated method=formula-sum]
+Tc          847.46;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          50.730;      // bar [origin=predictive method=joback]
+omega       1.2625;      // -   [origin=derived method=lee-kesler]
+Tb          637.40;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      54751.7;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (3.7578185  2000.002  -104.368);
+    Trange        (200.0  657.4);
+}
+surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
+{
+    A     0.093924687;
+    B     0;
+    Tc    980.62;
+    n     1.63943;
+    Tmin  200.0;
+    Tmax  637.4;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (37.194372 0.54885333 -0.00023921491 6.2119588e-09);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -551530.5;      // J/mol ideal gas [network, indicative only]
+    s_298     549.171;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 112925.0; }
+}

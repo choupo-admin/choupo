@@ -1,25 +1,80 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 2-cyclohexylcyclohexanone  (C12H20O, CAS 90-42-6)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 2-cyclohexylcyclohexanone  (C12H20O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        2Cyclohexylcyclohexanone;
 formula     C12H20O;
+reviewStatus interim;
 CAS         90-42-6;
 InChIKey    UOBQDYFTAJKQAL-UHFFFAOYSA-N;
 MW          180.291;      // g/mol [origin=calculated method=formula-sum]
-Tc          828.45;      // K   [origin=predictive method=joback]
+Tc          781.03;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          26.986;      // bar [origin=predictive method=joback]
-omega       0.4355;      // -   [origin=predictive method=lee-kesler]
-Tb          581.08;      // K   [origin=predictive method=joback]
-HvapTb      47411.0;      // J/mol [origin=predictive method=joback]
+omega       0.4355;      // -   [origin=derived method=lee-kesler]
+Tb          547.82;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      51688.1;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.252552  2004.7873  -75.7554);
+    Trange        (260.0  567.8);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1192.3269 -0.78780412 0.00021003239);
+    Trange        (260.0  547.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.2503673  0.00164238  0);
+    Trange        (260.0  547.8);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.126796;
+        B     2525.1624;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  260.0;
+        Tmax  547.8;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.7929328;
+        D     -0.00081576;
+        E     0;
+        Tmin  260.0;
+        Tmax  547.8;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.053393516;
+    B     0;
+    Tc    842.80;
+    n     1.0404;
+    Tmin  260.0;
+    Tmax  547.8;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -332232.5;      // J/mol ideal gas [network, indicative only]
+    s_298     496.274;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 70247.0; }
 }
 idealGasHeatCapacity
 {
@@ -30,11 +85,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH2; count 8; } { group CH; count 2; } { group CH2CO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2CO; count 1; } { group c-CH2; count 8; } { group c-CH; count 2; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2_ring; count 9; } { group CH_ring; count 2; } { group CdO_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-cyclohexylcyclohexan-1-one" "bicyclohexanone" "lavamenthe" "[1,1'-bicyclohexyl]-2-one" "cyclohexanone, 2-cyclohexyl-" "2-cyclohexyl cyclohexanone" "(1,1'-bicyclohexyl)-2-one" "1,1'-bicyclohexyl -2-one" "1,1'-bi(cyclohexyl)-2-one" "cyclohexanone, 2-cyclohexyl- (6ci)" );
-standardThermochemistry
-{
-    dHf_298   -320070.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     483.65;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-23530.0
-}

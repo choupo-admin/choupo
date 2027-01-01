@@ -1,0 +1,42 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: purine, 2,6-dichloro-  (C5H2Cl2N4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        purine26Dichloro;
+formula     C5H2Cl2N4;
+reviewStatus interim;
+InChIKey    RMFWVOLULURGJI-UHFFFAOYSA-N;
+MW          188.999;      // g/mol [origin=calculated method=formula-sum]
+Tc          859.20;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          63.088;      // bar [origin=predictive method=joback]
+omega       0.6962;      // -   [origin=derived method=lee-kesler]
+Tb          591.93;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      47133.5;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (3.6836362  1925.1293  -68.4976);
+    Trange        (200.0  611.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.2187754  0.00142155  0);
+    Trange        (200.0  591.9);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -15.024099;
+        B     3520.0806;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  591.9;
+    }
+}

@@ -1,0 +1,63 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Cyanic acid, 4-[1-(4-cyanato-3-methylphenyl)propyl]-2-methylphenyl ester  (C19H18N2O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        cyanicAcid414Cyanato3MethylphenylPropyl2MethylphenylEster;
+formula     C19H18N2O2;
+reviewStatus interim;
+InChIKey    GATQJAROKAFSFV-UHFFFAOYSA-N;
+MW          306.365;      // g/mol [origin=calculated method=formula-sum]
+Tc          924.25;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          15.797;      // bar [origin=predictive method=joback]
+omega       1.0913;      // -   [origin=derived method=lee-kesler]
+Tb          737.56;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      60752.2;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.545769  2148.3399  -130.694);
+    Trange        (380.0  757.6);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1458.3987 -1.1305735 0.00032069339);
+    Trange        (380.0  737.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.9264075  0.00116797  0);
+    Trange        (380.0  737.6);
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.9492894;
+        D     0.00017982;
+        E     0;
+        Tmin  380.0;
+        Tmax  737.6;
+    }
+}
+surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
+{
+    A     0.05921245;
+    B     0;
+    Tc    1134.71;
+    n     1.50649;
+    Tmin  380.0;
+    Tmax  737.6;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-88.21432 1.9730608 -0.0014357761 4.156159e-07);
+    Trange        (298.15  1000);
+}

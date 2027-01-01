@@ -1,0 +1,38 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Levonorgestrel  (C21H28O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        levonorgestrel;
+formula     C21H28O2;
+reviewStatus interim;
+InChIKey    WWYNJERNGUHSAO-XUDSTZEESA-N;
+MW          312.453;      // g/mol [origin=calculated method=formula-sum]
+Tc          848.39;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          19.424;      // bar [origin=predictive method=joback]
+omega       1.0503;      // -   [origin=derived method=lee-kesler]
+Tb          664.68;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      33652.0;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (2.3859443  1423.971  -66.4298);
+    Trange        (480.0  684.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  6.2551434  0.00033107  0);
+    Trange        (480.0  664.7);
+}
+surfaceTension   // network, screening only
+{
+    A     0.047852743;
+    B     0;
+    Tc    1022.58;
+    n     1.30303;
+    Tmin  480.0;
+    Tmax  664.7;
+}

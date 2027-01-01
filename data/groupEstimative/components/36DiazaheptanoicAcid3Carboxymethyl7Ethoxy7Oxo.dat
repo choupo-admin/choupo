@@ -1,0 +1,44 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3,6-Diazaheptanoic acid, 3-carboxymethyl-7-ethoxy-7-oxo-  (C9H16N2O6)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        36DiazaheptanoicAcid3Carboxymethyl7Ethoxy7Oxo;
+formula     C9H16N2O6;
+reviewStatus interim;
+InChIKey    SQEGEMGTAXFUFW-UHFFFAOYSA-N;
+MW          248.235;      // g/mol [origin=calculated method=formula-sum]
+Tc          674.54;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          28.054;      // bar [origin=predictive method=joback]
+omega       1.6215;      // -   [origin=derived method=lee-kesler]
+Tb          541.06;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      49094.3;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (3.6031597  1477.3768  -130.382);
+    Trange        (200.0  561.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.773446  0.00121683  0);
+    Trange        (200.0  541.1);
+}
+surfaceTension   // network, screening only
+{
+    A     0.081836828;
+    B     0;
+    Tc    832.39;
+    n     1.40921;
+    Tmin  200.0;
+    Tmax  541.1;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (41.510173 0.92171009 -0.00043933212 3.9907782e-08);
+    Trange        (298.15  1000);
+}

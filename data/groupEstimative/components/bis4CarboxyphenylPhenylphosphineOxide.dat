@@ -1,0 +1,11 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: bis(4-carboxyphenyl)phenylphosphine oxide  (C20H15O5P)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        bis4CarboxyphenylPhenylphosphineOxide;
+formula     C20H15O5P;
+reviewStatus interim;
+InChIKey    UVTXHAOLTBFLDL-UHFFFAOYSA-N;
+MW          366.309;      // g/mol [origin=calculated method=formula-sum]

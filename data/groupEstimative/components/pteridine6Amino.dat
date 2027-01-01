@@ -1,0 +1,42 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pteridine, 6-amino-  (C6H5N5)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        pteridine6Amino;
+formula     C6H5N5;
+reviewStatus interim;
+InChIKey    YJYIDNNTUMEKSG-UHFFFAOYSA-N;
+MW          147.141;      // g/mol [origin=calculated method=formula-sum]
+Tc          924.60;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          72.802;      // bar [origin=predictive method=joback]
+omega       0.7603;      // -   [origin=derived method=lee-kesler]
+Tb          637.58;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      55564.0;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (3.9478427  2176.611  -85.4345);
+    Trange        (200.0  657.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.208693  0.0014686  0);
+    Trange        (200.0  637.6);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -15.394144;
+        B     3694.803;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  637.6;
+    }
+}

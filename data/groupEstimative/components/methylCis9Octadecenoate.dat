@@ -1,0 +1,73 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: methyl cis-9-octadecenoate  (C19H36O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        methylCis9Octadecenoate;
+formula     C19H36O2;
+reviewStatus interim;
+InChIKey    QYDYPVFESGNLHU-KHPPLWFESA-N;
+MW          296.495;      // g/mol [origin=calculated method=formula-sum]
+Tc          777.00;      // K   [origin=measured doi=10.1016/j.fluid.2014.07.038]
+Pc          12.100;      // bar [origin=measured doi=10.1016/j.fluid.2014.07.038]
+omega       0.9544;      // -   [origin=derived method=lee-kesler]
+Tb          624.57;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      67400.4;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.3800708  2120.2023  -139.881);
+    Trange        (260.0  644.6);
+}
+liquidDensity
+{
+    model         polynomial;   // measured-fit
+    // sources: doi:10.1021/je100042c doi:10.1021/je2008582 doi:10.1021/je4005323 doi:10.1021/je8003854
+    coefficients  (1094.4464 -0.77290414 7.394067e-05);
+    Trange        (260.0  624.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  6.0694573  0.00110764  0);
+    Trange        (260.0  624.6);
+}
+liquidViscosity
+{
+    chemsepEq101   // measured-fit
+    // sources: doi:10.1021/je100042c doi:10.1021/je600552b
+    {
+        A     -12.853973;
+        B     2289.4977;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  260.0;
+        Tmax  624.6;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.5106476;
+        D     -0.00123642;
+        E     0;
+        Tmin  260.0;
+        Tmax  624.6;
+    }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-64.460669 2.0489766 -0.0012612606 3.0713149e-07);
+    Trange        (298.15  1000);
+}
+groups
+{
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 13; } { group CH=CH; count 1; } { group CH2COO; count 1; } );   // modified UNIFAC (Dortmund) groups
+}

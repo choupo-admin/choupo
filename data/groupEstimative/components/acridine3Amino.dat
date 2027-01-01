@@ -1,0 +1,70 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: acridine, 3-amino-  (C13H10N2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        acridine3Amino;
+formula     C13H10N2;
+reviewStatus interim;
+InChIKey    GHCKERHPOQWERJ-UHFFFAOYSA-N;
+MW          194.237;      // g/mol [origin=calculated method=formula-sum]
+Tc          972.37;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          38.245;      // bar [origin=predictive method=joback]
+omega       0.7415;      // -   [origin=derived method=lee-kesler]
+Tb          699.22;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      59864.7;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.7747091  2221.0579  -109.924);
+    Trange        (200.0  719.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.3741552  0.00131248  0);
+    Trange        (200.0  699.2);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.648766;
+        B     3093.5542;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  699.2;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.9489816;
+        D     0.00020863;
+        E     0;
+        Tmin  200.0;
+        Tmax  699.2;
+    }
+}
+surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
+{
+    A     0.077011382;
+    B     0;
+    Tc    1075.73;
+    n     1.5144;
+    Tmin  200.0;
+    Tmax  699.2;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-73.045506 1.1841628 -0.0009278424 2.9095932e-07);
+    Trange        (298.15  1000);
+}

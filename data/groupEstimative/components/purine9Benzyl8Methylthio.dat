@@ -1,0 +1,32 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: purine, 9-benzyl-8-methylthio-  (C13H12N4S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        purine9Benzyl8Methylthio;
+formula     C13H12N4S;
+reviewStatus interim;
+InChIKey    PVWFPJHNWUMTLR-UHFFFAOYSA-N;
+MW          256.327;      // g/mol [origin=calculated method=formula-sum]
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1668.3724 -1.7804446 0.00070673938);
+    Trange        (200.0  550.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.7609821  0.00113743  0);
+    Trange        (200.0  550.0);
+}
+surfaceTension   // network, screening only
+{
+    A     0.10823751;
+    B     0;
+    Tc    1153.85;
+    n     3.02078;
+    Tmin  200.0;
+    Tmax  550.0;
+}

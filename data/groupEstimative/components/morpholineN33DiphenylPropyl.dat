@@ -1,0 +1,76 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: morpholine, N-(3,3-diphenyl)propyl-  (C19H23NO)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        morpholineN33DiphenylPropyl;
+formula     C19H23NO;
+reviewStatus interim;
+InChIKey    HRFZBLRYMCCDPV-UHFFFAOYSA-N;
+MW          281.399;      // g/mol [origin=calculated method=formula-sum]
+Tc          924.07;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          21.236;      // bar [origin=predictive method=joback]
+omega       0.7640;      // -   [origin=derived method=lee-kesler]
+Tb          696.57;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      64234.8;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.977839  2281.6505  -122.15);
+    Trange        (200.0  716.6);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1370.3808 -1.0752565 0.00032238726);
+    Trange        (200.0  696.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.8561685  0.00105519  0);
+    Trange        (200.0  696.6);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -15.696959;
+        B     3779.7095;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  696.6;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.9822754;
+        D     4.917e-05;
+        E     0;
+        Tmin  200.0;
+        Tmax  696.6;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.062603182;
+    B     0;
+    Tc    1071.64;
+    n     1.57276;
+    Tmin  200.0;
+    Tmax  696.6;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-82.031657 1.702089 -0.0012046811 3.4618125e-07);
+    Trange        (298.15  1000);
+}

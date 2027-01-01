@@ -1,0 +1,41 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: di-tert-butyl peroxide  (C8H18O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        diTertButylPeroxide;
+formula     C8H18O2;
+reviewStatus interim;
+InChIKey    LSXWFXONGKSEMY-UHFFFAOYSA-N;
+MW          146.230;      // g/mol [origin=calculated method=formula-sum]
+Tc          545.88;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          25.456;      // bar [origin=predictive method=joback]
+omega       0.3571;      // -   [origin=derived method=lee-kesler]
+Tb          378.66;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      34099.2;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.0188577  1296.5197  -55.5941);
+    Trange        (240.0  398.7);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1205.7144 -1.5633195 0.00075522251);
+    Trange        (240.0  378.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.194815  0.00158067  0);
+    Trange        (240.0  378.7);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-13.469877 0.91474184 -0.00052608768 1.1441216e-07);
+    Trange        (298.15  1000);
+}

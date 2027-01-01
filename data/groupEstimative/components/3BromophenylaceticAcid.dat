@@ -14,7 +14,7 @@ MW          215.046;      // g/mol [origin=calculated method=formula-sum]
 Tc          868.40;      // K   [origin=predictive method=joback]
 Pc          43.742;      // bar [origin=predictive method=joback]
 omega       0.8236;      // -   [origin=predictive method=lee-kesler]
-Tb          625.97;      // K   [origin=predictive method=joback]
+Tb          625.97;      // K   [origin=predictive method=joback]  indicative only: Joback runs 40-60 K high here
 HvapTb      59939.0;      // J/mol [origin=predictive method=joback]
 
 vaporPressure
@@ -30,11 +30,13 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group ACH; count 4; } { group AC; count 1; } { group ACCH2; count 1; } { group COOH; count 1; } { group Br; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 4; } { group AC; count 1; } { group ACCH2; count 1; } { group COOH; count 1; } { group Br; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2; count 1; } { group dCH_ring; count 4; } { group dC_ring; count 2; } { group Br; count 1; } { group COOH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-(3-bromophenyl)ethanoic acid" "2-(3-bromophenyl)acetic acid" "m-bromophenylacetic acid" "(3-bromophenyl)acetic acid" "benzeneacetic acid, 3-bromo-" "3-bromophenylaceticacid" "m-bromo phenylacetic acid" "3-bromo-phenylacetic acid" "3-bromophenyl acetic acid" "benzeneaceticacid, 3-bromo-" "3-bromphenylacetic acid" "kynnbxcgxuorex-uhfffaoysa-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -307330.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     459.2;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-210330.0
 }

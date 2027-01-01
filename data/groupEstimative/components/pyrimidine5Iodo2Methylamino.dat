@@ -1,0 +1,48 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyrimidine, 5-iodo-2-methylamino-  (C5H6IN3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        pyrimidine5Iodo2Methylamino;
+formula     C5H6IN3;
+reviewStatus interim;
+InChIKey    JNEAWFSSFYRAMO-UHFFFAOYSA-N;
+MW          235.028;      // g/mol [origin=calculated method=formula-sum]
+Tc          960.65;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          42.887;      // bar [origin=predictive method=joback]
+omega       0.4748;      // -   [origin=derived method=lee-kesler]
+Tb          653.43;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      59691.4;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.0391757  2227.8991  -101.078);
+    Trange        (200.0  673.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.0729092  0.00179156  0);
+    Trange        (200.0  653.4);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -14.291695;
+        B     3218.1687;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  653.4;
+    }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-6.4984787 0.53923135 -0.00037571051 9.6886765e-08);
+    Trange        (298.15  1000);
+}

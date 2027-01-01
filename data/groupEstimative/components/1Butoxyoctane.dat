@@ -30,11 +30,13 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 2; } { group CH2; count 9; } { group CH2O; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 9; } { group CH2O; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group CH2; count 10; } { group O; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "octane, 1-butoxy-" "butyl octyl ether" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -423230.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     634.7;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-54840.0
 }

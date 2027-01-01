@@ -1,40 +1,91 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 3-bromopropionitrile  (C3H4BrN, CAS 2417-90-5)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 3-Bromopropanenitrile  (C3H4BrN)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        3Bromopropionitrile;
 formula     C3H4BrN;
+reviewStatus interim;
 CAS         2417-90-5;
 InChIKey    CQZIEDXCLQOOEH-UHFFFAOYSA-N;
 MW          133.976;      // g/mol [origin=calculated method=formula-sum]
-Tc          650.46;      // K   [origin=predictive method=joback]
+Tc          691.19;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          46.785;      // bar [origin=predictive method=joback]
-omega       0.4439;      // -   [origin=predictive method=lee-kesler]
-Tb          436.48;      // K   [origin=predictive method=joback]
-HvapTb      39185.0;      // J/mol [origin=predictive method=joback]
+omega       0.4439;      // -   [origin=derived method=lee-kesler]
+Tb          463.82;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      44564.4;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.4961525  1863.5035  -48.8219);
+    Trange        (200.0  483.8);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1955.6416 -1.5876795 0.00051910933);
+    Trange        (200.0  463.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.7829908  0.00101578  0);
+    Trange        (200.0  463.8);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -10.939032;
+        B     1453.9265;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  463.8;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.7039836;
+        D     -0.00092017;
+        E     0;
+        Tmin  200.0;
+        Tmax  463.8;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.067354816;
+    B     0;
+    Tc    713.56;
+    n     0.759248;
+    Tmin  200.0;
+    Tmax  463.8;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (25.352 0.2618 -0.0001798 5.23e-08);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-6.1575448 0.39739866 -0.00030441856 9.3683342e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   80130.0;      // J/mol ideal gas [network, indicative only]
+    s_298     335.779;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 53018.0; }
 }
 groups
 {
     unifac ( { group CH2; count 1; } { group CH2CN; count 1; } { group Br; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 1; } { group CH2CN; count 1; } { group Br; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2; count 2; } { group Br; count 1; } { group CN; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "3-bromanylpropanenitrile" "3-bromopropanenitrile" "propanenitrile, 3-bromo-" "propionitrile, 3-bromo-" "2-bromoethyl cyanide" "1-bromo-2-cyanoethane" "usaf do-51" "2-cyanoethyl bromide" "3-bromopropiononitrile" "beta-bromopropionitrile" "beta-bromopriopionitrile" "propionitrile, beta-bromo-" );
-standardThermochemistry
-{
-    dHf_298   85960.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     330.0;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=121880.0
-}

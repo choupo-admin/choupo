@@ -42,6 +42,7 @@ Description
 
 #include "Component.H"
 
+#include <filesystem>
 #include <map>
 #include <memory>
 #include <string>
@@ -140,6 +141,16 @@ public:
     //  Set once by the builder's one dispatch; read by componentDict().
     static void setSpeciesTables(const std::vector<std::string>& t) { tables_() = t; }
     static const std::vector<std::string>& speciesTables() { return tables_(); }
+
+    //  `speciesTables ( predicted );` names the PREDICTED catalogue,
+    //  data/groupEstimative/components/.  Read only when the case declares it,
+    //  after components/ and after data/local/.
+    static constexpr const char* predictedTable = "predicted";
+    static std::filesystem::path tableHome(const std::filesystem::path& root, const std::string& table)
+    {
+        return table == predictedTable ? root / "groupEstimative" / "components"
+                                       : root / "standards" / "thermoTables" / table;
+    }
 
     // Resolved component dictionary after an optional case-local `overlayOf`
     // PARTIAL deep-merge (roadmap Phase A).  `overlayOf` is loader metadata:

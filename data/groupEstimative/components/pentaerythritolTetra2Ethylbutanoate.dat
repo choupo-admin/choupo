@@ -1,0 +1,76 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pentaerythritol tetra-2-ethylbutanoate  (C29H52O8)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        pentaerythritolTetra2Ethylbutanoate;
+formula     C29H52O8;
+reviewStatus interim;
+InChIKey    DLSVTXSUPGSUFX-UHFFFAOYSA-N;
+MW          528.727;      // g/mol [origin=calculated method=formula-sum]
+Tc          886.69;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          6.471;      // bar [origin=predictive method=joback]
+omega       0.4170;      // -   [origin=derived method=lee-kesler]
+Tb          711.10;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      75484.8;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.3062269  2371.8866  -159.566);
+    Trange        (280.0  731.1);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1325.253 -1.0573508 0.00031474899);
+    Trange        (280.0  711.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  6.6678846  0.00072677  0);
+    Trange        (280.0  711.1);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -17.43009;
+        B     4549.4404;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  280.0;
+        Tmax  711.1;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.8916492;
+        D     -0.00013989;
+        E     0;
+        Tmin  280.0;
+        Tmax  711.1;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.05014232;
+    B     0;
+    Tc    1094.00;
+    n     1.73227;
+    Tmin  280.0;
+    Tmax  711.1;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-36.145094 3.0138525 -0.0017492425 3.7252029e-07);
+    Trange        (298.15  1000);
+}

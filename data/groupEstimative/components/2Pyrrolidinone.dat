@@ -1,0 +1,83 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-pyrrolidinone  (C4H7NO)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        2Pyrrolidinone;
+formula     C4H7NO;
+reviewStatus interim;
+InChIKey    HNJBEVLQSNELDL-UHFFFAOYSA-N;
+MW          85.106;      // g/mol [origin=calculated method=formula-sum]
+Tc          789.10;      // K   [origin=measured doi=10.1021/acs.jced.8b00298]
+Pc          55.900;      // bar [origin=measured doi=10.1021/acs.jced.8b00298]
+omega       0.4268;      // -   [origin=derived method=lee-kesler]
+Tb          520.01;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      56272.0;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.7602131  2079.6183  -82.6061);
+    Trange        (300.0  540.0);
+}
+liquidDensity
+{
+    model         polynomial;   // measured-fit
+    // sources: doi:10.1007/s10765-010-0717-9 doi:10.1007/s10765-010-0861-2 doi:10.1016/j.jct.2004.11.020 doi:10.1016/j.jct.2007.05.015
+    //          doi:10.1016/j.jct.2013.09.015 doi:10.1016/j.jct.2015.11.009 doi:10.1016/j.jct.2016.05.021 doi:10.1016/j.tca.2013.04.011
+    //          doi:10.1021/acs.jced.5b00474 doi:10.1021/je0340809 doi:10.1021/je049657g doi:10.1021/je400408w
+    //          doi:10.1021/je801006q
+    coefficients  (1387.1154 -1.029062 0.00030093569);
+    Trange        (300.0  520.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // measured-fit
+    // sources: doi:10.1016/j.jct.2014.07.014 doi:10.1021/je400408w
+    coefficients  (0  0  4.6508883  0.0016201  0);
+    Trange        (300.0  520.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // measured-fit
+    // sources: doi:10.1016/j.jct.2004.11.020 doi:10.1021/je0340809 doi:10.1021/je049657g doi:10.1021/je801006q
+    {
+        A     -15.747734;
+        B     3401.6786;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  300.0;
+        Tmax  520.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.4739524;
+        D     -0.00077348;
+        E     0;
+        Tmin  300.0;
+        Tmax  520.0;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.057439939;
+    B     0;
+    Tc    789.10;
+    n     0.483434;
+    Tmin  300.0;
+    Tmax  520.0;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -199132.5;      // J/mol ideal gas [network, indicative only]
+    s_298     288.872;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 76178.3; }
+}

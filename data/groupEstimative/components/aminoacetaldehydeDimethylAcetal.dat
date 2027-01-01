@@ -1,40 +1,90 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: aminoacetaldehyde dimethyl acetal  (C4H11NO2, CAS 22483-09-6)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 2,2-Dimethoxyethanamine  (C4H11NO2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        aminoacetaldehydeDimethylAcetal;
 formula     C4H11NO2;
+reviewStatus interim;
 CAS         22483-09-6;
 InChIKey    QKWWDTYDYOFRJL-UHFFFAOYSA-N;
 MW          105.137;      // g/mol [origin=calculated method=formula-sum]
-Tc          594.47;      // K   [origin=predictive method=joback]
+Tc          589.58;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          40.518;      // bar [origin=predictive method=joback]
-omega       0.4971;      // -   [origin=predictive method=lee-kesler]
-Tb          408.05;      // K   [origin=predictive method=joback]
-HvapTb      39571.0;      // J/mol [origin=predictive method=joback]
+omega       0.4971;      // -   [origin=derived method=lee-kesler]
+Tb          404.70;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      40176.6;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.521065  1591.1856  -52.3028);
+    Trange        (200.0  424.7);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1351.9931 -1.4896386 0.00063540381);
+    Trange        (200.0  404.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.0319854  0.00127198  0);
+    Trange        (200.0  404.7);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.948538;
+        B     1486.528;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  404.7;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.311205;
+        D     -0.0016786;
+        E     0;
+        Tmin  200.0;
+        Tmax  404.7;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.072453991;
+    B     0;
+    Tc    622.61;
+    n     1.27593;
+    Tmin  200.0;
+    Tmax  404.7;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (55.061 0.32524 -1.84e-05 -6.27e-08);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (9.556601 0.53736064 -0.00026491143 3.5776661e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -361820.0;      // J/mol ideal-gas [origin=predictive method=joback]
+    s_298     376.43;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-163190.0
 }
 groups
 {
     unifac ( { group CH; count 1; } { group CH3O; count 2; } { group CH2NH2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH; count 1; } { group CH3O; count 2; } { group CH2NH2; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group CH2; count 1; } { group CH; count 1; } { group O; count 2; } { group NH2; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2,2-dimethoxyethanamine" "2,2-dimethoxyethylamine" "ethanamine, 2,2-dimethoxy-" "dimethylaminoacetal" "amino acetaldehyde dimethyl acetal" "ethanamine,2-dimethoxy-" "2,2-dimethoxyethan-1-amine" "1-amino-2,2-dimethoxyethane" "i402" "2-aminoacetaldehyde dimethyl acetal" "acetaldehyde, amino-, dimethyl acetal (8ci)" );
-standardThermochemistry
-{
-    dHf_298   -361820.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     376.43;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-163190.0
-}

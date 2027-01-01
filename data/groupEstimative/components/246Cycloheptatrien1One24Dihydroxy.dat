@@ -1,0 +1,44 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,4,6-Cycloheptatrien-1-one, 2,4-dihydroxy-  (C7H6O3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        246Cycloheptatrien1One24Dihydroxy;
+formula     C7H6O3;
+reviewStatus interim;
+InChIKey    RKXGVTMRMCCCBZ-UHFFFAOYSA-N;
+MW          138.122;      // g/mol [origin=calculated method=formula-sum]
+Tc          843.84;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          71.094;      // bar [origin=predictive method=joback]
+omega       0.8271;      // -   [origin=derived method=lee-kesler]
+Tb          588.99;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      68129.3;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.8398523  2278.0688  -117.742);
+    Trange        (200.0  609.0);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1767.59 -1.5907119 0.00054631405);
+    Trange        (200.0  589.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.0360517  0.00163287  0);
+    Trange        (200.0  589.0);
+}
+surfaceTension   // network, screening only
+{
+    A     0.069523729;
+    B     0;
+    Tc    906.14;
+    n     0.640804;
+    Tmin  200.0;
+    Tmax  589.0;
+}

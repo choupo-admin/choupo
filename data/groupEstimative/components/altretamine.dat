@@ -1,0 +1,70 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Altretamine  (C9H18N6)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        altretamine;
+formula     C9H18N6;
+reviewStatus interim;
+InChIKey    UUVWYPNAQBNQJQ-UHFFFAOYSA-N;
+MW          210.285;      // g/mol [origin=calculated method=formula-sum]
+Tc          704.59;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          31.420;      // bar [origin=predictive method=joback]
+omega       0.8362;      // -   [origin=derived method=lee-kesler]
+Tb          520.74;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      51581.7;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.5228226  2053.638  -66.1084);
+    Trange        (200.0  540.7);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1435.1179 -1.4057577 0.00052637822);
+    Trange        (200.0  520.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.4744699  0.00132808  0);
+    Trange        (200.0  520.7);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.036942;
+        B     2216.5991;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  520.7;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.5975336;
+        D     -0.00104502;
+        E     0;
+        Tmin  200.0;
+        Tmax  520.7;
+    }
+}
+surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
+{
+    A     0.071800401;
+    B     0;
+    Tc    801.14;
+    n     1.5047;
+    Tmin  200.0;
+    Tmax  520.7;
+}

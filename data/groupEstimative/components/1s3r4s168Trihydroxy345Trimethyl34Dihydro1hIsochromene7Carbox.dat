@@ -11,16 +11,8 @@ formula     C13H16O6;
 CAS         157643-56-6;
 InChIKey    MBTAFMZUDOUGPS-CGKQSRJASA-N;
 MW          268.265;      // g/mol [origin=calculated method=formula-sum]
-Tc          1199.66;      // K   [origin=predictive method=joback]
-Pc          38.057;      // bar [origin=predictive method=joback]
-omega       1.9375;      // -   [origin=predictive method=lee-kesler]
-Tb          966.21;      // K   [origin=predictive method=joback]
-HvapTb      112642.0;      // J/mol [origin=predictive method=joback]
+// Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
 
-vaporPressure
-{
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
-}
 idealGasHeatCapacity
 {
     model         polynomial;   // J/(mol K), T in K [est: joback_gc]
@@ -35,6 +27,7 @@ groups
 aliases     ( "(1s,3r,4s)-3,4,5-trimethyl-1,6,8-tris(oxidanyl)-3,4-dihydro-1h-isochromene-7-carboxylic acid" "citrinin hydrate" "3,4-dihydro-1,6,8-trihydroxy-3,4,5-trimethyl-1h-2-benzopyran-7-carboxylic acid" "1h-2-benzopyran-7-carboxylicacid, 3,4-dihydro-1,6,8-trihydroxy-3,4,5-trimethyl-, (1a,3b,4a)-" "1h-2-benzopyran-7-carboxylicacid, 3,4-dihydro-1,6,8-trihydroxy-3,4,5-trimethyl-, (1r,3s,4r)-rel-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1072690.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     488.02;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-700760.0
 }

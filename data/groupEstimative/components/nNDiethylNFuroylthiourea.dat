@@ -1,0 +1,45 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: N,N-diethyl-N ′-furoylthiourea  (C10H14N2O2S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        nNDiethylNFuroylthiourea;
+formula     C10H14N2O2S;
+reviewStatus interim;
+InChIKey    KCUWVTYSWJVSAM-UHFFFAOYSA-N;
+MW          226.294;      // g/mol [origin=calculated method=formula-sum]
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1698.1747 -1.83059 0.00073234191);
+    Trange        (200.0  550.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.6750714  0.00117357  0);
+    Trange        (200.0  550.0);
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.4602948;
+        D     -0.00083851;
+        E     0;
+        Tmin  200.0;
+        Tmax  550.0;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.10376136;
+    B     0;
+    Tc    1153.85;
+    n     2.81385;
+    Tmin  200.0;
+    Tmax  550.0;
+}

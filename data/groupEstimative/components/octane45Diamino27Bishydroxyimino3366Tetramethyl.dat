@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: octane, 4,5-diamino-2,7-bishydroxyimino-3,3,6,6-tetramethyl-  (C12H26N4O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        octane45Diamino27Bishydroxyimino3366Tetramethyl;
+formula     C12H26N4O2;
+reviewStatus interim;
+InChIKey    OLMPWLZYXNAVBS-UHFFFAOYSA-N;
+MW          258.366;      // g/mol [origin=calculated method=formula-sum]
+Tc          862.19;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          20.327;      // bar [origin=predictive method=joback]
+omega       1.4957;      // -   [origin=derived method=lee-kesler]
+Tb          698.65;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      67524.8;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.0087121  2217.5838  -144.672);
+    Trange        (200.0  718.7);
+}

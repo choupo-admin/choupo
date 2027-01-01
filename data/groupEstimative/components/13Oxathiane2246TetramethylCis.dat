@@ -35,6 +35,7 @@ groups
 aliases     ( "2,2,4,6-tetramethyl-1,3-oxathiane" "1,3-oxathiane, 2,2,4,6-tetramethyl-, trans-" "1,3-oxathiane,2,2,4,6-tetramethyl,trans-" "(4r,6s)-2,2,4,6-tetramethyl-1,3-oxathiane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -266310.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     420.78;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-26240.0
 }

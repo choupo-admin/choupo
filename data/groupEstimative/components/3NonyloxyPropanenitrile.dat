@@ -30,11 +30,13 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 1; } { group CH2; count 8; } { group CH2O; count 1; } { group CH2CN; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 8; } { group CH2O; count 1; } { group CH2CN; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2; count 10; } { group O; count 1; } { group CN; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "3-nonoxypropanenitrile" "propanenitrile, 3-(c8-10-alkyloxy) derivs." "propanenitrile,3-(nonyloxy)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -258350.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     640.81;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=78340.0
 }

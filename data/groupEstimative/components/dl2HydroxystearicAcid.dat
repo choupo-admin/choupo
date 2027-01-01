@@ -1,0 +1,83 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: dl-2-Hydroxystearic acid  (C18H36O3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        dl2HydroxystearicAcid;
+formula     C18H36O3;
+reviewStatus interim;
+InChIKey    KIHBGTRZFAVZRV-UHFFFAOYSA-N;
+MW          300.483;      // g/mol [origin=calculated method=formula-sum]
+Tc          805.86;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          13.156;      // bar [origin=predictive method=joback]
+omega       1.2143;      // -   [origin=derived method=lee-kesler]
+Tb          658.04;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      74366.4;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.5098871  2261.5529  -155.937);
+    Trange        (360.0  678.0);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1227.3961 -1.077708 0.00034382678);
+    Trange        (360.0  658.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  6.0972287  0.00131161  0);
+    Trange        (360.0  658.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -15.935085;
+        B     4189.0747;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  360.0;
+        Tmax  658.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.224695;
+        D     -0.00160265;
+        E     0;
+        Tmin  360.0;
+        Tmax  658.0;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.053203585;
+    B     0;
+    Tc    1012.37;
+    n     1.61862;
+    Tmin  360.0;
+    Tmax  658.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-45.91293 1.976842 -0.0011698158 2.6564051e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -924962.0;      // J/mol ideal gas [network, indicative only]
+    s_298     964.097;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 151502.0; }
+}

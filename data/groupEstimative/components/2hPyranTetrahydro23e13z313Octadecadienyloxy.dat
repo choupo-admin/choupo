@@ -11,16 +11,8 @@ formula     C23H42O2;
 CAS         71655-21-5;
 InChIKey    YYBPWCVCMWLJGZ-KVVPKJCYSA-N;
 MW          350.587;      // g/mol [origin=calculated method=formula-sum]
-Tc          993.56;      // K   [origin=predictive method=joback]
-Pc          10.123;      // bar [origin=predictive method=joback]
-omega       0.8631;      // -   [origin=predictive method=lee-kesler]
-Tb          803.08;      // K   [origin=predictive method=joback]
-HvapTb      74057.0;      // J/mol [origin=predictive method=joback]
+// Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
 
-vaporPressure
-{
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
-}
 idealGasHeatCapacity
 {
     model         polynomial;   // J/(mol K), T in K [est: joback_gc]
@@ -35,6 +27,7 @@ groups
 aliases     ( "(2r)-2-[(3e,13e)-octadeca-3,13-dienoxy]oxane" "2h-pyran, tetrahydro-2-((3e,13z)-3,13-octadecadien-1-yloxy)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -493510.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     968.21;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=136550.0
 }

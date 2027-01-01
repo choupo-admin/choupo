@@ -1,0 +1,59 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-methylnaphtho[1,2-d]thiazole  (C12H9NS)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        2Methylnaphtho12DThiazole;
+formula     C12H9NS;
+reviewStatus interim;
+InChIKey    OUXMJRMYZCEVKO-UHFFFAOYSA-N;
+MW          199.271;      // g/mol [origin=calculated method=formula-sum]
+Tc          887.82;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          36.955;      // bar [origin=predictive method=joback]
+omega       0.5863;      // -   [origin=derived method=lee-kesler]
+Tb          624.17;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      56011.5;      // J/mol [origin=derived method=Clapeyron]
+Tm          368.01;      // K   [origin=measured doi=10.1016/j.jct.2018.07.008]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.0046467  2129.4158  -91.6694);
+    Trange        (368.0  644.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.2933406  0.00126269  0);
+    Trange        (368.0  624.2);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.551361;
+        B     2376.0239;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  368.0;
+        Tmax  624.2;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.058224415;
+    B     0;
+    Tc    960.26;
+    n     1.06598;
+    Tmin  368.0;
+    Tmax  624.2;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   203994.0;      // J/mol ideal gas [network, indicative only]
+    s_298     449.845;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 83429.0; }
+}

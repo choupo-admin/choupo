@@ -1,0 +1,70 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1-chloro-2-nitro-4-(trifluoromethyl)benzene  (C7H3ClF3NO2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        1Chloro2Nitro4TrifluoromethylBenzene;
+formula     C7H3ClF3NO2;
+reviewStatus interim;
+InChIKey    TZGFQIXRVUHDLE-UHFFFAOYSA-N;
+MW          225.550;      // g/mol [origin=calculated method=formula-sum]
+Tc          735.86;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          33.412;      // bar [origin=predictive method=joback]
+omega       0.6306;      // -   [origin=derived method=lee-kesler]
+Tb          525.33;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      49385.8;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: boiling point within 25 K for half of the compounds
+    coefficients  (4.4186979  2083.3844  -53.2224);
+    Trange        (280.0  545.3);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1860.0577 -1.2546104 0.00034048709);
+    Trange        (280.0  525.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.1133756  0.0014294  0);
+    Trange        (280.0  525.3);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.338484;
+        B     1737.8301;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  280.0;
+        Tmax  525.3;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.9011206;
+        D     -0.00095127;
+        E     0;
+        Tmin  280.0;
+        Tmax  525.3;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.062600126;
+    B     0;
+    Tc    808.19;
+    n     1.16055;
+    Tmin  280.0;
+    Tmax  525.3;
+}

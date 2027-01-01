@@ -1,0 +1,45 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,2-Benzenedicarboxylic acid, 3-bromo-  (C8H5BrO4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        12BenzenedicarboxylicAcid3Bromo;
+formula     C8H5BrO4;
+reviewStatus interim;
+InChIKey    OIGFNQRFPUUACU-UHFFFAOYSA-N;
+MW          245.028;      // g/mol [origin=calculated method=formula-sum]
+Tc          875.13;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          48.360;      // bar [origin=predictive method=joback]
+omega       1.3066;      // -   [origin=derived method=lee-kesler]
+Tb          662.92;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      78091.7;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.7170226  2391.3991  -155.334);
+    Trange        (200.0  682.9);
+}
+surfaceTension   // network, screening only
+{
+    A     0.084861333;
+    B     0;
+    Tc    1019.88;
+    n     1.56981;
+    Tmin  200.0;
+    Tmax  662.9;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (14.531018 0.7168148 -0.00054031409 1.5609286e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -620738.0;      // J/mol ideal gas [network, indicative only]
+    s_298     433.210;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 114071.0; }
+}

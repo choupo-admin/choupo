@@ -1,0 +1,76 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-Chlorobenzoyl chloride  (C7H4Cl2O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        2ChlorobenzoylChloride;
+formula     C7H4Cl2O;
+reviewStatus interim;
+InChIKey    ONIKNECPXCLUHT-UHFFFAOYSA-N;
+MW          175.008;      // g/mol [origin=calculated method=formula-sum]
+Tc          732.54;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          39.805;      // bar [origin=predictive method=joback]
+omega       0.4847;      // -   [origin=derived method=lee-kesler]
+Tb          502.29;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      49187.1;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.5026049  1985.8204  -60.6958);
+    Trange        (270.0  522.3);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1695.8202 -1.1570019 0.00031930767);
+    Trange        (270.0  502.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.9804184  0.0011363  0);
+    Trange        (270.0  502.3);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -10.968777;
+        B     1483.7294;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  270.0;
+        Tmax  502.3;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.8582718;
+        D     -0.00081271;
+        E     0;
+        Tmin  270.0;
+        Tmax  502.3;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.061828918;
+    B     0;
+    Tc    772.76;
+    n     0.952289;
+    Tmin  270.0;
+    Tmax  502.3;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-10.244074 0.66245443 -0.00056426905 1.9273228e-07);
+    Trange        (298.15  1000);
+}

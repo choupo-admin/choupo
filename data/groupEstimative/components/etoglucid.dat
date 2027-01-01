@@ -1,0 +1,70 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Etoglucid  (C12H22O6)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        etoglucid;
+formula     C12H22O6;
+reviewStatus interim;
+InChIKey    UMILHIMHKXVDGH-UHFFFAOYSA-N;
+MW          262.302;      // g/mol [origin=calculated method=formula-sum]
+Tc          892.98;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          20.736;      // bar [origin=predictive method=joback]
+omega       1.0103;      // -   [origin=derived method=lee-kesler]
+Tb          693.64;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      64719.7;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.0199274  2293.3993  -122.318);
+    Trange        (270.0  713.6);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1423.7529 -1.0219263 0.00028160052);
+    Trange        (270.0  693.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.8534516  0.00115343  0);
+    Trange        (270.0  693.6);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -14.164146;
+        B     3062.5654;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  270.0;
+        Tmax  693.6;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.8776842;
+        D     -4.044e-05;
+        E     0;
+        Tmin  270.0;
+        Tmax  693.6;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.06056337;
+    B     0;
+    Tc    1067.14;
+    n     1.32302;
+    Tmin  270.0;
+    Tmax  693.6;
+}

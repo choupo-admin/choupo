@@ -1,25 +1,73 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: n,n,3-trimethylbenzamide  (C10H13NO, CAS 6935-65-5)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: N,N-dimethyl-m-toluamide  (C10H13NO)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        nN3Trimethylbenzamide;
 formula     C10H13NO;
+reviewStatus interim;
 CAS         6935-65-5;
 InChIKey    SWYVHBPXKKDGLL-UHFFFAOYSA-N;
-MW          163.22;      // g/mol [origin=calculated method=formula-sum]
-Tc          739.39;      // K   [origin=predictive method=joback]
+MW          163.220;      // g/mol [origin=calculated method=formula-sum]
+Tc          782.74;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          30.830;      // bar [origin=predictive method=joback]
-omega       0.5762;      // -   [origin=predictive method=lee-kesler]
-Tb          526.37;      // K   [origin=predictive method=joback]
-HvapTb      49581.0;      // J/mol [origin=predictive method=joback]
+omega       0.5762;      // -   [origin=derived method=lee-kesler]
+Tb          557.23;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      58423.1;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.6447082  2189.6933  -85.212);
+    Trange        (200.0  577.2);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1359.3201 -1.1205849 0.00036189094);
+    Trange        (200.0  557.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.1574801  0.00147313  0);
+    Trange        (200.0  557.2);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.310293;
+        B     2063.2468;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  557.2;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.6498212;
+        D     -0.00090604;
+        E     0;
+        Tmin  200.0;
+        Tmax  557.2;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.064362048;
+    B     0;
+    Tc    857.28;
+    n     1.25347;
+    Tmin  200.0;
+    Tmax  557.2;
 }
 idealGasHeatCapacity
 {
@@ -27,14 +75,16 @@ idealGasHeatCapacity
     coefficients  (-29.14 0.91136 -0.00057826 1.3676e-07);
     Trange        (200 1000);
 }
-groups
-{
-    unifac ( { group ACH; count 4; } { group AC; count 1; } { group ACCH3; count 1; } { group CON_CH3_2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
-    joback ( { group CH3; count 3; } { group dCH_ring; count 4; } { group dC_ring; count 2; } { group CdO; count 1; } { group N; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
-}
-aliases     ( "benzamide, n,n,3-trimethyl-" "benzamide,n,n,3-trimethyl-" "n,n-dimethyl-3-toluamide" "3-ch3-c6h4con(ch3)2" "n,n-dimethyl(3-methylphenyl)carboxamide" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -69720.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     475.71;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=117960.0
 }
+groups
+{
+    unifac ( { group ACH; count 4; } { group AC; count 1; } { group ACCH3; count 1; } { group CON_CH3_2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 4; } { group AC; count 1; } { group ACCH3; count 1; } { group AM_CH3_2; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 3; } { group dCH_ring; count 4; } { group dC_ring; count 2; } { group CdO; count 1; } { group N; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "benzamide, n,n,3-trimethyl-" "benzamide,n,n,3-trimethyl-" "n,n-dimethyl-3-toluamide" "3-ch3-c6h4con(ch3)2" "n,n-dimethyl(3-methylphenyl)carboxamide" );

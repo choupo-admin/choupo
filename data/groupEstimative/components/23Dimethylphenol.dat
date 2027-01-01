@@ -1,40 +1,90 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 2,3-Dimethylphenol  (C8H10O, CAS 526-75-0)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 2,3-dimethylphenol  (C8H10O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        23Dimethylphenol;
 formula     C8H10O;
+reviewStatus interim;
 CAS         526-75-0;
 InChIKey    QWBBPBRQALCEIZ-UHFFFAOYSA-N;
 MW          122.167;      // g/mol [origin=calculated method=formula-sum]
-Tc          722.32;      // K   [origin=predictive method=joback]
+Tc          713.50;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          43.226;      // bar [origin=predictive method=joback]
-omega       0.5140;      // -   [origin=predictive method=lee-kesler]
-Tb          494.92;      // K   [origin=predictive method=joback]
-HvapTb      49354.0;      // J/mol [origin=predictive method=joback]
+omega       0.5140;      // -   [origin=derived method=lee-kesler]
+Tb          488.88;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      52190.8;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.6913866  1924.8589  -78.0805);
+    Trange        (350.0  508.9);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1311.2159 -1.0787383 0.00034144033);
+    Trange        (350.0  488.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.9545675  0.00190266  0);
+    Trange        (350.0  488.9);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -14.993776;
+        B     3120.8379;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  350.0;
+        Tmax  488.9;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.7371576;
+        D     -0.00054172;
+        E     0;
+        Tmin  350.0;
+        Tmax  488.9;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.045630971;
+    B     0;
+    Tc    752.12;
+    n     0.605275;
+    Tmin  350.0;
+    Tmax  488.9;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-32.91 0.78004 -0.00063192 2.177e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-36.226644 0.80214393 -0.00058146071 1.7399407e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -160700.0;      // J/mol ideal-gas [origin=predictive method=joback]
+    s_298     381.5;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-35360.0
 }
 groups
 {
     unifac ( { group ACH; count 3; } { group ACCH3; count 2; } { group ACOH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 3; } { group ACCH3; count 2; } { group ACOH; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group dCH_ring; count 3; } { group dC_ring; count 3; } { group OH_phenol; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1,2-dimethyl-3-hydroxybenzene" "1-hydroxy-2,3-dimethylbenzene" "2,3-dmp" "2,3-xylenol" "phenol, 2,3-dimethyl-" "o-xylenol" "dimethylphenol" "vic-o-xylenol" "phenol, dimethyl-" "o-3-xylenol" "xyellenol 100" "3-hydroxyl-o-xylene" );
-standardThermochemistry
-{
-    dHf_298   -160700.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     381.5;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-35360.0
-}

@@ -11,16 +11,8 @@ formula     C33H62O5;
 CAS         67762-68-9;
 InChIKey    SGHUDFAPFZDGMX-UHFFFAOYSA-N;
 MW          538.854;      // g/mol [origin=calculated method=formula-sum]
-Tc          1528.74;      // K   [origin=predictive method=joback]
-Pc          5.634;      // bar [origin=predictive method=joback]
-omega       0.0134;      // -   [origin=predictive method=lee-kesler]
-Tb          1164.19;      // K   [origin=predictive method=joback]
-HvapTb      119207.0;      // J/mol [origin=predictive method=joback]
+// Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
 
-vaporPressure
-{
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
-}
 idealGasHeatCapacity
 {
     model         polynomial;   // J/(mol K), T in K [est: joback_gc]
@@ -30,11 +22,13 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 3; } { group CH2; count 23; } { group C; count 1; } { group CH=CH; count 1; } { group OH; count 1; } { group CH2COO; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 3; } { group CH2; count 23; } { group C; count 1; } { group CH=CH; count 1; } { group OH_p; count 1; } { group CH2COO; count 2; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 3; } { group CH2; count 25; } { group C; count 1; } { group dCH; count 2; } { group OH; count 1; } { group COO; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "[2-(hydroxymethyl)-2-(nonanoyloxymethyl)butyl] octadec-9-enoate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1402770.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1549.43;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-447520.0
 }

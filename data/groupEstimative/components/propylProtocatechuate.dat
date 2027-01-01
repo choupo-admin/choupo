@@ -1,0 +1,57 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: propyl protocatechuate  (C10H12O4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        propylProtocatechuate;
+formula     C10H12O4;
+reviewStatus interim;
+InChIKey    DZPQPQLYRIVMGC-UHFFFAOYSA-N;
+MW          196.202;      // g/mol [origin=calculated method=formula-sum]
+Tc          852.02;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          41.947;      // bar [origin=predictive method=joback]
+omega       1.0688;      // -   [origin=derived method=lee-kesler]
+Tb          635.20;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      68321.4;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.4928219  2276.3613  -127.884);
+    Trange        (420.0  655.2);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1598.8229 -1.4458161 0.00046809953);
+    Trange        (420.0  635.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.4904203  0.00134826  0);
+    Trange        (420.0  635.2);
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.552735;
+        D     -0.0005799;
+        E     0;
+        Tmin  420.0;
+        Tmax  635.2;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.058153807;
+    B     0;
+    Tc    977.22;
+    n     1.07238;
+    Tmin  420.0;
+    Tmax  635.2;
+}

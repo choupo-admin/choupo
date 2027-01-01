@@ -1,40 +1,82 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: eicosane, 2-phenyl-  (C26H46, CAS 2398-66-5)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 2-phenyleicosane  (C26H46)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        eicosane2Phenyl;
 formula     C26H46;
+reviewStatus interim;
 CAS         2398-66-5;
 InChIKey    GWTSUVHHMPSJLJ-UHFFFAOYSA-N;
 MW          358.654;      // g/mol [origin=calculated method=formula-sum]
-Tc          1009.44;      // K   [origin=predictive method=joback]
+Tc          868.26;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          8.779;      // bar [origin=predictive method=joback]
-omega       0.8006;      // -   [origin=predictive method=lee-kesler]
-Tb          820.72;      // K   [origin=predictive method=joback]
-HvapTb      75358.0;      // J/mol [origin=predictive method=joback]
+omega       0.8006;      // -   [origin=derived method=lee-kesler]
+Tb          705.94;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      67898.9;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.9049883  2136.4184  -158.035);
+    Trange        (200.0  725.9);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1119.392 -0.95952412 0.00030763621);
+    Trange        (200.0  705.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  6.2756147  0.00106751  0);
+    Trange        (200.0  705.9);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.622843;
+        B     2862.5107;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  705.9;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.6367048;
+        D     -0.00086256;
+        E     0;
+        Tmin  200.0;
+        Tmax  705.9;
+    }
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-56.333 2.40084 -0.001425 3.232e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-119.78098 2.6962333 -0.0017450509 4.6052554e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -348299.5;      // J/mol ideal gas [network, expected within the project tolerance]
+    s_298     1051.979;      // J/(mol K) absolute [network, expected within the project tolerance]
+    vaporisation { dH_298 125491.0; }
 }
 groups
 {
     unifac ( { group CH3; count 2; } { group CH2; count 17; } { group ACH; count 5; } { group ACCH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 17; } { group ACH; count 5; } { group ACCH; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group CH2; count 17; } { group CH; count 1; } { group dCH_ring; count 5; } { group dC_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "icosan-2-ylbenzene" "benzene, (1-methylnonadecyl)-" "2-phenyleicosane" );
-standardThermochemistry
-{
-    dHf_298   -348720.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     1052.82;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=278010.0
-}

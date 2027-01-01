@@ -1,0 +1,67 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: trichlorophenylsilane  (C6H5Cl3Si)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        trichlorophenylsilane;
+formula     C6H5Cl3Si;
+reviewStatus interim;
+InChIKey    ORVMIVQULIKXCP-UHFFFAOYSA-N;
+MW          211.541;      // g/mol [origin=calculated method=formula-sum]
+Tb          473.65;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      44825.3;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: boiling point within 25 K for half of the compounds
+    coefficients  (4.4188677  1866.1426  -50.7937);
+    Trange        (240.0  493.7);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1666.1273 -1.4141564 0.00047338806);
+    Trange        (240.0  473.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.1856114  0.00117531  0);
+    Trange        (240.0  473.7);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -11.307728;
+        B     1499.5634;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  240.0;
+        Tmax  473.7;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.8303648;
+        D     -0.00123151;
+        E     0;
+        Tmin  240.0;
+        Tmax  473.7;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.067610384;
+    B     0;
+    Tc    728.70;
+    n     1.33588;
+    Tmin  240.0;
+    Tmax  473.7;
+}

@@ -30,11 +30,13 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group ACH; count 5; } { group ACCH; count 1; } { group OH; count 1; } { group CF3; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 5; } { group ACCH; count 1; } { group CF3; count 1; } { group OH_s; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH; count 1; } { group C; count 1; } { group dCH_ring; count 5; } { group dC_ring; count 1; } { group F; count 3; } { group OH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "(1s)-2,2,2-tris(fluoranyl)-1-phenyl-ethanol" "(s)-1-phenyl-2,2,2-trifluoroethanol" "(1s)-2,2,2-trifluoro-1-phenylethanol" "(s)-(+)-1-phenyl-2,2,2-trifluoroethanol" "(+)-phenyl(trifluoromethyl)carbinol" "(s)-a-(trifluoromethyl)benzyl alcohol" "s-(+)-1-phenyl-2,2,2-trifluoroethanol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -726510.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     458.79;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-591960.0
 }

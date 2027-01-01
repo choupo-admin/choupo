@@ -1,0 +1,43 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: tris (1H,1H,5H-octafluoropentyl) phosphate  (C15H9F24O4P)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        tris1H1H5HOctafluoropentylPhosphate;
+formula     C15H9F24O4P;
+reviewStatus interim;
+InChIKey    BSOLVVCARHZLMT-UHFFFAOYSA-N;
+MW          740.159;      // g/mol [origin=calculated method=formula-sum]
+Tb          593.94;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      64271.5;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.0055379  1681.1381  -173.64);
+    Trange        (200.0  613.9);
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -2.2284032;
+        D     -0.00024569;
+        E     0;
+        Tmin  200.0;
+        Tmax  593.9;
+    }
+}
+surfaceTension   // measured-fit
+{
+    // sources: doi:10.1016/j.fluid.2017.06.026
+    A     0.035099854;
+    B     0;
+    Tc    913.76;
+    n     1.0742;
+    Tmin  200.0;
+    Tmax  593.9;
+}

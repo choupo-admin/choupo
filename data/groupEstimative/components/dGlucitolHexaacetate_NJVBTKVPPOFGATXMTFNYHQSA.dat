@@ -1,0 +1,38 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: D-Glucitol, hexaacetate  (C18H26O12)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        dGlucitolHexaacetate_NJVBTKVPPOFGATXMTFNYHQSA;
+formula     C18H26O12;
+reviewStatus interim;
+InChIKey    NJVBTKVPPOFGAT-XMTFNYHQSA-N;
+MW          434.394;      // g/mol [origin=calculated method=formula-sum]
+Tc          789.17;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          12.023;      // bar [origin=predictive method=joback]
+omega       1.1355;      // -   [origin=derived method=lee-kesler]
+Tb          644.57;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      76133.3;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.8133061  2414.7757  -142.291);
+    Trange        (380.0  664.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  6.4069957  0.00098235  0);
+    Trange        (380.0  644.6);
+}
+surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
+{
+    A     0.061689799;
+    B     0;
+    Tc    991.65;
+    n     1.3702;
+    Tmin  380.0;
+    Tmax  644.6;
+}

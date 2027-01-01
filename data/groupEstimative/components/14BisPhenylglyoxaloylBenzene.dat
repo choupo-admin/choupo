@@ -1,0 +1,39 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,4-bis(phenylglyoxaloyl)benzene  (C22H14O4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        14BisPhenylglyoxaloylBenzene;
+formula     C22H14O4;
+reviewStatus interim;
+InChIKey    FUEGWHHUYNHBNI-UHFFFAOYSA-N;
+MW          342.350;      // g/mol [origin=calculated method=formula-sum]
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.9383281  0.00114646  0);
+    Trange        (430.0  550.0);
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -2.003017;
+        D     0.0002561;
+        E     0;
+        Tmin  430.0;
+        Tmax  550.0;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.080024193;
+    B     0;
+    Tc    1153.85;
+    n     2.21888;
+    Tmin  430.0;
+    Tmax  550.0;
+}

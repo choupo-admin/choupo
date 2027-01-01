@@ -1,0 +1,39 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: glycine, L-prolyl-  (C7H12N2O3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        glycineLProlyl;
+formula     C7H12N2O3;
+reviewStatus interim;
+InChIKey    RNKSNIBMTUYWSH-YFKPBYRVSA-N;
+MW          172.184;      // g/mol [origin=calculated method=formula-sum]
+Tc          893.97;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          43.283;      // bar [origin=predictive method=joback]
+omega       1.1201;      // -   [origin=derived method=lee-kesler]
+Tb          668.93;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      56524.3;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.6511141  2014.0195  -116.446);
+    Trange        (200.0  688.9);
+}
+surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
+{
+    A     0.088564849;
+    B     0;
+    Tc    1029.12;
+    n     1.76424;
+    Tmin  200.0;
+    Tmax  668.9;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -554226.5;      // J/mol ideal gas [network, indicative only]
+    s_298     508.117;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 117616.0; }
+}

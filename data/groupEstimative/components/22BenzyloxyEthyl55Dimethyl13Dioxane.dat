@@ -14,7 +14,7 @@ MW          250.338;      // g/mol [origin=calculated method=formula-sum]
 Tc          888.12;      // K   [origin=predictive method=joback]
 Pc          21.734;      // bar [origin=predictive method=joback]
 omega       0.6822;      // -   [origin=predictive method=lee-kesler]
-Tb          660.92;      // K   [origin=predictive method=joback]
+Tb          660.92;      // K   [origin=predictive method=joback]  indicative only: Joback runs 40-60 K high here
 HvapTb      61659.0;      // J/mol [origin=predictive method=joback]
 
 vaporPressure
@@ -35,6 +35,7 @@ groups
 aliases     ( "5,5-dimethyl-2-(2-phenylmethoxyethyl)-1,3-dioxane" "1,3-dioxane,5,5-dimethyl-2-[2-(phenylmethoxy)ethyl]-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -463400.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     539.19;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-78160.0
 }

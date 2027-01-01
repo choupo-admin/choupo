@@ -1,0 +1,63 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Acetaldehyde semicarbazone  (C3H7N3O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        acetaldehydeSemicarbazone;
+formula     C3H7N3O;
+reviewStatus interim;
+InChIKey    IUNNCDSJWDQYPW-GORDUTHDSA-N;
+MW          101.109;      // g/mol [origin=calculated method=formula-sum]
+Tc          829.97;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          45.777;      // bar [origin=predictive method=joback]
+omega       0.6756;      // -   [origin=derived method=lee-kesler]
+Tb          582.99;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      69954.6;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (5.0124071  2331.6545  -117.287);
+    Trange        (440.0  603.0);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1708.6258 -1.8862755 0.00071522779);
+    Trange        (440.0  583.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.7162369  0.001986  0);
+    Trange        (440.0  583.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.529368;
+        B     3232.8438;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  440.0;
+        Tmax  583.0;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.070216144;
+    B     0;
+    Tc    896.91;
+    n     1.00696;
+    Tmin  440.0;
+    Tmax  583.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (8.0797408 0.40595265 -0.00020024564 1.954442e-08);
+    Trange        (298.15  1000);
+}

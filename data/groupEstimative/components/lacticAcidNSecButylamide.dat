@@ -1,0 +1,70 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: lactic acid N -sec-butylamide  (C7H15NO2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        lacticAcidNSecButylamide;
+formula     C7H15NO2;
+reviewStatus interim;
+InChIKey    XTJWSVJLAUEUCQ-UHFFFAOYSA-N;
+MW          145.202;      // g/mol [origin=calculated method=formula-sum]
+Tc          696.26;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          34.359;      // bar [origin=predictive method=joback]
+omega       1.0767;      // -   [origin=derived method=lee-kesler]
+Tb          526.26;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      62457.2;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.8581856  1998.9362  -114.321);
+    Trange        (200.0  546.3);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1336.4254 -1.1713706 0.00040075341);
+    Trange        (200.0  526.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.2273066  0.0017939  0);
+    Trange        (200.0  526.3);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -18.307262;
+        B     4698.0176;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  526.3;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.4690434;
+        D     -0.00105473;
+        E     0;
+        Tmin  200.0;
+        Tmax  526.3;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.055296861;
+    B     0;
+    Tc    809.64;
+    n     1.10623;
+    Tmin  200.0;
+    Tmax  526.3;
+}

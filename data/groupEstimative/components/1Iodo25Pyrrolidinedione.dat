@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1-Iodo-2,5-pyrrolidinedione  (C4H4INO2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        1Iodo25Pyrrolidinedione;
+formula     C4H4INO2;
+reviewStatus interim;
+InChIKey    LQZMLBORDGWNPD-UHFFFAOYSA-N;
+MW          224.985;      // g/mol [origin=calculated method=formula-sum]
+Tc          988.05;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          53.435;      // bar [origin=predictive method=joback]
+omega       0.4918;      // -   [origin=derived method=lee-kesler]
+Tb          662.87;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      52447.5;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.6447764  2124.0045  -79.1977);
+    Trange        (480.0  682.9);
+}

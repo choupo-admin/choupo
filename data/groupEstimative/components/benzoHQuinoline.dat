@@ -1,40 +1,79 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: benzo[h]quinoline  (C13H9N, CAS 230-27-3)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: benzo[h]quinoline  (C13H9N)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        benzoHQuinoline;
 formula     C13H9N;
+reviewStatus interim;
 CAS         230-27-3;
 InChIKey    WZJYKHNJTSNBHV-UHFFFAOYSA-N;
 MW          179.222;      // g/mol [origin=calculated method=formula-sum]
-Tc          887.30;      // K   [origin=predictive method=joback]
-Pc          36.334;      // bar [origin=predictive method=joback]
-omega       0.5480;      // -   [origin=predictive method=lee-kesler]
-Tb          620.36;      // K   [origin=predictive method=joback]
-HvapTb      56960.0;      // J/mol [origin=predictive method=joback]
+Tc          893.05;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          36.333;      // bar [origin=predictive method=joback]
+omega       0.5480;      // -   [origin=derived method=lee-kesler]
+Tb          624.38;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      58312.7;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.1023964  2148.0843  -100.034);
+    Trange        (330.0  644.4);
+}
+liquidDensity
+{
+    model         polynomial;   // measured-fit
+    // sources: doi:10.1016/j.jct.2009.11.011
+    coefficients  (1324.5007 -0.47976199 -0.00029577858);
+    Trange        (330.0  624.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.1698382  0.00133939  0);
+    Trange        (330.0  624.4);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -11.944075;
+        B     2137.0776;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  330.0;
+        Tmax  624.4;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.060456512;
+    B     0;
+    Tc    960.59;
+    n     1.01837;
+    Tmin  330.0;
+    Tmax  624.4;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-81.36 1.12676 -0.00093026 3.081e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-76.227831 1.1103851 -0.00090539319 2.9807379e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   261480.5;      // J/mol ideal gas [network, indicative only]
+    s_298     416.754;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 80197.0; }
 }
 groups
 {
     unifac ( { group ACH; count 6; } { group AC; count 2; } { group C5H3N; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 8; } { group AC; count 3; } { group AC2HN; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group dCH_ring; count 9; } { group dC_ring; count 4; } { group Nd_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "7,8-benzoquinoline" "4-azaphenanthrene" "alpha-naphthoquinoline" ".alpha.-benzoquinoline" "benzo(h)quinoline" "alpha-benzoquinoline" "7,8-bnzoquinoline" "7,8-benoz(h)quinoline" "1-naphthoquinoline" ".alpha.-naphthoquinoline" );
-standardThermochemistry
-{
-    dHf_298   328340.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     344.69;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=451710.0
-}

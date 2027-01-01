@@ -1,40 +1,90 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: n,n-dimethyltetradecylamine  (C16H35N, CAS 112-75-4)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 1-tetradecanamine, N,N-dimethyl-  (C16H35N)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        nNDimethyltetradecylamine;
 formula     C16H35N;
+reviewStatus interim;
 CAS         112-75-4;
 InChIKey    SFBHPFQSSDCYSL-UHFFFAOYSA-N;
 MW          241.463;      // g/mol [origin=calculated method=formula-sum]
-Tc          736.21;      // K   [origin=predictive method=joback]
+Tc          732.82;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          13.166;      // bar [origin=predictive method=joback]
-omega       0.7896;      // -   [origin=predictive method=lee-kesler]
-Tb          578.12;      // K   [origin=predictive method=joback]
-HvapTb      53253.0;      // J/mol [origin=predictive method=joback]
+omega       0.7896;      // -   [origin=derived method=lee-kesler]
+Tb          575.46;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      55579.6;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.0874853  1900.479  -109.859);
+    Trange        (280.0  595.5);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1063.8327 -0.99322215 0.00034551856);
+    Trange        (280.0  575.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.8584714  0.00131018  0);
+    Trange        (280.0  575.5);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -12.271415;
+        B     1986.5962;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  280.0;
+        Tmax  575.5;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.5195408;
+        D     -0.00138481;
+        E     0;
+        Tmin  280.0;
+        Tmax  575.5;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.049827822;
+    B     0;
+    Tc    885.32;
+    n     1.54758;
+    Tmin  280.0;
+    Tmax  575.5;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-22.347 1.64776 -0.0009592 2.166e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-65.659856 1.8447321 -0.001108414 2.6150021e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -306040.0;      // J/mol ideal-gas [origin=predictive method=joback]
+    s_298     795.32;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=194620.0
 }
 groups
 {
     unifac ( { group CH3; count 2; } { group CH2; count 13; } { group CH3N; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 13; } { group CH3N; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 3; } { group CH2; count 13; } { group N; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "n,n-dimethyltetradecan-1-amine" "n,n-dimethylmyristylamine" "dimethyltetradecylamine" "1-tetradecanamine, n,n-dimethyl-" "dimethyl myristamine" "1-(dimethylamino)tetradecane" "armeen dm 14d" "tetradecyldimethylamine" "myristyl dimethyl amine" "n,n-dimethyl-1-tetradecanamine" "tetradecylamine, n,n-dimethyl-" "dimethyl-n-tetradecylamine" );
-standardThermochemistry
-{
-    dHf_298   -306040.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     795.32;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=194620.0
-}

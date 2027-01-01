@@ -1,0 +1,57 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3-[(hydroxyimino)phenylmethyl]-1,2,2-trimethylcyclopentanecarboxylic acid methyl ester  (C17H23NO3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        3HydroxyiminoPhenylmethyl122TrimethylcyclopentanecarboxylicA;
+formula     C17H23NO3;
+reviewStatus interim;
+InChIKey    YPKNYDGUAXBYOF-UHFFFAOYSA-N;
+MW          289.375;      // g/mol [origin=calculated method=formula-sum]
+Tc          836.23;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          18.611;      // bar [origin=predictive method=joback]
+omega       1.0745;      // -   [origin=derived method=lee-kesler]
+Tb          658.64;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      62846.6;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.1129515  2229.2709  -115.873);
+    Trange        (430.0  678.6);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1351.7903 -0.98753517 0.00026932361);
+    Trange        (430.0  658.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.8910831  0.0010436  0);
+    Trange        (430.0  658.6);
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.902364;
+        D     -0.00015385;
+        E     0;
+        Tmin  430.0;
+        Tmax  658.6;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.046752067;
+    B     0;
+    Tc    1013.29;
+    n     1.19102;
+    Tmin  430.0;
+    Tmax  658.6;
+}

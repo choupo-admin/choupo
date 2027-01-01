@@ -1,40 +1,90 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: cyclopropane, 1,1,2-trimethyl-  (C6H12, CAS 4127-45-1)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 1,1,2-Trimethylcyclopropane  (C6H12)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        cyclopropane112Trimethyl;
 formula     C6H12;
+reviewStatus interim;
 CAS         4127-45-1;
 InChIKey    BXIIJPAVISPOGI-UHFFFAOYSA-N;
 MW          84.162;      // g/mol [origin=calculated method=formula-sum]
-Tc          525.41;      // K   [origin=predictive method=joback]
+Tc          500.52;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          36.642;      // bar [origin=predictive method=joback]
-omega       0.2076;      // -   [origin=predictive method=lee-kesler]
-Tb          339.19;      // K   [origin=predictive method=joback]
-HvapTb      27403.0;      // J/mol [origin=predictive method=joback]
+omega       0.2076;      // -   [origin=derived method=lee-kesler]
+Tb          323.13;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      28557.5;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (3.8779943  1049.5593  -52.0817);
+    Trange        (200.0  343.1);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1128.4793 -1.6559889 0.00091406717);
+    Trange        (200.0  323.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.4932816  0.00198968  0);
+    Trange        (200.0  323.1);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -10.764298;
+        B     842.1189;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  323.1;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.4490202;
+        D     -0.00276804;
+        E     0;
+        Tmin  200.0;
+        Tmax  323.1;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.090972556;
+    B     0;
+    Tc    500.52;
+    n     1.7799;
+    Tmin  200.0;
+    Tmax  323.1;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-96.86 0.99016 -0.001 4.293e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-30.373348 0.66049848 -0.00044002074 1.2302774e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -99470.0;      // J/mol ideal-gas [origin=predictive method=joback]
+    s_298     326.62;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=47190.0
 }
 groups
 {
     unifac ( { group CH3; count 3; } { group CH2; count 1; } { group CH; count 1; } { group C; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 3; } { group c-CH2; count 1; } { group c-CH; count 1; } { group c-C; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 3; } { group CH2_ring; count 1; } { group CH_ring; count 1; } { group C_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1,1,2-trimethylcyclopropane" "1,1,2-trimethyl cyclopropane" "1,2-trimethylcyclopropane" "cyclopropane,1,2-trimethyl-" "cyclopropane,1,1,2-trimethyl-" );
-standardThermochemistry
-{
-    dHf_298   -99470.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     326.62;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=47190.0
-}

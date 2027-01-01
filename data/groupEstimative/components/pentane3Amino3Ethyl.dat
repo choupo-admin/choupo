@@ -1,0 +1,77 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pentane, 3-amino-3-ethyl-  (C7H17N)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        pentane3Amino3Ethyl;
+formula     C7H17N;
+reviewStatus interim;
+InChIKey    JLEIRAYWBMNMKU-UHFFFAOYSA-N;
+MW          115.220;      // g/mol [origin=calculated method=formula-sum]
+Tc          588.09;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          30.390;      // bar [origin=predictive method=joback]
+omega       0.4234;      // -   [origin=derived method=lee-kesler]
+Tb          407.28;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      38225.9;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.0871092  1383.8915  -68.2101);
+    Trange        (200.0  427.3);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1091.0119 -1.1564383 0.00047778413);
+    Trange        (200.0  407.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.0502187  0.00190682  0);
+    Trange        (200.0  407.3);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.048285;
+        B     1589.3895;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  407.3;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.6638662;
+        D     -0.00131279;
+        E     0;
+        Tmin  200.0;
+        Tmax  407.3;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.052755857;
+    B     0;
+    Tc    626.59;
+    n     1.14238;
+    Tmin  200.0;
+    Tmax  407.3;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -175642.0;      // J/mol ideal gas [network, expected within the project tolerance]
+    s_298     445.989;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 47797.0; }
+}

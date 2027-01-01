@@ -14,7 +14,7 @@ MW          212.336;      // g/mol [origin=calculated method=formula-sum]
 Tc          830.68;      // K   [origin=predictive method=joback]
 Pc          20.793;      // bar [origin=predictive method=joback]
 omega       0.6366;      // -   [origin=predictive method=lee-kesler]
-Tb          616.32;      // K   [origin=predictive method=joback]
+Tb          616.32;      // K   [origin=predictive method=joback]  indicative only: Joback runs 40-60 K high here
 HvapTb      55788.0;      // J/mol [origin=predictive method=joback]
 
 vaporPressure
@@ -30,11 +30,13 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 1; } { group CH2; count 4; } { group ACH; count 7; } { group AC; count 2; } { group ACCH2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 4; } { group ACH; count 7; } { group AC; count 2; } { group ACCH2; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2; count 5; } { group dCH_ring; count 7; } { group dC_ring; count 3; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "naphthalene, 2-hexyl-" "2-hexyl-naphthalene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   42560.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     557.75;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=293270.0
 }

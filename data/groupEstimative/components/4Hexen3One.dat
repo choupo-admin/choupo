@@ -1,40 +1,91 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 4-hexen-3-one  (C6H10O, CAS 2497-21-4)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 4-Hexen-3-one  (C6H10O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        4Hexen3One;
 formula     C6H10O;
+reviewStatus interim;
 CAS         2497-21-4;
 InChIKey    FEWIGMWODIRUJM-UHFFFAOYSA-N;
 MW          98.145;      // g/mol [origin=calculated method=formula-sum]
-Tc          581.85;      // K   [origin=predictive method=joback]
+Tc          585.13;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          35.473;      // bar [origin=predictive method=joback]
-omega       0.3912;      // -   [origin=predictive method=lee-kesler]
-Tb          394.91;      // K   [origin=predictive method=joback]
-HvapTb      35654.0;      // J/mol [origin=predictive method=joback]
+omega       0.3912;      // -   [origin=derived method=lee-kesler]
+Tb          397.14;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      37624.1;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.2164191  1422.8974  -59.2128);
+    Trange        (200.0  417.1);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1211.8867 -1.3977712 0.00061999622);
+    Trange        (200.0  397.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.8025475  0.00165131  0);
+    Trange        (200.0  397.1);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.10972;
+        B     1068.9572;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  397.1;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.3066912;
+        D     -0.00210264;
+        E     0;
+        Tmin  200.0;
+        Tmax  397.1;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.073740596;
+    B     0;
+    Tc    610.98;
+    n     1.49582;
+    Tmin  200.0;
+    Tmax  397.1;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-9.389 0.56584 -0.0003677 9.856e-08);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-22.114216 0.64221862 -0.0004324852 1.1997717e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -165496.5;      // J/mol ideal gas [network, indicative only]
+    s_298     400.445;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 42124.0; }
 }
 groups
 {
     unifac ( { group CH3; count 2; } { group CH=CH; count 1; } { group CH2CO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH=CH; count 1; } { group CH2CO; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group CH2; count 1; } { group dCH; count 2; } { group CdO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "hex-4-en-3-one" "4-hexen-3-one, (4e)-" "4-hexen-3-one, (4z)-" "4-hexen-3-one,(e)-; (4e)-4-hexen-3-one; (e)-4-hexen-3-one; trans-4-hexen-3-one;trans-4-hexene-3-one" );
-standardThermochemistry
-{
-    dHf_298   -162530.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     409.83;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-49060.0
-}

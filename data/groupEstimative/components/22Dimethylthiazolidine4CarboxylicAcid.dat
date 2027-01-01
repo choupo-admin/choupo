@@ -1,0 +1,45 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,2-Dimethylthiazolidine-4-carboxylic acid  (C6H11NO2S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        22Dimethylthiazolidine4CarboxylicAcid;
+formula     C6H11NO2S;
+reviewStatus interim;
+InChIKey    OCQICQZUUHJWGZ-UHFFFAOYSA-N;
+MW          161.219;      // g/mol [origin=calculated method=formula-sum]
+Tc          816.65;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          44.802;      // bar [origin=predictive method=joback]
+omega       0.6911;      // -   [origin=derived method=lee-kesler]
+Tb          576.00;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      66788.6;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.945071  2320.2327  -106.255);
+    Trange        (200.0  596.0);
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.606199;
+        D     -0.0008683;
+        E     0;
+        Tmin  200.0;
+        Tmax  576.0;
+    }
+}
+surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
+{
+    A     0.058076052;
+    B     0;
+    Tc    886.15;
+    n     0.951181;
+    Tmin  200.0;
+    Tmax  576.0;
+}

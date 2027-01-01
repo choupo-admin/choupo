@@ -1,0 +1,29 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: phenylphosphonous acid, 3-bromo-  (C6H6BrO2P)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        phenylphosphonousAcid3Bromo;
+formula     C6H6BrO2P;
+reviewStatus interim;
+InChIKey    JMWFWHFMQHUOCZ-UHFFFAOYSA-N;
+MW          220.990;      // g/mol [origin=calculated method=formula-sum]
+Tb          612.50;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      65415.7;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.543105  2260.4184  -114.322);
+    Trange        (200.0  632.5);
+}
+surfaceTension   // network, screening only
+{
+    A     0.081435902;
+    B     0;
+    Tc    942.30;
+    n     1.35891;
+    Tmin  200.0;
+    Tmax  612.5;
+}

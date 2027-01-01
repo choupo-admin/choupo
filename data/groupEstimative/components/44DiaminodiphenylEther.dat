@@ -1,0 +1,39 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4,4'-diaminodiphenyl ether  (C12H12N2O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        44DiaminodiphenylEther;
+formula     C12H12N2O;
+reviewStatus interim;
+InChIKey    HLBLWEWZXPIGSM-UHFFFAOYSA-N;
+MW          200.241;      // g/mol [origin=calculated method=formula-sum]
+Tc          951.93;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          37.135;      // bar [origin=predictive method=joback]
+omega       0.8344;      // -   [origin=derived method=lee-kesler]
+Tb          695.09;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      55295.2;      // J/mol [origin=derived method=Clapeyron]
+Tm          462.67;      // K   [origin=measured doi=10.1016/j.fluid.2013.07.010]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.5379313  2087.0806  -104.22);
+    Trange        (462.7  715.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.5780986  0.00126834  0);
+    Trange        (462.7  695.1);
+}
+surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
+{
+    A     0.075294493;
+    B     0;
+    Tc    1069.37;
+    n     1.35506;
+    Tmin  462.7;
+    Tmax  695.1;
+}

@@ -1,0 +1,70 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyridine, 2-(2-pyridylethylaminoethyl)-  (C14H17N3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        pyridine22Pyridylethylaminoethyl;
+formula     C14H17N3;
+reviewStatus interim;
+InChIKey    YPBFSKLYDPJFJG-UHFFFAOYSA-N;
+MW          227.311;      // g/mol [origin=calculated method=formula-sum]
+Tc          863.15;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          28.143;      // bar [origin=predictive method=joback]
+omega       0.8464;      // -   [origin=derived method=lee-kesler]
+Tb          643.86;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      61066.2;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.1177157  2197.5653  -109.435);
+    Trange        (200.0  663.9);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1409.1176 -1.3502079 0.00047975689);
+    Trange        (200.0  643.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.6810138  0.00121405  0);
+    Trange        (200.0  643.9);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -15.045553;
+        B     3332.1267;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  643.9;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.8265832;
+        D     -0.00017654;
+        E     0;
+        Tmin  200.0;
+        Tmax  643.9;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.067341633;
+    B     0;
+    Tc    990.56;
+    n     1.52448;
+    Tmin  200.0;
+    Tmax  643.9;
+}

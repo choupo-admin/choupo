@@ -1,40 +1,90 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: mptp  (C12H15N, CAS 28289-54-5)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 1,2,3,6-Tetrahydro-1-methyl-4-phenylpyridine  (C12H15N)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        mptp;
 formula     C12H15N;
+reviewStatus interim;
 CAS         28289-54-5;
 InChIKey    PLRACCBDVIHHLZ-UHFFFAOYSA-N;
 MW          173.259;      // g/mol [origin=calculated method=formula-sum]
-Tc          769.13;      // K   [origin=predictive method=joback]
+Tc          760.61;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          30.626;      // bar [origin=predictive method=joback]
-omega       0.4706;      // -   [origin=predictive method=lee-kesler]
-Tb          537.37;      // K   [origin=predictive method=joback]
-HvapTb      48145.0;      // J/mol [origin=predictive method=joback]
+omega       0.4706;      // -   [origin=derived method=lee-kesler]
+Tb          531.42;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      52414.7;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.4659339  2052.0143  -71.3469);
+    Trange        (320.0  551.4);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1273.3443 -0.97953547 0.00029285247);
+    Trange        (320.0  531.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.2364557  0.00142498  0);
+    Trange        (320.0  531.4);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -12.072351;
+        B     1955.1096;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  320.0;
+        Tmax  531.4;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.8096504;
+        D     -0.00063408;
+        E     0;
+        Tmin  320.0;
+        Tmax  531.4;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.053306129;
+    B     0;
+    Tc    817.57;
+    n     0.922118;
+    Tmin  320.0;
+    Tmax  531.4;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-96.96 1.23152 -0.00087584 2.415e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-60.518633 1.1311635 -0.00081408949 2.396824e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   140180.0;      // J/mol ideal-gas [origin=predictive method=joback]
+    s_298     481.49;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=337940.0
 }
 groups
 {
     unifac ( { group CH2; count 3; } { group CH=C; count 1; } { group ACH; count 5; } { group AC; count 1; } { group CH3N; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH=C; count 1; } { group ACH; count 5; } { group AC; count 1; } { group CH3N; count 1; } { group c-CH2; count 3; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2_ring; count 3; } { group dCH_ring; count 6; } { group dC_ring; count 2; } { group N; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1-methyl-4-phenyl-3,6-dihydro-2h-pyridine" "1-methyl-4-phenyl-1,2,3,6-tetrahydropyridine" "pyridine, 1,2,3,6-tetrahydro-1-methyl-4-phenyl-" "1,2,3,6-tetrahydro-1-methyl-4-phenylpyridine" "n-methyl-4-phenyl-1,2,3,6-tetrahydropyridine" "1-methyl-4-phenyl-piperidine-3-en" "1-methyl-4-phenyl-1,2,5,6-tetrahydropyridine" "1-methyl-4-phenyl-1,2,3,6-tetrahydro-pyridine" "pyridine,1,2,3,6-tetrahydro-1-methyl-4-phenyl-" );
-standardThermochemistry
-{
-    dHf_298   140180.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     481.49;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=337940.0
-}

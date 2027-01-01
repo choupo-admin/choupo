@@ -1,0 +1,17 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,4-dichloro- Phenoxymethylphosphinic acid  (C7H7Cl2O3P)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        24DichloroPhenoxymethylphosphinicAcid;
+formula     C7H7Cl2O3P;
+reviewStatus interim;
+InChIKey    HZCKSRZDNYIQNS-UHFFFAOYSA-N;
+MW          241.004;      // g/mol [origin=calculated method=formula-sum]
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1941.1427 -2.0172863 0.00078439248);
+    Trange        (200.0  550.0);
+}

@@ -1,0 +1,57 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 5-Isopropyl-5-(3-methylbut-2-enyl)barbituric acid  (C12H18N2O3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        5Isopropyl53Methylbut2EnylBarbituricAcid;
+formula     C12H18N2O3;
+reviewStatus interim;
+InChIKey    ZCDHRBAYNFWZBH-UHFFFAOYSA-N;
+MW          238.287;      // g/mol [origin=calculated method=formula-sum]
+Tc          902.37;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          27.701;      // bar [origin=predictive method=joback]
+omega       0.9241;      // -   [origin=derived method=lee-kesler]
+Tb          680.30;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      74678.4;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.4689223  2363.4603  -150.756);
+    Trange        (200.0  700.3);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1526.3698 -1.4126765 0.00048386778);
+    Trange        (200.0  680.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.6861844  0.00127596  0);
+    Trange        (200.0  680.3);
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.5094488;
+        D     -0.00075646;
+        E     0;
+        Tmin  200.0;
+        Tmax  680.3;
+    }
+}
+surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
+{
+    A     0.071732218;
+    B     0;
+    Tc    1046.61;
+    n     1.66945;
+    Tmin  200.0;
+    Tmax  680.3;
+}

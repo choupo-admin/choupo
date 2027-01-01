@@ -1,31 +1,80 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 4-chromanone  (C9H8O2, CAS 491-37-2)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 2,3-dihydro-4H-1-benzopyran-4-one  (C9H8O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        4Chromanone;
 formula     C9H8O2;
+reviewStatus interim;
 CAS         491-37-2;
 InChIKey    MSTDXOZUKAQDRL-UHFFFAOYSA-N;
 MW          148.161;      // g/mol [origin=calculated method=formula-sum]
-Tc          799.33;      // K   [origin=predictive method=joback]
+Tc          810.09;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          41.516;      // bar [origin=predictive method=joback]
-omega       0.4973;      // -   [origin=predictive method=lee-kesler]
-Tb          547.63;      // K   [origin=predictive method=joback]
-HvapTb      47717.0;      // J/mol [origin=predictive method=joback]
+omega       0.4973;      // -   [origin=derived method=lee-kesler]
+Tb          555.00;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      57303.0;      // J/mol [origin=derived method=Clapeyron]
+Tm          312.28;      // K   [origin=measured doi=10.1016/j.jct.2008.08.012]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.6078249  2179.6002  -81.3938);
+    Trange        (312.3  575.0);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1462.8113 -1.0164288 0.00027888014);
+    Trange        (312.3  555.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.0198696  0.00146768  0);
+    Trange        (312.3  555.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.866533;
+        B     2059.0408;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  312.3;
+        Tmax  555.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.833729;
+        D     -0.00018065;
+        E     0;
+        Tmin  312.3;
+        Tmax  555.0;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.061639739;
+    B     0;
+    Tc    853.85;
+    n     0.822968;
+    Tmin  312.3;
+    Tmax  555.0;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-32.45 0.7169 -0.00040126 7.24e-08);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-30.743943 0.77136502 -0.00058509799 1.7981813e-07);
+    Trange        (298.15  1000);
 }
 groups
 {
@@ -33,8 +82,3 @@ groups
     joback ( { group CH2_ring; count 2; } { group dCH_ring; count 4; } { group dC_ring; count 2; } { group O_ring; count 1; } { group CdO_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2,3-dihydrochromen-4-one" "chroman-4-one" "chromanone" "4h-1-benzopyran-4-one, 2,3-dihydro-" "2,3-dihydro-4h-chromen-4-one" "2,3-dihydro-1-benzopyran-4-one" "chromanone derivative" "chromanone, 4-" "3,4-dihydro-2h-1-benzopyran-4-one" "2,3-dihydro-4h-1-benzopyran-4-one" );
-standardThermochemistry
-{
-    dHf_298   -186750.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     235.9;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-24670.0
-}

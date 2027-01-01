@@ -1,0 +1,17 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1H-Naphth[2,3-d]imidazole, 2-hydroxy-  (C11H8N2O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        1HNaphth23DImidazole2Hydroxy;
+formula     C11H8N2O;
+reviewStatus interim;
+InChIKey    HUOPXZLFTBYAML-UHFFFAOYSA-N;
+MW          184.198;      // g/mol [origin=calculated method=formula-sum]
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.360885  0.0012777  0);
+    Trange        (200.0  550.0);
+}

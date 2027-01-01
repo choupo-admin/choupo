@@ -1,0 +1,46 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: perfluoropentadecane  (C15F32)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        perfluoropentadecane;
+formula     C15F32;
+reviewStatus interim;
+InChIKey    QKYNDPROJKKCEU-UHFFFAOYSA-N;
+MW          788.101;      // g/mol [origin=calculated method=formula-sum]
+Tc          601.29;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          6.878;      // bar [origin=predictive method=joback]
+omega       0.6193;      // -   [origin=derived method=lee-kesler]
+Tb          490.71;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      46987.6;      // J/mol [origin=derived method=Clapeyron]
+Tm          388.10;      // K   [origin=measured doi=10.1021/je300504f]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (3.8270316  1432.6531  -115.798);
+    Trange        (388.1  510.7);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -11.860514;
+        B     1924.7744;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  388.1;
+        Tmax  490.7;
+    }
+}
+surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
+{
+    A     0.025103007;
+    B     0;
+    Tc    754.94;
+    n     0.842755;
+    Tmin  388.1;
+    Tmax  490.7;
+}

@@ -1,0 +1,64 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Benzaldehyde phenylhydrazone  (C13H12N2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        benzaldehydePhenylhydrazone;
+formula     C13H12N2;
+reviewStatus interim;
+InChIKey    JGOAZQAXRONCCI-UHFFFAOYSA-N;
+MW          196.253;      // g/mol [origin=calculated method=formula-sum]
+Tc          951.23;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          27.818;      // bar [origin=predictive method=joback]
+omega       0.6325;      // -   [origin=derived method=lee-kesler]
+Tb          689.06;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      60717.0;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.8374924  2198.1268  -115.402);
+    Trange        (430.0  709.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.3914656  0.00134824  0);
+    Trange        (430.0  689.1);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.195288;
+        B     2753.7639;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  430.0;
+        Tmax  689.1;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.9519388;
+        D     0.00012979;
+        E     0;
+        Tmin  430.0;
+        Tmax  689.1;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.057732937;
+    B     0;
+    Tc    1060.09;
+    n     1.04547;
+    Tmin  430.0;
+    Tmax  689.1;
+}

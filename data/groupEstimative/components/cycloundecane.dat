@@ -1,25 +1,73 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: cycloundecane  (C11H22, CAS 294-41-7)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: cycloundecane  (C11H22)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        cycloundecane;
 formula     C11H22;
+reviewStatus interim;
 CAS         294-41-7;
 InChIKey    KYTNZWVKKKJXFS-UHFFFAOYSA-N;
 MW          154.297;      // g/mol [origin=calculated method=formula-sum]
-Tc          732.76;      // K   [origin=predictive method=joback]
+Tc          730.60;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          27.383;      // bar [origin=predictive method=joback]
-omega       0.2875;      // -   [origin=predictive method=lee-kesler]
-Tb          496.85;      // K   [origin=predictive method=joback]
-HvapTb      41678.0;      // J/mol [origin=predictive method=joback]
+omega       0.2875;      // -   [origin=derived method=lee-kesler]
+Tb          495.39;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      43176.1;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (3.7453269  1521.761  -88.4553);
+    Trange        (310.0  515.4);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1064.0097 -0.76737576 0.00022007659);
+    Trange        (310.0  495.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.0927778  0.00203761  0);
+    Trange        (310.0  495.4);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -11.734195;
+        B     1961.8928;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  310.0;
+        Tmax  495.4;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.6660614;
+        D     -0.00141228;
+        E     0;
+        Tmin  310.0;
+        Tmax  495.4;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.047297493;
+    B     0;
+    Tc    762.13;
+    n     0.850874;
+    Tmin  310.0;
+    Tmax  495.4;
 }
 idealGasHeatCapacity
 {
@@ -27,13 +75,15 @@ idealGasHeatCapacity
     coefficients  (-104.26 1.1494 -0.000479 8e-09);
     Trange        (200 1000);
 }
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -226510.0;      // J/mol ideal-gas [origin=predictive method=joback]
+    s_298     695.96;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=13400.0
+}
 groups
 {
     unifac ( { group CH2; count 11; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group c-CH2; count 11; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2_ring; count 11; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
-}
-standardThermochemistry
-{
-    dHf_298   -226510.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     695.96;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=13400.0
 }

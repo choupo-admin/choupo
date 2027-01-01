@@ -1,0 +1,71 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Nonatriacontylcyclohexane  (C45H90)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        nonatriacontylcyclohexane;
+formula     C45H90;
+reviewStatus interim;
+InChIKey    LAFGTYYLZVGKNJ-UHFFFAOYSA-N;
+MW          631.215;      // g/mol [origin=calculated method=formula-sum]
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1087.916 -1.0393161 0.0003782962);
+    Trange        (200.0  550.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  6.9757617  0.00096673  0);
+    Trange        (200.0  550.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.427541;
+        B     2798.6084;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  550.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.348496;
+        D     -0.00130305;
+        E     0;
+        Tmin  200.0;
+        Tmax  550.0;
+    }
+}
+surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
+{
+    A     0.13537903;
+    B     0;
+    Tc    1153.85;
+    n     4.65771;
+    Tmin  200.0;
+    Tmax  550.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-191.76404 4.8614177 -0.0029888642 7.3407887e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -922631.5;      // J/mol ideal gas [network, indicative only]
+    s_298     1838.292;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 224873.0; }
+}

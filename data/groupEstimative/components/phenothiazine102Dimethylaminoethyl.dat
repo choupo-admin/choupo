@@ -1,0 +1,61 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: phenothiazine, 10-(2-dimethylaminoethyl)-  (C16H18N2S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        phenothiazine102Dimethylaminoethyl;
+formula     C16H18N2S;
+reviewStatus interim;
+InChIKey    PFAXACNYGZVKMX-UHFFFAOYSA-N;
+MW          270.394;      // g/mol [origin=calculated method=formula-sum]
+Tc          958.26;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          24.532;      // bar [origin=predictive method=joback]
+omega       0.8124;      // -   [origin=derived method=lee-kesler]
+Tb          718.93;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      60678.6;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.7116304  2239.6329  -114.588);
+    Trange        (200.0  738.9);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1408.4791 -1.0509992 0.00030123842);
+    Trange        (200.0  718.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.7220233  0.00108893  0);
+    Trange        (200.0  718.9);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -14.489643;
+        B     3231.489;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  718.9;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -2.0277978;
+        D     3.389e-05;
+        E     0;
+        Tmin  200.0;
+        Tmax  718.9;
+    }
+}

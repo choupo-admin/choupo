@@ -1,0 +1,71 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: tricosylcyclohexane  (C29H58)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        tricosylcyclohexane;
+formula     C29H58;
+reviewStatus interim;
+InChIKey    LUTRXSGNOWYTNZ-UHFFFAOYSA-N;
+MW          406.783;      // g/mol [origin=calculated method=formula-sum]
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1079.053 -0.92638878 0.00030969761);
+    Trange        (200.0  550.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  6.4280192  0.00115687  0);
+    Trange        (200.0  550.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.80947;
+        B     2687.2292;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  550.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.5345584;
+        D     -0.00106693;
+        E     0;
+        Tmin  200.0;
+        Tmax  550.0;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.079764147;
+    B     0;
+    Tc    1153.85;
+    n     3.03547;
+    Tmin  200.0;
+    Tmax  550.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-124.55813 3.1118388 -0.0019274072 4.7964145e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -595518.5;      // J/mol ideal gas [network, indicative only]
+    s_298     1217.427;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 144971.0; }
+}

@@ -1,0 +1,42 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyrimidine, 4-amino-2,3-dihydro-3-methyl-2-oxo-  (C5H7N3O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        pyrimidine4Amino23Dihydro3Methyl2Oxo;
+formula     C5H7N3O;
+reviewStatus interim;
+InChIKey    KOLPWZCZXAMXKS-UHFFFAOYSA-N;
+MW          125.131;      // g/mol [origin=calculated method=formula-sum]
+Tc          976.73;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          55.942;      // bar [origin=predictive method=joback]
+omega       0.6355;      // -   [origin=derived method=lee-kesler]
+Tb          671.49;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      67633.8;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.3067498  2361.11  -122.531);
+    Trange        (200.0  691.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.9773057  0.00165906  0);
+    Trange        (200.0  671.5);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -14.352831;
+        B     3377.3501;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  671.5;
+    }
+}

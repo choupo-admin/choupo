@@ -1,40 +1,77 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: nordiphenamid  (C15H15NO, CAS 954-21-2)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: N -methyldiphenylacetamide  (C15H15NO)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        nordiphenamid;
 formula     C15H15NO;
+reviewStatus interim;
 CAS         954-21-2;
 InChIKey    DIZKGJLRHOCMTP-UHFFFAOYSA-N;
 MW          225.291;      // g/mol [origin=calculated method=formula-sum]
-Tc          943.35;      // K   [origin=predictive method=joback]
+Tc          915.92;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          27.354;      // bar [origin=predictive method=joback]
-omega       0.7875;      // -   [origin=predictive method=lee-kesler]
-Tb          699.76;      // K   [origin=predictive method=joback]
-HvapTb      66330.0;      // J/mol [origin=predictive method=joback]
+omega       0.7875;      // -   [origin=derived method=lee-kesler]
+Tb          679.41;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      72040.8;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.3256546  2289.2678  -149.484);
+    Trange        (440.0  699.4);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1496.4995 -1.3364346 0.00042246533);
+    Trange        (440.0  679.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.7159348  0.00094434  0);
+    Trange        (440.0  679.4);
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.7773524;
+        D     -0.00016008;
+        E     0;
+        Tmin  440.0;
+        Tmax  679.4;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.055510575;
+    B     0;
+    Tc    1045.25;
+    n     1.29826;
+    Tmin  440.0;
+    Tmax  679.4;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-74.09 1.32512 -0.0008877 2.1926e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-65.273385 1.2681659 -0.00094045727 2.8253527e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   55740.0;      // J/mol ideal-gas [origin=predictive method=joback]
+    s_298     585.28;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=258270.0
 }
 groups
 {
     unifac ( { group ACH; count 10; } { group AC; count 1; } { group ACCH; count 1; } { group CONHCH3; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 10; } { group AC; count 1; } { group ACCH; count 1; } { group CONHCH3; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH; count 1; } { group dCH_ring; count 10; } { group dC_ring; count 2; } { group CdO; count 1; } { group NH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "n-methyl-2,2-diphenyl-ethanamide" "nordiphenamide" "n-methyl-2,2-diphenylacetamide" "benzeneacetamide, n-methyl-.alpha.-phenyl-" "n-methyl-2,2-diphenyl-acetamide" "n-methyl-alpha-phenylbenzeneacetamide" "acetamide, n-methyl-2,2-diphenyl- (8ci)" "benzeneacetamide, n-methyl-alpha-phenyl- (9ci)" );
-standardThermochemistry
-{
-    dHf_298   55740.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     585.28;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=258270.0
-}

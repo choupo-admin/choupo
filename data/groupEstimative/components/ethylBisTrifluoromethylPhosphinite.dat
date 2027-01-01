@@ -1,0 +1,73 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: ethyl bis(trifluoromethyl)phosphinite  (C4H5F6OP)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        ethylBisTrifluoromethylPhosphinite;
+formula     C4H5F6OP;
+reviewStatus interim;
+InChIKey    JTYDPSJGTIBPDS-UHFFFAOYSA-N;
+MW          214.045;      // g/mol [origin=calculated method=formula-sum]
+Tb          345.23;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      31731.6;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.089917  1199.4558  -51.5461);
+    Trange        (200.0  365.2);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (2572.2765 -5.161104 0.0035818509);
+    Trange        (200.0  345.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.0556754  0.00169308  0);
+    Trange        (200.0  345.2);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.186671;
+        B     1038.2699;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  345.2;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.6825324;
+        D     -0.00314873;
+        E     0;
+        Tmin  200.0;
+        Tmax  345.2;
+    }
+}
+surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
+{
+    A     0.21606849;
+    B     0;
+    Tc    531.12;
+    n     3.31696;
+    Tmin  200.0;
+    Tmax  345.2;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (14.355535 0.61667657 -0.00049357469 1.5450574e-07);
+    Trange        (298.15  1000);
+}

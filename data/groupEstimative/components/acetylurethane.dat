@@ -1,0 +1,76 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Acetylurethane  (C5H9NO3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        acetylurethane;
+formula     C5H9NO3;
+reviewStatus interim;
+InChIKey    CLLOFODTUXGHHT-UHFFFAOYSA-N;
+MW          131.131;      // g/mol [origin=calculated method=formula-sum]
+Tc          660.82;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          38.245;      // bar [origin=predictive method=joback]
+omega       0.6999;      // -   [origin=derived method=lee-kesler]
+Tb          472.18;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      51483.8;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.6917692  1820.5646  -83.6714);
+    Trange        (360.0  492.2);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1488.9864 -1.3325737 0.00045169615);
+    Trange        (360.0  472.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.8665917  0.00210714  0);
+    Trange        (360.0  472.2);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.672737;
+        B     2322.7229;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  360.0;
+        Tmax  472.2;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.4124868;
+        D     -0.00124721;
+        E     0;
+        Tmin  360.0;
+        Tmax  472.2;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.051840878;
+    B     0;
+    Tc    726.43;
+    n     0.82109;
+    Tmin  360.0;
+    Tmax  472.2;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (13.088296 0.48357669 -0.00026039474 4.2397868e-08);
+    Trange        (298.15  1000);
+}

@@ -1,40 +1,91 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 1,18-octadecanediol  (C18H38O2, CAS 3155-43-9)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 1,18-octadecanediol  (C18H38O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        118Octadecanediol;
 formula     C18H38O2;
+reviewStatus interim;
 CAS         3155-43-9;
 InChIKey    LUUFSCNUZAYHAT-UHFFFAOYSA-N;
-MW          286.5;      // g/mol [origin=calculated method=formula-sum]
-Tc          974.32;      // K   [origin=predictive method=joback]
+MW          286.500;      // g/mol [origin=calculated method=formula-sum]
+Tc          797.33;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          13.108;      // bar [origin=predictive method=joback]
-omega       1.2142;      // -   [origin=predictive method=lee-kesler]
-Tb          795.80;      // K   [origin=predictive method=joback]
-HvapTb      89020.0;      // J/mol [origin=predictive method=joback]
+omega       1.2142;      // -   [origin=derived method=lee-kesler]
+Tb          651.23;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      64786.9;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.9365124  1936.4048  -158.609);
+    Trange        (380.0  671.2);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1191.049 -1.0145701 0.00031537546);
+    Trange        (380.0  651.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  6.1009699  0.00146682  0);
+    Trange        (380.0  651.2);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -17.084515;
+        B     4724.4331;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  380.0;
+        Tmax  651.2;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.0520158;
+        D     -0.00178166;
+        E     0;
+        Tmin  380.0;
+        Tmax  651.2;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.061161338;
+    B     0;
+    Tc    1001.90;
+    n     1.77583;
+    Tmin  380.0;
+    Tmax  651.2;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-2.892 1.7818 -0.0010162 2.226e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-55.317222 2.000896 -0.0011849834 2.7231476e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -709261.5;      // J/mol ideal gas [network, indicative only]
+    s_298     951.301;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 157420.0; }
 }
 groups
 {
     unifac ( { group CH2; count 18; } { group OH; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 18; } { group OH_p; count 2; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2; count 18; } { group OH; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "octadecane-1,18-diol" );
-standardThermochemistry
-{
-    dHf_298   -719310.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     958.91;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-172960.0
-}

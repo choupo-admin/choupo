@@ -11,16 +11,8 @@ formula     C9H6Cl8;
 CAS         2550-75-6;
 InChIKey    FUZORIOHZSVKAW-UHFFFAOYSA-N;
 MW          397.747;      // g/mol [origin=calculated method=formula-sum]
-Tc          984.68;      // K   [origin=predictive method=joback]
-Pc          23.772;      // bar [origin=predictive method=joback]
-omega       0.5991;      // -   [origin=predictive method=lee-kesler]
-Tb          718.54;      // K   [origin=predictive method=joback]
-HvapTb      67942.0;      // J/mol [origin=predictive method=joback]
+// Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
 
-vaporPressure
-{
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
-}
 idealGasHeatCapacity
 {
     model         polynomial;   // J/(mol K), T in K [est: joback_gc]
@@ -29,13 +21,14 @@ idealGasHeatCapacity
 }
 groups
 {
-    unifac ( { group CH; count 2; } { group CH2Cl; count 2; } { group CCl2; count 1; } { group Cl_C=C_; count 2; } { group C=C; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
-    // UNRESOLVED unifac subgroup(s) not yet in data/standards/unifac/groups.dat: ?46:2
+    unifac ( { group CH; count 2; } { group CH2Cl; count 2; } { group CCl2; count 1; } { group Cl_C=C_; count 2; } { group C=C; count 1; } { group CCl; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2Cl; count 2; } { group CCl; count 2; } { group CCl2; count 1; } { group Cl_C=C_; count 2; } { group C=C; count 1; } { group c-CH; count 2; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2; count 2; } { group CH_ring; count 2; } { group C_ring; count 3; } { group dC_ring; count 2; } { group Cl; count 8; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1,2,3,4,7,7-hexakis(chloranyl)-5,6-bis(chloromethyl)bicyclo[2.2.1]hept-2-ene" "cyclodan" "alodan" "nodon" "alodane" "cyclodane" "alodan (pesticide)" "alodan (van)" "chlorbicyclen [iso]" "bicyclo[2.2.1]hept-2-ene, 1,2,3,4,7,7-hexachloro-5,6-bis(chloromethyl)-" "1,2,3,4,7,7-hexachloro-5,6-bis(chloromethyl)-2-norbornene" "5,6-bis(chloromethyl)-1,2,3,4,7,7-hexachloro-2-norbornene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -196030.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     645.13;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=9960.0
 }

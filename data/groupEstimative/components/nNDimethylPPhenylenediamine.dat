@@ -1,25 +1,80 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: n,n-dimethyl-p-phenylenediamine  (C8H12N2, CAS 99-98-9)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: aniline, 4-dimethylamino-  (C8H12N2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        nNDimethylPPhenylenediamine;
 formula     C8H12N2;
+reviewStatus interim;
 CAS         99-98-9;
 InChIKey    BZORFPDSXLZWJF-UHFFFAOYSA-N;
 MW          136.198;      // g/mol [origin=calculated method=formula-sum]
-Tc          720.33;      // K   [origin=predictive method=joback]
+Tc          780.44;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          38.340;      // bar [origin=predictive method=joback]
-omega       0.5244;      // -   [origin=predictive method=lee-kesler]
-Tb          499.27;      // K   [origin=predictive method=joback]
-HvapTb      49024.0;      // J/mol [origin=predictive method=joback]
+omega       0.5244;      // -   [origin=derived method=lee-kesler]
+Tb          540.94;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      57721.0;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.7228438  2159.545  -83.1261);
+    Trange        (320.0  560.9);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1373.2198 -1.1984779 0.00039520137);
+    Trange        (320.0  540.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.0906038  0.00157058  0);
+    Trange        (320.0  540.9);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.172609;
+        B     2514.5408;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  320.0;
+        Tmax  540.9;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.6010402;
+        D     -0.00061914;
+        E     0;
+        Tmin  320.0;
+        Tmax  540.9;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.058998604;
+    B     0;
+    Tc    832.21;
+    n     0.810753;
+    Tmin  320.0;
+    Tmax  540.9;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   67005.0;      // J/mol ideal gas [network, indicative only]
+    s_298     415.417;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 79654.0; }
 }
 idealGasHeatCapacity
 {
@@ -30,11 +85,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 1; } { group ACH; count 4; } { group AC; count 1; } { group CH3N; count 1; } { group ACNH2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group ACH; count 4; } { group AC; count 1; } { group CH3N; count 1; } { group ACNH2; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group dCH_ring; count 4; } { group dC_ring; count 2; } { group NH2; count 1; } { group N; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "n4,n4-dimethylbenzene-1,4-diamine" "p-aminodimethylaniline" "n,n-dimethyl-1,4-phenylenediamine" "4-(dimethylamino)aniline" "dmpd" "p-amino-n,n-dimethylaniline" "4-amino-n,n-dimethylaniline" "p-(dimethylamino)aniline" "dimethyl-p-phenylenediamine" "1,4-benzenediamine, n,n-dimethyl-" "4-aminodimethylaniline" "p-dimethylaminophenylamine" );
-standardThermochemistry
-{
-    dHf_298   117930.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     422.71;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=296490.0
-}

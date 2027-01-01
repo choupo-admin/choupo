@@ -1,0 +1,71 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: (+)-longifolene  (C15H24)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        longifolene_PDSNLYSELAIEBURMRHIDDWSA;
+formula     C15H24;
+reviewStatus interim;
+InChIKey    PDSNLYSELAIEBU-RMRHIDDWSA-N;
+MW          204.357;      // g/mol [origin=calculated method=formula-sum]
+Tc          744.93;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          21.139;      // bar [origin=predictive method=joback]
+omega       0.4208;      // -   [origin=derived method=lee-kesler]
+Tb          532.37;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      46603.6;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network anchored to measurements
+    // sources: doi:10.1016/j.jct.2018.12.013
+    coefficients  (3.9297439  1792.7617  -75.503);
+    Trange        (340.0  552.4);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1142.2035 -0.82103346 0.00023134485);
+    Trange        (340.0  532.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.4032012  0.00150955  0);
+    Trange        (340.0  532.4);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.042854;
+        B     2409.8113;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  340.0;
+        Tmax  532.4;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.9259204;
+        D     -0.00079478;
+        E     0;
+        Tmin  340.0;
+        Tmax  532.4;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.043483776;
+    B     0;
+    Tc    819.03;
+    n     1.01371;
+    Tmin  340.0;
+    Tmax  532.4;
+}

@@ -11,16 +11,8 @@ formula     C22H16;
 CAS         970-06-9;
 InChIKey    GQHLUGQTYDTQDG-UHFFFAOYSA-N;
 MW          280.37;      // g/mol [origin=calculated method=formula-sum]
-Tc          1087.93;      // K   [origin=predictive method=joback]
-Pc          22.208;      // bar [origin=predictive method=joback]
-omega       0.7151;      // -   [origin=predictive method=lee-kesler]
-Tb          811.94;      // K   [origin=predictive method=joback]
-HvapTb      74358.0;      // J/mol [origin=predictive method=joback]
+// Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
 
-vaporPressure
-{
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
-}
 idealGasHeatCapacity
 {
     model         polynomial;   // J/(mol K), T in K [est: joback_gc]
@@ -30,11 +22,13 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group ACH; count 16; } { group AC; count 6; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 16; } { group AC; count 6; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group dCH_ring; count 16; } { group dC_ring; count 6; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "naphthalene, 1,7-diphenyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   380310.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     572.46;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=558980.0
 }

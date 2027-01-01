@@ -1,40 +1,87 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 2-butyn-1-ol  (C4H6O, CAS 764-01-2)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 2-Butyn-1-ol  (C4H6O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        2Butyn1Ol;
 formula     C4H6O;
+reviewStatus interim;
 CAS         764-01-2;
 InChIKey    NEEDEQSZOUAJMU-UHFFFAOYSA-N;
 MW          70.091;      // g/mol [origin=calculated method=formula-sum]
-Tc          577.87;      // K   [origin=predictive method=joback]
-Pc          54.870;      // bar [origin=predictive method=joback]
-omega       0.5603;      // -   [origin=predictive method=lee-kesler]
-Tb          392.30;      // K   [origin=predictive method=joback]
-HvapTb      43329.0;      // J/mol [origin=predictive method=joback]
+Tb          411.16;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      45410.5;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.7657964  1614.9159  -71.9005);
+    Trange        (280.0  431.2);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1230.5443 -1.1289632 0.00040519069);
+    Trange        (280.0  411.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.4059683  0.00222029  0);
+    Trange        (280.0  411.2);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -12.759302;
+        B     1932.8452;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  280.0;
+        Tmax  411.2;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.3783166;
+        D     -0.00123247;
+        E     0;
+        Tmin  280.0;
+        Tmax  411.2;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.058907251;
+    B     0;
+    Tc    632.56;
+    n     0.985972;
+    Tmin  280.0;
+    Tmax  411.2;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (22.101 0.26802 -0.00013206 2.518e-08);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-14.130079 0.43751538 -0.00031051285 9.1588359e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -5820.0;      // J/mol ideal-gas [origin=predictive method=joback]
+    s_298     334.44;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=48780.0
 }
 groups
 {
     unifac ( { group CH3; count 1; } { group CH2; count 1; } { group OH; count 1; } { group C_C; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 1; } { group OH_p; count 1; } { group CtripleC; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2; count 1; } { group tC; count 2; } { group OH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "but-2-yn-1-ol" "hydroxymethylmethylacetylene" "2-butynol" "2-butynyl alcohol" "2-butyne-1-ol" "1-hydroxybut-2-yne" "but-2-in-1-ol" "b129" );
-standardThermochemistry
-{
-    dHf_298   -5820.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     334.44;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=48780.0
-}

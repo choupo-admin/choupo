@@ -1,0 +1,76 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,2-Epoxyethylbenzene  (C8H8O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        12Epoxyethylbenzene;
+formula     C8H8O;
+reviewStatus interim;
+InChIKey    NJATWFRFAPHQFX-UHFFFAOYSA-N;
+MW          120.151;      // g/mol [origin=calculated method=formula-sum]
+Tc          644.80;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          40.007;      // bar [origin=predictive method=joback]
+omega       0.4345;      // -   [origin=derived method=lee-kesler]
+Tb          437.35;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      40856.6;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.3018422  1654.2283  -52.2966);
+    Trange        (240.0  457.3);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1376.5327 -1.2736346 0.00046184483);
+    Trange        (240.0  437.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.8640986  0.00136212  0);
+    Trange        (240.0  437.3);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -11.022667;
+        B     1275.2021;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  240.0;
+        Tmax  437.3;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.6351572;
+        D     -0.00107824;
+        E     0;
+        Tmin  240.0;
+        Tmax  437.3;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.06545713;
+    B     0;
+    Tc    672.84;
+    n     1.11939;
+    Tmin  240.0;
+    Tmax  437.3;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-44.311278 0.86910578 -0.00066592635 2.0985323e-07);
+    Trange        (298.15  1000);
+}

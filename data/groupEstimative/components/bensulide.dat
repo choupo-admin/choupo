@@ -1,0 +1,26 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Bensulide  (C14H24NO4PS3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        bensulide;
+formula     C14H24NO4PS3;
+reviewStatus interim;
+InChIKey    RRNIZKPFKNDSRS-UHFFFAOYSA-N;
+MW          397.503;      // g/mol [origin=calculated method=formula-sum]
+Tb          680.88;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      46632.7;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.0761863  1794.3595  -96.4867);
+    Trange        (200.0  700.9);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1731.3339 -1.8313052 0.00069452518);
+    Trange        (200.0  680.9);
+}

@@ -14,7 +14,7 @@ MW          193.246;      // g/mol [origin=calculated method=formula-sum]
 Tc          876.26;      // K   [origin=predictive method=joback]
 Pc          37.226;      // bar [origin=predictive method=joback]
 omega       1.4231;      // -   [origin=predictive method=lee-kesler]
-Tb          681.10;      // K   [origin=predictive method=joback]
+Tb          681.10;      // K   [origin=predictive method=joback]  indicative only: Joback runs 40-60 K high here
 HvapTb      77533.0;      // J/mol [origin=predictive method=joback]
 
 vaporPressure
@@ -30,11 +30,13 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH2; count 1; } { group CH; count 2; } { group ACH; count 5; } { group ACCH2; count 1; } { group OH; count 2; } { group CH2N; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 5; } { group ACCH2; count 1; } { group CH2N; count 1; } { group c-CH2; count 1; } { group c-CH; count 2; } { group OH_s; count 2; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2; count 1; } { group CH2_ring; count 2; } { group CH_ring; count 2; } { group dCH_ring; count 5; } { group dC_ring; count 1; } { group OH; count 2; } { group N; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "(3r,4r)-1-(phenylmethyl)pyrrolidine-3,4-diol" "(3r,4r)-(-)-1-benzyl-3,4-pyrrolidinediol" "(3r,4r)-(-)-1-benzyl-3,4-pyrrolidindiol" "3,4-pyrrolidinediol,1-(phenylmethyl)-, (3r,4r)-" "(3r,4r)-(-)-1-benzylpyrrolidine-3,4-diol" "(3r,4r)-(&#8722;)-1-benzyl-3,4-pyrrolidinediol" "3,4-pyrrolidinediol,1-(phenylmethyl)-, (3r-trans)-;(-)-(3r,4r)-1-(phenylmethyl)-3,4-pyrrolidinediol; (3r,4r)-1-benzylpyrrolidine-3,4-diol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -224470.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     483.2;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=32230.0
 }

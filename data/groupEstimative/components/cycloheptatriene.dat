@@ -1,25 +1,73 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: cycloheptatriene  (C7H8, CAS 544-25-2)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 1,3,5-cycloheptatriene  (C7H8)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        cycloheptatriene;
 formula     C7H8;
+reviewStatus interim;
 CAS         544-25-2;
 InChIKey    CHVJITGCYZJHLR-UHFFFAOYSA-N;
 MW          92.141;      // g/mol [origin=calculated method=formula-sum]
-Tc          604.95;      // K   [origin=predictive method=joback]
+Tc          609.82;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          43.340;      // bar [origin=predictive method=joback]
-omega       0.2188;      // -   [origin=predictive method=lee-kesler]
-Tb          385.73;      // K   [origin=predictive method=joback]
-HvapTb      32962.0;      // J/mol [origin=predictive method=joback]
+omega       0.2188;      // -   [origin=derived method=lee-kesler]
+Tb          388.84;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      35289.3;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.0743375  1357.8019  -55.1115);
+    Trange        (200.0  408.8);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1266.0287 -1.4454656 0.00063782155);
+    Trange        (200.0  388.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.5761377  0.001741  0);
+    Trange        (200.0  388.8);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -11.158501;
+        B     1182.7109;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  388.8;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.497559;
+        D     -0.00137685;
+        E     0;
+        Tmin  200.0;
+        Tmax  388.8;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.077884149;
+    B     0;
+    Tc    609.82;
+    n     1.2982;
+    Tmin  200.0;
+    Tmax  388.8;
 }
 idealGasHeatCapacity
 {
@@ -27,14 +75,16 @@ idealGasHeatCapacity
     coefficients  (-56.8 0.6398 -0.00040884 9.26e-08);
     Trange        (200 1000);
 }
-groups
-{
-    unifac ( { group CH2; count 1; } { group CH=CH; count 3; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
-    joback ( { group CH2_ring; count 1; } { group dCH_ring; count 6; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
-}
-aliases     ( "cyclohepta-1,3,5-triene" "tropilidene" "tropilidine" "tropiliden" "cycloheptatrien" "tropyliden" "zykloheptatrien" "1h-[7]annulene" "cycloheptatriene;tropiliden; tropilidene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   54030.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     348.34;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=118000.0
 }
+groups
+{
+    unifac ( { group CH2; count 1; } { group CH=CH; count 3; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH=CH; count 3; } { group c-CH2; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2_ring; count 1; } { group dCH_ring; count 6; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "cyclohepta-1,3,5-triene" "tropilidene" "tropilidine" "tropiliden" "cycloheptatrien" "tropyliden" "zykloheptatrien" "1h-[7]annulene" "cycloheptatriene;tropiliden; tropilidene" );

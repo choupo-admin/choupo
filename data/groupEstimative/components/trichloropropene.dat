@@ -30,11 +30,13 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 1; } { group Cl_C=C_; count 3; } { group C=C; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group Cl_C=C_; count 3; } { group C=C; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group dC; count 2; } { group Cl; count 3; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1,1,2-tris(chloranyl)prop-1-ene" "1-propene, 1,1,2-trichloro-" "1,1,2-trichloropropene" "1-propene, trichloro-" "1,1,2-trichloropropene-1" "propene, 1,1,2-trichloro-" "propene, 1,1,2-trichloro- (6ci,7ci,8ci)" "trichloro-1-propene" "1,1,2-trichloroprop-1-ene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -54830.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     358.22;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=1710.0
 }

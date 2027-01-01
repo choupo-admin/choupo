@@ -1,25 +1,73 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: napropamide  (C17H21NO2, CAS 15299-99-7)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: N, N -diethyl-2-(1-naphthyloxy)propionamide  (C17H21NO2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        napropamide;
 formula     C17H21NO2;
+reviewStatus interim;
 CAS         15299-99-7;
 InChIKey    WXZVAROIGSFCFJ-UHFFFAOYSA-N;
-MW          271.36;      // g/mol [origin=calculated method=formula-sum]
-Tc          943.55;      // K   [origin=predictive method=joback]
+MW          271.360;      // g/mol [origin=calculated method=formula-sum]
+Tc          871.46;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          19.983;      // bar [origin=predictive method=joback]
-omega       0.9150;      // -   [origin=predictive method=lee-kesler]
-Tb          727.49;      // K   [origin=predictive method=joback]
-HvapTb      68825.0;      // J/mol [origin=predictive method=joback]
+omega       0.9150;      // -   [origin=derived method=lee-kesler]
+Tb          671.90;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      71164.3;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.439144  2387.1412  -133.46);
+    Trange        (350.0  691.9);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1367.2402 -1.0197319 0.00028637002);
+    Trange        (350.0  671.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.8283623  0.00106484  0);
+    Trange        (350.0  671.9);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -15.762793;
+        B     3860.5615;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  350.0;
+        Tmax  671.9;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.9049614;
+        D     -6.858e-05;
+        E     0;
+        Tmin  350.0;
+        Tmax  671.9;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.05363452;
+    B     0;
+    Tc    1033.69;
+    n     1.34314;
+    Tmin  350.0;
+    Tmax  671.9;
 }
 idealGasHeatCapacity
 {
@@ -27,14 +75,16 @@ idealGasHeatCapacity
     coefficients  (-43.128 1.51536 -0.00098798 2.4586e-07);
     Trange        (200 1000);
 }
-groups
-{
-    unifac ( { group CH3; count 3; } { group ACH; count 7; } { group AC; count 3; } { group CH-O; count 1; } { group CON_CH2_2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
-    joback ( { group CH3; count 3; } { group CH2; count 2; } { group CH; count 1; } { group dCH_ring; count 7; } { group dC_ring; count 3; } { group O; count 1; } { group CdO; count 1; } { group N; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
-}
-aliases     ( "n,n-diethyl-2-naphthalen-1-yloxy-propanamide" "napropamid" "devrinol" "waylay" "racemic devrinol" "n,n-diethyl-2-(1-naphthyloxy)propanamide" "propanamide, n,n-diethyl-2-(1-naphthalenyloxy)-" "propionamide, n,n-diethyl-2-(1-naphthyloxy)-" "napropamide [iso:prop]" "n,n-diethyl-2-(1-naphthyloxy)propionamide" "n,n-diethyl-2-(naphthalen-1-yloxy)propanamide" "n,n-diethyl-2-(1-naphthalenyloxy)propanamide" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -160630.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     641.23;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=176110.0
 }
+groups
+{
+    unifac ( { group CH3; count 3; } { group ACH; count 7; } { group AC; count 3; } { group CH-O; count 1; } { group CON_CH2_2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 3; } { group ACH; count 7; } { group AC; count 3; } { group CH-O; count 1; } { group AM_CH2_2; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 3; } { group CH2; count 2; } { group CH; count 1; } { group dCH_ring; count 7; } { group dC_ring; count 3; } { group O; count 1; } { group CdO; count 1; } { group N; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "n,n-diethyl-2-naphthalen-1-yloxy-propanamide" "napropamid" "devrinol" "waylay" "racemic devrinol" "n,n-diethyl-2-(1-naphthyloxy)propanamide" "propanamide, n,n-diethyl-2-(1-naphthalenyloxy)-" "propionamide, n,n-diethyl-2-(1-naphthyloxy)-" "napropamide [iso:prop]" "n,n-diethyl-2-(1-naphthyloxy)propionamide" "n,n-diethyl-2-(naphthalen-1-yloxy)propanamide" "n,n-diethyl-2-(1-naphthalenyloxy)propanamide" );

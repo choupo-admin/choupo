@@ -1,40 +1,90 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 2-chloro-3-methylbutane  (C5H11Cl, CAS 631-65-2)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 2-chloro-3-methylbutane  (C5H11Cl)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        2Chloro3Methylbutane;
 formula     C5H11Cl;
+reviewStatus interim;
 CAS         631-65-2;
 InChIKey    JMTRCXPSDMMAGM-UHFFFAOYSA-N;
 MW          106.593;      // g/mol [origin=calculated method=formula-sum]
-Tc          531.72;      // K   [origin=predictive method=joback]
+Tc          550.67;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          33.841;      // bar [origin=predictive method=joback]
-omega       0.2554;      // -   [origin=predictive method=lee-kesler]
-Tb          350.55;      // K   [origin=predictive method=joback]
-HvapTb      30333.0;      // J/mol [origin=predictive method=joback]
+omega       0.2554;      // -   [origin=derived method=lee-kesler]
+Tb          363.04;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      32705.0;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (3.9776879  1217.2078  -56.5942);
+    Trange        (200.0  383.0);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1184.9368 -1.1835886 0.00047277645);
+    Trange        (200.0  363.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.870853  0.00112068  0);
+    Trange        (200.0  363.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -10.744552;
+        B     937.31451;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  363.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.6187844;
+        D     -0.00207623;
+        E     0;
+        Tmin  200.0;
+        Tmax  363.0;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.06449943;
+    B     0;
+    Tc    558.53;
+    n     1.34613;
+    Tmin  200.0;
+    Tmax  363.0;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (7.87 0.49746 -0.000275 5.63e-08);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-13.956426 0.58867075 -0.00038038382 1.0284879e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -172830.0;      // J/mol ideal-gas [origin=predictive method=joback]
+    s_298     365.13;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-25590.0
 }
 groups
 {
     unifac ( { group CH3; count 3; } { group CH; count 1; } { group CHCl; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 3; } { group CH; count 1; } { group CHCl; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 3; } { group CH; count 2; } { group Cl; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-chloranyl-3-methyl-butane" "butane, 2-chloro-3-methyl-" );
-standardThermochemistry
-{
-    dHf_298   -172830.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     365.13;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-25590.0
-}

@@ -1,25 +1,73 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 1-propene, 1,2-dibromo-  (C3H4Br2, CAS 26391-16-2)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 1,2-Dibromo-1-propene  (C3H4Br2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        1Propene12Dibromo;
 formula     C3H4Br2;
+reviewStatus interim;
 CAS         26391-16-2;
 InChIKey    JVNZUEVMRPWHLF-UHFFFAOYSA-N;
 MW          199.873;      // g/mol [origin=calculated method=formula-sum]
-Tc          629.48;      // K   [origin=predictive method=joback]
+Tc          627.37;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          58.183;      // bar [origin=predictive method=joback]
-omega       0.3389;      // -   [origin=predictive method=lee-kesler]
-Tb          404.60;      // K   [origin=predictive method=joback]
-HvapTb      35180.0;      // J/mol [origin=predictive method=joback]
+omega       0.3389;      // -   [origin=derived method=lee-kesler]
+Tb          403.25;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      37009.7;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.1667054  1456.3487  -53.2444);
+    Trange        (200.0  423.2);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (2609.0928 -2.1406702 0.0007179135);
+    Trange        (200.0  403.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.6959831  0.00088539  0);
+    Trange        (200.0  403.2);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -10.577134;
+        B     1126.1445;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  403.2;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.8321412;
+        D     -0.00179279;
+        E     0;
+        Tmin  200.0;
+        Tmax  403.2;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.087481537;
+    B     0;
+    Tc    627.37;
+    n     1.36138;
+    Tmin  200.0;
+    Tmax  403.2;
 }
 idealGasHeatCapacity
 {
@@ -27,14 +75,16 @@ idealGasHeatCapacity
     coefficients  (2.67 0.38512 -0.0003683 1.419e-07);
     Trange        (200 1000);
 }
-groups
-{
-    unifac ( { group CH3; count 1; } { group CH=C; count 1; } { group Br; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
-    joback ( { group CH3; count 1; } { group dCH; count 1; } { group dC; count 1; } { group Br; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
-}
-aliases     ( "1,2-bis(bromanyl)prop-1-ene" "1,2-dibromo-1-propene" "agn-pc-00kybo" "propene,1,2-dibromo- (6ci,7ci,8ci); 1,2-dibromo-1-propene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   54840.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     364.2;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=74690.0
 }
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH=C; count 1; } { group Br; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH=C; count 1; } { group Br; count 2; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group dCH; count 1; } { group dC; count 1; } { group Br; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1,2-bis(bromanyl)prop-1-ene" "1,2-dibromo-1-propene" "agn-pc-00kybo" "propene,1,2-dibromo- (6ci,7ci,8ci); 1,2-dibromo-1-propene" );

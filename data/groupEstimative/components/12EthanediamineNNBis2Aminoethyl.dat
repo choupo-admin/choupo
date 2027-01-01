@@ -1,0 +1,57 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,2-ethanediamine, N,N'-bis(2-aminoethyl)-  (C6H18N4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        12EthanediamineNNBis2Aminoethyl;
+formula     C6H18N4;
+reviewStatus interim;
+InChIKey    VILCJCGEZXAXTO-UHFFFAOYSA-N;
+MW          146.238;      // g/mol [origin=calculated method=formula-sum]
+Tc          738.98;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          36.554;      // bar [origin=predictive method=joback]
+omega       1.0242;      // -   [origin=derived method=lee-kesler]
+Tb          553.07;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      58754.3;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.5552635  2063.0146  -99.6124);
+    Trange        (290.0  573.1);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1437.6441 -1.6776239 0.00069503326);
+    Trange        (290.0  553.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.497701  0.00136401  0);
+    Trange        (290.0  553.1);
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.3264994;
+        D     -0.00061588;
+        E     0;
+        Tmin  290.0;
+        Tmax  553.1;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.064324348;
+    B     0;
+    Tc    850.87;
+    n     0.949718;
+    Tmin  290.0;
+    Tmax  553.1;
+}

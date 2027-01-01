@@ -1,0 +1,70 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1-pentyl-1H-benzimidazole  (C12H16N2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        1Pentyl1HBenzimidazole;
+formula     C12H16N2;
+reviewStatus interim;
+InChIKey    LCTJVCKLBZGNTC-UHFFFAOYSA-N;
+MW          188.274;      // g/mol [origin=calculated method=formula-sum]
+Tc          856.38;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          28.263;      // bar [origin=predictive method=joback]
+omega       0.6739;      // -   [origin=derived method=lee-kesler]
+Tb          623.55;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      61406.6;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.2974641  2232.7902  -103.3);
+    Trange        (280.0  643.6);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1348.7006 -1.2012701 0.00039786999);
+    Trange        (280.0  623.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.4230599  0.00135566  0);
+    Trange        (280.0  623.6);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -14.451684;
+        B     3029.7979;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  280.0;
+        Tmax  623.6;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.060713235;
+    B     0;
+    Tc    959.31;
+    n     1.48293;
+    Tmin  280.0;
+    Tmax  623.6;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-57.016504 1.2029193 -0.00083301157 2.3115186e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   92603.0;      // J/mol ideal gas [network, indicative only]
+    s_298     567.586;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 100084.0; }
+}

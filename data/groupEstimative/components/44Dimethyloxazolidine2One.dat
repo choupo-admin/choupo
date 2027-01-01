@@ -1,0 +1,70 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4,4-Dimethyloxazolidine-2-one  (C5H9NO2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        44Dimethyloxazolidine2One;
+formula     C5H9NO2;
+reviewStatus interim;
+InChIKey    SYARCRAQWWGZKY-UHFFFAOYSA-N;
+MW          115.132;      // g/mol [origin=calculated method=formula-sum]
+Tc          864.01;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          44.862;      // bar [origin=predictive method=joback]
+omega       0.4429;      // -   [origin=derived method=lee-kesler]
+Tb          581.62;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      56108.0;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.1939066  2024.6821  -98.1935);
+    Trange        (200.0  601.6);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1477.2834 -1.2498637 0.00040951052);
+    Trange        (200.0  581.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.8134966  0.00178627  0);
+    Trange        (200.0  581.6);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.406113;
+        B     2757.5083;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  581.6;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.4342502;
+        D     -0.00102184;
+        E     0;
+        Tmin  200.0;
+        Tmax  581.6;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.068099018;
+    B     0;
+    Tc    894.80;
+    n     1.16645;
+    Tmin  200.0;
+    Tmax  581.6;
+}

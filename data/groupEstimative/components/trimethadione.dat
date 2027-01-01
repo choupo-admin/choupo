@@ -1,0 +1,76 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Trimethadione  (C6H9NO3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        trimethadione;
+formula     C6H9NO3;
+reviewStatus interim;
+InChIKey    IRYJRGCIQBGHIV-UHFFFAOYSA-N;
+MW          143.142;      // g/mol [origin=calculated method=formula-sum]
+Tc          751.52;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          38.771;      // bar [origin=predictive method=joback]
+omega       0.5783;      // -   [origin=derived method=lee-kesler]
+Tb          525.63;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      54579.8;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.6862424  2123.1228  -72.0267);
+    Trange        (200.0  545.6);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1470.4806 -1.0745461 0.00031704581);
+    Trange        (200.0  525.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.0302105  0.00142932  0);
+    Trange        (200.0  525.6);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -11.441786;
+        B     1700.04;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  525.6;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.4578522;
+        D     -0.00109369;
+        E     0;
+        Tmin  200.0;
+        Tmax  525.6;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.066625391;
+    B     0;
+    Tc    808.67;
+    n     1.00595;
+    Tmin  200.0;
+    Tmax  525.6;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (6.7814661 0.52585671 -0.00030940614 6.2652957e-08);
+    Trange        (298.15  1000);
+}

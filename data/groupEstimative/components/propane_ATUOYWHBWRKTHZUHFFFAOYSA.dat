@@ -1,0 +1,81 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: propane  (C3H8)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        propane_ATUOYWHBWRKTHZUHFFFAOYSA;
+formula     C3H8;
+reviewStatus interim;
+InChIKey    ATUOYWHBWRKTHZ-UHFFFAOYSA-N;
+MW          44.097;      // g/mol [origin=calculated method=formula-sum]
+Tc          369.92;      // K   [origin=measured doi=10.1016/j.jct.2007.06.021,10.1021/je0496589]
+Pc          42.470;      // bar [origin=measured doi=10.1016/j.jct.2007.06.021,10.1021/je0496589,10.1021/je301209u]
+omega       0.1507;      // -   [origin=derived method=lee-kesler]
+Tb          231.24;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      20195.0;      // J/mol [origin=derived method=Clapeyron]
+Tm          85.53;      // K   [origin=measured doi=10.1021/je900137r]
+
+vaporPressure
+{
+    model         Antoine;   // network anchored to measurements
+    // sources: doi:10.1016/j.fluid.2005.09.006 doi:10.1016/j.fluid.2009.09.008 doi:10.1016/j.jct.2004.07.017 doi:10.1016/j.jct.2006.03.013
+    //          doi:10.1016/j.jct.2010.11.001 doi:10.1016/j.jct.2013.10.031 doi:10.1016/j.jct.2014.07.013 doi:10.1016/j.jct.2016.03.018
+    //          doi:10.1021/je049672l doi:10.1021/je300111m doi:10.1021/je800849s doi:10.1021/je900137r
+    //          doi:10.1021/je900744x
+    coefficients  (4.1181148  857.30892  -22.7745);
+    Trange        (200.0  251.2);
+}
+liquidDensity
+{
+    model         polynomial;   // measured-fit
+    // sources: doi:10.1016/j.jct.2004.07.017 doi:10.1016/j.jct.2007.03.012 doi:10.1021/je049672l doi:10.1021/je300148f
+    coefficients  (773.374 -0.33236995 -0.002091891);
+    Trange        (200.0  231.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.1521047  0.00178719  0);
+    Trange        (200.0  231.2);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -11.105902;
+        B     591.48187;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  231.2;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.187238;
+        D     -0.0037892;
+        E     0;
+        Tmin  200.0;
+        Tmax  231.2;
+    }
+}
+surfaceTension   // measured-fit
+{
+    // sources: doi:10.1016/j.fluid.2010.07.026 doi:10.1016/j.jct.2017.03.002 doi:10.1021/je034093m doi:10.1021/je901085t
+    A     0.011170128;
+    B     0;
+    Tc    369.92;
+    n     -0.240346;
+    Tmin  200.0;
+    Tmax  231.2;
+}
+groups
+{
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 1; } );   // modified UNIFAC (Dortmund) groups
+}

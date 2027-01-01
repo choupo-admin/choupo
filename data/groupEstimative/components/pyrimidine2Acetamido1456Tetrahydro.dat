@@ -1,0 +1,44 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyrimidine, 2-acetamido-1,4,5,6-tetrahydro-  (C6H11N3O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        pyrimidine2Acetamido1456Tetrahydro;
+formula     C6H11N3O;
+reviewStatus interim;
+InChIKey    WJTKODNAGPQUPZ-UHFFFAOYSA-N;
+MW          141.174;      // g/mol [origin=calculated method=formula-sum]
+Tc          910.05;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          48.698;      // bar [origin=predictive method=joback]
+omega       0.7213;      // -   [origin=derived method=lee-kesler]
+Tb          641.14;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      74730.9;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.7518013  2372.0643  -141.346);
+    Trange        (200.0  661.1);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1637.8882 -1.6922501 0.00063767013);
+    Trange        (200.0  641.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.1555289  0.00158165  0);
+    Trange        (200.0  641.1);
+}
+surfaceTension   // network, screening only
+{
+    A     0.084958393;
+    B     0;
+    Tc    986.37;
+    n     1.51001;
+    Tmin  200.0;
+    Tmax  641.1;
+}

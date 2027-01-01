@@ -14,7 +14,7 @@ MW          240.431;      // g/mol [origin=calculated method=formula-sum]
 Tc          825.74;      // K   [origin=predictive method=joback]
 Pc          14.680;      // bar [origin=predictive method=joback]
 omega       1.0847;      // -   [origin=predictive method=lee-kesler]
-Tb          662.02;      // K   [origin=predictive method=joback]
+Tb          662.02;      // K   [origin=predictive method=joback]  indicative only: Joback runs 40-60 K high here
 HvapTb      67847.0;      // J/mol [origin=predictive method=joback]
 
 vaporPressure
@@ -30,11 +30,13 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 1; } { group CH2; count 13; } { group CH=CH; count 1; } { group OH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 13; } { group CH=CH; count 1; } { group OH_p; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2; count 13; } { group dCH; count 2; } { group OH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "hexadec-9-en-1-ol" "9-hexadecen-1-ol, (e)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -408580.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     823.54;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=27240.0
 }

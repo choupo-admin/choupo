@@ -1,0 +1,80 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: methanedithioic acid, pentyloxy-  (C6H12OS2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        methanedithioicAcidPentyloxy;
+formula     C6H12OS2;
+reviewStatus interim;
+InChIKey    QWENMOXLTHDKDL-UHFFFAOYSA-N;
+MW          164.281;      // g/mol [origin=calculated method=formula-sum]
+Tb          484.64;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      47111.3;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.4685631  1901.0261  -58.6735);
+    Trange        (200.0  504.6);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1405.0401 -1.1910137 0.00040116296);
+    Trange        (200.0  484.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.1632851  0.00127745  0);
+    Trange        (200.0  484.6);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -11.407389;
+        B     1481.5574;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  484.6;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.6461186;
+        D     -0.00129032;
+        E     0;
+        Tmin  200.0;
+        Tmax  484.6;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.062781635;
+    B     0;
+    Tc    745.60;
+    n     1.27778;
+    Tmin  200.0;
+    Tmax  484.6;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (10.735235 0.69604526 -0.0003932263 7.7729297e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -187466.0;      // J/mol ideal gas [network, indicative only]
+    s_298     477.060;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 60417.0; }
+}

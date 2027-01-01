@@ -1,0 +1,26 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Deferasirox  (C21H15N3O4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        deferasirox;
+formula     C21H15N3O4;
+reviewStatus interim;
+InChIKey    BOFQWVMAQOTZIW-UHFFFAOYSA-N;
+MW          373.368;      // g/mol [origin=calculated method=formula-sum]
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (2137.6644 -2.8780356 0.001363796);
+    Trange        (200.0  550.0);
+}
+surfaceTension   // network, screening only
+{
+    A     0.2001539;
+    B     0;
+    Tc    1153.85;
+    n     4.24905;
+    Tmin  200.0;
+    Tmax  550.0;
+}

@@ -1,25 +1,73 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 3-methylbut-1-yne  (C5H8, CAS 598-23-2)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 3-Methyl-1-butyne  (C5H8)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        3Methylbut1Yne;
 formula     C5H8;
+reviewStatus interim;
 CAS         598-23-2;
 InChIKey    USCSRAJGJYMJFZ-UHFFFAOYSA-N;
 MW          68.119;      // g/mol [origin=calculated method=formula-sum]
-Tc          482.69;      // K   [origin=predictive method=joback]
+Tc          484.02;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          42.056;      // bar [origin=predictive method=joback]
-omega       0.1672;      // -   [origin=predictive method=lee-kesler]
-Tb          303.68;      // K   [origin=predictive method=joback]
-HvapTb      26194.0;      // J/mol [origin=predictive method=joback]
+omega       0.1672;      // -   [origin=derived method=lee-kesler]
+Tb          304.52;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      27591.5;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.0445271  1049.5676  -44.6484);
+    Trange        (200.0  324.5);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1162.416 -2.0363477 0.0013004485);
+    Trange        (200.0  304.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.4090759  0.00199955  0);
+    Trange        (200.0  304.5);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.152664;
+        B     837.98499;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  304.5;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.2440686;
+        D     -0.00315232;
+        E     0;
+        Tmin  200.0;
+        Tmax  304.5;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.12125183;
+    B     0;
+    Tc    484.02;
+    n     2.12523;
+    Tmin  200.0;
+    Tmax  304.5;
 }
 idealGasHeatCapacity
 {
@@ -27,14 +75,16 @@ idealGasHeatCapacity
     coefficients  (10.44 0.39084 -0.00024733 6.619e-08);
     Trange        (200 1000);
 }
-groups
-{
-    unifac ( { group CH3; count 2; } { group CH; count 1; } { group CH_C; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
-    joback ( { group CH3; count 2; } { group CH; count 1; } { group tCH; count 1; } { group tC; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
-}
-aliases     ( "3-methyl-1-butyne" "isopentyne" "1-butyne, 3-methyl-" "isopropylacetylene" "3-methyl,1-butyne" "1-butyne,3-methyl- (6ci,7ci,8ci,9ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   140090.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     310.74;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=211850.0
 }
+groups
+{
+    unifac ( { group CH3; count 2; } { group CH; count 1; } { group CH_C; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH; count 1; } { group CHtripleC; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group CH; count 1; } { group tCH; count 1; } { group tC; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "3-methyl-1-butyne" "isopentyne" "1-butyne, 3-methyl-" "isopropylacetylene" "3-methyl,1-butyne" "1-butyne,3-methyl- (6ci,7ci,8ci,9ci)" );

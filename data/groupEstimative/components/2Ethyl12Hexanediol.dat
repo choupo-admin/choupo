@@ -1,0 +1,70 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-Ethyl-1,2-hexanediol  (C8H18O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        2Ethyl12Hexanediol;
+formula     C8H18O2;
+reviewStatus interim;
+InChIKey    NACLMQVDUHEFQS-UHFFFAOYSA-N;
+MW          146.230;      // g/mol [origin=calculated method=formula-sum]
+Tc          647.46;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          31.456;      // bar [origin=predictive method=joback]
+omega       1.2708;      // -   [origin=derived method=lee-kesler]
+Tb          501.67;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      58193.5;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.8170744  1916.6679  -103.307);
+    Trange        (200.0  521.7);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1237.7243 -1.1802548 0.00043503873);
+    Trange        (200.0  501.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.2280628  0.00228848  0);
+    Trange        (200.0  501.7);
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.3849468;
+        D     -0.00129341;
+        E     0;
+        Tmin  200.0;
+        Tmax  501.7;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.056680833;
+    B     0;
+    Tc    771.80;
+    n     1.25847;
+    Tmin  200.0;
+    Tmax  501.7;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-13.479377 0.91538696 -0.0005264587 1.1449285e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -552869.5;      // J/mol ideal gas [network, indicative only]
+    s_298     532.190;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 88526.0; }
+}

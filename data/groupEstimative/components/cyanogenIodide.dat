@@ -1,0 +1,49 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: cyanogen iodide  (CIN)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        cyanogenIodide;
+formula     CIN;
+reviewStatus interim;
+InChIKey    WPBXOELOQKLBDF-UHFFFAOYSA-N;
+MW          152.922;      // g/mol [origin=calculated method=formula-sum]
+Tc          630.39;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          53.986;      // bar [origin=predictive method=joback]
+omega       0.2730;      // -   [origin=derived method=lee-kesler]
+Tb          400.45;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      35756.1;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.1892696  1502.7874  -41.2418);
+    Trange        (260.0  420.5);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -9.742029;
+        B     851.29883;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  260.0;
+        Tmax  400.5;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.5622872;
+        D     -0.00218114;
+        E     0;
+        Tmin  260.0;
+        Tmax  400.5;
+    }
+}

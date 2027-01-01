@@ -1,40 +1,85 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 2,6-dichloronaphthalene  (C10H6Cl2, CAS 2065-70-5)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 2,6-Dichloronaphthalene  (C10H6Cl2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        26Dichloronaphthalene;
 formula     C10H6Cl2;
+reviewStatus interim;
 CAS         2065-70-5;
 InChIKey    YCFUHBHONRJFHI-UHFFFAOYSA-N;
 MW          197.058;      // g/mol [origin=calculated method=formula-sum]
-Tc          809.14;      // K   [origin=predictive method=joback]
+Tc          811.82;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          34.359;      // bar [origin=predictive method=joback]
-omega       0.4612;      // -   [origin=predictive method=lee-kesler]
-Tb          558.88;      // K   [origin=predictive method=joback]
-HvapTb      51864.0;      // J/mol [origin=predictive method=joback]
+omega       0.4612;      // -   [origin=derived method=lee-kesler]
+Tb          560.73;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      52433.2;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.2733621  2090.8976  -70.7917);
+    Trange        (420.0  580.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.0546274  0.00122592  0);
+    Trange        (420.0  560.7);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.178493;
+        B     1661.4929;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  420.0;
+        Tmax  560.7;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -2.007513;
+        D     -0.00050155;
+        E     0;
+        Tmin  420.0;
+        Tmax  560.7;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.056193017;
+    B     0;
+    Tc    862.67;
+    n     0.959753;
+    Tmin  420.0;
+    Tmax  560.7;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-17.17 0.7658 -0.00059484 1.826e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-45.304936 0.93601653 -0.0008048963 2.7998465e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   87842.5;      // J/mol ideal gas [network, indicative only]
+    s_298     397.617;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 71692.0; }
 }
 groups
 {
     unifac ( { group ACH; count 6; } { group AC; count 2; } { group ACCl; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 6; } { group AC; count 2; } { group ACCl; count 2; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group dCH_ring; count 6; } { group dC_ring; count 4; } { group Cl; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2,6-bis(chloranyl)naphthalene" "naphthalene, 2,6-dichloro-" "naphthalene,2,6-dichloro-" "2,6-dichloronaphthalene;pcn 11;" "t609" );
-standardThermochemistry
-{
-    dHf_298   123450.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     384.71;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=209260.0
-}

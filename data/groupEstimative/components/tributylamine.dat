@@ -1,25 +1,79 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: tributylamine  (C12H27N, CAS 102-82-9)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: tributylamine  (C12H27N)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        tributylamine;
 formula     C12H27N;
+reviewStatus interim;
 CAS         102-82-9;
 InChIKey    IMFACGCPASFAPR-UHFFFAOYSA-N;
 MW          185.355;      // g/mol [origin=calculated method=formula-sum]
-Tc          646.48;      // K   [origin=predictive method=joback]
+Tc          638.92;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          17.773;      // bar [origin=predictive method=joback]
-omega       0.6469;      // -   [origin=predictive method=lee-kesler]
-Tb          486.60;      // K   [origin=predictive method=joback]
-HvapTb      44349.0;      // J/mol [origin=predictive method=joback]
+omega       0.6469;      // -   [origin=derived method=lee-kesler]
+Tb          480.91;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      43547.5;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network anchored to measurements
+    // sources: doi:10.1021/je900034d
+    coefficients  (3.9796908  1605.7029  -76.856);
+    Trange        (210.0  500.9);
+}
+liquidDensity
+{
+    model         polynomial;   // measured-fit
+    // sources: doi:10.1007/s10765-006-0095-5 doi:10.1007/s10765-009-0593-3 doi:10.1016/j.fluid.2014.10.043 doi:10.1016/j.jct.2005.12.007
+    //          doi:10.1016/j.jct.2011.10.027 doi:10.1016/j.jct.2012.07.012 doi:10.1016/j.tca.2004.08.013 doi:10.1016/j.tca.2009.02.005
+    //          doi:10.1021/acs.jced.8b01120 doi:10.1021/je030107c doi:10.1021/je030147g
+    coefficients  (1053.5217 -1.0574033 0.00040739096);
+    Trange        (210.0  480.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.5735248  0.00132269  0);
+    Trange        (210.0  480.9);
+}
+liquidViscosity
+{
+    chemsepEq101   // measured-fit
+    // sources: doi:10.1016/j.jct.2005.12.007 doi:10.1016/j.tca.2004.08.013 doi:10.1016/j.tca.2009.02.005 doi:10.1021/je030107c
+    //          doi:10.1021/je030147g
+    {
+        A     -12.221201;
+        B     1657.8643;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  210.0;
+        Tmax  480.9;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.5421468;
+        D     -0.00161731;
+        E     0;
+        Tmin  210.0;
+        Tmax  480.9;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.057339952;
+    B     0;
+    Tc    739.86;
+    n     1.60095;
+    Tmin  210.0;
+    Tmax  480.9;
 }
 idealGasHeatCapacity
 {
@@ -27,14 +81,16 @@ idealGasHeatCapacity
     coefficients  (-18.711 1.26776 -0.0007416 1.69e-07);
     Trange        (200 1000);
 }
-groups
-{
-    unifac ( { group CH3; count 3; } { group CH2; count 8; } { group CH2N; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
-    joback ( { group CH3; count 3; } { group CH2; count 9; } { group N; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
-}
-aliases     ( "n,n-dibutylbutan-1-amine" "1-butanamine, n,n-dibutyl-" "tri-n-butylamine" "n,n-dibutyl-1-butanamine" "tris-n-butylamine" "amine, tributyl-" "tributilamina [romanian]" "tributilamina" "tributyl-amine" "tris[n-butylamine]" "n,n,n-tributylamine" "6309-30-4 (hydrochloride)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -223480.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     639.51;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=160940.0
 }
+groups
+{
+    unifac ( { group CH3; count 3; } { group CH2; count 8; } { group CH2N; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 3; } { group CH2; count 8; } { group CH2N; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 3; } { group CH2; count 9; } { group N; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "n,n-dibutylbutan-1-amine" "1-butanamine, n,n-dibutyl-" "tri-n-butylamine" "n,n-dibutyl-1-butanamine" "tris-n-butylamine" "amine, tributyl-" "tributilamina [romanian]" "tributilamina" "tributyl-amine" "tris[n-butylamine]" "n,n,n-tributylamine" "6309-30-4 (hydrochloride)" );

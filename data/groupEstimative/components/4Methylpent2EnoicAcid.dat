@@ -1,40 +1,91 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 4-methylpent-2-enoic acid  (C6H10O2, CAS 10321-71-8)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 4-Methyl-2-pentenoic acid  (C6H10O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        4Methylpent2EnoicAcid;
 formula     C6H10O2;
+reviewStatus interim;
 CAS         10321-71-8;
 InChIKey    QAOXMQCWUWZZNC-UHFFFAOYSA-N;
 MW          114.144;      // g/mol [origin=calculated method=formula-sum]
-Tc          688.62;      // K   [origin=predictive method=joback]
+Tc          676.47;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          36.955;      // bar [origin=predictive method=joback]
-omega       0.6098;      // -   [origin=predictive method=lee-kesler]
-Tb          486.11;      // K   [origin=predictive method=joback]
-HvapTb      45684.0;      // J/mol [origin=predictive method=joback]
+omega       0.6098;      // -   [origin=derived method=lee-kesler]
+Tb          477.53;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      54310.0;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.9971668  2002.7422  -76.2955);
+    Trange        (310.0  497.5);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1312.9461 -1.2052327 0.0004215307);
+    Trange        (310.0  477.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.7416215  0.00225315  0);
+    Trange        (310.0  477.5);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.472172;
+        B     2019.6993;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  310.0;
+        Tmax  477.5;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.5260162;
+        D     -0.00141434;
+        E     0;
+        Tmin  310.0;
+        Tmax  477.5;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.049298478;
+    B     0;
+    Tc    734.66;
+    n     1.04512;
+    Tmin  310.0;
+    Tmax  477.5;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-13.83 0.65054 -0.0004622 1.351e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-9.5591939 0.6390448 -0.00040726668 1.0286601e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -402001.5;      // J/mol ideal gas [network, indicative only]
+    s_298     433.335;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 66391.0; }
 }
 groups
 {
     unifac ( { group CH3; count 2; } { group CH; count 1; } { group CH=CH; count 1; } { group COOH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH; count 1; } { group CH=CH; count 1; } { group COOH; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group CH; count 1; } { group dCH; count 2; } { group COOH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "4-methyl-2-pentenoic acid" "2-pentenoic acid,4-methyl-" "4,4-dimethyl-2-butenoicacid; 4-methyl-2-pentenoic acid; 4-methylpent-2-en-1-oic acid" );
-standardThermochemistry
-{
-    dHf_298   -405500.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     426.74;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-266490.0
-}

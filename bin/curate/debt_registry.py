@@ -902,7 +902,10 @@ SEALED_COPIES_ADOPTED = {}     # C413 slice 2: aceticAcid02_plant flipped to pin
 #  65 since lote 29 (2026-12-13): zabuyelite (Li2CO3, C696 S2b-1R) is a mineral
 #  record of the same form as the other solid-phase minerals (no MW at the root,
 #  loaded through the solid-phase door), and it carries no `check`.
-RECORDS_NOT_LOADABLE = 65
+#  56 since 2026-12-27: a record with `dHf_298` and no `s_298` now loads (the entropy is
+#  refused by name where it is asked), so nine organic-acid and amino-acid records left the
+#  count; the 56 that remain are the mineral records with no MW at the root (52) and four others.
+RECORDS_NOT_LOADABLE = 56
 
 RECORDS_NOT_LOADABLE_DEBT = {
     "why": "These catalogue records cannot be loaded as a component on their "

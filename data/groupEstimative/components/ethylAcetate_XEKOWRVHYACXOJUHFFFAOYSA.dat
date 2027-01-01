@@ -1,0 +1,105 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: ethyl acetate  (C4H8O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        ethylAcetate_XEKOWRVHYACXOJUHFFFAOYSA;
+formula     C4H8O2;
+reviewStatus interim;
+InChIKey    XEKOWRVHYACXOJ-UHFFFAOYSA-N;
+MW          88.106;      // g/mol [origin=calculated method=formula-sum]
+Tc          523.54;      // K   [origin=measured doi=10.1021/je049771z,10.1021/je5002494]
+Pc          38.645;      // bar [origin=measured doi=10.1021/je049771z,10.1021/je5002494]
+omega       0.3593;      // -   [origin=derived method=lee-kesler]
+Tb          350.23;      // K   [origin=measured doi=10.1016/j.fluid.2005.07.010,10.1016/j.fluid.2007.09.001,10.1021/je0202073,10.1021/je050420+,10.1021/je050514j,10.1021/je400622g]
+HvapTb      33429.0;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network anchored to measurements
+    // sources: doi:10.1007/s10765-013-1483-2 doi:10.1016/j.fluid.2004.10.023 doi:10.1016/j.fluid.2005.07.010 doi:10.1016/j.fluid.2007.01.042
+    //          doi:10.1016/j.fluid.2007.09.001 doi:10.1016/j.fluid.2016.06.022 doi:10.1016/j.jct.2013.02.022 doi:10.1016/j.jct.2015.07.024
+    //          doi:10.1016/j.jct.2019.03.036 doi:10.1021/acs.jced.5b00546 doi:10.1021/acs.jced.6b00221 doi:10.1021/acs.jced.7b00119
+    //          doi:10.1021/acs.jced.7b00599 doi:10.1021/acs.jced.7b00704 doi:10.1021/acs.jced.8b00063 doi:10.1021/acs.jced.8b00424
+    //          doi:10.1021/acs.jced.8b00908 doi:10.1021/acs.jced.8b01053 doi:10.1021/acs.jced.9b00668 doi:10.1021/je0202073
+    //          doi:10.1021/je0255628 doi:10.1021/je030218b doi:10.1021/je034259j doi:10.1021/je050420+
+    //          doi:10.1021/je050514j doi:10.1021/je100614r doi:10.1021/je100832h doi:10.1021/je2008445
+    //          doi:10.1021/je300886k doi:10.1021/je400036b doi:10.1021/je400622g doi:10.1021/je400885z
+    //          doi:10.1021/je700322p
+    coefficients  (4.1509384  1206.4743  -59.1068);
+    Trange        (200.0  370.2);
+}
+liquidDensity
+{
+    model         polynomial;   // measured-fit
+    // sources: doi:10.1007/s10765-005-5570-x doi:10.1007/s10765-013-1483-2 doi:10.1007/s10765-015-1927-y doi:10.1016/j.fluid.2004.12.004
+    //          doi:10.1016/j.fluid.2006.01.017 doi:10.1016/j.fluid.2008.03.002 doi:10.1016/j.fluid.2009.11.030 doi:10.1016/j.fluid.2012.07.032
+    //          doi:10.1016/j.fluid.2018.01.026 doi:10.1016/j.fluid.2018.02.003 doi:10.1016/j.jct.2003.09.005 doi:10.1016/j.jct.2003.11.008
+    //          doi:10.1016/j.jct.2005.03.020 doi:10.1016/j.jct.2005.07.020 doi:10.1016/j.jct.2006.03.014 doi:10.1016/j.jct.2007.02.008
+    //          doi:10.1016/j.jct.2007.05.004 doi:10.1016/j.jct.2010.12.027 doi:10.1016/j.jct.2012.02.033 doi:10.1016/j.jct.2012.03.011
+    //          doi:10.1016/j.jct.2013.02.022 doi:10.1016/j.jct.2014.01.012 doi:10.1016/j.jct.2014.09.009 doi:10.1016/j.jct.2015.02.004
+    //          doi:10.1016/j.tca.2004.08.001 doi:10.1016/j.tca.2004.08.013 doi:10.1016/j.tca.2008.11.007 doi:10.1016/j.tca.2013.05.015
+    //          doi:10.1021/acs.jced.5b00009 doi:10.1021/acs.jced.7b01107 doi:10.1021/acs.jced.8b01120 doi:10.1021/acs.jced.9b00668
+    //          doi:10.1021/je0202073 doi:10.1021/je030218b doi:10.1021/je0340248 doi:10.1021/je034203p
+    //          doi:10.1021/je034259j doi:10.1021/je0342825 doi:10.1021/je049609w doi:10.1021/je050001c
+    //          doi:10.1021/je050420+ doi:10.1021/je060025z doi:10.1021/je060052p doi:10.1021/je060138i
+    //          doi:10.1021/je060339m doi:10.1021/je060343y doi:10.1021/je100704j doi:10.1021/je100832h
+    //          doi:10.1021/je300789a doi:10.1021/je300886k doi:10.1021/je400036b doi:10.1021/je400622g
+    //          doi:10.1021/je800653d doi:10.1021/je8007217 doi:10.1021/je800842z doi:10.1021/je900525f
+    //          doi:10.1021/je9005618 doi:10.1021/je900906j
+    coefficients  (1128.3278 -0.37713448 -0.0013631058);
+    Trange        (200.0  350.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.7391456  0.00141694  0);
+    Trange        (200.0  350.2);
+}
+liquidViscosity
+{
+    chemsepEq101   // measured-fit
+    // sources: doi:10.1007/s10765-015-1927-y doi:10.1016/j.fluid.2005.07.010 doi:10.1016/j.jct.2006.03.014 doi:10.1016/j.jct.2007.05.004
+    //          doi:10.1016/j.jct.2010.12.027 doi:10.1016/j.tca.2004.08.001 doi:10.1016/j.tca.2004.08.013 doi:10.1016/j.tca.2008.11.007
+    //          doi:10.1021/je0340248 doi:10.1021/je034203p doi:10.1021/je0342825 doi:10.1021/je049609w
+    //          doi:10.1021/je050001c doi:10.1021/je050538q doi:10.1021/je800653d doi:10.1021/je800899w
+    //          doi:10.1021/je900525f
+    {
+        A     -11.363343;
+        B     1074.9201;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  350.2;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // measured-fit
+    // sources: doi:10.1016/j.jct.2019.06.014
+    {
+        A     0;
+        B     0;
+        C     -1.1534537;
+        D     -0.002631538;
+        E     -1.588e-07;
+        Tmin  200.0;
+        Tmax  350.2;
+    }
+}
+surfaceTension   // measured-fit
+{
+    // sources: doi:10.1021/acs.jced.5b00009 doi:10.1021/je049955d doi:10.1021/je900962v
+    A     0.079388046;
+    B     0;
+    Tc    523.54;
+    n     1.40754;
+    Tmin  200.0;
+    Tmax  350.2;
+}
+groups
+{
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 1; } { group CH3COO; count 1; } );   // modified UNIFAC (Dortmund) groups
+}

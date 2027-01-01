@@ -1,0 +1,70 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: N-1-Naphthalenylacetamide  (C12H11NO)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        n1Naphthalenylacetamide;
+formula     C12H11NO;
+reviewStatus interim;
+InChIKey    OKQIEBVRUGLWOR-UHFFFAOYSA-N;
+MW          185.226;      // g/mol [origin=calculated method=formula-sum]
+Tc          912.27;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          33.297;      // bar [origin=predictive method=joback]
+omega       0.7418;      // -   [origin=derived method=lee-kesler]
+Tb          662.71;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      66915.1;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.2465409  2259.849  -129.835);
+    Trange        (440.0  682.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.3653566  0.00131879  0);
+    Trange        (440.0  662.7);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -14.469505;
+        B     3526.5413;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  440.0;
+        Tmax  662.7;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.8716502;
+        D     6.461e-05;
+        E     0;
+        Tmin  440.0;
+        Tmax  662.7;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.055544291;
+    B     0;
+    Tc    1019.56;
+    n     0.931598;
+    Tmin  440.0;
+    Tmax  662.7;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-53.825241 1.0473393 -0.0007915429 2.4143891e-07);
+    Trange        (298.15  1000);
+}

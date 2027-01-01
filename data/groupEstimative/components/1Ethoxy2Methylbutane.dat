@@ -1,0 +1,83 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1-Ethoxy-2-methylbutane  (C7H16O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        1Ethoxy2Methylbutane;
+formula     C7H16O;
+reviewStatus interim;
+InChIKey    HMYXSLMGYNWZQR-UHFFFAOYSA-N;
+MW          116.204;      // g/mol [origin=calculated method=formula-sum]
+Tc          548.76;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          27.730;      // bar [origin=predictive method=joback]
+omega       0.3958;      // -   [origin=derived method=lee-kesler]
+Tb          380.89;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      34412.8;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (3.8620353  1200.2877  -69.6425);
+    Trange        (200.0  400.9);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1133.3771 -1.430444 0.00068544576);
+    Trange        (200.0  380.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.0524034  0.00151998  0);
+    Trange        (200.0  380.9);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.080175;
+        B     1034.8065;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  380.9;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.4062714;
+        D     -0.00235838;
+        E     0;
+        Tmin  200.0;
+        Tmax  380.9;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.075803093;
+    B     0;
+    Tc    585.99;
+    n     1.75567;
+    Tmin  200.0;
+    Tmax  380.9;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, expected within the project tolerance at 298.15 K; group-contribution shape
+    coefficients  (-21.374339 0.81316451 -0.00048804871 1.1631111e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -317495.0;      // J/mol ideal gas [network, expected within the project tolerance]
+    s_298     454.623;      // J/(mol K) absolute [network, expected within the project tolerance]
+    vaporisation { dH_298 39156.0; }
+}

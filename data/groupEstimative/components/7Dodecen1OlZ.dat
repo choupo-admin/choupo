@@ -1,40 +1,91 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 7-dodecen-1-ol, (z)-  (C12H24O, CAS 20056-92-2)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: (Z )-7-dodecen-1-ol  (C12H24O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        7Dodecen1OlZ;
 formula     C12H24O;
+reviewStatus interim;
 CAS         20056-92-2;
 InChIKey    WWDOVTHLTQFGOZ-WAYWQWQTSA-N;
 MW          184.323;      // g/mol [origin=calculated method=formula-sum]
-Tc          733.82;      // K   [origin=predictive method=joback]
+Tc          688.21;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          20.181;      // bar [origin=predictive method=joback]
-omega       1.0000;      // -   [origin=predictive method=lee-kesler]
-Tb          570.50;      // K   [origin=predictive method=joback]
-HvapTb      58943.0;      // J/mol [origin=predictive method=joback]
+omega       1.0000;      // -   [origin=derived method=lee-kesler]
+Tb          535.05;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      62767.6;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.6362242  1872.2111  -130.726);
+    Trange        (200.0  555.0);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1104.6659 -0.97664519 0.0003356468);
+    Trange        (200.0  535.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.458703  0.00200212  0);
+    Trange        (200.0  535.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -14.465851;
+        B     2956.1724;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  535.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.3792428;
+        D     -0.00144236;
+        E     0;
+        Tmin  200.0;
+        Tmax  535.0;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.053806426;
+    B     0;
+    Tc    823.15;
+    n     1.36438;
+    Tmin  200.0;
+    Tmax  535.0;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-16.911 1.19782 -0.0007432 1.888e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-44.633513 1.3249236 -0.00082174224 2.0446376e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -327177.0;      // J/mol ideal gas [network, expected within the project tolerance]
+    s_298     665.580;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 113668.1; }
 }
 groups
 {
     unifac ( { group CH3; count 1; } { group CH2; count 9; } { group CH=CH; count 1; } { group OH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 9; } { group CH=CH; count 1; } { group OH_p; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2; count 9; } { group dCH; count 2; } { group OH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "(z)-dodec-7-en-1-ol" "cis-7-dodecen-1-ol" "looplure inhibitor" "(z)-dodec-7-enol" "7z-dodecen-1-ol" "z-7-ddol" "(z)-7-ddol" );
-standardThermochemistry
-{
-    dHf_298   -326020.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     667.73;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-6440.0
-}

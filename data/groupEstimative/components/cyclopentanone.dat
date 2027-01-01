@@ -30,11 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH2; count 3; } { group CH2CO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2CO; count 1; } { group c-CH2; count 3; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2_ring; count 4; } { group CdO_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "adipic ketone" "ketocyclopentane" "ketopentamethylene" "adipinketon" "dumasin" "cyclopentanon" "cyclopentyloxy" "cyclopentan-1-one" "oxocyclopentane" );
-standardThermochemistry
-{
-    dHf_298   -203410.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     263.92;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-87110.0
-}

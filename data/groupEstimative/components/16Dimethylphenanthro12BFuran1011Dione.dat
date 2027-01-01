@@ -1,0 +1,32 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,6-dimethylphenanthro[1,2-b]furan-10,11-dione  (C18H12O3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        16Dimethylphenanthro12BFuran1011Dione;
+formula     C18H12O3;
+reviewStatus interim;
+InChIKey    AIGAZQPHXLWMOJ-UHFFFAOYSA-N;
+MW          276.291;      // g/mol [origin=calculated method=formula-sum]
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.7562028  0.00102283  0);
+    Trange        (500.0  550.0);
+}
+surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
+{
+    A     0.068953778;
+    B     0;
+    Tc    1153.85;
+    n     1.80786;
+    Tmin  500.0;
+    Tmax  550.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-81.842758 1.6361556 -0.001294651 4.1137559e-07);
+    Trange        (298.15  1000);
+}

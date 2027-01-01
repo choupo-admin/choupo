@@ -1,40 +1,78 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 3-amino-2-methylphenol  (C7H9NO, CAS 53222-92-7)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 6-Amino-2-hydroxytoluene  (C7H9NO)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        3Amino2Methylphenol;
 formula     C7H9NO;
+reviewStatus interim;
 CAS         53222-92-7;
 InChIKey    FLROJJGKUKLCAE-UHFFFAOYSA-N;
 MW          123.155;      // g/mol [origin=calculated method=formula-sum]
-Tc          786.41;      // K   [origin=predictive method=joback]
+Tc          789.65;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          53.435;      // bar [origin=predictive method=joback]
-omega       0.6577;      // -   [origin=predictive method=lee-kesler]
-Tb          544.57;      // K   [origin=predictive method=joback]
-HvapTb      57769.0;      // J/mol [origin=predictive method=joback]
+omega       0.6577;      // -   [origin=derived method=lee-kesler]
+Tb          546.82;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      61071.5;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.7998972  2154.3903  -97.441);
+    Trange        (410.0  566.8);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1570.0815 -1.5174803 0.00052921547);
+    Trange        (410.0  546.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.0963494  0.00157375  0);
+    Trange        (410.0  546.8);
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.5164446;
+        D     -0.00035477;
+        E     0;
+        Tmin  410.0;
+        Tmax  546.8;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.057851529;
+    B     0;
+    Tc    841.26;
+    n     0.576965;
+    Tmin  410.0;
+    Tmax  546.8;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-25.51 0.74692 -0.00062092 2.168e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-26.86186 0.7481927 -0.00052076688 1.4484675e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -125606.0;      // J/mol ideal gas [network, expected within the project tolerance]
+    s_298     368.634;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 76578.0; }
 }
 groups
 {
     unifac ( { group ACH; count 3; } { group ACCH3; count 1; } { group ACOH; count 1; } { group ACNH2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 3; } { group ACCH3; count 1; } { group ACOH; count 1; } { group ACNH2; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group dCH_ring; count 3; } { group dC_ring; count 3; } { group OH_phenol; count 1; } { group NH2; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "3-azanyl-2-methyl-phenol" "3-amino-o-cresol" "phenol, 3-amino-2-methyl-" "3-hydroxy-2-methylaniline" );
-standardThermochemistry
-{
-    dHf_298   -106270.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     394.14;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=22670.0
-}

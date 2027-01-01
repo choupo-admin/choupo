@@ -30,11 +30,13 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group ACH; count 7; } { group AC; count 3; } { group CH2NH2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 7; } { group AC; count 3; } { group CH2NH2; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2; count 1; } { group dCH_ring; count 7; } { group dC_ring; count 3; } { group NH2; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "naphthalen-2-ylmethanamine" "2-naphthalenemethanamine" "naphthalen-2-methylamine" "c-naphthalen-2-yl-methylamine" "2-naphthalenemethylamine(6ci,7ci,8ci);2-(aminomethyl)naphthalene;2-naphthylmethylamine;naphthalen-2-ylmethanamine;[(naphthalen-2-yl)methyl]amine;b-naphthalenemethylamine;b-naphthylmethylamine;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   179550.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     414.59;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=317620.0
 }

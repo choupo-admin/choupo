@@ -1,0 +1,57 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: hydrazine, 1-isopropyl-2-[N-methylpiperidyl-(4')]-  (C9H21N3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        hydrazine1Isopropyl2NMethylpiperidyl4;
+formula     C9H21N3;
+reviewStatus interim;
+InChIKey    OJFOMASDMLDWEX-UHFFFAOYSA-N;
+MW          171.288;      // g/mol [origin=calculated method=formula-sum]
+Tc          675.80;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          28.597;      // bar [origin=predictive method=joback]
+omega       0.6913;      // -   [origin=derived method=lee-kesler]
+Tb          492.91;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      45841.3;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.0585648  1666.641  -81.6793);
+    Trange        (200.0  512.9);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1206.5416 -1.1542533 0.00042766126);
+    Trange        (200.0  492.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.4213293  0.00161624  0);
+    Trange        (200.0  492.9);
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.6770052;
+        D     -0.00102654;
+        E     0;
+        Tmin  200.0;
+        Tmax  492.9;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.053328224;
+    B     0;
+    Tc    758.32;
+    n     1.17678;
+    Tmin  200.0;
+    Tmax  492.9;
+}

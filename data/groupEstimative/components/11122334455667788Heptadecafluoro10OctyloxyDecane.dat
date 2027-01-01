@@ -1,0 +1,64 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,1,1,2,2,3,3,4,4,5,5,6,6,7,7,8,8-heptadecafluoro-10-(octyloxy)decane  (C18H21F17O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        11122334455667788Heptadecafluoro10OctyloxyDecane;
+formula     C18H21F17O;
+reviewStatus interim;
+InChIKey    HKKYYGROONRNOR-UHFFFAOYSA-N;
+MW          576.331;      // g/mol [origin=calculated method=formula-sum]
+Tc          684.61;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          7.820;      // bar [origin=predictive method=joback]
+omega       0.7253;      // -   [origin=derived method=lee-kesler]
+Tb          558.14;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      56608.9;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.1989887  1852.5187  -116.36);
+    Trange        (310.0  578.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  6.4049457  0.00084026  0);
+    Trange        (310.0  558.1);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.078514;
+        B     2030.274;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  310.0;
+        Tmax  558.1;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -2.3085036;
+        D     -0.00015617;
+        E     0;
+        Tmin  310.0;
+        Tmax  558.1;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.031429296;
+    B     0;
+    Tc    858.68;
+    n     0.788248;
+    Tmin  310.0;
+    Tmax  558.1;
+}

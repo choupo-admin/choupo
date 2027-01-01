@@ -1,0 +1,26 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,4-bis(isopropylamino)anthraquinone  (C20H22N2O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        14BisIsopropylaminoAnthraquinone;
+formula     C20H22N2O2;
+reviewStatus interim;
+InChIKey    BLFZMXOCPASACY-UHFFFAOYSA-N;
+MW          322.408;      // g/mol [origin=calculated method=formula-sum]
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  6.2475395  0.00036285  0);
+    Trange        (430.0  550.0);
+}
+surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
+{
+    A     0.07184882;
+    B     0;
+    Tc    1153.85;
+    n     2.25983;
+    Tmin  430.0;
+    Tmax  550.0;
+}

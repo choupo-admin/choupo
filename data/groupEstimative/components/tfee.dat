@@ -30,11 +30,13 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 1; } { group CH2; count 1; } { group CH2O; count 1; } { group CF3; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 1; } { group CH2O; count 1; } { group CF3; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2; count 2; } { group C; count 1; } { group F; count 3; } { group O; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-ethoxy-1,1,1-tris(fluoranyl)ethane" "2-ethoxy-1,1,1-trifluoroethane" "2,2,2-trifluoroethyl ethyl ether" "ether, ethyl 2,2,2-trifluoroethyl" "ethane, 2-ethoxy-1,1,1-trifluoro-" "ethane,2-ethoxy-1,1,1-trifluoro-" "ether,ethyl 2,2,2-trifluoroethyl (6ci,7ci,8ci); 383mebg" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -855190.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     379.31;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-703790.0
 }

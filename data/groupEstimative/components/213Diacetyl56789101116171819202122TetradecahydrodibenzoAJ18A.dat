@@ -11,16 +11,8 @@ formula     C24H28O8;
 CAS         68817-65-2;
 InChIKey    HPAWAIFDXKBZGU-UHFFFAOYSA-N;
 MW          444.48;      // g/mol [origin=calculated method=formula-sum]
-Tc          1426.78;      // K   [origin=predictive method=joback]
-Pc          17.217;      // bar [origin=predictive method=joback]
-omega       1.2795;      // -   [origin=predictive method=lee-kesler]
-Tb          1149.82;      // K   [origin=predictive method=joback]
-HvapTb      118884.0;      // J/mol [origin=predictive method=joback]
+// Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
 
-vaporPressure
-{
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
-}
 idealGasHeatCapacity
 {
     model         polynomial;   // J/(mol K), T in K [est: joback_gc]
@@ -35,6 +27,7 @@ groups
 aliases     ( "1,1'-(6,7,9,10,17,18,20,21-octahydrodibenzo[b,k][1,4,7,10,13,16]hexaoxacyclooctadecine-2,13-diyl)diethanone" "1-(13-acetyl-6,7,9,10,17,18,20,21-octahydro-5,8,11,16,19,22-hexaoxa-dibenzo[a,j]cyclooctadecen-2-y l)-ethanone" "1-{24-acetyl-2,5,8,15,18,21-hexaoxatricyclo[20.4.0.0^{9,14}]hexacosa-1(22),9,11,13,23,25-hexaen-11-yl}ethan-1-one" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1103290.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     770.1;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-501700.0
 }

@@ -1,25 +1,80 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 2-amino-1-phenylethanol  (C8H11NO, CAS 7568-93-6)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: benzene, (2-amino-1-hydroxy)ethyl-  (C8H11NO)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        2Amino1Phenylethanol;
 formula     C8H11NO;
+reviewStatus interim;
 CAS         7568-93-6;
 InChIKey    ULSIYEODSMZIPX-UHFFFAOYSA-N;
 MW          137.182;      // g/mol [origin=calculated method=formula-sum]
-Tc          785.03;      // K   [origin=predictive method=joback]
+Tc          733.40;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          44.563;      // bar [origin=predictive method=joback]
-omega       0.9339;      // -   [origin=predictive method=lee-kesler]
-Tb          573.59;      // K   [origin=predictive method=joback]
-HvapTb      62610.0;      // J/mol [origin=predictive method=joback]
+omega       0.9339;      // -   [origin=derived method=lee-kesler]
+Tb          535.87;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      60486.6;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.7957588  2085.4024  -100.509);
+    Trange        (340.0  555.9);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1493.4002 -1.4940944 0.0005459403);
+    Trange        (340.0  535.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.1665382  0.00171525  0);
+    Trange        (340.0  535.9);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -17.33135;
+        B     4199.4487;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  340.0;
+        Tmax  535.9;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.6097148;
+        D     -0.00031976;
+        E     0;
+        Tmin  340.0;
+        Tmax  535.9;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.06067883;
+    B     0;
+    Tc    824.42;
+    n     0.843103;
+    Tmin  340.0;
+    Tmax  535.9;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -126795.5;      // J/mol ideal gas [network, indicative only]
+    s_298     431.432;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 78867.0; }
 }
 idealGasHeatCapacity
 {
@@ -30,11 +85,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group ACH; count 5; } { group ACCH; count 1; } { group OH; count 1; } { group CH2NH2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 5; } { group ACCH; count 1; } { group CH2NH2; count 1; } { group OH_s; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2; count 1; } { group CH; count 1; } { group dCH_ring; count 5; } { group dC_ring; count 1; } { group OH; count 1; } { group NH2; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-azanyl-1-phenyl-ethanol" "phenylethanolamine" "2-hydroxy-2-phenylethylamine" "bisnorephedrine" "beta-hydroxyphenethylamine" "beta-phenethanolamine" "phenethanolamine" "alpha-(aminomethyl)benzyl alcohol" "2-phenyl-2-hydroxyethylamine" "phenylethanolamin" "2-amino-1-phenyl-1-ethanol" "beta-hydroxy-beta-phenylethylamine" );
-standardThermochemistry
-{
-    dHf_298   -95640.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     454.16;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=56080.0
-}

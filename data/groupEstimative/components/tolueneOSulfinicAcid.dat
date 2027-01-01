@@ -1,0 +1,26 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Toluene-o-sulfinic acid  (C7H8O2S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        tolueneOSulfinicAcid;
+formula     C7H8O2S;
+reviewStatus interim;
+InChIKey    VLUWLNIMIAFOSY-UHFFFAOYSA-N;
+MW          156.199;      // g/mol [origin=calculated method=formula-sum]
+Tb          549.39;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      61587.3;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.8344302  2187.6897  -96.3331);
+    Trange        (360.0  569.4);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1694.4029 -1.4764579 0.00048067628);
+    Trange        (360.0  549.4);
+}

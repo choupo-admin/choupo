@@ -1,0 +1,67 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: n-ethyl perfluorooctane sulfonamide  (C10H6F17NO2S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        nEthylPerfluorooctaneSulfonamide;
+formula     C10H6F17NO2S;
+reviewStatus interim;
+InChIKey    CCEKAJIANROZEO-UHFFFAOYSA-N;
+MW          527.189;      // g/mol [origin=calculated method=formula-sum]
+Tb          504.89;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      52523.9;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.1667354  1608.7403  -118.268);
+    Trange        (380.0  524.9);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (2045.7163 -1.2370886 0.00030193732);
+    Trange        (380.0  504.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  6.0252714  0.00130257  0);
+    Trange        (380.0  504.9);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.40511;
+        B     2641.2588;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  380.0;
+        Tmax  504.9;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -2.2865398;
+        D     -0.00057346;
+        E     0;
+        Tmin  380.0;
+        Tmax  504.9;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.033615191;
+    B     0;
+    Tc    776.75;
+    n     0.875328;
+    Tmin  380.0;
+    Tmax  504.9;
+}

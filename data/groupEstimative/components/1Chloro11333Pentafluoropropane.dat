@@ -1,31 +1,85 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 1-chloro-1,1,3,3,3-pentafluoropropane  (C3H2ClF5, CAS 460-92-4)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 1-Chloro-1,1,3,3,3-pentafluoropropane  (C3H2ClF5)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        1Chloro11333Pentafluoropropane;
 formula     C3H2ClF5;
+reviewStatus interim;
 CAS         460-92-4;
 InChIKey    LLJWABOOFANACB-UHFFFAOYSA-N;
 MW          168.489;      // g/mol [origin=calculated method=formula-sum]
-Tc          441.66;      // K   [origin=predictive method=joback]
+Tc          454.79;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          33.412;      // bar [origin=predictive method=joback]
-omega       0.3086;      // -   [origin=predictive method=lee-kesler]
-Tb          295.56;      // K   [origin=predictive method=joback]
-HvapTb      19980.0;      // J/mol [origin=predictive method=joback]
+omega       0.3086;      // -   [origin=derived method=lee-kesler]
+Tb          304.34;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      27743.6;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.1316991  1088.0852  -40.6255);
+    Trange        (200.0  324.3);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (2881.9936 -6.1221546 0.0045250198);
+    Trange        (200.0  304.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.6490038  0.00195917  0);
+    Trange        (200.0  304.3);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.128439;
+        B     1026.6637;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  304.3;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.6367746;
+        D     -0.00336027;
+        E     0;
+        Tmin  200.0;
+        Tmax  304.3;
+    }
+}
+surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
+{
+    A     0.28556803;
+    B     0;
+    Tc    468.22;
+    n     3.08381;
+    Tmin  200.0;
+    Tmax  304.3;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-5.439 0.6062 -0.0005854 2.053e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-1.5227034 0.61437329 -0.00061837273 2.3614082e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -1119040.0;      // J/mol ideal-gas [origin=predictive method=joback]
+    s_298     387.03;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-1005920.0
 }
 groups
 {
@@ -33,8 +87,3 @@ groups
     joback ( { group CH2; count 1; } { group C; count 2; } { group F; count 5; } { group Cl; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1-chloranyl-1,1,3,3,3-pentakis(fluoranyl)propane" "propane, 1-chloro-1,1,3,3,3-pentafluoro-" "propane,1-chloro-1,1,3,3,3-pentafluoro-" );
-standardThermochemistry
-{
-    dHf_298   -1119040.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     387.03;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-1005920.0
-}

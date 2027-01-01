@@ -1,0 +1,57 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1-Naphthyl 2-hydroxybenzo-ate  (C17H12O3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        1Naphthyl2HydroxybenzoAte;
+formula     C17H12O3;
+reviewStatus interim;
+InChIKey    CVRCFLFEGNKMEC-UHFFFAOYSA-N;
+MW          264.280;      // g/mol [origin=calculated method=formula-sum]
+Tc          890.49;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          30.727;      // bar [origin=predictive method=joback]
+omega       0.9985;      // -   [origin=derived method=lee-kesler]
+Tb          672.28;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      65598.4;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.1918289  2311.4348  -120.115);
+    Trange        (360.0  692.3);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1530.1288 -1.1000686 0.00029951847);
+    Trange        (360.0  672.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.6809339  0.0011387  0);
+    Trange        (360.0  672.3);
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -2.1225888;
+        D     0.00053899;
+        E     0;
+        Tmin  360.0;
+        Tmax  672.3;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.059172409;
+    B     0;
+    Tc    1034.28;
+    n     1.0746;
+    Tmin  360.0;
+    Tmax  672.3;
+}

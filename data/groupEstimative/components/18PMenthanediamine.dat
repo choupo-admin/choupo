@@ -1,0 +1,64 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,8-p-menthanediamine  (C10H22N2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        18PMenthanediamine;
+formula     C10H22N2;
+reviewStatus interim;
+InChIKey    KOGSPLLRMRSADR-UHFFFAOYSA-N;
+MW          170.300;      // g/mol [origin=calculated method=formula-sum]
+Tc          731.44;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          29.926;      // bar [origin=predictive method=joback]
+omega       0.5383;      // -   [origin=derived method=lee-kesler]
+Tb          518.51;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      50270.5;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.3200817  1905.8347  -76.7685);
+    Trange        (370.0  538.5);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1165.9024 -0.94396706 0.00029154904);
+    Trange        (370.0  518.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.4773821  0.00155551  0);
+    Trange        (370.0  518.5);
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.8064136;
+        D     -0.00056727;
+        E     0;
+        Tmin  370.0;
+        Tmax  518.5;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.040171738;
+    B     0;
+    Tc    797.71;
+    n     0.624599;
+    Tmin  370.0;
+    Tmax  518.5;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -184703.5;      // J/mol ideal gas [network, indicative only]
+    s_298     539.427;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 69963.0; }
+}

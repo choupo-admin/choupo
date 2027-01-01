@@ -1,40 +1,91 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 2-ketobutyric acid  (C4H6O3, CAS 600-18-0)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: butanoic acid, 2-oxo-  (C4H6O3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        2KetobutyricAcid;
 formula     C4H6O3;
+reviewStatus interim;
 CAS         600-18-0;
 InChIKey    TYEYBOSBBBHJIV-UHFFFAOYSA-N;
 MW          102.089;      // g/mol [origin=calculated method=formula-sum]
-Tc          694.45;      // K   [origin=predictive method=joback]
+Tc          641.16;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          47.562;      // bar [origin=predictive method=joback]
-omega       0.7268;      // -   [origin=predictive method=lee-kesler]
-Tb          490.50;      // K   [origin=predictive method=joback]
-HvapTb      48408.0;      // J/mol [origin=predictive method=joback]
+omega       0.7268;      // -   [origin=derived method=lee-kesler]
+Tb          452.86;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      49840.0;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.8743575  1867.3458  -69.3193);
+    Trange        (310.0  472.9);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1499.2934 -1.3483577 0.00046705468);
+    Trange        (310.0  452.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.5964001  0.00208588  0);
+    Trange        (310.0  452.9);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -11.033331;
+        B     1472.1804;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  310.0;
+        Tmax  452.9;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.4786814;
+        D     -0.00126898;
+        E     0;
+        Tmin  310.0;
+        Tmax  452.9;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.049805185;
+    B     0;
+    Tc    696.72;
+    n     0.806673;
+    Tmin  310.0;
+    Tmax  452.9;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (11.211 0.40662 -0.0002477 5.536e-08);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (13.560427 0.39727747 -0.00023539861 4.9641662e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -560222.0;      // J/mol ideal gas [network, indicative only]
+    s_298     401.340;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 56804.0; }
 }
 groups
 {
     unifac ( { group CH3; count 1; } { group CH2CO; count 1; } { group COOH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2CO; count 1; } { group COOH; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2; count 1; } { group CdO; count 1; } { group COOH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-oxidanylidenebutanoic acid" "2-oxobutanoic acid" "2-oxobutyric acid" "alpha-ketobutyric acid" "butanoic acid, 2-oxo-" "2-oxobutyrate" "2-oxobutanoate" "ketobutyrate" "butyric acid, 2-oxo-" "alpha-oxo-n-butyric acid" "propionylformic acid" "2-ketobutanoic acid" );
-standardThermochemistry
-{
-    dHf_298   -588740.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     391.64;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-490030.0
-}

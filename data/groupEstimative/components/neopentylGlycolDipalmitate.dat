@@ -1,0 +1,65 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Neopentyl glycol dipalmitate  (C37H72O4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        neopentylGlycolDipalmitate;
+formula     C37H72O4;
+reviewStatus interim;
+InChIKey    BSIULMGZQDOOBK-UHFFFAOYSA-N;
+MW          580.979;      // g/mol [origin=calculated method=formula-sum]
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1123.0244 -0.8742903 0.00026333825);
+    Trange        (310.0  550.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  6.8000881  0.00098686  0);
+    Trange        (310.0  550.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.831005;
+        B     2775.7065;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  310.0;
+        Tmax  550.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.6311836;
+        D     -0.00070082;
+        E     0;
+        Tmin  310.0;
+        Tmax  550.0;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.077390121;
+    B     0;
+    Tc    1153.85;
+    n     3.00309;
+    Tmin  310.0;
+    Tmax  550.0;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -1441571.5;      // J/mol ideal gas [network, indicative only]
+    s_298     1671.003;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 176461.0; }
+}

@@ -30,11 +30,13 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH2; count 1; } { group ACH; count 3; } { group ACCH2; count 1; } { group OH; count 1; } { group ACCl; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 1; } { group ACH; count 3; } { group ACCH2; count 1; } { group OH_p; count 1; } { group ACCl; count 2; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2; count 2; } { group dCH_ring; count 3; } { group dC_ring; count 3; } { group Cl; count 2; } { group OH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "3,4-dichlorophenethyl alcohol" "3,4-dichlorophenethylalcohol" "benzeneethanol, 3,4-dichloro-" "2-(3,4-dichlorophenyl)-ethanol" "2-(3,4-dichlorophenyl)ethan-1-ol" "benzeneethanol,3,4-dichloro-" "3,4-dichlorobenzeneethanol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -178570.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     466.59;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-51050.0
 }

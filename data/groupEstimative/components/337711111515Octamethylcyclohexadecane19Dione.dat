@@ -1,0 +1,45 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3,3,7,7,11,11,15,15-octamethylcyclohexadecane-1,9-dione  (C24H44O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        337711111515Octamethylcyclohexadecane19Dione;
+formula     C24H44O2;
+reviewStatus interim;
+InChIKey    IBKYGOFURXEQRF-UHFFFAOYSA-N;
+MW          364.614;      // g/mol [origin=calculated method=formula-sum]
+Tc          884.68;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          11.760;      // bar [origin=predictive method=joback]
+omega       0.6339;      // -   [origin=derived method=lee-kesler]
+Tb          688.59;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      60868.4;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.8444937  2197.6883  -116.094);
+    Trange        (430.0  708.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  6.299294  0.0007935  0);
+    Trange        (430.0  688.6);
+}
+surfaceTension   // network, screening only
+{
+    A     0.040411422;
+    B     0;
+    Tc    1059.37;
+    n     1.30656;
+    Tmin  430.0;
+    Tmax  688.6;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -721503.0;      // J/mol ideal gas [network, indicative only]
+    s_298     1022.647;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 118264.0; }
+}

@@ -1,0 +1,11 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Coproporphyrin I  (C36H38N4O8)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        coproporphyrinI;
+formula     C36H38N4O8;
+reviewStatus interim;
+InChIKey    VCCUOZSDXVZCSK-UHFFFAOYSA-N;
+MW          654.720;      // g/mol [origin=calculated method=formula-sum]

@@ -1,25 +1,73 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: alpha-tetralone  (C10H10O, CAS 529-34-0)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 1-tetralone  (C10H10O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        alphaTetralone;
 formula     C10H10O;
+reviewStatus interim;
 CAS         529-34-0;
 InChIKey    XHLHPRDBBAGVEG-UHFFFAOYSA-N;
 MW          146.189;      // g/mol [origin=calculated method=formula-sum]
-Tc          793.22;      // K   [origin=predictive method=joback]
+Tc          781.47;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          37.226;      // bar [origin=predictive method=joback]
-omega       0.4548;      // -   [origin=predictive method=lee-kesler]
-Tb          543.56;      // K   [origin=predictive method=joback]
-HvapTb      45433.0;      // J/mol [origin=predictive method=joback]
+omega       0.4548;      // -   [origin=derived method=lee-kesler]
+Tb          535.51;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      53666.0;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.5360685  2099.6372  -72.0466);
+    Trange        (280.0  555.5);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1363.6311 -0.99547207 0.00028756387);
+    Trange        (280.0  535.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.9857074  0.00155738  0);
+    Trange        (280.0  535.5);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -11.847258;
+        B     1955.8535;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  280.0;
+        Tmax  535.5;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.8126814;
+        D     -0.00048918;
+        E     0;
+        Tmin  280.0;
+        Tmax  535.5;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.059153772;
+    B     0;
+    Tc    823.86;
+    n     0.895935;
+    Tmin  280.0;
+    Tmax  535.5;
 }
 idealGasHeatCapacity
 {
@@ -27,14 +75,16 @@ idealGasHeatCapacity
     coefficients  (-50.68 0.8149 -0.00046956 9.3e-08);
     Trange        (200 1000);
 }
-groups
-{
-    unifac ( { group CH2; count 1; } { group ACH; count 4; } { group AC; count 1; } { group ACCH2; count 1; } { group CH2CO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
-    joback ( { group CH2_ring; count 3; } { group dCH_ring; count 4; } { group dC_ring; count 2; } { group CdO_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
-}
-aliases     ( "3,4-dihydro-2h-naphthalen-1-one" "1-tetralone" "1(2h)-naphthalenone, 3,4-dihydro-" "3,4-dihydro-1(2h)-naphthalenone" "3,4-dihydronaphthalen-1(2h)-one" ".alpha.-tetralone" "1-oxotetralin" "1,2,3,4-tetrahydronaphthalen-1-one" "1,2,3,4-tetrahydro-1-naphthalenone" "2,3,4-trihydronaphthalen-1-one" "tetralone" "a-tetralone" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -75390.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     326.17;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=69870.0
 }
+groups
+{
+    unifac ( { group CH2; count 1; } { group ACH; count 4; } { group AC; count 1; } { group ACCH2; count 1; } { group CH2CO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 4; } { group AC; count 2; } { group CH2CO; count 1; } { group c-CH2; count 2; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2_ring; count 3; } { group dCH_ring; count 4; } { group dC_ring; count 2; } { group CdO_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "3,4-dihydro-2h-naphthalen-1-one" "1-tetralone" "1(2h)-naphthalenone, 3,4-dihydro-" "3,4-dihydro-1(2h)-naphthalenone" "3,4-dihydronaphthalen-1(2h)-one" ".alpha.-tetralone" "1-oxotetralin" "1,2,3,4-tetrahydronaphthalen-1-one" "1,2,3,4-tetrahydro-1-naphthalenone" "2,3,4-trihydronaphthalen-1-one" "tetralone" "a-tetralone" );

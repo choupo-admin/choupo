@@ -1,40 +1,91 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: sec-octyl iodide  (C8H17I, CAS 557-36-8)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 2-Iodooctane, (±)-  (C8H17I)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        secOctylIodide;
 formula     C8H17I;
+reviewStatus interim;
 CAS         557-36-8;
 InChIKey    XFLOGTUFKZCFTK-UHFFFAOYSA-N;
-MW          240.124;      // g/mol [origin=calculated method=formula-sum]
-Tc          675.67;      // K   [origin=predictive method=joback]
+MW          240.128;      // g/mol [origin=calculated method=formula-sum]
+Tc          697.73;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          25.000;      // bar [origin=predictive method=joback]
-omega       0.4169;      // -   [origin=predictive method=lee-kesler]
-Tb          475.34;      // K   [origin=predictive method=joback]
-HvapTb      42387.0;      // J/mol [origin=predictive method=joback]
+omega       0.4169;      // -   [origin=derived method=lee-kesler]
+Tb          490.86;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      47229.4;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.3509023  1844.0152  -66.4758);
+    Trange        (200.0  510.9);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1599.4094 -1.3154071 0.00043152971);
+    Trange        (200.0  490.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.3384762  0.00114528  0);
+    Trange        (200.0  490.9);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -11.523027;
+        B     1567.2537;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  490.9;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.9693962;
+        D     -0.00118104;
+        E     0;
+        Tmin  200.0;
+        Tmax  490.9;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.059964688;
+    B     0;
+    Tc    755.16;
+    n     1.37134;
+    Tmin  200.0;
+    Tmax  490.9;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (5.625 0.80874 -0.000496 1.234e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, expected within the project tolerance at 298.15 K; group-contribution shape
+    coefficients  (-27.993588 0.94428971 -0.00061074536 1.6321777e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -131163.0;      // J/mol ideal gas [network, expected within the project tolerance]
+    s_298     529.720;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 57167.0; }
 }
 groups
 {
     unifac ( { group CH3; count 2; } { group CH2; count 5; } { group CH; count 1; } { group I; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 5; } { group CH; count 1; } { group I; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group CH2; count 5; } { group CH; count 1; } { group I; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-iodanyloctane" "octane, 2-iodo-" "2-iodooctane" "2-octyl iodide" "2-iodo-octane" "octane, 2-iodo-, (.+/-.)-" );
-standardThermochemistry
-{
-    dHf_298   -136860.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     513.71;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=72160.0
-}

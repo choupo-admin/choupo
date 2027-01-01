@@ -30,11 +30,13 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group ACH; count 3; } { group AC; count 1; } { group ACCH3; count 2; } { group CH3O; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 3; } { group AC; count 1; } { group ACCH3; count 2; } { group CH3O; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 3; } { group dCH_ring; count 3; } { group dC_ring; count 3; } { group O; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1-methoxy-2,3-dimethyl-benzene" "3-methoxy-o-xylene" "1-methoxy-2,3-dimethylbenzene" "benzene, 1-methoxy-2,3-dimethyl-" "2,3-dimethyl-anisole" "blmbnevgyrxfna-uhfffaoysa-" "am892" "1-methoxy-2,3-dimethylbenzene;1,2-dimethyl-6-methoxybenzene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -147720.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     399.08;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=13050.0
 }

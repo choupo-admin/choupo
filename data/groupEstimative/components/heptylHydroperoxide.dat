@@ -1,0 +1,41 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: heptyl hydroperoxide  (C7H16O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        heptylHydroperoxide;
+formula     C7H16O2;
+reviewStatus interim;
+InChIKey    XIOGAMSXYSPUSI-UHFFFAOYSA-N;
+MW          132.203;      // g/mol [origin=calculated method=formula-sum]
+Tc          608.68;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          30.356;      // bar [origin=predictive method=joback]
+omega       0.9017;      // -   [origin=derived method=lee-kesler]
+Tb          454.72;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      50710.1;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.5422594  1606.5546  -100.585);
+    Trange        (240.0  474.7);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1192.7461 -1.1393849 0.00042177036);
+    Trange        (240.0  454.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.0248811  0.00221556  0);
+    Trange        (240.0  454.7);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-8.8907086 0.77390024 -0.00044177019 9.4659506e-08);
+    Trange        (298.15  1000);
+}

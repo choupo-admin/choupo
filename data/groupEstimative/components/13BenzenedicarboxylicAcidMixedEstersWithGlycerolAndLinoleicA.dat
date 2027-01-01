@@ -11,16 +11,8 @@ formula     C29H46O9;
 CAS         68953-86-6;
 InChIKey    KQOIZNZJQKRIRA-JFHYDWJLSA-N;
 MW          538.678;      // g/mol [origin=calculated method=formula-sum]
-Tc          2421.40;      // K   [origin=predictive method=joback]
-Pc          9.723;      // bar [origin=predictive method=joback]
-omega       -0.1446;      // -   [origin=predictive method=lee-kesler]
-Tb          1618.53;      // K   [origin=predictive method=joback]
-HvapTb      184731.0;      // J/mol [origin=predictive method=joback]
+// Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
 
-vaporPressure
-{
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
-}
 idealGasHeatCapacity
 {
     model         polynomial;   // J/(mol K), T in K [est: joback_gc]
@@ -35,6 +27,7 @@ groups
 aliases     ( "benzene-1,3-dicarboxylic acid;(9z,12z)-octadeca-9,12-dienoic acid;propane-1,2,3-triol" "benzene-1,3-dicarboxylic acid; (9z,12z)-octadeca-9,12-dienoic acid; propane-1,2,3-triol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1918410.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1677.72;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-1197630.0
 }

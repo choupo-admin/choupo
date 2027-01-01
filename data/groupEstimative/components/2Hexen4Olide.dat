@@ -30,11 +30,13 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 1; } { group CH2; count 1; } { group CH; count 1; } { group CH=CH; count 1; } { group COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 1; } { group CH=CH; count 1; } { group COO; count 1; } { group c-CH; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2; count 1; } { group CH_ring; count 1; } { group dCH_ring; count 2; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-ethyl-2h-furan-5-one" "5-ethyl-2(5h)-furanone" "2(5h)-furanone, 5-ethyl-" "2-hexen-1,4-lactone" "5-ethylfuran-2(5h)-one" "4-hydroxyhex-2-enoic acid lactone" "2(5h )-furanone, 5-ethyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -353870.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     313.36;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-220020.0
 }

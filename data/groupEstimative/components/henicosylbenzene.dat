@@ -1,0 +1,74 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Henicosylbenzene  (C27H48)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        henicosylbenzene;
+formula     C27H48;
+reviewStatus interim;
+InChIKey    OWXCBZFAHWMZCQ-UHFFFAOYSA-N;
+MW          372.681;      // g/mol [origin=calculated method=formula-sum]
+Tc          904.06;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          8.262;      // bar [origin=predictive method=joback]
+omega       0.7787;      // -   [origin=derived method=lee-kesler]
+Tb          737.33;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      68285.8;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.7705546  2160.4102  -163.491);
+    Trange        (200.0  757.3);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1114.6789 -0.96106717 0.00030710178);
+    Trange        (200.0  737.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  6.3235737  0.00109144  0);
+    Trange        (200.0  737.3);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -12.795103;
+        B     2583.0735;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  737.3;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.6043576;
+        D     -0.00090527;
+        E     0;
+        Tmin  200.0;
+        Tmax  737.3;
+    }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, expected within the project tolerance at 298.15 K; group-contribution shape
+    coefficients  (-124.03125 2.8065522 -0.0018120618 4.7661817e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -365502.5;      // J/mol ideal gas [network, expected within the project tolerance]
+    s_298     1102.183;      // J/(mol K) absolute [network, expected within the project tolerance]
+    vaporisation { dH_298 133121.0; }
+}

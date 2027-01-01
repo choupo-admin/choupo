@@ -1,0 +1,51 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,3,7,8-tetrachlorodibenzofuran  (C12H4Cl4O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        2378Tetrachlorodibenzofuran;
+formula     C12H4Cl4O;
+reviewStatus interim;
+InChIKey    KSMVNVHUTQZITP-UHFFFAOYSA-N;
+MW          305.963;      // g/mol [origin=calculated method=formula-sum]
+Tc          905.39;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          29.473;      // bar [origin=predictive method=joback]
+omega       0.7747;      // -   [origin=derived method=lee-kesler]
+Tb          666.76;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      58555.9;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.931535  2240.1713  -96.1366);
+    Trange        (510.0  686.8);
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -2.181319;
+        D     -0.0001281;
+        E     0;
+        Tmin  510.0;
+        Tmax  666.8;
+    }
+}
+surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
+{
+    A     0.054044396;
+    B     0;
+    Tc    1025.79;
+    n     1.27917;
+    Tmin  510.0;
+    Tmax  666.8;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-20.197052 1.2129945 -0.0010943749 3.8736227e-07);
+    Trange        (298.15  1000);
+}

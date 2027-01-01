@@ -1,0 +1,76 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: carbonyl cyanide  (C3N2O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        carbonylCyanide;
+formula     C3N2O;
+reviewStatus interim;
+InChIKey    JSGHQDAEHDRLOI-UHFFFAOYSA-N;
+MW          80.046;      // g/mol [origin=calculated method=formula-sum]
+Tc          513.28;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          44.862;      // bar [origin=predictive method=joback]
+omega       0.6260;      // -   [origin=derived method=lee-kesler]
+Tb          358.05;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      30583.0;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.0373547  1304.4319  -34.5016);
+    Trange        (240.0  378.1);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1586.2494 -1.616401 0.00064923685);
+    Trange        (240.0  358.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.1629306  -0.00072792  0);
+    Trange        (240.0  358.1);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -9.730808;
+        B     845.90027;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  240.0;
+        Tmax  358.1;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.3698584;
+        D     -0.00096093;
+        E     0;
+        Tmin  240.0;
+        Tmax  358.1;
+    }
+}
+surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
+{
+    A     0.036006479;
+    B     0;
+    Tc    550.85;
+    n     0.230647;
+    Tmin  240.0;
+    Tmax  358.1;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-6.1941114 0.36344689 -0.00031240403 9.4745086e-08);
+    Trange        (298.15  1000);
+}

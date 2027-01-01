@@ -1,0 +1,51 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1H,5H-Imidazo[1,2-a]pyrimidine, 2,3,6,7-tetrahydro-3-oxo-  (C6H9N3O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        1H5HImidazo12APyrimidine2367Tetrahydro3Oxo;
+formula     C6H9N3O;
+reviewStatus interim;
+InChIKey    HVUVAYBRIVITQV-UHFFFAOYSA-N;
+MW          139.158;      // g/mol [origin=calculated method=formula-sum]
+Tc          896.51;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          55.858;      // bar [origin=predictive method=joback]
+omega       0.6244;      // -   [origin=derived method=lee-kesler]
+Tb          615.18;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      62542.6;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.4148991  2252.1358  -104.397);
+    Trange        (200.0  635.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.9825689  0.00165129  0);
+    Trange        (200.0  615.2);
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.4935162;
+        D     -0.00073139;
+        E     0;
+        Tmin  200.0;
+        Tmax  615.2;
+    }
+}
+surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
+{
+    A     0.084572181;
+    B     0;
+    Tc    946.43;
+    n     1.33112;
+    Tmin  200.0;
+    Tmax  615.2;
+}

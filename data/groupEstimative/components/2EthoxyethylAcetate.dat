@@ -1,40 +1,94 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 2-ethoxyethyl acetate  (C6H12O3, CAS 111-15-9)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 2-ethoxyethyl ethanoate  (C6H12O3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        2EthoxyethylAcetate;
 formula     C6H12O3;
+reviewStatus interim;
 CAS         111-15-9;
 InChIKey    SVONRAPFKPVNKG-UHFFFAOYSA-N;
 MW          132.159;      // g/mol [origin=calculated method=formula-sum]
-Tc          591.29;      // K   [origin=predictive method=joback]
+Tc          608.54;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          30.659;      // bar [origin=predictive method=joback]
-omega       0.5275;      // -   [origin=predictive method=lee-kesler]
-Tb          417.52;      // K   [origin=predictive method=joback]
-HvapTb      38767.0;      // J/mol [origin=predictive method=joback]
+omega       0.5275;      // -   [origin=derived method=lee-kesler]
+Tb          429.70;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      43241.7;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network anchored to measurements
+    // sources: doi:10.1021/je200565u doi:10.1021/je300202z
+    coefficients  (4.4956635  1648.0264  -62.654);
+    Trange        (220.0  449.7);
+}
+liquidDensity
+{
+    model         polynomial;   // measured-fit
+    // sources: doi:10.1016/j.tca.2008.02.008
+    coefficients  (1322.2128 -1.3491449 0.00053352552);
+    Trange        (220.0  429.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.1585379  0.00136058  0);
+    Trange        (220.0  429.7);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -11.749979;
+        B     1485.6893;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  220.0;
+        Tmax  429.7;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.4127432;
+        D     -0.00169979;
+        E     0;
+        Tmin  220.0;
+        Tmax  429.7;
+    }
+}
+surfaceTension   // measured-fit
+{
+    // sources: doi:10.1021/je049955d
+    A     0.065636404;
+    B     0;
+    Tc    661.08;
+    n     1.35068;
+    Tmin  220.0;
+    Tmax  429.7;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (48.343 0.45584 -9.7e-05 -5.17e-08);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (5.8126501 0.64445844 -0.00036124051 7.1687389e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -617550.0;      // J/mol ideal gas [network, indicative only]
+    s_298     470.622;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 50572.8; }
 }
 groups
 {
     unifac ( { group CH3; count 1; } { group CH2; count 2; } { group CH3COO; count 1; } { group CH2O; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 2; } { group CH3COO; count 1; } { group CH2O; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group CH2; count 3; } { group O; count 1; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-ethoxyethyl ethanoate" "ethylene glycol monoethyl ether acetate" "oxitol acetate" "cellosolve acetate" "ethoxyethyl acetate" "1-acetoxy-2-ethoxyethane" "oxytol acetate" "ethanol, 2-ethoxy-, acetate" "ethylglycol acetate" "poly-solv ee acetate" "2-ethoxyethanol acetate" "ethyl cellosolve acetate" );
-standardThermochemistry
-{
-    dHf_298   -616670.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     452.27;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-415730.0
-}

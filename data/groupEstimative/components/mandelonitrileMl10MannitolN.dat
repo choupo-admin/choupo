@@ -1,0 +1,76 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Mandelonitrile ml10 Mannitol N  (C8H7NO)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        mandelonitrileMl10MannitolN;
+formula     C8H7NO;
+reviewStatus interim;
+InChIKey    NNICRUQPODTGRU-UHFFFAOYSA-N;
+MW          133.150;      // g/mol [origin=calculated method=formula-sum]
+Tc          764.09;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          40.058;      // bar [origin=predictive method=joback]
+omega       0.9176;      // -   [origin=derived method=lee-kesler]
+Tb          561.13;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      59952.5;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.61134  2132.8115  -98.0454);
+    Trange        (270.0  581.1);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1471.7077 -1.222806 0.00039045912);
+    Trange        (270.0  561.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.9724394  0.00161508  0);
+    Trange        (270.0  561.1);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.116375;
+        B     2503.9224;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  270.0;
+        Tmax  561.1;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.7423032;
+        D     -0.00034119;
+        E     0;
+        Tmin  270.0;
+        Tmax  561.1;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.063789318;
+    B     0;
+    Tc    863.28;
+    n     0.949099;
+    Tmin  270.0;
+    Tmax  561.1;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-35.484098 0.75594209 -0.000576276 1.7605585e-07);
+    Trange        (298.15  1000);
+}

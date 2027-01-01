@@ -1,0 +1,64 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Fenfuram  (C12H11NO2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        fenfuram;
+formula     C12H11NO2;
+reviewStatus interim;
+InChIKey    JFSPBVWPKOEZCB-UHFFFAOYSA-N;
+MW          201.225;      // g/mol [origin=calculated method=formula-sum]
+Tc          912.10;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          33.920;      // bar [origin=predictive method=joback]
+omega       0.8077;      // -   [origin=derived method=lee-kesler]
+Tb          667.88;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      66150.7;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.2006078  2271.7141  -126.337);
+    Trange        (200.0  687.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.4152366  0.00137604  0);
+    Trange        (200.0  667.9);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -14.641983;
+        B     3572.7451;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  667.9;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.8681532;
+        D     3.756e-05;
+        E     0;
+        Tmin  200.0;
+        Tmax  667.9;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.068508153;
+    B     0;
+    Tc    1027.51;
+    n     1.28861;
+    Tmin  200.0;
+    Tmax  667.9;
+}

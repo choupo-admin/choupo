@@ -1,40 +1,91 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: meparfynol  (C6H10O, CAS 77-75-8)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 3-Methyl-1-pentyn-3-ol  (C6H10O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        meparfynol;
 formula     C6H10O;
+reviewStatus interim;
 CAS         77-75-8;
 InChIKey    QXLPXWSKPNOQLE-UHFFFAOYSA-N;
 MW          98.145;      // g/mol [origin=calculated method=formula-sum]
-Tc          599.03;      // K   [origin=predictive method=joback]
+Tc          560.72;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          42.441;      // bar [origin=predictive method=joback]
-omega       0.5767;      // -   [origin=predictive method=lee-kesler]
-Tb          415.95;      // K   [origin=predictive method=joback]
-HvapTb      44191.0;      // J/mol [origin=predictive method=joback]
+omega       0.5767;      // -   [origin=derived method=lee-kesler]
+Tb          389.35;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      40810.1;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.3862682  1364.667  -77.8245);
+    Trange        (280.0  409.4);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1204.6572 -1.3866999 0.00060015613);
+    Trange        (280.0  389.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.6536181  0.00264633  0);
+    Trange        (280.0  389.4);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.895163;
+        B     2292.6472;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  280.0;
+        Tmax  389.4;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.5948148;
+        D     -0.00160676;
+        E     0;
+        Tmin  280.0;
+        Tmax  389.4;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.05701295;
+    B     0;
+    Tc    599.00;
+    n     1.22072;
+    Tmin  280.0;
+    Tmax  389.4;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-7.969 0.63974 -0.00050073 1.6029e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, expected within the project tolerance at 298.15 K; group-contribution shape
+    coefficients  (-23.49518 0.68232316 -0.00045949254 1.2746937e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -61702.5;      // J/mol ideal gas [network, indicative only]
+    s_298     383.567;      // J/(mol K) absolute [network, expected within the project tolerance]
+    vaporisation { dH_298 52948.0; }
 }
 groups
 {
     unifac ( { group CH3; count 2; } { group CH2; count 1; } { group C; count 1; } { group OH; count 1; } { group CH_C; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 1; } { group C; count 1; } { group CHtripleC; count 1; } { group OH_t; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group CH2; count 1; } { group C; count 1; } { group tCH; count 1; } { group tC; count 1; } { group OH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "3-methylpent-1-yn-3-ol" "3-methyl-1-pentyn-3-ol" "methylparafynol" "seral" "1-pentyn-3-ol, 3-methyl-" "methylpentynol" "metilparafinolo" "metilpentinolo" "allotropal" "aniphor" "apridol" "atemorin" );
-standardThermochemistry
-{
-    dHf_298   -36250.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     371.23;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=88730.0
-}

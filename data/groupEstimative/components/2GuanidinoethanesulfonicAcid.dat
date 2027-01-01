@@ -1,0 +1,11 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-Guanidinoethanesulfonic acid  (C3H9N3O3S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        2GuanidinoethanesulfonicAcid;
+formula     C3H9N3O3S;
+reviewStatus interim;
+InChIKey    JKLRIMRKZBSSED-UHFFFAOYSA-N;
+MW          167.183;      // g/mol [origin=calculated method=formula-sum]

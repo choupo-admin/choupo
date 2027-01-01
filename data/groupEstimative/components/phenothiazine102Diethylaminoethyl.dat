@@ -1,0 +1,61 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: phenothiazine, 10-(2-diethylaminoethyl)-  (C18H22N2S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        phenothiazine102Diethylaminoethyl;
+formula     C18H22N2S;
+reviewStatus interim;
+InChIKey    LURMIKVZJSMXQE-UHFFFAOYSA-N;
+MW          298.448;      // g/mol [origin=calculated method=formula-sum]
+Tc          960.81;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          20.456;      // bar [origin=predictive method=joback]
+omega       0.8990;      // -   [origin=derived method=lee-kesler]
+Tb          738.21;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      62077.0;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.6730976  2260.4247  -121.85);
+    Trange        (200.0  758.2);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1377.9287 -1.0666618 0.00031331789);
+    Trange        (200.0  738.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.8768906  0.00103084  0);
+    Trange        (200.0  738.2);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -15.199106;
+        B     3499.3616;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  738.2;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -2.0049856;
+        D     -1.427e-05;
+        E     0;
+        Tmin  200.0;
+        Tmax  738.2;
+    }
+}

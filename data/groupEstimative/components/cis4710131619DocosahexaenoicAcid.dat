@@ -1,0 +1,57 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: cis-4,7,10,13,16,19-docosahexaenoic acid  (C22H32O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        cis4710131619DocosahexaenoicAcid;
+formula     C22H32O2;
+reviewStatus interim;
+InChIKey    MBMBGCFOFBJSGT-KUBAVDMBSA-N;
+MW          328.496;      // g/mol [origin=calculated method=formula-sum]
+Tc          606.13;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          11.656;      // bar [origin=predictive method=joback]
+omega       1.0060;      // -   [origin=derived method=lee-kesler]
+Tb          490.88;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      60815.2;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.287709  1390.8632  -166.065);
+    Trange        (270.0  510.9);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1276.2369 -1.2443057 0.00045952433);
+    Trange        (270.0  490.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  6.1407664  0.001093  0);
+    Trange        (270.0  490.9);
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.3331454;
+        D     -0.00143563;
+        E     0;
+        Tmin  270.0;
+        Tmax  490.9;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.062913579;
+    B     0;
+    Tc    755.20;
+    n     1.18843;
+    Tmin  270.0;
+    Tmax  490.9;
+}

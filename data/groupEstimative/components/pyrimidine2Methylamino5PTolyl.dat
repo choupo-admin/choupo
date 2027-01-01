@@ -1,0 +1,48 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyrimidine, 2-methylamino-5-(p-tolyl)-  (C12H13N3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        pyrimidine2Methylamino5PTolyl;
+formula     C12H13N3;
+reviewStatus interim;
+InChIKey    RJMJGSPNBDMUAE-UHFFFAOYSA-N;
+MW          199.257;      // g/mol [origin=calculated method=formula-sum]
+Tc          966.72;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          28.874;      // bar [origin=predictive method=joback]
+omega       0.6680;      // -   [origin=derived method=lee-kesler]
+Tb          702.10;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      65029.4;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.9632906  2272.9552  -127.765);
+    Trange        (200.0  722.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.4837376  0.00126208  0);
+    Trange        (200.0  702.1);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -15.575274;
+        B     3795.8752;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  702.1;
+    }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-54.28967 1.1167845 -0.00079698315 2.2400463e-07);
+    Trange        (298.15  1000);
+}

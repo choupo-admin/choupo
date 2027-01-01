@@ -1,25 +1,74 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: dimethyl isophthalate  (C10H10O4, CAS 1459-93-4)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: dimethyl 1,3-benzenedicarboxylate  (C10H10O4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        dimethylIsophthalate;
 formula     C10H10O4;
+reviewStatus interim;
 CAS         1459-93-4;
 InChIKey    VNGOYPQMJFJDLV-UHFFFAOYSA-N;
 MW          194.186;      // g/mol [origin=calculated method=formula-sum]
-Tc          791.05;      // K   [origin=predictive method=joback]
+Tc          761.64;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          29.155;      // bar [origin=predictive method=joback]
-omega       0.6958;      // -   [origin=predictive method=lee-kesler]
-Tb          576.50;      // K   [origin=predictive method=joback]
-HvapTb      55606.0;      // J/mol [origin=predictive method=joback]
+omega       0.6958;      // -   [origin=derived method=lee-kesler]
+Tb          555.06;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      57569.7;      // J/mol [origin=derived method=Clapeyron]
+Tm          340.30;      // K   [origin=measured doi=10.1016/j.jct.2017.09.006]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.5699153  2134.3731  -87.4297);
+    Trange        (340.3  575.1);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1587.6724 -1.402236 0.00046283526);
+    Trange        (340.3  555.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.2698582  0.0015799  0);
+    Trange        (340.3  555.1);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.218798;
+        B     2567.2217;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  340.3;
+        Tmax  555.1;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.703352;
+        D     -0.0006209;
+        E     0;
+        Tmin  340.3;
+        Tmax  555.1;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.063289833;
+    B     0;
+    Tc    853.94;
+    n     1.10632;
+    Tmin  340.3;
+    Tmax  555.1;
 }
 idealGasHeatCapacity
 {
@@ -27,14 +76,16 @@ idealGasHeatCapacity
     coefficients  (25.01 0.70584 -0.00029516 -5.8e-09);
     Trange        (200 1000);
 }
-groups
-{
-    unifac ( { group CH3; count 2; } { group ACH; count 4; } { group AC; count 2; } { group COO; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
-    joback ( { group CH3; count 2; } { group dCH_ring; count 4; } { group dC_ring; count 2; } { group COO; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
-}
-aliases     ( "dimethyl benzene-1,3-dicarboxylate" "dimethyl m-phthalate" "1,3-benzenedicarboxylic acid, dimethyl ester" "isophthalic acid dimethyl ester" "methyl isophthalate" "isophthalic acid, dimethyl ester" "methyl 3-(carbomethoxy)benzoate" "dimethyl 1,3-benzenedicarboxylate" "1,3-benzenedicarboxylic acid dimethyl ester" "dimethylester kyseliny tereftalove" "1,3-benzenedicarboxylic acid, 1,3-dimethyl ester" "methyl 3-(methoxycarbonyl)benzoate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -659230.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     535.5;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-484640.0
 }
+groups
+{
+    unifac ( { group CH3; count 2; } { group ACH; count 4; } { group AC; count 2; } { group COO; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group ACH; count 4; } { group AC; count 2; } { group COO; count 2; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group dCH_ring; count 4; } { group dC_ring; count 2; } { group COO; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "dimethyl benzene-1,3-dicarboxylate" "dimethyl m-phthalate" "1,3-benzenedicarboxylic acid, dimethyl ester" "isophthalic acid dimethyl ester" "methyl isophthalate" "isophthalic acid, dimethyl ester" "methyl 3-(carbomethoxy)benzoate" "dimethyl 1,3-benzenedicarboxylate" "1,3-benzenedicarboxylic acid dimethyl ester" "dimethylester kyseliny tereftalove" "1,3-benzenedicarboxylic acid, 1,3-dimethyl ester" "methyl 3-(methoxycarbonyl)benzoate" );

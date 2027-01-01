@@ -1,0 +1,38 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Nandrolone  (C18H26O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        nandrolone_NPAGDVCDWIYMMCGXEDQJNUSA;
+formula     C18H26O2;
+reviewStatus interim;
+InChIKey    NPAGDVCDWIYMMC-GXEDQJNUSA-N;
+MW          274.404;      // g/mol [origin=calculated method=formula-sum]
+Tc          849.87;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          21.158;      // bar [origin=predictive method=joback]
+omega       1.0339;      // -   [origin=derived method=lee-kesler]
+Tb          660.79;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      31112.0;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (2.2392796  1340.451  -60.6542);
+    Trange        (390.0  680.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  6.1858038  0.00024597  0);
+    Trange        (390.0  660.8);
+}
+surfaceTension   // network, screening only
+{
+    A     0.053236012;
+    B     0;
+    Tc    1016.61;
+    n     1.29922;
+    Tmin  390.0;
+    Tmax  660.8;
+}

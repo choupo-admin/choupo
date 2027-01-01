@@ -1,0 +1,51 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-methyl-4-hydroxyquinoline  (C10H9NO)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        2Methyl4Hydroxyquinoline;
+formula     C10H9NO;
+reviewStatus interim;
+InChIKey    NWINIEGDLHHNLH-UHFFFAOYSA-N;
+MW          159.188;      // g/mol [origin=calculated method=formula-sum]
+Tc          915.07;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          39.407;      // bar [origin=predictive method=joback]
+omega       0.5826;      // -   [origin=derived method=lee-kesler]
+Tb          639.72;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      64402.4;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.3212843  2265.6887  -114.714);
+    Trange        (510.0  659.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.1810904  0.00141446  0);
+    Trange        (510.0  639.7);
+}
+surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
+{
+    A     0.05360563;
+    B     0;
+    Tc    984.18;
+    n     0.898059;
+    Tmin  510.0;
+    Tmax  639.7;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-43.649251 0.87979925 -0.00066722989 2.0365005e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   20570.5;      // J/mol ideal gas [network, indicative only]
+    s_298     387.070;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 88884.0; }
+}

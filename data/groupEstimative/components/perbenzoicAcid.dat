@@ -1,0 +1,76 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: perbenzoic acid  (C7H6O3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        perbenzoicAcid;
+formula     C7H6O3;
+reviewStatus interim;
+InChIKey    XCRBXWCUXJNEFX-UHFFFAOYSA-N;
+MW          138.122;      // g/mol [origin=calculated method=formula-sum]
+Tc          702.07;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          46.785;      // bar [origin=predictive method=joback]
+omega       0.8865;      // -   [origin=derived method=lee-kesler]
+Tb          508.14;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      53717.2;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.6789045  2009.7299  -78.0891);
+    Trange        (320.0  528.1);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1568.0116 -1.2911526 0.0004099296);
+    Trange        (320.0  508.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.9132725  0.00173963  0);
+    Trange        (320.0  508.1);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.762874;
+        B     2315.6133;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  320.0;
+        Tmax  508.1;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.7576882;
+        D     -0.00030534;
+        E     0;
+        Tmin  320.0;
+        Tmax  508.1;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.061325274;
+    B     0;
+    Tc    781.76;
+    n     0.821973;
+    Tmin  320.0;
+    Tmax  508.1;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-6.9949097 0.57965074 -0.00042184758 1.2121077e-07);
+    Trange        (298.15  1000);
+}

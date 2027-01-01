@@ -1,40 +1,92 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: isovaleric acid  (C5H10O2, CAS 503-74-2)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 3-methylbutanoic acid  (C5H10O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        isovalericAcid;
 formula     C5H10O2;
+reviewStatus interim;
 CAS         503-74-2;
 InChIKey    GWYFCOCPABKNJV-UHFFFAOYSA-N;
 MW          102.133;      // g/mol [origin=calculated method=formula-sum]
-Tc          654.62;      // K   [origin=predictive method=joback]
+Tc          640.65;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          39.014;      // bar [origin=predictive method=joback]
-omega       0.5958;      // -   [origin=predictive method=lee-kesler]
-Tb          459.07;      // K   [origin=predictive method=joback]
-HvapTb      43500.0;      // J/mol [origin=predictive method=joback]
+omega       0.5958;      // -   [origin=derived method=lee-kesler]
+Tb          449.27;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      49566.2;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network anchored to measurements
+    // sources: doi:10.1021/je034180e
+    coefficients  (4.9547006  1909.4972  -63.4381);
+    Trange        (250.0  469.3);
+}
+liquidDensity
+{
+    model         polynomial;   // measured-fit
+    // sources: doi:10.1016/j.jct.2015.07.035
+    coefficients  (1263.6899 -1.2999686 0.00050984378);
+    Trange        (250.0  449.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.604356  0.00243678  0);
+    Trange        (250.0  449.3);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -11.981128;
+        B     1714.262;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  250.0;
+        Tmax  449.3;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.515211;
+        D     -0.0016597;
+        E     0;
+        Tmin  250.0;
+        Tmax  449.3;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.056206751;
+    B     0;
+    Tc    691.19;
+    n     1.34882;
+    Tmin  250.0;
+    Tmax  449.3;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (1.261 0.53554 -0.000324 7.58e-08);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-2.7831071 0.53936088 -0.00032201158 7.3815363e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -502080.0;      // J/mol ideal-gas [origin=predictive method=joback]
+    s_298     394.37;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-355130.0
 }
 groups
 {
     unifac ( { group CH3; count 2; } { group CH2; count 1; } { group CH; count 1; } { group COOH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 1; } { group CH; count 1; } { group COOH; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group CH2; count 1; } { group CH; count 1; } { group COOH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "3-methylbutanoic acid" "3-methylbutyric acid" "isopentanoic acid" "delphinic acid" "butanoic acid, 3-methyl-" "isopropylacetic acid" "3-methylbutyrate" "beta-methylbutyric acid" "isovalerianic acid" "isobutylformic acid" "isovalerianic" "isovalerate" );
-standardThermochemistry
-{
-    dHf_298   -502080.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     394.37;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-355130.0
-}

@@ -1,0 +1,64 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4-ethoxy-N-[[4-(octyloxy)phenyl]methylene]benzenamine  (C23H31NO2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        4EthoxyN4OctyloxyPhenylMethyleneBenzenamine;
+formula     C23H31NO2;
+reviewStatus interim;
+InChIKey    SVHCJERRCACGFQ-UHFFFAOYSA-N;
+MW          353.506;      // g/mol [origin=calculated method=formula-sum]
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1316.4321 -1.057843 0.00032024417);
+    Trange        (400.0  550.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  6.1878416  0.00095823  0);
+    Trange        (400.0  550.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -15.422731;
+        B     3716.365;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  400.0;
+        Tmax  550.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.857587;
+        D     -0.00014895;
+        E     0;
+        Tmin  400.0;
+        Tmax  550.0;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.066606124;
+    B     0;
+    Tc    1153.85;
+    n     2.18153;
+    Tmin  400.0;
+    Tmax  550.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-94.820571 2.3129305 -0.0015674305 4.2713478e-07);
+    Trange        (298.15  1000);
+}

@@ -1,25 +1,73 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 1-methylindoline  (C9H11N, CAS 88475-55-2)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: N -methylindoline  (C9H11N)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        1Methylindoline;
 formula     C9H11N;
+reviewStatus interim;
 CAS         88475-55-2;
 InChIKey    FIRXFHJQGIIJDB-UHFFFAOYSA-N;
 MW          133.194;      // g/mol [origin=calculated method=formula-sum]
-Tc          671.87;      // K   [origin=predictive method=joback]
+Tc          727.84;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          37.638;      // bar [origin=predictive method=joback]
-omega       0.4216;      // -   [origin=predictive method=lee-kesler]
-Tb          456.76;      // K   [origin=predictive method=joback]
-HvapTb      40659.0;      // J/mol [origin=predictive method=joback]
+omega       0.4216;      // -   [origin=derived method=lee-kesler]
+Tb          494.81;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      48491.7;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.5068431  1958.3776  -59.721);
+    Trange        (200.0  514.8);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1303.5093 -1.0800711 0.00035611131);
+    Trange        (200.0  494.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.962552  0.00143647  0);
+    Trange        (200.0  494.8);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.421579;
+        B     1572.9519;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  494.8;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.664412;
+        D     -0.000958;
+        E     0;
+        Tmin  200.0;
+        Tmax  494.8;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.063842194;
+    B     0;
+    Tc    761.24;
+    n     1.04277;
+    Tmin  200.0;
+    Tmax  494.8;
 }
 idealGasHeatCapacity
 {
@@ -27,14 +75,16 @@ idealGasHeatCapacity
     coefficients  (-86.65 1.03132 -0.00086456 2.913e-07);
     Trange        (200 1000);
 }
-groups
-{
-    unifac ( { group CH2; count 1; } { group ACH; count 4; } { group AC; count 1; } { group ACCH2; count 1; } { group CH3N; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
-    joback ( { group CH3; count 1; } { group CH2_ring; count 2; } { group dCH_ring; count 4; } { group dC_ring; count 2; } { group N; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
-}
-aliases     ( "1-methyl-2,3-dihydroindole" "dihydromethylindole" "dihydromethyl-1h-indole" "1h-indole, dihydromethyl-" "1-methyl-2,3-dihydro-1h-indole" "1h-indole, 2,3-dihydro-1-methyl-" "agn-pc-02mpj1" "firxfhjqgiijdb-uhfffaoysa-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   162800.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     342.24;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=319020.0
 }
+groups
+{
+    unifac ( { group CH2; count 1; } { group ACH; count 4; } { group AC; count 1; } { group ACCH2; count 1; } { group CH3N; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 4; } { group AC; count 2; } { group CH3N; count 1; } { group c-CH2; count 2; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH2_ring; count 2; } { group dCH_ring; count 4; } { group dC_ring; count 2; } { group N; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1-methyl-2,3-dihydroindole" "dihydromethylindole" "dihydromethyl-1h-indole" "1h-indole, dihydromethyl-" "1-methyl-2,3-dihydro-1h-indole" "1h-indole, 2,3-dihydro-1-methyl-" "agn-pc-02mpj1" "firxfhjqgiijdb-uhfffaoysa-" );

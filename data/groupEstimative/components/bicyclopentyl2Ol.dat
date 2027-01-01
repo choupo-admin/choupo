@@ -1,40 +1,77 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: [bicyclopentyl]-2-ol  (C10H18O, CAS 4884-25-7)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: [1,1'-Bicyclopentyl]-2-ol  (C10H18O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        bicyclopentyl2Ol;
 formula     C10H18O;
+reviewStatus interim;
 CAS         4884-25-7;
 InChIKey    QMWSCHMOUMCING-UHFFFAOYSA-N;
 MW          154.253;      // g/mol [origin=calculated method=formula-sum]
-Tc          753.00;      // K   [origin=predictive method=joback]
+Tc          706.27;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          32.320;      // bar [origin=predictive method=joback]
-omega       0.7200;      // -   [origin=predictive method=lee-kesler]
-Tb          546.47;      // K   [origin=predictive method=joback]
-HvapTb      54738.0;      // J/mol [origin=predictive method=joback]
+omega       0.7200;      // -   [origin=derived method=lee-kesler]
+Tb          512.56;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      52312.1;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.4284877  1880.6966  -87.3255);
+    Trange        (300.0  532.6);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1224.855 -0.93484972 0.00028023803);
+    Trange        (300.0  512.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.166948  0.00192214  0);
+    Trange        (300.0  512.6);
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.6978646;
+        D     -0.00093582;
+        E     0;
+        Tmin  300.0;
+        Tmax  512.6;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.04833996;
+    B     0;
+    Tc    788.55;
+    n     0.91022;
+    Tmin  300.0;
+    Tmax  512.6;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-115.94 1.2247 -0.00075 1.684e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-31.400313 0.87071452 -0.00056228563 1.4772627e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -301340.0;      // J/mol ideal-gas [origin=predictive method=joback]
+    s_298     453.21;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-38110.0
 }
 groups
 {
     unifac ( { group CH2; count 7; } { group CH; count 3; } { group OH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group c-CH2; count 7; } { group c-CH; count 3; } { group OH_s; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2_ring; count 7; } { group CH_ring; count 3; } { group OH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-cyclopentylcyclopentan-1-ol" "[1,1'-bicyclopentyl]-2-ol" "2-cyclopentylcyclopentanol" "2-cyclopentyl cyclopentanol" "(1,1'-bicyclopentyl)-2-ol" "cyclopentanol,2-cyclopentyl- (6ci,7ci); [bicyclopentyl]-2-ol (8ci);2-cyclopentyl-1-cyclopentanol; 2-cyclopentylcyclopentanol" );
-standardThermochemistry
-{
-    dHf_298   -301340.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     453.21;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-38110.0
-}

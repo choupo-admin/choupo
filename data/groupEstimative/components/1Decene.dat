@@ -1,25 +1,75 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 1-decene  (C10H20, CAS 872-05-9)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 1-decene  (C10H20)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        1Decene;
 formula     C10H20;
+reviewStatus interim;
 CAS         872-05-9;
 InChIKey    AFFLGGQVNFXPEV-UHFFFAOYSA-N;
-MW          140.27;      // g/mol [origin=calculated method=formula-sum]
-Tc          590.78;      // K   [origin=predictive method=joback]
+MW          140.270;      // g/mol [origin=calculated method=formula-sum]
+Tc          616.79;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          21.918;      // bar [origin=predictive method=joback]
-omega       0.4748;      // -   [origin=predictive method=lee-kesler]
-Tb          425.08;      // K   [origin=predictive method=joback]
-HvapTb      37184.0;      // J/mol [origin=predictive method=joback]
+omega       0.4748;      // -   [origin=derived method=lee-kesler]
+Tb          443.80;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      41920.4;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network anchored to measurements
+    // sources: doi:10.1021/je700445y
+    coefficients  (4.0260123  1453.8209  -82.1777);
+    Trange        (210.0  463.8);
+}
+liquidDensity
+{
+    model         polynomial;   // measured-fit
+    // sources: doi:10.1021/je100595s doi:10.1021/je700445y
+    coefficients  (1002.2068 -1.0067138 0.00039256201);
+    Trange        (210.0  443.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.1640267  0.00181656  0);
+    Trange        (210.0  443.8);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -11.238722;
+        B     1218.0897;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  210.0;
+        Tmax  443.8;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.425836;
+        D     -0.0021122;
+        E     0;
+        Tmin  210.0;
+        Tmax  443.8;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.068243346;
+    B     0;
+    Tc    682.77;
+    n     1.77473;
+    Tmin  210.0;
+    Tmax  443.8;
 }
 idealGasHeatCapacity
 {
@@ -27,14 +77,16 @@ idealGasHeatCapacity
     coefficients  (-9.193 0.93382 -0.0005431 1.252e-07);
     Trange        (200 1000);
 }
-groups
-{
-    unifac ( { group CH3; count 1; } { group CH2; count 7; } { group CH2=CH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
-    joback ( { group CH3; count 1; } { group CH2; count 7; } { group dCH2; count 1; } { group dCH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
-}
-aliases     ( "dec-1-ene" "n-1-decene" "decylene" "1-decene, homopolymer" "alpha-decene" "n-decylene" "gulftene 10" "poly(1-decene)" "1-n-decene" "decene, n-" "dialene 10" "decene, homopolymer" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -124300.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     540.92;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=121160.0
 }
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2; count 7; } { group CH2=CH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 7; } { group CH2=CH; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH2; count 7; } { group dCH2; count 1; } { group dCH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "dec-1-ene" "n-1-decene" "decylene" "1-decene, homopolymer" "alpha-decene" "n-decylene" "gulftene 10" "poly(1-decene)" "1-n-decene" "decene, n-" "dialene 10" "decene, homopolymer" );

@@ -1,25 +1,68 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: ethylene palmitate  (C34H66O4, CAS 624-03-3)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 1,2-Ethanediol, dihexadecano-ate  (C34H66O4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        ethylenePalmitate;
 formula     C34H66O4;
+reviewStatus interim;
 CAS         624-03-3;
 InChIKey    IKVCSHRLYCDSFD-UHFFFAOYSA-N;
 MW          538.898;      // g/mol [origin=calculated method=formula-sum]
-Tc          1414.91;      // K   [origin=predictive method=joback]
-Pc          5.000;      // bar [origin=predictive method=joback]
-omega       0.0041;      // -   [origin=predictive method=lee-kesler]
-Tb          1093.96;      // K   [origin=predictive method=joback]
-HvapTb      106092.0;      // J/mol [origin=predictive method=joback]
-
-vaporPressure
+liquidDensity
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         polynomial;   // network, screening only
+    coefficients  (1137.8135 -0.89216282 0.0002678553);
+    Trange        (350.0  550.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  6.697951  0.00108185  0);
+    Trange        (350.0  550.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.356802;
+        B     2602.3926;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  350.0;
+        Tmax  550.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.5832848;
+        D     -0.00081301;
+        E     0;
+        Tmin  350.0;
+        Tmax  550.0;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.075901503;
+    B     0;
+    Tc    1153.85;
+    n     2.89225;
+    Tmin  350.0;
+    Tmax  550.0;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -1369592.5;      // J/mol ideal gas [network, indicative only]
+    s_298     1581.371;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 162456.0; }
 }
 idealGasHeatCapacity
 {
@@ -30,11 +73,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 2; } { group CH2; count 28; } { group CH2COO; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 28; } { group CH2COO; count 2; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group CH2; count 30; } { group COO; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-hexadecanoyloxyethyl hexadecanoate" "palmitic acid, ethylene ester" "hexadecanoic acid, 1,2-ethanediyl ester" "ethylene dipalmitate" "ethylene glycol dipalmitate" "ethane-1,2-diyl palmitate" "ethylene glycol dihexadecanoate" "1,2-di-o-hexadecanoylethanediol" );
-standardThermochemistry
-{
-    dHf_298   -1379650.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     1582.95;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-385340.0
-}

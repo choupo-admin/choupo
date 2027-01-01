@@ -14,7 +14,7 @@ MW          308.404;      // g/mol [origin=calculated method=formula-sum]
 Tc          899.80;      // K   [origin=predictive method=joback]
 Pc          24.314;      // bar [origin=predictive method=joback]
 omega       0.7135;      // -   [origin=predictive method=lee-kesler]
-Tb          666.67;      // K   [origin=predictive method=joback]
+Tb          666.67;      // K   [origin=predictive method=joback]  indicative only: Joback runs 40-60 K high here
 HvapTb      65549.0;      // J/mol [origin=predictive method=joback]
 
 vaporPressure
@@ -30,11 +30,13 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 1; } { group CH2; count 1; } { group AC; count 1; } { group CH2O; count 1; } { group ACCl; count 5; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 1; } { group AC; count 1; } { group CH2O; count 1; } { group ACCl; count 5; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2; count 2; } { group dC_ring; count 6; } { group Cl; count 5; } { group O; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1,2,3,4,5-pentakis(chloranyl)-6-propoxy-benzene" "pentachlorophenyl propyl ether" "1,2,3,4,5-pentachloro-6-propoxybenzene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -260830.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     547.68;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-75490.0
 }

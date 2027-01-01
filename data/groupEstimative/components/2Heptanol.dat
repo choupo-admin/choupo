@@ -1,40 +1,98 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 2-heptanol  (C7H16O, CAS 543-49-7)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 2-heptanol  (C7H16O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        2Heptanol;
 formula     C7H16O;
+reviewStatus interim;
 CAS         543-49-7;
 InChIKey    CETWDUZRCINIHU-UHFFFAOYSA-N;
 MW          116.204;      // g/mol [origin=calculated method=formula-sum]
-Tc          615.33;      // K   [origin=predictive method=joback]
+Tc          588.89;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          31.210;      // bar [origin=predictive method=joback]
-omega       0.7788;      // -   [origin=predictive method=lee-kesler]
-Tb          451.50;      // K   [origin=predictive method=joback]
-HvapTb      47467.0;      // J/mol [origin=predictive method=joback]
+omega       0.7788;      // -   [origin=derived method=lee-kesler]
+Tb          432.09;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      48034.6;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.5359474  1527.1887  -94.9832);
+    Trange        (250.0  452.1);
+}
+liquidDensity
+{
+    model         polynomial;   // measured-fit
+    // sources: doi:10.1016/j.fluid.2007.01.001 doi:10.1016/j.jct.2005.04.019 doi:10.1016/j.jct.2007.05.007 doi:10.1016/j.jct.2013.05.014
+    //          doi:10.1016/j.jct.2013.09.043 doi:10.1016/j.jct.2017.02.023 doi:10.1016/j.tca.2009.06.015 doi:10.1016/j.tca.2012.12.008
+    //          doi:10.1021/je400917j doi:10.1021/je9005823
+    coefficients  (1093.3391 -1.0568154 0.00039645264);
+    Trange        (250.0  432.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // measured-fit
+    // sources: doi:10.1016/j.jct.2006.10.007
+    coefficients  (0  0  4.8477022  0.00285604  0);
+    Trange        (250.0  432.1);
+}
+liquidViscosity
+{
+    chemsepEq101   // measured-fit
+    // sources: doi:10.1016/j.fluid.2007.01.001 doi:10.1016/j.jct.2005.04.019 doi:10.1016/j.jct.2013.05.014 doi:10.1016/j.jct.2013.09.043
+    //          doi:10.1016/j.tca.2009.06.015 doi:10.1016/j.tca.2012.12.008 doi:10.1021/je200806n doi:10.1021/je400917j
+    //          doi:10.1021/je9005823
+    {
+        A     -17.278814;
+        B     3585.2751;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  250.0;
+        Tmax  432.1;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.472948;
+        D     -0.00159995;
+        E     0;
+        Tmin  250.0;
+        Tmax  432.1;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.052118819;
+    B     0;
+    Tc    664.76;
+    n     1.23949;
+    Tmin  250.0;
+    Tmax  432.1;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (0.134 0.70874 -0.0003906 8.14e-08);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-21.683303 0.82491873 -0.00049510341 1.1799238e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -351893.5;      // J/mol ideal gas [network, expected within the project tolerance]
+    s_298     469.337;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 62966.1; }
 }
 groups
 {
     unifac ( { group CH3; count 2; } { group CH2; count 4; } { group CH; count 1; } { group OH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 4; } { group CH; count 1; } { group OH_s; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group CH2; count 4; } { group CH; count 1; } { group OH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "heptan-2-ol" "2-hydroxyheptane" "2-heptyl alcohol" "amyl methyl carbinol" "heptanol-2" "methyl amyl carbinol" "2-heptanol, (s)-" "1-methylhexanol" "heptyl alcohol, sec-" "2-heptanol (natural)" "2-heptanol, (r)-" "methyl pentyl carbinol" );
-standardThermochemistry
-{
-    dHf_298   -345320.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     470.03;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-131200.0
-}

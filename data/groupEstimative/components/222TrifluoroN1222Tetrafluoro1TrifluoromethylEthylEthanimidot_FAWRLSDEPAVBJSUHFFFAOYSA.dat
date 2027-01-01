@@ -1,0 +1,70 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,2,2-trifluoro-N -[1,2,2,2-tetrafluoro-1-(trifluoromethyl)ethyl]ethanimidothioic acid, methyl ester  (C6H3F10NS)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        222TrifluoroN1222Tetrafluoro1TrifluoromethylEthylEthanimidot_FAWRLSDEPAVBJSUHFFFAOYSA;
+formula     C6H3F10NS;
+reviewStatus interim;
+InChIKey    FAWRLSDEPAVBJS-UHFFFAOYSA-N;
+MW          311.137;      // g/mol [origin=calculated method=formula-sum]
+Tc          519.16;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          19.736;      // bar [origin=predictive method=joback]
+omega       0.5688;      // -   [origin=derived method=lee-kesler]
+Tb          382.91;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      34587.0;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (3.9143117  1239.8871  -65.694);
+    Trange        (200.0  402.9);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (2579.5885 -4.0298422 0.0022770133);
+    Trange        (200.0  382.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.3751951  0.00145885  0);
+    Trange        (200.0  382.9);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -11.307789;
+        B     1230.4334;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  382.9;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.9372116;
+        D     -0.00246442;
+        E     0;
+        Tmin  200.0;
+        Tmax  382.9;
+    }
+}
+surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
+{
+    A     0.13039872;
+    B     0;
+    Tc    589.10;
+    n     2.84138;
+    Tmin  200.0;
+    Tmax  382.9;
+}

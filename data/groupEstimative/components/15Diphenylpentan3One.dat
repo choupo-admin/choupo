@@ -14,7 +14,7 @@ MW          238.33;      // g/mol [origin=calculated method=formula-sum]
 Tc          927.61;      // K   [origin=predictive method=joback]
 Pc          22.145;      // bar [origin=predictive method=joback]
 omega       0.7509;      // -   [origin=predictive method=lee-kesler]
-Tb          695.79;      // K   [origin=predictive method=joback]
+Tb          695.79;      // K   [origin=predictive method=joback]  indicative only: Joback runs 40-60 K high here
 HvapTb      64734.0;      // J/mol [origin=predictive method=joback]
 
 vaporPressure
@@ -30,11 +30,13 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH2; count 1; } { group ACH; count 10; } { group ACCH2; count 2; } { group CH2CO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 1; } { group ACH; count 10; } { group ACCH2; count 2; } { group CH2CO; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2; count 4; } { group dCH_ring; count 10; } { group dC_ring; count 2; } { group CdO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "diphenethyl ketone" "1,5-diphenyl-3-pentanone" "dibenzylacetone" "3-pentanone,5-diphenyl-" "1,5-diphenyl-pentan-3-one" "3-pentanone, 1,5-diphenyl-" "3-pentanone, 1,5-diphenyl-;1,5-diphenylpentan-3-one;diphenethyl ketone;dibenzylacetone;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -33730.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     632.05;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=188160.0
 }

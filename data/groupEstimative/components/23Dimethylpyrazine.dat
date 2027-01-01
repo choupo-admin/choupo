@@ -1,0 +1,64 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,3-dimethylpyrazine  (C6H8N2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        23Dimethylpyrazine;
+formula     C6H8N2;
+reviewStatus interim;
+InChIKey    OXQOBQJCDNLAPO-UHFFFAOYSA-N;
+MW          108.144;      // g/mol [origin=calculated method=formula-sum]
+Tc          661.08;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          45.902;      // bar [origin=predictive method=joback]
+omega       0.3835;      // -   [origin=derived method=lee-kesler]
+Tb          438.24;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      42210.9;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.4378885  1711.0953  -52.1735);
+    Trange        (340.0  458.2);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1399.5719 -1.4949367 0.00059051923);
+    Trange        (340.0  438.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.8945496  0.00155764  0);
+    Trange        (340.0  438.2);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -12.49045;
+        B     1890.8491;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  340.0;
+        Tmax  438.2;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.058530538;
+    B     0;
+    Tc    674.21;
+    n     0.896622;
+    Tmin  340.0;
+    Tmax  438.2;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   120533.5;      // J/mol ideal gas [network, indicative only]
+    s_298     377.449;      // J/(mol K) absolute [network, expected within the project tolerance]
+    vaporisation { dH_298 48129.0; }
+}

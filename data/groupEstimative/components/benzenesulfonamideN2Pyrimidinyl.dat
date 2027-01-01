@@ -1,0 +1,26 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: benzenesulfonamide, N-(2-pyrimidinyl)-  (C10H9N3O2S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        benzenesulfonamideN2Pyrimidinyl;
+formula     C10H9N3O2S;
+reviewStatus interim;
+InChIKey    HLBLNLYCFFWMFF-UHFFFAOYSA-N;
+MW          235.261;      // g/mol [origin=calculated method=formula-sum]
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1937.321 -2.264838 0.00096446803);
+    Trange        (200.0  550.0);
+}
+surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
+{
+    A     0.12963691;
+    B     0;
+    Tc    1153.85;
+    n     3.03566;
+    Tmin  200.0;
+    Tmax  550.0;
+}

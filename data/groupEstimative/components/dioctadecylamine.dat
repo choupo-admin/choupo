@@ -1,25 +1,68 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: dioctadecylamine  (C36H75N, CAS 112-99-2)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: octadecane, 1-octadecylamino-  (C36H75N)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        dioctadecylamine;
 formula     C36H75N;
+reviewStatus interim;
 CAS         112-99-2;
 InChIKey    HKUFIYBZNQSHQS-UHFFFAOYSA-N;
 MW          522.003;      // g/mol [origin=calculated method=formula-sum]
-Tc          1395.23;      // K   [origin=predictive method=joback]
-Pc          4.603;      // bar [origin=predictive method=joback]
-omega       -0.0728;      // -   [origin=predictive method=lee-kesler]
-Tb          1073.45;      // K   [origin=predictive method=joback]
-HvapTb      102166.0;      // J/mol [origin=predictive method=joback]
-
-vaporPressure
+liquidDensity
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         polynomial;   // network, screening only
+    coefficients  (1092.0097 -1.0041469 0.00034165144);
+    Trange        (350.0  550.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  6.7339829  0.00111541  0);
+    Trange        (350.0  550.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.404623;
+        B     2664.678;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  350.0;
+        Tmax  550.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.406866;
+        D     -0.0012467;
+        E     0;
+        Tmin  350.0;
+        Tmax  550.0;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.086601311;
+    B     0;
+    Tc    1153.85;
+    n     3.46768;
+    Tmin  350.0;
+    Tmax  550.0;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -732819.0;      // J/mol ideal gas [network, indicative only]
+    s_298     1598.470;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 191583.0; }
 }
 idealGasHeatCapacity
 {
@@ -30,11 +73,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 2; } { group CH2; count 33; } { group CH2NH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 33; } { group CH2NH; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group CH2; count 34; } { group NH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "n-octadecyloctadecan-1-amine" "distearylamine" "1-octadecanamine, n-octadecyl-" "doda" "dioctadecyl amine" "n-octadecyl-1-octadecanamine" "1-octadecanamine,n-octadecyl-" "1-octadecanamine, n -octadecyl-" );
-standardThermochemistry
-{
-    dHf_298   -732900.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     1598.95;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=341630.0
-}

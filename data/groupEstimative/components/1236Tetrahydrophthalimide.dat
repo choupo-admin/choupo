@@ -1,0 +1,64 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,2,3,6-Tetrahydrophthalimide  (C8H9NO2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        1236Tetrahydrophthalimide;
+formula     C8H9NO2;
+reviewStatus interim;
+InChIKey    CIFFBTOJCKSRJY-UHFFFAOYSA-N;
+MW          151.165;      // g/mol [origin=calculated method=formula-sum]
+Tc          878.18;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          43.283;      // bar [origin=predictive method=joback]
+omega       0.5739;      // -   [origin=derived method=lee-kesler]
+Tb          608.55;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      65988.8;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.5910181  2258.9713  -115.897);
+    Trange        (420.0  628.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.0084641  0.00174373  0);
+    Trange        (420.0  608.6);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.701794;
+        B     2669.0105;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  420.0;
+        Tmax  608.6;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.6848792;
+        D     -0.00032609;
+        E     0;
+        Tmin  420.0;
+        Tmax  608.6;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.062280386;
+    B     0;
+    Tc    936.23;
+    n     0.869531;
+    Tmin  420.0;
+    Tmax  608.6;
+}

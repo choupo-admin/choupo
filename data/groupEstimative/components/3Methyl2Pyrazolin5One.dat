@@ -1,0 +1,48 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3-Methyl-2-pyrazolin-5-one  (C4H6N2O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        3Methyl2Pyrazolin5One;
+formula     C4H6N2O;
+reviewStatus interim;
+InChIKey    NHLAPJMCARJFOG-UHFFFAOYSA-N;
+MW          98.105;      // g/mol [origin=calculated method=formula-sum]
+Tc          823.02;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          58.539;      // bar [origin=predictive method=joback]
+omega       0.4590;      // -   [origin=derived method=lee-kesler]
+Tb          544.36;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      59380.5;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.7952264  2191.566  -86.7802);
+    Trange        (490.0  564.4);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1510.2224 -1.3100624 0.00041308907);
+    Trange        (490.0  544.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.7262183  0.00167759  0);
+    Trange        (490.0  544.4);
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.3077998;
+        D     -0.00093646;
+        E     0;
+        Tmin  490.0;
+        Tmax  544.4;
+    }
+}

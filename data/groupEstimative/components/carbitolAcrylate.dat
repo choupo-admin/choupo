@@ -1,40 +1,91 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: carbitol acrylate  (C9H16O4, CAS 7328-17-8)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 2-(2-Ethoxyethoxy)ethyl 2-propenoate  (C9H16O4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        carbitolAcrylate;
 formula     C9H16O4;
+reviewStatus interim;
 CAS         7328-17-8;
 InChIKey    FTALTLPZDVFJSS-UHFFFAOYSA-N;
 MW          188.223;      // g/mol [origin=calculated method=formula-sum]
-Tc          678.22;      // K   [origin=predictive method=joback]
+Tc          693.67;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          23.360;      // bar [origin=predictive method=joback]
-omega       0.7308;      // -   [origin=predictive method=lee-kesler]
-Tb          505.26;      // K   [origin=predictive method=joback]
-HvapTb      47185.0;      // J/mol [origin=predictive method=joback]
+omega       0.7308;      // -   [origin=derived method=lee-kesler]
+Tb          516.77;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      55382.9;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.7568322  2083.8281  -78.1733);
+    Trange        (200.0  536.8);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1317.0278 -1.1120934 0.00037014526);
+    Trange        (200.0  516.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.5365452  0.0011971  0);
+    Trange        (200.0  516.8);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -12.559718;
+        B     2019.4868;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  516.8;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.5347268;
+        D     -0.00123276;
+        E     0;
+        Tmin  200.0;
+        Tmax  516.8;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.058948713;
+    B     0;
+    Tc    795.03;
+    n     1.32611;
+    Tmin  200.0;
+    Tmax  516.8;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (68.125 0.65762 -0.0001721 -5.34e-08);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (3.8160556 0.94590983 -0.0005430668 1.117583e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -675879.0;      // J/mol ideal gas [network, indicative only]
+    s_298     605.307;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 67471.0; }
 }
 groups
 {
     unifac ( { group CH3; count 1; } { group CH2; count 3; } { group CH2=CH; count 1; } { group CH2O; count 2; } { group COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 3; } { group CH2=CH; count 1; } { group CH2O; count 2; } { group COO; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2; count 5; } { group dCH2; count 1; } { group dCH; count 1; } { group O; count 2; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-(2-ethoxyethoxy)ethyl prop-2-enoate" "2-(2-ethoxyethoxy)ethyl acrylate" "2-propenoic acid, 2-(2-ethoxyethoxy)ethyl ester" "di(ethylene glycol) ethyl ether acrylate" "2-(2-ethoxyethoxy)ethylacrylate" "ftaltlpzdvfjss-uhfffaoysa-" "p538" "diethylene glycol monoethyl ether acrylate" "acrylic acid 2-(2-ethoxyethoxy)ethyl ester" "2-propenoic acid 2-(2-ethoxyethoxy)ethyl ester" "2-propenoic acid,2-(2-ethoxyethoxy)ethyl ester" "acrylicacid, 2-(2-ethoxyethoxy)ethyl ester (7ci,8ci);ethanol, 2-(2-ethoxyethoxy)-,acrylate (8ci);2-(2-ethoxyethoxy)ethyl acrylate;carbitol acrylate;diethyleneglycol ethyl ether acrylate;ethylcarbitol acrylate;irr 184;light acrylateec-a;light ester eca;miramer 170;miramer m 170;r 672;rc 20;reactomer rc20;sr 256;sr 2564;sartomer 256;sartomer sr 256;v 190;viscoat 190;" );
-standardThermochemistry
-{
-    dHf_298   -685380.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     575.8;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-407630.0
-}

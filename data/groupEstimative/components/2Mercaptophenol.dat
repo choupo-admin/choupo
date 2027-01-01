@@ -1,0 +1,64 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-Mercaptophenol  (C6H6OS)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        2Mercaptophenol;
+formula     C6H6OS;
+reviewStatus interim;
+InChIKey    VMKYTRPNOVFCGZ-UHFFFAOYSA-N;
+MW          126.173;      // g/mol [origin=calculated method=formula-sum]
+Tc          756.12;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          64.000;      // bar [origin=predictive method=joback]
+omega       0.4913;      // -   [origin=derived method=lee-kesler]
+Tb          500.23;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      50457.7;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.5239839  1938.2166  -71.2546);
+    Trange        (280.0  520.2);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1541.3529 -1.2320128 0.00038632333);
+    Trange        (280.0  500.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.8299415  0.00184411  0);
+    Trange        (280.0  500.2);
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.845153;
+        D     -0.00010725;
+        E     0;
+        Tmin  280.0;
+        Tmax  500.2;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.055643357;
+    B     0;
+    Tc    769.58;
+    n     0.549187;
+    Tmin  280.0;
+    Tmax  500.2;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -60839.0;      // J/mol ideal gas [network, indicative only]
+    s_298     338.165;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 61385.0; }
+}

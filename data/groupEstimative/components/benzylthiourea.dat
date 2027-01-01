@@ -1,0 +1,26 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Benzylthiourea  (C8H10N2S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        benzylthiourea;
+formula     C8H10N2S;
+reviewStatus interim;
+InChIKey    UCGFRIAOVLXVKL-UHFFFAOYSA-N;
+MW          166.242;      // g/mol [origin=calculated method=formula-sum]
+Tb          623.40;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      67261.0;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.5241289  2258.3563  -123.589);
+    Trange        (440.0  643.4);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1632.8158 -1.5628395 0.00052731717);
+    Trange        (440.0  623.4);
+}

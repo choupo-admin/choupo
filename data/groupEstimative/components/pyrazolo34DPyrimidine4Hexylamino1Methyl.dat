@@ -1,0 +1,61 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyrazolo[3,4-d]pyrimidine, 4-hexylamino-1-methyl-  (C12H19N5)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        pyrazolo34DPyrimidine4Hexylamino1Methyl;
+formula     C12H19N5;
+reviewStatus interim;
+InChIKey    WBDGAMWXUFRMSY-UHFFFAOYSA-N;
+MW          233.319;      // g/mol [origin=calculated method=formula-sum]
+Tc          957.15;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          28.263;      // bar [origin=predictive method=joback]
+omega       1.0630;      // -   [origin=derived method=lee-kesler]
+Tb          731.79;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      59413.7;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.5760007  2199.5741  -115.709);
+    Trange        (200.0  751.8);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1432.3842 -1.4538372 0.00052690209);
+    Trange        (200.0  731.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.7797657  0.00120928  0);
+    Trange        (200.0  731.8);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -17.217207;
+        B     4315.7114;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  731.8;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.5723426;
+        D     -0.00069422;
+        E     0;
+        Tmin  200.0;
+        Tmax  731.8;
+    }
+}

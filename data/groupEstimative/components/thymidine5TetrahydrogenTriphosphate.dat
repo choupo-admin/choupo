@@ -1,0 +1,11 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Thymidine-5'-(tetrahydrogen triphosphate)  (C10H17N2O14P3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        thymidine5TetrahydrogenTriphosphate;
+formula     C10H17N2O14P3;
+reviewStatus interim;
+InChIKey    NHVNXKFIZYSCEB-XLPZGREQSA-N;
+MW          482.168;      // g/mol [origin=calculated method=formula-sum]

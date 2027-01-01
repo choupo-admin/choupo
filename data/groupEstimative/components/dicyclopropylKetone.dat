@@ -1,0 +1,70 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: dicyclopropyl ketone  (C7H10O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        dicyclopropylKetone;
+formula     C7H10O;
+reviewStatus interim;
+InChIKey    BIPUHAHGLJKIPK-UHFFFAOYSA-N;
+MW          110.156;      // g/mol [origin=calculated method=formula-sum]
+Tc          659.16;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          40.725;      // bar [origin=predictive method=joback]
+omega       0.4013;      // -   [origin=derived method=lee-kesler]
+Tb          443.17;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      39350.6;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.0963163  1598.8991  -52.3026);
+    Trange        (200.0  463.2);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1283.7064 -1.1347256 0.00040015393);
+    Trange        (200.0  443.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.7110191  0.00168786  0);
+    Trange        (200.0  443.2);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.393012;
+        B     1446.8663;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  443.2;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.5059978;
+        D     -0.00165221;
+        E     0;
+        Tmin  200.0;
+        Tmax  443.2;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.06882105;
+    B     0;
+    Tc    681.81;
+    n     1.25059;
+    Tmin  200.0;
+    Tmax  443.2;
+}

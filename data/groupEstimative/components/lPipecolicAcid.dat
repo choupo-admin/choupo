@@ -1,25 +1,68 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: l-pipecolic acid  (C6H11NO2, CAS 3105-95-1)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 2-Piperidinecarboxylic acid  (C6H11NO2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        lPipecolicAcid;
 formula     C6H11NO2;
+reviewStatus interim;
 CAS         3105-95-1;
 InChIKey    HXEACLLIILLPRG-YFKPBYRVSA-N;
 MW          129.159;      // g/mol [origin=calculated method=formula-sum]
-Tc          783.70;      // K   [origin=predictive method=joback]
+Tc          742.46;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          45.964;      // bar [origin=predictive method=joback]
-omega       0.6774;      // -   [origin=predictive method=lee-kesler]
-Tb          550.49;      // K   [origin=predictive method=joback]
-HvapTb      53301.0;      // J/mol [origin=predictive method=joback]
+omega       0.6774;      // -   [origin=derived method=lee-kesler]
+Tb          521.52;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      61071.3;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.9999385  2126.6533  -95.7013);
+    Trange        (380.0  541.5);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.549747;
+        B     3262.646;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  380.0;
+        Tmax  521.5;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.587853;
+        D     -0.00095235;
+        E     0;
+        Tmin  380.0;
+        Tmax  521.5;
+    }
+}
+surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
+{
+    A     0.048457606;
+    B     0;
+    Tc    802.34;
+    n     0.532732;
+    Tmin  380.0;
+    Tmax  521.5;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -425826.5;      // J/mol ideal gas [network, indicative only]
+    s_298     423.565;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 84545.0; }
 }
 idealGasHeatCapacity
 {
@@ -30,11 +73,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH2; count 3; } { group CH; count 1; } { group CH2NH; count 1; } { group COOH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2NH; count 1; } { group COOH; count 1; } { group c-CH2; count 3; } { group c-CH; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2_ring; count 4; } { group CH_ring; count 1; } { group COOH; count 1; } { group NH_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "(2s)-piperidine-2-carboxylic acid" "l-homoproline" "(s)-piperidine-2-carboxylic acid" "l-pipecolinic acid" "(s)-pipecolic acid" "l-pipecolate" "l-piperidine-2-carboxylic acid" "(s)-(-)-2-piperidinecarboxylic acid" "l-homopro" "h-homopro-oh" "l-(-)-pipecolinic acid" "h-hopro-oh" );
-standardThermochemistry
-{
-    dHf_298   -425310.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     406.12;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-232110.0
-}

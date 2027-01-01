@@ -1,0 +1,57 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Nicotelline  (C15H11N3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        nicotelline;
+formula     C15H11N3;
+reviewStatus interim;
+InChIKey    OILSPHJMIPYURT-UHFFFAOYSA-N;
+MW          233.274;      // g/mol [origin=calculated method=formula-sum]
+Tc          1012.35;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          35.558;      // bar [origin=predictive method=joback]
+omega       0.7233;      // -   [origin=derived method=lee-kesler]
+Tb          729.85;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      65166.0;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.8691134  2335.8242  -125.251);
+    Trange        (430.0  749.9);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1560.1862 -1.3500859 0.00041297453);
+    Trange        (430.0  729.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.5428348  0.00127328  0);
+    Trange        (430.0  729.9);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.833968;
+        B     3204.1018;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  430.0;
+        Tmax  729.9;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.064546377;
+    B     0;
+    Tc    1122.85;
+    n     1.51317;
+    Tmin  430.0;
+    Tmax  729.9;
+}

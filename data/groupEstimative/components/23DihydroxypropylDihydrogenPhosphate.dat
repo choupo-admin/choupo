@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,3-Dihydroxypropyl dihydrogen phosphate  (C3H9O6P)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        23DihydroxypropylDihydrogenPhosphate;
+formula     C3H9O6P;
+reviewStatus interim;
+InChIKey    AWUCVROLDVIAJX-UHFFFAOYSA-N;
+MW          172.073;      // g/mol [origin=calculated method=formula-sum]
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (2165.0115 -2.6936966 0.0012028137);
+    Trange        (200.0  550.0);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (73.257286 0.24065078 3.1476425e-05 -8.5367859e-08);
+    Trange        (298.15  1000);
+}

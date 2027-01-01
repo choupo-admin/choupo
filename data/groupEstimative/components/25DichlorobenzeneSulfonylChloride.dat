@@ -1,0 +1,67 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,5-Dichlorobenzene-sulfonyl chloride  (C6H3Cl3O2S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        25DichlorobenzeneSulfonylChloride;
+formula     C6H3Cl3O2S;
+reviewStatus interim;
+InChIKey    BXCOSWRSIISQSL-UHFFFAOYSA-N;
+MW          245.498;      // g/mol [origin=calculated method=formula-sum]
+Tb          555.17;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      51285.0;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.2052339  2029.1608  -71.9847);
+    Trange        (310.0  575.2);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (2119.6489 -1.7068272 0.00052747772);
+    Trange        (310.0  555.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.0757105  0.00143205  0);
+    Trange        (310.0  555.2);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -11.84846;
+        B     2088.6897;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  310.0;
+        Tmax  555.2;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.9184578;
+        D     -0.00077451;
+        E     0;
+        Tmin  310.0;
+        Tmax  555.2;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.072606775;
+    B     0;
+    Tc    854.11;
+    n     1.21166;
+    Tmin  310.0;
+    Tmax  555.2;
+}

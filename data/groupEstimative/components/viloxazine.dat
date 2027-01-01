@@ -14,7 +14,7 @@ MW          237.299;      // g/mol [origin=calculated method=formula-sum]
 Tc          899.15;      // K   [origin=predictive method=joback]
 Pc          25.951;      // bar [origin=predictive method=joback]
 omega       0.7762;      // -   [origin=predictive method=lee-kesler]
-Tb          668.59;      // K   [origin=predictive method=joback]
+Tb          668.59;      // K   [origin=predictive method=joback]  indicative only: Joback runs 40-60 K high here
 HvapTb      63987.0;      // J/mol [origin=predictive method=joback]
 
 vaporPressure
@@ -35,6 +35,7 @@ groups
 aliases     ( "2-[(2-ethoxyphenoxy)methyl]morpholine" "emovit" "viloxazin" "2-((2-ethoxyphenoxy)methyl)morpholine" "viloxazinum [inn-latin]" "morpholine, 2-((2-ethoxyphenoxy)methyl)-" "morpholine, 2-[(2-ethoxyphenoxy)methyl]-" "2-(2-ethoxyphenoxymethyl)tetrahydro-1,4-oxazine" "viloxazina" "viloxazinum" "viloxazine (inn)" "ici-58,834" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -390900.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     484.31;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-22600.0
 }

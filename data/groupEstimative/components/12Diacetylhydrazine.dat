@@ -1,0 +1,57 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,2-diacetylhydrazine  (C4H8N2O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        12Diacetylhydrazine;
+formula     C4H8N2O2;
+reviewStatus interim;
+InChIKey    ZLHNYIHIHQEHJQ-UHFFFAOYSA-N;
+MW          116.120;      // g/mol [origin=calculated method=formula-sum]
+Tc          843.23;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          47.562;      // bar [origin=predictive method=joback]
+omega       0.8060;      // -   [origin=derived method=lee-kesler]
+Tb          602.78;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      62015.3;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.3225021  2090.2254  -118.574);
+    Trange        (200.0  622.8);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1733.1407 -1.9436167 0.00078860523);
+    Trange        (200.0  602.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.0002601  0.00155174  0);
+    Trange        (200.0  602.8);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -16.086012;
+        B     4637.3979;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  602.8;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.087325441;
+    B     0;
+    Tc    927.36;
+    n     1.48153;
+    Tmin  200.0;
+    Tmax  602.8;
+}

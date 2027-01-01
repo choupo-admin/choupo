@@ -1,40 +1,90 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 1-methylazepane  (C7H15N, CAS 7500-14-3)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: azepine, hexahydro-N-methyl-  (C7H15N)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        1Methylazepane;
 formula     C7H15N;
+reviewStatus interim;
 CAS         7500-14-3;
 InChIKey    ZKUKXSWKWGHYKJ-UHFFFAOYSA-N;
 MW          113.204;      // g/mol [origin=calculated method=formula-sum]
-Tc          597.44;      // K   [origin=predictive method=joback]
-Pc          36.553;      // bar [origin=predictive method=joback]
-omega       0.3069;      // -   [origin=predictive method=lee-kesler]
-Tb          396.42;      // K   [origin=predictive method=joback]
-HvapTb      33957.0;      // J/mol [origin=predictive method=joback]
+Tc          611.34;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          36.554;      // bar [origin=predictive method=joback]
+omega       0.3069;      // -   [origin=derived method=lee-kesler]
+Tb          405.65;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      35277.3;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (3.7351839  1242.0549  -72.6071);
+    Trange        (200.0  425.6);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1161.1235 -1.2503243 0.000523445);
+    Trange        (200.0  405.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.788071  0.00186851  0);
+    Trange        (200.0  405.6);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -11.195749;
+        B     1288.2275;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  405.6;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.491442;
+        D     -0.00200805;
+        E     0;
+        Tmin  200.0;
+        Tmax  405.6;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.070956496;
+    B     0;
+    Tc    624.07;
+    n     1.39078;
+    Tmin  200.0;
+    Tmax  405.6;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-85.71 0.94132 -0.000606 1.473e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-25.639302 0.699431 -0.0004350373 1.0771774e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -45620.0;      // J/mol ideal-gas [origin=predictive method=joback]
+    s_298     456.61;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=151000.0
 }
 groups
 {
     unifac ( { group CH2; count 6; } { group CH3N; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3N; count 1; } { group c-CH2; count 6; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2_ring; count 6; } { group N; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1h-azepine, hexahydro-1-methyl-" "hexahydro-1-methyl-1h-azepine" "n-methyl hexamethylene imine" );
-standardThermochemistry
-{
-    dHf_298   -45620.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     456.61;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=151000.0
-}

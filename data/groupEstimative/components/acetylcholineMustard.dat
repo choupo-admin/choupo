@@ -30,11 +30,13 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH2; count 3; } { group CH3COO; count 1; } { group CH3N; count 1; } { group CH2Cl; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 3; } { group CH3COO; count 1; } { group CH3N; count 1; } { group CH2Cl; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group CH2; count 4; } { group Cl; count 1; } { group COO; count 1; } { group N; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-[2-chloroethyl(methyl)amino]ethyl ethanoate" "2-[(2-chloroethyl)(methyl)amino]ethyl acetate" "2-chloroethylmethylaminoethyl acetate" "methylamine, n-acetoxyethyl-n-chloroethyl-" "diethylamine, 2-acetoxy-2'-chloro-n-methyl-" "methyl-beta-acetoxyethyl-beta-chloroethylamine" "2-((2-chloroethyl)methylamino)ethanol acetate" "ethanol, 2-((2-chloroethyl)methylamino)-, acetate" "ethanol, 2-((2-chloroethyl)methylamino)-, acetate (ester)" "methyl-2-acetoxyethyl-2'-chloroethylamine" "2-[2-chloroethyl(methyl)amino]ethyl acetate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -453300.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     529.45;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-203460.0
 }

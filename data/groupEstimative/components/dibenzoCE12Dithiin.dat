@@ -1,0 +1,64 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Dibenzo[c,e][1,2]dithiin  (C12H8S2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        dibenzoCE12Dithiin;
+formula     C12H8S2;
+reviewStatus interim;
+InChIKey    GYVHEQGWDJVMAU-UHFFFAOYSA-N;
+MW          216.316;      // g/mol [origin=calculated method=formula-sum]
+Tc          954.16;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          38.483;      // bar [origin=predictive method=joback]
+omega       0.5036;      // -   [origin=derived method=lee-kesler]
+Tb          658.50;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      56960.7;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.875861  2182.9659  -94.4518);
+    Trange        (390.0  678.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.298712  0.00125575  0);
+    Trange        (390.0  658.5);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.441993;
+        B     2462.428;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  390.0;
+        Tmax  658.5;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -2.1856098;
+        D     0.00038254;
+        E     0;
+        Tmin  390.0;
+        Tmax  658.5;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.059103249;
+    B     0;
+    Tc    1013.08;
+    n     0.9989;
+    Tmin  390.0;
+    Tmax  658.5;
+}

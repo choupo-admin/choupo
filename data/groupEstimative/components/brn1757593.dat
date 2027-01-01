@@ -30,11 +30,13 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 2; } { group CH2; count 4; } { group CH; count 1; } { group CH2O; count 1; } { group COOH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 4; } { group CH; count 1; } { group CH2O; count 1; } { group COOH; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group CH2; count 5; } { group CH; count 1; } { group O; count 1; } { group COOH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "3-(2-ethylbutoxy)propanoic acid" "3-(2-ethylbutoxy)propionic acid" "3-(2-ethylbutoxy) propionic acid" "propanoic acid, 3-(2-ethylbutoxy)-" "propionic acid, 3-(2-ethylbutoxy)-" "propanoic acid,3-(2-ethylbutoxy)-" "kyselina 3-(2-ethylbutoxy)propionova" "propionicacid, 3-(2-ethylbutoxy)- (6ci,8ci); 3-(2-ethylbutoxy)propionic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -716860.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     561.45;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-426450.0
 }

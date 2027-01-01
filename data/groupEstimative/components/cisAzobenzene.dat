@@ -1,0 +1,70 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: cis-azobenzene  (C12H10N2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        cisAzobenzene;
+formula     C12H10N2;
+reviewStatus interim;
+InChIKey    DMLAVOWQYNRWNQ-YPKPFQOOSA-N;
+MW          182.226;      // g/mol [origin=calculated method=formula-sum]
+Tc          878.23;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          25.767;      // bar [origin=predictive method=joback]
+omega       0.5078;      // -   [origin=derived method=lee-kesler]
+Tb          626.91;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      61920.9;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.2859466  2226.1594  -106.807);
+    Trange        (350.0  646.9);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1424.1351 -1.1131761 0.00032756622);
+    Trange        (350.0  626.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.2487342  0.00123146  0);
+    Trange        (350.0  626.9);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -11.784922;
+        B     1917.8284;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  350.0;
+        Tmax  626.9;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.985341;
+        D     -9.87e-05;
+        E     0;
+        Tmin  350.0;
+        Tmax  626.9;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.059172707;
+    B     0;
+    Tc    964.48;
+    n     1.10973;
+    Tmin  350.0;
+    Tmax  626.9;
+}

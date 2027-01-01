@@ -11,16 +11,8 @@ formula     C18H26O6;
 CAS         39557-71-6;
 InChIKey    WMBFARVSOWVDII-UHFFFAOYSA-N;
 MW          338.4;      // g/mol [origin=calculated method=formula-sum]
-Tc          1144.69;      // K   [origin=predictive method=joback]
-Pc          21.256;      // bar [origin=predictive method=joback]
-omega       0.8630;      // -   [origin=predictive method=lee-kesler]
-Tb          873.38;      // K   [origin=predictive method=joback]
-HvapTb      88110.0;      // J/mol [origin=predictive method=joback]
+// Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
 
-vaporPressure
-{
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
-}
 idealGasHeatCapacity
 {
     model         polynomial;   // J/(mol K), T in K [est: joback_gc]
@@ -35,6 +27,7 @@ groups
 aliases     ( "20-ethenyl-2,5,8,11,14,17-hexaoxabicyclo[16.4.0]docosa-1(18),19,21-triene" "4'-vinylbenzo-18-crown-6" "4 inverted exclamation marka-vinylbenzo-18-crown-6" "18-ethenyl-2,3,5,6,8,9,11,12,14,15-decahydro-1,4,7,10,13,16-benzohexaoxacyclooctadecine" "18-vinyl-1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16-hexadecahydrobenzo[a][18]annul ene" "18-vinyl-2,3,5,6,8,9,11,12,14,15-decahydrobenzo[b][1,4,7,10,13,16]hexaoxacyclooctadecine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -854770.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     637.0;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-323890.0
 }

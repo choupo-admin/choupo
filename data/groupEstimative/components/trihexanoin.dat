@@ -1,25 +1,80 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: trihexanoin  (C21H38O6, CAS 621-70-5)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: Glycerol tricaproate  (C21H38O6)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        trihexanoin;
 formula     C21H38O6;
+reviewStatus interim;
 CAS         621-70-5;
 InChIKey    MAYCICSNZYXLHB-UHFFFAOYSA-N;
 MW          386.529;      // g/mol [origin=calculated method=formula-sum]
-Tc          1046.19;      // K   [origin=predictive method=joback]
+Tc          814.52;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          9.699;      // bar [origin=predictive method=joback]
-omega       0.9374;      // -   [origin=predictive method=lee-kesler]
-Tb          854.30;      // K   [origin=predictive method=joback]
-HvapTb      84173.0;      // J/mol [origin=predictive method=joback]
+omega       0.9374;      // -   [origin=derived method=lee-kesler]
+Tb          665.12;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      70952.0;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.4013882  2306.4108  -140.42);
+    Trange        (220.0  685.1);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1300.8378 -1.1263813 0.0003661209);
+    Trange        (220.0  665.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  6.2185502  0.00124352  0);
+    Trange        (220.0  665.1);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.767179;
+        B     2893.0891;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  220.0;
+        Tmax  665.1;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.6793168;
+        D     -0.00075671;
+        E     0;
+        Tmin  220.0;
+        Tmax  665.1;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.057923058;
+    B     0;
+    Tc    1023.26;
+    n     1.80034;
+    Tmin  220.0;
+    Tmax  665.1;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -1413414.5;      // J/mol ideal gas [network, indicative only]
+    s_298     1117.500;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 157771.9; }
 }
 idealGasHeatCapacity
 {
@@ -30,11 +85,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 3; } { group CH2; count 11; } { group CH; count 1; } { group CH2COO; count 3; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 3; } { group CH2; count 11; } { group CH; count 1; } { group CH2COO; count 3; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 3; } { group CH2; count 14; } { group CH; count 1; } { group COO; count 3; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2,3-di(hexanoyloxy)propyl hexanoate" "glycerol trihexanoate" "tricaproin" "tricapronin" "hexanoin, tri-" "caproic triglyceride" "glycerol tricaproate" "glyceryl tricaproate" "trihexanoyl glycerol" "palmitic acid triglyceride" "hexanoic acid, 1,2,3-propanetriyl ester" "tricaproylglycerol" );
-standardThermochemistry
-{
-    dHf_298   -1433890.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     1118.33;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-807610.0
-}

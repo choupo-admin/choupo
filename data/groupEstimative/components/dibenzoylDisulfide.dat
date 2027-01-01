@@ -1,0 +1,76 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Dibenzoyl disulfide  (C14H10O2S2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        dibenzoylDisulfide;
+formula     C14H10O2S2;
+reviewStatus interim;
+InChIKey    YYWLHHUMIIIZDH-UHFFFAOYSA-N;
+MW          274.352;      // g/mol [origin=calculated method=formula-sum]
+Tc          912.17;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          33.029;      // bar [origin=predictive method=joback]
+omega       0.9028;      // -   [origin=derived method=lee-kesler]
+Tb          677.53;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      65721.1;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.1587804  2306.4477  -122.173);
+    Trange        (410.0  697.5);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1645.5038 -1.3758075 0.00041645715);
+    Trange        (410.0  677.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.5466649  0.00147754  0);
+    Trange        (410.0  677.5);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.221872;
+        B     2858.7905;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  410.0;
+        Tmax  677.5;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -2.0526238;
+        D     0.00015584;
+        E     0;
+        Tmin  410.0;
+        Tmax  677.5;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.062691407;
+    B     0;
+    Tc    1042.36;
+    n     1.32466;
+    Tmin  410.0;
+    Tmax  677.5;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-35.559927 1.2432008 -0.00095001597 2.866321e-07);
+    Trange        (298.15  1000);
+}

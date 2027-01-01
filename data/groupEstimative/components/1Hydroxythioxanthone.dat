@@ -1,0 +1,58 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1-hydroxythioxanthone  (C13H8O2S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        1Hydroxythioxanthone;
+formula     C13H8O2S;
+reviewStatus interim;
+InChIKey    OEZKDMYTQDZSAZ-UHFFFAOYSA-N;
+MW          228.265;      // g/mol [origin=calculated method=formula-sum]
+Tc          1016.78;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          43.397;      // bar [origin=predictive method=joback]
+omega       0.8841;      // -   [origin=derived method=lee-kesler]
+Tb          739.43;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      63303.9;      // J/mol [origin=derived method=Clapeyron]
+Tm          392.00;      // K   [origin=measured doi=10.1021/je020163y]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.7038101  2261.3667  -127.936);
+    Trange        (392.0  759.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.5596676  0.00115627  0);
+    Trange        (392.0  739.4);
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.962062;
+        D     0.00030975;
+        E     0;
+        Tmin  392.0;
+        Tmax  739.4;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.066141016;
+    B     0;
+    Tc    1137.59;
+    n     1.39601;
+    Tmin  392.0;
+    Tmax  739.4;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-45.496036 1.0947447 -0.00087518022 2.7836527e-07);
+    Trange        (298.15  1000);
+}

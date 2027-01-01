@@ -1,0 +1,67 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Tributyl phosphine oxide  (C12H27OP)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        tributylPhosphineOxide;
+formula     C12H27OP;
+reviewStatus interim;
+InChIKey    MNZAKDODWSQONA-UHFFFAOYSA-N;
+MW          218.321;      // g/mol [origin=calculated method=formula-sum]
+Tb          572.13;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      62264.9;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.6638319  2183.7883  -103.313);
+    Trange        (200.0  592.1);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1163.3422 -1.0482979 0.00036206651);
+    Trange        (200.0  572.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.6803464  0.00148994  0);
+    Trange        (200.0  572.1);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -13.772162;
+        B     2683.3984;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  572.1;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.5336374;
+        D     -0.00118688;
+        E     0;
+        Tmin  200.0;
+        Tmax  572.1;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.055704518;
+    B     0;
+    Tc    880.19;
+    n     1.60708;
+    Tmin  200.0;
+    Tmax  572.1;
+}

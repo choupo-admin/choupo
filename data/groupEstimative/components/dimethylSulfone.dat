@@ -1,0 +1,67 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: dimethyl sulfone  (C2H6O2S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        dimethylSulfone;
+formula     C2H6O2S;
+reviewStatus interim;
+InChIKey    HHVIBTZHLRERCL-UHFFFAOYSA-N;
+MW          94.128;      // g/mol [origin=calculated method=formula-sum]
+Tb          533.96;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      51968.1;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.4393803  2064.6799  -68.2753);
+    Trange        (390.0  554.0);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1564.5089 -1.2849973 0.00039812257);
+    Trange        (390.0  534.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.5959541  0.00182266  0);
+    Trange        (390.0  534.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.260363;
+        B     2157.1753;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  390.0;
+        Tmax  534.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.3354984;
+        D     -0.00094523;
+        E     0;
+        Tmin  390.0;
+        Tmax  534.0;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.057410602;
+    B     0;
+    Tc    821.47;
+    n     0.668528;
+    Tmin  390.0;
+    Tmax  534.0;
+}

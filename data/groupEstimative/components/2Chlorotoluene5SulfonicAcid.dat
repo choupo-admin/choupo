@@ -1,0 +1,26 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-Chlorotoluene-5-sulfonic acid  (C7H7ClO3S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        2Chlorotoluene5SulfonicAcid;
+formula     C7H7ClO3S;
+reviewStatus interim;
+InChIKey    HKCFHDMLRDLQSN-UHFFFAOYSA-N;
+MW          206.640;      // g/mol [origin=calculated method=formula-sum]
+Tb          608.57;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      65097.0;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.5806762  2279.7438  -110.262);
+    Trange        (360.0  628.6);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1949.5713 -1.832523 0.00062337497);
+    Trange        (360.0  608.6);
+}

@@ -1,0 +1,38 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Benzyloxycarbonylglycyl-L-leucine  (C16H22N2O5)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        benzyloxycarbonylglycylLLeucine;
+formula     C16H22N2O5;
+reviewStatus interim;
+InChIKey    MRRLFGAIRAUOCS-ZDUSSCGKSA-N;
+MW          322.361;      // g/mol [origin=calculated method=formula-sum]
+Tc          615.78;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          20.218;      // bar [origin=predictive method=joback]
+omega       1.4771;      // -   [origin=derived method=lee-kesler]
+Tb          498.49;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      37270.9;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (3.1244603  1241.5362  -100.406);
+    Trange        (380.0  518.5);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1867.6093 -2.2022786 0.00091167791);
+    Trange        (380.0  498.5);
+}
+surfaceTension   // network, screening only
+{
+    A     0.07718081;
+    B     0;
+    Tc    766.91;
+    n     1.35175;
+    Tmin  380.0;
+    Tmax  498.5;
+}

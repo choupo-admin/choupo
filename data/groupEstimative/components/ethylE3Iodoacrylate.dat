@@ -30,11 +30,13 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 1; } { group CH2; count 1; } { group CH=CH; count 1; } { group I; count 1; } { group COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 1; } { group CH=CH; count 1; } { group I; count 1; } { group COO; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2; count 1; } { group dCH; count 2; } { group I; count 1; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "ethyl (e)-3-iodanylprop-2-enoate" "(e)-ethyl 3-iodoacrylate" "ethyl (e)-3-iodoacrylate" "ethyl cis-3-iodoacrylate" "(e)-ethyl-3-iodoacrylate" "ethyl 3-iodo-2e-acrylate" "ethyl 3-iodo-2e-propenoate" "ethyl (e)-3-iodoprop-2-enoate" "cis-3-iodoacrylic acid ethyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -269720.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     451.08;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-180810.0
 }

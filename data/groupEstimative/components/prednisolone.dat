@@ -1,0 +1,32 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: prednisolone  (C21H28O5)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        prednisolone;
+formula     C21H28O5;
+reviewStatus interim;
+InChIKey    OIGNJSKKLXVSLS-VWUMJDOOSA-N;
+MW          360.450;      // g/mol [origin=calculated method=formula-sum]
+Tc          700.27;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          22.208;      // bar [origin=predictive method=joback]
+omega       1.6944;      // -   [origin=derived method=lee-kesler]
+Tb          571.98;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      17400.7;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (1.5622067  872.0313  -11.7214);
+    Trange        (520.0  592.0);
+}
+surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
+{
+    A     0.067705436;
+    B     0;
+    Tc    879.96;
+    n     1.55183;
+    Tmin  520.0;
+    Tmax  572.0;
+}

@@ -1,0 +1,27 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: ethyl 5-amino-4-cyano-3-(2-ethoxy-2-oxoethyl)thiophene-2-carboxylate  (C12H14N2O4S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        ethyl5Amino4Cyano32Ethoxy2OxoethylThiophene2Carboxylate;
+formula     C12H14N2O4S;
+reviewStatus interim;
+InChIKey    FLAGIUJSXKJCOB-UHFFFAOYSA-N;
+MW          282.314;      // g/mol [origin=calculated method=formula-sum]
+Tm          410.05;      // K   [origin=measured doi=10.1016/j.jct.2015.11.025]
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.8761252  0.00127737  0);
+    Trange        (410.1  550.0);
+}
+surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
+{
+    A     0.09144677;
+    B     0;
+    Tc    1153.85;
+    n     2.48781;
+    Tmin  410.1;
+    Tmax  550.0;
+}

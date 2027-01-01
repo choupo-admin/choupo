@@ -1,0 +1,48 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyrimidine, 5-(4-chlorophenyl)-2-methylamino-  (C11H10ClN3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        pyrimidine54Chlorophenyl2Methylamino;
+formula     C11H10ClN3;
+reviewStatus interim;
+InChIKey    FVXMCDQBODNEMR-UHFFFAOYSA-N;
+MW          219.672;      // g/mol [origin=calculated method=formula-sum]
+Tc          1000.20;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          30.796;      // bar [origin=predictive method=joback]
+omega       0.6807;      // -   [origin=derived method=lee-kesler]
+Tb          724.23;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      65472.0;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.8684876  2288.455  -131.789);
+    Trange        (200.0  744.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.5101756  0.00129873  0);
+    Trange        (200.0  724.2);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -15.51984;
+        B     3854.8403;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  724.2;
+    }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-41.045292 1.0327186 -0.00076046128 2.1918731e-07);
+    Trange        (298.15  1000);
+}

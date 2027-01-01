@@ -1,40 +1,92 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: phenetole  (C8H10O, CAS 103-73-1)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: ethoxybenzene  (C8H10O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        phenetole;
 formula     C8H10O;
+reviewStatus interim;
 CAS         103-73-1;
 InChIKey    DLRJIFUOBPOJNS-UHFFFAOYSA-N;
 MW          122.167;      // g/mol [origin=calculated method=formula-sum]
-Tc          640.21;      // K   [origin=predictive method=joback]
+Tc          659.26;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          35.771;      // bar [origin=predictive method=joback]
-omega       0.3661;      // -   [origin=predictive method=lee-kesler]
-Tb          431.74;      // K   [origin=predictive method=joback]
-HvapTb      38088.0;      // J/mol [origin=predictive method=joback]
+omega       0.3661;      // -   [origin=derived method=lee-kesler]
+Tb          444.59;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      42207.7;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.2579451  1621.1129  -63.353);
+    Trange        (250.0  464.6);
+}
+liquidDensity
+{
+    model         polynomial;   // measured-fit
+    // sources: doi:10.1016/j.jct.2013.12.008 doi:10.1016/j.jct.2016.07.032 doi:10.1021/je050085p
+    coefficients  (1253.509 -1.097568 0.00037882323);
+    Trange        (250.0  444.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.9445837  0.0014138  0);
+    Trange        (250.0  444.6);
+}
+liquidViscosity
+{
+    chemsepEq101   // measured-fit
+    // sources: doi:10.1016/j.jct.2013.12.008
+    {
+        A     -11.321343;
+        B     1354.4498;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  250.0;
+        Tmax  444.6;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.636059;
+        D     -0.0011458;
+        E     0;
+        Tmin  250.0;
+        Tmax  444.6;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.062632969;
+    B     0;
+    Tc    683.99;
+    n     1.18384;
+    Tmin  250.0;
+    Tmax  444.6;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-12.789 0.62172 -0.0003316 5.47e-08);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-34.356691 0.76073873 -0.00055144677 1.6501282e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -104140.0;      // J/mol ideal-gas [origin=predictive method=joback]
+    s_298     372.48;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=23890.0
 }
 groups
 {
     unifac ( { group CH3; count 1; } { group ACH; count 5; } { group AC; count 1; } { group CH2O; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group ACH; count 5; } { group AC; count 1; } { group CH2O; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2; count 1; } { group dCH_ring; count 5; } { group dC_ring; count 1; } { group O; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "ethoxybenzene" "benzene, ethoxy-" "ethyl phenyl ether" "benzene, ethoxy" "phenyl ethyl ether" "a phenoxyethane" "ether, ethyl phenyl" "phenoxyethane" "ethoxy-benzene" "phenylcthylether" "methyl anisole" "ether, ethyl phenyl-" );
-standardThermochemistry
-{
-    dHf_298   -104140.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     372.48;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=23890.0
-}

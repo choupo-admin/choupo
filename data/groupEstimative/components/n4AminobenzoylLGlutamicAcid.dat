@@ -1,0 +1,44 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: N-(4-Aminobenzoyl)-L-glutamic acid  (C12H14N2O5)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        n4AminobenzoylLGlutamicAcid;
+formula     C12H14N2O5;
+reviewStatus interim;
+InChIKey    GADGMZDHLQLZRI-VIFPVBQESA-N;
+MW          266.253;      // g/mol [origin=calculated method=formula-sum]
+Tc          574.92;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          33.220;      // bar [origin=predictive method=joback]
+omega       1.7796;      // -   [origin=derived method=lee-kesler]
+Tb          461.74;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      30997.9;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (2.9691488  1156.4045  -71.5189);
+    Trange        (320.0  481.7);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (2447.2638 -3.6896117 0.0018888991);
+    Trange        (320.0  461.7);
+}
+surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
+{
+    A     0.12915923;
+    B     0;
+    Tc    710.37;
+    n     1.53962;
+    Tmin  320.0;
+    Tmax  461.7;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (5.1299918 1.1060679 -0.00068020662 1.4600885e-07);
+    Trange        (298.15  1000);
+}

@@ -1,40 +1,84 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 2-ethylthiirane  (C4H8S, CAS 3195-86-6)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 2-ethylthiirane  (C4H8S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        2Ethylthiirane;
 formula     C4H8S;
+reviewStatus interim;
 CAS         3195-86-6;
 InChIKey    ZXKFFOMHVCMTEV-UHFFFAOYSA-N;
 MW          88.168;      // g/mol [origin=calculated method=formula-sum]
-Tc          543.67;      // K   [origin=predictive method=joback]
+Tc          597.39;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          45.777;      // bar [origin=predictive method=joback]
-omega       0.2262;      // -   [origin=predictive method=lee-kesler]
-Tb          345.69;      // K   [origin=predictive method=joback]
-HvapTb      30223.0;      // J/mol [origin=predictive method=joback]
+omega       0.2262;      // -   [origin=derived method=lee-kesler]
+Tb          379.85;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      34571.0;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.1389762  1365.022  -49.5932);
+    Trange        (200.0  399.8);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1315.3865 -1.3573954 0.00055376672);
+    Trange        (200.0  379.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.5620524  0.00136737  0);
+    Trange        (200.0  379.8);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -10.891361;
+        B     1050.5276;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  379.8;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.416455;
+        D     -0.0019858;
+        E     0;
+        Tmin  200.0;
+        Tmax  379.8;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.078392711;
+    B     0;
+    Tc    597.39;
+    n     1.38604;
+    Tmin  200.0;
+    Tmax  379.8;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-29.169 0.54913 -0.0004327 1.445e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-9.537976 0.45965135 -0.00029939123 7.9605797e-08);
+    Trange        (298.15  1000);
 }
 groups
 {
     unifac ( { group CH3; count 1; } { group CH2; count 1; } { group CH; count 1; } { group CH2S; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 1; } { group c-CH; count 1; } { group CH2S; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2; count 1; } { group CH2_ring; count 1; } { group CH_ring; count 1; } { group S_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "thiirane, 2-ethyl-" "butane,1,2-epithio- (7ci,8ci); thiirane, ethyl- (9ci); 1,2-epithiobutane;2-ethylthiirane; ethylthiirane" );
-standardThermochemistry
-{
-    dHf_298   -7830.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     271.71;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=83410.0
-}

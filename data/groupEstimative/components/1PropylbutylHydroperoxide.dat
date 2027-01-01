@@ -1,0 +1,41 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1-propylbutyl hydroperoxide  (C7H16O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        1PropylbutylHydroperoxide;
+formula     C7H16O2;
+reviewStatus interim;
+InChIKey    MRKPKEMCNSQLLX-UHFFFAOYSA-N;
+MW          132.203;      // g/mol [origin=calculated method=formula-sum]
+Tc          585.79;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          30.626;      // bar [origin=predictive method=joback]
+omega       0.8646;      // -   [origin=derived method=lee-kesler]
+Tb          435.33;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      49745.0;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.5385753  1498.5768  -104.726);
+    Trange        (220.0  455.3);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1208.7756 -1.2656859 0.00051005495);
+    Trange        (220.0  435.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.0272757  0.00231818  0);
+    Trange        (220.0  435.3);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-9.0205967 0.78520648 -0.00044822419 9.6042427e-08);
+    Trange        (298.15  1000);
+}

@@ -14,7 +14,7 @@ MW          196.205;      // g/mol [origin=calculated method=formula-sum]
 Tc          857.54;      // K   [origin=predictive method=joback]
 Pc          32.992;      // bar [origin=predictive method=joback]
 omega       0.6754;      // -   [origin=predictive method=lee-kesler]
-Tb          617.18;      // K   [origin=predictive method=joback]
+Tb          617.18;      // K   [origin=predictive method=joback]  indicative only: Joback runs 40-60 K high here
 HvapTb      57521.0;      // J/mol [origin=predictive method=joback]
 
 vaporPressure
@@ -30,11 +30,13 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group ACH; count 8; } { group AC; count 4; } { group COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 8; } { group AC; count 4; } { group COO; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group dCH_ring; count 8; } { group dC_ring; count 4; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "6h-dibenzo[b,d]pyran-6-one" "6h-dibenzo(b,d)pyran, 6-oxo-" "6h-dibenzo-(b,d)-pyran-6-one" "6h-dibenzo(b,d)pyran-6-one" "6h-dibenzo[b, 6-oxo-" "6h-benzo[c]chromen-6-one" "8-oxatricyclo[8.4.0.0^{2,7}]tetradeca-1(10),2(7),3,5,11,13-hexaen-9-one" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -67190.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     380.81;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=58530.0
 }

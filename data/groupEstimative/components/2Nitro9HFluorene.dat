@@ -1,0 +1,71 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-nitro-9H-fluorene  (C13H9NO2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        2Nitro9HFluorene;
+formula     C13H9NO2;
+reviewStatus interim;
+InChIKey    XFOHWECQTFIEIX-UHFFFAOYSA-N;
+MW          211.220;      // g/mol [origin=calculated method=formula-sum]
+Tc          890.65;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          33.645;      // bar [origin=predictive method=joback]
+omega       0.7511;      // -   [origin=derived method=lee-kesler]
+Tb          647.38;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      57038.0;      // J/mol [origin=derived method=Clapeyron]
+Tm          429.89;      // K   [origin=measured doi=10.1016/j.jct.2014.03.005]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: boiling point within 25 K for half of the compounds
+    coefficients  (4.2246811  2503.9043  -53.8936);
+    Trange        (429.9  667.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.1754664  0.00168243  0);
+    Trange        (429.9  647.4);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -10.891365;
+        B     1819.2958;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  429.9;
+        Tmax  647.4;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.9999288;
+        D     -4.021e-05;
+        E     0;
+        Tmin  429.9;
+        Tmax  647.4;
+    }
+}
+surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
+{
+    A     0.05381856;
+    B     0;
+    Tc    995.97;
+    n     0.761962;
+    Tmin  429.9;
+    Tmax  647.4;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-59.603526 1.2517198 -0.00097686669 3.0340427e-07);
+    Trange        (298.15  1000);
+}

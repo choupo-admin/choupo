@@ -1,0 +1,65 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: N-phenylbenzamide  (C13H11NO)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        nPhenylbenzamide;
+formula     C13H11NO;
+reviewStatus interim;
+InChIKey    ZVSKZLHKADLHSD-UHFFFAOYSA-N;
+MW          197.237;      // g/mol [origin=calculated method=formula-sum]
+Tc          913.39;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          33.490;      // bar [origin=predictive method=joback]
+omega       0.7232;      // -   [origin=derived method=lee-kesler]
+Tb          661.43;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      71092.6;      // J/mol [origin=derived method=Clapeyron]
+Tm          435.00;      // K   [origin=measured doi=10.1021/je300152t]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.4587094  2336.1307  -136.809);
+    Trange        (435.0  681.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.3652916  0.00140201  0);
+    Trange        (435.0  661.4);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.882708;
+        B     3261.3391;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  435.0;
+        Tmax  661.4;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.9305896;
+        D     0.00011323;
+        E     0;
+        Tmin  435.0;
+        Tmax  661.4;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.057833619;
+    B     0;
+    Tc    1017.58;
+    n     1.05082;
+    Tmin  435.0;
+    Tmax  661.4;
+}

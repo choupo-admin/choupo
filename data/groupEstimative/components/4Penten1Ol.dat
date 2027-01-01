@@ -1,40 +1,91 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 4-penten-1-ol  (C5H10O, CAS 821-09-0)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: pent-4-en-1-ol  (C5H10O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        4Penten1Ol;
 formula     C5H10O;
+reviewStatus interim;
 CAS         821-09-0;
 InChIKey    LQAVWYMTUMSFBE-UHFFFAOYSA-N;
 MW          86.134;      // g/mol [origin=calculated method=formula-sum]
-Tc          567.77;      // K   [origin=predictive method=joback]
+Tc          582.59;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          40.881;      // bar [origin=predictive method=joback]
-omega       0.6867;      // -   [origin=predictive method=lee-kesler]
-Tb          402.86;      // K   [origin=predictive method=joback]
-HvapTb      42733.0;      // J/mol [origin=predictive method=joback]
+omega       0.6867;      // -   [origin=derived method=lee-kesler]
+Tb          413.37;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      47087.5;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.548925  1434.0244  -97.7331);
+    Trange        (200.0  433.4);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1163.7112 -1.1751835 0.00046601571);
+    Trange        (200.0  413.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.4645841  0.00283624  0);
+    Trange        (200.0  413.4);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.711006;
+        B     2331.2725;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  413.4;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.4301856;
+        D     -0.00144182;
+        E     0;
+        Tmin  200.0;
+        Tmax  413.4;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.060451954;
+    B     0;
+    Tc    635.96;
+    n     1.21879;
+    Tmin  200.0;
+    Tmax  413.4;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (0.643 0.4928 -0.0003015 7.55e-08);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-15.266045 0.55978606 -0.00035774002 9.3329478e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -170942.5;      // J/mol ideal gas [network, indicative only]
+    s_298     389.841;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 55289.0; }
 }
 groups
 {
     unifac ( { group CH2; count 3; } { group CH2=CH; count 1; } { group OH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 3; } { group CH2=CH; count 1; } { group OH_p; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2; count 3; } { group dCH2; count 1; } { group dCH; count 1; } { group OH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "pent-4-en-1-ol" "4-pentenol" "2-allylethyl alcohol" "4-pentenyl alcohol" "4-pentenol-1" "lqavwymtumsfbe-uhfffaoysa-" );
-standardThermochemistry
-{
-    dHf_298   -173330.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     397.05;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-57760.0
-}

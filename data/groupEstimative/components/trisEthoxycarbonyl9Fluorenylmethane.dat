@@ -1,0 +1,51 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Tris(ethoxycarbonyl)-9-fluorenylmethane  (C23H24O6)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        trisEthoxycarbonyl9Fluorenylmethane;
+formula     C23H24O6;
+reviewStatus interim;
+InChIKey    RHHMKONMRBUMRE-UHFFFAOYSA-N;
+MW          396.439;      // g/mol [origin=calculated method=formula-sum]
+Tc          884.74;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          13.923;      // bar [origin=predictive method=joback]
+omega       1.1214;      // -   [origin=derived method=lee-kesler]
+Tb          714.25;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      68140.7;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.0832349  2383.0875  -129.808);
+    Trange        (430.0  734.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  6.2141277  0.00093781  0);
+    Trange        (430.0  714.3);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -16.319359;
+        B     4293.8135;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  430.0;
+        Tmax  714.3;
+    }
+}
+surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
+{
+    A     0.050034849;
+    B     0;
+    Tc    1098.85;
+    n     1.39631;
+    Tmin  430.0;
+    Tmax  714.3;
+}

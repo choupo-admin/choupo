@@ -11,16 +11,8 @@ formula     C14H13Cl2NO;
 CAS         40861-08-3;
 InChIKey    LJISSWQMTWDSGS-UHFFFAOYSA-N;
 MW          282.164;      // g/mol [origin=calculated method=formula-sum]
-Tc          987.02;      // K   [origin=predictive method=joback]
-Pc          27.297;      // bar [origin=predictive method=joback]
-omega       1.1460;      // -   [origin=predictive method=lee-kesler]
-Tb          762.72;      // K   [origin=predictive method=joback]
-HvapTb      80126.0;      // J/mol [origin=predictive method=joback]
+// Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
 
-vaporPressure
-{
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
-}
 idealGasHeatCapacity
 {
     model         polynomial;   // J/(mol K), T in K [est: joback_gc]
@@ -35,6 +27,7 @@ groups
 aliases     ( "n,n-bis[(4-chlorophenyl)methyl]hydroxylamine" "n,n-bis(4-chlorobenzyl)hydroxylamine" "benzenemethanamine,4-chloro-n-[(4-chlorophenyl)methyl]-n-hydroxy-" "bis(4-chlorobenzyl)hydroxylamine;n,n-bis(p-chlorobenzyl)hydroxylamine;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   1650.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     609.96;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=222660.0
 }

@@ -1,40 +1,91 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 4-isopentylphenol  (C11H16O, CAS 1805-61-4)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: p-Isoamylphenol  (C11H16O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        4Isopentylphenol;
 formula     C11H16O;
+reviewStatus interim;
 CAS         1805-61-4;
 InChIKey    YSNKZJBCZRIRQO-UHFFFAOYSA-N;
 MW          164.248;      // g/mol [origin=calculated method=formula-sum]
-Tc          777.60;      // K   [origin=predictive method=joback]
+Tc          737.88;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          31.350;      // bar [origin=predictive method=joback]
-omega       0.6336;      // -   [origin=predictive method=lee-kesler]
-Tb          558.14;      // K   [origin=predictive method=joback]
-HvapTb      54982.0;      // J/mol [origin=predictive method=joback]
+omega       0.6336;      // -   [origin=derived method=lee-kesler]
+Tb          529.63;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      58154.4;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.8188855  2139.3011  -85.1601);
+    Trange        (370.0  549.6);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1249.7502 -1.0396282 0.0003271718);
+    Trange        (370.0  529.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.257018  0.00182206  0);
+    Trange        (370.0  529.6);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -15.321304;
+        B     3349.707;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  370.0;
+        Tmax  529.6;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.6768194;
+        D     -0.00084338;
+        E     0;
+        Tmin  370.0;
+        Tmax  529.6;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.044365389;
+    B     0;
+    Tc    814.81;
+    n     0.84319;
+    Tmin  370.0;
+    Tmax  529.6;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-51.618 1.13044 -0.00086536 2.778e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-48.419369 1.1235867 -0.00077387648 2.1916033e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -216735.0;      // J/mol ideal gas [network, indicative only]
+    s_298     502.528;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 75655.0; }
 }
 groups
 {
     unifac ( { group CH3; count 2; } { group CH2; count 1; } { group CH; count 1; } { group ACH; count 4; } { group ACCH2; count 1; } { group ACOH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 1; } { group CH; count 1; } { group ACH; count 4; } { group ACCH2; count 1; } { group ACOH; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group CH2; count 2; } { group CH; count 1; } { group dCH_ring; count 4; } { group dC_ring; count 2; } { group OH_phenol; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "4-(3-methylbutyl)phenol" "p-isoamylphenol" "phenol, 4-(3-methylbutyl)-" );
-standardThermochemistry
-{
-    dHf_298   -216430.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     495.0;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-2910.0
-}

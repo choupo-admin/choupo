@@ -1,0 +1,44 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,4-Dibromoresorcinol  (C6H4Br2O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        24Dibromoresorcinol;
+formula     C6H4Br2O2;
+reviewStatus interim;
+InChIKey    NOBVPWXWXQOUSS-UHFFFAOYSA-N;
+MW          267.904;      // g/mol [origin=calculated method=formula-sum]
+Tc          835.34;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          92.101;      // bar [origin=predictive method=joback]
+omega       1.0110;      // -   [origin=derived method=lee-kesler]
+Tb          588.95;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      60372.0;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.5146144  2236.2446  -92.9924);
+    Trange        (370.0  609.0);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (2555.4637 -1.6131726 0.00040185406);
+    Trange        (370.0  589.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.929514  0.00187687  0);
+    Trange        (370.0  589.0);
+}
+surfaceTension   // network, screening only
+{
+    A     0.068323952;
+    B     0;
+    Tc    906.08;
+    n     0.873537;
+    Tmin  370.0;
+    Tmax  589.0;
+}

@@ -1,40 +1,79 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: hentetracontane  (C41H84, CAS 7194-87-8)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: Hentetracontane  (C41H84)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        hentetracontane;
 formula     C41H84;
+reviewStatus interim;
 CAS         7194-87-8;
 InChIKey    IMQDQLFUWRBGGN-UHFFFAOYSA-N;
 MW          577.123;      // g/mol [origin=calculated method=formula-sum]
-Tc          1544.02;      // K   [origin=predictive method=joback]
-Pc          3.765;      // bar [origin=predictive method=joback]
-omega       -0.3309;      // -   [origin=predictive method=lee-kesler]
-Tb          1137.68;      // K   [origin=predictive method=joback]
-HvapTb      106860.0;      // J/mol [origin=predictive method=joback]
-
-vaporPressure
+liquidDensity
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         polynomial;   // network, screening only
+    coefficients  (1072.9648 -1.0037552 0.00034526427);
+    Trange        (360.0  550.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  6.8462559  0.00110301  0);
+    Trange        (360.0  550.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -11.806973;
+        B     2477.5564;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  360.0;
+        Tmax  550.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.3489594;
+        D     -0.00139278;
+        E     0;
+        Tmin  360.0;
+        Tmax  550.0;
+    }
+}
+surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
+{
+    A     0.094904443;
+    B     0;
+    Tc    1153.85;
+    n     3.82878;
+    Tmin  360.0;
+    Tmax  550.0;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-34.381 3.89884 -0.0022066 4.767e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, expected within the project tolerance at 298.15 K; group-contribution shape
+    coefficients  (-174.86441 4.5168492 -0.0027570987 6.7057951e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -885351.0;      // J/mol ideal gas [network, indicative only]
+    s_298     1751.549;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 207271.0; }
 }
 groups
 {
     unifac ( { group CH3; count 2; } { group CH2; count 39; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 39; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group CH2; count 39; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "hentetracontane, analytical standard" "DB-243573" "NS00044410" "Q11878802" "C41" "nc41" "n-c41" );
-standardThermochemistry
-{
-    dHf_298   -889570.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     1753.05;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=294340.0
-}

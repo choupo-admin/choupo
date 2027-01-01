@@ -1,0 +1,71 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Hexyl acetaminophen  (C15H21NO4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        hexylAcetaminophen;
+formula     C15H21NO4;
+reviewStatus interim;
+InChIKey    QWBBNHZKIXNKGJ-UHFFFAOYSA-N;
+MW          279.336;      // g/mol [origin=calculated method=formula-sum]
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1487.0025 -1.3081832 0.00044597362);
+    Trange        (200.0  550.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.8635251  0.00130825  0);
+    Trange        (200.0  550.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -16.021242;
+        B     4121.8589;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  550.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.6590934;
+        D     -0.00047148;
+        E     0;
+        Tmin  200.0;
+        Tmax  550.0;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.078919829;
+    B     0;
+    Tc    1153.85;
+    n     2.21384;
+    Tmin  200.0;
+    Tmax  550.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-25.846538 1.4771336 -0.00093559108 2.2593374e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -742829.0;      // J/mol ideal gas [network, indicative only]
+    s_298     704.205;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 131908.0; }
+}

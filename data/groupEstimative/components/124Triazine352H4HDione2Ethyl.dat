@@ -1,0 +1,29 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,2,4-Triazine-3,5(2H,4H)-dione, 2-ethyl-  (C5H7N3O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        124Triazine352H4HDione2Ethyl;
+formula     C5H7N3O2;
+reviewStatus interim;
+InChIKey    OZQFXJWREVGCAU-UHFFFAOYSA-N;
+MW          141.130;      // g/mol [origin=calculated method=formula-sum]
+Tc          962.56;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          66.206;      // bar [origin=predictive method=joback]
+omega       0.8221;      // -   [origin=derived method=lee-kesler]
+Tb          674.50;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      65004.2;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.119019  2266.9833  -123.361);
+    Trange        (200.0  694.5);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (8.5619323 0.52718501 -0.00029764034 4.7885022e-08);
+    Trange        (298.15  1000);
+}

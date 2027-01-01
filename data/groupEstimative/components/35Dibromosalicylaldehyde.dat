@@ -1,45 +1,72 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 3,5-dibromosalicylaldehyde  (C7H4Br2O2, CAS 90-59-5)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
-  WARNING: Joback fragmentation INCOMPLETE -- group atoms do not close the
-  formula C7H4Br2O2 (delta C+1H+1O+1; Joback lacks these groups).  The `joback`
-  block AND every property estimate below are therefore UNRELIABLE for this
-  compound.  Identity and UNIFAC groups are still valid.
+  Component: 3,5-Dibromo-2-hydroxybenz-aldehyde  (C7H4Br2O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        35Dibromosalicylaldehyde;
 formula     C7H4Br2O2;
+reviewStatus interim;
 CAS         90-59-5;
 InChIKey    JHZOXYGFQMROFJ-UHFFFAOYSA-N;
-jobackIncomplete   true;   // group atoms do not close the formula
 MW          279.915;      // g/mol [origin=calculated method=formula-sum]
-Tc          850.87;      // K   [origin=predictive method=joback]
-Pc          63.189;      // bar [origin=predictive method=joback]
-omega       0.6926;      // -   [origin=predictive method=lee-kesler]
-Tb          585.76;      // K   [origin=predictive method=joback]
-HvapTb      58287.0;      // J/mol [origin=predictive method=joback]
+// no Joback value: the groups below do not cover the whole molecule
+Tc          808.51;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          66.314;      // bar [origin=predictive method=joback]
+omega       0.9559;      // -   [origin=derived method=lee-kesler]
+Tb          577.40;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      54719.7;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.2537902  2104.9628  -81.8905);
+    Trange        (360.0  597.4);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (2617.2143 -1.8519988 0.00050808787);
+    Trange        (360.0  577.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.9486869  0.00162524  0);
+    Trange        (360.0  577.4);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -11.695048;
+        B     2151.4307;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  360.0;
+        Tmax  577.4;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.073880552;
+    B     0;
+    Tc    888.31;
+    n     1.06147;
+    Tmin  360.0;
+    Tmax  577.4;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-20.82 0.71 -0.00080628 3.458e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (4.1239128 0.66940378 -0.0005652104 1.8698757e-07);
+    Trange        (298.15  1000);
 }
 groups
 {
     unifac ( { group ACH; count 2; } { group AC; count 3; } { group ACOH; count 1; } { group CHO; count 1; } { group Br; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 2; } { group AC; count 3; } { group ACOH; count 1; } { group CHO; count 1; } { group Br; count 2; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group dCH_ring; count 2; } { group dC_ring; count 4; } { group Br; count 2; } { group OH_phenol; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "3,5-bis(bromanyl)-2-oxidanyl-benzaldehyde" "3,5-dibromo-2-hydroxybenzaldehyde" "dalyde" "3,5-dibromosalicylaldeyde" "2-hydroxy-3,5-dibromobenzaldehyde" "benzaldehyde, 3,5-dibromo-2-hydroxy-" "salicylaldehyde, 3,5-dibromo-" "3,5-dibromosilicylaldehyde" "salicylaldehyde, 3,5-dibromo- (6ci,7ci,8ci)" "3,5-dibromsalicylaldehyd" "salicylaldehyde,5-dibromo-" "3,5-dibromosalicyladehyde" );
-standardThermochemistry
-{
-    dHf_298   -22420.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     519.32;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=19190.0
-}

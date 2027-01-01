@@ -30,11 +30,13 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 3; } { group OH; count 1; } { group C=C; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 3; } { group C=C; count 1; } { group OH_t; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 3; } { group dC; count 2; } { group OH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "prop-1-en-1,2-dimethyl-1-ol" "3-methyl-2-buten-2-ol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -201120.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     386.75;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-82480.0
 }

@@ -1,0 +1,76 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: S-(1,2,2-trifluoroethyl) trifluorothioacetate  (C4H2F6OS)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        s122TrifluoroethylTrifluorothioacetate;
+formula     C4H2F6OS;
+reviewStatus interim;
+InChIKey    SDOAIEWGOUWXJW-UHFFFAOYSA-N;
+MW          212.107;      // g/mol [origin=calculated method=formula-sum]
+Tc          496.06;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          32.393;      // bar [origin=predictive method=joback]
+omega       0.5853;      // -   [origin=derived method=lee-kesler]
+Tb          352.30;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      32310.8;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.0591224  1208.2803  -54.2102);
+    Trange        (200.0  372.3);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (2614.7415 -4.2355514 0.0024928185);
+    Trange        (200.0  352.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.0579042  0.00155202  0);
+    Trange        (200.0  352.3);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.725612;
+        B     1464.0793;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  352.3;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.7589816;
+        D     -0.00240837;
+        E     0;
+        Tmin  200.0;
+        Tmax  352.3;
+    }
+}
+surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
+{
+    A     0.14486962;
+    B     0;
+    Tc    542.00;
+    n     2.47208;
+    Tmin  200.0;
+    Tmax  352.3;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (14.031336 0.70831858 -0.00067807725 2.4163109e-07);
+    Trange        (298.15  1000);
+}

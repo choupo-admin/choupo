@@ -1,0 +1,35 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,1-dimethylhydrazine  (C2H8N2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        11Dimethylhydrazine;
+formula     C2H8N2;
+reviewStatus interim;
+InChIKey    RHUYHJGZWVXEHW-UHFFFAOYSA-N;
+MW          60.100;      // g/mol [origin=calculated method=formula-sum]
+Tc          521.77;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          54.465;      // bar [origin=predictive method=joback]
+omega       0.3380;      // -   [origin=derived method=lee-kesler]
+Tb          337.14;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      32597.2;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.3341841  1250.7202  -48.1887);
+    Trange        (220.0  357.1);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1191.5246 -1.6017297 0.00081429816);
+    Trange        (220.0  337.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.5575592  0.00172572  0);
+    Trange        (220.0  337.1);
+}

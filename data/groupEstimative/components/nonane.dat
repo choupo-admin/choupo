@@ -1,0 +1,95 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: nonane  (C9H20)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        nonane;
+formula     C9H20;
+reviewStatus interim;
+InChIKey    BKIMMITUMNQMOS-UHFFFAOYSA-N;
+MW          128.259;      // g/mol [origin=calculated method=formula-sum]
+Tc          594.51;      // K   [origin=measured doi=10.1016/j.jct.2016.05.010,10.1021/acs.jced.8b00585]
+Pc          22.780;      // bar [origin=measured doi=10.1016/j.jct.2016.05.010]
+omega       0.4423;      // -   [origin=derived method=lee-kesler]
+Tb          423.80;      // K   [origin=measured doi=10.1016/j.fluid.2013.05.016,10.1021/je0301794,10.1021/je040002p]
+HvapTb      38565.5;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network anchored to measurements
+    // sources: doi:10.1016/j.fluid.2007.06.001 doi:10.1016/j.fluid.2009.09.024 doi:10.1016/j.fluid.2011.10.009 doi:10.1016/j.fluid.2013.05.016
+    //          doi:10.1016/j.fluid.2015.05.031 doi:10.1021/acs.jced.7b00875 doi:10.1021/acs.jced.8b00680 doi:10.1021/je0301794
+    //          doi:10.1021/je030222n doi:10.1021/je040002p doi:10.1021/je0502905 doi:10.1021/je100832h
+    //          doi:10.1021/je300799f doi:10.1021/je4009415 doi:10.1021/je500731x
+    coefficients  (3.8675065  1329.5345  -79.5005);
+    Trange        (220.0  443.8);
+}
+liquidDensity
+{
+    model         polynomial;   // measured-fit
+    // sources: doi:10.1016/j.fluid.2006.01.028 doi:10.1016/j.fluid.2007.01.022 doi:10.1016/j.fluid.2008.01.007 doi:10.1016/j.fluid.2009.09.024
+    //          doi:10.1016/j.fluid.2013.05.016 doi:10.1016/j.fluid.2015.05.031 doi:10.1016/j.fluid.2017.02.010 doi:10.1016/j.fluid.2018.02.015
+    //          doi:10.1016/j.jct.2003.11.008 doi:10.1016/j.jct.2004.08.003 doi:10.1016/j.jct.2004.09.021 doi:10.1016/j.jct.2005.03.024
+    //          doi:10.1016/j.jct.2005.10.011 doi:10.1016/j.jct.2008.02.020 doi:10.1016/j.jct.2008.09.006 doi:10.1016/j.jct.2010.11.013
+    //          doi:10.1016/j.jct.2013.09.017 doi:10.1016/j.jct.2014.01.022 doi:10.1016/j.jct.2014.03.007 doi:10.1016/j.jct.2017.09.027
+    //          doi:10.1016/j.jct.2018.04.019 doi:10.1016/j.jct.2019.04.002 doi:10.1016/j.tca.2004.11.022 doi:10.1021/acs.jced.7b00121
+    //          doi:10.1021/acs.jced.8b00554 doi:10.1021/je020196d doi:10.1021/je0301794 doi:10.1021/je040002p
+    //          doi:10.1021/je049540s doi:10.1021/je050159x doi:10.1021/je050316s doi:10.1021/je100145f
+    //          doi:10.1021/je100832h doi:10.1021/je101301s doi:10.1021/je200327s doi:10.1021/je200373q
+    //          doi:10.1021/je200757a doi:10.1021/je300799f doi:10.1021/je300899n doi:10.1021/je3011979
+    //          doi:10.1021/je400250u doi:10.1021/je400835u doi:10.1021/je4009415 doi:10.1021/je700202h
+    //          doi:10.1021/je700428f doi:10.1021/je8006875
+    coefficients  (896.3987 -0.44974213 -0.0005448119);
+    Trange        (220.0  423.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // measured-fit
+    // sources: doi:10.1016/j.tca.2004.11.022 doi:10.1021/je100145f
+    coefficients  (0  0  5.1905142  0.00153961  0);
+    Trange        (220.0  423.8);
+}
+liquidViscosity
+{
+    chemsepEq101   // measured-fit
+    // sources: doi:10.1016/j.fluid.2010.10.009 doi:10.1016/j.jct.2004.09.021 doi:10.1016/j.jct.2005.03.024 doi:10.1016/j.jct.2005.10.011
+    //          doi:10.1016/j.jct.2013.09.017 doi:10.1021/acs.jced.7b00121 doi:10.1021/je200757a doi:10.1021/je300899n
+    //          doi:10.1021/je400250u doi:10.1021/je400835u doi:10.1021/je700202h doi:10.1021/je700428f
+    {
+        A     -11.070291;
+        B     1123.3227;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  220.0;
+        Tmax  423.8;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.419942;
+        D     -0.00221745;
+        E     0;
+        Tmin  220.0;
+        Tmax  423.8;
+    }
+}
+surfaceTension   // measured-fit
+{
+    // sources: doi:10.1016/j.fluid.2006.01.028 doi:10.1021/je050159x doi:10.1021/je200757a
+    A     0.047899836;
+    B     0;
+    Tc    594.51;
+    n     1.0776;
+    Tmin  220.0;
+    Tmax  423.8;
+}
+groups
+{
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 7; } );   // modified UNIFAC (Dortmund) groups
+}

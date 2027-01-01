@@ -1,25 +1,80 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: n-cyclohexylaniline  (C12H17N, CAS 1821-36-9)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: aniline, N-cyclohexyl-  (C12H17N)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        nCyclohexylaniline;
 formula     C12H17N;
+reviewStatus interim;
 CAS         1821-36-9;
 InChIKey    TXTHKGMZDDTZFD-UHFFFAOYSA-N;
 MW          175.275;      // g/mol [origin=calculated method=formula-sum]
-Tc          810.17;      // K   [origin=predictive method=joback]
+Tc          784.31;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          30.156;      // bar [origin=predictive method=joback]
-omega       0.5056;      // -   [origin=predictive method=lee-kesler]
-Tb          570.56;      // K   [origin=predictive method=joback]
-HvapTb      51447.0;      // J/mol [origin=predictive method=joback]
+omega       0.5056;      // -   [origin=derived method=lee-kesler]
+Tb          552.35;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      55664.2;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.3436713  1974.5614  -97.166);
+    Trange        (290.0  572.3);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1271.4657 -0.97633708 0.00029199528);
+    Trange        (290.0  552.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.3135023  0.00150073  0);
+    Trange        (290.0  552.3);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.822445;
+        B     2823.98;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  290.0;
+        Tmax  552.3;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.8457518;
+        D     -0.00043771;
+        E     0;
+        Tmin  290.0;
+        Tmax  552.3;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.051678057;
+    B     0;
+    Tc    849.77;
+    n     0.822988;
+    Tmin  290.0;
+    Tmax  552.3;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   13578.5;      // J/mol ideal gas [network, indicative only]
+    s_298     474.752;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 75018.0; }
 }
 idealGasHeatCapacity
 {
@@ -30,11 +85,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH2; count 5; } { group ACH; count 5; } { group AC; count 1; } { group CHNH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 5; } { group AC; count 1; } { group CHNH; count 1; } { group c-CH2; count 5; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2_ring; count 5; } { group CH_ring; count 1; } { group dCH_ring; count 5; } { group dC_ring; count 1; } { group NH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "n-phenylcyclohexylamine" "benzenamine, n-cyclohexyl-" "aniline, n-cyclohexyl-" "cyclohexanamine, n-phenyl-" "diphenylamine, ar-hexahydro-" "cyclohexylphenylamine" "cyclohexyl-phenyl-amine" "cyclohexylamine, n-phenyl-" "cyclohexylamine, n-phenyl- (8ci)" );
-standardThermochemistry
-{
-    dHf_298   53310.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     527.18;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=276410.0
-}

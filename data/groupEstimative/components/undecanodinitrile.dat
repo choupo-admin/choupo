@@ -1,0 +1,84 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: undecanodinitrile  (C11H18N2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        undecanodinitrile;
+formula     C11H18N2;
+reviewStatus interim;
+InChIKey    ISIQQQYKUPBYSL-UHFFFAOYSA-N;
+MW          178.279;      // g/mol [origin=calculated method=formula-sum]
+Tc          809.42;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          18.515;      // bar [origin=predictive method=joback]
+omega       0.8681;      // -   [origin=derived method=lee-kesler]
+Tb          624.35;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      63926.4;      // J/mol [origin=derived method=Clapeyron]
+Tm          266.14;      // K   [origin=measured doi=10.1016/j.jct.2007.03.005]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.3787853  2232.5128  -113.833);
+    Trange        (266.1  644.3);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1209.1587 -0.98749046 0.00030649062);
+    Trange        (266.1  624.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.4524993  0.00153431  0);
+    Trange        (266.1  624.3);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.202452;
+        B     2294.6279;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  266.1;
+        Tmax  624.3;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.4912276;
+        D     -0.00102107;
+        E     0;
+        Tmin  266.1;
+        Tmax  624.3;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.062473422;
+    B     0;
+    Tc    960.53;
+    n     1.39883;
+    Tmin  266.1;
+    Tmax  624.3;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-51.555532 1.2556583 -0.00082048368 2.1222056e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   48609.0;      // J/mol ideal gas [network, indicative only]
+    s_298     611.467;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 87711.0; }
+}

@@ -1,0 +1,51 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: purine, 8-methoxy-  (C6H6N4O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        purine8Methoxy;
+formula     C6H6N4O;
+reviewStatus interim;
+InChIKey    DYZBUFCIYODTAZ-UHFFFAOYSA-N;
+MW          150.141;      // g/mol [origin=calculated method=formula-sum]
+Tc          930.74;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          60.750;      // bar [origin=predictive method=joback]
+omega       0.7038;      // -   [origin=derived method=lee-kesler]
+Tb          643.73;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      60235.2;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.0956101  2203.0779  -105.065);
+    Trange        (200.0  663.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.1791346  0.0014869  0);
+    Trange        (200.0  643.7);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -15.54649;
+        B     3685.0815;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  643.7;
+    }
+}
+surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
+{
+    A     0.092544604;
+    B     0;
+    Tc    990.35;
+    n     1.82158;
+    Tmin  200.0;
+    Tmax  643.7;
+}

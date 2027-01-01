@@ -14,7 +14,7 @@ MW          205.213;      // g/mol [origin=calculated method=formula-sum]
 Tc          820.43;      // K   [origin=predictive method=joback]
 Pc          29.030;      // bar [origin=predictive method=joback]
 omega       0.7455;      // -   [origin=predictive method=lee-kesler]
-Tb          602.41;      // K   [origin=predictive method=joback]
+Tb          602.41;      // K   [origin=predictive method=joback]  indicative only: Joback runs 40-60 K high here
 HvapTb      58907.0;      // J/mol [origin=predictive method=joback]
 
 vaporPressure
@@ -23,8 +23,7 @@ vaporPressure
 }
 groups
 {
-    unifac ( { group CH3; count 1; } { group CH; count 1; } { group ACH; count 5; } { group ACCH2; count 1; } { group COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
-    // UNRESOLVED unifac subgroup(s) not yet in data/standards/unifac/groups.dat: ?109:1
+    unifac ( { group CH3; count 1; } { group CH; count 1; } { group ACH; count 5; } { group ACCH2; count 1; } { group COO; count 1; } { group NCO; count 1; } );   // NCO is a group of the UNIFAC2 table only
     joback ( { group CH3; count 1; } { group CH2; count 1; } { group CH; count 1; } { group dCd; count 1; } { group dCH_ring; count 5; } { group dC_ring; count 1; } { group COO; count 1; } { group dO_oth; count 1; } { group Nd; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "methyl (2s)-2-isocyanato-3-phenyl-propanoate" "methyl (s)-(-)-2-isocyanato-3-phenylpropionate" "(s)-2-isocyanato-3-phenylpropionic acid methyl ester" "methyl (2s)-2-isocyanato-3-phenylpropanoate" "(s)-2-isocyanato-3-phenylpropanoic acid methyl ester" "benzenepropanoic acid, a-isocyanato-,methyl ester, (as)-" );

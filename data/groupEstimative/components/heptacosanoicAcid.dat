@@ -11,16 +11,8 @@ formula     C27H54O2;
 CAS         7138-40-1;
 InChIKey    VXZBFBRLRNDJCS-UHFFFAOYSA-N;
 MW          410.727;      // g/mol [origin=calculated method=formula-sum]
-Tc          1188.90;      // K   [origin=predictive method=joback]
-Pc          7.222;      // bar [origin=predictive method=joback]
-omega       0.5917;      // -   [origin=predictive method=lee-kesler]
-Tb          962.87;      // K   [origin=predictive method=joback]
-HvapTb      92860.0;      // J/mol [origin=predictive method=joback]
+// Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
 
-vaporPressure
-{
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
-}
 idealGasHeatCapacity
 {
     model         polynomial;   // J/(mol K), T in K [est: joback_gc]
@@ -30,11 +22,13 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 1; } { group CH2; count 25; } { group COOH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 25; } { group COOH; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2; count 25; } { group COOH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "carbocerate" "c27:0" "carboxylic acids, c27-47" "(c24-c44) alpha olefins, propionic acid reaction product" "563cbb30-089b-45e1-be24-439806fb6ff4" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -950880.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1260.84;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-167450.0
 }

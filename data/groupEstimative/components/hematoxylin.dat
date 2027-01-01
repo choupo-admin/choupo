@@ -11,16 +11,8 @@ formula     C16H14O6;
 CAS         517-28-2;
 InChIKey    WZUVPPKBWHMQCE-UHFFFAOYSA-N;
 MW          302.282;      // g/mol [origin=calculated method=formula-sum]
-Tc          1345.63;      // K   [origin=predictive method=joback]
-Pc          73.933;      // bar [origin=predictive method=joback]
-omega       2.4288;      // -   [origin=predictive method=lee-kesler]
-Tb          1080.06;      // K   [origin=predictive method=joback]
-HvapTb      128834.0;      // J/mol [origin=predictive method=joback]
+// Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
 
-vaporPressure
-{
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
-}
 idealGasHeatCapacity
 {
     model         polynomial;   // J/(mol K), T in K [est: joback_gc]
@@ -35,6 +27,7 @@ groups
 aliases     ( "7,11b-dihydro-6h-indeno[2,1-c]chromene-3,4,6a,9,10-pentol" "natural black i" "hematoxylin, trihydrate" "7,11b-dihydroindeno[2,1-c]chromene-3,4,6a,9,10(6h)-pentol" "hematoxyline" "hematoxilina" "7,11b-dihydroindeno(2,1-c)chromene-3,4,6a,9,10(6h)-pentol" "benz(b)indeno(1,2-d)pyran-3,4,6a,9,10(6h)-pentol, 7,11b-dihydro-" "benz[b]indeno[1,2-d]pyran-3,4,6a,9,10(6h)-pentol, 7,11b-dihydro-" "hematoxylin trihydrate" "agn-pc-00po5p" "hemotoxylin, trihydrate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -749920.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     528.58;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-423910.0
 }

@@ -1,0 +1,53 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 9-methyl-9H-carbazole  (C13H11N)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        9Methyl9HCarbazole;
+formula     C13H11N;
+reviewStatus interim;
+InChIKey    SDFLTYHTFPTIGX-UHFFFAOYSA-N;
+MW          181.238;      // g/mol [origin=calculated method=formula-sum]
+Tc          893.40;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          32.728;      // bar [origin=predictive method=joback]
+omega       0.5782;      // -   [origin=derived method=lee-kesler]
+Tb          633.21;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      56364.0;      // J/mol [origin=derived method=Clapeyron]
+Tm          361.00;      // K   [origin=measured doi=10.1021/acs.jced.5b00679]
+
+vaporPressure
+{
+    model         Antoine;   // network anchored to measurements
+    // sources: doi:10.1021/je900034d
+    coefficients  (3.958783  2128.1825  -94.8455);
+    Trange        (361.0  653.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.2476302  0.00124808  0);
+    Trange        (361.0  633.2);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.449076;
+        B     2391.7007;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  361.0;
+        Tmax  633.2;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.054112708;
+    B     0;
+    Tc    974.17;
+    n     0.884549;
+    Tmin  361.0;
+    Tmax  633.2;
+}

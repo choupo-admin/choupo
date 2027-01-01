@@ -1,0 +1,26 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Naphthalene-2-sulfinic acid  (C10H8O2S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        naphthalene2SulfinicAcid;
+formula     C10H8O2S;
+reviewStatus interim;
+InChIKey    LTSBKUWFXANFCU-UHFFFAOYSA-N;
+MW          192.232;      // g/mol [origin=calculated method=formula-sum]
+Tb          625.14;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      65583.0;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.4442986  2247.4903  -118.784);
+    Trange        (380.0  645.1);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1786.4373 -1.5901584 0.00051439785);
+    Trange        (380.0  625.1);
+}

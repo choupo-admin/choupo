@@ -1,0 +1,48 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: dimethyl (E)-1-methyl-2-methylcarbamoylvinyl phosphate  (C7H14NO5P)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        dimethylE1Methyl2MethylcarbamoylvinylPhosphate;
+formula     C7H14NO5P;
+reviewStatus interim;
+InChIKey    KRTSDMXIXPKRQR-AATRIKPKSA-N;
+MW          223.165;      // g/mol [origin=calculated method=formula-sum]
+Tb          698.49;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      66628.6;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.0572263  2301.167  -130.516);
+    Trange        (330.0  718.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.5568715  0.00156848  0);
+    Trange        (330.0  698.5);
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.441416;
+        D     -0.00095815;
+        E     0;
+        Tmin  330.0;
+        Tmax  698.5;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.068026296;
+    B     0;
+    Tc    1074.61;
+    n     1.82261;
+    Tmin  330.0;
+    Tmax  698.5;
+}

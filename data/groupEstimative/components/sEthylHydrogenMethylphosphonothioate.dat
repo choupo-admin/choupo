@@ -1,0 +1,20 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: S-Ethyl hydrogen methylphosphonothioate  (C3H9O2PS)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        sEthylHydrogenMethylphosphonothioate;
+formula     C3H9O2PS;
+reviewStatus interim;
+InChIKey    KBYLMULSXZPGSY-UHFFFAOYSA-N;
+MW          140.137;      // g/mol [origin=calculated method=formula-sum]
+Tb          579.03;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      65351.6;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.8447668  2299.9286  -103.744);
+    Trange        (200.0  599.0);
+}

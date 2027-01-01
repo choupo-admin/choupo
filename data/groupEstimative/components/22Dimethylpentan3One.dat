@@ -1,40 +1,90 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 2,2-dimethylpentan-3-one  (C7H14O, CAS 564-04-5)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 2,2-Dimethyl-3-pentanone  (C7H14O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        22Dimethylpentan3One;
 formula     C7H14O;
+reviewStatus interim;
 CAS         564-04-5;
 InChIKey    VLNUTKMHYLQCQB-UHFFFAOYSA-N;
 MW          114.188;      // g/mol [origin=calculated method=formula-sum]
-Tc          598.77;      // K   [origin=predictive method=joback]
+Tc          582.74;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          30.592;      // bar [origin=predictive method=joback]
-omega       0.3774;      // -   [origin=predictive method=lee-kesler]
-Tb          410.40;      // K   [origin=predictive method=joback]
-HvapTb      36626.0;      // J/mol [origin=predictive method=joback]
+omega       0.3774;      // -   [origin=derived method=lee-kesler]
+Tb          399.41;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      36630.3;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.00709  1334.9724  -65.7848);
+    Trange        (230.0  419.4);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1120.0165 -1.181618 0.00048312274);
+    Trange        (230.0  399.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.9365585  0.00171992  0);
+    Trange        (230.0  399.4);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -10.917158;
+        B     1092.8422;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  230.0;
+        Tmax  399.4;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.5490356;
+        D     -0.00192697;
+        E     0;
+        Tmin  230.0;
+        Tmax  399.4;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.059306671;
+    B     0;
+    Tc    614.48;
+    n     1.38158;
+    Tmin  230.0;
+    Tmax  399.4;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-20.589 0.76668 -0.0005101 1.3496e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-24.136445 0.79417006 -0.00050024673 1.2761615e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -309140.0;      // J/mol ideal-gas [origin=predictive method=joback]
+    s_298     416.49;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-118020.0
 }
 groups
 {
     unifac ( { group CH3; count 4; } { group C; count 1; } { group CH2CO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 4; } { group C; count 1; } { group CH2CO; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 4; } { group CH2; count 1; } { group C; count 1; } { group CdO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "tert-butyl ethyl ketone" "3-pentanone, 2,2-dimethyl-" "2,2-dimethyl-3-pentanone" "ethyl tert-butyl ketone" "3-pentanone,2-dimethyl-" "2,2-dimethyl-3-oxopentane" "3-pentanone,2,2-dimethyl-" );
-standardThermochemistry
-{
-    dHf_298   -309140.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     416.49;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-118020.0
-}

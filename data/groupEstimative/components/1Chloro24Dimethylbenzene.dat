@@ -30,11 +30,13 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group ACH; count 3; } { group ACCH3; count 2; } { group ACCl; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 3; } { group ACCH3; count 2; } { group ACCl; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group dCH_ring; count 3; } { group dC_ring; count 3; } { group Cl; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1-chloranyl-2,4-dimethyl-benzene" "4-chloro-m-xylene" "m-xylene, 4-chloro-" "benzene, 1-chloro-2,4-dimethyl-" "4-chloro-meta-xylene" "1-chloro-2,4-dimethyl-benzene" "2,4-dimethylchlorobenzene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -10600.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     382.28;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=97700.0
 }

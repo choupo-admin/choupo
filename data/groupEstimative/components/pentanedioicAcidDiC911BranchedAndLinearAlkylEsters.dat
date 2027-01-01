@@ -11,16 +11,8 @@ formula     C23H44O4;
 CAS         72828-54-7;
 InChIKey    HIRZAKOZLHMWTA-NHCUHLMSSA-N;
 MW          384.601;      // g/mol [origin=calculated method=formula-sum]
-Tc          1030.34;      // K   [origin=predictive method=joback]
-Pc          8.651;      // bar [origin=predictive method=joback]
-omega       0.8339;      // -   [origin=predictive method=lee-kesler]
-Tb          841.40;      // K   [origin=predictive method=joback]
-HvapTb      80830.0;      // J/mol [origin=predictive method=joback]
+// Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
 
-vaporPressure
-{
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
-}
 idealGasHeatCapacity
 {
     model         polynomial;   // J/(mol K), T in K [est: joback_gc]
@@ -30,11 +22,13 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 4; } { group CH2; count 13; } { group CH; count 2; } { group CH2COO; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 4; } { group CH2; count 13; } { group CH; count 2; } { group CH2COO; count 2; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 4; } { group CH2; count 15; } { group CH; count 2; } { group COO; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "o5-[(3r)-nonan-3-yl] o1-[(2r)-2-propylhexyl] pentanedioate" "5-o-[(3r)-nonan-3-yl] 1-o-[(2r)-2-propylhexyl] pentanedioate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1163170.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1135.42;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-482840.0
 }

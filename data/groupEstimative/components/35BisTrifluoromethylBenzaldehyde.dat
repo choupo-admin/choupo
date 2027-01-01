@@ -16,30 +16,12 @@ CAS         401-95-6;
 InChIKey    LDWLIXZSDPXYDR-UHFFFAOYSA-N;
 jobackIncomplete   true;   // group atoms do not close the formula
 MW          242.118;      // g/mol [origin=calculated method=formula-sum]
-Tc          578.70;      // K   [origin=predictive method=joback]
-Pc          25.793;      // bar [origin=predictive method=joback]
-omega       0.4385;      // -   [origin=predictive method=lee-kesler]
-Tb          407.74;      // K   [origin=predictive method=joback]
-HvapTb      29361.0;      // J/mol [origin=predictive method=joback]
+// no Joback value: the groups below do not cover the whole molecule
 
-vaporPressure
-{
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
-}
-idealGasHeatCapacity
-{
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-42.5 0.9914 -0.00095792 3.457e-07);
-    Trange        (200 1000);
-}
 groups
 {
     unifac ( { group ACH; count 3; } { group AC; count 3; } { group CHO; count 1; } { group CF3; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 3; } { group AC; count 3; } { group CHO; count 1; } { group CF3; count 2; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group C; count 2; } { group dCH_ring; count 3; } { group dC_ring; count 3; } { group F; count 6; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "3,5-di(trifluoromethyl)benzaldehyde" "mbt-bad" "ldwlixzsdpxydr-uhfffaoysa-" "wt515" "3,5-di(trifluoromethyl)benzaldhyde" "3,5-bis-trifluoromethyl-benzaldehyde" "3,5-bis(trifluoromethyl) benzaldehyde" "3,5-bis-(trifluoromethyl)benzaldehyde" "benzaldehyde, 3,5-bis(trifluoromethyl)-" "3,5-bis(trifluoromethyl)benzaldehyde 98%" "401-95-6 3,5-bis(trifluoromethyl)benzaldehyde" "3,5-ditrifluoromethylbenzaldehyde;3,5- di(trifluoromethyl)benzaldehyde;" );
-standardThermochemistry
-{
-    dHf_298   -1133210.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     581.13;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-1001170.0
-}

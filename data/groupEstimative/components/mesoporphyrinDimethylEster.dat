@@ -1,0 +1,17 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: mesoporphyrin, dimethyl ester  (C36H42N4O4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        mesoporphyrinDimethylEster;
+formula     C36H42N4O4;
+reviewStatus interim;
+InChIKey    LUUYUVIPWOKSNM-MFBGAUBSSA-N;
+MW          594.756;      // g/mol [origin=calculated method=formula-sum]
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  7.2757688  -0.00046784  0);
+    Trange        (200.0  550.0);
+}

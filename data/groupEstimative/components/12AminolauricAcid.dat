@@ -14,7 +14,7 @@ MW          215.337;      // g/mol [origin=calculated method=formula-sum]
 Tc          878.99;      // K   [origin=predictive method=joback]
 Pc          20.218;      // bar [origin=predictive method=joback]
 omega       1.1341;      // -   [origin=predictive method=lee-kesler]
-Tb          692.20;      // K   [origin=predictive method=joback]
+Tb          692.20;      // K   [origin=predictive method=joback]  indicative only: Joback runs 40-60 K high here
 HvapTb      70111.0;      // J/mol [origin=predictive method=joback]
 
 vaporPressure
@@ -30,11 +30,13 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH2; count 10; } { group CH2NH2; count 1; } { group COOH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 10; } { group CH2NH2; count 1; } { group COOH; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2; count 11; } { group COOH; count 1; } { group NH2; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "12-azanyldodecanoic acid" "12-aminododecanoic acid" "12-amino-dodecanoic acid" "dodecanoic acid, 12-amino-" ".omega.-aminolauric acid" "omega-aminododecanoic acid" "12-aminododecanoicacid;12-aminolauric acid;l-aminolauric acid;w-aminododecanoic acid;w-aminolauric acid;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -607490.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     728.16;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-227300.0
 }

@@ -1,40 +1,94 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: methyl 4-tert-butylbenzoate  (C12H16O2, CAS 26537-19-9)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: methyl 4-tert-butylbenzoate  (C12H16O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        methyl4TertButylbenzoate;
 formula     C12H16O2;
+reviewStatus interim;
 CAS         26537-19-9;
 InChIKey    UPIJOAFHOIWPLT-UHFFFAOYSA-N;
 MW          192.258;      // g/mol [origin=calculated method=formula-sum]
-Tc          778.07;      // K   [origin=predictive method=joback]
+Tc          741.31;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          24.267;      // bar [origin=predictive method=joback]
-omega       0.5343;      // -   [origin=predictive method=lee-kesler]
-Tb          560.81;      // K   [origin=predictive method=joback]
-HvapTb      51355.0;      // J/mol [origin=predictive method=joback]
+omega       0.5343;      // -   [origin=derived method=lee-kesler]
+Tb          534.31;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      55376.8;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network anchored to measurements
+    // sources: doi:10.1021/acs.jced.6b00470
+    coefficients  (4.6505499  2129.3832  -75.8717);
+    Trange        (340.0  554.3);
+}
+liquidDensity
+{
+    model         polynomial;   // measured-fit
+    // sources: doi:10.1021/acs.jced.6b00470
+    coefficients  (1345.927 -1.2817157 0.00045101206);
+    Trange        (340.0  534.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.3392693  0.00148143  0);
+    Trange        (340.0  534.3);
+}
+liquidViscosity
+{
+    chemsepEq101   // measured-fit
+    // sources: doi:10.1021/acs.jced.6b00470
+    {
+        A     -14.110294;
+        B     2668.4322;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  340.0;
+        Tmax  534.3;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.79036;
+        D     -0.0007806;
+        E     0;
+        Tmin  340.0;
+        Tmax  534.3;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.049633227;
+    B     0;
+    Tc    822.02;
+    n     1.03254;
+    Tmin  340.0;
+    Tmax  534.3;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-26.69 1.07648 -0.00067036 1.47e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-42.453787 1.1800996 -0.00080976847 2.2544869e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -377344.5;      // J/mol ideal gas [network, indicative only]
+    s_298     525.828;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 69457.0; }
 }
 groups
 {
     unifac ( { group CH3; count 4; } { group C; count 1; } { group ACH; count 4; } { group AC; count 2; } { group COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 4; } { group C; count 1; } { group ACH; count 4; } { group AC; count 2; } { group COO; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 4; } { group C; count 1; } { group dCH_ring; count 4; } { group dC_ring; count 2; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "methyl p-tert-butylbenzoate" "methyl 4-(tert-butyl)benzoate" "4-tert-butylbenzoic acid methyl ester" "benzoic acid, 4-(1,1-dimethylethyl)-, methyl ester" "methyl 4-tertbutylbenzoate" "methyl 4-t-butylbenzoate" "methyl p tert butyl benzoate" "4-tert-butyl-benzoic acid methyl ester" "p228" "benzoic acid,1-dimethylethyl)-, methyl ester" "p-tert-butyl benzoic acid methyl ester" );
-standardThermochemistry
-{
-    dHf_298   -391980.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     523.25;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-154590.0
-}

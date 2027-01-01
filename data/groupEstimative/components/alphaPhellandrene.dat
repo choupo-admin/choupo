@@ -1,25 +1,80 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: alpha-Phellandrene  (C10H16, CAS 99-83-2)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 5-isopropyl-2-methyl-1,3-cyclohexadiene  (C10H16)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        alphaPhellandrene;
 formula     C10H16;
+reviewStatus interim;
 CAS         99-83-2;
 InChIKey    OGLDWXZKYODSOB-UHFFFAOYSA-N;
 MW          136.238;      // g/mol [origin=calculated method=formula-sum]
-Tc          657.87;      // K   [origin=predictive method=joback]
+Tc          641.81;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          27.469;      // bar [origin=predictive method=joback]
-omega       0.3334;      // -   [origin=predictive method=lee-kesler]
-Tb          450.81;      // K   [origin=predictive method=joback]
-HvapTb      39141.0;      // J/mol [origin=predictive method=joback]
+omega       0.3334;      // -   [origin=derived method=lee-kesler]
+Tb          439.80;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      41548.8;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.220825  1583.5076  -64.1261);
+    Trange        (200.0  459.8);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1144.1582 -1.1731415 0.000466996);
+    Trange        (200.0  439.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.0285747  0.00172527  0);
+    Trange        (200.0  439.8);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -11.349784;
+        B     1337.6768;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  439.8;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.571963;
+        D     -0.0017466;
+        E     0;
+        Tmin  200.0;
+        Tmax  439.8;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.063043043;
+    B     0;
+    Tc    676.62;
+    n     1.40604;
+    Tmin  200.0;
+    Tmax  439.8;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   4774.5;      // J/mol ideal gas [network, indicative only]
+    s_298     450.225;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 49206.1; }
 }
 idealGasHeatCapacity
 {
@@ -30,11 +85,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 3; } { group CH2; count 1; } { group CH; count 2; } { group CH=CH; count 1; } { group CH=C; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 3; } { group CH; count 1; } { group CH=CH; count 1; } { group CH=C; count 1; } { group c-CH2; count 1; } { group c-CH; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 3; } { group CH; count 1; } { group CH2_ring; count 1; } { group CH_ring; count 1; } { group dCH_ring; count 3; } { group dC_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-methyl-5-propan-2-ylcyclohexa-1,3-diene" "(±)-α-phellandrene" "1,3-Cyclohexadiene, 2-methyl-5-(1-methylethyl)-" "2-methyl-5-(1-methylethyl)-1,3-cyclohexadiene" "5-isopropyl-2-methyl-1,3-cyclohexadiene" "6-isopropyl-3-methyl-1,3-cyclohexadiene" "alda-364" "menthadiene" "p-mentha-1,5-diene" "p-Mentha-1,5-diene (8CI)" "α-phellandrene" "alpha-fellandrene" );
-standardThermochemistry
-{
-    dHf_298   -96600.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     424.59;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=105620.0
-}

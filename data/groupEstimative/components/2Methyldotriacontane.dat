@@ -1,40 +1,79 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 2-methyldotriacontane  (C33H68, CAS 1720-11-2)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 2-methyldotriacontane  (C33H68)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        2Methyldotriacontane;
 formula     C33H68;
+reviewStatus interim;
 CAS         1720-11-2;
 InChIKey    ZMRQKNNNZMSHKH-UHFFFAOYSA-N;
 MW          464.907;      // g/mol [origin=calculated method=formula-sum]
-Tc          1190.73;      // K   [origin=predictive method=joback]
-Pc          5.217;      // bar [origin=predictive method=joback]
-omega       0.2354;      // -   [origin=predictive method=lee-kesler]
-Tb          954.20;      // K   [origin=predictive method=joback]
-HvapTb      88664.0;      // J/mol [origin=predictive method=joback]
-
-vaporPressure
+liquidDensity
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         polynomial;   // network, screening only
+    coefficients  (1077.0365 -0.99205386 0.00035080897);
+    Trange        (200.0  550.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  6.5888393  0.00115854  0);
+    Trange        (200.0  550.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.499868;
+        B     2586.9941;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  550.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.443066;
+        D     -0.00127085;
+        E     0;
+        Tmin  200.0;
+        Tmax  550.0;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.086335283;
+    B     0;
+    Tc    1153.85;
+    n     3.37518;
+    Tmin  200.0;
+    Tmax  550.0;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-28.791 3.14476 -0.0017746 3.81e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-141.64811 3.6513963 -0.0022322537 5.4486848e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -728424.0;      // J/mol ideal gas [network, indicative only]
+    s_298     1430.776;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 164931.0; }
 }
 groups
 {
     unifac ( { group CH3; count 3; } { group CH2; count 29; } { group CH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 3; } { group CH2; count 29; } { group CH; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 3; } { group CH2; count 29; } { group CH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "dotriacontane, 2-methyl-" "2-methyldotriaconlane" "hentriacontane, dimethyl-" );
-standardThermochemistry
-{
-    dHf_298   -729730.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     1431.9;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=224540.0
-}

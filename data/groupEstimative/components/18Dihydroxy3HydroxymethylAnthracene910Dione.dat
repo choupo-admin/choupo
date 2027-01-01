@@ -1,0 +1,20 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,8-dihydroxy-3-(hydroxymethyl)anthracene-9,10-dione  (C15H10O5)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        18Dihydroxy3HydroxymethylAnthracene910Dione;
+formula     C15H10O5;
+reviewStatus interim;
+InChIKey    YDQWDHRMZQUTBA-UHFFFAOYSA-N;
+MW          270.240;      // g/mol [origin=calculated method=formula-sum]
+surfaceTension   // network, screening only
+{
+    A     0.10821327;
+    B     0;
+    Tc    1153.85;
+    n     2.62324;
+    Tmin  500.0;
+    Tmax  550.0;
+}

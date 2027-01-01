@@ -1,0 +1,11 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,4-Cyclohexadiene-1-carboxylic acid, 3-((3-carboxy-4-hydroxy-5-methylphenyl)(2,6-dichloro-3-sulfophenyl)methylene)-5-methyl-6-oxo-  (C23H16Cl2O9S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        14Cyclohexadiene1CarboxylicAcid33Carboxy4Hydroxy5Methylpheny;
+formula     C23H16Cl2O9S;
+reviewStatus interim;
+InChIKey    GNKCWVPIWVNYKN-UHFFFAOYSA-N;
+MW          539.332;      // g/mol [origin=calculated method=formula-sum]

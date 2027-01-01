@@ -1,0 +1,64 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyrazole, 3-bromo-4,5-dihydro-5,5-tetramethylene-  (C6H9BrN2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        pyrazole3Bromo45Dihydro55Tetramethylene;
+formula     C6H9BrN2;
+reviewStatus interim;
+InChIKey    OTUQNLNRDLAORA-UHFFFAOYSA-N;
+MW          189.056;      // g/mol [origin=calculated method=formula-sum]
+Tc          833.81;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          60.093;      // bar [origin=predictive method=joback]
+omega       0.4953;      // -   [origin=derived method=lee-kesler]
+Tb          554.76;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      56953.6;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.5632884  2148.838  -83.271);
+    Trange        (200.0  574.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.0086042  0.00161449  0);
+    Trange        (200.0  554.8);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.934149;
+        B     2605.0037;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  554.8;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.8827612;
+        D     -0.00059204;
+        E     0;
+        Tmin  200.0;
+        Tmax  554.8;
+    }
+}
+surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
+{
+    A     0.068670624;
+    B     0;
+    Tc    853.47;
+    n     1.00634;
+    Tmin  200.0;
+    Tmax  554.8;
+}

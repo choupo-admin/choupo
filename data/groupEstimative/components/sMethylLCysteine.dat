@@ -1,40 +1,59 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: s-methyl-l-cysteine  (C4H9NO2S, CAS 1187-84-4)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: L-Cysteine, S-methyl-  (C4H9NO2S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        sMethylLCysteine;
 formula     C4H9NO2S;
+reviewStatus interim;
 CAS         1187-84-4;
 InChIKey    IDIDJDIHTAOVLG-VKHMYHEASA-N;
 MW          135.181;      // g/mol [origin=calculated method=formula-sum]
-Tc          806.78;      // K   [origin=predictive method=joback]
+Tc          782.52;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          48.834;      // bar [origin=predictive method=joback]
-omega       0.8277;      // -   [origin=predictive method=lee-kesler]
-Tb          577.50;      // K   [origin=predictive method=joback]
-HvapTb      58732.0;      // J/mol [origin=predictive method=joback]
+omega       0.8277;      // -   [origin=derived method=lee-kesler]
+Tb          560.13;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      65856.3;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (5.0321853  2304.4183  -101.677);
+    Trange        (200.0  580.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.9598981  0.00180896  0);
+    Trange        (200.0  560.1);
+}
+surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
+{
+    A     0.068958057;
+    B     0;
+    Tc    861.74;
+    n     1.05165;
+    Tmin  200.0;
+    Tmax  560.1;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (28.261 0.49681 -0.0002728 4.73e-08);
-    Trange        (200 1000);
+    model         polynomial;   // network, expected within the project tolerance at 298.15 K; group-contribution shape
+    coefficients  (25.064343 0.49599522 -0.00023596558 2.2958012e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -395984.0;      // J/mol ideal gas [network, indicative only]
+    s_298     472.717;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 80030.0; }
 }
 groups
 {
     unifac ( { group CH2; count 1; } { group CHNH2; count 1; } { group COOH; count 1; } { group CH3S; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 1; } { group CHNH2; count 1; } { group COOH; count 1; } { group CH3S; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2; count 1; } { group CH; count 1; } { group COOH; count 1; } { group NH2; count 1; } { group S; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "(2r)-2-azanyl-3-methylsulfanyl-propanoic acid" "s-methylcysteine" "h-cys(me)-oh" "s-methyl-dl-cysteine" "l-cysteine, s-methyl-" "(r)-2-amino-3-(methylthio)propanoic acid" "(r)-2-amino-3-(methylmercapto)propionic acid" "methylcysteine, l-" "(2r)-2-amino-3-methylthiopropanoic acid" "(2r)-2-amino-3-methylsulfanylpropanoic acid" "usaf cb-24" "methylcysteine" );
-standardThermochemistry
-{
-    dHf_298   -405780.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     468.41;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-263980.0
-}

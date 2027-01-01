@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Perlolidine  (C12H8N2O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        perlolidine;
+formula     C12H8N2O;
+reviewStatus interim;
+InChIKey    ULIAUQBOGQCMQM-UHFFFAOYSA-N;
+MW          196.209;      // g/mol [origin=calculated method=formula-sum]
+Tc          1012.59;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          50.086;      // bar [origin=predictive method=joback]
+omega       0.8724;      // -   [origin=derived method=lee-kesler]
+Tb          728.14;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      61875.5;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.7021224  2241.3909  -121.768);
+    Trange        (200.0  748.1);
+}

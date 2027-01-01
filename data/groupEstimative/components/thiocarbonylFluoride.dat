@@ -1,0 +1,65 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: thiocarbonyl fluoride  (CF2S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        thiocarbonylFluoride;
+formula     CF2S;
+reviewStatus interim;
+InChIKey    FOCAHLGSDWHSAH-UHFFFAOYSA-N;
+MW          82.067;      // g/mol [origin=calculated method=formula-sum]
+Tb          213.05;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      18281.5;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.2444042  854.02308  -11.5683);
+    Trange        (200.0  233.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.3786833  0.00072047  0);
+    Trange        (200.0  230.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -10.669355;
+        B     596.90314;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  230.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.2876212;
+        D     -0.00358994;
+        E     0;
+        Tmin  200.0;
+        Tmax  230.0;
+    }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (9.0253868 0.21457625 -0.00025629108 1.050913e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -383534.0;      // J/mol ideal gas [network, indicative only]
+    s_298     265.492;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 21364.0; }
+}

@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,2,4-trichloro-5-[(4-bromophenyl)amino]-4-cyclopentene-1,3-dione  (C11H5BrCl3NO2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        224Trichloro54BromophenylAmino4Cyclopentene13Dione;
+formula     C11H5BrCl3NO2;
+reviewStatus interim;
+InChIKey    FIUIFWCIDASZDI-UHFFFAOYSA-N;
+MW          369.420;      // g/mol [origin=calculated method=formula-sum]
+Tc          941.85;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          35.179;      // bar [origin=predictive method=joback]
+omega       1.0282;      // -   [origin=derived method=lee-kesler]
+Tb          707.00;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      67584.0;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.1161544  2392.3417  -124.986);
+    Trange        (200.0  727.0);
+}

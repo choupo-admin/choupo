@@ -14,7 +14,7 @@ MW          249.107;      // g/mol [origin=calculated method=formula-sum]
 Tc          952.89;      // K   [origin=predictive method=joback]
 Pc          44.150;      // bar [origin=predictive method=joback]
 omega       0.7522;      // -   [origin=predictive method=lee-kesler]
-Tb          679.28;      // K   [origin=predictive method=joback]
+Tb          679.28;      // K   [origin=predictive method=joback]  indicative only: Joback runs 40-60 K high here
 HvapTb      66969.0;      // J/mol [origin=predictive method=joback]
 
 vaporPressure
@@ -30,11 +30,13 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group ACH; count 8; } { group AC; count 3; } { group ACOH; count 1; } { group Br; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 8; } { group AC; count 3; } { group ACOH; count 1; } { group Br; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group dCH_ring; count 8; } { group dC_ring; count 4; } { group Br; count 1; } { group OH_phenol; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "4-(4-bromophenyl)phenol" "4'-bromobiphenyl-4-ol" "4'-bromo-(1,1'-biphenyl)-4-ol" "4'-bromo-[1,1'-biphenyl]-4-ol" "4-bromo-4 -hydroxybiphenyl" "(1,1'-biphenyl)-4-ol, 4'-bromo-" "[1,1'-biphenyl]-4-ol, 4'-bromo-" "4'-bromo[1,1'-biphenyl]-4-ol" "4-hydroxy-4'-bromobiphenyl" "4-hydroxyl-4'-bromobiphenyl" "l659" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   19600.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     481.93;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=125050.0
 }

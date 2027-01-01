@@ -1,0 +1,80 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: N-formylmorpholine  (C5H9NO2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        nFormylmorpholine;
+formula     C5H9NO2;
+reviewStatus interim;
+InChIKey    LCEDQNDDFOCWGG-UHFFFAOYSA-N;
+MW          115.132;      // g/mol [origin=calculated method=formula-sum]
+Tc          779.30;      // K   [origin=measured doi=10.1021/je060269j]
+Pc          50.800;      // bar [origin=measured doi=10.1021/je060269j]
+omega       0.3845;      // -   [origin=derived method=lee-kesler]
+Tb          513.10;      // K   [origin=measured doi=10.1016/j.jct.2012.04.016]
+HvapTb      51236.9;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network anchored to measurements
+    // sources: doi:10.1016/j.jct.2012.04.016 doi:10.1021/je060269j doi:10.1021/je100081v doi:10.1021/je4004417
+    coefficients  (4.5456969  2021.2706  -67.1896);
+    Trange        (300.0  533.1);
+}
+liquidDensity
+{
+    model         polynomial;   // measured-fit
+    // sources: doi:10.1021/je0498208 doi:10.1021/je060475r doi:10.1021/je7002513
+    coefficients  (1437.5521 -1.0706346 0.00031459216);
+    Trange        (300.0  513.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // measured-fit
+    // sources: doi:10.1021/je800999s
+    coefficients  (0  0  4.6441884  0.00188918  0);
+    Trange        (300.0  513.1);
+}
+liquidViscosity
+{
+    chemsepEq101   // measured-fit
+    // sources: doi:10.1021/je0498208 doi:10.1021/je060475r doi:10.1021/je7002513
+    {
+        A     -12.774964;
+        B     2355.4962;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  300.0;
+        Tmax  513.1;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.4189228;
+        D     -0.00102481;
+        E     0;
+        Tmin  300.0;
+        Tmax  513.1;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.062207284;
+    B     0;
+    Tc    779.30;
+    n     0.694344;
+    Tmin  300.0;
+    Tmax  513.1;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (0.74820597 0.48272308 -0.00028328755 5.9098019e-08);
+    Trange        (298.15  1000);
+}

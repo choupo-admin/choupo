@@ -14,7 +14,7 @@ MW          160.169;      // g/mol [origin=calculated method=formula-sum]
 Tc          855.05;      // K   [origin=predictive method=joback]
 Pc          34.440;      // bar [origin=predictive method=joback]
 omega       1.1377;      // -   [origin=predictive method=lee-kesler]
-Tb          650.34;      // K   [origin=predictive method=joback]
+Tb          650.34;      // K   [origin=predictive method=joback]  indicative only: Joback runs 40-60 K high here
 HvapTb      65116.0;      // J/mol [origin=predictive method=joback]
 
 vaporPressure
@@ -30,11 +30,13 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 1; } { group CH2; count 3; } { group CH; count 1; } { group COOH; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 3; } { group CH; count 1; } { group COOH; count 2; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2; count 3; } { group CH; count 1; } { group COOH; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "(3r)-3-methylhexanedioic acid" "(+)-3-methylhexanedioic acid" "(r)-(+)-3-methyladipic acid" "(r)-3-methyl-1,6-hexanedioic acid" "hexanedioic acid,3-methyl-, (3r)-" "hexanedioicacid, 3-methyl-, (r)-;hexanedioic acid, 3-methyl-, (r)-(+)- (8ci);(+)-3-methyladipic acid;(r)-(+)-3-methyladipic acid;(r)-3-methyl-1,6-hexanedioic acid;(r)-3-methyladipic acid;r-(+)-3-methyladipic acid;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -893630.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     525.4;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-682200.0
 }

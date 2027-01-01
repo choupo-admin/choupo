@@ -1,40 +1,88 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 2-butynoic acid  (C4H4O2, CAS 590-93-2)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 2-Butynoic acid  (C4H4O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        2ButynoicAcid;
 formula     C4H4O2;
+reviewStatus interim;
 CAS         590-93-2;
 InChIKey    LUEHNHVFDCZTGL-UHFFFAOYSA-N;
 MW          84.074;      // g/mol [origin=calculated method=formula-sum]
-Tc          666.76;      // K   [origin=predictive method=joback]
-Pc          54.627;      // bar [origin=predictive method=joback]
-omega       0.4821;      // -   [origin=predictive method=lee-kesler]
-Tb          445.63;      // K   [origin=predictive method=joback]
-HvapTb      43814.0;      // J/mol [origin=predictive method=joback]
+Tb          459.60;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      55277.5;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (5.0576397  1867.1664  -90.009);
+    Trange        (360.0  479.6);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1485.8589 -1.5200636 0.00057397835);
+    Trange        (360.0  459.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.4221341  0.0022193  0);
+    Trange        (360.0  459.6);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -11.403025;
+        B     1613.6827;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  360.0;
+        Tmax  459.6;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.4131864;
+        D     -0.00145858;
+        E     0;
+        Tmin  360.0;
+        Tmax  459.6;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.051751549;
+    B     0;
+    Tc    707.08;
+    n     0.956374;
+    Tmin  360.0;
+    Tmax  459.6;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (21.41 0.28482 -0.00017426 4.338e-08);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-2.9152859 0.38698033 -0.00028362978 8.3382071e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -163661.5;      // J/mol ideal gas [network, indicative only]
+    s_298     353.004;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 62489.0; }
 }
 groups
 {
     unifac ( { group CH3; count 1; } { group COOH; count 1; } { group C_C; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group COOH; count 1; } { group CtripleC; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group tC; count 2; } { group COOH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "but-2-ynoic acid" "tetrolic acid" "3-methylpropiolic acid" "1-propynecarboxylic acid" "2-butynoicacid" "tetrolic acid (8ci)" "b187" "l220" "tetrolicacid (6ci,7ci,8ci);1-propynecarboxylic acid;3-methylpropiolic acid;methylacetylenecarboxylic acid;methylpropynoic acid;" );
-standardThermochemistry
-{
-    dHf_298   -203860.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     336.68;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-158310.0
-}

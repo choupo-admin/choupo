@@ -1,40 +1,91 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 3,4-dimethyl-1-pentene  (C7H14, CAS 7385-78-6)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 3,4-Dimethyl-1-pentene  (C7H14)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        34Dimethyl1Pentene;
 formula     C7H14;
+reviewStatus interim;
 CAS         7385-78-6;
 InChIKey    WFHXQNMTMDKVJG-UHFFFAOYSA-N;
 MW          98.189;      // g/mol [origin=calculated method=formula-sum]
-Tc          530.72;      // K   [origin=predictive method=joback]
+Tc          525.13;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          29.795;      // bar [origin=predictive method=joback]
-omega       0.2713;      // -   [origin=predictive method=lee-kesler]
-Tb          355.56;      // K   [origin=predictive method=joback]
-HvapTb      29730.0;      // J/mol [origin=predictive method=joback]
+omega       0.2713;      // -   [origin=derived method=lee-kesler]
+Tb          351.82;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      31933.8;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (3.9258244  1140.3136  -60.927);
+    Trange        (200.0  371.8);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1077.7986 -1.4600711 0.00074805622);
+    Trange        (200.0  351.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.8403915  0.00167827  0);
+    Trange        (200.0  351.8);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -10.904433;
+        B     877.35144;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  351.8;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.4779684;
+        D     -0.00251393;
+        E     0;
+        Tmin  200.0;
+        Tmax  351.8;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.077393788;
+    B     0;
+    Tc    541.25;
+    n     1.7058;
+    Tmin  200.0;
+    Tmax  351.8;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-9.83 0.66066 -0.0003863 8.85e-08);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-35.871229 0.79799059 -0.00052513692 1.4419013e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -70462.5;      // J/mol ideal gas [network, expected within the project tolerance]
+    s_298     397.083;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 34517.0; }
 }
 groups
 {
     unifac ( { group CH3; count 3; } { group CH; count 2; } { group CH2=CH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 3; } { group CH; count 2; } { group CH2=CH; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 3; } { group CH; count 2; } { group dCH2; count 1; } { group dCH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "3,4-dimethylpent-1-ene" "1-pentene, 3,4-dimethyl-" "agn-pc-0cpr1t" "1-pentene,3,4-dimethyl-" "1-pentene, 3,4-dimethyl- (8ci)(9ci)" );
-standardThermochemistry
-{
-    dHf_298   -72940.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     405.02;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=91020.0
-}

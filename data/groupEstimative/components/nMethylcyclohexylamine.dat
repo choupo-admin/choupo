@@ -1,25 +1,82 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: n-methylcyclohexylamine  (C7H15N, CAS 100-60-7)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: N-methylcyclohexylamine  (C7H15N)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        nMethylcyclohexylamine;
 formula     C7H15N;
+reviewStatus interim;
 CAS         100-60-7;
 InChIKey    XTUVJUMINZSXGF-UHFFFAOYSA-N;
 MW          113.204;      // g/mol [origin=calculated method=formula-sum]
-Tc          636.36;      // K   [origin=predictive method=joback]
+Tc          620.83;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          35.771;      // bar [origin=predictive method=joback]
-omega       0.3695;      // -   [origin=predictive method=lee-kesler]
-Tb          429.48;      // K   [origin=predictive method=joback]
-HvapTb      38041.0;      // J/mol [origin=predictive method=joback]
+omega       0.3695;      // -   [origin=derived method=lee-kesler]
+Tb          419.00;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      39166.0;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network anchored to measurements
+    // sources: doi:10.1016/j.tca.2015.03.016
+    coefficients  (4.0261617  1387.1489  -73.9794);
+    Trange        (280.0  439.0);
+}
+liquidDensity
+{
+    model         polynomial;   // measured-fit
+    // sources: doi:10.1016/j.jct.2017.02.023
+    coefficients  (1172.3764 -1.1616988 0.00044249202);
+    Trange        (280.0  419.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.9050072  0.0018787  0);
+    Trange        (280.0  419.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.029833;
+        B     1663.7058;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  280.0;
+        Tmax  419.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.6099996;
+        D     -0.00147197;
+        E     0;
+        Tmin  280.0;
+        Tmax  419.0;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.055125158;
+    B     0;
+    Tc    644.62;
+    n     1.06686;
+    Tmin  280.0;
+    Tmax  419.0;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -99291.5;      // J/mol ideal gas [network, indicative only]
+    s_298     390.656;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 46977.0; }
 }
 idealGasHeatCapacity
 {
@@ -30,11 +87,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH2; count 5; } { group CH; count 1; } { group CH3NH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3NH; count 1; } { group c-CH2; count 5; } { group c-CH; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2_ring; count 5; } { group CH_ring; count 1; } { group NH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "n-methylcyclohexanamine" "n-cyclohexylmethylamine" "methylcyclohexylamine" "cyclohexanamine, n-methyl-" "cyclohexylamine, n-methyl-" "n-methyl-n-cyclohexylamine" "(methylamino)cyclohexane" "cyclohexyl(methyl)amine" "n-metyhcyclohexylamine" "1-methylcyclohexylamine" "n-methyl cyclohexylamine" "n-cyclohexyl-n-methylamine" );
-standardThermochemistry
-{
-    dHf_298   -80020.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     438.84;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=121900.0
-}

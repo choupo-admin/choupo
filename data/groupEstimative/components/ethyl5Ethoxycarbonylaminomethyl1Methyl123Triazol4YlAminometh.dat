@@ -1,0 +1,57 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Ethyl (5-(ethoxycarbonylaminomethyl)-1-methyl-1,2,3-triazol-4-yl)aminomethanoate  (C10H17N5O4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        ethyl5Ethoxycarbonylaminomethyl1Methyl123Triazol4YlAminometh;
+formula     C10H17N5O4;
+reviewStatus interim;
+InChIKey    DQINSKFGWQQYCC-UHFFFAOYSA-N;
+MW          271.277;      // g/mol [origin=calculated method=formula-sum]
+Tc          532.43;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          27.354;      // bar [origin=predictive method=joback]
+omega       1.3869;      // -   [origin=derived method=lee-kesler]
+Tb          420.26;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      27804.3;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (2.9078586  1024.2442  -67.3292);
+    Trange        (200.0  440.3);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1736.9262 -2.0525589 0.00092065497);
+    Trange        (200.0  420.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  6.067873  0.00087551  0);
+    Trange        (200.0  420.3);
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.2660184;
+        D     -0.00115373;
+        E     0;
+        Tmin  200.0;
+        Tmax  420.3;
+    }
+}
+surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
+{
+    A     0.098627276;
+    B     0;
+    Tc    646.55;
+    n     1.32243;
+    Tmin  200.0;
+    Tmax  420.3;
+}

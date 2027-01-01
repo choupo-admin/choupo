@@ -1,0 +1,21 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4-aminobenzenesulfonic acid  (C6H7NO3S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        4AminobenzenesulfonicAcid;
+formula     C6H7NO3S;
+reviewStatus interim;
+InChIKey    HVBSAKJJOYLTQU-UHFFFAOYSA-N;
+MW          173.186;      // g/mol [origin=calculated method=formula-sum]
+Tb          655.33;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      73090.3;      // J/mol [origin=derived method=Clapeyron]
+Tm          561.10;      // K   [origin=measured doi=10.1021/je500867u]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.5976836  2371.9294  -138.787);
+    Trange        (561.1  675.3);
+}

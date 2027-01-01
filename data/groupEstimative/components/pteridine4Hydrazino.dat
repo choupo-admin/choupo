@@ -1,0 +1,48 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pteridine, 4-hydrazino-  (C6H6N6)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        pteridine4Hydrazino;
+formula     C6H6N6;
+reviewStatus interim;
+InChIKey    IDWVTPLLYFMNEX-UHFFFAOYSA-N;
+MW          162.156;      // g/mol [origin=calculated method=formula-sum]
+Tc          940.30;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          74.445;      // bar [origin=predictive method=joback]
+omega       0.9638;      // -   [origin=derived method=lee-kesler]
+Tb          667.37;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      54008.7;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.6692498  2118.9713  -88.9783);
+    Trange        (200.0  687.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.3672548  0.00136254  0);
+    Trange        (200.0  667.4);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -16.818911;
+        B     4288.4717;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  667.4;
+    }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-11.204842 0.63521626 -0.00039659249 7.5860623e-08);
+    Trange        (298.15  1000);
+}

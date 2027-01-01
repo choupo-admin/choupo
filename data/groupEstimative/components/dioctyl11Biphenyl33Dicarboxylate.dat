@@ -1,0 +1,65 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: dioctyl [1,1'-biphenyl]-3,3'-dicarboxylate  (C30H42O4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        dioctyl11Biphenyl33Dicarboxylate;
+formula     C30H42O4;
+reviewStatus interim;
+InChIKey    ZNUPLXOKYOKFBJ-UHFFFAOYSA-N;
+MW          466.662;      // g/mol [origin=calculated method=formula-sum]
+Tm          302.15;      // K   [origin=measured doi=10.1016/j.fluid.2005.09.019]
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1301.5911 -1.0756095 0.00034036589);
+    Trange        (302.1  550.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  6.5390607  0.00075991  0);
+    Trange        (302.1  550.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -16.721815;
+        B     4334.6548;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  302.1;
+        Tmax  550.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.8024388;
+        D     -0.00028856;
+        E     0;
+        Tmin  302.1;
+        Tmax  550.0;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.07451903;
+    B     0;
+    Tc    1153.85;
+    n     2.72471;
+    Tmin  302.1;
+    Tmax  550.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-106.85958 2.9749784 -0.0019736751 5.2492892e-07);
+    Trange        (298.15  1000);
+}

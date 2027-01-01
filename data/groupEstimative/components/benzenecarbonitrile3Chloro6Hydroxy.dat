@@ -1,0 +1,71 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: benzenecarbonitrile, 3-chloro-6-hydroxy-  (C7H4ClNO)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        benzenecarbonitrile3Chloro6Hydroxy;
+formula     C7H4ClNO;
+reviewStatus interim;
+InChIKey    XWQDMIXVAYAZGB-UHFFFAOYSA-N;
+MW          153.565;      // g/mol [origin=calculated method=formula-sum]
+Tc          752.87;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          45.225;      // bar [origin=predictive method=joback]
+omega       0.7129;      // -   [origin=derived method=lee-kesler]
+Tb          532.51;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      52613.1;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.4646784  2051.5376  -72.4169);
+    Trange        (200.0  552.5);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -11.378157;
+        B     1856.8123;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  532.5;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.8038468;
+        D     -0.00043396;
+        E     0;
+        Tmin  200.0;
+        Tmax  532.5;
+    }
+}
+surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
+{
+    A     0.066267727;
+    B     0;
+    Tc    819.25;
+    n     0.838829;
+    Tmin  200.0;
+    Tmax  532.5;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-22.883626 0.75442525 -0.00061708632 1.9886568e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   29767.0;      // J/mol ideal gas [network, indicative only]
+    s_298     379.572;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 71360.0; }
+}

@@ -1,0 +1,63 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: N-vinyl caprolactam  (C8H13NO)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        nVinylCaprolactam;
+formula     C8H13NO;
+reviewStatus interim;
+InChIKey    JWYVGKFDLWWQJX-UHFFFAOYSA-N;
+MW          139.198;      // g/mol [origin=calculated method=formula-sum]
+Tc          747.26;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          35.728;      // bar [origin=predictive method=joback]
+omega       0.4369;      // -   [origin=derived method=lee-kesler]
+Tb          511.90;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      51502.4;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.5283898  1992.4559  -71.355);
+    Trange        (250.0  531.9);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1247.3965 -0.87148175 0.00024580396);
+    Trange        (250.0  511.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.9960997  0.00173442  0);
+    Trange        (250.0  511.9);
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.5357562;
+        D     -0.00118829;
+        E     0;
+        Tmin  250.0;
+        Tmax  511.9;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.058456368;
+    B     0;
+    Tc    787.54;
+    n     0.938432;
+    Tmin  250.0;
+    Tmax  511.9;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-23.062873 0.72493689 -0.00047173107 1.2155828e-07);
+    Trange        (298.15  1000);
+}

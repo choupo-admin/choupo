@@ -30,11 +30,13 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 1; } { group CH2; count 3; } { group CH2=CH; count 1; } { group CH2CO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 3; } { group CH2=CH; count 1; } { group CH2CO; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2; count 4; } { group dCH2; count 1; } { group dCH; count 1; } { group CdO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "oct-1-en-3-one" "vinyl amyl ketone" "amyl vinyl ketone" "pentyl vinyl ketone" "1-octen-3-one solution" "n-amyl vinyl ketone; n-pentyl vinyl ketone" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -195600.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     489.71;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-24600.0
 }

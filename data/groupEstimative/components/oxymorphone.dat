@@ -11,16 +11,8 @@ formula     C17H19NO4;
 CAS         76-41-5;
 InChIKey    UQCNKQCJZOAFTQ-ISWURRPUSA-N;
 MW          301.342;      // g/mol [origin=calculated method=formula-sum]
-Tc          1172.81;      // K   [origin=predictive method=joback]
-Pc          34.643;      // bar [origin=predictive method=joback]
-omega       1.6032;      // -   [origin=predictive method=lee-kesler]
-Tb          928.38;      // K   [origin=predictive method=joback]
-HvapTb      94707.0;      // J/mol [origin=predictive method=joback]
+// Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
 
-vaporPressure
-{
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
-}
 idealGasHeatCapacity
 {
     model         polynomial;   // J/(mol K), T in K [est: joback_gc]
@@ -35,6 +27,7 @@ groups
 aliases     ( "(4r,4as,7ar,12bs)-3-methyl-4a,9-bis(oxidanyl)-2,4,5,6,7a,13-hexahydro-1h-4,12-methanobenzofuro[3,2-e]isoquinoline-7-one" "numorphan" "oximorphonum" "oxymorphine" "dihydrohydroxymorphinone" "dihydroxymorphinone" "14-hydroxydihydromorphinone" "opana" "(-)-oxymorphone" "dihydro-14-hydroxymorphinone" "oxymorphone (inn)" "morphinone, dihydro-14-hydroxy-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -384490.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     420.84;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=40160.0
 }

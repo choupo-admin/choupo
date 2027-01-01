@@ -1,0 +1,67 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Ethylphosphine  (C2H7P)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        ethylphosphine;
+formula     C2H7P;
+reviewStatus interim;
+InChIKey    JLHMVTORNNQCRM-UHFFFAOYSA-N;
+MW          62.052;      // g/mol [origin=calculated method=formula-sum]
+Tb          289.97;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      26616.7;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.2187678  1073.4816  -35.1706);
+    Trange        (200.0  310.0);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1075.9907 -1.75971 0.0010727318);
+    Trange        (200.0  290.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.4134457  0.00207409  0);
+    Trange        (200.0  290.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -11.117148;
+        B     806.49597;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  290.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.2694766;
+        D     -0.00263472;
+        E     0;
+        Tmin  200.0;
+        Tmax  290.0;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.10381566;
+    B     0;
+    Tc    446.11;
+    n     1.81233;
+    Tmin  200.0;
+    Tmax  290.0;
+}

@@ -1,0 +1,26 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3-Guanidinopropanoic acid  (C4H9N3O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        3GuanidinopropanoicAcid;
+formula     C4H9N3O2;
+reviewStatus interim;
+InChIKey    KMXXSJLYVJEBHI-UHFFFAOYSA-N;
+MW          131.135;      // g/mol [origin=calculated method=formula-sum]
+Tb          672.66;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      83827.0;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.8569201  2431.9337  -171.351);
+    Trange        (490.0  692.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.1271818  0.00134926  0);
+    Trange        (490.0  672.7);
+}

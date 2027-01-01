@@ -1,0 +1,46 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-((4-(diethylamino)-2-hydroxybenzylidene)amino)-4-methylphenol  (C18H22N2O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        24Diethylamino2HydroxybenzylideneAmino4Methylphenol;
+formula     C18H22N2O2;
+reviewStatus interim;
+InChIKey    WESTYXAXFZMOJD-UHFFFAOYSA-N;
+MW          298.386;      // g/mol [origin=calculated method=formula-sum]
+Tm          493.15;      // K   [origin=measured doi=10.1021/je901049r]
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1473.3794 -1.2959165 0.00041217059);
+    Trange        (493.1  550.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  6.1500937  0.00060095  0);
+    Trange        (493.1  550.0);
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.6613118;
+        D     -0.00037931;
+        E     0;
+        Tmin  493.1;
+        Tmax  550.0;
+    }
+}
+surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
+{
+    A     0.064738009;
+    B     0;
+    Tc    1153.85;
+    n     1.91783;
+    Tmin  493.1;
+    Tmax  550.0;
+}

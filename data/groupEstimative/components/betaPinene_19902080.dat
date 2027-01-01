@@ -30,11 +30,13 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 2; } { group CH2; count 3; } { group CH; count 2; } { group C; count 1; } { group CH2=C; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2=C; count 1; } { group c-CH2; count 3; } { group c-CH; count 2; } { group c-C; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group dCH2; count 1; } { group CH2_ring; count 3; } { group CH_ring; count 2; } { group C_ring; count 1; } { group dC_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "(1r,5r)-6,6-dimethyl-4-methylidene-bicyclo[3.1.1]heptane" "(1r,5r)-2(10)-pinene" "(1r,5r)-6,6-dimethyl-2-methylenebicyclo[3.1.1]heptane" "(1r,5r)-6,6-dimethyl-2-methylenebicyclo(3.1.1)heptane" "d-beta-pinene" "beta-pinene-(+)" "beta-pinene, (+)-" "(1r)-(+)-beta-pinene" "(+)-2(10)-pinene" "(1r,5r)-pin-2(10)-ene" "2(10)-pinene, (1r,5r)-(+)-" "(1r,5r)-6,6-dimethyl-2-methylene-norpinane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -31150.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     385.92;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=182600.0
 }

@@ -1,0 +1,32 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 5,6-Benzoflavone, 3'-amino-  (C19H13NO2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        56Benzoflavone3Amino;
+formula     C19H13NO2;
+reviewStatus interim;
+InChIKey    PJEDNLOSNNXKKU-UHFFFAOYSA-N;
+MW          287.318;      // g/mol [origin=calculated method=formula-sum]
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.9469427  0.00079743  0);
+    Trange        (200.0  550.0);
+}
+surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
+{
+    A     0.11070219;
+    B     0;
+    Tc    1153.85;
+    n     2.60346;
+    Tmin  200.0;
+    Tmax  550.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-90.638752 1.6533307 -0.0013037396 4.1168285e-07);
+    Trange        (298.15  1000);
+}

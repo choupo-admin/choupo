@@ -1,40 +1,90 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: diphenyl succinate  (C16H14O4, CAS 621-14-7)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: Diphenyl succinate  (C16H14O4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        diphenylSuccinate;
 formula     C16H14O4;
+reviewStatus interim;
 CAS         621-14-7;
 InChIKey    YDPPRPIIZGLGCJ-UHFFFAOYSA-N;
 MW          270.284;      // g/mol [origin=calculated method=formula-sum]
-Tc          967.47;      // K   [origin=predictive method=joback]
+Tc          818.21;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          23.070;      // bar [origin=predictive method=joback]
-omega       0.8834;      // -   [origin=predictive method=lee-kesler]
-Tb          735.48;      // K   [origin=predictive method=joback]
-HvapTb      70576.0;      // J/mol [origin=predictive method=joback]
+omega       0.8834;      // -   [origin=derived method=lee-kesler]
+Tb          622.01;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      67719.8;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.6364852  2345.4975  -115.507);
+    Trange        (400.0  642.0);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1514.8384 -1.2810464 0.00039693869);
+    Trange        (400.0  622.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.7026792  0.00141124  0);
+    Trange        (400.0  622.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.98333;
+        B     3094.0889;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  400.0;
+        Tmax  622.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -2.0205352;
+        D     0.00030241;
+        E     0;
+        Tmin  400.0;
+        Tmax  622.0;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.058340917;
+    B     0;
+    Tc    956.94;
+    n     1.05554;
+    Tmin  400.0;
+    Tmax  622.0;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-28.648 1.2564 -0.0007198 1.16e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-44.584799 1.3536355 -0.00099154155 2.9003249e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -535070.0;      // J/mol ideal-gas [origin=predictive method=joback]
+    s_298     668.97;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-312080.0
 }
 groups
 {
     unifac ( { group ACH; count 10; } { group AC; count 2; } { group CH2COO; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 10; } { group AC; count 2; } { group CH2COO; count 2; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2; count 2; } { group dCH_ring; count 10; } { group dC_ring; count 2; } { group COO; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "diphenyl butanedioate" "succinic acid, diphenyl ester" "butanedioic acid, diphenyl ester" "butanedioic acid diphenyl ester" "butanedioic acid, 1,4-diphenyl ester" "butanedioic acid,1,4-diphenyl ester" );
-standardThermochemistry
-{
-    dHf_298   -535070.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     668.97;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-312080.0
-}

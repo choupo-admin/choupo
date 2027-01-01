@@ -1,40 +1,90 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: beta-bromoisovaleric acid  (C5H9BrO2, CAS 5798-88-9)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 3-Bromo-3-methylbutanoic acid  (C5H9BrO2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        betaBromoisovalericAcid;
 formula     C5H9BrO2;
+reviewStatus interim;
 CAS         5798-88-9;
 InChIKey    IEVAKUCVZWTRHQ-UHFFFAOYSA-N;
 MW          181.029;      // g/mol [origin=calculated method=formula-sum]
-Tc          742.41;      // K   [origin=predictive method=joback]
+Tc          715.01;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          43.226;      // bar [origin=predictive method=joback]
-omega       0.6613;      // -   [origin=predictive method=lee-kesler]
-Tb          522.44;      // K   [origin=predictive method=joback]
-HvapTb      49027.0;      // J/mol [origin=predictive method=joback]
+omega       0.6613;      // -   [origin=derived method=lee-kesler]
+Tb          503.16;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      55198.4;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.9286625  2128.0735  -70.884);
+    Trange        (350.0  523.2);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1747.3498 -1.2262735 0.00034035668);
+    Trange        (350.0  503.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.894232  0.00197555  0);
+    Trange        (350.0  503.2);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.774212;
+        B     2472.8208;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  350.0;
+        Tmax  503.2;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.8861648;
+        D     -0.00095061;
+        E     0;
+        Tmin  350.0;
+        Tmax  503.2;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.047745451;
+    B     0;
+    Tc    774.09;
+    n     0.868067;
+    Tmin  350.0;
+    Tmax  503.2;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-13.339 0.69364 -0.000564 1.823e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (9.4848575 0.56725659 -0.00035352162 8.5321988e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -479220.0;      // J/mol ideal-gas [origin=predictive method=joback]
+    s_298     416.06;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-335530.0
 }
 groups
 {
     unifac ( { group CH3; count 2; } { group CH2; count 1; } { group C; count 1; } { group COOH; count 1; } { group Br; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 1; } { group C; count 1; } { group COOH; count 1; } { group Br; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group CH2; count 1; } { group C; count 1; } { group Br; count 1; } { group COOH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "3-bromanyl-3-methyl-butanoic acid" "3-bromo-3-methylbutanoic acid" "3-bromo-3-methylbutyric acid" "butanoic acid, 3-bromo-3-methyl-" );
-standardThermochemistry
-{
-    dHf_298   -479220.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     416.06;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-335530.0
-}

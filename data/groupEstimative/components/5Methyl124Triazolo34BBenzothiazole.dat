@@ -1,0 +1,42 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 5-methyl-1,2,4-triazolo[3,4-b]benzothiazole  (C9H7N3S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        5Methyl124Triazolo34BBenzothiazole;
+formula     C9H7N3S;
+reviewStatus interim;
+InChIKey    DQJCHOQLCLEDLL-UHFFFAOYSA-N;
+MW          189.236;      // g/mol [origin=calculated method=formula-sum]
+Tc          989.59;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          48.971;      // bar [origin=predictive method=joback]
+omega       0.6794;      // -   [origin=derived method=lee-kesler]
+Tb          692.15;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      59692.1;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.8040018  2216.6912  -108.544);
+    Trange        (470.0  712.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.2984798  0.00136799  0);
+    Trange        (470.0  692.1);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -14.278268;
+        B     3114.4355;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  470.0;
+        Tmax  692.1;
+    }
+}

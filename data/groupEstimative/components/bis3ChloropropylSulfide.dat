@@ -30,11 +30,13 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH2; count 3; } { group CH2Cl; count 2; } { group CH2S; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 3; } { group CH2Cl; count 2; } { group CH2S; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2; count 6; } { group Cl; count 2; } { group S; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1-chloranyl-3-(3-chloranylpropylsulfanyl)propane" "bis(3-chloropropyl) sulfide" "propane, 1,1'-thiobis[3-chloro-" "propane, 1,1'-thiobis(3-chloro-" "propane,1,1'-thiobis[3-chloro- (9ci)" "1-chloro-3-(3-chloropropylsulfanyl)propane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -156780.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     517.96;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=8900.0
 }

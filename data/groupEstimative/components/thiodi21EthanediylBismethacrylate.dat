@@ -14,7 +14,7 @@ MW          258.332;      // g/mol [origin=calculated method=formula-sum]
 Tc          851.43;      // K   [origin=predictive method=joback]
 Pc          19.771;      // bar [origin=predictive method=joback]
 omega       0.8545;      // -   [origin=predictive method=lee-kesler]
-Tb          652.50;      // K   [origin=predictive method=joback]
+Tb          652.50;      // K   [origin=predictive method=joback]  indicative only: Joback runs 40-60 K high here
 HvapTb      62757.0;      // J/mol [origin=predictive method=joback]
 
 vaporPressure
@@ -30,11 +30,13 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 2; } { group CH2; count 3; } { group CH2=C; count 2; } { group COO; count 2; } { group CH2S; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 3; } { group CH2=C; count 2; } { group COO; count 2; } { group CH2S; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group CH2; count 4; } { group dCH2; count 2; } { group dC; count 2; } { group COO; count 2; } { group S; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-[2-(2-methylprop-2-enoyloxy)ethylsulfanyl]ethyl 2-methylprop-2-enoate" "sulfanediyldiethane-2,1-diyl bis(2-methylprop-2-enoate)" "2-propenoic acid, 2-methyl-, thiodi-2,1-ethanediyl ester" "2-propenoic acid, 2-methyl-, 1,1'-(thiodi-2,1-ethanediyl) ester" "2-propenoic acid, 2-methyl-, thiodi-2,1-ethanediyl ester, homopolymer" "2-propenoic acid, 2-methyl-, 1,1'-(thiodi-2,1-ethanediyl) ester, homopolymer" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -652420.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     769.87;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-378880.0
 }

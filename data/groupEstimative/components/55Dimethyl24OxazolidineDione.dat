@@ -1,0 +1,76 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 5,5-Dimethyl-2,4-oxazolidine-dione  (C5H7NO3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        55Dimethyl24OxazolidineDione;
+formula     C5H7NO3;
+reviewStatus interim;
+InChIKey    JYJFNDQBESEHJQ-UHFFFAOYSA-N;
+MW          129.115;      // g/mol [origin=calculated method=formula-sum]
+Tc          840.18;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          47.042;      // bar [origin=predictive method=joback]
+omega       0.5599;      // -   [origin=derived method=lee-kesler]
+Tb          577.01;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      57121.2;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.2725347  2031.5647  -100.881);
+    Trange        (350.0  597.0);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1619.3324 -1.3394282 0.00041681542);
+    Trange        (350.0  577.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.8706104  0.00181054  0);
+    Trange        (350.0  577.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.502514;
+        B     2554.783;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  350.0;
+        Tmax  577.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.4488192;
+        D     -0.00081944;
+        E     0;
+        Tmin  350.0;
+        Tmax  577.0;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.062517873;
+    B     0;
+    Tc    887.71;
+    n     0.830366;
+    Tmin  350.0;
+    Tmax  577.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (9.9795953 0.39150197 -0.00022861804 4.4134849e-08);
+    Trange        (298.15  1000);
+}

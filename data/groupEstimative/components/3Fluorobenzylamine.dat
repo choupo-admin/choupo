@@ -1,40 +1,90 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 3-fluorobenzylamine  (C7H8FN, CAS 100-82-3)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: benzylamine, 3-fluoro-  (C7H8FN)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        3Fluorobenzylamine;
 formula     C7H8FN;
+reviewStatus interim;
 CAS         100-82-3;
 InChIKey    QVSVMNXRLWSNGS-UHFFFAOYSA-N;
 MW          125.146;      // g/mol [origin=calculated method=formula-sum]
-Tc          678.95;      // K   [origin=predictive method=joback]
+Tc          682.27;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          40.986;      // bar [origin=predictive method=joback]
-omega       0.4717;      // -   [origin=predictive method=lee-kesler]
-Tb          463.22;      // K   [origin=predictive method=joback]
-HvapTb      43938.0;      // J/mol [origin=predictive method=joback]
+omega       0.4717;      // -   [origin=derived method=lee-kesler]
+Tb          465.49;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      46768.6;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.5541248  1834.9695  -62.0556);
+    Trange        (200.0  485.5);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1504.3873 -1.5964719 0.0006478531);
+    Trange        (200.0  465.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.9407346  0.00149046  0);
+    Trange        (200.0  465.5);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.923821;
+        B     1690.6071;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  465.5;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.632886;
+        D     -0.00089665;
+        E     0;
+        Tmin  200.0;
+        Tmax  465.5;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.073534774;
+    B     0;
+    Tc    716.13;
+    n     1.20048;
+    Tmin  200.0;
+    Tmax  465.5;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-10.499 0.6041 -0.00038096 8.93e-08);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-38.050224 0.74723195 -0.00057027045 1.7685575e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -125070.0;      // J/mol ideal-gas [origin=predictive method=joback]
+    s_298     399.38;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-17520.0
 }
 groups
 {
     unifac ( { group ACH; count 4; } { group AC; count 1; } { group CH2NH2; count 1; } { group ACF; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 4; } { group AC; count 1; } { group CH2NH2; count 1; } { group ACF; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2; count 1; } { group dCH_ring; count 4; } { group dC_ring; count 2; } { group F; count 1; } { group NH2; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "(3-fluorophenyl)methanamine" "m-fluorobenzylamine" "benzenemethanamine, 3-fluoro-" "1-(3-fluorophenyl)methanamine" "m-fluorobenzyl amine" "3-fluoro-benzylamine" "benzylamine, m-fluoro-" "(3-fluorophenyl)methylamine" "z1r cf" "3-fluoro benzylamine" "(3-fluorobenzyl)amine" "3-fluorobenzylamine 97%" );
-standardThermochemistry
-{
-    dHf_298   -125070.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     399.38;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-17520.0
-}

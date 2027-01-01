@@ -1,25 +1,73 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 1-pentanethiol  (C5H12S, CAS 110-66-7)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 1-pentanethiol  (C5H12S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        1Pentanethiol;
 formula     C5H12S;
+reviewStatus interim;
 CAS         110-66-7;
 InChIKey    ZRKMQKLGEQPLNS-UHFFFAOYSA-N;
 MW          104.211;      // g/mol [origin=calculated method=formula-sum]
-Tc          566.76;      // K   [origin=predictive method=joback]
+Tc          602.00;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          37.454;      // bar [origin=predictive method=joback]
-omega       0.3240;      // -   [origin=predictive method=lee-kesler]
-Tb          376.86;      // K   [origin=predictive method=joback]
-HvapTb      33461.0;      // J/mol [origin=predictive method=joback]
+omega       0.3240;      // -   [origin=derived method=lee-kesler]
+Tb          400.29;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      37962.2;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.1911836  1415.6147  -62.0728);
+    Trange        (200.0  420.3);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1163.6444 -1.2744906 0.00054184726);
+    Trange        (200.0  400.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.8028866  0.00165289  0);
+    Trange        (200.0  400.3);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -10.988674;
+        B     1080.6759;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  400.3;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.5029716;
+        D     -0.00185377;
+        E     0;
+        Tmin  200.0;
+        Tmax  400.3;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.070452364;
+    B     0;
+    Tc    615.84;
+    n     1.45796;
+    Tmin  200.0;
+    Tmax  400.3;
 }
 idealGasHeatCapacity
 {
@@ -27,14 +75,16 @@ idealGasHeatCapacity
     coefficients  (13.234 0.50612 -0.0002706 5.39e-08);
     Trange        (200 1000);
 }
-groups
-{
-    unifac ( { group CH3; count 1; } { group CH2; count 3; } { group CH2SH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
-    joback ( { group CH3; count 1; } { group CH2; count 4; } { group SH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
-}
-aliases     ( "pentane-1-thiol" "n-amyl mercaptan" "amyl mercaptan" "pentyl mercaptan" "pentanethiol" "pentylmercaptan" "pentalarm" "amyl mercaptans" "amyl sulfhydrate" "amyl thioalcohol" "thioamyl alcohol" "amyl hydrosulfide" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -108050.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     413.3;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=20610.0
 }
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2; count 3; } { group CH2SH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 3; } { group CH2SH; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH2; count 4; } { group SH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "pentane-1-thiol" "n-amyl mercaptan" "amyl mercaptan" "pentyl mercaptan" "pentanethiol" "pentylmercaptan" "pentalarm" "amyl mercaptans" "amyl sulfhydrate" "amyl thioalcohol" "thioamyl alcohol" "amyl hydrosulfide" );

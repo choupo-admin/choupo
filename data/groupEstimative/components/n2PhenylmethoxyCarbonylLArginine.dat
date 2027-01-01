@@ -1,0 +1,35 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: N2-[(Phenylmethoxy) carbonyl]-L-arginine  (C14H20N4O4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        n2PhenylmethoxyCarbonylLArginine;
+formula     C14H20N4O4;
+reviewStatus interim;
+InChIKey    SJSSFUMSAFMFNM-NSHDSACASA-N;
+MW          308.338;      // g/mol [origin=calculated method=formula-sum]
+Tb          520.15;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      42885.0;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (3.3017063  1312.1395  -122.052);
+    Trange        (450.0  540.2);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (2075.1025 -2.7080659 0.001178332);
+    Trange        (450.0  520.2);
+}
+surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
+{
+    A     0.08568592;
+    B     0;
+    Tc    800.24;
+    n     1.45061;
+    Tmin  450.0;
+    Tmax  520.2;
+}

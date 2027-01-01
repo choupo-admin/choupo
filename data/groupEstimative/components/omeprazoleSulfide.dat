@@ -1,0 +1,33 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Omeprazole sulfide  (C17H19N3O2S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        omeprazoleSulfide;
+formula     C17H19N3O2S;
+reviewStatus interim;
+InChIKey    XURCIPRUUASYLR-UHFFFAOYSA-N;
+MW          329.418;      // g/mol [origin=calculated method=formula-sum]
+Tm          392.15;      // K   [origin=measured doi=10.1016/j.fluid.2015.07.038]
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1599.5992 -1.5610224 0.00055036901);
+    Trange        (392.1  550.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  6.2247134  0.00071389  0);
+    Trange        (392.1  550.0);
+}
+surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
+{
+    A     0.087791295;
+    B     0;
+    Tc    1153.85;
+    n     2.68353;
+    Tmin  392.1;
+    Tmax  550.0;
+}

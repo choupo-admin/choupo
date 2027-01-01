@@ -1,0 +1,71 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: dodecafluoro-2-methylpentan-3-one  (C6F12O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        dodecafluoro2Methylpentan3One;
+formula     C6F12O;
+reviewStatus interim;
+InChIKey    RMLFHPWPTXWZNJ-UHFFFAOYSA-N;
+MW          316.041;      // g/mol [origin=calculated method=formula-sum]
+Tc          435.55;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          21.119;      // bar [origin=predictive method=joback]
+omega       0.6241;      // -   [origin=derived method=lee-kesler]
+Tb          322.14;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      29326.5;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network anchored to measurements
+    // sources: doi:10.1021/acs.jced.5b00623
+    coefficients  (3.891407  1022.8844  -58.9002);
+    Trange        (200.0  342.1);
+}
+liquidDensity
+{
+    model         polynomial;   // measured-fit
+    // sources: doi:10.1021/acs.jced.5b00623
+    coefficients  (2283.9969 -1.5665863 -0.0024118615);
+    Trange        (200.0  322.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.2638007  0.0018535  0);
+    Trange        (200.0  322.1);
+}
+liquidViscosity
+{
+    chemsepEq101   // measured-fit
+    // sources: doi:10.1021/acs.jced.7b00572 doi:10.1021/acs.jced.7b00902
+    {
+        A     -12.245985;
+        B     1439.6892;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  322.1;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // measured-fit
+    // sources: doi:10.1021/acs.jced.8b00132
+    {
+        A     0;
+        B     0;
+        C     -2.1481064;
+        D     -0.001703076;
+        E     -2.2376e-06;
+        Tmin  200.0;
+        Tmax  322.1;
+    }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-14.770466 1.2418314 -0.0013321359 5.1448026e-07);
+    Trange        (298.15  1000);
+}

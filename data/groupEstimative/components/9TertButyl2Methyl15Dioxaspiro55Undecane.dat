@@ -14,7 +14,7 @@ MW          226.36;      // g/mol [origin=calculated method=formula-sum]
 Tc          834.75;      // K   [origin=predictive method=joback]
 Pc          21.354;      // bar [origin=predictive method=joback]
 omega       0.4654;      // -   [origin=predictive method=lee-kesler]
-Tb          600.99;      // K   [origin=predictive method=joback]
+Tb          600.99;      // K   [origin=predictive method=joback]  indicative only: Joback runs 40-60 K high here
 HvapTb      53708.0;      // J/mol [origin=predictive method=joback]
 
 vaporPressure
@@ -35,6 +35,7 @@ groups
 aliases     ( "9-tert-butyl-4-methyl-1,5-dioxaspiro[5.5]undecane" "1,5-dioxaspiro(5.5)undecane, 9-(1,1-dimethylethyl)-2-methyl-" "1,5-dioxaspiro[5.5]undecane, 9-(1,1-dimethylethyl)-2-methyl-" "3-tert-butyl-10-methyl-7,11-dioxaspiro[5.5]undecane" "9-(1,1-dimethylethyl)-2-methyl-1,5-dioxaspiro(5.5)undecane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -495340.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     506.09;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-54600.0
 }

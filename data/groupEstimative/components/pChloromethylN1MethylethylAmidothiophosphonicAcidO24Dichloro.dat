@@ -1,0 +1,32 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: P-chloromethyl-N -(1-methylethyl)amidothiophosphonic acid, O-(2,4-dichlorophenyl) ester  (C10H13Cl3NOPS)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        pChloromethylN1MethylethylAmidothiophosphonicAcidO24Dichloro;
+formula     C10H13Cl3NOPS;
+reviewStatus interim;
+InChIKey    RVCWYKCFJRRIRC-UHFFFAOYSA-N;
+MW          332.604;      // g/mol [origin=calculated method=formula-sum]
+Tb          711.16;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      65281.3;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.917413  2269.4537  -130.985);
+    Trange        (200.0  731.2);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1814.0113 -1.79171 0.00063970567);
+    Trange        (200.0  711.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.8750333  0.0011342  0);
+    Trange        (200.0  711.2);
+}

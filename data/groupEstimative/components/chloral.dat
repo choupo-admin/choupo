@@ -30,11 +30,13 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CHO; count 1; } { group CCl3; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CHO; count 1; } { group CCl3; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group C; count 1; } { group Cl; count 3; } { group OdCH_al; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2,2,2-tris(chloranyl)ethanal" "trichloroacetaldehyde" "acetaldehyde, trichloro-" "2,2,2-trichloroacetaldehyde" "grasex" "trichloroethanal" "anhydrous chloral" "chloral (iupac)" "tri-chloro-acetaldehyde" "acetaldehyde, 2,2,2-trichloro-" "cloralio" "trichloro-acetaldehyde" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -226160.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     313.94;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-166510.0
 }

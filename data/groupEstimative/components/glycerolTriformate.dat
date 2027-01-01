@@ -1,0 +1,76 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: glycerol triformate  (C6H8O6)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        glycerolTriformate;
+formula     C6H8O6;
+reviewStatus interim;
+InChIKey    UFTFJSFQGQCHQW-UHFFFAOYSA-N;
+MW          176.124;      // g/mol [origin=calculated method=formula-sum]
+Tc          736.14;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          37.226;      // bar [origin=predictive method=joback]
+omega       0.8973;      // -   [origin=derived method=lee-kesler]
+Tb          541.91;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      59848.1;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.717261  2085.3814  -99.3021);
+    Trange        (300.0  561.9);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1733.9654 -1.5208938 0.00050579243);
+    Trange        (300.0  541.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.3737794  0.00126183  0);
+    Trange        (300.0  541.9);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.026977;
+        B     2573.5447;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  300.0;
+        Tmax  541.9;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.6565326;
+        D     -0.00031187;
+        E     0;
+        Tmin  300.0;
+        Tmax  541.9;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.061131716;
+    B     0;
+    Tc    833.71;
+    n     0.618545;
+    Tmin  300.0;
+    Tmax  541.9;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (48.096421 0.54591297 -0.00026803696 2.6764322e-08);
+    Trange        (298.15  1000);
+}

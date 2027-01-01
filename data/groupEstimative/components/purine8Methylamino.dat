@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: purine, 8-methylamino-  (C6H7N5)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        purine8Methylamino;
+formula     C6H7N5;
+reviewStatus interim;
+InChIKey    DNBMRENNZIQFFS-UHFFFAOYSA-N;
+MW          149.157;      // g/mol [origin=calculated method=formula-sum]
+Tc          1068.65;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          51.683;      // bar [origin=predictive method=joback]
+omega       0.7147;      // -   [origin=derived method=lee-kesler]
+Tb          748.91;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      60358.0;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.5242202  2202.3709  -122.97);
+    Trange        (200.0  768.9);
+}

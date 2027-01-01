@@ -1,0 +1,73 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: m-Cyanophenyl isothiocyanate  (C8H4N2S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        mCyanophenylIsothiocyanate;
+formula     C8H4N2S;
+reviewStatus interim;
+InChIKey    UXCYPHCFQAFVFH-UHFFFAOYSA-N;
+MW          160.194;      // g/mol [origin=calculated method=formula-sum]
+Tb          589.17;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      53666.6;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.0410884  2016.5065  -89.466);
+    Trange        (200.0  609.2);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1611.9456 -1.4275402 0.0004840616);
+    Trange        (200.0  589.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.0767311  0.00138386  0);
+    Trange        (200.0  589.2);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -11.578123;
+        B     1869.6165;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  589.2;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.7391938;
+        D     -0.00052461;
+        E     0;
+        Tmin  200.0;
+        Tmax  589.2;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.077853536;
+    B     0;
+    Tc    906.42;
+    n     1.21564;
+    Tmin  200.0;
+    Tmax  589.2;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-39.296156 0.84329624 -0.00068491979 2.1409366e-07);
+    Trange        (298.15  1000);
+}

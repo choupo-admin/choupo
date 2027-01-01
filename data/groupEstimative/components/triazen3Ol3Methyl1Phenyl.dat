@@ -1,0 +1,70 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: triazen-3-ol, 3-methyl-1-phenyl-  (C7H9N3O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        triazen3Ol3Methyl1Phenyl;
+formula     C7H9N3O;
+reviewStatus interim;
+InChIKey    NZZQYTAPSBWNOV-UHFFFAOYSA-N;
+MW          151.169;      // g/mol [origin=calculated method=formula-sum]
+Tc          748.30;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          33.374;      // bar [origin=predictive method=joback]
+omega       0.9145;      // -   [origin=derived method=lee-kesler]
+Tb          556.22;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      59119.4;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.5880223  2103.6868  -97.1306);
+    Trange        (200.0  576.2);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1424.5209 -1.1697899 0.00037670177);
+    Trange        (200.0  556.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.1482945  0.00146178  0);
+    Trange        (200.0  556.2);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.329127;
+        B     2492.0547;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  556.2;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.6596328;
+        D     -0.00057156;
+        E     0;
+        Tmin  200.0;
+        Tmax  556.2;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.068948044;
+    B     0;
+    Tc    855.72;
+    n     1.18039;
+    Tmin  200.0;
+    Tmax  556.2;
+}

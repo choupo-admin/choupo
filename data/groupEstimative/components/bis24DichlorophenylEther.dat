@@ -1,0 +1,76 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Bis(2,4-dichlorophenyl)ether  (C12H6Cl4O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        bis24DichlorophenylEther;
+formula     C12H6Cl4O;
+reviewStatus interim;
+InChIKey    ZRWRPGGXCSSBAO-UHFFFAOYSA-N;
+MW          307.979;      // g/mol [origin=calculated method=formula-sum]
+Tc          849.23;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          26.763;      // bar [origin=predictive method=joback]
+omega       0.6947;      // -   [origin=derived method=lee-kesler]
+Tb          622.88;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      61334.8;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.3937663  2331.7864  -91.4808);
+    Trange        (350.0  642.9);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1846.1039 -1.3665227 0.00038556873);
+    Trange        (350.0  622.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.5091867  0.00110658  0);
+    Trange        (350.0  622.9);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.65523;
+        B     2521.0073;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  350.0;
+        Tmax  622.9;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -2.1411996;
+        D     -0.00018152;
+        E     0;
+        Tmin  350.0;
+        Tmax  622.9;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.063106198;
+    B     0;
+    Tc    958.27;
+    n     1.36354;
+    Tmin  350.0;
+    Tmax  622.9;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-15.769327 1.1884589 -0.001017707 3.4734037e-07);
+    Trange        (298.15  1000);
+}

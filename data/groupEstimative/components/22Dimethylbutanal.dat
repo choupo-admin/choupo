@@ -30,11 +30,13 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 3; } { group CH2; count 1; } { group C; count 1; } { group CHO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 3; } { group CH2; count 1; } { group C; count 1; } { group CHO; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 3; } { group CH2; count 1; } { group C; count 1; } { group OdCH_al; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "butanal, 2,2-dimethyl-" "2,2-dimethyl-butyraldehyde" "butyraldehyde,2,2-dimethyl- (7ci,8ci); 2,2-dimethylbutanal; 2,2-dimethylbutyraldehyde" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -261500.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     369.49;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-97040.0
 }

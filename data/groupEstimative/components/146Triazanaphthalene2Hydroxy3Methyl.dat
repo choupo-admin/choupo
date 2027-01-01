@@ -1,0 +1,35 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,4,6-Triazanaphthalene, 2-hydroxy-3-methyl-  (C8H7N3O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        146Triazanaphthalene2Hydroxy3Methyl;
+formula     C8H7N3O;
+reviewStatus interim;
+InChIKey    DHVODZREXYLNGL-UHFFFAOYSA-N;
+MW          161.164;      // g/mol [origin=calculated method=formula-sum]
+Tc          984.55;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          61.708;      // bar [origin=predictive method=joback]
+omega       0.8141;      // -   [origin=derived method=lee-kesler]
+Tb          692.31;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      63992.6;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.9555263  2237.0161  -125.946);
+    Trange        (200.0  712.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.3433232  0.0013159  0);
+    Trange        (200.0  692.3);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-25.886219 0.7862906 -0.00055885869 1.4954728e-07);
+    Trange        (298.15  1000);
+}

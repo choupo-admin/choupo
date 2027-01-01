@@ -14,7 +14,7 @@ MW          278.524;      // g/mol [origin=calculated method=formula-sum]
 Tc          813.75;      // K   [origin=predictive method=joback]
 Pc          10.722;      // bar [origin=predictive method=joback]
 omega       0.7998;      // -   [origin=predictive method=lee-kesler]
-Tb          650.56;      // K   [origin=predictive method=joback]
+Tb          650.56;      // K   [origin=predictive method=joback]  indicative only: Joback runs 40-60 K high here
 HvapTb      58774.0;      // J/mol [origin=predictive method=joback]
 
 vaporPressure
@@ -30,11 +30,13 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH2; count 16; } { group CH2=CH; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 16; } { group CH2=CH; count 2; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2; count 16; } { group dCH2; count 2; } { group dCH; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "icosa-1,19-diene" "1,19-icosadiene" "1,19-icosadiene;1 19-eicosadiene;1 19-eicosadiene 97%" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -205270.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     925.84;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=293200.0
 }

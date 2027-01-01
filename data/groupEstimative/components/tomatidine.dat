@@ -11,16 +11,8 @@ formula     C27H45NO2;
 CAS         77-59-8;
 InChIKey    XYNPYHXGMWJBLV-VXPJTDKGSA-N;
 MW          415.662;      // g/mol [origin=calculated method=formula-sum]
-Tc          1273.25;      // K   [origin=predictive method=joback]
-Pc          12.664;      // bar [origin=predictive method=joback]
-omega       1.0428;      // -   [origin=predictive method=lee-kesler]
-Tb          1028.07;      // K   [origin=predictive method=joback]
-HvapTb      99018.0;      // J/mol [origin=predictive method=joback]
+// Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
 
-vaporPressure
-{
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
-}
 idealGasHeatCapacity
 {
     model         polynomial;   // J/(mol K), T in K [est: joback_gc]
@@ -35,6 +27,7 @@ groups
 aliases     ( "tomatidin" "5alpha-tomatidan-3beta-ol" "(3beta,5alpha,22beta,25s)-spirosolan-3-ol" "(3beta,5alpha,25s)-spirosolan-3-ol" "prestwick_473" "ambap77-59-8" "5alpha-tomatidan-3beta-ol (8ci)" "(22s,25s)-5alpha-spirosolan-3beta-ol" "spirosolan-3-ol, (3beta,5alpha,22beta,25s)-" "spirosolan-3-ol, (3beta,5alpha,22beta,25s)- (9ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -529670.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     753.36;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=258300.0
 }

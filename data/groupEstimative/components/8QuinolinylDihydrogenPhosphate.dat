@@ -1,0 +1,20 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 8-Quinolinyl dihydrogen phosphate  (C9H8NO4P)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        8QuinolinylDihydrogenPhosphate;
+formula     C9H8NO4P;
+reviewStatus interim;
+InChIKey    ZECSTTAOTMSGAM-UHFFFAOYSA-N;
+MW          225.140;      // g/mol [origin=calculated method=formula-sum]
+Tb          716.37;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      70497.7;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.1014483  2337.8231  -145.574);
+    Trange        (200.0  736.4);
+}

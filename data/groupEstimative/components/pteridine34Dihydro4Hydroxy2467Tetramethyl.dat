@@ -1,0 +1,17 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pteridine, 3,4-dihydro-4-hydroxy-2,4,6,7-tetramethyl-  (C10H14N4O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        pteridine34Dihydro4Hydroxy2467Tetramethyl;
+formula     C10H14N4O;
+reviewStatus interim;
+InChIKey    WTERMICHZWYZIK-UHFFFAOYSA-N;
+MW          206.249;      // g/mol [origin=calculated method=formula-sum]
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.8443693  0.00086033  0);
+    Trange        (200.0  550.0);
+}

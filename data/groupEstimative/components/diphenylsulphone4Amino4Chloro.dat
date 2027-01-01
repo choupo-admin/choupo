@@ -1,0 +1,20 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: diphenylsulphone, 4-amino-4'-chloro-  (C12H10ClNO2S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        diphenylsulphone4Amino4Chloro;
+formula     C12H10ClNO2S;
+reviewStatus interim;
+InChIKey    RWIUBJDOESNTFZ-UHFFFAOYSA-N;
+MW          267.727;      // g/mol [origin=calculated method=formula-sum]
+Tb          748.82;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      59192.2;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.4808645  2190.1893  -118.572);
+    Trange        (200.0  768.8);
+}

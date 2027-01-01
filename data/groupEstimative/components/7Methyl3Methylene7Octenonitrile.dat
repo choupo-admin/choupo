@@ -30,11 +30,13 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 1; } { group CH2; count 3; } { group CH2=C; count 2; } { group CH2CN; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 3; } { group CH2=C; count 2; } { group CH2CN; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2; count 4; } { group dCH2; count 2; } { group dC; count 2; } { group CN; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "7-methyl-3-methylidene-oct-7-enenitrile" "7-methyl-3-methylideneoct-7-enenitrile" "7-octenenitrile, 7-methyl-3-methylene-" "7-methyl-3-methylene-7-octenenitrile" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   146430.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     534.1;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=325080.0
 }

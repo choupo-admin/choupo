@@ -1,0 +1,57 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyrimidine, 4-chloro-6-hydroxy-5-methyl-  (C5H5ClN2O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        pyrimidine4Chloro6Hydroxy5Methyl;
+formula     C5H5ClN2O;
+reviewStatus interim;
+InChIKey    XZDABTAOUACVLS-UHFFFAOYSA-N;
+MW          144.558;      // g/mol [origin=calculated method=formula-sum]
+Tc          909.28;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          62.196;      // bar [origin=predictive method=joback]
+omega       0.6414;      // -   [origin=derived method=lee-kesler]
+Tb          621.04;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      63449.4;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.4231576  2270.8979  -106.961);
+    Trange        (200.0  641.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.9759857  0.00157279  0);
+    Trange        (200.0  621.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -14.343296;
+        B     3160.5444;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  621.0;
+    }
+}
+surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
+{
+    A     0.0813947;
+    B     0;
+    Tc    955.44;
+    n     1.56004;
+    Tmin  200.0;
+    Tmax  621.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (2.1446872 0.52220441 -0.00036055264 9.2358315e-08);
+    Trange        (298.15  1000);
+}

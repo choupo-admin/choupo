@@ -1,0 +1,61 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: trifluoromethanesulfinic acid, 2,2,2-trifluoro-1-methylethyl ester  (C4H4F6O2S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        trifluoromethanesulfinicAcid222Trifluoro1MethylethylEster;
+formula     C4H4F6O2S;
+reviewStatus interim;
+InChIKey    KYOJIASINBIEAG-UHFFFAOYSA-N;
+MW          230.122;      // g/mol [origin=calculated method=formula-sum]
+Tb          363.96;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      34903.7;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.2291144  1296.0313  -57.093);
+    Trange        (200.0  384.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.0764403  0.00173225  0);
+    Trange        (200.0  364.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -11.546555;
+        B     1336.853;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  364.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.8011136;
+        D     -0.00250147;
+        E     0;
+        Tmin  200.0;
+        Tmax  364.0;
+    }
+}
+surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
+{
+    A     0.15218811;
+    B     0;
+    Tc    559.94;
+    n     2.74324;
+    Tmin  200.0;
+    Tmax  364.0;
+}

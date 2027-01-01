@@ -30,11 +30,13 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 2; } { group CH2; count 3; } { group CH; count 1; } { group CH2Cl; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 3; } { group CH; count 1; } { group CH2Cl; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group CH2; count 4; } { group CH; count 1; } { group Cl; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1-chloranyl-5-methyl-hexane" "hexane, 1-chloro-5-methyl-" "isoheptyl chloride" "1-chloro-5-methylhexane;" "hexane,1-chloro-5-methyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -208830.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     452.56;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-6310.0
 }

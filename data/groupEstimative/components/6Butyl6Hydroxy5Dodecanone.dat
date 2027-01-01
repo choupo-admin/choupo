@@ -11,16 +11,8 @@ formula     C16H32O2;
 CAS         68391-60-6;
 InChIKey    LDVLAXPNJNJKCY-UHFFFAOYSA-N;
 MW          256.43;      // g/mol [origin=calculated method=formula-sum]
-Tc          881.30;      // K   [origin=predictive method=joback]
-Pc          15.023;      // bar [origin=predictive method=joback]
-omega       1.1356;      // -   [origin=predictive method=lee-kesler]
-Tb          708.50;      // K   [origin=predictive method=joback]
-HvapTb      73339.0;      // J/mol [origin=predictive method=joback]
+// Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
 
-vaporPressure
-{
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
-}
 idealGasHeatCapacity
 {
     model         polynomial;   // J/(mol K), T in K [est: joback_gc]
@@ -30,11 +22,13 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 3; } { group CH2; count 10; } { group C; count 1; } { group OH; count 1; } { group CH2CO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 3; } { group CH2; count 10; } { group C; count 1; } { group CH2CO; count 1; } { group OH_t; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 3; } { group CH2; count 11; } { group C; count 1; } { group OH; count 1; } { group CdO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "6-butyl-6-oxidanyl-dodecan-5-one" "5-dodecanone, 6-butyl-6-hydroxy-" "6-butyl-6-hydroxydodecan-5-one" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -647130.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     817.95;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-179060.0
 }

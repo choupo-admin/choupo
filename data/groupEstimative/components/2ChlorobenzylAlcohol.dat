@@ -1,40 +1,91 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 2-chlorobenzyl alcohol  (C7H7ClO, CAS 17849-38-6)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 2-Chlorobenzenemethanol  (C7H7ClO)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        2ChlorobenzylAlcohol;
 formula     C7H7ClO;
+reviewStatus interim;
 CAS         17849-38-6;
 InChIKey    MBYQPPXEXWRMQC-UHFFFAOYSA-N;
 MW          142.582;      // g/mol [origin=calculated method=formula-sum]
-Tc          727.76;      // K   [origin=predictive method=joback]
+Tc          694.69;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          43.340;      // bar [origin=predictive method=joback]
-omega       0.7721;      // -   [origin=predictive method=lee-kesler]
-Tb          521.03;      // K   [origin=predictive method=joback]
-HvapTb      55178.0;      // J/mol [origin=predictive method=joback]
+omega       0.7721;      // -   [origin=derived method=lee-kesler]
+Tb          497.35;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      51326.8;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.552752  1907.6215  -77.8224);
+    Trange        (350.0  517.4);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1468.9116 -1.0214607 0.00028176217);
+    Trange        (350.0  497.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.9883588  0.00156681  0);
+    Trange        (350.0  497.4);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -13.417028;
+        B     2520.5923;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  350.0;
+        Tmax  497.4;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.8173518;
+        D     -0.00035061;
+        E     0;
+        Tmin  350.0;
+        Tmax  497.4;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.052734174;
+    B     0;
+    Tc    765.16;
+    n     0.694079;
+    Tmin  350.0;
+    Tmax  497.4;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-4.899 0.5712 -0.00037196 9.15e-08);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-19.534868 0.65484447 -0.00050083021 1.5728065e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -130523.5;      // J/mol ideal gas [network, indicative only]
+    s_298     382.139;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 70436.0; }
 }
 groups
 {
     unifac ( { group ACH; count 4; } { group ACCH2; count 1; } { group OH; count 1; } { group ACCl; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 4; } { group ACCH2; count 1; } { group OH_p; count 1; } { group ACCl; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2; count 1; } { group dCH_ring; count 4; } { group dC_ring; count 2; } { group Cl; count 1; } { group OH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "(2-chlorophenyl)methanol" "benzenemethanol, 2-chloro-" "benzyl alcohol, o-chloro-" "(2-chlorophenyl)methan-1-ol" "2-chlorobenzenemethanol" "o-chlorobenzyl alcohol" "(2-chlorophenyl)-methanol" "2-chloro-benzenemethanol" "2-chlorobenzenemethanol;(2-chlorophenyl)methanol;o-chlorobenzyl alcohol;benzylalcohol, o-chloro- (6ci,8ci);" );
-standardThermochemistry
-{
-    dHf_298   -130720.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     400.38;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-37910.0
-}

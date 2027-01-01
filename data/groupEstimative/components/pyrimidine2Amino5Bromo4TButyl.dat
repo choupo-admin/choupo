@@ -1,0 +1,42 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyrimidine, 2-amino-5-bromo-4-t-butyl-  (C8H12BrN3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        pyrimidine2Amino5Bromo4TButyl;
+formula     C8H12BrN3;
+reviewStatus interim;
+InChIKey    WDRQTXCHDQOGQL-UHFFFAOYSA-N;
+MW          230.109;      // g/mol [origin=calculated method=formula-sum]
+Tb          654.94;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      62890.5;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.1899159  2286.1088  -108.576);
+    Trange        (200.0  674.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.4025104  0.00149137  0);
+    Trange        (200.0  654.9);
+}
+surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
+{
+    A     0.071097042;
+    B     0;
+    Tc    1007.60;
+    n     1.56133;
+    Tmin  200.0;
+    Tmax  654.9;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   132538.5;      // J/mol ideal gas [network, indicative only]
+    s_298     443.938;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 35440.0; }
+}

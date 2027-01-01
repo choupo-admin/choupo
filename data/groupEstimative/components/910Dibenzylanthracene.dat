@@ -11,16 +11,8 @@ formula     C28H22;
 CAS         3613-42-1;
 InChIKey    FMVRRCDBALUUBI-UHFFFAOYSA-N;
 MW          358.484;      // g/mol [origin=calculated method=formula-sum]
-Tc          1242.21;      // K   [origin=predictive method=joback]
-Pc          16.418;      // bar [origin=predictive method=joback]
-omega       0.9283;      // -   [origin=predictive method=lee-kesler]
-Tb          973.18;      // K   [origin=predictive method=joback]
-HvapTb      90016.0;      // J/mol [origin=predictive method=joback]
+// Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
 
-vaporPressure
-{
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
-}
 idealGasHeatCapacity
 {
     model         polynomial;   // J/(mol K), T in K [est: joback_gc]
@@ -30,11 +22,13 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group ACH; count 18; } { group AC; count 6; } { group ACCH2; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 18; } { group AC; count 6; } { group ACCH2; count 2; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2; count 2; } { group dCH_ring; count 18; } { group dC_ring; count 8; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "9,10-bis(phenylmethyl)anthracene" "anthracene, 9,10-bis(phenylmethyl)-" "fmvrrcdbaluubi-uhfffaoysa-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   436070.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     691.11;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=706520.0
 }

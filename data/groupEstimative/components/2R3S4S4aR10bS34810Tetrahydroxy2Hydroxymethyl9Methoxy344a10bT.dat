@@ -1,0 +1,11 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: (2R,3S,4S,4aR,10bS)-3,4,8,10-tetrahydroxy-2-(hydroxymethyl)-9-methoxy-3,4,4a,10b-tetrahydropyrano[3,2-c]isochromen-6(2H)-one  (C14H16O9)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        2R3S4S4aR10bS34810Tetrahydroxy2Hydroxymethyl9Methoxy344a10bT;
+formula     C14H16O9;
+reviewStatus interim;
+InChIKey    YWJXCIXBAKGUKZ-HJJNZUOJSA-N;
+MW          328.273;      // g/mol [origin=calculated method=formula-sum]

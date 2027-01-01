@@ -1,40 +1,83 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: tritriacontane  (C33H68, CAS 630-05-7)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: tritriacontane  (C33H68)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        tritriacontane;
 formula     C33H68;
+reviewStatus interim;
 CAS         630-05-7;
 InChIKey    SUJUOAZFECLBOA-UHFFFAOYSA-N;
 MW          464.907;      // g/mol [origin=calculated method=formula-sum]
-Tc          1194.06;      // K   [origin=predictive method=joback]
+Tc          1009.79;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          5.198;      // bar [origin=predictive method=joback]
-omega       0.2170;      // -   [origin=predictive method=lee-kesler]
-Tb          954.64;      // K   [origin=predictive method=joback]
-HvapTb      89052.0;      // J/mol [origin=predictive method=joback]
+omega       0.2170;      // -   [origin=derived method=lee-kesler]
+Tb          807.32;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      68158.3;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network anchored to measurements
+    // sources: doi:10.1021/je030236t
+    coefficients  (3.4160461  2129.1826  -182.984);
+    Trange        (350.0  827.3);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1061.2147 -0.9318277 0.00028785499);
+    Trange        (350.0  807.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  6.5849651  0.00119705  0);
+    Trange        (350.0  807.3);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.047474;
+        B     2431.9163;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  350.0;
+        Tmax  807.3;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.4271496;
+        D     -0.00129917;
+        E     0;
+        Tmin  350.0;
+        Tmax  807.3;
+    }
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-27.109 3.13884 -0.0017714 3.815e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, expected within the project tolerance at 298.15 K; group-contribution shape
+    coefficients  (-141.33364 3.6432898 -0.0022272978 5.4365881e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -721626.0;      // J/mol ideal gas [network, indicative only]
+    s_298     1440.772;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 273203.2; }
 }
 groups
 {
     unifac ( { group CH3; count 2; } { group CH2; count 31; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 31; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group CH2; count 31; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "n-tritriacontane" "CH3-[CH2]31-ch3" "CH3-(CH2)31-CH3" "tritriacontane, 98%" "tritriacontane; n-tritriacontane" "tritriacontane, analytical standard" "N-c-33" "HY-W540836" "bs-49205" "NS00010792" "t0968" "C08393" );
-standardThermochemistry
-{
-    dHf_298   -724450.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     1441.43;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=226980.0
-}

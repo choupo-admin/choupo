@@ -1,0 +1,26 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Butanesulfinic acid  (C4H10O2S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        butanesulfinicAcid;
+formula     C4H10O2S;
+reviewStatus interim;
+InChIKey    DCBILZQETXFXAY-UHFFFAOYSA-N;
+MW          122.182;      // g/mol [origin=calculated method=formula-sum]
+Tb          510.46;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      57160.3;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.9685125  2149.503  -77.3402);
+    Trange        (200.0  530.5);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1467.9251 -1.2794832 0.00043768754);
+    Trange        (200.0  510.5);
+}

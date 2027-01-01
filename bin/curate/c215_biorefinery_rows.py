@@ -14,7 +14,7 @@ constant/reactions and its system/propsDict rewritten:
               operation on X + O2 -> CO2 + H2O; formula, molar mass and enthalpy of
               formation from the component record
   hand        lactic and succinic acid: their records carry a measured enthalpy of
-              formation and no entropy, so the property package does not load them;
+              formation and no entropy, so `reactionGibbs` refuses them by name;
               the heat of combustion is the sum by hand from the record and from the
               engine's own CO2 and water.  `notLoaded` keeps the engine's words
   formulas    species without a formation record: the formula only
@@ -206,7 +206,7 @@ def build():
     rows, formation = species_rows(dH)
     _, refusal = props(["lacticAcid", "CO2", "water", "O2"], ["{ name x; type reactionGibbs; reactions ( x ); phases { lacticAcid pureSolid; } temperatures ( 298.15 ); output { file x.csv; } }"], {"x": {"lacticAcid": -1}})
     if not refusal:
-        sys.exit("lacticAcid loads now: make it an engine row and rewrite section 8")
+        sys.exit("reactionGibbs prices lacticAcid now: make it an engine row and rewrite section 8")
     jobs = [(w, c, 1) for w in WATERS for c in (True, False)] + [(PRESSED, c, 30) for c in (True, False)]
     with ThreadPoolExecutor(2) as pool:
         maps = list(pool.map(equilibrium, jobs))

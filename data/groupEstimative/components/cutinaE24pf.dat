@@ -11,16 +11,8 @@ formula     C23H50O7;
 CAS         138860-92-1;
 InChIKey    DZTJRUYDMKJKPJ-UHFFFAOYSA-N;
 MW          438.646;      // g/mol [origin=calculated method=formula-sum]
-Tc          1975.06;      // K   [origin=predictive method=joback]
-Pc          10.785;      // bar [origin=predictive method=joback]
-omega       -0.0790;      // -   [origin=predictive method=lee-kesler]
-Tb          1334.61;      // K   [origin=predictive method=joback]
-HvapTb      167551.0;      // J/mol [origin=predictive method=joback]
+// Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
 
-vaporPressure
-{
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
-}
 idealGasHeatCapacity
 {
     model         polynomial;   // J/(mol K), T in K [est: joback_gc]
@@ -35,6 +27,7 @@ groups
 aliases     ( "ethane-1,2-diol;octadecanoic acid;propane-1,2,3-triol" "nikkol tmgs 15" "ethoxylated glyceryl monostearate" "glycerin monostearate polyethylene glycol ether" "poly(oxy-1,2-ethanediyl), alpha-hydro-omega-hydroxy-, ether with 1,2,3-propanetriol monooctadecanoate (2:1)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1857990.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1565.27;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-1097190.0
 }

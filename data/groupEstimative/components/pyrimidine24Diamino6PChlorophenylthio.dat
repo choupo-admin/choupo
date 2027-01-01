@@ -1,0 +1,20 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyrimidine, 2,4-diamino-6-(p-chlorophenylthio)-  (C10H9ClN4S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        pyrimidine24Diamino6PChlorophenylthio;
+formula     C10H9ClN4S;
+reviewStatus interim;
+InChIKey    IUNQXIRPJXAGOM-UHFFFAOYSA-N;
+MW          252.720;      // g/mol [origin=calculated method=formula-sum]
+surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
+{
+    A     0.17830888;
+    B     0;
+    Tc    1153.85;
+    n     3.77396;
+    Tmin  200.0;
+    Tmax  550.0;
+}

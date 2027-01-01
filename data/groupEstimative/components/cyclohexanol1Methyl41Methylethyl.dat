@@ -1,40 +1,78 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: cyclohexanol, 1-methyl-4-(1-methylethyl)-  (C10H20O, CAS 21129-27-1)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 1-Methyl-4-isopropylcyclohex-anol  (C10H20O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        cyclohexanol1Methyl41Methylethyl;
 formula     C10H20O;
+reviewStatus interim;
 CAS         21129-27-1;
 InChIKey    CMLYGGFIXXLYQT-UHFFFAOYSA-N;
 MW          156.269;      // g/mol [origin=calculated method=formula-sum]
-Tc          732.45;      // K   [origin=predictive method=joback]
+Tc          660.22;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          28.874;      // bar [origin=predictive method=joback]
-omega       0.7095;      // -   [origin=predictive method=lee-kesler]
-Tb          535.26;      // K   [origin=predictive method=joback]
-HvapTb      53114.0;      // J/mol [origin=predictive method=joback]
+omega       0.7095;      // -   [origin=derived method=lee-kesler]
+Tb          482.48;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      49414.9;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.3704972  1718.1911  -88.8291);
+    Trange        (200.0  502.5);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1143.6946 -0.92262203 0.00029858991);
+    Trange        (200.0  482.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.2032832  0.00197772  0);
+    Trange        (200.0  482.5);
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.7486882;
+        D     -0.00109284;
+        E     0;
+        Tmin  200.0;
+        Tmax  482.5;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.04781501;
+    B     0;
+    Tc    742.27;
+    n     1.08737;
+    Tmin  200.0;
+    Tmax  482.5;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-112.25 1.38126 -0.001112 3.965e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-34.747535 1.0606632 -0.00066073238 1.6558413e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -399423.0;      // J/mol ideal gas [network, indicative only]
+    s_298     485.659;      // J/(mol K) absolute [network, expected within the project tolerance]
+    vaporisation { dH_298 69279.0; }
 }
 groups
 {
     unifac ( { group CH3; count 3; } { group CH2; count 4; } { group CH; count 2; } { group C; count 1; } { group OH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 3; } { group CH; count 1; } { group c-CH2; count 4; } { group c-CH; count 1; } { group c-C; count 1; } { group OH_t; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 3; } { group CH; count 1; } { group CH2_ring; count 4; } { group CH_ring; count 1; } { group C_ring; count 1; } { group OH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1-methyl-4-propan-2-yl-cyclohexan-1-ol" "p-menthan-1-ol, trans-" "1-methyl-4-(1-methylethyl)cyclohexanol" "4-isopropyl-1-methylcyclohexanol" "cyclohexanol, 1-methyl-4-(1-methylethyl)-, trans-" "cyclohexanol, 1-methyl-4-(1-methylethyl)-, cis-" "cmlyggfixxlyqt-aoooyvtpsa-" "cmlyggfixxlyqt-mgcohnpysa-" "4-isopropyl-1-methylcyclohexan-1-ol" "1-methyl-4-(isopropyl)cyclohexan-1-ol" "1-methyl-4-propan-2-ylcyclohexan-1-ol" "m306" );
-standardThermochemistry
-{
-    dHf_298   -358020.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     583.56;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-94690.0
-}

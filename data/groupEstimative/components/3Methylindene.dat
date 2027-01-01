@@ -1,40 +1,90 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 3-methylindene  (C10H10, CAS 767-60-2)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 3-Methyl-1H-indene  (C10H10)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        3Methylindene;
 formula     C10H10;
+reviewStatus interim;
 CAS         767-60-2;
 InChIKey    COOKKJGOGWACMY-UHFFFAOYSA-N;
-MW          130.19;      // g/mol [origin=calculated method=formula-sum]
-Tc          702.99;      // K   [origin=predictive method=joback]
+MW          130.190;      // g/mol [origin=calculated method=formula-sum]
+Tc          710.95;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          35.515;      // bar [origin=predictive method=joback]
-omega       0.3775;      // -   [origin=predictive method=lee-kesler]
-Tb          475.61;      // K   [origin=predictive method=joback]
-HvapTb      41968.0;      // J/mol [origin=predictive method=joback]
+omega       0.3775;      // -   [origin=derived method=lee-kesler]
+Tb          481.00;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      46263.1;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.3766621  1829.158  -62.5161);
+    Trange        (200.0  501.0);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1300.3467 -1.0935319 0.00036631087);
+    Trange        (200.0  481.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.912882  0.00148868  0);
+    Trange        (200.0  481.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.234016;
+        B     1492.3704;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  481.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.7394944;
+        D     -0.00086163;
+        E     0;
+        Tmin  200.0;
+        Tmax  481.0;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.061540295;
+    B     0;
+    Tc    740.00;
+    n     1.00258;
+    Tmin  200.0;
+    Tmax  481.0;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-59.91 0.87732 -0.0006802 2.152e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-52.939526 0.81202499 -0.00063578963 2.0626622e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   114780.0;      // J/mol ideal-gas [origin=predictive method=joback]
+    s_298     341.49;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=224890.0
 }
 groups
 {
     unifac ( { group CH3; count 1; } { group CH=C; count 1; } { group ACH; count 4; } { group AC; count 1; } { group ACCH2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH=C; count 1; } { group ACH; count 4; } { group AC; count 2; } { group c-CH2; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2_ring; count 1; } { group dCH_ring; count 5; } { group dC_ring; count 3; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "3-methyl-1h-indene" "1h-indene, 3-methyl-" "indene, 3-methyl-" "1-methyl-3h-indene" "indene,3-methyl- (6ci,7ci,8ci); 3-methyl-1h-indene; 3-methylindene" );
-standardThermochemistry
-{
-    dHf_298   114780.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     341.49;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=224890.0
-}

@@ -1,0 +1,70 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: nitroglycerin  (C3H5N3O9)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        nitroglycerin;
+formula     C3H5N3O9;
+reviewStatus interim;
+InChIKey    SNIOPGDIGTZGOP-UHFFFAOYSA-N;
+MW          227.085;      // g/mol [origin=calculated method=formula-sum]
+Tc          826.29;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          43.684;      // bar [origin=predictive method=joback]
+omega       1.2228;      // -   [origin=derived method=lee-kesler]
+Tb          624.59;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      48913.8;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: boiling point within 25 K for half of the compounds
+    coefficients  (3.7538347  2145.0072  -52.2966);
+    Trange        (290.0  644.6);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (2214.6999 -2.4747373 0.00097189421);
+    Trange        (290.0  624.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.4715267  0.00145152  0);
+    Trange        (290.0  624.6);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.608275;
+        B     2706.3743;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  290.0;
+        Tmax  624.6;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.30901;
+        D     -0.0012452;
+        E     0;
+        Tmin  290.0;
+        Tmax  624.6;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.071886856;
+    B     0;
+    Tc    960.90;
+    n     1.10486;
+    Tmin  290.0;
+    Tmax  624.6;
+}

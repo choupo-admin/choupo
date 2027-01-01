@@ -1,0 +1,38 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3-Azapentanedioic acid, 3-(2-mercaptoethyl)-  (C6H11NO4S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        3AzapentanedioicAcid32Mercaptoethyl;
+formula     C6H11NO4S;
+reviewStatus interim;
+InChIKey    KVXNVGOPYHGVQT-UHFFFAOYSA-N;
+MW          193.217;      // g/mol [origin=calculated method=formula-sum]
+Tc          849.14;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          41.409;      // bar [origin=predictive method=joback]
+omega       1.3067;      // -   [origin=derived method=lee-kesler]
+Tb          649.17;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      80267.1;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.9021093  2409.8097  -157.011);
+    Trange        (200.0  669.2);
+}
+surfaceTension   // network, screening only
+{
+    A     0.081206372;
+    B     0;
+    Tc    998.72;
+    n     1.62206;
+    Tmin  200.0;
+    Tmax  649.2;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (42.613105 0.64130327 -0.00029618386 2.1020621e-08);
+    Trange        (298.15  1000);
+}

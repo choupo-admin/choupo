@@ -1,0 +1,11 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: piperazine-1,4-bis(2-hydroxypropanesulfonic acid)  (C10H22N2O8S2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        piperazine14Bis2HydroxypropanesulfonicAcid;
+formula     C10H22N2O8S2;
+reviewStatus interim;
+InChIKey    LVQFQZZGTZFUNF-UHFFFAOYSA-N;
+MW          362.412;      // g/mol [origin=calculated method=formula-sum]

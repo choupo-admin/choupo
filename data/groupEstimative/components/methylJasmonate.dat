@@ -14,7 +14,7 @@ MW          224.3;      // g/mol [origin=calculated method=formula-sum]
 Tc          846.12;      // K   [origin=predictive method=joback]
 Pc          20.163;      // bar [origin=predictive method=joback]
 omega       0.7335;      // -   [origin=predictive method=lee-kesler]
-Tb          637.85;      // K   [origin=predictive method=joback]
+Tb          637.85;      // K   [origin=predictive method=joback]  indicative only: Joback runs 40-60 K high here
 HvapTb      56092.0;      // J/mol [origin=predictive method=joback]
 
 vaporPressure
@@ -30,11 +30,13 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 2; } { group CH2; count 3; } { group CH; count 2; } { group CH=CH; count 1; } { group CH2CO; count 1; } { group CH2COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 2; } { group CH=CH; count 1; } { group CH2CO; count 1; } { group CH2COO; count 1; } { group c-CH2; count 1; } { group c-CH; count 2; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group CH2; count 3; } { group dCH; count 2; } { group CH2_ring; count 2; } { group CH_ring; count 2; } { group CdO_ring; count 1; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "methyl 2-[(1r,2r)-3-oxidanylidene-2-[(z)-pent-2-enyl]cyclopentyl]ethanoate" "methyl cis-jasmonate" "methyl (-)-jasmonate" "(-)-methyl jasmonate" "jasmonic acid methyl ester" "(-)-jasmonic acid, methyl ester (trans)" "methyl (2-pent-2-enyl-3-oxo-1-cyclopentyl)acetate" "methyl dl-jasmonate" "methyl 2-((1r,2r)-3-oxo-2-((z)-pent-2-en-1-yl)cyclopentyl)acetate" "methyl (1r-(1alpha,2beta(z)))-3-oxo-2-(pent-2-enyl)cyclopentaneacetate" "methyl 3-oxo-2-(2-pentenyl)cyclopentaneacetate, (1r-(1alpha,2beta(z)))-" "cyclopentaneacetic acid, 3-oxo-2-(2-pentenyl)-, methyl ester, (1theta-(1alpha,2beta(z)))-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -609270.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     535.52;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-265320.0
 }

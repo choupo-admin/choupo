@@ -1,40 +1,94 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 2-acetylbutyrolactone  (C6H8O3, CAS 517-23-7)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 2-acetylbutyrolactone  (C6H8O3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        2Acetylbutyrolactone;
 formula     C6H8O3;
+reviewStatus interim;
 CAS         517-23-7;
 InChIKey    OMQHDIHZSDEIFH-UHFFFAOYSA-N;
 MW          128.127;      // g/mol [origin=calculated method=formula-sum]
-Tc          656.42;      // K   [origin=predictive method=joback]
+Tc          761.81;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          39.259;      // bar [origin=predictive method=joback]
-omega       0.5429;      // -   [origin=predictive method=lee-kesler]
-Tb          455.71;      // K   [origin=predictive method=joback]
-HvapTb      43016.0;      // J/mol [origin=predictive method=joback]
+omega       0.5429;      // -   [origin=derived method=lee-kesler]
+Tb          528.88;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      53304.7;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network anchored to measurements
+    // sources: doi:10.1021/acs.jced.7b00344
+    coefficients  (4.6319573  2150.058  -64.1243);
+    Trange        (340.0  548.9);
+}
+liquidDensity
+{
+    model         polynomial;   // measured-fit
+    // sources: doi:10.1021/acs.jced.7b00344
+    coefficients  (1483.9764 -1.0745441 0.00030481212);
+    Trange        (340.0  528.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.9013473  0.00165302  0);
+    Trange        (340.0  528.9);
+}
+liquidViscosity
+{
+    chemsepEq101   // measured-fit
+    // sources: doi:10.1021/acs.jced.7b00344
+    {
+        A     -9.259554;
+        B     1119.4972;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  340.0;
+        Tmax  528.9;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.4431438;
+        D     -0.00100276;
+        E     0;
+        Tmin  340.0;
+        Tmax  528.9;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.062153152;
+    B     0;
+    Tc    813.66;
+    n     0.835723;
+    Tmin  340.0;
+    Tmax  528.9;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-20.04 0.64192 -0.0004095 9.336e-08);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (1.5868663 0.51001007 -0.00032736236 8.0630377e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -534598.5;      // J/mol ideal gas [network, indicative only]
+    s_298     418.231;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 61811.0; }
 }
 groups
 {
     unifac ( { group CH2; count 2; } { group CH; count 1; } { group CH3CO; count 1; } { group COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3CO; count 1; } { group COO; count 1; } { group c-CH2; count 2; } { group c-CH; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2_ring; count 2; } { group CH_ring; count 1; } { group CdO; count 1; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "3-ethanoyloxolan-2-one" "2(3h)-furanone, 3-acetyldihydro-" "3-acetyldihydro-2(3h)-furanone" "3-acetyl-dihydro-2(3h)-furanone" "2-oxo-3-acetyltetrahydrofuran" "3-acetyltetrahydro-2-furanone" "alpha-acetylbutyrolactone" "alpha-acetyl-gamma-butyrolactone" "3-acetyloxolan-2-one" "alpha-acetobutyrolactone" "2-acetyl-gama-butyrolactone" "3-acetyl-2(3h)-4,5-dihydrofuranone" );
-standardThermochemistry
-{
-    dHf_298   -524230.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     377.43;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-378900.0
-}

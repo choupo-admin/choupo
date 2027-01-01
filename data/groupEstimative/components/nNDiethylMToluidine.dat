@@ -1,40 +1,90 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: n,n-diethyl-m-toluidine  (C11H17N, CAS 91-67-8)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: aniline, N,N-diethyl-3-methyl-  (C11H17N)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        nNDiethylMToluidine;
 formula     C11H17N;
+reviewStatus interim;
 CAS         91-67-8;
 InChIKey    CIPVVROJHKLHJI-UHFFFAOYSA-N;
 MW          163.264;      // g/mol [origin=calculated method=formula-sum]
-Tc          695.99;      // K   [origin=predictive method=joback]
+Tc          708.54;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          26.031;      // bar [origin=predictive method=joback]
-omega       0.4965;      // -   [origin=predictive method=lee-kesler]
-Tb          495.38;      // K   [origin=predictive method=joback]
-HvapTb      45061.0;      // J/mol [origin=predictive method=joback]
+omega       0.4965;      // -   [origin=derived method=lee-kesler]
+Tb          504.31;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      50441.2;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.5338254  1979.2284  -67.2134);
+    Trange        (200.0  524.3);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1191.1989 -0.9937164 0.00032860784);
+    Trange        (200.0  504.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.3168642  0.0013233  0);
+    Trange        (200.0  504.3);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.742974;
+        B     1672.3555;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  504.3;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.6464402;
+        D     -0.00106159;
+        E     0;
+        Tmin  200.0;
+        Tmax  504.3;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.05615286;
+    B     0;
+    Tc    775.86;
+    n     1.12972;
+    Tmin  200.0;
+    Tmax  504.3;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-37.408 1.03436 -0.00065136 1.577e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-52.132986 1.107545 -0.00075304919 2.0863509e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   22220.0;      // J/mol ideal-gas [origin=predictive method=joback]
+    s_298     487.97;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=255300.0
 }
 groups
 {
     unifac ( { group CH3; count 2; } { group CH2; count 1; } { group ACH; count 4; } { group AC; count 1; } { group ACCH3; count 1; } { group CH2N; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 1; } { group ACH; count 4; } { group AC; count 1; } { group ACCH3; count 1; } { group CH2N; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 3; } { group CH2; count 2; } { group dCH_ring; count 4; } { group dC_ring; count 2; } { group N; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "n,n-diethyl-3-methyl-aniline" "n,n-diethyl-3-methylaniline" "benzenamine, n,n-diethyl-3-methyl-" "3-(diethylamino)toluene" "m-toluidine, n,n-diethyl-" "m-methyl-n,n-diethylaniline" "3-(n,n-diethylamino)toluene" "n,n-diethyl-m-toluidinium ion" "1-(diethylamino)-3-methylbenzene" "3-(diethylamino)-1-methylbenzene" "meta-methyl(diethylamino)benzene" "n,n-diethyl-3-methylbenzenamine" );
-standardThermochemistry
-{
-    dHf_298   22220.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     487.97;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=255300.0
-}

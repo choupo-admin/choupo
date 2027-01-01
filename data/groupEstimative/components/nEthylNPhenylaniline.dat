@@ -1,25 +1,73 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: n-ethyl-n-phenylaniline  (C14H15N, CAS 606-99-5)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: N ,N -diphenyl-N -ethylamine  (C14H15N)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        nEthylNPhenylaniline;
 formula     C14H15N;
+reviewStatus interim;
 CAS         606-99-5;
 InChIKey    ITMSSZATZARZCA-UHFFFAOYSA-N;
 MW          197.281;      // g/mol [origin=calculated method=formula-sum]
-Tc          821.35;      // K   [origin=predictive method=joback]
+Tc          798.95;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          27.643;      // bar [origin=predictive method=joback]
-omega       0.5352;      // -   [origin=predictive method=lee-kesler]
-Tb          585.72;      // K   [origin=predictive method=joback]
-HvapTb      53353.0;      // J/mol [origin=predictive method=joback]
+omega       0.5352;      // -   [origin=derived method=lee-kesler]
+Tb          569.75;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      56295.9;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.3603699  2093.3861  -89.0264);
+    Trange        (200.0  589.8);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1304.2885 -0.94266198 0.00027269788);
+    Trange        (200.0  569.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.3862992  0.00125973  0);
+    Trange        (200.0  569.8);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -12.257682;
+        B     2132.2803;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  569.8;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.9891834;
+        D     -9.378e-05;
+        E     0;
+        Tmin  200.0;
+        Tmax  569.8;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.056471562;
+    B     0;
+    Tc    876.54;
+    n     0.950369;
+    Tmin  200.0;
+    Tmax  569.8;
 }
 idealGasHeatCapacity
 {
@@ -27,14 +75,16 @@ idealGasHeatCapacity
     coefficients  (-88.339 1.29992 -0.0009128 2.438e-07);
     Trange        (200 1000);
 }
-groups
-{
-    unifac ( { group CH3; count 1; } { group ACH; count 10; } { group AC; count 2; } { group CH2N; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
-    joback ( { group CH3; count 1; } { group CH2; count 1; } { group dCH_ring; count 10; } { group dC_ring; count 2; } { group N; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
-}
-aliases     ( "n-ethyl-n-phenyl-aniline" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   208300.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     504.57;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=402600.0
 }
+groups
+{
+    unifac ( { group CH3; count 1; } { group ACH; count 10; } { group AC; count 2; } { group CH2N; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group ACH; count 10; } { group AC; count 2; } { group CH2N; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH2; count 1; } { group dCH_ring; count 10; } { group dC_ring; count 2; } { group N; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "n-ethyl-n-phenyl-aniline" );

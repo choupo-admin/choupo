@@ -11,16 +11,8 @@ formula     C11H26N4;
 CAS         15439-16-4;
 InChIKey    KUFDRRWNPNXBRF-UHFFFAOYSA-N;
 MW          214.357;      // g/mol [origin=calculated method=formula-sum]
-Tc          991.66;      // K   [origin=predictive method=joback]
-Pc          34.159;      // bar [origin=predictive method=joback]
-omega       0.6427;      // -   [origin=predictive method=lee-kesler]
-Tb          708.13;      // K   [origin=predictive method=joback]
-HvapTb      69398.0;      // J/mol [origin=predictive method=joback]
+// Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
 
-vaporPressure
-{
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
-}
 idealGasHeatCapacity
 {
     model         polynomial;   // J/(mol K), T in K [est: joback_gc]
@@ -30,11 +22,13 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH2; count 7; } { group CH2NH; count 4; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2NH; count 4; } { group c-CH2; count 7; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2_ring; count 11; } { group NH_ring; count 4; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1,4,8,12-tetrazacyclopentadecane" "cyclal" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -99910.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     750.75;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=315840.0
 }

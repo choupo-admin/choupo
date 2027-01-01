@@ -1,0 +1,44 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4-pyridinecarboxylic acid, 2-acetylhydrazide  (C8H9N3O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        4PyridinecarboxylicAcid2Acetylhydrazide;
+formula     C8H9N3O2;
+reviewStatus interim;
+InChIKey    CVBGNAKQQUWBQV-UHFFFAOYSA-N;
+MW          179.179;      // g/mol [origin=calculated method=formula-sum]
+Tc          914.65;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          44.326;      // bar [origin=predictive method=joback]
+omega       1.0306;      // -   [origin=derived method=lee-kesler]
+Tb          676.50;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      41065.0;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (2.7709585  1631.492  -86.5041);
+    Trange        (470.0  696.5);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1898.332 -2.2482108 0.00087034812);
+    Trange        (470.0  676.5);
+}
+surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
+{
+    A     0.080876953;
+    B     0;
+    Tc    1040.78;
+    n     1.88374;
+    Tmin  470.0;
+    Tmax  676.5;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-9.2165304 0.77282087 -0.00049698149 1.1350818e-07);
+    Trange        (298.15  1000);
+}

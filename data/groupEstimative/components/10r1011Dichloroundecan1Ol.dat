@@ -14,7 +14,7 @@ MW          241.196;      // g/mol [origin=calculated method=formula-sum]
 Tc          788.43;      // K   [origin=predictive method=joback]
 Pc          19.788;      // bar [origin=predictive method=joback]
 omega       1.0666;      // -   [origin=predictive method=lee-kesler]
-Tb          617.88;      // K   [origin=predictive method=joback]
+Tb          617.88;      // K   [origin=predictive method=joback]  indicative only: Joback runs 40-60 K high here
 HvapTb      65141.0;      // J/mol [origin=predictive method=joback]
 
 vaporPressure
@@ -30,11 +30,13 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH2; count 9; } { group OH; count 1; } { group CH2Cl; count 1; } { group CHCl; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 9; } { group OH_p; count 1; } { group CH2Cl; count 1; } { group CHCl; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2; count 10; } { group CH; count 1; } { group Cl; count 2; } { group OH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "(10r)-10,11-bis(chloranyl)undecan-1-ol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -459360.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     692.68;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-121380.0
 }

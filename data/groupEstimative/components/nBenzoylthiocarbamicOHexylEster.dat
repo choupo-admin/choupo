@@ -1,0 +1,60 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: N-benzoylthiocarbamic-o-hexyl ester  (C14H19NO2S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        nBenzoylthiocarbamicOHexylEster;
+formula     C14H19NO2S;
+reviewStatus interim;
+InChIKey    KPXBDORIURGVJF-UHFFFAOYSA-N;
+MW          265.371;      // g/mol [origin=calculated method=formula-sum]
+Tb          680.36;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      74884.8;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.5165579  2407.926  -146.547);
+    Trange        (360.0  700.4);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1443.2249 -1.2357181 0.00038469784);
+    Trange        (360.0  680.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.7493424  0.00132621  0);
+    Trange        (360.0  680.4);
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.7015558;
+        D     -0.00055951;
+        E     0;
+        Tmin  360.0;
+        Tmax  680.4;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.057175574;
+    B     0;
+    Tc    1046.70;
+    n     1.51091;
+    Tmin  360.0;
+    Tmax  680.4;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-31.700004 1.3343064 -0.0008736071 2.2236495e-07);
+    Trange        (298.15  1000);
+}

@@ -35,6 +35,7 @@ groups
 aliases     ( "7-methylidene-1,4-dioxaspiro[4.5]decane" "1,4-dioxaspiro[4.5]decane, 7-methylene-" "9-methylidene-1,4-dioxaspiro[4.5]decane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -252310.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     388.83;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-18940.0
 }

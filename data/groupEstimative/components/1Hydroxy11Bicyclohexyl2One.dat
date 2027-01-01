@@ -1,0 +1,72 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1'-hydroxy-[1,1'-bicyclohexyl]-2-one  (C12H20O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        1Hydroxy11Bicyclohexyl2One;
+formula     C12H20O2;
+reviewStatus interim;
+InChIKey    AERVJOBGBMEFDV-UHFFFAOYSA-N;
+MW          196.290;      // g/mol [origin=calculated method=formula-sum]
+Tc          780.63;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          31.280;      // bar [origin=predictive method=joback]
+omega       0.8637;      // -   [origin=derived method=lee-kesler]
+Tb          579.19;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      55009.8;      // J/mol [origin=derived method=Clapeyron]
+Tm          306.82;      // K   [origin=measured doi=10.1021/je0501078]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.2306735  2083.9627  -85.9349);
+    Trange        (306.8  599.2);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1247.4609 -0.72330291 0.00017037601);
+    Trange        (306.8  579.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // measured-fit
+    // sources: doi:10.1021/je0501078
+    coefficients  (0  0  6.3128192  -0.004833348  1.09192e-05);
+    Trange        (306.8  579.2);
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.7499008;
+        D     -0.00055961;
+        E     0;
+        Tmin  306.8;
+        Tmax  579.2;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.04984696;
+    B     0;
+    Tc    891.05;
+    n     0.794426;
+    Tmin  306.8;
+    Tmax  579.2;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-34.424 1.1505855 -0.00073767894 1.8928516e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -509249.0;      // J/mol ideal gas [network, indicative only]
+    s_298     527.894;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 94690.0; }
+}

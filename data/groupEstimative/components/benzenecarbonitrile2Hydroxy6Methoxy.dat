@@ -1,0 +1,58 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: benzenecarbonitrile, 2-hydroxy-6-methoxy-  (C8H7NO2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        benzenecarbonitrile2Hydroxy6Methoxy;
+formula     C8H7NO2;
+reviewStatus interim;
+InChIKey    QGYFJXQOCAMACX-UHFFFAOYSA-N;
+MW          149.149;      // g/mol [origin=calculated method=formula-sum]
+Tc          783.42;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          40.934;      // bar [origin=predictive method=joback]
+omega       0.7870;      // -   [origin=derived method=lee-kesler]
+Tb          564.37;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      57117.4;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.4933535  2150.0499  -85.2676);
+    Trange        (200.0  584.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.1032503  0.00152611  0);
+    Trange        (200.0  564.4);
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.69905;
+        D     -0.0003252;
+        E     0;
+        Tmin  200.0;
+        Tmax  564.4;
+    }
+}
+surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
+{
+    A     0.067310128;
+    B     0;
+    Tc    868.27;
+    n     0.925047;
+    Tmin  200.0;
+    Tmax  564.4;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -84890.5;      // J/mol ideal gas [network, indicative only]
+    s_298     435.647;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 78674.0; }
+}

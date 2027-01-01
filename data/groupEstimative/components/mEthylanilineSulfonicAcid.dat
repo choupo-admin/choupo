@@ -1,0 +1,20 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: m-Ethylaniline sulfonic acid  (C8H11NO3S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        mEthylanilineSulfonicAcid;
+formula     C8H11NO3S;
+reviewStatus interim;
+InChIKey    QTSJQJPGWKWILA-UHFFFAOYSA-N;
+MW          201.240;      // g/mol [origin=calculated method=formula-sum]
+Tb          661.12;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      74928.1;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.5918776  2348.8794  -148.95);
+    Trange        (570.0  681.1);
+}

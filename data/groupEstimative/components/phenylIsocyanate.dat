@@ -1,31 +1,84 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: phenyl isocyanate  (C7H5NO, CAS 103-71-9)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: phenyl isocyanate  (C7H5NO)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        phenylIsocyanate;
 formula     C7H5NO;
+reviewStatus interim;
 CAS         103-71-9;
 InChIKey    DGTNSSLYPYDJGL-UHFFFAOYSA-N;
 MW          119.123;      // g/mol [origin=calculated method=formula-sum]
-Tc          677.56;      // K   [origin=predictive method=joback]
-Pc          45.347;      // bar [origin=predictive method=joback]
-omega       0.4170;      // -   [origin=predictive method=lee-kesler]
-Tb          453.11;      // K   [origin=predictive method=joback]
-HvapTb      42984.0;      // J/mol [origin=predictive method=joback]
+Tc          656.90;      // K   [origin=measured doi=10.1021/je060269j]
+Pc          40.000;      // bar [origin=measured doi=10.1021/je060269j]
+omega       0.3527;      // -   [origin=derived method=lee-kesler]
+Tb          437.35;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      42287.2;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network anchored to measurements
+    // sources: doi:10.1021/je060269j
+    coefficients  (4.3668765  1647.0431  -59.689);
+    Trange        (200.0  457.4);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1520.3167 -1.6282416 0.00067165085);
+    Trange        (200.0  437.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.8381811  0.00121736  0);
+    Trange        (200.0  437.4);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -10.967832;
+        B     1211.3225;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  437.4;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.603413;
+        D     -0.00119005;
+        E     0;
+        Tmin  200.0;
+        Tmax  437.4;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.076813142;
+    B     0;
+    Tc    656.90;
+    n     1.23466;
+    Tmin  200.0;
+    Tmax  437.4;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-32.015866 0.65923141 -0.00052206184 1.6450171e-07);
+    Trange        (298.15  1000);
 }
 groups
 {
-    unifac ( { group ACH; count 5; } { group AC; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
-    // UNRESOLVED unifac subgroup(s) not yet in data/standards/unifac/groups.dat: ?109:1
+    unifac ( { group ACH; count 5; } { group AC; count 1; } { group NCO; count 1; } );   // NCO is a group of the UNIFAC2 table only
     joback ( { group dCd; count 1; } { group dCH_ring; count 5; } { group dC_ring; count 1; } { group dO_oth; count 1; } { group Nd; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "isocyanatobenzene" "benzene, isocyanato-" "phenylcarbimide" "carbanil" "phenyl carbonimide" "isocyanic acid, phenyl ester" "mondur p" "isocyanatobenzol" "phnco" "isocyanic acid phenyl ester" "phenylisocyanate" "fenylisokyanat" );
-// formation datum unavailable (element entropy missing): dHf_298=43310.0 dGf_298=None

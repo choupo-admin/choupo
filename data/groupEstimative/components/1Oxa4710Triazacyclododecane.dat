@@ -14,7 +14,7 @@ MW          173.26;      // g/mol [origin=calculated method=formula-sum]
 Tc          874.77;      // K   [origin=predictive method=joback]
 Pc          42.607;      // bar [origin=predictive method=joback]
 omega       0.5574;      // -   [origin=predictive method=lee-kesler]
-Tb          605.08;      // K   [origin=predictive method=joback]
+Tb          605.08;      // K   [origin=predictive method=joback]  indicative only: Joback runs 40-60 K high here
 HvapTb      59956.0;      // J/mol [origin=predictive method=joback]
 
 vaporPressure
@@ -30,11 +30,13 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH2; count 4; } { group FCH2O; count 1; } { group CH2NH; count 3; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group c-CH2OCH2; count 1; } { group CH2NH; count 3; } { group c-CH2; count 3; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2_ring; count 8; } { group O_ring; count 1; } { group NH_ring; count 3; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1-oxa-4,7,10-triaza-cyclododecane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -189320.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     529.04;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=153050.0
 }

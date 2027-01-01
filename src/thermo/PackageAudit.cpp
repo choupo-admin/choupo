@@ -42,14 +42,14 @@ namespace Choupo {
 namespace {
 
 // Is the required property KEY present on the component?  Keys match the model
-// manifests (and the component's `provenance {}` field names).  For `omega`,
-// 0.0 is a physically valid value (e.g. argon ~ 0), so absence is not
-// detectable from the scalar — we never raise a MISSING for it.
+// manifests (and the component's `provenance {}` field names).  `omega` is
+// tracked as present/absent by the reader (0.0 is a valid value, so the
+// scalar alone could not tell).
 bool hasProp(const Component& c, const std::string& key)
 {
     if (key == "Tc")             return c.Tc() > 0.0;
     if (key == "Pc")             return c.Pc() > 0.0;
-    if (key == "omega")          return true;
+    if (key == "omega")          return c.hasOmega();
     if (key == "vaporPressure")  return c.hasVaporPressure();
     if (key == "standardThermochemistry") return c.hasGibbsData();
     if (key == "cpIdealGas")     return c.hasCpIdealGas();

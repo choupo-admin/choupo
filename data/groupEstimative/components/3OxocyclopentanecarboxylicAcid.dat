@@ -1,25 +1,60 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 3-oxocyclopentanecarboxylic acid  (C6H8O3, CAS 98-78-2)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: cyclopentanecarboxylic acid, 3-oxo-  (C6H8O3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        3OxocyclopentanecarboxylicAcid;
 formula     C6H8O3;
+reviewStatus interim;
 CAS         98-78-2;
 InChIKey    RDSNBKRWKBMPOP-UHFFFAOYSA-N;
 MW          128.127;      // g/mol [origin=calculated method=formula-sum]
-Tc          800.92;      // K   [origin=predictive method=joback]
+Tc          790.03;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          45.043;      // bar [origin=predictive method=joback]
-omega       0.7000;      // -   [origin=predictive method=lee-kesler]
-Tb          565.49;      // K   [origin=predictive method=joback]
-HvapTb      50618.0;      // J/mol [origin=predictive method=joback]
+omega       0.7000;      // -   [origin=derived method=lee-kesler]
+Tb          557.80;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      61560.4;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.832349  2254.2433  -90.7617);
+    Trange        (200.0  577.8);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1527.3846 -1.1020316 0.00031926967);
+    Trange        (200.0  557.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.7801615  0.00197511  0);
+    Trange        (200.0  557.8);
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.5428554;
+        D     -0.00083883;
+        E     0;
+        Tmin  200.0;
+        Tmax  557.8;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.060006865;
+    B     0;
+    Tc    858.16;
+    n     0.750955;
+    Tmin  200.0;
+    Tmax  557.8;
 }
 idealGasHeatCapacity
 {
@@ -27,14 +62,16 @@ idealGasHeatCapacity
     coefficients  (-22.02 0.588 -0.0002586 1.47e-08);
     Trange        (200 1000);
 }
-groups
-{
-    unifac ( { group CH2; count 2; } { group CH; count 1; } { group CH2CO; count 1; } { group COOH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
-    joback ( { group CH2_ring; count 3; } { group CH_ring; count 1; } { group CdO_ring; count 1; } { group COOH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
-}
-aliases     ( "3-oxidanylidenecyclopentane-1-carboxylic acid" "3-oxo-cyclopentane-carboxylic acid" "3-oxo-1-cyclopentanecarboxylic acid" "3-oxocyclopentane-1-carboxylic acid" "3-oxo cyclopentane 1-carboxylic acid" "cyclopentanecarboxylic acid, 3-oxo-" "3-oxo-1-cyclo pentanecarboxylic acid" "3-carboxycyclopentanone" "3-ketocyclopentanecarboxylic acid" "cyclopentanone-3-carboxylic acid" "cyclopentanecarboxylicacid, 3-oxo-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -594660.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     313.64;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-430310.0
 }
+groups
+{
+    unifac ( { group CH2; count 2; } { group CH; count 1; } { group CH2CO; count 1; } { group COOH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2CO; count 1; } { group COOH; count 1; } { group c-CH2; count 2; } { group c-CH; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2_ring; count 3; } { group CH_ring; count 1; } { group CdO_ring; count 1; } { group COOH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "3-oxidanylidenecyclopentane-1-carboxylic acid" "3-oxo-cyclopentane-carboxylic acid" "3-oxo-1-cyclopentanecarboxylic acid" "3-oxocyclopentane-1-carboxylic acid" "3-oxo cyclopentane 1-carboxylic acid" "cyclopentanecarboxylic acid, 3-oxo-" "3-oxo-1-cyclo pentanecarboxylic acid" "3-carboxycyclopentanone" "3-ketocyclopentanecarboxylic acid" "cyclopentanone-3-carboxylic acid" "cyclopentanecarboxylicacid, 3-oxo-" );

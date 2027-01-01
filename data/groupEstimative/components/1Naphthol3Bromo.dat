@@ -1,0 +1,83 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1-Naphthol, 3-bromo-  (C10H7BrO)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        1Naphthol3Bromo;
+formula     C10H7BrO;
+reviewStatus interim;
+InChIKey    QSAZQMOSZQCHHU-UHFFFAOYSA-N;
+MW          223.069;      // g/mol [origin=calculated method=formula-sum]
+Tc          869.94;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          51.093;      // bar [origin=predictive method=joback]
+omega       0.7204;      // -   [origin=derived method=lee-kesler]
+Tb          610.72;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      59691.6;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.2487393  2153.6036  -103.152);
+    Trange        (200.0  630.7);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1906.834 -1.352528 0.00038160854);
+    Trange        (200.0  610.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.1308239  0.0015135  0);
+    Trange        (200.0  610.7);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.598682;
+        B     2573.0259;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  610.7;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -2.147755;
+        D     0.0001207;
+        E     0;
+        Tmin  200.0;
+        Tmax  610.7;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.066609514;
+    B     0;
+    Tc    939.56;
+    n     0.945227;
+    Tmin  200.0;
+    Tmax  610.7;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-43.381705 0.91968326 -0.00075923038 2.531631e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -18470.5;      // J/mol ideal gas [network, indicative only]
+    s_298     398.464;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 82165.0; }
+}

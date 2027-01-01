@@ -1,0 +1,57 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: N-(Hydroxymethyl)-2-propen-amide  (C4H7NO2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        nHydroxymethyl2PropenAmide;
+formula     C4H7NO2;
+reviewStatus interim;
+InChIKey    CNCOEDDPFOAUMB-UHFFFAOYSA-N;
+MW          101.105;      // g/mol [origin=calculated method=formula-sum]
+Tc          830.49;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          51.609;      // bar [origin=predictive method=joback]
+omega       0.9821;      // -   [origin=derived method=lee-kesler]
+Tb          604.70;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      64502.4;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.5528783  2244.0346  -111.194);
+    Trange        (350.0  624.7);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1553.6448 -1.3643157 0.00044187406);
+    Trange        (350.0  604.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.7159387  0.00197948  0);
+    Trange        (350.0  604.7);
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.3048636;
+        D     -0.00087112;
+        E     0;
+        Tmin  350.0;
+        Tmax  604.7;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.063907572;
+    B     0;
+    Tc    930.30;
+    n     1.00229;
+    Tmin  350.0;
+    Tmax  604.7;
+}

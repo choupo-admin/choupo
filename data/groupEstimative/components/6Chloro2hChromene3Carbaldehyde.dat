@@ -35,6 +35,7 @@ groups
 aliases     ( "6-chloranyl-2h-chromene-3-carbaldehyde" "6-chloro-2h-1-benzopyran-3-carboxaldehyde" "2h-1-benzopyran-3-carboxaldehyde, 6-chloro-" "2h-1-benzopyran-3-carboxaldehyde,6-chloro-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -136170.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     355.99;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=5590.0
 }

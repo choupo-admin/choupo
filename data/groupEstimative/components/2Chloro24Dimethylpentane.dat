@@ -29,13 +29,14 @@ idealGasHeatCapacity
 }
 groups
 {
-    unifac ( { group CH3; count 4; } { group CH2; count 1; } { group CH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
-    // UNRESOLVED unifac subgroup(s) not yet in data/standards/unifac/groups.dat: ?46:1
+    unifac ( { group CH3; count 4; } { group CH2; count 1; } { group CH; count 1; } { group CCl; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 4; } { group CH2; count 1; } { group CH; count 1; } { group CCl; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 4; } { group CH2; count 1; } { group CH; count 1; } { group C; count 1; } { group Cl; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-chloranyl-2,4-dimethyl-pentane" "pentane,2-chloro-2,4-dimethyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -217580.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     413.69;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-3470.0
 }

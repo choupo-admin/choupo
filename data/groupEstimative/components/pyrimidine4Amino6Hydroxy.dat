@@ -1,0 +1,35 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyrimidine, 4-amino-6-hydroxy-  (C4H5N3O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        pyrimidine4Amino6Hydroxy;
+formula     C4H5N3O;
+reviewStatus interim;
+InChIKey    HFMLLTVIMFEQRE-UHFFFAOYSA-N;
+MW          111.104;      // g/mol [origin=calculated method=formula-sum]
+Tc          924.84;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          88.498;      // bar [origin=predictive method=joback]
+omega       0.7393;      // -   [origin=derived method=lee-kesler]
+Tb          627.29;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      65688.1;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.5079567  2324.6766  -110.956);
+    Trange        (200.0  647.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.8781064  0.00174915  0);
+    Trange        (200.0  627.3);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-0.4254053 0.43027058 -0.0002640054 5.1826102e-08);
+    Trange        (298.15  1000);
+}

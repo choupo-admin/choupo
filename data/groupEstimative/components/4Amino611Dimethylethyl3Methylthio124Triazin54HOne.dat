@@ -1,0 +1,26 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4-amino-6-(1,1-dimethylethyl)-3-(methylthio)1,2,4-triazin-5(4H )-one  (C8H14N4OS)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        4Amino611Dimethylethyl3Methylthio124Triazin54HOne;
+formula     C8H14N4OS;
+reviewStatus interim;
+InChIKey    FOXFZRUHNHCZPX-UHFFFAOYSA-N;
+MW          214.287;      // g/mol [origin=calculated method=formula-sum]
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.7394414  0.00109698  0);
+    Trange        (400.0  550.0);
+}
+surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
+{
+    A     0.086962557;
+    B     0;
+    Tc    1153.85;
+    n     2.5063;
+    Tmin  400.0;
+    Tmax  550.0;
+}

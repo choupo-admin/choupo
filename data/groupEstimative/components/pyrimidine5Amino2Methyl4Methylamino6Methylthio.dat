@@ -1,0 +1,42 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyrimidine, 5-amino-2-methyl-4-methylamino-6-methylthio-  (C7H12N4S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        pyrimidine5Amino2Methyl4Methylamino6Methylthio;
+formula     C7H12N4S;
+reviewStatus interim;
+InChIKey    AQIYBMPBNMBUCW-UHFFFAOYSA-N;
+MW          184.261;      // g/mol [origin=calculated method=formula-sum]
+Tc          907.77;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          43.569;      // bar [origin=predictive method=joback]
+omega       0.8799;      // -   [origin=derived method=lee-kesler]
+Tb          659.61;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      54049.5;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.7039694  2107.7944  -89.6686);
+    Trange        (200.0  679.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.4884874  0.00145443  0);
+    Trange        (200.0  659.6);
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.4455392;
+        D     -0.00065294;
+        E     0;
+        Tmin  200.0;
+        Tmax  659.6;
+    }
+}

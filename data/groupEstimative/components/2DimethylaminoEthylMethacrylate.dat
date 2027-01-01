@@ -1,40 +1,91 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 2-(dimethylamino)ethyl methacrylate  (C8H15NO2, CAS 2867-47-2)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 2-(dimethylamino)ethyl methylpropenoate  (C8H15NO2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        2DimethylaminoEthylMethacrylate;
 formula     C8H15NO2;
+reviewStatus interim;
 CAS         2867-47-2;
 InChIKey    JKNCOURZONDCGV-UHFFFAOYSA-N;
 MW          157.213;      // g/mol [origin=calculated method=formula-sum]
-Tc          626.58;      // K   [origin=predictive method=joback]
+Tc          646.99;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          26.680;      // bar [origin=predictive method=joback]
-omega       0.5575;      // -   [origin=predictive method=lee-kesler]
-Tb          449.86;      // K   [origin=predictive method=joback]
-HvapTb      42262.0;      // J/mol [origin=predictive method=joback]
+omega       0.5575;      // -   [origin=derived method=lee-kesler]
+Tb          464.52;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      45537.1;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.4824558  1818.0649  -58.4021);
+    Trange        (240.0  484.5);
+}
+liquidDensity
+{
+    model         polynomial;   // measured-fit
+    // sources: doi:10.1021/acs.jced.8b00975
+    coefficients  (1241.3676 -1.1814004 0.00043477204);
+    Trange        (240.0  464.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.2975927  0.00130208  0);
+    Trange        (240.0  464.5);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.898962;
+        B     1612.3949;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  240.0;
+        Tmax  464.5;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.4539794;
+        D     -0.00169473;
+        E     0;
+        Tmin  240.0;
+        Tmax  464.5;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.061159477;
+    B     0;
+    Tc    714.64;
+    n     1.38848;
+    Tmin  240.0;
+    Tmax  464.5;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (7.652 0.81286 -0.0004546 8.35e-08);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-12.663264 0.90911193 -0.00054041665 1.1934341e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -342560.0;      // J/mol ideal-gas [origin=predictive method=joback]
+    s_298     526.22;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-103820.0
 }
 groups
 {
     unifac ( { group CH3; count 2; } { group CH2; count 2; } { group CH2=C; count 1; } { group CH3N; count 1; } { group COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 2; } { group CH2=C; count 1; } { group CH3N; count 1; } { group COO; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 3; } { group CH2; count 2; } { group dCH2; count 1; } { group dC; count 1; } { group COO; count 1; } { group N; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-(dimethylamino)ethyl 2-methylprop-2-enoate" "2-propenoic acid, 2-methyl-, 2-(dimethylamino)ethyl ester" "usaf rh-3" "ageflex fm-1" "methacrylic acid, 2-(dimethylamino)ethyl ester" "dimethylaminoethyl methacrylate" "2-dimethylaminoethyl methacrylate" "n,n-dimethylaminoethyl methacrylate" "n,n-dimethylethanolamine methacrylate" "2-(n,n-dimethylamino)ethyl methacrylate" "beta-dimethylaminoethyl methacrylate" "2-dimethylaminoethyl 2-methylprop-2-enoate" );
-standardThermochemistry
-{
-    dHf_298   -342560.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     526.22;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-103820.0
-}

@@ -14,7 +14,7 @@ MW          293.245;      // g/mol [origin=calculated method=formula-sum]
 Tc          832.19;      // K   [origin=predictive method=joback]
 Pc          20.327;      // bar [origin=predictive method=joback]
 omega       0.7980;      // -   [origin=predictive method=lee-kesler]
-Tb          632.12;      // K   [origin=predictive method=joback]
+Tb          632.12;      // K   [origin=predictive method=joback]  indicative only: Joback runs 40-60 K high here
 HvapTb      58316.0;      // J/mol [origin=predictive method=joback]
 
 vaporPressure
@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(8-bromanyloctoxy)oxane" "2h-pyran, 2-[(8-bromooctyl)oxy]tetrahydro-" "1-bromo-8-tetrahydropyranyloxyoctane" "2h-pyran, 2-((8-bromooctyl)oxy)tetrahydro-" "8-bromooctyl tetrahydropyranyl ether" "1-(2-tetrahydropyranyloxy)-8-bromooctane" "2-(8-bromooctyloxy)tetrahydropyran" "2-((8-bromooctyl)oxy)tetrahydro-2h-pyran" "2h-pyran,2-[(8-bromooctyl)oxy]tetrahydro-" "1-bromo-8-(tetrahydropyranyloxy)octane" "1-(2h-3,4,5,6-tetrahydropyran-2-yloxy)-8-bromooctane" "1-(2-tetrahydropyranyloxy)-8-bromooctane;1-bromo-8-(tetrahydro-2-pyranyloxy)octane; 2-[(8-bromooctyl)oxy]tetrahydro-2h-pyran;2-[(8-bromooctyl)oxy]tetrahydropyran; 8-(tetrahydropyranyloxy)octyl bromide;8-bromo-1-[(tetrahydropyran-2-yl)oxy]octane; 8-bromo-1-octanoltetrahydropyranyl ether" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -495220.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     642.89;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-93770.0
 }

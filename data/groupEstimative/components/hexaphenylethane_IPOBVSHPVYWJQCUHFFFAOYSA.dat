@@ -1,0 +1,11 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: hexaphenylethane  (C38H30)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        hexaphenylethane_IPOBVSHPVYWJQCUHFFFAOYSA;
+formula     C38H30;
+reviewStatus interim;
+InChIKey    IPOBVSHPVYWJQC-UHFFFAOYSA-N;
+MW          486.658;      // g/mol [origin=calculated method=formula-sum]

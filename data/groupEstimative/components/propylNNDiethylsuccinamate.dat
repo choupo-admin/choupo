@@ -30,11 +30,13 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 3; } { group CH2; count 3; } { group CH2COO; count 1; } { group CON_CH2_2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 3; } { group CH2; count 3; } { group CH2COO; count 1; } { group AM_CH2_2; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 3; } { group CH2; count 6; } { group CdO; count 1; } { group COO; count 1; } { group N; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "propyl 4-(diethylamino)-4-oxidanylidene-butanoate" "propyl-n,n-diethylsuccinamate" "succinamic acid, n,n-diethyl-, propyl ester" "propyl 4-(diethylamino)-4-oxobutanoate" "succinamic acid,n-diethyl-, propyl ester" "butanoic acid, 4-(diethylamino)-4-oxo-, propyl ester" "butanoic acid, 4-(diethylamino)-4-oxo-, propyl ester (9ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -632700.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     678.54;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-286770.0
 }

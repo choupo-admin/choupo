@@ -1,0 +1,61 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Trietazine  (C9H16ClN5)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        trietazine;
+formula     C9H16ClN5;
+reviewStatus interim;
+InChIKey    HFBWPRKWDIRYNX-UHFFFAOYSA-N;
+MW          229.712;      // g/mol [origin=calculated method=formula-sum]
+Tc          883.10;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          26.516;      // bar [origin=predictive method=joback]
+omega       0.8596;      // -   [origin=derived method=lee-kesler]
+Tb          662.67;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      52964.4;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.5519203  1996.1377  -99.7779);
+    Trange        (200.0  682.7);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1543.92 -1.590633 0.0005944009);
+    Trange        (200.0  662.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.6375463  0.00132599  0);
+    Trange        (200.0  662.7);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -16.661011;
+        B     4024.3599;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  662.7;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.6035546;
+        D     -0.00075947;
+        E     0;
+        Tmin  200.0;
+        Tmax  662.7;
+    }
+}

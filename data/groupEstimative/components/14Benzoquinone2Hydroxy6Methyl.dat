@@ -1,0 +1,58 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,4-Benzoquinone, 2-hydroxy-6-methyl-  (C7H6O3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        14Benzoquinone2Hydroxy6Methyl;
+formula     C7H6O3;
+reviewStatus interim;
+InChIKey    OUSQDTMHWCQLAU-UHFFFAOYSA-N;
+MW          138.122;      // g/mol [origin=calculated method=formula-sum]
+Tc          759.52;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          47.694;      // bar [origin=predictive method=joback]
+omega       0.9756;      // -   [origin=derived method=lee-kesler]
+Tb          555.40;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      60064.2;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.6527313  2123.2195  -98.5008);
+    Trange        (200.0  575.4);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -10.656103;
+        B     1829.037;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  555.4;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.5552842;
+        D     -0.00049469;
+        E     0;
+        Tmin  200.0;
+        Tmax  555.4;
+    }
+}
+surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
+{
+    A     0.06585285;
+    B     0;
+    Tc    854.46;
+    n     0.668159;
+    Tmin  200.0;
+    Tmax  555.4;
+}

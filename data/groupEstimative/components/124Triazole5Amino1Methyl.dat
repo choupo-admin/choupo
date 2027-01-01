@@ -1,0 +1,26 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,2,4-Triazole, 5-amino-1-methyl-  (C3H6N4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        124Triazole5Amino1Methyl;
+formula     C3H6N4;
+reviewStatus interim;
+InChIKey    XBTDXUGMCUNQDP-UHFFFAOYSA-N;
+MW          98.109;      // g/mol [origin=calculated method=formula-sum]
+Tb          729.64;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      72641.1;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.1218945  2377.265  -152.102);
+    Trange        (200.0  749.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.9178576  0.00145461  0);
+    Trange        (200.0  729.6);
+}

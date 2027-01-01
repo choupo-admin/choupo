@@ -14,7 +14,7 @@ MW          270.457;      // g/mol [origin=calculated method=formula-sum]
 Tc          814.51;      // K   [origin=predictive method=joback]
 Pc          12.521;      // bar [origin=predictive method=joback]
 omega       0.8088;      // -   [origin=predictive method=lee-kesler]
-Tb          643.55;      // K   [origin=predictive method=joback]
+Tb          643.55;      // K   [origin=predictive method=joback]  indicative only: Joback runs 40-60 K high here
 HvapTb      59547.0;      // J/mol [origin=predictive method=joback]
 
 vaporPressure
@@ -30,11 +30,13 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 4; } { group CH2; count 10; } { group C; count 1; } { group CH2COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 4; } { group CH2; count 10; } { group C; count 1; } { group CH2COO; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 4; } { group CH2; count 11; } { group C; count 1; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "tert-butyl tridecanoate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -720240.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     830.6;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-215270.0
 }

@@ -1,40 +1,91 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: heptyl sulfide  (C14H30S, CAS 629-65-2)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: Diheptyl sulfide  (C14H30S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        heptylSulfide;
 formula     C14H30S;
+reviewStatus interim;
 CAS         629-65-2;
 InChIKey    LEMIDOZYVQXGLI-UHFFFAOYSA-N;
 MW          230.454;      // g/mol [origin=calculated method=formula-sum]
-Tc          764.22;      // K   [origin=predictive method=joback]
+Tc          739.20;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          15.439;      // bar [origin=predictive method=joback]
-omega       0.7357;      // -   [origin=predictive method=lee-kesler]
-Tb          588.70;      // K   [origin=predictive method=joback]
-HvapTb      53575.0;      // J/mol [origin=predictive method=joback]
+omega       0.7357;      // -   [origin=derived method=lee-kesler]
+Tb          569.42;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      57147.3;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.2975579  2000.8146  -103.23);
+    Trange        (350.0  589.4);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1101.545 -0.98224372 0.00032472807);
+    Trange        (350.0  569.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.7790376  0.00124897  0);
+    Trange        (350.0  569.4);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -12.164961;
+        B     1943.5911;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  350.0;
+        Tmax  569.4;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.5575986;
+        D     -0.00131072;
+        E     0;
+        Tmin  350.0;
+        Tmax  569.4;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.046435653;
+    B     0;
+    Tc    876.03;
+    n     1.40015;
+    Tmin  350.0;
+    Tmax  569.4;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (9.762 1.32823 -0.0006976 1.278e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, expected within the project tolerance at 298.15 K; group-contribution shape
+    coefficients  (-49.272156 1.585957 -0.0009582665 2.2890012e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -292139.0;      // J/mol ideal gas [network, expected within the project tolerance]
+    s_298     763.232;      // J/(mol K) absolute [network, expected within the project tolerance]
+    vaporisation { dH_298 82658.0; }
 }
 groups
 {
     unifac ( { group CH3; count 2; } { group CH2; count 11; } { group CH2S; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 11; } { group CH2S; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group CH2; count 12; } { group S; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1-heptylsulfanylheptane" "heptane, 1,1'-thiobis-" "n-heptyl sulfide" "diheptyl sulfide" "diheptyl sulphide" "heptylthioheptane" "diheptyl sulfide;di-n-heptylthioether;di-n-heptyl sulfide;8-thiapentadecane;heptylsulfide (6ci,7ci,8ci);" );
-standardThermochemistry
-{
-    dHf_298   -290420.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     762.73;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=100120.0
-}

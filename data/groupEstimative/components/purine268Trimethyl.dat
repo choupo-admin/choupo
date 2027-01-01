@@ -1,0 +1,38 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: purine, 2,6,8-trimethyl-  (C8H10N4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        purine268Trimethyl;
+formula     C8H10N4;
+reviewStatus interim;
+InChIKey    OGEVAXQAJYSFHO-UHFFFAOYSA-N;
+MW          162.196;      // g/mol [origin=calculated method=formula-sum]
+Tc          868.88;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          45.164;      // bar [origin=predictive method=joback]
+omega       0.7165;      // -   [origin=derived method=lee-kesler]
+Tb          614.97;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      62073.1;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.3852889  2237.2952  -104.126);
+    Trange        (200.0  635.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.3435038  0.00149147  0);
+    Trange        (200.0  615.0);
+}
+surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
+{
+    A     0.075434709;
+    B     0;
+    Tc    946.11;
+    n     1.71756;
+    Tmin  200.0;
+    Tmax  615.0;
+}

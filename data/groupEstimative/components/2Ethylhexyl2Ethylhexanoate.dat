@@ -14,7 +14,7 @@ MW          256.43;      // g/mol [origin=calculated method=formula-sum]
 Tc          792.50;      // K   [origin=predictive method=joback]
 Pc          13.388;      // bar [origin=predictive method=joback]
 omega       0.8122;      // -   [origin=predictive method=lee-kesler]
-Tb          623.02;      // K   [origin=predictive method=joback]
+Tb          623.02;      // K   [origin=predictive method=joback]  indicative only: Joback runs 40-60 K high here
 HvapTb      57841.0;      // J/mol [origin=predictive method=joback]
 
 vaporPressure
@@ -30,11 +30,13 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 4; } { group CH2; count 9; } { group CH; count 2; } { group COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 4; } { group CH2; count 9; } { group CH; count 2; } { group COO; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 4; } { group CH2; count 9; } { group CH; count 2; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "hexanoic acid, 2-ethyl-, 2-ethylhexyl ester" "2-ethylhexyl-2-ethylhexanoate" "2-ethylhexanoic acid, 2-ethylhexyl ester" "2-ethylhexylester kyseliny 2-ethylkapronove" "hexanoic acid,2-ethyl-, 2-ethylhexyl ester" "caproicacid, a-ethyl-, 2-ethylhexyl ester(4ci); 2-ethylhexyl 2-ethylhexanoate; 2-ethylhexyl 2-ethylhexanonate; dragoxateh; hatco 2976; ooe; octyl octanoate; petrofree lv; tegosoft ee" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -701410.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     811.47;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-231410.0
 }

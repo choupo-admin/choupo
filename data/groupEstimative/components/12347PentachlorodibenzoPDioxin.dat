@@ -1,0 +1,45 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,2,3,4,7-Pentachlorodibenzo-p-dioxin  (C12H3Cl5O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        12347PentachlorodibenzoPDioxin;
+formula     C12H3Cl5O2;
+reviewStatus interim;
+InChIKey    WRNGAZFESPEMCN-UHFFFAOYSA-N;
+MW          356.404;      // g/mol [origin=calculated method=formula-sum]
+Tc          949.27;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          28.354;      // bar [origin=predictive method=joback]
+omega       0.9022;      // -   [origin=derived method=lee-kesler]
+Tb          712.63;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      59014.9;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.6598169  2199.738  -110.633);
+    Trange        (470.0  732.6);
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -2.1278532;
+        D     -0.00022959;
+        E     0;
+        Tmin  470.0;
+        Tmax  712.6;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.061072158;
+    B     0;
+    Tc    1096.35;
+    n     1.79661;
+    Tmin  470.0;
+    Tmax  712.6;
+}

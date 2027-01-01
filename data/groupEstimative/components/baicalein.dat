@@ -1,0 +1,21 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: baicalein  (C15H10O5)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        baicalein;
+formula     C15H10O5;
+reviewStatus interim;
+InChIKey    FXNFHKRTJBSTCS-UHFFFAOYSA-N;
+MW          270.240;      // g/mol [origin=calculated method=formula-sum]
+Tm          537.00;      // K   [origin=measured doi=10.1007/s10765-014-1740-z]
+surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
+{
+    A     0.10486768;
+    B     0;
+    Tc    1153.85;
+    n     2.63326;
+    Tmin  537.0;
+    Tmax  567.0;
+}

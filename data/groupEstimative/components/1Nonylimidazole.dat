@@ -1,0 +1,64 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1-nonylimidazole  (C12H22N2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        1Nonylimidazole;
+formula     C12H22N2;
+reviewStatus interim;
+InChIKey    KCWDRMKPLNYFEA-UHFFFAOYSA-N;
+MW          194.322;      // g/mol [origin=calculated method=formula-sum]
+Tc          803.87;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          22.440;      // bar [origin=predictive method=joback]
+omega       0.7122;      // -   [origin=derived method=lee-kesler]
+Tb          599.21;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      60091.1;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.3564765  2165.3842  -101.512);
+    Trange        (270.0  619.2);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1236.7894 -1.1663724 0.00040735292);
+    Trange        (270.0  599.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.5422079  0.00152847  0);
+    Trange        (270.0  599.2);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -14.208862;
+        B     2945.542;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  270.0;
+        Tmax  599.2;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.057004723;
+    B     0;
+    Tc    921.87;
+    n     1.4203;
+    Tmin  270.0;
+    Tmax  599.2;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -49063.5;      // J/mol ideal gas [network, indicative only]
+    s_298     652.371;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 84466.0; }
+}

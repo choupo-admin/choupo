@@ -1,0 +1,64 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1-chlorodibenzo[b,e][1,4]dioxin  (C12H7ClO2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        1ChlorodibenzoBE14Dioxin;
+formula     C12H7ClO2;
+reviewStatus interim;
+InChIKey    VGGGRWRBGXENKI-UHFFFAOYSA-N;
+MW          218.636;      // g/mol [origin=calculated method=formula-sum]
+Tc          823.42;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          35.856;      // bar [origin=predictive method=joback]
+omega       0.6487;      // -   [origin=derived method=lee-kesler]
+Tb          586.40;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      54745.2;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.1978092  2113.26  -82.2934);
+    Trange        (380.0  606.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.3424906  0.00104657  0);
+    Trange        (380.0  586.4);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -11.711228;
+        B     2060.6511;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  380.0;
+        Tmax  586.4;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -2.1319956;
+        D     0.00020948;
+        E     0;
+        Tmin  380.0;
+        Tmax  586.4;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.056893924;
+    B     0;
+    Tc    902.15;
+    n     0.893796;
+    Tmin  380.0;
+    Tmax  586.4;
+}

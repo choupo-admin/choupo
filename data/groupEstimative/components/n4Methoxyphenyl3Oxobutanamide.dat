@@ -1,0 +1,83 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: N-(4-Methoxyphenyl)-3-oxobutanamide  (C11H13NO3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        n4Methoxyphenyl3Oxobutanamide;
+formula     C11H13NO3;
+reviewStatus interim;
+InChIKey    SWAJJKROCOJICG-UHFFFAOYSA-N;
+MW          207.229;      // g/mol [origin=calculated method=formula-sum]
+Tc          897.49;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          29.666;      // bar [origin=predictive method=joback]
+omega       0.9599;      // -   [origin=derived method=lee-kesler]
+Tb          676.21;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      74518.6;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.5334076  2408.2761  -144.314);
+    Trange        (400.0  696.2);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1624.5665 -1.5187426 0.00050159718);
+    Trange        (400.0  676.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.460375  0.00153631  0);
+    Trange        (400.0  676.2);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -14.886951;
+        B     3817.6462;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  400.0;
+        Tmax  676.2;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.5987102;
+        D     -0.00045324;
+        E     0;
+        Tmin  400.0;
+        Tmax  676.2;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.066279494;
+    B     0;
+    Tc    1040.33;
+    n     1.29494;
+    Tmin  400.0;
+    Tmax  676.2;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-21.673155 1.0553501 -0.00070618374 1.8301758e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -419358.0;      // J/mol ideal gas [network, indicative only]
+    s_298     571.958;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 110786.0; }
+}

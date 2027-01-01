@@ -1,0 +1,58 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: trifluoromethanethiol  (CHF3S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        trifluoromethanethiol;
+formula     CHF3S;
+reviewStatus interim;
+InChIKey    MFLLMKMFWIUACU-UHFFFAOYSA-N;
+MW          102.073;      // g/mol [origin=calculated method=formula-sum]
+Tc          371.81;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          53.592;      // bar [origin=predictive method=joback]
+omega       0.2104;      // -   [origin=derived method=lee-kesler]
+Tb          231.91;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      21100.7;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.2420473  875.74926  -25.1886);
+    Trange        (200.0  251.9);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -10.926734;
+        B     653.37238;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  231.9;
+    }
+}
+surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
+{
+    A     0.72208915;
+    B     0;
+    Tc    371.81;
+    n     3.50441;
+    Tmin  200.0;
+    Tmax  231.9;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (12.889671 0.27868653 -0.00028986858 1.105266e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -630923.0;      // J/mol ideal gas [network, indicative only]
+    s_298     294.056;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 19408.0; }
+}

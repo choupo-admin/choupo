@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Glutathione  (C10H17N3O6S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        glutathione;
+formula     C10H17N3O6S;
+reviewStatus interim;
+InChIKey    RWSXRVCMGQZWBV-WDSKDSINSA-N;
+MW          307.321;      // g/mol [origin=calculated method=formula-sum]
+Tc          845.93;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          34.159;      // bar [origin=predictive method=joback]
+omega       2.0236;      // -   [origin=derived method=lee-kesler]
+Tb          688.54;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      37457.6;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (2.4695625  1470.9359  -91.5308);
+    Trange        (200.0  708.5);
+}

@@ -1,0 +1,17 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 6-amino-1-methyluracil  (C5H7N3O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        6Amino1Methyluracil;
+formula     C5H7N3O2;
+reviewStatus interim;
+InChIKey    GZLZRPNUDBIQBM-UHFFFAOYSA-N;
+MW          141.130;      // g/mol [origin=calculated method=formula-sum]
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (8.9115294 0.54871081 -0.00030979346 4.9840243e-08);
+    Trange        (298.15  1000);
+}

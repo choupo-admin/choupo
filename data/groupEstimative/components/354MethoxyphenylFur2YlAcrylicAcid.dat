@@ -1,0 +1,29 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3-[5-(4-methoxyphenyl)fur-2-yl]acrylic acid  (C14H12O4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        354MethoxyphenylFur2YlAcrylicAcid;
+formula     C14H12O4;
+reviewStatus interim;
+InChIKey    DJJPYNLLZYGDPI-UHFFFAOYSA-N;
+MW          244.246;      // g/mol [origin=calculated method=formula-sum]
+Tc          897.24;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          28.414;      // bar [origin=predictive method=joback]
+omega       1.0555;      // -   [origin=derived method=lee-kesler]
+Tb          685.20;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      69315.9;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.2272795  2310.9906  -137.775);
+    Trange        (200.0  705.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.6721998  0.00121144  0);
+    Trange        (200.0  685.2);
+}

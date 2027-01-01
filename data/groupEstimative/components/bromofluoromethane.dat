@@ -1,0 +1,70 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: bromofluoromethane  (CH2BrF)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        bromofluoromethane;
+formula     CH2BrF;
+reviewStatus interim;
+InChIKey    LHMHCLYDBQOYTO-UHFFFAOYSA-N;
+MW          112.929;      // g/mol [origin=calculated method=formula-sum]
+Tc          471.10;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          60.093;      // bar [origin=predictive method=joback]
+omega       0.2439;      // -   [origin=derived method=lee-kesler]
+Tb          293.92;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      26665.8;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.2102938  1096.4847  -33.1378);
+    Trange        (200.0  313.9);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (3131.2045 -5.2188323 0.0032228622);
+    Trange        (200.0  293.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.3455764  0.00063123  0);
+    Trange        (200.0  293.9);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -10.442676;
+        B     812.27106;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  293.9;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.465674;
+        D     -0.0026929;
+        E     0;
+        Tmin  200.0;
+        Tmax  293.9;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.18151246;
+    B     0;
+    Tc    471.10;
+    n     2.19053;
+    Tmin  200.0;
+    Tmax  293.9;
+}

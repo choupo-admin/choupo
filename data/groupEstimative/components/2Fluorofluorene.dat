@@ -1,0 +1,70 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-fluorofluorene  (C13H9F)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        2Fluorofluorene;
+formula     C13H9F;
+reviewStatus interim;
+InChIKey    SAKIZQTUUCRVJG-UHFFFAOYSA-N;
+MW          184.213;      // g/mol [origin=calculated method=formula-sum]
+Tc          816.97;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          31.526;      // bar [origin=predictive method=joback]
+omega       0.5411;      // -   [origin=derived method=lee-kesler]
+Tb          576.98;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      53969.7;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.184918  2062.5996  -83.4454);
+    Trange        (380.0  597.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.1804554  0.0012974  0);
+    Trange        (380.0  577.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.861828;
+        B     2045.6255;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  380.0;
+        Tmax  577.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -2.0692422;
+        D     8.71e-06;
+        E     0;
+        Tmin  380.0;
+        Tmax  577.0;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.052807123;
+    B     0;
+    Tc    887.67;
+    n     0.814134;
+    Tmin  380.0;
+    Tmax  577.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-91.850592 1.3150633 -0.0011054013 3.7720911e-07);
+    Trange        (298.15  1000);
+}

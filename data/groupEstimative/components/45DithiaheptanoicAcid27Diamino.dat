@@ -1,0 +1,29 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4,5-Dithiaheptanoic acid, 2,7-diamino-  (C5H12N2O2S2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        45DithiaheptanoicAcid27Diamino;
+formula     C5H12N2O2S2;
+reviewStatus interim;
+InChIKey    WYQFVGPQTGCDJH-UHFFFAOYSA-N;
+MW          196.283;      // g/mol [origin=calculated method=formula-sum]
+Tc          890.91;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          47.366;      // bar [origin=predictive method=joback]
+omega       1.1980;      // -   [origin=derived method=lee-kesler]
+Tb          668.44;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      75772.4;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.6123115  2395.6551  -148.392);
+    Trange        (200.0  688.4);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (46.442154 0.66428897 -0.00027074541 -2.6948799e-09);
+    Trange        (298.15  1000);
+}

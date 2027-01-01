@@ -14,7 +14,7 @@ MW          179.219;      // g/mol [origin=calculated method=formula-sum]
 Tc          852.03;      // K   [origin=predictive method=joback]
 Pc          35.473;      // bar [origin=predictive method=joback]
 omega       1.2065;      // -   [origin=predictive method=lee-kesler]
-Tb          651.30;      // K   [origin=predictive method=joback]
+Tb          651.30;      // K   [origin=predictive method=joback]  indicative only: Joback runs 40-60 K high here
 HvapTb      69991.0;      // J/mol [origin=predictive method=joback]
 
 vaporPressure
@@ -30,11 +30,13 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH2; count 1; } { group ACH; count 5; } { group ACCH2; count 1; } { group OH; count 1; } { group CONHCH2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 1; } { group ACH; count 5; } { group ACCH2; count 1; } { group OH_p; count 1; } { group CONHCH2; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2; count 3; } { group dCH_ring; count 5; } { group dC_ring; count 1; } { group OH; count 1; } { group CdO; count 1; } { group NH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "n-(2-hydroxyethyl)-2-phenyl-ethanamide" "hydroxyethylphenylacetamide" "n-(2-hydroxyethyl)phenylacetamide" "benzeneacetamide,n-(2-hydroxyethyl)-" "benzeneacetamide, n-(2-hydroxyethyl)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -224540.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     557.35;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-30620.0
 }

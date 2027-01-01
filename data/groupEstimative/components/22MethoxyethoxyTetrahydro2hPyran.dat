@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(2-methoxyethoxy)oxane" "agn-pc-0cza21" "2h-pyran, tetrahydro-2-(2-methoxyethoxy)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -550570.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     408.36;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-255190.0
 }

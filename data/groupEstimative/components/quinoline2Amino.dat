@@ -1,0 +1,60 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: quinoline, 2-amino-  (C9H8N2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        quinoline2Amino;
+formula     C9H8N2;
+reviewStatus interim;
+InChIKey    GCMNJUJAKQGROZ-UHFFFAOYSA-N;
+MW          144.177;      // g/mol [origin=calculated method=formula-sum]
+Tb          669.24;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      69618.6;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.3501901  2324.6745  -134.152);
+    Trange        (410.0  689.2);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1671.3619 -1.7028123 0.00059946086);
+    Trange        (410.0  669.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.1371044  0.00142215  0);
+    Trange        (410.0  669.2);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -15.127104;
+        B     3851.2202;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  410.0;
+        Tmax  669.2;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.067159781;
+    B     0;
+    Tc    1029.60;
+    n     1.12276;
+    Tmin  410.0;
+    Tmax  669.2;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-42.053231 0.74739416 -0.00056922874 1.7278246e-07);
+    Trange        (298.15  1000);
+}

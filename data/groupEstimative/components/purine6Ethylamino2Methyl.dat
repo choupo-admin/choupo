@@ -1,0 +1,29 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: purine, 6-ethylamino-2-methyl-  (C8H11N5)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        purine6Ethylamino2Methyl;
+formula     C8H11N5;
+reviewStatus interim;
+InChIKey    IHBPDNNDNSNCOE-UHFFFAOYSA-N;
+MW          177.211;      // g/mol [origin=calculated method=formula-sum]
+Tc          988.97;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          46.913;      // bar [origin=predictive method=joback]
+omega       0.9067;      // -   [origin=derived method=lee-kesler]
+Tb          717.60;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      57201.9;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.55455  2170.5567  -105.971);
+    Trange        (200.0  737.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.4976394  0.00127932  0);
+    Trange        (200.0  717.6);
+}

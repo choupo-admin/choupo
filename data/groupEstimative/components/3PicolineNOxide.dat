@@ -1,0 +1,57 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3-picoline N-oxide  (C6H7NO)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        3PicolineNOxide;
+formula     C6H7NO;
+reviewStatus interim;
+InChIKey    DMGGLIWGZFZLIY-UHFFFAOYSA-N;
+MW          109.128;      // g/mol [origin=calculated method=formula-sum]
+Tb          549.22;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      54238.0;      // J/mol [origin=derived method=Clapeyron]
+Tm          310.25;      // K   [origin=measured doi=10.1016/j.jct.2019.04.014]
+
+vaporPressure
+{
+    model         Antoine;   // network anchored to measurements
+    // sources: doi:10.1016/j.jct.2019.04.014
+    coefficients  (4.4611093  2113.5448  -74.8413);
+    Trange        (310.2  569.2);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.244324;
+        B     2202.9954;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  310.2;
+        Tmax  549.2;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.054789427;
+    B     0;
+    Tc    844.95;
+    n     0.642575;
+    Tmin  310.2;
+    Tmax  549.2;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-16.412679 0.46339032 -0.00033063966 9.4083332e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   82841.0;      // J/mol ideal gas [network, indicative only]
+    s_298     314.740;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 65733.0; }
+}

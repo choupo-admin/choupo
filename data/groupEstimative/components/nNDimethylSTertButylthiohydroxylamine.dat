@@ -1,0 +1,70 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: N, N -dimethyl-S-tert-butylthiohydroxylamine  (C6H15NS)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        nNDimethylSTertButylthiohydroxylamine;
+formula     C6H15NS;
+reviewStatus interim;
+InChIKey    GRHWFPGYJYPMEQ-UHFFFAOYSA-N;
+MW          133.253;      // g/mol [origin=calculated method=formula-sum]
+Tc          604.53;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          32.283;      // bar [origin=predictive method=joback]
+omega       0.3318;      // -   [origin=derived method=lee-kesler]
+Tb          408.09;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      35005.6;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (3.8786509  1366.1589  -55.343);
+    Trange        (200.0  428.1);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1182.2294 -1.2350139 0.00050417095);
+    Trange        (200.0  408.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.0862639  0.00135602  0);
+    Trange        (200.0  408.1);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -10.950363;
+        B     1095.3986;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  408.1;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.6539252;
+        D     -0.00179829;
+        E     0;
+        Tmin  200.0;
+        Tmax  408.1;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.065378503;
+    B     0;
+    Tc    627.83;
+    n     1.50121;
+    Tmin  200.0;
+    Tmax  408.1;
+}

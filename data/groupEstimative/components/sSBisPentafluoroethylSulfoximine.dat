@@ -1,0 +1,67 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: S,S-bis(pentafluoroethyl)sulfoximine  (C4HF10NOS)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        sSBisPentafluoroethylSulfoximine;
+formula     C4HF10NOS;
+reviewStatus interim;
+InChIKey    LVXCWDIEHXUMHE-UHFFFAOYSA-N;
+MW          301.098;      // g/mol [origin=calculated method=formula-sum]
+Tb          375.56;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      35877.2;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.0346061  1221.6693  -72.3299);
+    Trange        (200.0  395.6);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (2881.256 -3.9646163 0.0020371699);
+    Trange        (200.0  375.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.1428263  0.00195236  0);
+    Trange        (200.0  375.6);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -11.931355;
+        B     1692.2617;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  375.6;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.9931566;
+        D     -0.00215202;
+        E     0;
+        Tmin  200.0;
+        Tmax  375.6;
+    }
+}
+surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
+{
+    A     0.12341525;
+    B     0;
+    Tc    577.78;
+    n     2.48237;
+    Tmin  200.0;
+    Tmax  375.6;
+}

@@ -1,40 +1,91 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 4-methyl-1-heptanol  (C8H18O, CAS 817-91-4)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 4-methyl-1-heptanol  (C8H18O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        4Methyl1Heptanol;
 formula     C8H18O;
+reviewStatus interim;
 CAS         817-91-4;
 InChIKey    LLUQZGDMUIMPTC-UHFFFAOYSA-N;
 MW          130.231;      // g/mol [origin=calculated method=formula-sum]
-Tc          637.36;      // K   [origin=predictive method=joback]
+Tc          619.57;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          28.114;      // bar [origin=predictive method=joback]
-omega       0.8284;      // -   [origin=predictive method=lee-kesler]
-Tb          474.38;      // K   [origin=predictive method=joback]
-HvapTb      49693.0;      // J/mol [origin=predictive method=joback]
+omega       0.8284;      // -   [origin=derived method=lee-kesler]
+Tb          461.13;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      50912.6;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.6096567  1694.864  -92.9989);
+    Trange        (200.0  481.1);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1107.0511 -1.0337078 0.00037915351);
+    Trange        (200.0  461.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.9934079  0.00238918  0);
+    Trange        (200.0  461.1);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -14.689184;
+        B     2821.1172;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  461.1;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.4905646;
+        D     -0.00148127;
+        E     0;
+        Tmin  200.0;
+        Tmax  461.1;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.053202506;
+    B     0;
+    Tc    709.43;
+    n     1.28953;
+    Tmin  200.0;
+    Tmax  461.1;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-0.775 0.80374 -0.000445 9.33e-08);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-25.525759 0.92149214 -0.00055373926 1.3204472e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -363829.0;      // J/mol ideal gas [network, expected within the project tolerance]
+    s_298     513.380;      // J/(mol K) absolute [network, expected within the project tolerance]
+    vaporisation { dH_298 68567.0; }
 }
 groups
 {
     unifac ( { group CH3; count 2; } { group CH2; count 5; } { group CH; count 1; } { group OH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 5; } { group CH; count 1; } { group OH_p; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group CH2; count 5; } { group CH; count 1; } { group OH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "4-methylheptan-1-ol" "1-heptanol, 4-methyl-" "1-heptanol, 4-methyl-, (4s)-" "agn-pc-00o1js" "(?a'a a'a currency)-4-methyl-1-heptanol;4-methyl-1-heptanol" );
-standardThermochemistry
-{
-    dHf_298   -365960.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     508.98;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-122780.0
-}

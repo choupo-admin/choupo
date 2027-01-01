@@ -1,0 +1,44 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,2-Cyclopropanedicarboxylic-acid, 1,2-dimethyl-  (C7H10O4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        12CyclopropanedicarboxylicAcid12Dimethyl;
+formula     C7H10O4;
+reviewStatus interim;
+InChIKey    SLBKGBQKBVOZRI-UHFFFAOYSA-N;
+MW          158.153;      // g/mol [origin=calculated method=formula-sum]
+Tc          803.77;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          42.999;      // bar [origin=predictive method=joback]
+omega       1.0146;      // -   [origin=derived method=lee-kesler]
+Tb          594.54;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      74858.5;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (5.0985602  2344.7387  -134.143);
+    Trange        (200.0  614.5);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1573.1642 -1.184826 0.00035235018);
+    Trange        (200.0  594.5);
+}
+surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
+{
+    A     0.05305062;
+    B     0;
+    Tc    914.68;
+    n     0.815633;
+    Tmin  200.0;
+    Tmax  594.5;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (11.176044 0.68146206 -0.00040792741 8.7992173e-08);
+    Trange        (298.15  1000);
+}

@@ -1,0 +1,63 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyrimidine, 2-benzylimino-1,2-dihydro-1-isopropyl-  (C14H17N3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        pyrimidine2Benzylimino12Dihydro1Isopropyl;
+formula     C14H17N3;
+reviewStatus interim;
+InChIKey    HGYJPISHUNHMKW-UHFFFAOYSA-N;
+MW          227.311;      // g/mol [origin=calculated method=formula-sum]
+Tc          881.86;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          23.406;      // bar [origin=predictive method=joback]
+omega       0.7008;      // -   [origin=derived method=lee-kesler]
+Tb          654.15;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      67094.6;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.3713068  2327.0537  -121.108);
+    Trange        (200.0  674.2);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1425.8149 -1.2920172 0.00043838213);
+    Trange        (200.0  654.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.5905228  0.0012521  0);
+    Trange        (200.0  654.2);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -14.636345;
+        B     3202.0664;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  654.2;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.068031672;
+    B     0;
+    Tc    1006.39;
+    n     1.61757;
+    Tmin  200.0;
+    Tmax  654.2;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-58.294329 1.2419299 -0.00086451098 2.3786509e-07);
+    Trange        (298.15  1000);
+}

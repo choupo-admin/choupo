@@ -1,40 +1,91 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 2-Chloro-4-methylpentane  (C6H13Cl, CAS 25346-32-1)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 2-Chloro-4-methylpentane  (C6H13Cl)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        2Chloro4Methylpentane;
 formula     C6H13Cl;
+reviewStatus interim;
 CAS         25346-32-1;
 InChIKey    WIMBRKMSNRCNMP-UHFFFAOYSA-N;
-MW          120.62;      // g/mol [origin=calculated method=formula-sum]
-Tc          554.11;      // K   [origin=predictive method=joback]
+MW          120.620;      // g/mol [origin=calculated method=formula-sum]
+Tc          572.84;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          30.356;      // bar [origin=predictive method=joback]
-omega       0.3017;      // -   [origin=predictive method=lee-kesler]
-Tb          373.43;      // K   [origin=predictive method=joback]
-HvapTb      32559.0;      // J/mol [origin=predictive method=joback]
+omega       0.3017;      // -   [origin=derived method=lee-kesler]
+Tb          386.05;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      35189.3;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.0011975  1294.3918  -62.0865);
+    Trange        (200.0  406.1);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1178.7008 -1.1983105 0.00048198719);
+    Trange        (200.0  386.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.9748628  0.0012879  0);
+    Trange        (200.0  386.1);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -10.962685;
+        B     1063.3342;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  386.1;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.6222146;
+        D     -0.00205047;
+        E     0;
+        Tmin  200.0;
+        Tmax  386.1;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.064099217;
+    B     0;
+    Tc    593.92;
+    n     1.45034;
+    Tmin  200.0;
+    Tmax  386.1;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (6.961 0.59246 -0.0003294 6.82e-08);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-18.380692 0.70655484 -0.00045214411 1.2017266e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -215291.5;      // J/mol ideal gas [network, expected within the project tolerance]
+    s_298     412.987;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 37178.0; }
 }
 groups
 {
     unifac ( { group CH3; count 3; } { group CH2; count 1; } { group CH; count 1; } { group CHCl; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 3; } { group CH2; count 1; } { group CH; count 1; } { group CHCl; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 3; } { group CH2; count 1; } { group CH; count 2; } { group Cl; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "(±)-2-chloro-4-methylpentane" "2(RS)-Chloro-4-methylpentane" "pentane, 2-chloro-4-methyl-" "2-chloro-4-methyl-pentane" );
-standardThermochemistry
-{
-    dHf_298   -193470.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     404.09;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-17170.0
-}

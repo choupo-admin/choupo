@@ -1,0 +1,76 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3,4-Dimethyl-2,5-furandione  (C6H6O3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        34Dimethyl25Furandione;
+formula     C6H6O3;
+reviewStatus interim;
+InChIKey    MFGALGYVFGDXIX-UHFFFAOYSA-N;
+MW          126.111;      // g/mol [origin=calculated method=formula-sum]
+Tc          724.62;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          39.805;      // bar [origin=predictive method=joback]
+omega       0.5536;      // -   [origin=derived method=lee-kesler]
+Tb          503.51;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      53066.0;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.7850691  2089.2533  -66.3703);
+    Trange        (370.0  523.5);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1504.6611 -1.0916625 0.00030990668);
+    Trange        (370.0  503.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.9633204  0.00127344  0);
+    Trange        (370.0  503.5);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -10.76075;
+        B     1376.1128;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  370.0;
+        Tmax  503.5;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.4513874;
+        D     -0.00089623;
+        E     0;
+        Tmin  370.0;
+        Tmax  503.5;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.057659298;
+    B     0;
+    Tc    774.63;
+    n     0.648842;
+    Tmin  370.0;
+    Tmax  503.5;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-0.33568408 0.47094959 -0.00032708672 8.8739777e-08);
+    Trange        (298.15  1000);
+}

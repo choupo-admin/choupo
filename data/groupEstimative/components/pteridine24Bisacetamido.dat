@@ -1,0 +1,11 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pteridine, 2,4-bisacetamido-  (C10H10N6O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        pteridine24Bisacetamido;
+formula     C10H10N6O2;
+reviewStatus interim;
+InChIKey    ABAGXLJTVDVJEQ-UHFFFAOYSA-N;
+MW          246.230;      // g/mol [origin=calculated method=formula-sum]

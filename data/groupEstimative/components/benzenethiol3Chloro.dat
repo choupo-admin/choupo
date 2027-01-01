@@ -1,0 +1,77 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: benzenethiol, 3-chloro-  (C6H5ClS)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        benzenethiol3Chloro;
+formula     C6H5ClS;
+reviewStatus interim;
+InChIKey    CQJDYPZUDYXHLM-UHFFFAOYSA-N;
+MW          144.616;      // g/mol [origin=calculated method=formula-sum]
+Tc          742.42;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          47.497;      // bar [origin=predictive method=joback]
+omega       0.3206;      // -   [origin=derived method=lee-kesler]
+Tb          483.13;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      45648.3;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.3565425  1853.09  -57.2133);
+    Trange        (200.0  503.1);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1664.3485 -1.4325002 0.00048873648);
+    Trange        (200.0  483.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.8324453  0.00121772  0);
+    Trange        (200.0  483.1);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.039318;
+        B     1389.7438;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  483.1;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.8118856;
+        D     -0.00088882;
+        E     0;
+        Tmin  200.0;
+        Tmax  483.1;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.070000383;
+    B     0;
+    Tc    743.28;
+    n     1.0769;
+    Tmin  200.0;
+    Tmax  483.1;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   76454.5;      // J/mol ideal gas [network, indicative only]
+    s_298     337.237;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 56137.0; }
+}

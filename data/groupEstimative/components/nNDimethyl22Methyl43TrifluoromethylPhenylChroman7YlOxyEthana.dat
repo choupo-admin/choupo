@@ -11,16 +11,8 @@ formula     C21H24F3NO2;
 CAS         147241-85-8;
 InChIKey    GKQQWVNUPNIGPZ-UHFFFAOYSA-N;
 MW          379.422;      // g/mol [origin=calculated method=formula-sum]
-Tc          1023.36;      // K   [origin=predictive method=joback]
-Pc          14.359;      // bar [origin=predictive method=joback]
-omega       0.9438;      // -   [origin=predictive method=lee-kesler]
-Tb          811.11;      // K   [origin=predictive method=joback]
-HvapTb      73870.0;      // J/mol [origin=predictive method=joback]
+// Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
 
-vaporPressure
-{
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
-}
 idealGasHeatCapacity
 {
     model         polynomial;   // J/(mol K), T in K [est: joback_gc]
@@ -35,6 +27,7 @@ groups
 aliases     ( "n,n-dimethyl-2-[[2-methyl-4-[3-(trifluoromethyl)phenyl]-3,4-dihydro-2h-chromen-7-yl]oxy]ethanamine" "2-((3,4-dihydro-2-methyl-4-(3-(trifluoromethyl)phenyl)-2h-1-benzopyran-7-yl)oxy)-n,n-dimethylethanamine" "ethanamine, 2-((3,4-dihydro-2-methyl-4-(3-(trifluoromethyl)phenyl)-2h-1-benzopyran-7-yl)oxy)-n,n-dimethyl-" "ethanamine,2-[[3,4-dihydro-2-methyl-4-[3-(trifluoromethyl)phenyl]-2h-1-benzopyran-7-yl]oxy]-n,n-dimethyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -785590.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     662.21;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-299120.0
 }

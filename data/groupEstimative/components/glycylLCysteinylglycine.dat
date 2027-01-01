@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: glycyl-L-cysteinylglycine  (C7H13N3O4S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        glycylLCysteinylglycine;
+formula     C7H13N3O4S;
+reviewStatus interim;
+InChIKey    CEXINUGNTZFNRY-BYPYZUCNSA-N;
+MW          235.258;      // g/mol [origin=calculated method=formula-sum]
+Tc          706.99;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          43.283;      // bar [origin=predictive method=joback]
+omega       1.7193;      // -   [origin=derived method=lee-kesler]
+Tb          557.54;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      32509.7;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (2.7294904  1358.1068  -58.9293);
+    Trange        (430.0  577.5);
+}

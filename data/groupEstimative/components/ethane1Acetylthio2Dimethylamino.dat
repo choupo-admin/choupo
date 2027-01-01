@@ -1,0 +1,76 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: ethane, 1-acetylthio-2-dimethylamino-  (C6H13NOS)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        ethane1Acetylthio2Dimethylamino;
+formula     C6H13NOS;
+reviewStatus interim;
+InChIKey    WWQBUCLKROAZHO-UHFFFAOYSA-N;
+MW          147.236;      // g/mol [origin=calculated method=formula-sum]
+Tc          675.98;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          33.960;      // bar [origin=predictive method=joback]
+omega       0.5580;      // -   [origin=derived method=lee-kesler]
+Tb          476.01;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      47220.3;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.6048703  1943.1646  -53.5056);
+    Trange        (200.0  496.0);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1317.0733 -1.1945132 0.0004260799);
+    Trange        (200.0  476.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.2112445  0.0013227  0);
+    Trange        (200.0  476.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.087458;
+        B     1731.5105;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  476.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.462373;
+        D     -0.0014582;
+        E     0;
+        Tmin  200.0;
+        Tmax  476.0;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.064719245;
+    B     0;
+    Tc    732.32;
+    n     1.31188;
+    Tmin  200.0;
+    Tmax  476.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (0.49842565 0.75474084 -0.00042159853 8.1005241e-08);
+    Trange        (298.15  1000);
+}

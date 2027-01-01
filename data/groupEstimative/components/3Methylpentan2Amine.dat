@@ -30,11 +30,13 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 3; } { group CH2; count 1; } { group CH; count 1; } { group CHNH2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 3; } { group CH2; count 1; } { group CH; count 1; } { group CHNH2; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 3; } { group CH2; count 1; } { group CH; count 2; } { group NH2; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1,2-dimethylbutylamine" "2-pentanamine,3-methyl-" "2-pentanamine, 3-methyl-" "agn-pc-00ng1o" "butylamine,1,2-dimethyl- (7ci); (-)-2-amino-3-methylpentane; 1,2-dimethylbutylamine;2-amino-3-methylpentane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -143940.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     422.26;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=61210.0
 }

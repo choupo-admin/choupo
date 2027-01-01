@@ -1,40 +1,91 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: propargyl alcohol  (C3H4O, CAS 107-19-7)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 2-propyn-1-ol  (C3H4O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        propargylAlcohol;
 formula     C3H4O;
+reviewStatus interim;
 CAS         107-19-7;
 InChIKey    TVDSBUOJIPERQY-UHFFFAOYSA-N;
 MW          56.064;      // g/mol [origin=calculated method=formula-sum]
-Tc          524.18;      // K   [origin=predictive method=joback]
+Tc          574.41;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          62.393;      // bar [origin=predictive method=joback]
-omega       0.5332;      // -   [origin=predictive method=lee-kesler]
-Tb          350.54;      // K   [origin=predictive method=joback]
-HvapTb      38809.0;      // J/mol [origin=predictive method=joback]
+omega       0.5332;      // -   [origin=derived method=lee-kesler]
+Tb          384.13;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      40095.2;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.6060751  1491.034  -60.013);
+    Trange        (230.0  404.1);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1262.7899 -1.1626359 0.00042771385);
+    Trange        (230.0  384.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.1948522  0.00225287  0);
+    Trange        (230.0  384.1);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.472384;
+        B     1769.627;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  230.0;
+        Tmax  384.1;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.3799698;
+        D     -0.00089221;
+        E     0;
+        Tmin  230.0;
+        Tmax  384.1;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.063887184;
+    B     0;
+    Tc    590.96;
+    n     0.908692;
+    Tmin  230.0;
+    Tmax  384.1;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (19.231 0.2289 -0.00016573 5.269e-08);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-10.633251 0.3540208 -0.00026484135 8.2539898e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   36431.0;      // J/mol ideal gas [network, indicative only]
+    s_298     294.126;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 46705.0; }
 }
 groups
 {
     unifac ( { group CH2; count 1; } { group OH; count 1; } { group CH_C; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 1; } { group OH_p; count 1; } { group CHtripleC; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2; count 1; } { group tCH; count 1; } { group tC; count 1; } { group OH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "prop-2-yn-1-ol" "2-propyn-1-ol" "ethynyl carbinol" "propynyl alcohol" "1-propyn-3-ol" "2-propynol" "2-propynyl alcohol" "ethynylcarbinol" "methanol, ethynyl-" "1-hydroxy-2-propyne" "3-hydroxy-1-propyne" "acetylenylcarbinol" );
-standardThermochemistry
-{
-    dHf_298   34420.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     293.24;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=60630.0
-}

@@ -1,0 +1,21 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4',5,7-trihydroxyflavanone  (C15H12O5)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        457Trihydroxyflavanone;
+formula     C15H12O5;
+reviewStatus interim;
+InChIKey    FTVWIRXFELQLPI-UHFFFAOYSA-N;
+MW          272.256;      // g/mol [origin=calculated method=formula-sum]
+Tm          523.15;      // K   [origin=measured doi=10.1021/je7001094]
+surfaceTension   // network, screening only
+{
+    A     0.12505419;
+    B     0;
+    Tc    1153.85;
+    n     2.73398;
+    Tmin  523.1;
+    Tmax  553.1;
+}

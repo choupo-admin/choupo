@@ -30,11 +30,13 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group ACH; count 2; } { group AC; count 3; } { group Br; count 3; } { group ACF; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 2; } { group AC; count 3; } { group Br; count 3; } { group ACF; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group dCH_ring; count 2; } { group dC_ring; count 4; } { group F; count 1; } { group Br; count 3; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1,2,5-tris(bromanyl)-3-fluoranyl-benzene" "2,3,5-tribromofluorobenzene" "1-fluoro-2,3,5-tribromobenzene" "benzene,1,2,5-tribromo-3-fluoro-" "2,3,5-tribromo-1-fluorobenzene" "2,3,5-tribromo-1-fluorobenzene;1,2,5-tribromo-3-fluorobenzene;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -82170.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     449.61;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-68690.0
 }

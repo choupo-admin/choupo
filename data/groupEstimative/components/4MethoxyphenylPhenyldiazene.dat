@@ -1,0 +1,70 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: (4-Methoxyphenyl)-phenyldiazene  (C13H12N2O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        4MethoxyphenylPhenyldiazene;
+formula     C13H12N2O;
+reviewStatus interim;
+InChIKey    LGCRPKOHRIXSEG-UHFFFAOYSA-N;
+MW          212.252;      // g/mol [origin=calculated method=formula-sum]
+Tc          904.29;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          22.719;      // bar [origin=predictive method=joback]
+omega       0.6327;      // -   [origin=derived method=lee-kesler]
+Tb          665.74;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      67731.0;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.3473242  2361.4237  -121.836);
+    Trange        (330.0  685.7);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1453.0643 -1.1416791 0.00033578438);
+    Trange        (330.0  665.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.4399364  0.00128018  0);
+    Trange        (330.0  665.7);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.721422;
+        B     2440.3198;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  330.0;
+        Tmax  665.7;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.960997;
+        D     -1.44e-05;
+        E     0;
+        Tmin  330.0;
+        Tmax  665.7;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.062721872;
+    B     0;
+    Tc    1024.22;
+    n     1.27737;
+    Tmin  330.0;
+    Tmax  665.7;
+}

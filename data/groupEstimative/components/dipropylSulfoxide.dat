@@ -1,0 +1,75 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: dipropyl sulfoxide  (C6H14OS)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        dipropylSulfoxide;
+formula     C6H14OS;
+reviewStatus interim;
+InChIKey    BQCCJWMQESHLIT-UHFFFAOYSA-N;
+MW          134.237;      // g/mol [origin=calculated method=formula-sum]
+Tb          495.88;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      51414.9;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.7377558  2050.2996  -62.6034);
+    Trange        (300.0  515.9);
+}
+liquidDensity
+{
+    model         polynomial;   // measured-fit
+    // sources: doi:10.1016/j.jct.2009.06.021
+    coefficients  (1231.4225 -1.0148203 0.00032494414);
+    Trange        (300.0  495.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.0929624  0.00157991  0);
+    Trange        (300.0  495.9);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -12.70882;
+        B     2065.707;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  300.0;
+        Tmax  495.9;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.4945564;
+        D     -0.00127773;
+        E     0;
+        Tmin  300.0;
+        Tmax  495.9;
+    }
+}
+surfaceTension   // measured-fit
+{
+    // sources: doi:10.1016/j.jct.2009.06.021 doi:10.1021/je7001013
+    A     0.057966523;
+    B     0;
+    Tc    762.90;
+    n     1.22131;
+    Tmin  300.0;
+    Tmax  495.9;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-3.2476786 0.71164806 -0.00040363697 8.4648305e-08);
+    Trange        (298.15  1000);
+}

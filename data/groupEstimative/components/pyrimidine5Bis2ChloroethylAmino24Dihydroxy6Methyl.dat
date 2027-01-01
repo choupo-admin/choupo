@@ -1,0 +1,11 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyrimidine, 5-[bis(2-chloroethyl)]amino-2,4-dihydroxy-6-methyl-  (C9H13Cl2N3O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        pyrimidine5Bis2ChloroethylAmino24Dihydroxy6Methyl;
+formula     C9H13Cl2N3O2;
+reviewStatus interim;
+InChIKey    SDTHIDMOBRXVOQ-UHFFFAOYSA-N;
+MW          266.122;      // g/mol [origin=calculated method=formula-sum]

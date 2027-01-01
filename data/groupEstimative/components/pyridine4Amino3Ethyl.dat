@@ -1,0 +1,60 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyridine, 4-amino-3-ethyl-  (C7H10N2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        pyridine4Amino3Ethyl;
+formula     C7H10N2;
+reviewStatus interim;
+InChIKey    ODKNKXQVRUFTPT-UHFFFAOYSA-N;
+MW          122.171;      // g/mol [origin=calculated method=formula-sum]
+Tb          596.64;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      70221.3;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.8779977  2303.9216  -123.775);
+    Trange        (200.0  616.6);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1520.9426 -1.5906487 0.00061292824);
+    Trange        (200.0  596.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.0270462  0.00156456  0);
+    Trange        (200.0  596.6);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -15.433154;
+        B     3694.7361;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  596.6;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.069463109;
+    B     0;
+    Tc    917.90;
+    n     1.13754;
+    Tmin  200.0;
+    Tmax  596.6;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-28.11828 0.65897213 -0.00044921984 1.2079233e-07);
+    Trange        (298.15  1000);
+}

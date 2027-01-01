@@ -1,0 +1,39 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,7-diiodofluorene  (C13H8I2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        27Diiodofluorene;
+formula     C13H8I2;
+reviewStatus interim;
+InChIKey    YCWGCTPMBCOCLT-UHFFFAOYSA-N;
+MW          418.015;      // g/mol [origin=calculated method=formula-sum]
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.45414;
+        B     2670.532;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  500.0;
+        Tmax  550.0;
+    }
+}
+surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
+{
+    A     0.083236754;
+    B     0;
+    Tc    1153.85;
+    n     1.99358;
+    Tmin  500.0;
+    Tmax  550.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-76.741492 1.4087482 -0.0012273237 4.292714e-07);
+    Trange        (298.15  1000);
+}

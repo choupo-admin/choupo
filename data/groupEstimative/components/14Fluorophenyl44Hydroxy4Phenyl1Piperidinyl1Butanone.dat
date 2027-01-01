@@ -1,0 +1,58 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1-(4-fluorophenyl)-4-[4-hydroxy-4-phenyl-1-piperidinyl]-1-butanone  (C21H24FNO2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        14Fluorophenyl44Hydroxy4Phenyl1Piperidinyl1Butanone;
+formula     C21H24FNO2;
+reviewStatus interim;
+InChIKey    FEFFZKPQSVTBAY-UHFFFAOYSA-N;
+MW          341.426;      // g/mol [origin=calculated method=formula-sum]
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  6.2640641  0.00062128  0);
+    Trange        (400.0  550.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -18.282642;
+        B     5095.6992;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  400.0;
+        Tmax  550.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.8023836;
+        D     -0.00013827;
+        E     0;
+        Tmin  400.0;
+        Tmax  550.0;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.07253089;
+    B     0;
+    Tc    1153.85;
+    n     2.25999;
+    Tmin  400.0;
+    Tmax  550.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-84.887154 1.9844998 -0.0014164616 4.0755472e-07);
+    Trange        (298.15  1000);
+}

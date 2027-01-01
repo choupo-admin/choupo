@@ -1,0 +1,64 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: phenanthridine, 9-amino-  (C13H10N2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        phenanthridine9Amino;
+formula     C13H10N2;
+reviewStatus interim;
+InChIKey    UAWUNLBCBFGBEJ-UHFFFAOYSA-N;
+MW          194.237;      // g/mol [origin=calculated method=formula-sum]
+Tc          1040.09;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          38.245;      // bar [origin=predictive method=joback]
+omega       0.7415;      // -   [origin=derived method=lee-kesler]
+Tb          747.92;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      59587.4;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.5201665  2219.8191  -116.291);
+    Trange        (200.0  767.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.4318566  0.00121986  0);
+    Trange        (200.0  747.9);
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.9303146;
+        D     0.00027608;
+        E     0;
+        Tmin  200.0;
+        Tmax  747.9;
+    }
+}
+surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
+{
+    A     0.077994575;
+    B     0;
+    Tc    1150.64;
+    n     1.64324;
+    Tmin  200.0;
+    Tmax  747.9;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-73.684336 1.194519 -0.00093595698 2.9350395e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   265828.0;      // J/mol ideal gas [network, indicative only]
+    s_298     433.403;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 102610.0; }
+}

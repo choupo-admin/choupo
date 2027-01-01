@@ -30,11 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 1; } { group CH2; count 1; } { group CH; count 1; } { group CH2=C; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2=C; count 1; } { group c-CH2; count 1; } { group c-CH; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group dCH2; count 1; } { group CH2_ring; count 1; } { group CH_ring; count 1; } { group dC_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1-methyl-2-methylidene-cyclopropane" "1-methyl-2-methylenecyclopropane" "1-methyl-2-methylidenecyclopropane" );
-standardThermochemistry
-{
-    dHf_298   10510.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     234.33;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=105050.0
-}

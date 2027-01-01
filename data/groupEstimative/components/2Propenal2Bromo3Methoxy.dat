@@ -30,11 +30,13 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH=C; count 1; } { group CHO; count 1; } { group CH3O; count 1; } { group Br; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH=C; count 1; } { group CHO; count 1; } { group CH3O; count 1; } { group Br; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group dCH; count 1; } { group dC; count 1; } { group Br; count 1; } { group O; count 1; } { group OdCH_al; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-bromanyl-3-methoxy-prop-2-enal" "(e)-2-bromo-3-methoxyprop-2-enal" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -209930.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     382.03;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-135730.0
 }

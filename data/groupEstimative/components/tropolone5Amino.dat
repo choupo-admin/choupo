@@ -1,0 +1,38 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: tropolone, 5-amino-  (C7H7NO2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        tropolone5Amino;
+formula     C7H7NO2;
+reviewStatus interim;
+InChIKey    SJJUTRFFONLOHZ-UHFFFAOYSA-N;
+MW          137.138;      // g/mol [origin=calculated method=formula-sum]
+Tc          862.47;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          59.814;      // bar [origin=predictive method=joback]
+omega       0.7548;      // -   [origin=derived method=lee-kesler]
+Tb          602.17;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      67035.5;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.7293404  2310.64  -113.002);
+    Trange        (200.0  622.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.054245  0.00164817  0);
+    Trange        (200.0  602.2);
+}
+surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
+{
+    A     0.080425456;
+    B     0;
+    Tc    926.41;
+    n     0.9499;
+    Tmin  200.0;
+    Tmax  602.2;
+}

@@ -1,0 +1,45 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3-methyl-1-phenyl-1H -pyrazol-5-yl dimethylcarbamate  (C13H15N3O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        3Methyl1Phenyl1HPyrazol5YlDimethylcarbamate;
+formula     C13H15N3O2;
+reviewStatus interim;
+InChIKey    GEDIWDLJKRKBFT-UHFFFAOYSA-N;
+MW          245.282;      // g/mol [origin=calculated method=formula-sum]
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1521.4717 -1.3284045 0.00043614873);
+    Trange        (330.0  550.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.6309291  0.00126601  0);
+    Trange        (330.0  550.0);
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.8113976;
+        D     -0.00027462;
+        E     0;
+        Tmin  330.0;
+        Tmax  550.0;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.078635328;
+    B     0;
+    Tc    1153.85;
+    n     2.30835;
+    Tmin  330.0;
+    Tmax  550.0;
+}

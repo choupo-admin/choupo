@@ -1,0 +1,64 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,2ʹ,3,4,4ʹ-Pentachlorobiphenyl  (C12H5Cl5)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        22344Pentachlorobiphenyl;
+formula     C12H5Cl5;
+reviewStatus interim;
+InChIKey    LACXVZHAJMVESG-UHFFFAOYSA-N;
+MW          326.422;      // g/mol [origin=calculated method=formula-sum]
+Tc          913.33;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          25.820;      // bar [origin=predictive method=joback]
+omega       0.6747;      // -   [origin=derived method=lee-kesler]
+Tb          669.79;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      62106.8;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.1167468  2337.1494  -101.281);
+    Trange        (200.0  689.8);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.841452;
+        B     2703.7349;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  669.8;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -2.1710612;
+        D     -0.00021554;
+        E     0;
+        Tmin  200.0;
+        Tmax  669.8;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.075479873;
+    B     0;
+    Tc    1030.44;
+    n     1.78812;
+    Tmin  200.0;
+    Tmax  669.8;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-17.340513 1.2068418 -0.0010845272 3.8636133e-07);
+    Trange        (298.15  1000);
+}

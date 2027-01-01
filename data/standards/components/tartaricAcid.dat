@@ -85,6 +85,7 @@ uniquac
 groups
 {
     unifac ( { group CH; count 2; } { group OH; count 2; } { group COOH; count 2; } );   // added from data/groupEstimative (UNIFAC decomposition; vocab-checked vs groups.dat)
+    unifacDortmund ( { group CH; count 2; } { group COOH; count 2; } { group OH_s; count 2; } );   // from column modfac of data/groupEstimative/compounds.csv; the atoms add up to the formula
 }
 
 provenance

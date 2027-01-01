@@ -1,40 +1,91 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 2,5-dichlorobenzoic acid  (C7H4Cl2O2, CAS 50-79-3)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: benzoic acid, 2,5-dichloro-  (C7H4Cl2O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        25DichlorobenzoicAcid;
 formula     C7H4Cl2O2;
+reviewStatus interim;
 CAS         50-79-3;
 InChIKey    QVTQYSFCFOGITD-UHFFFAOYSA-N;
 MW          191.007;      // g/mol [origin=calculated method=formula-sum]
-Tc          859.44;      // K   [origin=predictive method=joback]
+Tc          807.52;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          40.364;      // bar [origin=predictive method=joback]
-omega       0.7541;      // -   [origin=predictive method=lee-kesler]
-Tb          616.77;      // K   [origin=predictive method=joback]
-HvapTb      60710.0;      // J/mol [origin=predictive method=joback]
+omega       0.7541;      // -   [origin=derived method=lee-kesler]
+Tb          579.51;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      63431.1;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.7631902  2294.1674  -97.2879);
+    Trange        (430.0  599.5);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1864.7967 -1.4659786 0.00043055367);
+    Trange        (430.0  579.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.9707792  0.00167403  0);
+    Trange        (430.0  579.5);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.286102;
+        B     2480.947;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  430.0;
+        Tmax  579.5;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.8371304;
+        D     -0.00064198;
+        E     0;
+        Tmin  430.0;
+        Tmax  579.5;
+    }
+}
+surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
+{
+    A     0.057687198;
+    B     0;
+    Tc    891.56;
+    n     0.93316;
+    Tmin  430.0;
+    Tmax  579.5;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (21.6 0.5353 -0.00036752 9.38e-08);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (6.7502752 0.66365027 -0.00054159981 1.752615e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -347064.5;      // J/mol ideal gas [network, indicative only]
+    s_298     406.819;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 85499.0; }
 }
 groups
 {
     unifac ( { group ACH; count 3; } { group AC; count 1; } { group COOH; count 1; } { group ACCl; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 3; } { group AC; count 1; } { group COOH; count 1; } { group ACCl; count 2; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group dCH_ring; count 3; } { group dC_ring; count 3; } { group Cl; count 2; } { group COOH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2,5-bis(chloranyl)benzoic acid" "benzoic acid, 2,5-dichloro-" "2,5-dichloro-benzoic acid" "benzoic acid,2,5-dichloro" "2,4(or 2,5)-dichlorobenzoic acid" "h610" "2,5-dichlorobenzoate;2, 5-dichlorobenzoic acid;benzoic acid, 2,5-dichloro-;" );
-standardThermochemistry
-{
-    dHf_298   -355970.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     429.88;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-266560.0
-}

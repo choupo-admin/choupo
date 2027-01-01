@@ -1,0 +1,70 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Benzoyl cyclohexane  (C13H16O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        benzoylCyclohexane;
+formula     C13H16O;
+reviewStatus interim;
+InChIKey    BMFYCFSWWDXEPB-UHFFFAOYSA-N;
+MW          188.270;      // g/mol [origin=calculated method=formula-sum]
+Tc          795.45;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          28.689;      // bar [origin=predictive method=joback]
+omega       0.5267;      // -   [origin=derived method=lee-kesler]
+Tb          564.67;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      55711.6;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.4004992  2116.2521  -83.1318);
+    Trange        (340.0  584.7);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1278.4481 -0.9247824 0.00026002996);
+    Trange        (340.0  564.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.2732004  0.00152097  0);
+    Trange        (340.0  564.7);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -12.707481;
+        B     2338.7422;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  340.0;
+        Tmax  564.7;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.881982;
+        D     -0.00048015;
+        E     0;
+        Tmin  340.0;
+        Tmax  564.7;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.052060746;
+    B     0;
+    Tc    868.72;
+    n     0.973692;
+    Tmin  340.0;
+    Tmax  564.7;
+}

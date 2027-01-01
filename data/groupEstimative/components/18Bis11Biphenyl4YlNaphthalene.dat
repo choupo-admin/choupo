@@ -1,0 +1,20 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,8-bis[(1,1′-biphenyl)-4-yl]naphthalene  (C34H24)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        18Bis11Biphenyl4YlNaphthalene;
+formula     C34H24;
+reviewStatus interim;
+InChIKey    DEBHGRFXBATCMQ-UHFFFAOYSA-N;
+MW          432.566;      // g/mol [origin=calculated method=formula-sum]
+surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
+{
+    A     0.12439668;
+    B     0;
+    Tc    1153.85;
+    n     3.50923;
+    Tmin  200.0;
+    Tmax  550.0;
+}

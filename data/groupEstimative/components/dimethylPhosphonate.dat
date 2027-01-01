@@ -1,0 +1,70 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: dimethyl phosphonate  (C2H7O3P)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        dimethylPhosphonate;
+formula     C2H7O3P;
+reviewStatus interim;
+InChIKey    HZCDANOFLILNSA-UHFFFAOYSA-N;
+MW          110.049;      // g/mol [origin=calculated method=formula-sum]
+Tb          443.12;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      45798.4;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network anchored to measurements
+    // sources: doi:10.1021/je8010024 doi:10.1021/je900258f
+    coefficients  (4.7822779  1872.6893  -51.0583);
+    Trange        (200.0  463.1);
+}
+liquidDensity
+{
+    model         polynomial;   // measured-fit
+    // sources: doi:10.1007/s10765-011-0989-8
+    coefficients  (1740.217 -2.1600312 0.00099881912);
+    Trange        (200.0  443.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.9529254  0.00102945  0);
+    Trange        (200.0  443.1);
+}
+liquidViscosity
+{
+    chemsepEq101   // measured-fit
+    // sources: doi:10.1007/s10765-011-0989-8
+    {
+        A     -11.024825;
+        B     1297.6405;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  443.1;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.3716232;
+        D     -0.00154519;
+        E     0;
+        Tmin  200.0;
+        Tmax  443.1;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.069023054;
+    B     0;
+    Tc    681.72;
+    n     1.16372;
+    Tmin  200.0;
+    Tmax  443.1;
+}

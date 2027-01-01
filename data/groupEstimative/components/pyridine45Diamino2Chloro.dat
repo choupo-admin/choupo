@@ -1,0 +1,51 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyridine, 4,5-diamino-2-chloro-  (C5H6ClN3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        pyridine45Diamino2Chloro;
+formula     C5H6ClN3;
+reviewStatus interim;
+InChIKey    OQRXBXNATIHDQO-UHFFFAOYSA-N;
+MW          143.574;      // g/mol [origin=calculated method=formula-sum]
+Tc          895.79;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          57.479;      // bar [origin=predictive method=joback]
+omega       0.6701;      // -   [origin=derived method=lee-kesler]
+Tb          618.41;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      60358.9;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.2894692  2225.9335  -98.7892);
+    Trange        (200.0  638.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.1964915  0.00157864  0);
+    Trange        (200.0  618.4);
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.3137374;
+        D     -0.00055658;
+        E     0;
+        Tmin  200.0;
+        Tmax  618.4;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.10900065;
+    B     0;
+    Tc    951.40;
+    n     1.59771;
+    Tmin  200.0;
+    Tmax  618.4;
+}

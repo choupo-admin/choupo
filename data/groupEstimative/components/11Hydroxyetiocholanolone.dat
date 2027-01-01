@@ -1,0 +1,38 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 11-Hydroxyetiocholanolone  (C19H30O3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        11Hydroxyetiocholanolone;
+formula     C19H30O3;
+reviewStatus interim;
+InChIKey    PIXFHVWJOVNKQK-BSYGYEJUSA-N;
+MW          306.446;      // g/mol [origin=calculated method=formula-sum]
+Tc          766.17;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          20.291;      // bar [origin=predictive method=joback]
+omega       1.3754;      // -   [origin=derived method=lee-kesler]
+Tb          615.48;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      19373.8;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (1.5978909  948.95889  -19.4679);
+    Trange        (200.0  635.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  6.7397485  -0.00074016  0);
+    Trange        (200.0  615.5);
+}
+surfaceTension   // network, screening only
+{
+    A     0.073506767;
+    B     0;
+    Tc    946.90;
+    n     1.69396;
+    Tmin  200.0;
+    Tmax  615.5;
+}

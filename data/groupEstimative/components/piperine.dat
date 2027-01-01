@@ -1,0 +1,51 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Piperine  (C17H19NO3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        piperine;
+formula     C17H19NO3;
+reviewStatus interim;
+InChIKey    MXXWOMGUGJBKIW-YPCIICBESA-N;
+MW          285.343;      // g/mol [origin=calculated method=formula-sum]
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1575.9272 -1.450479 0.00048686543);
+    Trange        (410.0  550.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.9257531  0.00104343  0);
+    Trange        (410.0  550.0);
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.667729;
+        D     -0.0003438;
+        E     0;
+        Tmin  410.0;
+        Tmax  550.0;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.087589182;
+    B     0;
+    Tc    1153.85;
+    n     2.44599;
+    Tmin  410.0;
+    Tmax  550.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-57.775642 1.6789152 -0.0011665619 3.2187223e-07);
+    Trange        (298.15  1000);
+}

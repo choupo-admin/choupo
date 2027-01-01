@@ -1,0 +1,55 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Chlorprothixene  (C18H18ClNS)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        chlorprothixene;
+formula     C18H18ClNS;
+reviewStatus interim;
+InChIKey    WSPOMRSOLSGNFJ-AUWJEWJLSA-N;
+MW          315.859;      // g/mol [origin=calculated method=formula-sum]
+Tc          958.52;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          20.530;      // bar [origin=predictive method=joback]
+omega       0.8456;      // -   [origin=derived method=lee-kesler]
+Tb          731.73;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      62448.7;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.7604082  2314.09  -115.413);
+    Trange        (200.0  751.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.8330112  0.00100197  0);
+    Trange        (200.0  731.7);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -14.509404;
+        B     3313.6838;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  731.7;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -2.1139112;
+        D     0.00013346;
+        E     0;
+        Tmin  200.0;
+        Tmax  731.7;
+    }
+}

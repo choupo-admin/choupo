@@ -1,0 +1,42 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: acridine, 3-amino-9-chloro-  (C13H9ClN2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        acridine3Amino9Chloro;
+formula     C13H9ClN2;
+reviewStatus interim;
+InChIKey    VUZMIFMWXDKGLV-UHFFFAOYSA-N;
+MW          228.679;      // g/mol [origin=calculated method=formula-sum]
+Tc          1019.88;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          35.899;      // bar [origin=predictive method=joback]
+omega       0.8069;      // -   [origin=derived method=lee-kesler]
+Tb          743.69;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      59840.3;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.5693151  2247.0676  -113.127);
+    Trange        (200.0  763.7);
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -2.010048;
+        D     0.000237;
+        E     0;
+        Tmin  200.0;
+        Tmax  743.7;
+    }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-65.559926 1.2341808 -0.00098268701 3.1174418e-07);
+    Trange        (298.15  1000);
+}

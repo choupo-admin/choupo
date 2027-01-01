@@ -1,40 +1,79 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: dibromoacetic acid  (C2H2Br2O2, CAS 631-64-1)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: acetic acid, dibromo-  (C2H2Br2O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        dibromoaceticAcid;
 formula     C2H2Br2O2;
+reviewStatus interim;
 CAS         631-64-1;
 InChIKey    SIEILFNCEFEENQ-UHFFFAOYSA-N;
 MW          217.844;      // g/mol [origin=calculated method=formula-sum]
-Tc          761.01;      // K   [origin=predictive method=joback]
+Tc          757.97;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          72.431;      // bar [origin=predictive method=joback]
-omega       0.7350;      // -   [origin=predictive method=lee-kesler]
-Tb          522.75;      // K   [origin=predictive method=joback]
-HvapTb      49692.0;      // J/mol [origin=predictive method=joback]
+omega       0.7350;      // -   [origin=derived method=lee-kesler]
+Tb          520.66;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      53513.7;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.6546622  2096.0576  -69.7935);
+    Trange        (320.0  540.7);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -11.025262;
+        B     2016.9199;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  320.0;
+        Tmax  520.7;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.8005548;
+        D     -0.00125386;
+        E     0;
+        Tmin  320.0;
+        Tmax  520.7;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.069078233;
+    B     0;
+    Tc    801.02;
+    n     0.841012;
+    Tmin  320.0;
+    Tmax  520.7;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (20.37 0.3269 -0.0003036 1.083e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (47.125916 0.18481908 -0.00014401093 4.1009514e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -346332.0;      // J/mol ideal gas [network, indicative only]
+    s_298     392.267;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 73872.0; }
 }
 groups
 {
     unifac ( { group CH; count 1; } { group COOH; count 1; } { group Br; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH; count 1; } { group COOH; count 1; } { group Br; count 2; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH; count 1; } { group Br; count 2; } { group COOH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2,2-bis(bromanyl)ethanoic acid" "acetic acid, dibromo-" "2,2-dibromoacetic acid" "dibromoacetate" "acetic acid, 2,2-dibromo-" "dbaa" "2,2-dibromoethanoic acid" "water disinfection byproducts(dibromoacetic acid)" );
-standardThermochemistry
-{
-    dHf_298   -387500.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     379.59;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-351750.0
-}

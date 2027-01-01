@@ -1,25 +1,67 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 2-amino-5-methylbenzoic acid  (C8H9NO2, CAS 2941-78-8)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 2-Aminobenzoic acid, 5-methyl-  (C8H9NO2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        2Amino5MethylbenzoicAcid;
 formula     C8H9NO2;
+reviewStatus interim;
 CAS         2941-78-8;
 InChIKey    NBUUUJWWOARGNW-UHFFFAOYSA-N;
 MW          151.165;      // g/mol [origin=calculated method=formula-sum]
-Tc          875.08;      // K   [origin=predictive method=joback]
+Tc          828.29;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          42.220;      // bar [origin=predictive method=joback]
-omega       0.8812;      // -   [origin=predictive method=lee-kesler]
-Tb          637.32;      // K   [origin=predictive method=joback]
-HvapTb      64807.0;      // J/mol [origin=predictive method=joback]
+omega       0.8812;      // -   [origin=derived method=lee-kesler]
+Tb          603.24;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      70280.6;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.8355541  2312.3834  -124.47);
+    Trange        (450.0  623.2);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1638.7708 -1.5735191 0.00053353799);
+    Trange        (450.0  603.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.1024091  0.00163208  0);
+    Trange        (450.0  603.2);
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.4903288;
+        D     -0.00074856;
+        E     0;
+        Tmin  450.0;
+        Tmax  603.2;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.058155079;
+    B     0;
+    Tc    928.06;
+    n     0.910031;
+    Tmin  450.0;
+    Tmax  603.2;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -325487.0;      // J/mol ideal gas [network, expected within the project tolerance]
+    s_298     404.688;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 92628.0; }
 }
 idealGasHeatCapacity
 {
@@ -30,11 +72,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group ACH; count 3; } { group AC; count 1; } { group ACCH3; count 1; } { group ACNH2; count 1; } { group COOH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 3; } { group AC; count 1; } { group ACCH3; count 1; } { group ACNH2; count 1; } { group COOH; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group dCH_ring; count 3; } { group dC_ring; count 3; } { group COOH; count 1; } { group NH2; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-azanyl-5-methyl-benzoic acid" "5-methylanthranilic acid" "6-amino-m-toluic acid" "2-amino-5-methylbenzoicacid" "amino(2-)-5-methylbenzoic acid" "m-toluic acid, 6-amino-" "benzoic acid, 2-amino-5-methyl-" "zr d1 bvq" "2-carboxy-4-methylaniline" "2-amino-5-methyl benzoic acid" "2-amino-5-methyl-benzoic acid" "buttpark 41\07-01" );
-standardThermochemistry
-{
-    dHf_298   -311340.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     453.59;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-167830.0
-}

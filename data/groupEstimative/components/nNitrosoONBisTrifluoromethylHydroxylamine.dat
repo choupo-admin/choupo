@@ -1,0 +1,67 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: N -nitroso-O,N -bis(trifluoromethyl)hydroxylamine  (C2F6N2O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        nNitrosoONBisTrifluoromethylHydroxylamine;
+formula     C2F6N2O2;
+reviewStatus interim;
+InChIKey    TXDVZEPNSNPVGJ-UHFFFAOYSA-N;
+MW          198.022;      // g/mol [origin=calculated method=formula-sum]
+Tc          402.46;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          35.473;      // bar [origin=predictive method=joback]
+omega       0.6133;      // -   [origin=derived method=lee-kesler]
+Tb          285.17;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      24065.1;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (3.9121641  987.27287  -32.4421);
+    Trange        (200.0  305.2);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (2866.8872 -6.2260682 0.0047255315);
+    Trange        (200.0  285.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.1500609  0.0010741  0);
+    Trange        (200.0  285.2);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -10.981082;
+        B     978.93616;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  285.2;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.5592192;
+        D     -0.00329584;
+        E     0;
+        Tmin  200.0;
+        Tmax  285.2;
+    }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (40.588485 0.45223559 -0.00042292576 1.3333264e-07);
+    Trange        (298.15  1000);
+}

@@ -1,0 +1,36 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1-tetrapentacontanethiol  (C54H110S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        1Tetrapentacontanethiol;
+formula     C54H110S;
+reviewStatus interim;
+InChIKey    WLFFBQXOAWQBFJ-UHFFFAOYSA-N;
+MW          791.534;      // g/mol [origin=calculated method=formula-sum]
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  7.2614556  0.0009366  0);
+    Trange        (200.0  550.0);
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.1152504;
+        D     -0.00167113;
+        E     0;
+        Tmin  200.0;
+        Tmax  550.0;
+    }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-217.38394 5.9661621 -0.0036145797 8.6513102e-07);
+    Trange        (298.15  1000);
+}

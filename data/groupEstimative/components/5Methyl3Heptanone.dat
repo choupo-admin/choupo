@@ -1,40 +1,91 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 5-methyl-3-heptanone  (C8H16O, CAS 541-85-5)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 5-methyl-3-heptanone  (C8H16O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        5Methyl3Heptanone;
 formula     C8H16O;
+reviewStatus interim;
 CAS         541-85-5;
 InChIKey    PSBKJPTZCVYXSD-UHFFFAOYSA-N;
 MW          128.215;      // g/mol [origin=calculated method=formula-sum]
-Tc          615.48;      // K   [origin=predictive method=joback]
+Tc          608.49;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          27.269;      // bar [origin=predictive method=joback]
-omega       0.4928;      // -   [origin=predictive method=lee-kesler]
-Tb          436.07;      // K   [origin=predictive method=joback]
-HvapTb      39760.0;      // J/mol [origin=predictive method=joback]
+omega       0.4928;      // -   [origin=derived method=lee-kesler]
+Tb          431.11;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      40433.2;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.1748254  1529.6223  -64.2206);
+    Trange        (240.0  451.1);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1126.0413 -1.1422285 0.00044676257);
+    Trange        (240.0  431.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.1363921  0.00146616  0);
+    Trange        (240.0  431.1);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.175224;
+        B     1215.835;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  240.0;
+        Tmax  431.1;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.4504572;
+        D     -0.00193434;
+        E     0;
+        Tmin  240.0;
+        Tmax  431.1;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.058055984;
+    B     0;
+    Tc    663.25;
+    n     1.39536;
+    Tmin  240.0;
+    Tmax  431.1;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (1.293 0.74176 -0.0003959 7.446e-08);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-28.069768 0.894629 -0.00056094034 1.4205773e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -328172.0;      // J/mol ideal gas [network, expected within the project tolerance]
+    s_298     483.999;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 49423.0; }
 }
 groups
 {
     unifac ( { group CH3; count 3; } { group CH2; count 2; } { group CH; count 1; } { group CH2CO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 3; } { group CH2; count 2; } { group CH; count 1; } { group CH2CO; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 3; } { group CH2; count 3; } { group CH; count 1; } { group CdO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "5-methylheptan-3-one" "ethyl 2-methylbutyl ketone" "ethyl sec-amyl ketone" "3-methyl-5-heptanone" "5-methyl-3-heptanon" "2-methylbutyl ethyl ketone" "(5s)-5-methylheptan-3-one" "ethyl amylketone" "'ethyl isoamyl ketone'" );
-standardThermochemistry
-{
-    dHf_298   -326310.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     484.79;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-114880.0
-}

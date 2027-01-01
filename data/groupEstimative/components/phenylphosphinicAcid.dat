@@ -1,0 +1,27 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: phenylphosphinic acid  (C6H7O2P)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        phenylphosphinicAcid;
+formula     C6H7O2P;
+reviewStatus interim;
+InChIKey    MLCHBQKMVKNBOV-UHFFFAOYSA-N;
+MW          142.094;      // g/mol [origin=calculated method=formula-sum]
+Tb          572.56;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      63449.2;      // J/mol [origin=derived method=Clapeyron]
+Tm          356.00;      // K   [origin=measured doi=10.1021/je1009812]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.7258921  2203.8466  -105.66);
+    Trange        (356.0  592.6);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1680.0449 -1.5457041 0.00052239311);
+    Trange        (356.0  572.6);
+}

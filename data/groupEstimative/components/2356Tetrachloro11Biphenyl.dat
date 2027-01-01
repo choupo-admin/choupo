@@ -1,0 +1,64 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,3,5,6-tetrachloro-1,1'-biphenyl  (C12H6Cl4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        2356Tetrachloro11Biphenyl;
+formula     C12H6Cl4;
+reviewStatus interim;
+InChIKey    BLAYIQLVUNIICD-UHFFFAOYSA-N;
+MW          291.980;      // g/mol [origin=calculated method=formula-sum]
+Tc          894.31;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          27.240;      // bar [origin=predictive method=joback]
+omega       0.6141;      // -   [origin=derived method=lee-kesler]
+Tb          647.01;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      54811.0;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (3.8100454  2116.2347  -90.7425);
+    Trange        (370.0  667.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.200428;
+        B     2315.543;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  370.0;
+        Tmax  647.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -2.1805492;
+        D     -0.00017344;
+        E     0;
+        Tmin  370.0;
+        Tmax  647.0;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.059333555;
+    B     0;
+    Tc    995.40;
+    n     1.29547;
+    Tmin  370.0;
+    Tmax  647.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-32.820343 1.1814029 -0.0010352556 3.6310109e-07);
+    Trange        (298.15  1000);
+}

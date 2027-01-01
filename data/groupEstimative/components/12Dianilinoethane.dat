@@ -1,25 +1,80 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 1,2-dianilinoethane  (C14H16N2, CAS 150-61-8)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: N,N'-Diphenyl-1,2-ethanedi-amine  (C14H16N2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        12Dianilinoethane;
 formula     C14H16N2;
+reviewStatus interim;
 CAS         150-61-8;
 InChIKey    NOUUUQMKVOUUNR-UHFFFAOYSA-N;
 MW          212.296;      // g/mol [origin=calculated method=formula-sum]
-Tc          908.91;      // K   [origin=predictive method=joback]
+Tc          888.52;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          28.475;      // bar [origin=predictive method=joback]
-omega       0.8030;      // -   [origin=predictive method=lee-kesler]
-Tb          673.62;      // K   [origin=predictive method=joback]
-HvapTb      64182.0;      // J/mol [origin=predictive method=joback]
+omega       0.8030;      // -   [origin=derived method=lee-kesler]
+Tb          658.51;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      57845.3;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.7353186  1996.3152  -123.246);
+    Trange        (350.0  678.5);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1467.3613 -1.3855248 0.00046819822);
+    Trange        (350.0  658.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.6591564  0.00111784  0);
+    Trange        (350.0  658.5);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -15.815695;
+        B     3988.7559;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  350.0;
+        Tmax  658.5;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.7631122;
+        D     -8.384e-05;
+        E     0;
+        Tmin  350.0;
+        Tmax  658.5;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.063959976;
+    B     0;
+    Tc    1013.09;
+    n     1.26312;
+    Tmin  350.0;
+    Tmax  658.5;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   216240.0;      // J/mol ideal gas [network, indicative only]
+    s_298     549.320;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 104306.0; }
 }
 idealGasHeatCapacity
 {
@@ -30,11 +85,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group ACH; count 10; } { group AC; count 2; } { group CH2NH; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 10; } { group AC; count 2; } { group CH2NH; count 2; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2; count 2; } { group dCH_ring; count 10; } { group dC_ring; count 2; } { group NH; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "n,n'-diphenylethane-1,2-diamine" "n,n'-diphenylethylenediamine" "stabilite" "n,n'-ethylenedianiline" "nodx" "sym-diphenylethylenediamine" "1,2-ethanediamine, n,n'-diphenyl-" "aniline, n,n'-ethylenedi-" "ethylenediamine, n,n'-diphenyl-" "n,n'-diphenyl-1,2-ethylenediamine" "1,2-ethanediamine, n1,n2-diphenyl-" "benzenamine, n,n'-1,2-ethanediylbis-" );
-standardThermochemistry
-{
-    dHf_298   247710.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     569.82;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=470600.0
-}

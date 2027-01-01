@@ -1,25 +1,76 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: nikotin  (C10H14N2, CAS 22083-74-5)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 3-(1-Methyl-2-pyrrolidinyl)-pyridine, (±)-  (C10H14N2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        nikotin;
 formula     C10H14N2;
+reviewStatus interim;
 CAS         22083-74-5;
 InChIKey    SNICXCGAKADSCV-UHFFFAOYSA-N;
 MW          162.236;      // g/mol [origin=calculated method=formula-sum]
-Tc          769.45;      // K   [origin=predictive method=joback]
+Tc          752.97;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          34.889;      // bar [origin=predictive method=joback]
-omega       0.4747;      // -   [origin=predictive method=lee-kesler]
-Tb          532.23;      // K   [origin=predictive method=joback]
-HvapTb      48468.0;      // J/mol [origin=predictive method=joback]
+omega       0.4747;      // -   [origin=derived method=lee-kesler]
+Tb          520.83;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      50616.1;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network anchored to measurements
+    // sources: doi:10.1016/j.tca.2014.08.033
+    coefficients  (4.445797  2022.702  -65.273);
+    Trange        (200.0  540.8);
+}
+liquidDensity
+{
+    model         polynomial;   // measured-fit
+    // sources: doi:10.1016/j.jct.2016.07.005
+    coefficients  (1277.496 -1.0036435 0.00031466251);
+    Trange        (200.0  520.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.1786106  0.00144176  0);
+    Trange        (200.0  520.8);
+}
+liquidViscosity
+{
+    chemsepEq101   // measured-fit
+    // sources: doi:10.1016/j.jct.2016.07.005
+    {
+        A     -13.595436;
+        B     2410.926;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  520.8;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.7037174;
+        D     -0.00086608;
+        E     0;
+        Tmin  200.0;
+        Tmax  520.8;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.064377985;
+    B     0;
+    Tc    801.27;
+    n     1.18693;
+    Tmin  200.0;
+    Tmax  520.8;
 }
 idealGasHeatCapacity
 {
@@ -27,14 +78,16 @@ idealGasHeatCapacity
     coefficients  (-96.1 1.17388 -0.00084706 2.419e-07);
     Trange        (200 1000);
 }
-groups
-{
-    unifac ( { group CH2; count 3; } { group CH; count 1; } { group CH3N; count 1; } { group C5H4N; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
-    joback ( { group CH3; count 1; } { group CH2_ring; count 3; } { group CH_ring; count 1; } { group dCH_ring; count 4; } { group dC_ring; count 1; } { group N; count 1; } { group Nd_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
-}
-aliases     ( "3-(1-methylpyrrolidin-2-yl)pyridine" "(r,s)-nicotine" "black leaf" "nicocide" "tendust" "nico-dust" "emo-nik" "nico-fume" "nicotine alkaloid" "mach-nic" "(-)-nicotine" "nic-sal" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   153760.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     397.53;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=382210.0
 }
+groups
+{
+    unifac ( { group CH2; count 3; } { group CH; count 1; } { group CH3N; count 1; } { group C5H4N; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 2; } { group AC; count 1; } { group CH3N; count 1; } { group AC2H2N; count 1; } { group c-CH2; count 3; } { group c-CH; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH2_ring; count 3; } { group CH_ring; count 1; } { group dCH_ring; count 4; } { group dC_ring; count 1; } { group N; count 1; } { group Nd_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "3-(1-methylpyrrolidin-2-yl)pyridine" "(r,s)-nicotine" "black leaf" "nicocide" "tendust" "nico-dust" "emo-nik" "nico-fume" "nicotine alkaloid" "mach-nic" "(-)-nicotine" "nic-sal" );

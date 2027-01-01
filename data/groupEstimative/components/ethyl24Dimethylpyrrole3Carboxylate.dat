@@ -1,0 +1,57 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Ethyl 2,4-dimethylpyrrole-3-carboxylate  (C9H13NO2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        ethyl24Dimethylpyrrole3Carboxylate;
+formula     C9H13NO2;
+reviewStatus interim;
+InChIKey    QWSFDUPEOPMXCV-UHFFFAOYSA-N;
+MW          167.208;      // g/mol [origin=calculated method=formula-sum]
+Tc          770.56;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          30.457;      // bar [origin=predictive method=joback]
+omega       0.6500;      // -   [origin=derived method=lee-kesler]
+Tb          555.77;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      56511.0;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.5215549  2133.981  -83.2194);
+    Trange        (360.0  575.8);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1393.4309 -1.20631 0.00039012296);
+    Trange        (360.0  555.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.2341699  0.00157272  0);
+    Trange        (360.0  555.8);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.848296;
+        B     2743.5928;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  360.0;
+        Tmax  555.8;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.052803425;
+    B     0;
+    Tc    855.04;
+    n     1.08974;
+    Tmin  360.0;
+    Tmax  555.8;
+}

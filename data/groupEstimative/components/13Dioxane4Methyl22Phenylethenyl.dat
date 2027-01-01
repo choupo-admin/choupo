@@ -35,6 +35,7 @@ groups
 aliases     ( "4-methyl-2-(2-phenylethenyl)-1,3-dioxane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -187920.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     373.9;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=95710.0
 }

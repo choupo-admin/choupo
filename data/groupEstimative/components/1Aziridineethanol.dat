@@ -1,40 +1,90 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 1-aziridineethanol  (C4H9NO, CAS 1072-52-2)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 1-Aziridineethanol  (C4H9NO)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        1Aziridineethanol;
 formula     C4H9NO;
+reviewStatus interim;
 CAS         1072-52-2;
 InChIKey    VYONOYYDEFODAJ-UHFFFAOYSA-N;
 MW          87.122;      // g/mol [origin=calculated method=formula-sum]
-Tc          571.10;      // K   [origin=predictive method=joback]
+Tc          604.16;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          52.970;      // bar [origin=predictive method=joback]
-omega       0.7673;      // -   [origin=predictive method=lee-kesler]
-Tb          402.88;      // K   [origin=predictive method=joback]
-HvapTb      43270.0;      // J/mol [origin=predictive method=joback]
+omega       0.7673;      // -   [origin=derived method=lee-kesler]
+Tb          426.20;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      43579.7;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.499355  1611.3685  -67.614);
+    Trange        (200.0  446.2);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1270.4744 -1.0147371 0.00033067557);
+    Trange        (200.0  426.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.5789804  0.00222804  0);
+    Trange        (200.0  426.2);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -14.36492;
+        B     2810.1538;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  426.2;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.4247934;
+        D     -0.00094698;
+        E     0;
+        Tmin  200.0;
+        Tmax  426.2;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.062658501;
+    B     0;
+    Tc    655.70;
+    n     0.852754;
+    Tmin  200.0;
+    Tmax  426.2;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-57.208 0.7287 -0.0006588 2.41e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-5.4047836 0.4696201 -0.0002747701 5.9267718e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -111290.0;      // J/mol ideal-gas [origin=predictive method=joback]
+    s_298     310.95;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=37320.0
 }
 groups
 {
     unifac ( { group CH2; count 3; } { group OH; count 1; } { group CH2N; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 2; } { group OH_p; count 1; } { group CH2N; count 1; } { group c-CH2; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2; count 2; } { group CH2_ring; count 2; } { group OH; count 1; } { group N; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-(aziridin-1-yl)ethanol" "1-azirdineethanol" "ethanol, 2-(1-aziridinyl)-" "2-(1-aziridinyl)ethanol" "1-(2-hydroxyethyl)ethylenimine" "2-(azidin-1-yl)ethanol" "n-(2-hydroxyethyl)aziridine" "n-(hydroxyethyl)ethyleneimine" "n-(2-hydroxyethyl)ethylenimine" "n-(2-hydroxyethyl)ethyleneimine" "hydroxyethylethyleneimine" "2-hydroxy-1-ethylaziridine" );
-standardThermochemistry
-{
-    dHf_298   -111290.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     310.95;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=37320.0
-}

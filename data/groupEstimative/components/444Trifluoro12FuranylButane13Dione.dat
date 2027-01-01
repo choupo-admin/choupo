@@ -1,0 +1,76 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4,4,4-trifluoro-1-(2-furanyl)-butane-1,3-dione  (C8H5F3O3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        444Trifluoro12FuranylButane13Dione;
+formula     C8H5F3O3;
+reviewStatus interim;
+InChIKey    OWLPCALGCHDBCN-UHFFFAOYSA-N;
+MW          206.119;      // g/mol [origin=calculated method=formula-sum]
+Tc          662.54;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          33.999;      // bar [origin=predictive method=joback]
+omega       0.7622;      // -   [origin=derived method=lee-kesler]
+Tb          481.97;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      50208.0;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.5672144  1843.0398  -77.9289);
+    Trange        (200.0  502.0);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1839.9965 -1.8119195 0.00068928032);
+    Trange        (200.0  482.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.2356576  0.00151409  0);
+    Trange        (200.0  482.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.633366;
+        B     2177.8325;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  482.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.809223;
+        D     -0.0009135;
+        E     0;
+        Tmin  200.0;
+        Tmax  482.0;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.072141888;
+    B     0;
+    Tc    741.49;
+    n     1.4249;
+    Tmin  200.0;
+    Tmax  482.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-10.874671 0.90125707 -0.00074386789 2.3973515e-07);
+    Trange        (298.15  1000);
+}

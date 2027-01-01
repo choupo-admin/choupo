@@ -30,11 +30,13 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 2; } { group CH2; count 10; } { group CHNH2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 10; } { group CHNH2; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group CH2; count 10; } { group CH; count 1; } { group NH2; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "tridecan-2-amine" "2-tridecanamine" "1-methyldodecylamine" "dodecylamine,1-methyl- (6ci,7ci,8ci); 1-methyldodecylamine; 2-aminotridecane; tridecamin;tridekamin" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -283140.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     704.45;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=122590.0
 }

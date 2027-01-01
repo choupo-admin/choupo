@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyrazolo[3,4-d]pyrimidine, 4-amino-6-methyl-  (C6H7N5)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        pyrazolo34DPyrimidine4Amino6Methyl;
+formula     C6H7N5;
+reviewStatus interim;
+InChIKey    BBEHITOHXPPLSS-UHFFFAOYSA-N;
+MW          149.157;      // g/mol [origin=calculated method=formula-sum]
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.410336  0.00114076  0);
+    Trange        (200.0  550.0);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-15.383589 0.67026513 -0.00042373201 8.844201e-08);
+    Trange        (298.15  1000);
+}

@@ -65,7 +65,7 @@ export interface ComponentMeta {
    *  gaps), the second is one case's own file (it beats standards — it shadows).
    *  They were both badged "local" until 2026-08-11, which is precisely backwards
    *  about precedence for one of the two. */
-  origin?: "standard" | "dataLocal" | "caseLocal" | "caseShadow";
+  origin?: "standard" | "dataLocal" | "caseLocal" | "caseShadow" | "predicted";
   /** Can appear in a VLE plot (T-x-y, gamma, ...): vaporPressure + Tc, role not nonvolatile. */
   vleAble: boolean;
   /** Carries dissolved-ion thermodynamics (an `electrolyte{}` block, or a
@@ -346,7 +346,9 @@ export function caseComponents(rawFiles?: { [relPath: string]: string }): Compon
   for (const [path, body] of Object.entries(rawFiles)) {
     const stem = caseDatStem(path);
     if (!stem) continue;
-    const base = metaFromDat(body, stdNames.has(stem) ? "caseShadow" : "caseLocal");
+    //  A copy of a predicted record says so in its own header, wherever it is.
+    const base = metaFromDat(body, /^\s*(PREDICTED TIER|GROUP-ESTIMATE TIER)/m.test(body) ? "predicted"
+      : stdNames.has(stem) ? "caseShadow" : "caseLocal");
     if (!base) continue;
     const meta = { ...base, name: stem };   // canonical key = filename stem, not the in-file name
     const depth = path.split("/").length;

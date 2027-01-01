@@ -35,6 +35,7 @@ groups
 aliases     ( "2-propoxyoxane" "2-propoxytetrahydro-2h-pyran" "2h-pyran, tetrahydro-2-propoxy-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -418350.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     397.09;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-150190.0
 }

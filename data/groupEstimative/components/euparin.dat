@@ -1,0 +1,51 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Euparin  (C13H12O3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        euparin;
+formula     C13H12O3;
+reviewStatus interim;
+InChIKey    OPUFDNZTKHPZHM-UHFFFAOYSA-N;
+MW          216.236;      // g/mol [origin=calculated method=formula-sum]
+Tc          811.92;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          33.374;      // bar [origin=predictive method=joback]
+omega       0.9602;      // -   [origin=derived method=lee-kesler]
+Tb          606.85;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      64964.2;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.6283244  2319.0838  -105.17);
+    Trange        (400.0  626.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.5033317  0.00130767  0);
+    Trange        (400.0  606.9);
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.8330194;
+        D     -0.00012343;
+        E     0;
+        Tmin  400.0;
+        Tmax  606.9;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.053798738;
+    B     0;
+    Tc    933.62;
+    n     0.875556;
+    Tmin  400.0;
+    Tmax  606.9;
+}

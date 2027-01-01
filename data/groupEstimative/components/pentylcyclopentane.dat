@@ -1,25 +1,73 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: pentylcyclopentane  (C10H20, CAS 3741-00-2)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: pentylcyclopentane  (C10H20)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        pentylcyclopentane;
 formula     C10H20;
+reviewStatus interim;
 CAS         3741-00-2;
 InChIKey    HPQURZRDYMUHJI-UHFFFAOYSA-N;
-MW          140.27;      // g/mol [origin=calculated method=formula-sum]
-Tc          633.11;      // K   [origin=predictive method=joback]
+MW          140.270;      // g/mol [origin=calculated method=formula-sum]
+Tc          650.89;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          25.050;      // bar [origin=predictive method=joback]
-omega       0.3987;      // -   [origin=predictive method=lee-kesler]
-Tb          443.68;      // K   [origin=predictive method=joback]
-HvapTb      38111.0;      // J/mol [origin=predictive method=joback]
+omega       0.3987;      // -   [origin=derived method=lee-kesler]
+Tb          456.14;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      41321.2;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (3.8906062  1454.8991  -81.6392);
+    Trange        (200.0  476.1);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1112.8995 -1.2118379 0.00050341649);
+    Trange        (200.0  456.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.0582285  0.00179902  0);
+    Trange        (200.0  456.1);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.390633;
+        B     1385.4172;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  456.1;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.5389924;
+        D     -0.00191648;
+        E     0;
+        Tmin  200.0;
+        Tmax  456.1;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.065861428;
+    B     0;
+    Tc    701.76;
+    n     1.6087;
+    Tmin  200.0;
+    Tmax  456.1;
 }
 idealGasHeatCapacity
 {
@@ -27,14 +75,16 @@ idealGasHeatCapacity
     coefficients  (-66.686 1.08552 -0.0006476 1.473e-07);
     Trange        (200 1000);
 }
-groups
-{
-    unifac ( { group CH3; count 1; } { group CH2; count 8; } { group CH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
-    joback ( { group CH3; count 1; } { group CH2; count 4; } { group CH2_ring; count 4; } { group CH_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
-}
-aliases     ( "cyclopentane, pentyl-" "pentane, 1-cyclopentyl-" "amylcyclopentane" "n-pentylcyclopentane" "cyclopentane, n-pentyl-" "hpqurzrdymuhji-uhfffaoysa-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -189250.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     495.11;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=69870.0
 }
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2; count 8; } { group CH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 4; } { group c-CH2; count 4; } { group c-CH; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH2; count 4; } { group CH2_ring; count 4; } { group CH_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "cyclopentane, pentyl-" "pentane, 1-cyclopentyl-" "amylcyclopentane" "n-pentylcyclopentane" "cyclopentane, n-pentyl-" "hpqurzrdymuhji-uhfffaoysa-" );

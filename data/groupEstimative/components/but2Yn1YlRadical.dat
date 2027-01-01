@@ -32,6 +32,7 @@ groups
 aliases     ( "but-2-yne" "2-butynyl" "but-2-ynyl" "2-butyn-1-yl" "ch3c.equiv.cch2" "but-2-yn-1-yl" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   213230.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     282.24;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=233330.0
 }

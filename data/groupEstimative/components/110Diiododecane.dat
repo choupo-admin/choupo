@@ -14,7 +14,7 @@ MW          394.07;      // g/mol [origin=calculated method=formula-sum]
 Tc          832.38;      // K   [origin=predictive method=joback]
 Pc          20.254;      // bar [origin=predictive method=joback]
 omega       0.5907;      // -   [origin=predictive method=lee-kesler]
-Tb          614.68;      // K   [origin=predictive method=joback]
+Tb          614.68;      // K   [origin=predictive method=joback]  indicative only: Joback runs 40-60 K high here
 HvapTb      56600.0;      // J/mol [origin=predictive method=joback]
 
 vaporPressure
@@ -30,11 +30,13 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH2; count 10; } { group I; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 10; } { group I; count 2; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2; count 10; } { group I; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1,10-bis(iodanyl)decane" "decamethylene diiodide" "decane, 1,10-diiodo-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -95990.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     656.76;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=149560.0
 }

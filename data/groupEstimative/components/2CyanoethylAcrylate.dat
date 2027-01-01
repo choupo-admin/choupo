@@ -1,40 +1,91 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 2-cyanoethyl acrylate  (C6H7NO2, CAS 106-71-8)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 2-Cyanoethyl acrylate  (C6H7NO2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        2CyanoethylAcrylate;
 formula     C6H7NO2;
+reviewStatus interim;
 CAS         106-71-8;
 InChIKey    AEPWOCLBLLCOGZ-UHFFFAOYSA-N;
 MW          125.127;      // g/mol [origin=calculated method=formula-sum]
-Tc          693.03;      // K   [origin=predictive method=joback]
+Tc          719.70;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          31.847;      // bar [origin=predictive method=joback]
-omega       0.5973;      // -   [origin=predictive method=lee-kesler]
-Tb          493.86;      // K   [origin=predictive method=joback]
-HvapTb      46165.0;      // J/mol [origin=predictive method=joback]
+omega       0.5973;      // -   [origin=derived method=lee-kesler]
+Tb          512.86;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      49715.4;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.4206535  1974.3014  -65.6781);
+    Trange        (200.0  532.9);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1439.1793 -1.340124 0.00048309946);
+    Trange        (200.0  512.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.9877905  0.00156062  0);
+    Trange        (200.0  512.9);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -12.037514;
+        B     1882.0399;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  512.9;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.4278354;
+        D     -0.00120548;
+        E     0;
+        Tmin  200.0;
+        Tmax  512.9;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.068331678;
+    B     0;
+    Tc    789.02;
+    n     1.13961;
+    Tmin  200.0;
+    Tmax  512.9;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (36.852 0.4338 -0.0001999 1.42e-08);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-8.7314972 0.6362149 -0.00042955178 1.1131902e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -204300.5;      // J/mol ideal gas [network, indicative only]
+    s_298     439.925;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 66878.0; }
 }
 groups
 {
     unifac ( { group CH2; count 1; } { group CH2=CH; count 1; } { group CH2CN; count 1; } { group COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 1; } { group CH2=CH; count 1; } { group CH2CN; count 1; } { group COO; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2; count 2; } { group dCH2; count 1; } { group dCH; count 1; } { group COO; count 1; } { group CN; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-cyanoethyl prop-2-enoate" "cyanoethyl acrylate" "2-cyanoethyl propenoate" "2-propenoic acid, 2-cyanoethyl ester" "acrylic acid, 2-cyanoethyl ester" "hydracrylonitrile, acrylate" "acrylic acid, ester with hydracrylonitrile" "2-cyanoethylacrylate" "hydracrylonitrile acrylate" "3-acryloyloxypropionitrile" "b-cyanoethyl acrylate" "acrylic acid 2-cyanoethyl ester" );
-standardThermochemistry
-{
-    dHf_298   -194140.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     442.5;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-89710.0
-}

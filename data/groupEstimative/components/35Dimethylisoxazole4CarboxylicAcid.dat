@@ -1,0 +1,70 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3,5-dimethylisoxazole-4-carboxylic acid  (C6H7NO3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        35Dimethylisoxazole4CarboxylicAcid;
+formula     C6H7NO3;
+reviewStatus interim;
+InChIKey    IJEUISLJVBUNRE-UHFFFAOYSA-N;
+MW          141.126;      // g/mol [origin=calculated method=formula-sum]
+Tc          799.03;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          46.089;      // bar [origin=predictive method=joback]
+omega       0.8234;      // -   [origin=derived method=lee-kesler]
+Tb          573.87;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      58304.1;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.4348497  2121.3856  -94.9111);
+    Trange        (200.0  593.9);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1618.4448 -1.5179708 0.00054087828);
+    Trange        (200.0  573.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.9704456  0.00181371  0);
+    Trange        (200.0  573.9);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.810429;
+        B     2909.8955;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  573.9;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.497061;
+        D     -0.0009125;
+        E     0;
+        Tmin  200.0;
+        Tmax  573.9;
+    }
+}
+surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
+{
+    A     0.069045152;
+    B     0;
+    Tc    882.88;
+    n     1.28347;
+    Tmin  200.0;
+    Tmax  573.9;
+}

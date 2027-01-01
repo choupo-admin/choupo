@@ -30,11 +30,13 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 2; } { group CH2; count 11; } { group CH2NH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 11; } { group CH2NH; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group CH2; count 12; } { group NH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "dodecylethylamine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -278820.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     742.0;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=156390.0
 }

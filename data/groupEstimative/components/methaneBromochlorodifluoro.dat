@@ -1,25 +1,73 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: methane, bromochlorodifluoro-  (CBrClF2, CAS 353-59-3)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: bromochlorodifluoromethane  (CBrClF2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        methaneBromochlorodifluoro;
 formula     CBrClF2;
+reviewStatus interim;
 CAS         353-59-3;
 InChIKey    MEXUFEQDCXZEON-UHFFFAOYSA-N;
 MW          165.361;      // g/mol [origin=calculated method=formula-sum]
-Tc          508.45;      // K   [origin=predictive method=joback]
+Tc          426.25;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          54.627;      // bar [origin=predictive method=joback]
-omega       0.2594;      // -   [origin=predictive method=lee-kesler]
-Tb          321.38;      // K   [origin=predictive method=joback]
-HvapTb      25710.0;      // J/mol [origin=predictive method=joback]
+omega       0.2594;      // -   [origin=derived method=lee-kesler]
+Tb          269.42;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      23628.9;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.1030157  987.3578  -28.4465);
+    Trange        (200.0  289.4);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (3432.5403 -7.0493298 0.0051721502);
+    Trange        (200.0  269.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.5167699  0.00107059  0);
+    Trange        (200.0  269.4);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -10.357347;
+        B     741.52069;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  269.4;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.5707078;
+        D     -0.00362276;
+        E     0;
+        Tmin  200.0;
+        Tmax  269.4;
+    }
+}
+surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
+{
+    A     0.32349554;
+    B     0;
+    Tc    426.25;
+    n     2.88281;
+    Tmin  200.0;
+    Tmax  269.4;
 }
 idealGasHeatCapacity
 {
@@ -27,14 +75,15 @@ idealGasHeatCapacity
     coefficients  (10.77 0.2932 -0.000327 1.269e-07);
     Trange        (200 1000);
 }
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -454350.0;      // J/mol ideal-gas [origin=predictive method=joback]
+    s_298     303.94;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-426850.0
+}
 groups
 {
     unifac ( { group Br; count 1; } { group CClF2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
     joback ( { group C; count 1; } { group F; count 2; } { group Cl; count 1; } { group Br; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "bromanyl-chloranyl-bis(fluoranyl)methane" "bromochlorodifluoromethane" "daiflon 12b1" "freon 12b1" "chlorodifluoromonobromomethane" "flugex 12b1" "dwufluorochlorobromometan [polish]" "r 12b1" "bcf" "chlorodifluobromometano" "dwufluorochlorobromometan" "bromo(chloro)difluoromethane" );
-standardThermochemistry
-{
-    dHf_298   -454350.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     303.94;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-426850.0
-}

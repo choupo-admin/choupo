@@ -30,11 +30,13 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH; count 1; } { group OH; count 2; } { group CH3CO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH; count 1; } { group CH3CO; count 1; } { group OH_s; count 2; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH; count 1; } { group OH; count 2; } { group CdO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1,1-bis(oxidanyl)propan-2-one" "1,1-dihydroxyacetone" "agn-pc-00lbgg" "1,1-dihydroxy-2-propanone" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -527570.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     391.8;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-430620.0
 }

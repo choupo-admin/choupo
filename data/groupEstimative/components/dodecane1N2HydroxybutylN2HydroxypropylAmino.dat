@@ -1,0 +1,61 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: dodecane, 1-(N-2-hydroxybutyl-N-2-hydroxypropyl)amino-  (C19H41NO2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        dodecane1N2HydroxybutylN2HydroxypropylAmino;
+formula     C19H41NO2;
+reviewStatus interim;
+InChIKey    RLKRUFQJCJEZPP-UHFFFAOYSA-N;
+MW          315.542;      // g/mol [origin=calculated method=formula-sum]
+Tc          800.18;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          12.363;      // bar [origin=predictive method=joback]
+omega       1.1537;      // -   [origin=derived method=lee-kesler]
+Tb          653.20;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      62871.3;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.9815722  2053.7546  -136.642);
+    Trange        (200.0  673.2);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1214.895 -1.1604538 0.00041027834);
+    Trange        (200.0  653.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  6.2261831  0.00129912  0);
+    Trange        (200.0  653.2);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -18.962563;
+        B     4974.5132;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  653.2;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.3952952;
+        D     -0.00116079;
+        E     0;
+        Tmin  200.0;
+        Tmax  653.2;
+    }
+}

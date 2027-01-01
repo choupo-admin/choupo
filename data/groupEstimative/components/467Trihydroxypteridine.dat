@@ -1,0 +1,11 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4,6,7-Trihydroxypteridine  (C6H4N4O3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        467Trihydroxypteridine;
+formula     C6H4N4O3;
+reviewStatus interim;
+InChIKey    HMMIQMIGJAIOAZ-UHFFFAOYSA-N;
+MW          180.123;      // g/mol [origin=calculated method=formula-sum]

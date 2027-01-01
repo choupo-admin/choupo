@@ -1,0 +1,77 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,6-dimethylbenzonitrile  (C9H9N)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        26Dimethylbenzonitrile;
+formula     C9H9N;
+reviewStatus interim;
+InChIKey    QSACPWSIIRFHHR-UHFFFAOYSA-N;
+MW          131.178;      // g/mol [origin=calculated method=formula-sum]
+Tc          718.71;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          30.659;      // bar [origin=predictive method=joback]
+omega       0.5042;      // -   [origin=derived method=lee-kesler]
+Tb          505.32;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      52478.5;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.6504895  2009.7261  -72.6382);
+    Trange        (200.0  525.3);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1285.3884 -1.0617467 0.00034819607);
+    Trange        (200.0  505.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.9857631  0.00150014  0);
+    Trange        (200.0  505.3);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.624099;
+        B     1677.5684;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  505.3;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.6141974;
+        D     -0.00105283;
+        E     0;
+        Tmin  200.0;
+        Tmax  505.3;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.062142884;
+    B     0;
+    Tc    777.42;
+    n     1.10867;
+    Tmin  200.0;
+    Tmax  505.3;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   184507.5;      // J/mol ideal gas [network, indicative only]
+    s_298     385.336;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 59583.0; }
+}

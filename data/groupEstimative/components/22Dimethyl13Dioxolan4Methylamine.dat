@@ -35,6 +35,7 @@ groups
 aliases     ( "(2,2-dimethyl-1,3-dioxolan-4-yl)methanamine" "2,2-dimethyl-1,3-dioxolane-4-methanamine" "1-(2,2-dimethyl-1,3-dioxolan-4-yl)methanamine" "1,3-dioxolane-4-methanamine, 2,2-dimethyl-" "(2,2-dimethyl-[1,3]-dioxolan-4-yl)methylamine" "( r )-(-)-(2,2-dimethyl-[1,3]-dioxolan-4-yl)-" "( s )-(+)-(2,2-dimethyl-[1,3]-dioxolan-4-yl)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -342000.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     315.44;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-82800.0
 }

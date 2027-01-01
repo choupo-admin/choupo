@@ -1,0 +1,57 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: benzofurazan  (C6H4N2O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        benzofurazan;
+formula     C6H4N2O;
+reviewStatus interim;
+InChIKey    AWBOSXFRPFZLOP-UHFFFAOYSA-N;
+MW          120.111;      // g/mol [origin=calculated method=formula-sum]
+Tc          784.96;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          60.467;      // bar [origin=predictive method=joback]
+omega       0.4698;      // -   [origin=derived method=lee-kesler]
+Tb          519.12;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      52138.1;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.5964416  2085.4164  -64.8528);
+    Trange        (200.0  539.1);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1602.1711 -1.5204983 0.00055548023);
+    Trange        (200.0  519.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.8213586  0.00131977  0);
+    Trange        (200.0  519.1);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.092194;
+        B     1902.3059;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  519.1;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.077156574;
+    B     0;
+    Tc    798.65;
+    n     1.22626;
+    Tmin  200.0;
+    Tmax  519.1;
+}

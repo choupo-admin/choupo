@@ -1,40 +1,91 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 2-phenyldecane  (C16H26, CAS 4537-13-7)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 2-Phenyldecane  (C16H26)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        2Phenyldecane;
 formula     C16H26;
+reviewStatus interim;
 CAS         4537-13-7;
 InChIKey    DDTJIQUCOLHYDL-UHFFFAOYSA-N;
 MW          218.384;      // g/mol [origin=calculated method=formula-sum]
-Tc          784.88;      // K   [origin=predictive method=joback]
+Tc          734.53;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          17.146;      // bar [origin=predictive method=joback]
-omega       0.6394;      // -   [origin=predictive method=lee-kesler]
-Tb          591.92;      // K   [origin=predictive method=joback]
-HvapTb      53098.0;      // J/mol [origin=predictive method=joback]
+omega       0.6394;      // -   [origin=derived method=lee-kesler]
+Tb          553.95;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      55949.4;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.3997357  2027.2892  -92.5731);
+    Trange        (200.0  573.9);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1126.9624 -1.0031374 0.00034482493);
+    Trange        (200.0  553.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.6477805  0.00133786  0);
+    Trange        (200.0  553.9);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -12.529524;
+        B     2082.499;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  553.9;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.6922952;
+        D     -0.00106354;
+        E     0;
+        Tmin  200.0;
+        Tmax  553.9;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.05331711;
+    B     0;
+    Tc    852.23;
+    n     1.405;
+    Tmin  200.0;
+    Tmax  553.9;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-47.243 1.45084 -0.000881 2.042e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-77.902804 1.608385 -0.0010844863 3.0197872e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -142802.0;      // J/mol ideal gas [network, expected within the project tolerance]
+    s_298     662.572;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 77407.0; }
 }
 groups
 {
     unifac ( { group CH3; count 2; } { group CH2; count 7; } { group ACH; count 5; } { group ACCH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 7; } { group ACH; count 5; } { group ACCH; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group CH2; count 7; } { group CH; count 1; } { group dCH_ring; count 5; } { group dC_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "decan-2-ylbenzene" "benzene, (1-methylnonyl)-" "decane, 2-phenyl-" "(1-methylnonyl)benzene" );
-standardThermochemistry
-{
-    dHf_298   -142320.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     663.29;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=193810.0
-}

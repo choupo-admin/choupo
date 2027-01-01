@@ -1,0 +1,83 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,1,1,15-tetrachloropentadecane  (C15H28Cl4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        11115Tetrachloropentadecane;
+formula     C15H28Cl4;
+reviewStatus interim;
+InChIKey    HCAFVPKNUMTQOF-UHFFFAOYSA-N;
+MW          350.189;      // g/mol [origin=calculated method=formula-sum]
+Tc          811.85;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          12.874;      // bar [origin=predictive method=joback]
+omega       0.8069;      // -   [origin=derived method=lee-kesler]
+Tb          639.88;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      67099.8;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.4761311  2334.6323  -117.637);
+    Trange        (200.0  659.9);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1337.5919 -1.0245029 0.00030546117);
+    Trange        (200.0  639.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  6.0185859  0.00120629  0);
+    Trange        (200.0  639.9);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.653021;
+        B     2522.0378;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  639.9;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.8124936;
+        D     -0.00062687;
+        E     0;
+        Tmin  200.0;
+        Tmax  639.9;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.059153857;
+    B     0;
+    Tc    984.43;
+    n     1.58384;
+    Tmin  200.0;
+    Tmax  639.9;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-22.564534 1.7260499 -0.001090227 2.7882185e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -416318.0;      // J/mol ideal gas [network, indicative only]
+    s_298     864.498;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 103366.0; }
+}

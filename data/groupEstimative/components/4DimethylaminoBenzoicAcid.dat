@@ -1,25 +1,61 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 4-(dimethylamino)benzoic acid  (C9H11NO2, CAS 619-84-1)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 4-Aminobenzoic acid, N,N-dimethyl-  (C9H11NO2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        4DimethylaminoBenzoicAcid;
 formula     C9H11NO2;
+reviewStatus interim;
 CAS         619-84-1;
 InChIKey    YDIYEOMDOWUDTJ-UHFFFAOYSA-N;
 MW          165.192;      // g/mol [origin=calculated method=formula-sum]
-Tc          816.75;      // K   [origin=predictive method=joback]
+Tc          844.60;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          35.473;      // bar [origin=predictive method=joback]
-omega       0.7954;      // -   [origin=predictive method=lee-kesler]
-Tb          595.13;      // K   [origin=predictive method=joback]
-HvapTb      57773.0;      // J/mol [origin=predictive method=joback]
+omega       0.7954;      // -   [origin=derived method=lee-kesler]
+Tb          615.42;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      72334.0;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.8275931  2330.688  -132.064);
+    Trange        (520.0  635.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.127904  0.00164251  0);
+    Trange        (520.0  615.4);
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.6100724;
+        D     -0.00071023;
+        E     0;
+        Tmin  520.0;
+        Tmax  615.4;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.050964367;
+    B     0;
+    Tc    946.80;
+    n     0.881562;
+    Tmin  520.0;
+    Tmax  615.4;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -316296.5;      // J/mol ideal gas [network, indicative only]
+    s_298     464.662;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 102235.0; }
 }
 idealGasHeatCapacity
 {
@@ -30,11 +66,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 1; } { group ACH; count 4; } { group AC; count 2; } { group CH3N; count 1; } { group COOH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group ACH; count 4; } { group AC; count 2; } { group CH3N; count 1; } { group COOH; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group dCH_ring; count 4; } { group dC_ring; count 2; } { group COOH; count 1; } { group N; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "4-dimethylaminobenzoic acid" "benzoic acid, 4-(dimethylamino)-" "benzoic acid, p-(dimethylamino)-" "n,n-dimethyl-p-aminobenzoic acid" "n,n-dimethyl-4-aminobenzoic acid" "p-n,n-(dimethylamino)benzoic acid" "p-dimethylaminobenzoic acid" "p-dimethylamino benzoic acid" "4-dimethylamino benzoic acid" "4-(n,n-dimethylamino) benzoic acid" "4-dimethylamino-benzoic acid" "p-(dimethylamino)benzoic acid" );
-standardThermochemistry
-{
-    dHf_298   -286770.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     463.19;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-105450.0
-}

@@ -1,25 +1,73 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 4-ethylheptane  (C9H20, CAS 2216-32-2)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 4-Ethylheptane  (C9H20)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        4Ethylheptane;
 formula     C9H20;
+reviewStatus interim;
 CAS         2216-32-2;
 InChIKey    XMROPFQWHHUFFS-UHFFFAOYSA-N;
 MW          128.259;      // g/mol [origin=calculated method=formula-sum]
-Tc          571.85;      // K   [origin=predictive method=joback]
+Tc          578.90;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          23.248;      // bar [origin=predictive method=joback]
-omega       0.4191;      // -   [origin=predictive method=lee-kesler]
-Tb          405.08;      // K   [origin=predictive method=joback]
-HvapTb      35240.0;      // J/mol [origin=predictive method=joback]
+omega       0.4191;      // -   [origin=derived method=lee-kesler]
+Tb          410.08;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      37184.2;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (3.8599155  1286.1483  -76.3766);
+    Trange        (200.0  430.1);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1050.5463 -1.2669953 0.00057957217);
+    Trange        (200.0  410.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.1129196  0.00176099  0);
+    Trange        (200.0  410.1);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.034025;
+        B     1079.4873;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  410.1;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.4962714;
+        D     -0.00212653;
+        E     0;
+        Tmin  200.0;
+        Tmax  410.1;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.065898561;
+    B     0;
+    Tc    630.89;
+    n     1.6816;
+    Tmin  200.0;
+    Tmax  410.1;
 }
 idealGasHeatCapacity
 {
@@ -27,14 +75,16 @@ idealGasHeatCapacity
     coefficients  (-6.975 0.86476 -0.000469 9.54e-08);
     Trange        (200 1000);
 }
-groups
-{
-    unifac ( { group CH3; count 3; } { group CH2; count 5; } { group CH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
-    joback ( { group CH3; count 3; } { group CH2; count 5; } { group CH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
-}
-aliases     ( "4-ethyl heptane" "4-ethyl-heptane" "4-ethylheptane;ethylheptane, 4-;ethylheptane;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -234370.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     497.05;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=22460.0
 }
+groups
+{
+    unifac ( { group CH3; count 3; } { group CH2; count 5; } { group CH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 3; } { group CH2; count 5; } { group CH; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 3; } { group CH2; count 5; } { group CH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "4-ethyl heptane" "4-ethyl-heptane" "4-ethylheptane;ethylheptane, 4-;ethylheptane;" );

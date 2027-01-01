@@ -1,0 +1,64 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4-methyl-phenyl-1H-imidazole  (C10H10N2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        4MethylPhenyl1HImidazole;
+formula     C10H10N2;
+reviewStatus interim;
+InChIKey    IEAYECHBGTTWPZ-UHFFFAOYSA-N;
+MW          158.204;      // g/mol [origin=calculated method=formula-sum]
+Tc          860.07;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          38.916;      // bar [origin=predictive method=joback]
+omega       0.5024;      // -   [origin=derived method=lee-kesler]
+Tb          592.89;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      59689.5;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.4291366  2206.0722  -94.1669);
+    Trange        (360.0  612.9);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1489.718 -1.3587414 0.00045341207);
+    Trange        (360.0  592.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.1529271  0.00147825  0);
+    Trange        (360.0  592.9);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -13.408697;
+        B     2698.4199;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  360.0;
+        Tmax  592.9;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.061470111;
+    B     0;
+    Tc    912.14;
+    n     1.02082;
+    Tmin  360.0;
+    Tmax  592.9;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   191928.5;      // J/mol ideal gas [network, indicative only]
+    s_298     448.848;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 90230.0; }
+}

@@ -1,0 +1,17 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: formazan-3-sulfonic acid, 1,5-diphenyl-  (C13H12N4O3S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        formazan3SulfonicAcid15Diphenyl;
+formula     C13H12N4O3S;
+reviewStatus interim;
+InChIKey    VJTODFCHOXFTDH-UHFFFAOYSA-N;
+MW          304.324;      // g/mol [origin=calculated method=formula-sum]
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1898.2141 -2.1348602 0.00088250475);
+    Trange        (200.0  550.0);
+}

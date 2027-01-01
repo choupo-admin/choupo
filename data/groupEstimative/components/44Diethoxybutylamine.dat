@@ -1,40 +1,90 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 4,4-diethoxybutylamine  (C8H19NO2, CAS 6346-09-4)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 4,4-Diethoxybutyl-amine  (C8H19NO2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        44Diethoxybutylamine;
 formula     C8H19NO2;
+reviewStatus interim;
 CAS         6346-09-4;
 InChIKey    GFLPSABXBDCMCN-UHFFFAOYSA-N;
 MW          161.245;      // g/mol [origin=calculated method=formula-sum]
-Tc          679.41;      // K   [origin=predictive method=joback]
+Tc          644.72;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          26.164;      // bar [origin=predictive method=joback]
-omega       0.6999;      // -   [origin=predictive method=lee-kesler]
-Tb          499.57;      // K   [origin=predictive method=joback]
-HvapTb      48475.0;      // J/mol [origin=predictive method=joback]
+omega       0.6999;      // -   [origin=derived method=lee-kesler]
+Tb          474.06;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      48459.2;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.5753757  1853.9724  -68.3438);
+    Trange        (200.0  494.1);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1210.616 -1.1323716 0.0004143397);
+    Trange        (200.0  474.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.4695139  0.00120054  0);
+    Trange        (200.0  474.1);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -12.19372;
+        B     1743.0725;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  474.1;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.4879474;
+        D     -0.00144788;
+        E     0;
+        Tmin  200.0;
+        Tmax  474.1;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.058160969;
+    B     0;
+    Tc    729.32;
+    n     1.35878;
+    Tmin  200.0;
+    Tmax  474.1;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (51.425 0.70524 -0.000236 -1.51e-08);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-8.0445151 0.96273889 -0.00052545176 9.9349616e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -444380.0;      // J/mol ideal-gas [origin=predictive method=joback]
+    s_298     532.24;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-129510.0
 }
 groups
 {
     unifac ( { group CH3; count 2; } { group CH2; count 2; } { group CH; count 1; } { group CH2O; count 2; } { group CH2NH2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 2; } { group CH; count 1; } { group CH2O; count 2; } { group CH2NH2; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group CH2; count 5; } { group CH; count 1; } { group O; count 2; } { group NH2; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "4,4-diethoxybutan-1-amine" "4-aminobutyraldehyde diethyl acetal" "1-butanamine, 4,4-diethoxy-" "agn-pc-0d2xpt" "butyraldehyde,4-amino-, diethyl acetal (6ci,7ci,8ci);butylamine, 4,4-diethoxy- (8ci);4,4-diethoxy-1-butanamine;4-aminobutanal diethylacetal;4-aminobutyraldehyde diethyl acetal;" );
-standardThermochemistry
-{
-    dHf_298   -444380.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     532.24;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-129510.0
-}

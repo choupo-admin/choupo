@@ -1,0 +1,44 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1H-Indole-3-lactic acid, (S)-  (C11H11NO3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        1HIndole3LacticAcidS;
+formula     C11H11NO3;
+reviewStatus interim;
+InChIKey    XGILAAMKEQUXLS-JTQLQIEISA-N;
+MW          205.213;      // g/mol [origin=calculated method=formula-sum]
+Tc          938.06;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          41.091;      // bar [origin=predictive method=joback]
+omega       1.5024;      // -   [origin=derived method=lee-kesler]
+Tb          729.77;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      75878.5;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.203075  2367.3214  -165.769);
+    Trange        (380.0  749.8);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1840.41 -1.9863495 0.00072371007);
+    Trange        (380.0  729.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.7937022  0.000587  0);
+    Trange        (380.0  729.8);
+}
+surfaceTension   // network, screening only
+{
+    A     0.074767994;
+    B     0;
+    Tc    1122.73;
+    n     1.76997;
+    Tmin  380.0;
+    Tmax  729.8;
+}

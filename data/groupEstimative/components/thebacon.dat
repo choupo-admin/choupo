@@ -11,16 +11,8 @@ formula     C20H23NO4;
 CAS         466-90-0;
 InChIKey    RRJQTGHQFYTZOW-UHFFFAOYSA-N;
 MW          341.407;      // g/mol [origin=calculated method=formula-sum]
-Tc          1074.42;      // K   [origin=predictive method=joback]
-Pc          18.676;      // bar [origin=predictive method=joback]
-omega       1.0729;      // -   [origin=predictive method=lee-kesler]
-Tb          845.92;      // K   [origin=predictive method=joback]
-HvapTb      80029.0;      // J/mol [origin=predictive method=joback]
+// Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
 
-vaporPressure
-{
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
-}
 idealGasHeatCapacity
 {
     model         polynomial;   // J/(mol K), T in K [est: joback_gc]
@@ -35,6 +27,7 @@ groups
 aliases     ( "(9-methoxy-3-methyl-2,4,4a,5,7a,13-hexahydro-1h-4,12-methanobenzofuro[3,2-e]isoquinoline-7-yl) ethanoate" "dihydrocodeinone enol acetate" "acedicon" "tebacon" "thebacone" "acetyldihydrocodeinone" "demethyldihydrothebaine, acetate" "thebacetyl" "tebacone [dcit]" "3-methoxy-17-methyl-6,7-didehydro-4,5-epoxymorphinan-6-yl acetate" "thebacone [inn-french]" "thebaconum [inn-latin]" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -409070.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     482.45;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=80270.0
 }

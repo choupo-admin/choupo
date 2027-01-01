@@ -1,0 +1,57 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyrimidine-2,4,6(1H,3H,5H)-trione, 5-allyl-5-isopropyl-  (C10H14N2O3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        pyrimidine2461H3H5HTrione5Allyl5Isopropyl;
+formula     C10H14N2O3;
+reviewStatus interim;
+InChIKey    UORJNBVJVRLXMQ-UHFFFAOYSA-N;
+MW          210.233;      // g/mol [origin=calculated method=formula-sum]
+Tc          890.51;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          33.684;      // bar [origin=predictive method=joback]
+omega       0.8707;      // -   [origin=derived method=lee-kesler]
+Tb          657.86;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      72964.4;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.5424414  2337.1723  -142.693);
+    Trange        (420.0  677.9);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1554.0391 -1.4023849 0.00045094429);
+    Trange        (420.0  657.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.4681868  0.00151297  0);
+    Trange        (420.0  657.9);
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.5109012;
+        D     -0.00074419;
+        E     0;
+        Tmin  420.0;
+        Tmax  657.9;
+    }
+}
+surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
+{
+    A     0.060109792;
+    B     0;
+    Tc    1012.09;
+    n     1.28234;
+    Tmin  420.0;
+    Tmax  657.9;
+}

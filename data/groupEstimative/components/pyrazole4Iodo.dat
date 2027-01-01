@@ -1,0 +1,51 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyrazole, 4-iodo-  (C3H3IN2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        pyrazole4Iodo;
+formula     C3H3IN2;
+reviewStatus interim;
+InChIKey    LLNQWPTUJJYTTE-UHFFFAOYSA-N;
+MW          193.975;      // g/mol [origin=calculated method=formula-sum]
+Tc          882.22;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          65.884;      // bar [origin=predictive method=joback]
+omega       0.3463;      // -   [origin=derived method=lee-kesler]
+Tb          562.37;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      54162.1;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.3628693  2122.3214  -75.2856);
+    Trange        (200.0  582.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.6248586  0.00191717  0);
+    Trange        (200.0  562.4);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.53891;
+        B     2481.1428;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  562.4;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.09487807;
+    B     0;
+    Tc    882.22;
+    n     1.26986;
+    Tmin  200.0;
+    Tmax  562.4;
+}

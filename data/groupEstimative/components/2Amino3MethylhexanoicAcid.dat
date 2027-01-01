@@ -30,11 +30,13 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 2; } { group CH2; count 2; } { group CH; count 1; } { group CHNH2; count 1; } { group COOH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 2; } { group CH; count 1; } { group CHNH2; count 1; } { group COOH; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group CH2; count 2; } { group CH; count 2; } { group COOH; count 1; } { group NH2; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-azanyl-3-methyl-hexanoic acid" "2-amino-3-methyl-hexanoic acid" "(1-methylbutyl) glycine" "agn-pc-01lt9u" "(2s,3r)-2-amino-3-methylhexanoic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -514850.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     514.34;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-274280.0
 }

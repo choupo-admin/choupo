@@ -30,11 +30,13 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 3; } { group CH2; count 3; } { group CH; count 1; } { group C; count 1; } { group CH3O; count 1; } { group CH2CN; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 3; } { group CH2; count 3; } { group CH; count 1; } { group C; count 1; } { group CH3O; count 1; } { group CH2CN; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 4; } { group CH2; count 4; } { group CH; count 1; } { group C; count 1; } { group O; count 1; } { group CN; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "7-methoxy-3,7-dimethyl-octanenitrile" "octanenitrile, 7-methoxy-3,7-dimethyl-" "3,7-dimethyl-7-methoxyoctanonitrile" "octanenitrile,7-methoxy-3,7-dimethyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -251740.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     553.46;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=70320.0
 }

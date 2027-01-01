@@ -1,0 +1,29 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Mefluidide  (C11H13F3N2O3S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        mefluidide;
+formula     C11H13F3N2O3S;
+reviewStatus interim;
+InChIKey    OKIBNKKYNPBDRS-UHFFFAOYSA-N;
+MW          310.290;      // g/mol [origin=calculated method=formula-sum]
+Tb          647.16;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      68817.6;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.4285138  2279.138  -131.846);
+    Trange        (200.0  667.2);
+}
+surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
+{
+    A     0.074445384;
+    B     0;
+    Tc    995.63;
+    n     1.52319;
+    Tmin  200.0;
+    Tmax  647.2;
+}

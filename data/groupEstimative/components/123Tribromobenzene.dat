@@ -1,40 +1,78 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 1,2,3-tribromobenzene  (C6H3Br3, CAS 608-21-9)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 1,2,3-Tribromobenzene  (C6H3Br3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        123Tribromobenzene;
 formula     C6H3Br3;
+reviewStatus interim;
 CAS         608-21-9;
 InChIKey    GMVJKSNPLYBFSO-UHFFFAOYSA-N;
 MW          314.802;      // g/mol [origin=calculated method=formula-sum]
-Tc          846.02;      // K   [origin=predictive method=joback]
+Tc          810.89;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          60.467;      // bar [origin=predictive method=joback]
-omega       0.5764;      // -   [origin=predictive method=lee-kesler]
-Tb          572.00;      // K   [origin=predictive method=joback]
-HvapTb      51855.0;      // J/mol [origin=predictive method=joback]
+omega       0.5764;      // -   [origin=derived method=lee-kesler]
+Tb          548.25;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      52072.3;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.3690441  2103.9487  -66.0602);
+    Trange        (370.0  568.2);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (2932.7851 -2.0262615 0.00054759611);
+    Trange        (370.0  548.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.8106466  0.00150655  0);
+    Trange        (370.0  548.2);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -11.455185;
+        B     1847.2681;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  370.0;
+        Tmax  548.2;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.075804138;
+    B     0;
+    Tc    843.46;
+    n     1.33989;
+    Tmin  370.0;
+    Tmax  548.2;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (16.7 0.4905 -0.00041392 1.382e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-6.2989768 0.56073043 -0.00053605867 1.9919158e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   150252.5;      // J/mol ideal gas [network, indicative only]
+    s_298     337.111;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 62047.0; }
 }
 groups
 {
     unifac ( { group ACH; count 3; } { group AC; count 3; } { group Br; count 3; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 3; } { group AC; count 3; } { group Br; count 3; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group dCH_ring; count 3; } { group dC_ring; count 3; } { group Br; count 3; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1,2,3-tris(bromanyl)benzene" "tribromobenzene" "1,2,3-tribromo-benzene" "benzene, tribromo-" "3,5-dibromo-4-bromobenzene" "benzene, 1,2,3-tribromo-" );
-standardThermochemistry
-{
-    dHf_298   125410.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     424.08;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=135750.0
-}

@@ -1,0 +1,33 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: bis(benzoxazolyl-2-methyl) sulfide  (C16H12N2O2S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        bisBenzoxazolyl2MethylSulfide;
+formula     C16H12N2O2S;
+reviewStatus interim;
+InChIKey    ROAXLGSFGIOFMH-UHFFFAOYSA-N;
+MW          296.344;      // g/mol [origin=calculated method=formula-sum]
+Tm          350.00;      // K   [origin=measured doi=10.1021/je8005419]
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1597.7844 -1.3596221 0.00043543964);
+    Trange        (350.0  550.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.9036571  0.00099408  0);
+    Trange        (350.0  550.0);
+}
+surfaceTension   // network, screening only
+{
+    A     0.084715106;
+    B     0;
+    Tc    1153.85;
+    n     2.41305;
+    Tmin  350.0;
+    Tmax  550.0;
+}

@@ -14,7 +14,7 @@ MW          132.163;      // g/mol [origin=calculated method=formula-sum]
 Tc          819.21;      // K   [origin=predictive method=joback]
 Pc          45.225;      // bar [origin=predictive method=joback]
 omega       1.0166;      // -   [origin=predictive method=lee-kesler]
-Tb          604.13;      // K   [origin=predictive method=joback]
+Tb          604.13;      // K   [origin=predictive method=joback]  indicative only: Joback runs 40-60 K high here
 HvapTb      64782.0;      // J/mol [origin=predictive method=joback]
 
 vaporPressure
@@ -30,11 +30,13 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH2; count 2; } { group CH2NH2; count 1; } { group CHNH2; count 1; } { group COOH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 2; } { group CH2NH2; count 1; } { group CHNH2; count 1; } { group COOH; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2; count 3; } { group CH; count 1; } { group COOH; count 1; } { group NH2; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "(2r)-2,5-bis(azanyl)pentanoic acid" "(2r)-2,5-diaminopentanoic acid" "ornithine" "d-ornithin" "(r)-ornithine" "(2r)-2,5-diaminopentanoate" "dc1ed507-b262-41a6-bdd0-49ed6de5e235" "ord" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -434500.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     497.56;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-222230.0
 }

@@ -1,0 +1,27 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: abiraterone  (C24H31NO)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        abiraterone;
+formula     C24H31NO;
+reviewStatus interim;
+InChIKey    GZOSMCIZMLWJML-VJLLXTKPSA-N;
+MW          349.518;      // g/mol [origin=calculated method=formula-sum]
+Tm          501.40;      // K   [origin=measured doi=10.1021/acs.jced.8b00566]
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  6.5815322  -0.00020437  0);
+    Trange        (501.4  550.0);
+}
+surfaceTension   // network, screening only
+{
+    A     0.063791007;
+    B     0;
+    Tc    1153.85;
+    n     2.2142;
+    Tmin  501.4;
+    Tmax  550.0;
+}

@@ -1,0 +1,57 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-Pyrazolin-3-one, 1-phenyl-  (C9H10N2O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        2Pyrazolin3One1Phenyl;
+formula     C9H10N2O;
+reviewStatus interim;
+InChIKey    CMCWWLVWPDLCRM-UHFFFAOYSA-N;
+MW          162.192;      // g/mol [origin=calculated method=formula-sum]
+Tc          874.33;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          44.150;      // bar [origin=predictive method=joback]
+omega       0.5989;      // -   [origin=derived method=lee-kesler]
+Tb          607.72;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      64109.1;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.4782396  2206.2185  -114.441);
+    Trange        (400.0  627.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.1533139  0.00159563  0);
+    Trange        (400.0  607.7);
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.70935;
+        D     -0.00031045;
+        E     0;
+        Tmin  400.0;
+        Tmax  607.7;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.064201625;
+    B     0;
+    Tc    934.96;
+    n     0.995498;
+    Tmin  400.0;
+    Tmax  607.7;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-27.045302 0.72436735 -0.00050793092 1.3929802e-07);
+    Trange        (298.15  1000);
+}

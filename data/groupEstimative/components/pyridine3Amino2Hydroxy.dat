@@ -1,0 +1,51 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyridine, 3-amino-2-hydroxy-  (C5H6N2O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        pyridine3Amino2Hydroxy;
+formula     C5H6N2O;
+reviewStatus interim;
+InChIKey    VTSFNCCQCOEPKF-UHFFFAOYSA-N;
+MW          110.116;      // g/mol [origin=calculated method=formula-sum]
+Tc          879.37;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          74.316;      // bar [origin=predictive method=joback]
+omega       0.6704;      // -   [origin=derived method=lee-kesler]
+Tb          596.26;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      67964.1;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.8203516  2321.4667  -114.087);
+    Trange        (200.0  616.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.8392917  0.00177622  0);
+    Trange        (200.0  596.3);
+}
+surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
+{
+    A     0.088087907;
+    B     0;
+    Tc    917.32;
+    n     1.25551;
+    Tmin  200.0;
+    Tmax  596.3;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-10.905333 0.51962973 -0.00034899896 8.751428e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -55905.0;      // J/mol ideal gas [network, indicative only]
+    s_298     328.753;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 68124.0; }
+}

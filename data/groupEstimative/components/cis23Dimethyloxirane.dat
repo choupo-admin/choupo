@@ -1,0 +1,77 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: cis-2,3-dimethyloxirane  (C4H8O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        cis23Dimethyloxirane;
+formula     C4H8O;
+reviewStatus interim;
+InChIKey    PQXKWPLDPFFDJP-ZXZARUISSA-N;
+MW          72.107;      // g/mol [origin=calculated method=formula-sum]
+Tc          504.49;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          43.626;      // bar [origin=predictive method=joback]
+omega       0.2350;      // -   [origin=derived method=lee-kesler]
+Tb          323.03;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      30446.9;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.1510257  1127.5035  -51.0394);
+    Trange        (200.0  343.0);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1250.7953 -1.8097185 0.00098793244);
+    Trange        (200.0  323.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.4712024  0.00173687  0);
+    Trange        (200.0  323.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.304321;
+        B     1034.3097;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  323.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.190134;
+        D     -0.0027864;
+        E     0;
+        Tmin  200.0;
+        Tmax  323.0;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.10092847;
+    B     0;
+    Tc    504.49;
+    n     1.79436;
+    Tmin  200.0;
+    Tmax  323.0;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -115895.0;      // J/mol ideal gas [network, indicative only]
+    s_298     303.634;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 31423.5; }
+}

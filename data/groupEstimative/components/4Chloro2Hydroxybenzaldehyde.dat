@@ -1,45 +1,85 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 4-chloro-2-hydroxybenzaldehyde  (C7H5ClO2, CAS 2420-26-0)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
-  WARNING: Joback fragmentation INCOMPLETE -- group atoms do not close the
-  formula C7H5ClO2 (delta C+1H+1O+1; Joback lacks these groups).  The `joback`
-  block AND every property estimate below are therefore UNRELIABLE for this
-  compound.  Identity and UNIFAC groups are still valid.
+  Component: benzaldehyde, 4-chloro-2-hydroxy-  (C7H5ClO2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        4Chloro2Hydroxybenzaldehyde;
 formula     C7H5ClO2;
+reviewStatus interim;
 CAS         2420-26-0;
 InChIKey    QNZWAJZEJAOVPN-UHFFFAOYSA-N;
-jobackIncomplete   true;   // group atoms do not close the formula
 MW          156.565;      // g/mol [origin=calculated method=formula-sum]
-Tc          723.02;      // K   [origin=predictive method=joback]
-Pc          49.733;      // bar [origin=predictive method=joback]
-omega       0.4733;      // -   [origin=predictive method=lee-kesler]
-Tb          485.89;      // K   [origin=predictive method=joback]
-HvapTb      49140.0;      // J/mol [origin=predictive method=joback]
+// no Joback value: the groups below do not cover the whole molecule
+Tc          717.57;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          51.906;      // bar [origin=predictive method=joback]
+omega       0.7046;      // -   [origin=derived method=lee-kesler]
+Tb          501.89;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      48974.4;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.4199465  1918.7175  -67.2253);
+    Trange        (200.0  521.9);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1683.9365 -1.2300299 0.00036492714);
+    Trange        (200.0  501.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.9201868  0.00153606  0);
+    Trange        (200.0  501.9);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -11.233042;
+        B     1692.6362;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  501.9;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.7930694;
+        D     -0.00048263;
+        E     0;
+        Tmin  200.0;
+        Tmax  501.9;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.065387556;
+    B     0;
+    Tc    772.14;
+    n     0.803725;
+    Tmin  200.0;
+    Tmax  501.9;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-38.61 0.6999 -0.00075092 3.115e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-9.1769038 0.66987542 -0.0005274301 1.6641579e-07);
+    Trange        (298.15  1000);
 }
 groups
 {
     unifac ( { group ACH; count 3; } { group AC; count 1; } { group ACOH; count 1; } { group CHO; count 1; } { group ACCl; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 3; } { group AC; count 1; } { group ACOH; count 1; } { group CHO; count 1; } { group ACCl; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group dCH_ring; count 3; } { group dC_ring; count 3; } { group Cl; count 1; } { group OH_phenol; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "4-chloranyl-2-oxidanyl-benzaldehyde" "benzaldehyde, 4-chloro-2-hydroxy-" "4-chlorosalicylaldehyde" "4-chloro-2-hydoxybenzaldehye" "5-chloro-2-formylphenol" "4-chloro-2-hydroxy-benzaldehyde" "4-chloro-2-hydroxybenzaldehye" );
-standardThermochemistry
-{
-    dHf_298   -79350.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     456.83;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-11750.0
-}

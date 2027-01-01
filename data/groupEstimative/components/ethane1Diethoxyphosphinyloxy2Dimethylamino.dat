@@ -1,0 +1,73 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: ethane, 1-diethoxyphosphinyloxy-2-dimethylamino-  (C8H20NO4P)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        ethane1Diethoxyphosphinyloxy2Dimethylamino;
+formula     C8H20NO4P;
+reviewStatus interim;
+InChIKey    KCJWSPAGPQAMAD-UHFFFAOYSA-N;
+MW          225.225;      // g/mol [origin=calculated method=formula-sum]
+Tb          547.34;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      58617.5;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.7755407  2226.1066  -80.6363);
+    Trange        (200.0  567.3);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1371.9451 -1.2318657 0.00042717414);
+    Trange        (200.0  547.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.686244  0.00101573  0);
+    Trange        (200.0  547.3);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.545727;
+        B     2009.5447;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  547.3;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.595559;
+        D     -0.001251;
+        E     0;
+        Tmin  200.0;
+        Tmax  547.3;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.058271856;
+    B     0;
+    Tc    842.07;
+    n     1.54893;
+    Tmin  200.0;
+    Tmax  547.3;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (32.064389 0.8565616 -0.00036306219 1.7938199e-08);
+    Trange        (298.15  1000);
+}

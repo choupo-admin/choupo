@@ -30,11 +30,13 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 5; } { group CH; count 1; } { group C; count 1; } { group CH3N; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 5; } { group CH; count 1; } { group C; count 1; } { group CH3N; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 6; } { group CH; count 1; } { group C; count 1; } { group N; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "n,2-dimethyl-n-propan-2-yl-propan-2-amine" "n,2-dimethyl-n-propan-2-ylpropan-2-amine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -154950.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     435.3;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=127660.0
 }

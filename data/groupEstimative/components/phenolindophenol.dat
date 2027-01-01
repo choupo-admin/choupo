@@ -1,0 +1,38 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Phenolindophenol  (C12H9NO2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        phenolindophenol;
+formula     C12H9NO2;
+reviewStatus interim;
+InChIKey    RSAZYXZUJROYKR-UHFFFAOYSA-N;
+MW          199.209;      // g/mol [origin=calculated method=formula-sum]
+Tc          993.48;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          35.728;      // bar [origin=predictive method=joback]
+omega       0.8038;      // -   [origin=derived method=lee-kesler]
+Tb          724.38;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      65449.9;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.8482733  2266.2809  -134.595);
+    Trange        (200.0  744.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.455252  0.00135446  0);
+    Trange        (200.0  724.4);
+}
+surfaceTension   // network, screening only
+{
+    A     0.089733832;
+    B     0;
+    Tc    1114.43;
+    n     1.51791;
+    Tmin  200.0;
+    Tmax  724.4;
+}

@@ -1,0 +1,45 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyrimidine, 1,2-dihydro-2-imino-1,4,6-trimethyl-5-(prop-1-ynyl)-  (C10H13N3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        pyrimidine12Dihydro2Imino146Trimethyl5Prop1Ynyl;
+formula     C10H13N3;
+reviewStatus interim;
+InChIKey    KHFUKCUSJQDHKN-UHFFFAOYSA-N;
+MW          175.235;      // g/mol [origin=calculated method=formula-sum]
+Tb          735.65;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      50453.3;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.1672805  2052.6335  -86.4081);
+    Trange        (200.0  755.7);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1398.278 -1.2135549 0.00038992448);
+    Trange        (200.0  735.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.3493481  0.00147518  0);
+    Trange        (200.0  735.7);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -15.243177;
+        B     3385.3784;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  735.7;
+    }
+}

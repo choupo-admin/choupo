@@ -1,0 +1,17 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: acridine, 3-amino-7-methoxycarbonyl-  (C15H12N2O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        acridine3Amino7Methoxycarbonyl;
+formula     C15H12N2O2;
+reviewStatus interim;
+InChIKey    HDCMPRICNKUDDN-UHFFFAOYSA-N;
+MW          252.273;      // g/mol [origin=calculated method=formula-sum]
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.6889554  0.00121241  0);
+    Trange        (200.0  550.0);
+}

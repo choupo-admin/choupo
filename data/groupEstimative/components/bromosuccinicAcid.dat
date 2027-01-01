@@ -1,40 +1,58 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: bromosuccinic acid  (C4H5BrO4, CAS 923-06-8)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: {+)-Bromosuccinic acid  (C4H5BrO4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        bromosuccinicAcid;
 formula     C4H5BrO4;
+reviewStatus interim;
 CAS         923-06-8;
 InChIKey    QQWGVQWAEANRTK-UHFFFAOYSA-N;
 MW          196.984;      // g/mol [origin=calculated method=formula-sum]
-Tc          874.55;      // K   [origin=predictive method=joback]
+Tc          814.46;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          55.114;      // bar [origin=predictive method=joback]
-omega       1.1644;      // -   [origin=predictive method=lee-kesler]
-Tb          647.86;      // K   [origin=predictive method=joback]
-HvapTb      64873.0;      // J/mol [origin=predictive method=joback]
+omega       1.1644;      // -   [origin=derived method=lee-kesler]
+Tb          603.35;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      74510.8;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (5.0205197  2352.2276  -134.295);
+    Trange        (440.0  623.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.9235126  0.00205993  0);
+    Trange        (440.0  603.4);
+}
+surfaceTension   // network, screening only
+{
+    A     0.060328235;
+    B     0;
+    Tc    928.23;
+    n     0.838392;
+    Tmin  440.0;
+    Tmax  603.4;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (14.961 0.5295 -0.0004136 1.26e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (45.340199 0.36360016 -0.00020150356 3.1609124e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -805380.0;      // J/mol ideal-gas [origin=predictive method=joback]
+    s_298     459.59;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-693140.0
 }
 groups
 {
     unifac ( { group CH2; count 1; } { group CH; count 1; } { group COOH; count 2; } { group Br; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 1; } { group CH; count 1; } { group COOH; count 2; } { group Br; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2; count 1; } { group CH; count 1; } { group Br; count 1; } { group COOH; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-bromanylbutanedioic acid" "2-bromosuccinic acid" "2-bromobutanedioic acid" "monobromosuccinic acid" "butanedioic acid, bromo-" "bromobutanedioic acid" "dl-bromosuccinic acid" "(s)-(-)-bromosuccinicacid" "rs-bromosuccinic acid" "succinic acid, bromo-" "(+-)-bromosuccinic acid" "l-2-bromosuccinic acid, 4" );
-standardThermochemistry
-{
-    dHf_298   -805380.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     459.59;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-693140.0
-}

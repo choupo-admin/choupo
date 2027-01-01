@@ -1,0 +1,67 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Trimethallyl phosphate  (C12H21O4P)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        trimethallylPhosphate;
+formula     C12H21O4P;
+reviewStatus interim;
+InChIKey    LYCYFGAHVYXPMF-UHFFFAOYSA-N;
+MW          260.270;      // g/mol [origin=calculated method=formula-sum]
+Tb          571.25;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      65049.7;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.9057087  2305.9438  -100.649);
+    Trange        (200.0  591.3);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1352.7571 -1.2432098 0.0004362358);
+    Trange        (200.0  571.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.8699361  0.00089256  0);
+    Trange        (200.0  571.3);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.029859;
+        B     1847.7354;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  571.3;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.5773644;
+        D     -0.00133833;
+        E     0;
+        Tmin  200.0;
+        Tmax  571.3;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.057317898;
+    B     0;
+    Tc    878.85;
+    n     1.58913;
+    Tmin  200.0;
+    Tmax  571.3;
+}

@@ -11,16 +11,8 @@ formula     C22H43NO;
 CAS         112-84-5;
 InChIKey    UAUDZVJPLUQNMU-KTKRTIGZSA-N;
 MW          337.592;      // g/mol [origin=calculated method=formula-sum]
-Tc          1022.48;      // K   [origin=predictive method=joback]
-Pc          10.027;      // bar [origin=predictive method=joback]
-omega       0.9481;      // -   [origin=predictive method=lee-kesler]
-Tb          833.52;      // K   [origin=predictive method=joback]
-HvapTb      81911.0;      // J/mol [origin=predictive method=joback]
+// Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
 
-vaporPressure
-{
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
-}
 idealGasHeatCapacity
 {
     model         polynomial;   // J/(mol K), T in K [est: joback_gc]
@@ -30,11 +22,13 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 1; } { group CH2; count 18; } { group CH=CH; count 1; } { group CONH2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 18; } { group CH=CH; count 1; } { group CONH2; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2; count 18; } { group dCH; count 2; } { group CdO; count 1; } { group NH2; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "(z)-docos-13-enamide" "erucamide" "13-docosenamide, (z)-" "cis-13-docosenoamide" "erucyl amide" "erucic acid amide" "13-docosenamide, (13z)-" "13-docosenamide" "cis-13-docosenamide" "(z)-13-docosenamide" "(13z)docos-13-enamide" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -458980.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1084.66;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=152110.0
 }

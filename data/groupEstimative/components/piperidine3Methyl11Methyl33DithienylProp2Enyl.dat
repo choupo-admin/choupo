@@ -1,0 +1,61 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: piperidine, 3-methyl-1-(1-methyl-3,3-dithienyl)prop-2-enyl-  (C18H23NS2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        piperidine3Methyl11Methyl33DithienylProp2Enyl;
+formula     C18H23NS2;
+reviewStatus interim;
+InChIKey    DRHHXMDPOKHINI-UHFFFAOYSA-N;
+MW          317.509;      // g/mol [origin=calculated method=formula-sum]
+Tc          983.49;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          21.139;      // bar [origin=predictive method=joback]
+omega       0.7017;      // -   [origin=derived method=lee-kesler]
+Tb          735.50;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      62206.2;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.6878345  2257.229  -122.474);
+    Trange        (200.0  755.5);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1391.5326 -1.0701929 0.00031294514);
+    Trange        (200.0  735.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  6.0261693  0.00086248  0);
+    Trange        (200.0  735.5);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -16.824295;
+        B     4304.2153;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  735.5;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.9916204;
+        D     7.157e-05;
+        E     0;
+        Tmin  200.0;
+        Tmax  735.5;
+    }
+}

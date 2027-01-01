@@ -1,25 +1,73 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: nortricyclane  (C7H10, CAS 279-19-6)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: tricyclo[2.2.1.0(2,6)]heptane  (C7H10)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        nortricyclane;
 formula     C7H10;
+reviewStatus interim;
 CAS         279-19-6;
 InChIKey    BYBGSCXPMGPLFP-UHFFFAOYSA-N;
 MW          94.157;      // g/mol [origin=calculated method=formula-sum]
-Tc          560.95;      // K   [origin=predictive method=joback]
+Tc          577.92;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          39.906;      // bar [origin=predictive method=joback]
-omega       0.2806;      // -   [origin=predictive method=lee-kesler]
-Tb          366.77;      // K   [origin=predictive method=joback]
-HvapTb      30262.0;      // J/mol [origin=predictive method=joback]
+omega       0.2806;      // -   [origin=derived method=lee-kesler]
+Tb          377.86;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      33682.9;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (3.8250963  1183.8514  -67.905);
+    Trange        (230.0  397.9);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1315.6381 -1.5179857 0.00067140909);
+    Trange        (230.0  377.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.4642263  0.00201195  0);
+    Trange        (230.0  377.9);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.860334;
+        B     1515.3593;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  230.0;
+        Tmax  377.9;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.477791;
+        D     -0.0020541;
+        E     0;
+        Tmin  230.0;
+        Tmax  377.9;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.080084039;
+    B     0;
+    Tc    581.33;
+    n     1.433;
+    Tmin  230.0;
+    Tmax  377.9;
 }
 idealGasHeatCapacity
 {
@@ -30,11 +78,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH2; count 3; } { group CH; count 4; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group c-CH2; count 3; } { group c-CH; count 4; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2_ring; count 3; } { group CH_ring; count 4; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2,3,4,5,6,7-hexahydro-1h-tricyclo[2.2.1.0^{2,6}]heptane" "nortricyclen" "nortricyclene" "tricyclo[2.2.1.02,6]heptane" "tricyclo(2.2.1.02,6)heptane" "tricyclo[2.2.1.0(2,6)]heptane" "tricyclo[2.2.1.0~2,6~]heptane" "(1r,2s,4s,6r)-tricyclo[2.2.1.0~2,6~]heptane" "(1r,2s,4r,6s)-tricyclo[2.2.1.0^{2,6}]heptane" );
-standardThermochemistry
-{
-    dHf_298   22570.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     75.67;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=206800.0
-}

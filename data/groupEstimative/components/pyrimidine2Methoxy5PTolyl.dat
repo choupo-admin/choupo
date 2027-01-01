@@ -1,0 +1,63 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyrimidine, 2-methoxy-5-p-tolyl-  (C12H12N2O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        pyrimidine2Methoxy5PTolyl;
+formula     C12H12N2O;
+reviewStatus interim;
+InChIKey    HRAKEZCURWMLHT-UHFFFAOYSA-N;
+MW          200.241;      // g/mol [origin=calculated method=formula-sum]
+Tc          870.50;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          32.541;      // bar [origin=predictive method=joback]
+omega       0.6549;      // -   [origin=derived method=lee-kesler]
+Tb          625.15;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      59101.3;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.1385823  2162.3232  -101.946);
+    Trange        (200.0  645.1);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1532.7135 -1.3772019 0.00046781644);
+    Trange        (200.0  625.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.3671836  0.00135399  0);
+    Trange        (200.0  625.1);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.488553;
+        B     2723.2017;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  625.1;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.072479625;
+    B     0;
+    Tc    961.77;
+    n     1.4692;
+    Tmin  200.0;
+    Tmax  625.1;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-51.669547 1.1568798 -0.00083807333 2.4064852e-07);
+    Trange        (298.15  1000);
+}

@@ -1,0 +1,51 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: tris(2-butoxyethyl) phosphate  (C18H39O7P)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        tris2ButoxyethylPhosphate;
+formula     C18H39O7P;
+reviewStatus interim;
+InChIKey    WTLBZVNBAKMVDP-UHFFFAOYSA-N;
+MW          398.477;      // g/mol [origin=calculated method=formula-sum]
+Tb          729.77;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      62353.8;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.6996308  2231.1714  -125.758);
+    Trange        (200.0  749.8);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1332.9366 -1.1734606 0.00038177891);
+    Trange        (200.0  729.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  6.2492955  0.0011782  0);
+    Trange        (200.0  729.8);
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.7756864;
+        D     -0.00058143;
+        E     0;
+        Tmin  200.0;
+        Tmax  729.8;
+    }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (22.805251 1.8680168 -0.00093106659 1.3378464e-07);
+    Trange        (298.15  1000);
+}

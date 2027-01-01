@@ -1,40 +1,52 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: isocitrate  (C6H8O7, CAS 320-77-4)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 1,2,3-Propanetricarboxylic acid, 1-hydroxy-  (C6H8O7)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        isocitrate;
 formula     C6H8O7;
+reviewStatus interim;
 CAS         320-77-4;
 InChIKey    ODBLHEXUDAPZAU-UHFFFAOYSA-N;
 MW          192.123;      // g/mol [origin=calculated method=formula-sum]
-Tc          1077.45;      // K   [origin=predictive method=joback]
+Tc          849.82;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          49.663;      // bar [origin=predictive method=joback]
-omega       2.0992;      // -   [origin=predictive method=lee-kesler]
-Tb          864.71;      // K   [origin=predictive method=joback]
-HvapTb      96345.0;      // J/mol [origin=predictive method=joback]
+omega       2.0992;      // -   [origin=derived method=lee-kesler]
+Tb          682.02;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      87125.0;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.8804936  2428.9408  -183.758);
+    Trange        (380.0  702.0);
+}
+surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
+{
+    A     0.087281525;
+    B     0;
+    Tc    1049.27;
+    n     1.58461;
+    Tmin  380.0;
+    Tmax  682.0;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (13.161 0.772 -0.0005572 1.53e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (63.940259 0.51760171 -0.00022158059 1.8430637e-09);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -1380770.0;      // J/mol ideal-gas [origin=predictive method=joback]
+    s_298     580.94;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-1173790.0
 }
 groups
 {
     unifac ( { group CH2; count 1; } { group CH; count 2; } { group OH; count 1; } { group COOH; count 3; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 1; } { group CH; count 2; } { group COOH; count 3; } { group OH_s; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2; count 1; } { group CH; count 2; } { group OH; count 1; } { group COOH; count 3; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1-oxidanylpropane-1,2,3-tricarboxylic acid" "isocitric acid" "1-hydroxypropane-1,2,3-tricarboxylic acid" "i-cit" "1-hydroxytricarballylic acid" "d-isocitrate" "1-hydroxy-1,2,3-propanetricarboxylic acid" "3-carboxy-2,3-dideoxy-1-hydroxypropan-1,2,3-tricarboxylic acid" "isocitric acid(8ci)" "1-hydroxytricarballylate" "isocitric acid (8ci)" "threo-d(s)-iso-citrate" );
-standardThermochemistry
-{
-    dHf_298   -1380770.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     580.94;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-1173790.0
-}

@@ -1,0 +1,64 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: benzimidazole, 2-aminomethyl-  (C8H9N3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        benzimidazole2Aminomethyl;
+formula     C8H9N3;
+reviewStatus interim;
+InChIKey    UCOSRTUSVXHIMK-UHFFFAOYSA-N;
+MW          147.181;      // g/mol [origin=calculated method=formula-sum]
+Tc          867.65;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          50.802;      // bar [origin=predictive method=joback]
+omega       0.6982;      // -   [origin=derived method=lee-kesler]
+Tb          607.16;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      65278.0;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.5733579  2255.6611  -113.326);
+    Trange        (200.0  627.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.225219  0.00145509  0);
+    Trange        (200.0  607.2);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -15.760147;
+        B     3731.8267;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  607.2;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.633662;
+        D     -0.00025555;
+        E     0;
+        Tmin  200.0;
+        Tmax  607.2;
+    }
+}
+surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
+{
+    A     0.07933834;
+    B     0;
+    Tc    934.09;
+    n     1.38929;
+    Tmin  200.0;
+    Tmax  607.2;
+}

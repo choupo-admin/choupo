@@ -1,0 +1,76 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-Bromo-1-(4-chlorophenyl)-ethanone  (C8H6BrClO)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        2Bromo14ChlorophenylEthanone;
+formula     C8H6BrClO;
+reviewStatus interim;
+InChIKey    FLAYZKKEOIAALB-UHFFFAOYSA-N;
+MW          233.489;      // g/mol [origin=calculated method=formula-sum]
+Tc          816.05;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          40.312;      // bar [origin=predictive method=joback]
+omega       0.6074;      // -   [origin=derived method=lee-kesler]
+Tb          572.00;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      58333.4;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.5662572  2233.3148  -82.2911);
+    Trange        (370.0  592.0);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (2011.6765 -1.623075 0.00049369375);
+    Trange        (370.0  572.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.0999655  0.00145126  0);
+    Trange        (370.0  572.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -12.197958;
+        B     2153.8494;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  370.0;
+        Tmax  572.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.9539504;
+        D     -0.00062743;
+        E     0;
+        Tmin  370.0;
+        Tmax  572.0;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.065112182;
+    B     0;
+    Tc    879.99;
+    n     1.14227;
+    Tmin  370.0;
+    Tmax  572.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-16.349591 0.78328693 -0.00064141866 2.1206551e-07);
+    Trange        (298.15  1000);
+}

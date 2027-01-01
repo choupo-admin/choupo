@@ -1,0 +1,50 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: N-(3-chloro-1,4-dioxo-1,4-dihydronaphthalenyl)-4-aminobutanoic acid  (C14H12ClNO4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        n3Chloro14Dioxo14Dihydronaphthalenyl4AminobutanoicAcid;
+formula     C14H12ClNO4;
+reviewStatus interim;
+InChIKey    OPTDAYWBFJRIGB-UHFFFAOYSA-N;
+MW          293.703;      // g/mol [origin=calculated method=formula-sum]
+Tc          930.99;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          27.212;      // bar [origin=predictive method=joback]
+omega       1.4133;      // -   [origin=derived method=lee-kesler]
+Tb          736.63;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      45162.9;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (2.8009444  1797.2302  -93.6683);
+    Trange        (440.0  756.6);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1773.1507 -1.7634112 0.00059619345);
+    Trange        (440.0  736.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  6.0351352  0.00072843  0);
+    Trange        (440.0  736.6);
+}
+surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
+{
+    A     0.072327304;
+    B     0;
+    Tc    1133.28;
+    n     2.1164;
+    Tmin  440.0;
+    Tmax  736.6;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-15.913391 1.2403988 -0.00088181363 2.4324755e-07);
+    Trange        (298.15  1000);
+}

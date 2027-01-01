@@ -32,6 +32,7 @@ groups
 aliases     ( "2-methylpentane" "dimethylbutyl" "n-c3h7c(ch3)2" "2-methylpentan-2-yl" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -118350.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     382.27;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=31200.0
 }

@@ -1,25 +1,54 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 5-bromosalicylic acid  (C7H5BrO3, CAS 89-55-4)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: benzoic acid, 5-bromo-2-hydroxy-  (C7H5BrO3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        5BromosalicylicAcid;
 formula     C7H5BrO3;
+reviewStatus interim;
 CAS         89-55-4;
 InChIKey    IEJOONSLOGAXNO-UHFFFAOYSA-N;
 MW          217.018;      // g/mol [origin=calculated method=formula-sum]
-Tc          939.62;      // K   [origin=predictive method=joback]
+Tc          823.57;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          62.294;      // bar [origin=predictive method=joback]
-omega       1.0729;      // -   [origin=predictive method=lee-kesler]
-Tb          683.71;      // K   [origin=predictive method=joback]
-HvapTb      70727.0;      // J/mol [origin=predictive method=joback]
+omega       1.0729;      // -   [origin=derived method=lee-kesler]
+Tb          599.26;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      66697.1;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.7103774  2281.575  -114.303);
+    Trange        (440.0  619.3);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (2141.557 -1.7190218 0.00050983138);
+    Trange        (440.0  599.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.9408524  0.00201028  0);
+    Trange        (440.0  599.3);
+}
+surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
+{
+    A     0.060732395;
+    B     0;
+    Tc    921.94;
+    n     0.834335;
+    Tmin  440.0;
+    Tmax  599.3;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -446964.0;      // J/mol ideal gas [network, indicative only]
+    s_298     402.704;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 92149.0; }
 }
 idealGasHeatCapacity
 {
@@ -30,11 +59,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group ACH; count 3; } { group AC; count 2; } { group ACOH; count 1; } { group COOH; count 1; } { group Br; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 3; } { group AC; count 2; } { group ACOH; count 1; } { group COOH; count 1; } { group Br; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group dCH_ring; count 3; } { group dC_ring; count 3; } { group Br; count 1; } { group OH_phenol; count 1; } { group COOH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "5-bromanyl-2-oxidanyl-benzoic acid" "5-bromo-2-hydroxybenzoic acid" "benzoic acid, 5-bromo-2-hydroxy-" "salicylic acid, 5-bromo-" "2-hydroxy-5-bromobenzoic acid" "benzoic acid, 3-bromo-6-hydroxy-" "5-bromo-2- hydroxybenzoic acid" );
-standardThermochemistry
-{
-    dHf_298   -464000.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     446.72;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-373370.0
-}

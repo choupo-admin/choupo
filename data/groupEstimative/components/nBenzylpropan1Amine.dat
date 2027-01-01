@@ -1,25 +1,80 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: n-benzylpropan-1-amine  (C10H15N, CAS 2032-33-9)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: benzylamine, N-propyl-  (C10H15N)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        nBenzylpropan1Amine;
 formula     C10H15N;
+reviewStatus interim;
 CAS         2032-33-9;
 InChIKey    OUMBFMLKPJUWDQ-UHFFFAOYSA-N;
 MW          149.237;      // g/mol [origin=calculated method=formula-sum]
-Tc          711.68;      // K   [origin=predictive method=joback]
+Tc          688.19;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          29.730;      // bar [origin=predictive method=joback]
-omega       0.5437;      // -   [origin=predictive method=lee-kesler]
-Tb          505.25;      // K   [origin=predictive method=joback]
-HvapTb      46566.0;      // J/mol [origin=predictive method=joback]
+omega       0.5437;      // -   [origin=derived method=lee-kesler]
+Tb          488.58;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      47426.5;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.3362757  1807.1125  -71.2851);
+    Trange        (200.0  508.6);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1251.6177 -1.2363017 0.00047051616);
+    Trange        (200.0  488.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.2518016  0.00133179  0);
+    Trange        (200.0  488.6);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.949508;
+        B     1694.3257;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  488.6;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.701259;
+        D     -0.00092095;
+        E     0;
+        Tmin  200.0;
+        Tmax  488.6;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.058216869;
+    B     0;
+    Tc    751.66;
+    n     1.15129;
+    Tmin  200.0;
+    Tmax  488.6;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   52834.5;      // J/mol ideal gas [network, indicative only]
+    s_298     476.606;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 57145.0; }
 }
 idealGasHeatCapacity
 {
@@ -30,11 +85,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 1; } { group CH2; count 1; } { group ACH; count 5; } { group ACCH2; count 1; } { group CH2NH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 1; } { group ACH; count 5; } { group ACCH2; count 1; } { group CH2NH; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2; count 3; } { group dCH_ring; count 5; } { group dC_ring; count 1; } { group NH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "n-(phenylmethyl)propan-1-amine" "n-benzyl-n-propylamine" "benzyl-propyl-amine" "n-propylbenzylamine" "benzenemethanamine, n-propyl-" "n-benzylpropan-1-amin" "benzylpropylamine" "n-(n-propyl)benzylamine" "benzyl(propyl)amine" "n-benzyl-1-propanamine" "n-(phenylmethyl)propylamine" "benzenemethanamine,n-propyl-" );
-standardThermochemistry
-{
-    dHf_298   40270.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     479.77;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=235120.0
-}

@@ -14,7 +14,7 @@ MW          212.377;      // g/mol [origin=calculated method=formula-sum]
 Tc          779.08;      // K   [origin=predictive method=joback]
 Pc          17.104;      // bar [origin=predictive method=joback]
 omega       1.0566;      // -   [origin=predictive method=lee-kesler]
-Tb          616.26;      // K   [origin=predictive method=joback]
+Tb          616.26;      // K   [origin=predictive method=joback]  indicative only: Joback runs 40-60 K high here
 HvapTb      63395.0;      // J/mol [origin=predictive method=joback]
 
 vaporPressure
@@ -30,11 +30,13 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 1; } { group CH2; count 11; } { group CH=CH; count 1; } { group OH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 11; } { group CH=CH; count 1; } { group OH_p; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2; count 11; } { group dCH; count 2; } { group OH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "(z)-9-tetradecen-1-ol" "9-tetradecen-1-ol, (9e)-" "9-tetradecen-1-ol, (9z)-" "9-tetradecen-1-ol,(9z)-" "9-tetradecen-1-ol,(z)-; (z)-9-tetradecen-1-ol; (z)-9-tetradecenyl alcohol; 9-cis-tetradecenol;myristoleyl alcohol; cis-9-tetradecen-1-ol; cis-9-tetradecenol; cis-d9-tetradecenol; d9-cis-n-tetradecen-1-ol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -367300.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     745.64;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=10400.0
 }

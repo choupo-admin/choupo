@@ -30,11 +30,13 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 2; } { group ACH; count 3; } { group ACCH3; count 1; } { group ACCH2; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group ACH; count 3; } { group ACCH3; count 1; } { group ACCH2; count 2; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 3; } { group CH2; count 2; } { group dCH_ring; count 3; } { group dC_ring; count 3; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1,2-diethyl-4-methyl-benzene" "benzene, 1,2-diethyl-4-methyl-" "1,2-diethyl-4-methylbenzene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -56780.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     465.72;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=134890.0
 }

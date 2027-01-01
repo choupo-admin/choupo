@@ -11,16 +11,8 @@ formula     C12H19NO5;
 CAS         68258-75-3;
 InChIKey    LVQJAYNXQALVEQ-UHFFFAOYSA-N;
 MW          257.286;      // g/mol [origin=calculated method=formula-sum]
-Tc          915.84;      // K   [origin=predictive method=joback]
-Pc          19.069;      // bar [origin=predictive method=joback]
-omega       0.9317;      // -   [origin=predictive method=lee-kesler]
-Tb          709.84;      // K   [origin=predictive method=joback]
-HvapTb      73085.0;      // J/mol [origin=predictive method=joback]
+// Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
 
-vaporPressure
-{
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
-}
 idealGasHeatCapacity
 {
     model         polynomial;   // J/(mol K), T in K [est: joback_gc]
@@ -30,11 +22,13 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 1; } { group CH2; count 1; } { group CH2=CH; count 3; } { group CH3COO; count 1; } { group COO; count 1; } { group CONH2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 1; } { group CH2=CH; count 3; } { group CH3COO; count 1; } { group COO; count 1; } { group CONH2; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group CH2; count 1; } { group dCH2; count 3; } { group dCH; count 3; } { group CdO; count 1; } { group COO; count 2; } { group NH2; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "ethenyl ethanoate;ethyl prop-2-enoate;prop-2-enamide" "ethyl acrylate, vinyl acetate, acrylamide polymer" "ethenyl acetate; ethyl prop-2-enoate; prop-2-enamide" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -851310.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1005.83;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-579050.0
 }

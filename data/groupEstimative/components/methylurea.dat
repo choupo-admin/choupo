@@ -1,0 +1,77 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: methylurea  (C2H6N2O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        methylurea;
+formula     C2H6N2O;
+reviewStatus interim;
+InChIKey    XGEGHDBEHXKFPX-UHFFFAOYSA-N;
+MW          74.083;      // g/mol [origin=calculated method=formula-sum]
+Tc          842.93;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          61.322;      // bar [origin=predictive method=joback]
+omega       0.5732;      // -   [origin=derived method=lee-kesler]
+Tb          568.96;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      67033.3;      // J/mol [origin=derived method=Clapeyron]
+Tm          368.15;      // K   [origin=measured doi=10.1016/j.tca.2014.09.022]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.9914589  2298.1825  -108.011);
+    Trange        (368.1  589.0);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1632.9927 -1.6673017 0.00060903407);
+    Trange        (368.1  569.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.4123028  0.00200865  0);
+    Trange        (368.1  569.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.726288;
+        B     2804.7158;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  368.1;
+        Tmax  569.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.1363552;
+        D     -0.00109524;
+        E     0;
+        Tmin  368.1;
+        Tmax  569.0;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.067520665;
+    B     0;
+    Tc    875.33;
+    n     0.837014;
+    Tmin  368.1;
+    Tmax  569.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (7.8791908 0.27716225 -0.00013153367 1.1672518e-08);
+    Trange        (298.15  1000);
+}

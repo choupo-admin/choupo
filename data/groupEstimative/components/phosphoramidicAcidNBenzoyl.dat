@@ -1,0 +1,11 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: phosphoramidic acid, N-benzoyl-  (C7H8NO4P)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        phosphoramidicAcidNBenzoyl;
+formula     C7H8NO4P;
+reviewStatus interim;
+InChIKey    QCWXBRLRXLWFJI-UHFFFAOYSA-N;
+MW          201.118;      // g/mol [origin=calculated method=formula-sum]

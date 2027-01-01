@@ -35,6 +35,7 @@ groups
 aliases     ( "2,3,3-tris(chloranyl)oxane" "2,3,3-trichlorotetrahydro-2h-pyran" "2,3,3-trichloro-2h-3,4,5,6-tetrahydropyran" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -276530.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     396.39;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-119440.0
 }

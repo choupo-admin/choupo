@@ -1,0 +1,63 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: butanoic acid, 2-methoxycarbonylmethyl-2-phenyl-  (C13H16O4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        butanoicAcid2Methoxycarbonylmethyl2Phenyl;
+formula     C13H16O4;
+reviewStatus interim;
+InChIKey    IFGCDHXPLUIDCD-UHFFFAOYSA-N;
+MW          236.267;      // g/mol [origin=calculated method=formula-sum]
+Tc          783.51;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          24.459;      // bar [origin=predictive method=joback]
+omega       0.9775;      // -   [origin=derived method=lee-kesler]
+Tb          599.49;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      70607.2;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.8827059  2317.7745  -124.245);
+    Trange        (200.0  619.5);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1524.1275 -1.3604491 0.0004629058);
+    Trange        (200.0  599.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.6162026  0.00137578  0);
+    Trange        (200.0  599.5);
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.7363962;
+        D     -0.00041744;
+        E     0;
+        Tmin  200.0;
+        Tmax  599.5;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.062856545;
+    B     0;
+    Tc    922.30;
+    n     1.27185;
+    Tmin  200.0;
+    Tmax  599.5;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-22.119923 1.1740943 -0.0007805767 2.0377827e-07);
+    Trange        (298.15  1000);
+}

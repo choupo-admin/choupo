@@ -1,0 +1,70 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: acetamiprid  (C10H11ClN4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        acetamiprid;
+formula     C10H11ClN4;
+reviewStatus interim;
+InChIKey    WCXDHFDTOYPNIE-RIYZIHGNSA-N;
+MW          222.676;      // g/mol [origin=calculated method=formula-sum]
+Tc          860.60;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          24.387;      // bar [origin=predictive method=joback]
+omega       0.8008;      // -   [origin=derived method=lee-kesler]
+Tb          644.99;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      65818.2;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.3940886  2330.3016  -113.969);
+    Trange        (350.0  665.0);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1543.9286 -1.3790179 0.00044813506);
+    Trange        (350.0  645.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.4604585  0.0013404  0);
+    Trange        (350.0  645.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.778296;
+        B     2824.2229;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  350.0;
+        Tmax  645.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.7043794;
+        D     -0.00072223;
+        E     0;
+        Tmin  350.0;
+        Tmax  645.0;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.066121193;
+    B     0;
+    Tc    992.29;
+    n     1.59277;
+    Tmin  350.0;
+    Tmax  645.0;
+}

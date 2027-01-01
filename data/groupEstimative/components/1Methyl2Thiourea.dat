@@ -1,0 +1,20 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1-methyl-2-thiourea  (C2H6N2S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        1Methyl2Thiourea;
+formula     C2H6N2S;
+reviewStatus interim;
+InChIKey    KQJQICVXLJTWQD-UHFFFAOYSA-N;
+MW          90.144;      // g/mol [origin=calculated method=formula-sum]
+Tb          514.22;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      57103.6;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.9251117  2145.3785  -78.1114);
+    Trange        (400.0  534.2);
+}

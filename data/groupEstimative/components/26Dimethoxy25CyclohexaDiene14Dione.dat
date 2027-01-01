@@ -1,0 +1,51 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,6-Dimethoxy-2,5-cyclohexa-diene-1,4-dione  (C8H8O4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        26Dimethoxy25CyclohexaDiene14Dione;
+formula     C8H8O4;
+reviewStatus interim;
+InChIKey    OLBNOBQOQZRLMP-UHFFFAOYSA-N;
+MW          168.148;      // g/mol [origin=calculated method=formula-sum]
+Tc          798.12;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          35.856;      // bar [origin=predictive method=joback]
+omega       0.6745;      // -   [origin=derived method=lee-kesler]
+Tb          570.75;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      61315.8;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.6082908  2154.5918  -102.618);
+    Trange        (530.0  590.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.2115963  0.00155065  0);
+    Trange        (530.0  570.7);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.397195;
+        B     2384.9092;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  530.0;
+        Tmax  570.7;
+    }
+}
+surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
+{
+    A     0.056958112;
+    B     0;
+    Tc    878.07;
+    n     0.675431;
+    Tmin  530.0;
+    Tmax  570.7;
+}

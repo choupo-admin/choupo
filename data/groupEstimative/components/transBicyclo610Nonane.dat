@@ -1,0 +1,70 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: trans-( + )-Bicyclo[6,1,0]nonane  (C9H16)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        transBicyclo610Nonane;
+formula     C9H16;
+reviewStatus interim;
+InChIKey    FYECUAIUGWFPJF-RKDXNWHRSA-N;
+MW          124.227;      // g/mol [origin=calculated method=formula-sum]
+Tc          655.48;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          32.765;      // bar [origin=predictive method=joback]
+omega       0.2836;      // -   [origin=derived method=lee-kesler]
+Tb          436.67;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      38866.6;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (3.8688676  1401.725  -73.8249);
+    Trange        (250.0  456.7);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1201.9148 -1.2279216 0.00048080297);
+    Trange        (250.0  436.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.7499997  0.00199988  0);
+    Trange        (250.0  436.7);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.710135;
+        B     1568.639;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  250.0;
+        Tmax  436.7;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.6107542;
+        D     -0.00184034;
+        E     0;
+        Tmin  250.0;
+        Tmax  436.7;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.06559584;
+    B     0;
+    Tc    671.80;
+    n     1.3666;
+    Tmin  250.0;
+    Tmax  436.7;
+}

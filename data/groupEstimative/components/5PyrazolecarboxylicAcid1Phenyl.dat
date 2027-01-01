@@ -1,0 +1,49 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 5-Pyrazolecarboxylic acid, 1-phenyl-  (C10H8N2O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        5PyrazolecarboxylicAcid1Phenyl;
+formula     C10H8N2O2;
+reviewStatus interim;
+InChIKey    FLYDUXCFCARXHI-UHFFFAOYSA-N;
+MW          188.186;      // g/mol [origin=calculated method=formula-sum]
+Tc          918.29;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          43.626;      // bar [origin=predictive method=joback]
+omega       0.9322;      // -   [origin=derived method=lee-kesler]
+Tb          671.77;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      57619.2;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.7713919  2126.2129  -107.138);
+    Trange        (200.0  691.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.1469878  0.00162699  0);
+    Trange        (200.0  671.8);
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.8528562;
+        D     -0.00021824;
+        E     0;
+        Tmin  200.0;
+        Tmax  671.8;
+    }
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -79647.5;      // J/mol ideal gas [network, indicative only]
+    s_298     503.860;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 102373.0; }
+}

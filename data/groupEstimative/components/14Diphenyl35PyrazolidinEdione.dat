@@ -1,0 +1,38 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,4-Diphenyl-3,5-pyrazolidin-edione  (C15H12N2O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        14Diphenyl35PyrazolidinEdione;
+formula     C15H12N2O2;
+reviewStatus interim;
+InChIKey    ZZMSHBOVYPIYOB-UHFFFAOYSA-N;
+MW          252.273;      // g/mol [origin=calculated method=formula-sum]
+Tc          990.35;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          32.728;      // bar [origin=predictive method=joback]
+omega       0.8924;      // -   [origin=derived method=lee-kesler]
+Tb          735.11;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      69109.9;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.9494726  2328.2833  -144.739);
+    Trange        (510.0  755.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.6046692  0.00132802  0);
+    Trange        (510.0  735.1);
+}
+surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
+{
+    A     0.060581437;
+    B     0;
+    Tc    1130.94;
+    n     1.50286;
+    Tmin  510.0;
+    Tmax  735.1;
+}

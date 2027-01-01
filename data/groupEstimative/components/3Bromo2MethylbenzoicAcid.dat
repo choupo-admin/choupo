@@ -1,0 +1,76 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3-bromo-2-methylbenzoic acid  (C8H7BrO2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        3Bromo2MethylbenzoicAcid;
+formula     C8H7BrO2;
+reviewStatus interim;
+InChIKey    BJGKVCKGUBYULR-UHFFFAOYSA-N;
+MW          215.046;      // g/mol [origin=calculated method=formula-sum]
+Tc          799.70;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          42.887;      // bar [origin=predictive method=joback]
+omega       0.8218;      // -   [origin=derived method=lee-kesler]
+Tb          577.09;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      62505.3;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.6700775  2219.2189  -101.305);
+    Trange        (430.0  597.1);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1935.6988 -1.378703 0.00037484821);
+    Trange        (430.0  577.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.0123635  0.00172496  0);
+    Trange        (430.0  577.1);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.684434;
+        B     2612.8501;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  430.0;
+        Tmax  577.1;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.9699202;
+        D     -0.00041234;
+        E     0;
+        Tmin  430.0;
+        Tmax  577.1;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.054779478;
+    B     0;
+    Tc    887.83;
+    n     0.800486;
+    Tmin  430.0;
+    Tmax  577.1;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-14.709511 0.76383881 -0.00058604022 1.8073379e-07);
+    Trange        (298.15  1000);
+}

@@ -1,0 +1,64 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: N -sec-butylimidazole  (C7H12N2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        nSecButylimidazole;
+formula     C7H12N2;
+reviewStatus interim;
+InChIKey    GYKNBGLKLKMMJO-UHFFFAOYSA-N;
+MW          124.187;      // g/mol [origin=calculated method=formula-sum]
+Tc          758.97;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          37.963;      // bar [origin=predictive method=joback]
+omega       0.4305;      // -   [origin=derived method=lee-kesler]
+Tb          516.59;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      51387.0;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.5393145  2043.4705  -65.8469);
+    Trange        (200.0  536.6);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1315.5012 -1.2742118 0.00047347764);
+    Trange        (200.0  516.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.0337002  0.00165715  0);
+    Trange        (200.0  516.6);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.68755;
+        B     2514.6272;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  516.6;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.06013078;
+    B     0;
+    Tc    794.75;
+    n     1.10754;
+    Tmin  200.0;
+    Tmax  516.6;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   45898.0;      // J/mol ideal gas [network, indicative only]
+    s_298     448.728;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 64443.3; }
+}

@@ -1,0 +1,48 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Pteridine-4(1H)-thione-  (C6H4N4S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        pteridine41HThione;
+formula     C6H4N4S;
+reviewStatus interim;
+InChIKey    GTLUQRDIJWHQGF-UHFFFAOYSA-N;
+MW          164.186;      // g/mol [origin=calculated method=formula-sum]
+Tc          1008.88;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          73.680;      // bar [origin=predictive method=joback]
+omega       0.6346;      // -   [origin=derived method=lee-kesler]
+Tb          679.98;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      50112.3;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.4036183  2039.4961  -79.7607);
+    Trange        (200.0  700.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.1833951  0.00142048  0);
+    Trange        (200.0  680.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -14.760869;
+        B     3338.5942;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  680.0;
+    }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-7.9729804 0.55344177 -0.00038611998 9.2057118e-08);
+    Trange        (298.15  1000);
+}

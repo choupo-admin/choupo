@@ -1,0 +1,51 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyrimidine, 2-mercapto-4-methylamino-  (C5H7N3S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        pyrimidine2Mercapto4Methylamino;
+formula     C5H7N3S;
+reviewStatus interim;
+InChIKey    VCBOLOBGWIGLSV-UHFFFAOYSA-N;
+MW          141.192;      // g/mol [origin=calculated method=formula-sum]
+Tc          966.14;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          48.158;      // bar [origin=predictive method=joback]
+omega       0.4997;      // -   [origin=derived method=lee-kesler]
+Tb          654.52;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      60583.1;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.0638402  2229.4196  -105.146);
+    Trange        (200.0  674.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.0813388  0.00156033  0);
+    Trange        (200.0  654.5);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -14.915059;
+        B     3420.8076;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  654.5;
+    }
+}
+surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
+{
+    A     0.087422131;
+    B     0;
+    Tc    1006.95;
+    n     1.66269;
+    Tmin  200.0;
+    Tmax  654.5;
+}

@@ -1,0 +1,17 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: N -tert-butyl-S-methyl-N -tosylisothiourea  (C13H20N2O2S2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        nTertButylSMethylNTosylisothiourea;
+formula     C13H20N2O2S2;
+reviewStatus interim;
+InChIKey    BNYISGUZVQDMNE-UHFFFAOYSA-N;
+MW          300.435;      // g/mol [origin=calculated method=formula-sum]
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1622.1572 -1.4637543 0.00048501616);
+    Trange        (400.0  550.0);
+}

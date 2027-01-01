@@ -1,0 +1,11 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,2'-Bi-p-benzoquinone, 5,5'-dihydroxy-3,3-dimethyl-  (C14H12O6)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        22BiPBenzoquinone55Dihydroxy33Dimethyl;
+formula     C14H12O6;
+reviewStatus interim;
+InChIKey    AAQNOOXHZISOGT-UHFFFAOYSA-N;
+MW          276.244;      // g/mol [origin=calculated method=formula-sum]

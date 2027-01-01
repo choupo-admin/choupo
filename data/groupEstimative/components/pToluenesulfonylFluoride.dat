@@ -1,0 +1,67 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: p-Toluenesulfonyl fluoride  (C7H7FO2S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        pToluenesulfonylFluoride;
+formula     C7H7FO2S;
+reviewStatus interim;
+InChIKey    IZZYABADQVQHLC-UHFFFAOYSA-N;
+MW          174.189;      // g/mol [origin=calculated method=formula-sum]
+Tb          489.77;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      47941.2;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.5057496  1939.8183  -58.705);
+    Trange        (320.0  509.8);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1795.0743 -1.7152223 0.00061551024);
+    Trange        (320.0  489.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.9327902  0.00166367  0);
+    Trange        (320.0  489.8);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.743691;
+        B     1781.5059;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  320.0;
+        Tmax  489.8;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.7773464;
+        D     -0.00084158;
+        E     0;
+        Tmin  320.0;
+        Tmax  489.8;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.066736213;
+    B     0;
+    Tc    753.50;
+    n     1.08688;
+    Tmin  320.0;
+    Tmax  489.8;
+}

@@ -1,40 +1,91 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: undecylamine  (C11H25N, CAS 7307-55-3)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: undecane, 1-amino-  (C11H25N)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        undecylamine;
 formula     C11H25N;
+reviewStatus interim;
 CAS         7307-55-3;
 InChIKey    QFKMMXYLAPZKIB-UHFFFAOYSA-N;
 MW          171.328;      // g/mol [origin=calculated method=formula-sum]
-Tc          696.81;      // K   [origin=predictive method=joback]
+Tc          686.61;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          20.346;      // bar [origin=predictive method=joback]
-omega       0.7176;      // -   [origin=predictive method=lee-kesler]
-Tb          523.81;      // K   [origin=predictive method=joback]
-HvapTb      50721.0;      // J/mol [origin=predictive method=joback]
+omega       0.7176;      // -   [origin=derived method=lee-kesler]
+Tb          516.15;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      50640.5;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.2009079  1772.5627  -93.6242);
+    Trange        (290.0  536.1);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1082.7083 -1.064285 0.00039069235);
+    Trange        (290.0  516.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.4897972  0.00161497  0);
+    Trange        (290.0  516.1);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -12.387594;
+        B     1939.3649;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  290.0;
+        Tmax  516.1;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.4797642;
+        D     -0.00138094;
+        E     0;
+        Tmin  290.0;
+        Tmax  516.1;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.049226754;
+    B     0;
+    Tc    794.07;
+    n     1.23782;
+    Tmin  290.0;
+    Tmax  516.1;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-0.62 1.11072 -0.000618 1.307e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, expected within the project tolerance at 298.15 K; group-contribution shape
+    coefficients  (-44.798638 1.3008074 -0.00077858775 1.8251265e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -236033.0;      // J/mol ideal gas [network, expected within the project tolerance]
+    s_298     632.955;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 70444.0; }
 }
 groups
 {
     unifac ( { group CH3; count 1; } { group CH2; count 9; } { group CH2NH2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 9; } { group CH2NH2; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2; count 10; } { group NH2; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "undecan-1-amine" "1-undecanamine" "n-undecylamine" "1-aminoundecane" "hendecylamine" "1-undecylamine" "monoundecylamine" "undecyl-amine" "n-undecylamin" "1-amino-undecane" );
-standardThermochemistry
-{
-    dHf_298   -236580.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     636.08;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=108190.0
-}

@@ -1,0 +1,72 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,4,6-trimethyl-1,3,5-trioxane  (C6H12O3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        246Trimethyl135Trioxane;
+formula     C6H12O3;
+reviewStatus interim;
+InChIKey    SQYNKIJPMDEDEG-UHFFFAOYSA-N;
+MW          132.159;      // g/mol [origin=calculated method=formula-sum]
+Tc          580.53;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          35.347;      // bar [origin=predictive method=joback]
+omega       0.3771;      // -   [origin=derived method=lee-kesler]
+Tb          392.89;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      36819.3;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.1797977  1398.4192  -57.8652);
+    Trange        (290.0  412.9);
+}
+liquidDensity
+{
+    model         polynomial;   // measured-fit
+    // sources: doi:10.1016/j.jct.2006.03.014 doi:10.1021/je049556i doi:10.1021/je0496903 doi:10.1021/je050183a
+    coefficients  (1391.8369 -1.5471411 0.00064870212);
+    Trange        (290.0  392.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.1235279  0.00127923  0);
+    Trange        (290.0  392.9);
+}
+liquidViscosity
+{
+    chemsepEq101   // measured-fit
+    // sources: doi:10.1016/j.jct.2006.03.014 doi:10.1021/je0496903 doi:10.1021/je050183a
+    {
+        A     -12.9771;
+        B     1840.0336;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  290.0;
+        Tmax  392.9;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.4494236;
+        D     -0.00190357;
+        E     0;
+        Tmin  290.0;
+        Tmax  392.9;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.062611903;
+    B     0;
+    Tc    604.45;
+    n     1.31476;
+    Tmin  290.0;
+    Tmax  392.9;
+}

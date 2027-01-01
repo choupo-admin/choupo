@@ -1,0 +1,26 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: benzene, (C-amidino-C-hydroxy)methyl-  (C8H10N2O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        benzeneCAmidinoCHydroxyMethyl;
+formula     C8H10N2O;
+reviewStatus interim;
+InChIKey    AFXGCWGNLJLYEZ-UHFFFAOYSA-N;
+MW          150.181;      // g/mol [origin=calculated method=formula-sum]
+Tb          646.86;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      73894.6;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.6468384  2335.0738  -143.731);
+    Trange        (200.0  666.9);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-25.921195 0.80195099 -0.00054395754 1.4276395e-07);
+    Trange        (298.15  1000);
+}

@@ -1,0 +1,70 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: N -ethylphthalimide  (C10H9NO2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        nEthylphthalimide;
+formula     C10H9NO2;
+reviewStatus interim;
+InChIKey    JZDSOQSUCWVBMV-UHFFFAOYSA-N;
+MW          175.187;      // g/mol [origin=calculated method=formula-sum]
+Tc          804.80;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          36.465;      // bar [origin=predictive method=joback]
+omega       0.7081;      // -   [origin=derived method=lee-kesler]
+Tb          577.81;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      59135.3;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.5346497  2217.0322  -88.2883);
+    Trange        (360.0  597.8);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1432.8365 -0.98475077 0.00026388122);
+    Trange        (360.0  577.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.1540755  0.00145291  0);
+    Trange        (360.0  577.8);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -11.438442;
+        B     1836.7079;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  360.0;
+        Tmax  577.8;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.7505664;
+        D     -0.00047078;
+        E     0;
+        Tmin  360.0;
+        Tmax  577.8;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.060838355;
+    B     0;
+    Tc    888.95;
+    n     1.01558;
+    Tmin  360.0;
+    Tmax  577.8;
+}

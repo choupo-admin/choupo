@@ -1,25 +1,78 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: alpha-pinene  (C10H16, CAS 80-56-8)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 2-pinene  (C10H16)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
-name        alphaPinene;
+name        alphaPinene_80568;
 formula     C10H16;
+reviewStatus interim;
 CAS         80-56-8;
 InChIKey    GRWFGVWFFZKLTI-UHFFFAOYSA-N;
 MW          136.238;      // g/mol [origin=calculated method=formula-sum]
-Tc          655.13;      // K   [origin=predictive method=joback]
+Tc          630.71;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          28.905;      // bar [origin=predictive method=joback]
-omega       0.3239;      // -   [origin=predictive method=lee-kesler]
-Tb          445.86;      // K   [origin=predictive method=joback]
-HvapTb      37346.0;      // J/mol [origin=predictive method=joback]
+omega       0.3239;      // -   [origin=derived method=lee-kesler]
+Tb          429.24;      // K   [origin=measured doi=10.1016/j.jct.2004.08.012]
+HvapTb      38117.3;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network anchored to measurements
+    // sources: doi:10.1016/j.jct.2004.08.012 doi:10.1016/j.jct.2013.01.009
+    coefficients  (4.0136792  1486.5364  -58.3442);
+    Trange        (210.0  449.2);
+}
+liquidDensity
+{
+    model         polynomial;   // measured-fit
+    // sources: doi:10.1021/acs.jced.8b00086
+    coefficients  (1145.3727 -1.0982887 0.00041438315);
+    Trange        (210.0  429.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // measured-fit
+    // sources: doi:10.1016/j.jct.2012.09.012 doi:10.1016/j.jct.2013.01.009
+    coefficients  (0  0  4.8183767  0.00294379  -1.916e-06);
+    Trange        (210.0  429.2);
+}
+liquidViscosity
+{
+    chemsepEq101   // measured-fit
+    // sources: doi:10.1021/acs.jced.8b00086
+    {
+        A     -11.305079;
+        B     1385.826;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  210.0;
+        Tmax  429.2;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.6611504;
+        D     -0.00166673;
+        E     0;
+        Tmin  210.0;
+        Tmax  429.2;
+    }
+}
+surfaceTension   // measured-fit
+{
+    // sources: doi:10.1021/acs.jced.8b00086
+    A     0.057333977;
+    B     0;
+    Tc    660.37;
+    n     1.2897;
+    Tmin  210.0;
+    Tmax  429.2;
 }
 idealGasHeatCapacity
 {
@@ -27,14 +80,16 @@ idealGasHeatCapacity
     coefficients  (-133.78 1.39596 -0.00131164 5.256e-07);
     Trange        (200 1000);
 }
-groups
-{
-    unifac ( { group CH3; count 3; } { group CH2; count 2; } { group CH; count 2; } { group C; count 1; } { group CH=C; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
-    joback ( { group CH3; count 3; } { group CH2_ring; count 2; } { group CH_ring; count 2; } { group C_ring; count 1; } { group dCH_ring; count 1; } { group dC_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
-}
-aliases     ( "4,6,6-trimethylbicyclo[3.1.1]hept-3-ene" "2-pinene" ".alpha.-pinene" "pinene isomer" "acintene a" "pinene, alpha" "bicyclo[3.1.1]hept-2-ene, 2,6,6-trimethyl-" "1r-.alpha.-pinene" "1s-.alpha.-pinene" "(r)-.alpha.-pinene" "alpha-pinene (natural)" "pin-2(3)-ene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -69080.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     368.55;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=149850.0
 }
+groups
+{
+    unifac ( { group CH3; count 3; } { group CH2; count 2; } { group CH; count 2; } { group C; count 1; } { group CH=C; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 3; } { group CH=C; count 1; } { group c-CH2; count 2; } { group c-CH; count 2; } { group c-C; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 3; } { group CH2_ring; count 2; } { group CH_ring; count 2; } { group C_ring; count 1; } { group dCH_ring; count 1; } { group dC_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "4,6,6-trimethylbicyclo[3.1.1]hept-3-ene" "2-pinene" ".alpha.-pinene" "pinene isomer" "acintene a" "pinene, alpha" "bicyclo[3.1.1]hept-2-ene, 2,6,6-trimethyl-" "1r-.alpha.-pinene" "1s-.alpha.-pinene" "(r)-.alpha.-pinene" "alpha-pinene (natural)" "pin-2(3)-ene" );

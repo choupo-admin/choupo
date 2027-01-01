@@ -1,0 +1,57 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1-benzylpyrazole  (C10H10N2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        1Benzylpyrazole;
+formula     C10H10N2;
+reviewStatus interim;
+InChIKey    AKQAJYLKBCWJBV-UHFFFAOYSA-N;
+MW          158.204;      // g/mol [origin=calculated method=formula-sum]
+Tc          853.29;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          39.655;      // bar [origin=predictive method=joback]
+omega       0.5032;      // -   [origin=derived method=lee-kesler]
+Tb          587.43;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      58934.4;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.4384083  2202.5253  -90.543);
+    Trange        (310.0  607.4);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1449.5512 -1.3423545 0.00045923181);
+    Trange        (310.0  587.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.1740959  0.00140406  0);
+    Trange        (310.0  587.4);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.038273;
+        B     2397.0496;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  310.0;
+        Tmax  587.4;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.06340742;
+    B     0;
+    Tc    903.73;
+    n     1.15064;
+    Tmin  310.0;
+    Tmax  587.4;
+}

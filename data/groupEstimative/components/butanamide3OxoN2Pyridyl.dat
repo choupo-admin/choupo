@@ -1,0 +1,76 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: butanamide, 3-oxo-N-(2-pyridyl)-  (C9H10N2O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        butanamide3OxoN2Pyridyl;
+formula     C9H10N2O2;
+reviewStatus interim;
+InChIKey    JSYFBSLKZLDZOC-UHFFFAOYSA-N;
+MW          178.191;      // g/mol [origin=calculated method=formula-sum]
+Tc          897.69;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          38.531;      // bar [origin=predictive method=joback]
+omega       0.8891;      // -   [origin=derived method=lee-kesler]
+Tb          658.57;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      72543.2;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.5624142  2376.6371  -137.004);
+    Trange        (200.0  678.6);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1627.627 -1.6245117 0.00059320921);
+    Trange        (200.0  658.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.2933141  0.00160838  0);
+    Trange        (200.0  658.6);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -14.935446;
+        B     3699.1621;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  658.6;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.5646072;
+        D     -0.00057554;
+        E     0;
+        Tmin  200.0;
+        Tmax  658.6;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.079751258;
+    B     0;
+    Tc    1013.19;
+    n     1.58986;
+    Tmin  200.0;
+    Tmax  658.6;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-18.509024 0.80767877 -0.00054534256 1.3990438e-07);
+    Trange        (298.15  1000);
+}

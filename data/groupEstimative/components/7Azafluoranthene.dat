@@ -14,7 +14,7 @@ MW          203.244;      // g/mol [origin=calculated method=formula-sum]
 Tc          950.44;      // K   [origin=predictive method=joback]
 Pc          34.319;      // bar [origin=predictive method=joback]
 omega       0.6788;      // -   [origin=predictive method=lee-kesler]
-Tb          682.38;      // K   [origin=predictive method=joback]
+Tb          682.38;      // K   [origin=predictive method=joback]  indicative only: Joback runs 40-60 K high here
 HvapTb      63078.0;      // J/mol [origin=predictive method=joback]
 
 vaporPressure
@@ -30,11 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group ACH; count 6; } { group AC; count 4; } { group C5H3N; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 8; } { group AC; count 5; } { group AC2HN; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group dCH_ring; count 9; } { group dC_ring; count 6; } { group Nd_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "acenaphtho(1,2-b)pyridine" "acenaphtho[1,2-b]pyridine" "acenaphtho[1,2-b]pyridine(6ci,7ci,8ci,9ci)" );
-standardThermochemistry
-{
-    dHf_298   421200.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     305.06;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=559810.0
-}

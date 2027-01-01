@@ -1,0 +1,38 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: budesonide  (C25H34O6)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        budesonide;
+formula     C25H34O6;
+reviewStatus interim;
+InChIKey    VOVIALXJUBGFJZ-KWVAZRHASA-N;
+MW          430.541;      // g/mol [origin=calculated method=formula-sum]
+Tc          711.50;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          15.760;      // bar [origin=predictive method=joback]
+omega       1.3783;      // -   [origin=derived method=lee-kesler]
+Tb          580.99;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      19801.1;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (1.7280103  968.07993  -18.9014);
+    Trange        (480.0  601.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  7.1388321  -0.00099174  0);
+    Trange        (480.0  581.0);
+}
+surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
+{
+    A     0.067626474;
+    B     0;
+    Tc    893.83;
+    n     1.73169;
+    Tmin  480.0;
+    Tmax  581.0;
+}

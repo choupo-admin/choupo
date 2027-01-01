@@ -1,0 +1,76 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Carbobenzoxyhydrazine  (C8H10N2O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        carbobenzoxyhydrazine;
+formula     C8H10N2O2;
+reviewStatus interim;
+InChIKey    RXUBZLMIGSAPEJ-UHFFFAOYSA-N;
+MW          166.180;      // g/mol [origin=calculated method=formula-sum]
+Tc          769.34;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          40.058;      // bar [origin=predictive method=joback]
+omega       0.8007;      // -   [origin=derived method=lee-kesler]
+Tb          556.17;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      51043.6;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (3.9477659  1802.9108  -98.8206);
+    Trange        (350.0  576.2);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1592.2079 -1.5469377 0.00054831209);
+    Trange        (350.0  556.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.2218503  0.0017003  0);
+    Trange        (350.0  556.2);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -15.584581;
+        B     3823.1929;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  350.0;
+        Tmax  556.2;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.5818082;
+        D     -0.00053299;
+        E     0;
+        Tmin  350.0;
+        Tmax  556.2;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.067064728;
+    B     0;
+    Tc    855.65;
+    n     1.09326;
+    Tmin  350.0;
+    Tmax  556.2;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-13.019783 0.78905153 -0.00051230128 1.2372985e-07);
+    Trange        (298.15  1000);
+}

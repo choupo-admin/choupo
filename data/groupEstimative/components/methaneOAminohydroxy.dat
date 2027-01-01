@@ -1,0 +1,48 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: methane, O-aminohydroxy-  (CH5NO)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        methaneOAminohydroxy;
+formula     CH5NO;
+reviewStatus interim;
+InChIKey    GMPKIPWJBDOURN-UHFFFAOYSA-N;
+MW          47.057;      // g/mol [origin=calculated method=formula-sum]
+Tc          502.69;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          61.611;      // bar [origin=predictive method=joback]
+omega       0.3072;      // -   [origin=derived method=lee-kesler]
+Tb          318.82;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      31745.9;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.4531635  1212.459  -46.1978);
+    Trange        (200.0  338.8);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1362.7226 -2.0206901 0.0011265813);
+    Trange        (200.0  318.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.3915428  0.00140108  0);
+    Trange        (200.0  318.8);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (9.1866465 0.20441281 -8.9603968e-05 6.2209666e-09);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -72096.0;      // J/mol ideal gas [network, indicative only]
+    s_298     272.469;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 26997.0; }
+}

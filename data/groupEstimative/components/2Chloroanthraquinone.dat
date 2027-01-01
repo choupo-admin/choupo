@@ -1,0 +1,45 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-chloroanthraquinone  (C14H7ClO2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        2Chloroanthraquinone;
+formula     C14H7ClO2;
+reviewStatus interim;
+InChIKey    FPKCTSIVDAWGFA-UHFFFAOYSA-N;
+MW          242.658;      // g/mol [origin=calculated method=formula-sum]
+Tc          918.50;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          31.776;      // bar [origin=predictive method=joback]
+omega       0.7992;      // -   [origin=derived method=lee-kesler]
+Tb          674.95;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      64364.7;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.1533087  2330.956  -112.945);
+    Trange        (490.0  694.9);
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -2.0772346;
+        D     0.00016358;
+        E     0;
+        Tmin  490.0;
+        Tmax  674.9;
+    }
+}
+surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
+{
+    A     0.059229116;
+    B     0;
+    Tc    1038.38;
+    n     1.24213;
+    Tmin  490.0;
+    Tmax  674.9;
+}

@@ -1,45 +1,86 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: n,n-dibutylformamide  (C9H19NO, CAS 761-65-9)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
-  WARNING: Joback fragmentation INCOMPLETE -- group atoms do not close the
-  formula C9H19NO (delta C+1H+1O+1; Joback lacks these groups).  The `joback`
-  block AND every property estimate below are therefore UNRELIABLE for this
-  compound.  Identity and UNIFAC groups are still valid.
+  Component: N,N-dibutylformamide  (C9H19NO)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        nNDibutylformamide;
 formula     C9H19NO;
+reviewStatus interim;
 CAS         761-65-9;
 InChIKey    NZMAJUHVSZBJHL-UHFFFAOYSA-N;
-jobackIncomplete   true;   // group atoms do not close the formula
 MW          157.257;      // g/mol [origin=calculated method=formula-sum]
-Tc          554.04;      // K   [origin=predictive method=joback]
-Pc          24.029;      // bar [origin=predictive method=joback]
-omega       0.4598;      // -   [origin=predictive method=lee-kesler]
-Tb          394.38;      // K   [origin=predictive method=joback]
-HvapTb      35298.0;      // J/mol [origin=predictive method=joback]
+// no Joback value: the groups below do not cover the whole molecule
+Tc          701.97;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          24.752;      // bar [origin=predictive method=joback]
+omega       0.6671;      // -   [origin=derived method=lee-kesler]
+Tb          515.91;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      50202.2;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.1365928  1732.0574  -96.6162);
+    Trange        (220.0  535.9);
+}
+liquidDensity
+{
+    model         polynomial;   // measured-fit
+    // sources: doi:10.1021/je400803f
+    coefficients  (1149.6825 -1.0266716 0.00035574966);
+    Trange        (220.0  515.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.3213165  0.00151023  0);
+    Trange        (220.0  515.9);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.548863;
+        B     2015.599;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  220.0;
+        Tmax  515.9;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.4290056;
+        D     -0.00152922;
+        E     0;
+        Tmin  220.0;
+        Tmax  515.9;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.057110813;
+    B     0;
+    Tc    793.71;
+    n     1.39964;
+    Tmin  220.0;
+    Tmax  515.9;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-35.484 0.99084 -0.0007314 2.3e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-25.962623 1.006592 -0.00060036853 1.3722743e-07);
+    Trange        (298.15  1000);
 }
 groups
 {
     unifac ( { group CH3; count 2; } { group CH2; count 4; } { group CONCH3CH2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 4; } { group HCON_CH2_2; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group CH2; count 6; } { group N; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "n,n-dibutylmethanamide" "formamide, n,n-dibutyl-" "dibutylformamide" "n,n-di-n-butylformamide" "formamide, n,n-di-n-butyl-" "formamide, dibutyl-" "n-formyldibutylamine" "formamide,n-dibutyl-" "n,n-di-butylformamide" "formamide,n-di-n-butyl-" "dibutylamid kyseliny mravenci" "u184" );
-standardThermochemistry
-{
-    dHf_298   -85110.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     603.51;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=179640.0
-}

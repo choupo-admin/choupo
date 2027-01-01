@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: morpholine, N-(2-benzylcarbonyl-2-phenyl)ethyl-  (C20H23NO2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        morpholineN2Benzylcarbonyl2PhenylEthyl;
+formula     C20H23NO2;
+reviewStatus interim;
+InChIKey    ZVCWZEDGNKJDSI-UHFFFAOYSA-N;
+MW          309.409;      // g/mol [origin=calculated method=formula-sum]
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.9956555  0.00094016  0);
+    Trange        (200.0  550.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -16.692209;
+        B     4294.8652;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  550.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.9402734;
+        D     3.632e-05;
+        E     0;
+        Tmin  200.0;
+        Tmax  550.0;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.076616926;
+    B     0;
+    Tc    1153.85;
+    n     2.23076;
+    Tmin  200.0;
+    Tmax  550.0;
+}

@@ -14,7 +14,7 @@ MW          234.383;      // g/mol [origin=calculated method=formula-sum]
 Tc          883.65;      // K   [origin=predictive method=joback]
 Pc          19.441;      // bar [origin=predictive method=joback]
 omega       0.5933;      // -   [origin=predictive method=lee-kesler]
-Tb          655.04;      // K   [origin=predictive method=joback]
+Tb          655.04;      // K   [origin=predictive method=joback]  indicative only: Joback runs 40-60 K high here
 HvapTb      57475.0;      // J/mol [origin=predictive method=joback]
 
 vaporPressure
@@ -30,11 +30,13 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 4; } { group CH2; count 5; } { group CH; count 1; } { group C; count 2; } { group CH3CO; count 1; } { group C=C; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 4; } { group CH3CO; count 1; } { group C=C; count 1; } { group c-CH2; count 5; } { group c-CH; count 1; } { group c-C; count 2; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 5; } { group CH2_ring; count 5; } { group CH_ring; count 1; } { group C_ring; count 2; } { group dC_ring; count 2; } { group CdO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "ethanone, 1-((2r,3s)-1,2,3,4,5,6,7,8-octahydro-2,3,8,8-tetramethyl-2-naphthalenyl)-, rel-" "ethanone, 1-[(2r,3s)-1,2,3,4,5,6,7,8-octahydro-2,3,8,8-tetramethyl-2-naphthalenyl]-, rel-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -320210.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     752.08;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=20030.0
 }

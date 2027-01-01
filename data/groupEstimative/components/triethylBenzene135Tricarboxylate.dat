@@ -11,16 +11,8 @@ formula     C15H18O6;
 CAS         4105-92-4;
 InChIKey    KXGOWZRHSOJOLF-UHFFFAOYSA-N;
 MW          294.303;      // g/mol [origin=calculated method=formula-sum]
-Tc          957.80;      // K   [origin=predictive method=joback]
-Pc          18.232;      // bar [origin=predictive method=joback]
-omega       1.0551;      // -   [origin=predictive method=lee-kesler]
-Tb          754.10;      // K   [origin=predictive method=joback]
-HvapTb      74805.0;      // J/mol [origin=predictive method=joback]
+// Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
 
-vaporPressure
-{
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
-}
 idealGasHeatCapacity
 {
     model         polynomial;   // J/(mol K), T in K [est: joback_gc]
@@ -30,11 +22,13 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 3; } { group CH2; count 3; } { group ACH; count 3; } { group AC; count 3; } { group COO; count 3; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 3; } { group CH2; count 3; } { group ACH; count 3; } { group AC; count 3; } { group COO; count 3; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 3; } { group CH2; count 3; } { group dCH_ring; count 3; } { group dC_ring; count 3; } { group COO; count 3; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "triethyl trimesate" "triethyl 1,3,5-benzenetricarboxylate" "1,3,5-benzenetricarboxylic acid, triethyl ester" "ethyl 3,5-bis(ethoxycarbonyl)benzoate" "trimesic acid triethyl ester" "triethyl 1,5-benzenetricarboxylate" "1,5-benzenetricarboxylic acid, triethyl ester" "benzene-1,3,5-tricarboxylic acid triethyl ester" "1,3,5-benzenetricarboxylicacid, 1,3,5-triethyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1091180.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     775.38;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-762540.0
 }

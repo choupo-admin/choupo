@@ -1,25 +1,73 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: cyclopropylamine  (C3H7N, CAS 765-30-0)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: cyclopropylamine  (C3H7N)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        cyclopropylamine;
 formula     C3H7N;
+reviewStatus interim;
 CAS         765-30-0;
 InChIKey    HTJDQJBWANPRPF-UHFFFAOYSA-N;
 MW          57.096;      // g/mol [origin=calculated method=formula-sum]
-Tc          546.98;      // K   [origin=predictive method=joback]
+Tc          512.52;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          57.479;      // bar [origin=predictive method=joback]
-omega       0.2925;      // -   [origin=predictive method=lee-kesler]
-Tb          347.51;      // K   [origin=predictive method=joback]
-HvapTb      32826.0;      // J/mol [origin=predictive method=joback]
+omega       0.2925;      // -   [origin=derived method=lee-kesler]
+Tb          325.62;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      31669.1;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.2633086  1161.8742  -52.7232);
+    Trange        (240.0  345.6);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1236.693 -1.6026112 0.00078919304);
+    Trange        (240.0  325.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.3589196  0.00188906  0);
+    Trange        (240.0  325.6);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -11.576816;
+        B     1222.9905;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  240.0;
+        Tmax  325.6;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.3184016;
+        D     -0.00155492;
+        E     0;
+        Tmin  240.0;
+        Tmax  325.6;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.071484848;
+    B     0;
+    Tc    512.52;
+    n     1.10905;
+    Tmin  240.0;
+    Tmax  325.6;
 }
 idealGasHeatCapacity
 {
@@ -30,11 +78,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH2; count 2; } { group CHNH2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CHNH2; count 1; } { group c-CH2; count 2; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2_ring; count 2; } { group CH_ring; count 1; } { group NH2; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "cyclopropanamine" "aminocyclopropane" "cyclopropanamin" "cyclopropyl amine" "aminotrimethylene" "agn-pc-0d4tkw" "htjdqjbwanprpf-uhfffaoysa-" "cyclopropanamine;aminocyclopropane;" );
-standardThermochemistry
-{
-    dHf_298   1340.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     234.19;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=101580.0
-}

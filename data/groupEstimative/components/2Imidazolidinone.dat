@@ -1,0 +1,70 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-imidazolidinone  (C3H6N2O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        2Imidazolidinone;
+formula     C3H6N2O;
+reviewStatus interim;
+InChIKey    YAMHXTCMCPHKLN-UHFFFAOYSA-N;
+MW          86.094;      // g/mol [origin=calculated method=formula-sum]
+Tc          911.14;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          68.528;      // bar [origin=predictive method=joback]
+omega       0.4382;      // -   [origin=derived method=lee-kesler]
+Tb          592.48;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      60743.5;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.3337672  2072.4401  -113.641);
+    Trange        (410.0  612.5);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1700.0195 -1.7496123 0.00063259078);
+    Trange        (410.0  592.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.5491358  0.00187158  0);
+    Trange        (410.0  592.5);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.337821;
+        B     2810.3704;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  410.0;
+        Tmax  592.5;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.2538214;
+        D     -0.00088508;
+        E     0;
+        Tmin  410.0;
+        Tmax  592.5;
+    }
+}
+surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
+{
+    A     0.069094773;
+    B     0;
+    Tc    911.51;
+    n     0.774997;
+    Tmin  410.0;
+    Tmax  592.5;
+}

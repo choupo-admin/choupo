@@ -1,25 +1,76 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: propionamide  (C3H7NO, CAS 79-05-0)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: propanamide  (C3H7NO)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        propionamide;
 formula     C3H7NO;
+reviewStatus interim;
 CAS         79-05-0;
 InChIKey    QLNJFJADRCOGBJ-UHFFFAOYSA-N;
 MW          73.095;      // g/mol [origin=calculated method=formula-sum]
-Tc          591.77;      // K   [origin=predictive method=joback]
+Tc          740.45;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          52.056;      // bar [origin=predictive method=joback]
-omega       0.4545;      // -   [origin=predictive method=lee-kesler]
-Tb          394.64;      // K   [origin=predictive method=joback]
-HvapTb      39659.0;      // J/mol [origin=predictive method=joback]
+omega       0.4545;      // -   [origin=derived method=lee-kesler]
+Tb          493.79;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      54218.1;      // J/mol [origin=derived method=Clapeyron]
+Tm          352.60;      // K   [origin=measured doi=10.1021/je700662a]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network anchored to measurements
+    // sources: doi:10.1021/je034255e
+    coefficients  (5.0068902  2153.4494  -63.2017);
+    Trange        (352.6  513.8);
+}
+liquidDensity
+{
+    model         polynomial;   // measured-fit
+    // sources: doi:10.1021/je034255e
+    coefficients  (1343.0804 -1.2143422 0.00041340358);
+    Trange        (352.6  493.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.4297841  0.00205988  0);
+    Trange        (352.6  493.8);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.668806;
+        B     1910.1018;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  352.6;
+        Tmax  493.8;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.3002918;
+        D     -0.00107496;
+        E     0;
+        Tmin  352.6;
+        Tmax  493.8;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.053326518;
+    B     0;
+    Tc    759.68;
+    n     0.661466;
+    Tmin  352.6;
+    Tmax  493.8;
 }
 idealGasHeatCapacity
 {
@@ -27,14 +78,16 @@ idealGasHeatCapacity
     coefficients  (14.011 0.32272 -0.0001641 2.646e-08);
     Trange        (200 1000);
 }
-groups
-{
-    unifac ( { group CH3; count 1; } { group CH2; count 1; } { group CONH2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
-    joback ( { group CH3; count 1; } { group CH2; count 1; } { group CdO; count 1; } { group NH2; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
-}
-aliases     ( "propanamide" "propylamide" "propionic amide" "propanimidic acid" "propionimidic acid" "propionic acid amide" "propanimidic acid (van)" "propionimidic acid (van)" "propioamide" "amid kyseliny propionove" "s216" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -184040.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     351.15;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-88090.0
 }
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2; count 1; } { group CONH2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 1; } { group CONH2; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH2; count 1; } { group CdO; count 1; } { group NH2; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "propanamide" "propylamide" "propionic amide" "propanimidic acid" "propionimidic acid" "propionic acid amide" "propanimidic acid (van)" "propionimidic acid (van)" "propioamide" "amid kyseliny propionove" "s216" );

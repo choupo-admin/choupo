@@ -1,0 +1,77 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: benzylamine, 3-hydroxy-2-methoxy-  (C8H11NO2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        benzylamine3Hydroxy2Methoxy;
+formula     C8H11NO2;
+reviewStatus interim;
+InChIKey    MWMAXRIRXNYYMV-UHFFFAOYSA-N;
+MW          153.181;      // g/mol [origin=calculated method=formula-sum]
+Tc          756.88;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          45.592;      // bar [origin=predictive method=joback]
+omega       0.8005;      // -   [origin=derived method=lee-kesler]
+Tb          542.22;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      59262.9;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.7634864  2149.9131  -90.3432);
+    Trange        (200.0  562.2);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1502.387 -1.3654304 0.00047876896);
+    Trange        (200.0  542.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.2454017  0.00153221  0);
+    Trange        (200.0  542.2);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -14.983187;
+        B     3349.7539;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  542.2;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.6344962;
+        D     -0.00034019;
+        E     0;
+        Tmin  200.0;
+        Tmax  542.2;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.068424907;
+    B     0;
+    Tc    834.18;
+    n     0.995225;
+    Tmin  200.0;
+    Tmax  542.2;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -224743.0;      // J/mol ideal gas [network, indicative only]
+    s_298     479.828;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 78682.0; }
+}

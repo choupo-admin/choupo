@@ -1,0 +1,11 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Ethyl 2,3,4,5-tetrahydro-3,5-dioxo-1,2,4-triazine-6-carboxylate  (C6H7N3O4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        ethyl2345Tetrahydro35Dioxo124Triazine6Carboxylate;
+formula     C6H7N3O4;
+reviewStatus interim;
+InChIKey    GTKPSXAZILMVIN-UHFFFAOYSA-N;
+MW          185.139;      // g/mol [origin=calculated method=formula-sum]

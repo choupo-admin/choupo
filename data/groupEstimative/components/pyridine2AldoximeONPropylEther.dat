@@ -1,0 +1,64 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyridine-2-aldoxime, O-n-propyl ether-  (C9H12N2O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        pyridine2AldoximeONPropylEther;
+formula     C9H12N2O;
+reviewStatus interim;
+InChIKey    HNFSIKPTLWPOBD-UHFFFAOYSA-N;
+MW          164.208;      // g/mol [origin=calculated method=formula-sum]
+Tc          767.73;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          28.536;      // bar [origin=predictive method=joback]
+omega       0.5616;      // -   [origin=derived method=lee-kesler]
+Tb          548.57;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      54673.6;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.4710877  2101.1309  -78.032);
+    Trange        (200.0  568.6);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1369.4439 -1.2383324 0.0004316926);
+    Trange        (200.0  548.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.312589  0.00121683  0);
+    Trange        (200.0  548.6);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -12.640617;
+        B     2079.1067;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  548.6;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.064711566;
+    B     0;
+    Tc    843.96;
+    n     1.34123;
+    Tmin  200.0;
+    Tmax  548.6;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   107868.0;      // J/mol ideal gas [network, indicative only]
+    s_298     500.431;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 70097.0; }
+}

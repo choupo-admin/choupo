@@ -1,0 +1,11 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1-methylcytosine  (C5H7N3O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        1Methylcytosine;
+formula     C5H7N3O;
+reviewStatus interim;
+InChIKey    HWPZZUQOWRWFDB-UHFFFAOYSA-N;
+MW          125.131;      // g/mol [origin=calculated method=formula-sum]

@@ -1,25 +1,73 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: oxacyclododecan-2-one  (C11H20O2, CAS 1725-03-7)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: undecanolactone  (C11H20O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        oxacyclododecan2One;
 formula     C11H20O2;
+reviewStatus interim;
 CAS         1725-03-7;
 InChIKey    MVOSYKNQRRHGKX-UHFFFAOYSA-N;
 MW          184.279;      // g/mol [origin=calculated method=formula-sum]
-Tc          781.30;      // K   [origin=predictive method=joback]
+Tc          776.92;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          26.819;      // bar [origin=predictive method=joback]
-omega       0.4589;      // -   [origin=predictive method=lee-kesler]
-Tb          550.80;      // K   [origin=predictive method=joback]
-HvapTb      48913.0;      // J/mol [origin=predictive method=joback]
+omega       0.4589;      // -   [origin=derived method=lee-kesler]
+Tb          547.71;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      53617.9;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.333597  2006.2976  -84.1369);
+    Trange        (310.0  567.7);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1187.469 -0.69618049 0.00016642928);
+    Trange        (310.0  547.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.3006022  0.00172232  0);
+    Trange        (310.0  547.7);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.293894;
+        B     2427.0764;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  310.0;
+        Tmax  547.7;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.7162596;
+        D     -0.00078332;
+        E     0;
+        Tmin  310.0;
+        Tmax  547.7;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.052562837;
+    B     0;
+    Tc    842.63;
+    n     0.840321;
+    Tmin  310.0;
+    Tmax  547.7;
 }
 idealGasHeatCapacity
 {
@@ -27,14 +75,16 @@ idealGasHeatCapacity
     coefficients  (-73.73 1.1042 -0.0004308 -1.92e-08);
     Trange        (200 1000);
 }
-groups
-{
-    unifac ( { group CH2; count 9; } { group CH2COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
-    joback ( { group CH2_ring; count 10; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
-}
-aliases     ( "1-oxacyclododecan-2-one" "11-hydroxyundecanoic acid, lactone" "11-undecanolide" "11-undecanolactone" "undecanoic acid, hydroxy-, lactone" "1-oxa-2-cyclododecanone" "2-oxacyclododecan-1-one" "undecanoic " "o-lactone" "undecanoic omega-lactone" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -537630.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     727.32;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-284870.0
 }
+groups
+{
+    unifac ( { group CH2; count 9; } { group CH2COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2COO; count 1; } { group c-CH2; count 9; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2_ring; count 10; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1-oxacyclododecan-2-one" "11-hydroxyundecanoic acid, lactone" "11-undecanolide" "11-undecanolactone" "undecanoic acid, hydroxy-, lactone" "1-oxa-2-cyclododecanone" "2-oxacyclododecan-1-one" "undecanoic " "o-lactone" "undecanoic omega-lactone" );

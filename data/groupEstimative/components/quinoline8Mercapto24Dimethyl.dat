@@ -1,0 +1,70 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: quinoline, 8-mercapto-2,4-dimethyl-  (C11H11NS)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        quinoline8Mercapto24Dimethyl;
+formula     C11H11NS;
+reviewStatus interim;
+InChIKey    MUMPPTCURCDQQI-UHFFFAOYSA-N;
+MW          189.276;      // g/mol [origin=calculated method=formula-sum]
+Tc          872.89;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          35.515;      // bar [origin=predictive method=joback]
+omega       0.5628;      // -   [origin=derived method=lee-kesler]
+Tb          613.02;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      54285.7;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.0029764  2117.5834  -83.2626);
+    Trange        (200.0  633.0);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1446.6349 -1.1040831 0.00033039102);
+    Trange        (200.0  613.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.300507  0.0012737  0);
+    Trange        (200.0  613.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.97787;
+        B     2481.1333;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  613.0;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.061676716;
+    B     0;
+    Tc    943.11;
+    n     1.17984;
+    Tmin  200.0;
+    Tmax  613.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-49.130068 1.050963 -0.00078180771 2.3400636e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   173890.0;      // J/mol ideal gas [network, indicative only]
+    s_298     448.787;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 77606.0; }
+}

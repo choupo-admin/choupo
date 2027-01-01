@@ -14,7 +14,7 @@ MW          206.285;      // g/mol [origin=calculated method=formula-sum]
 Tc          845.00;      // K   [origin=predictive method=joback]
 Pc          27.269;      // bar [origin=predictive method=joback]
 omega       0.5141;      // -   [origin=predictive method=lee-kesler]
-Tb          601.00;      // K   [origin=predictive method=joback]
+Tb          601.00;      // K   [origin=predictive method=joback]  indicative only: Joback runs 40-60 K high here
 HvapTb      56041.0;      // J/mol [origin=predictive method=joback]
 
 vaporPressure
@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(1-phenylethyl)-1,3-dioxepane" "2-benzyl-1,3-dioxepane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -296240.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     433.24;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=8660.0
 }

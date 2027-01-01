@@ -14,7 +14,7 @@ MW          255.49;      // g/mol [origin=calculated method=formula-sum]
 Tc          759.20;      // K   [origin=predictive method=joback]
 Pc          12.294;      // bar [origin=predictive method=joback]
 omega       0.8128;      // -   [origin=predictive method=lee-kesler]
-Tb          601.00;      // K   [origin=predictive method=joback]
+Tb          601.00;      // K   [origin=predictive method=joback]  indicative only: Joback runs 40-60 K high here
 HvapTb      55479.0;      // J/mol [origin=predictive method=joback]
 
 vaporPressure
@@ -30,11 +30,13 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 2; } { group CH2; count 14; } { group CH3N; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 14; } { group CH3N; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 3; } { group CH2; count 14; } { group N; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "n,n-dimethylpentadecan-1-amine" "n,n-dimethyl-1-pentadecanamine" "dimethyl-pentadecyl-amine" "1-pentadecanamine,n,n-dimethyl-" "1-pentadecanamine, n,n-dimethyl-" "pentadecylamine,n,n-dimethyl- (8ci); n,n-dimethylpentadecanamine; n,n-dimethylpentadecylamine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -326680.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     834.27;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=203040.0
 }

@@ -1,0 +1,39 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Disperse yellow 23  (C18H14N4O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        disperseYellow23;
+formula     C18H14N4O;
+reviewStatus interim;
+InChIKey    RTZYVAQWQXPIAC-UHFFFAOYSA-N;
+MW          302.337;      // g/mol [origin=calculated method=formula-sum]
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1609.933 -1.4243811 0.00048779142);
+    Trange        (200.0  550.0);
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.9305294;
+        D     0.00018692;
+        E     0;
+        Tmin  200.0;
+        Tmax  550.0;
+    }
+}
+surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
+{
+    A     0.11609754;
+    B     0;
+    Tc    1153.85;
+    n     2.84986;
+    Tmin  200.0;
+    Tmax  550.0;
+}

@@ -1,25 +1,80 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: n,n,2,4-tetramethylaniline  (C10H15N, CAS 769-53-9)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: N,N,2,4-tetramethylaniline  (C10H15N)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        nN24Tetramethylaniline;
 formula     C10H15N;
+reviewStatus interim;
 CAS         769-53-9;
 InChIKey    DZXAIYQRCQALGE-UHFFFAOYSA-N;
 MW          149.237;      // g/mol [origin=calculated method=formula-sum]
-Tc          682.07;      // K   [origin=predictive method=joback]
+Tc          687.66;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          28.323;      // bar [origin=predictive method=joback]
-omega       0.4468;      // -   [origin=predictive method=lee-kesler]
-Tb          477.48;      // K   [origin=predictive method=joback]
-HvapTb      43497.0;      // J/mol [origin=predictive method=joback]
+omega       0.4468;      // -   [origin=derived method=lee-kesler]
+Tb          481.39;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      46785.5;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.4278706  1854.4107  -62.0476);
+    Trange        (200.0  501.4);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1195.7468 -1.0032087 0.00033537365);
+    Trange        (200.0  481.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.1889044  0.001317  0);
+    Trange        (200.0  481.4);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.17434;
+        B     1382.7231;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  481.4;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.6409192;
+        D     -0.00120659;
+        E     0;
+        Tmin  200.0;
+        Tmax  481.4;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.057266901;
+    B     0;
+    Tc    740.60;
+    n     1.10652;
+    Tmin  200.0;
+    Tmax  481.4;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   9553.0;      // J/mol ideal gas [network, indicative only]
+    s_298     461.746;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 60897.0; }
 }
 idealGasHeatCapacity
 {
@@ -30,11 +85,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 1; } { group ACH; count 3; } { group AC; count 1; } { group ACCH3; count 2; } { group CH3N; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group ACH; count 3; } { group AC; count 1; } { group ACCH3; count 2; } { group CH3N; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 4; } { group dCH_ring; count 3; } { group dC_ring; count 3; } { group N; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "n,n,2,4-tetramethylbenzenamine" );
-standardThermochemistry
-{
-    dHf_298   31390.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     442.84;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=237250.0
-}

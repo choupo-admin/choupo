@@ -14,7 +14,7 @@ MW          208.304;      // g/mol [origin=calculated method=formula-sum]
 Tc          871.68;      // K   [origin=predictive method=joback]
 Pc          23.293;      // bar [origin=predictive method=joback]
 omega       0.5993;      // -   [origin=predictive method=lee-kesler]
-Tb          637.16;      // K   [origin=predictive method=joback]
+Tb          637.16;      // K   [origin=predictive method=joback]  indicative only: Joback runs 40-60 K high here
 HvapTb      57979.0;      // J/mol [origin=predictive method=joback]
 
 vaporPressure
@@ -30,11 +30,13 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 1; } { group ACH; count 6; } { group AC; count 3; } { group ACCH3; count 2; } { group ACCH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group ACH; count 6; } { group AC; count 4; } { group ACCH3; count 2; } { group c-CH; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 3; } { group CH_ring; count 1; } { group dCH_ring; count 6; } { group dC_ring; count 6; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2,3,9-trimethyl-9h-fluorene" "9h-fluorene, 2,3,9-trimethyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   138730.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     411.61;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=355090.0
 }

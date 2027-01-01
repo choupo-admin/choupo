@@ -1,0 +1,64 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: tetramethylpyrazine  (C8H12N2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        tetramethylpyrazine;
+formula     C8H12N2;
+reviewStatus interim;
+InChIKey    FINHMKGKINIASC-UHFFFAOYSA-N;
+MW          136.198;      // g/mol [origin=calculated method=formula-sum]
+Tc          677.02;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          34.684;      // bar [origin=predictive method=joback]
+omega       0.4815;      // -   [origin=derived method=lee-kesler]
+Tb          469.15;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      46469.4;      // J/mol [origin=derived method=Clapeyron]
+Tm          358.55;      // K   [origin=measured doi=10.1021/acs.jced.8b00888]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.3715291  1728.3914  -73.2609);
+    Trange        (358.6  489.2);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1339.8062 -1.3307669 0.0004900121);
+    Trange        (358.6  469.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.1487778  0.00171948  0);
+    Trange        (358.6  469.2);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -14.477588;
+        B     2810.9182;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  358.6;
+        Tmax  469.2;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.052932103;
+    B     0;
+    Tc    721.77;
+    n     0.940436;
+    Tmin  358.6;
+    Tmax  469.2;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-37.63781 0.89381678 -0.00060051884 1.5939401e-07);
+    Trange        (298.15  1000);
+}

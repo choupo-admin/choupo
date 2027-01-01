@@ -1,0 +1,50 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: α-Alanine hydantoic acid  (C4H8N2O3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        alanineHydantoicAcid_LUSWEUMSEVLFEQUHFFFAOYSA;
+formula     C4H8N2O3;
+reviewStatus interim;
+InChIKey    LUSWEUMSEVLFEQ-UHFFFAOYSA-N;
+MW          132.119;      // g/mol [origin=calculated method=formula-sum]
+Tc          835.85;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          53.124;      // bar [origin=predictive method=joback]
+omega       1.1077;      // -   [origin=derived method=lee-kesler]
+Tb          616.68;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      72532.2;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.8085849  2315.4902  -134.576);
+    Trange        (200.0  636.7);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1971.1388 -2.2436378 0.00091674624);
+    Trange        (200.0  616.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.9454638  0.00163185  0);
+    Trange        (200.0  616.7);
+}
+surfaceTension   // network, screening only
+{
+    A     0.082029268;
+    B     0;
+    Tc    948.74;
+    n     1.21026;
+    Tmin  200.0;
+    Tmax  616.7;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (24.218393 0.43526574 -0.0001987955 1.1158494e-08);
+    Trange        (298.15  1000);
+}

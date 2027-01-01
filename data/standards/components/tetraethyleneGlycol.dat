@@ -121,6 +121,7 @@ uniquac
 groups
 {
     unifac ( { group C2H5O2; count 2; } { group CH2; count 3; } { group CH2O; count 1; } );   // derived from structure OCCOCCOCCOCCO by bin/curate/unifac_groups.py
+    unifacDortmund ( { group CH2; count 5; } { group OH_p; count 2; } { group CH2O; count 3; } );   // from column modfac of data/groupEstimative/compounds.csv; the atoms add up to the formula
 }
 
 provenance

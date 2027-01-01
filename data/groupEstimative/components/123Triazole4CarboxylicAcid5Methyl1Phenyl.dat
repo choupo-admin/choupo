@@ -1,0 +1,45 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,2,3-Triazole-4-carboxylic acid, 5-methyl-1-phenyl-  (C10H9N3O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        123Triazole4CarboxylicAcid5Methyl1Phenyl;
+formula     C10H9N3O2;
+reviewStatus interim;
+InChIKey    RRHCZOBPABYIJZ-UHFFFAOYSA-N;
+MW          203.201;      // g/mol [origin=calculated method=formula-sum]
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1682.6944 -1.6963368 0.00064411341);
+    Trange        (200.0  550.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.4275708  0.00134368  0);
+    Trange        (200.0  550.0);
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.6691848;
+        D     -0.00045941;
+        E     0;
+        Tmin  200.0;
+        Tmax  550.0;
+    }
+}
+surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
+{
+    A     0.094839222;
+    B     0;
+    Tc    1153.85;
+    n     2.49109;
+    Tmin  200.0;
+    Tmax  550.0;
+}

@@ -1,0 +1,42 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: purine, 8-butylamino-2,9-dimethyl-  (C11H17N5)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        purine8Butylamino29Dimethyl;
+formula     C11H17N5;
+reviewStatus interim;
+InChIKey    NLJYRBBAGNJCRN-UHFFFAOYSA-N;
+MW          219.292;      // g/mol [origin=calculated method=formula-sum]
+Tc          944.87;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          26.625;      // bar [origin=predictive method=joback]
+omega       0.9289;      // -   [origin=derived method=lee-kesler]
+Tb          714.74;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      63345.8;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.8210179  2247.4057  -125.686);
+    Trange        (200.0  734.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.7255947  0.00118781  0);
+    Trange        (200.0  714.7);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -17.935755;
+        B     4621.4858;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  714.7;
+    }
+}

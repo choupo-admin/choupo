@@ -1,40 +1,91 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 1-nonen-3-ol  (C9H18O, CAS 21964-44-3)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 1-Nonen-3-ol  (C9H18O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        1Nonen3Ol;
 formula     C9H18O;
+reviewStatus interim;
 CAS         21964-44-3;
 InChIKey    DWUPJMHAPOQKGJ-UHFFFAOYSA-N;
 MW          142.242;      // g/mol [origin=calculated method=formula-sum]
-Tc          658.92;      // K   [origin=predictive method=joback]
+Tc          625.82;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          26.570;      // bar [origin=predictive method=joback]
-omega       0.8524;      // -   [origin=predictive method=lee-kesler]
-Tb          493.94;      // K   [origin=predictive method=joback]
-HvapTb      51249.0;      // J/mol [origin=predictive method=joback]
+omega       0.8524;      // -   [origin=derived method=lee-kesler]
+Tb          469.13;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      51538.4;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.6175709  1738.8088  -92.0974);
+    Trange        (200.0  489.1);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1150.1062 -1.2144831 0.00049034377);
+    Trange        (200.0  469.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.1099412  0.00248417  0);
+    Trange        (200.0  469.1);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -15.076621;
+        B     2890.145;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  469.1;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.4620392;
+        D     -0.00151694;
+        E     0;
+        Tmin  200.0;
+        Tmax  469.1;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.055024216;
+    B     0;
+    Tc    721.73;
+    n     1.34866;
+    Tmin  200.0;
+    Tmax  469.1;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-4.675 0.87872 -0.0005223 1.226e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, expected within the project tolerance at 298.15 K; group-contribution shape
+    coefficients  (-32.923313 1.0242464 -0.00063990084 1.6111902e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -272680.5;      // J/mol ideal gas [network, indicative only]
+    s_298     537.939;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 69976.0; }
 }
 groups
 {
     unifac ( { group CH3; count 1; } { group CH2; count 5; } { group CH; count 1; } { group CH2=CH; count 1; } { group OH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 5; } { group CH; count 1; } { group CH2=CH; count 1; } { group OH_s; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2; count 5; } { group CH; count 1; } { group dCH2; count 1; } { group dCH; count 1; } { group OH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "non-1-en-3-ol" "hexylvinylcarbinol" "1-vinylheptanol" "hexyl vinyl carbinol" "1-vinylheptanol;" "delta1-nonen-3-ol" "dwupjmhapoqkgj-uhfffaoysa-" );
-standardThermochemistry
-{
-    dHf_298   -261170.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     543.33;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-26520.0
-}

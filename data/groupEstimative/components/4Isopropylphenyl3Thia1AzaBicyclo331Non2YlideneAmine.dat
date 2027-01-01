@@ -1,0 +1,30 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: (4-isopropylphenyl)-[3-thia-1-aza-bicyclo[3.3.1]non-2-ylidene]amine  (C16H22N2S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        4Isopropylphenyl3Thia1AzaBicyclo331Non2YlideneAmine;
+formula     C16H22N2S;
+reviewStatus interim;
+InChIKey    CEVLTMNTRPSLGO-UHFFFAOYSA-N;
+MW          274.426;      // g/mol [origin=calculated method=formula-sum]
+Tc          944.11;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          20.236;      // bar [origin=predictive method=joback]
+omega       0.7114;      // -   [origin=derived method=lee-kesler]
+Tb          709.43;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      71614.0;      // J/mol [origin=derived method=Clapeyron]
+Tm          333.60;      // K   [origin=measured doi=10.1016/j.jct.2014.06.014]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.2351316  2406.7341  -140.381);
+    Trange        (333.6  729.4);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1390.2302 -1.0881971 0.00031578638);
+    Trange        (333.6  709.4);
+}

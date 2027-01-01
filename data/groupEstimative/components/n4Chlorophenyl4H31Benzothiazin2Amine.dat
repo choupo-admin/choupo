@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: N -(4-chlorophenyl)-4H -3,1-benzothiazin-2-amine  (C14H11ClN2S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        n4Chlorophenyl4H31Benzothiazin2Amine;
+formula     C14H11ClN2S;
+reviewStatus interim;
+InChIKey    SWFHRQOZHZAPMQ-UHFFFAOYSA-N;
+MW          274.766;      // g/mol [origin=calculated method=formula-sum]
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.6877747  0.00124774  0);
+    Trange        (480.0  550.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -14.74755;
+        B     3650.7053;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  480.0;
+        Tmax  550.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.947859;
+        D     3.915e-05;
+        E     0;
+        Tmin  480.0;
+        Tmax  550.0;
+    }
+}
+surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
+{
+    A     0.081038773;
+    B     0;
+    Tc    1153.85;
+    n     2.22341;
+    Tmin  480.0;
+    Tmax  550.0;
+}

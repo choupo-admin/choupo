@@ -1,40 +1,91 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 1,3-dimethylpentylamine  (C7H17N, CAS 105-41-9)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 4-Methyl-2-hexanamine  (C7H17N)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        13Dimethylpentylamine;
 formula     C7H17N;
+reviewStatus interim;
 CAS         105-41-9;
 InChIKey    YAHRDLICUYEDAU-UHFFFAOYSA-N;
-MW          115.22;      // g/mol [origin=calculated method=formula-sum]
-Tc          618.44;      // K   [origin=predictive method=joback]
+MW          115.220;      // g/mol [origin=calculated method=formula-sum]
+Tc          583.94;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          30.289;      // bar [origin=predictive method=joback]
-omega       0.4578;      // -   [origin=predictive method=lee-kesler]
-Tb          431.41;      // K   [origin=predictive method=joback]
-HvapTb      41041.0;      // J/mol [origin=predictive method=joback]
+omega       0.4578;      // -   [origin=derived method=lee-kesler]
+Tb          407.34;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      39239.7;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.1410755  1384.407  -72.5667);
+    Trange        (200.0  427.3);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1092.0956 -1.226022 0.00053036117);
+    Trange        (200.0  407.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.0798251  0.00179825  0);
+    Trange        (200.0  407.3);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.87854;
+        B     1457.6012;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  407.3;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.557323;
+        D     -0.0016215;
+        E     0;
+        Tmin  200.0;
+        Tmax  407.3;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.056340693;
+    B     0;
+    Tc    626.68;
+    n     1.30557;
+    Tmin  200.0;
+    Tmax  407.3;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-0.348 0.74256 -0.0004068 8.21e-08);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-28.255634 0.86976113 -0.00051718687 1.1990322e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -172733.0;      // J/mol ideal gas [network, expected within the project tolerance]
+    s_298     460.414;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 45158.0; }
 }
 groups
 {
     unifac ( { group CH3; count 3; } { group CH2; count 2; } { group CH; count 1; } { group CHNH2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 3; } { group CH2; count 2; } { group CH; count 1; } { group CHNH2; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 3; } { group CH2; count 2; } { group CH; count 2; } { group NH2; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "4-methylhexan-2-amine" "methylhexaneamine" "2-amino-4-methylhexane" "forthan" "forthane" "1,3-dimethylamylamine" "4-methyl-2-hexylamine" "2-hexanamine, 4-methyl-" "methylhexanamine" "dimethylamylamine" "pentylamine, 1,3-dimethyl-" "4-methyl-2-hexanamine" );
-standardThermochemistry
-{
-    dHf_298   -164580.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     461.22;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=69630.0
-}

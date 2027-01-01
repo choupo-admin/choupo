@@ -14,7 +14,7 @@ MW          220.268;      // g/mol [origin=calculated method=formula-sum]
 Tc          851.40;      // K   [origin=predictive method=joback]
 Pc          26.057;      // bar [origin=predictive method=joback]
 omega       0.6774;      // -   [origin=predictive method=lee-kesler]
-Tb          624.17;      // K   [origin=predictive method=joback]
+Tb          624.17;      // K   [origin=predictive method=joback]  indicative only: Joback runs 40-60 K high here
 HvapTb      58982.0;      // J/mol [origin=predictive method=joback]
 
 vaporPressure
@@ -35,6 +35,7 @@ groups
 aliases     ( "oxolan-2-ylmethyl 2-phenylethanoate" "tetrahydrofuran-2-ylmethyl phenylacetate" "benzeneacetic acid, (tetrahydro-2-furanyl)methyl ester" "oxolan-2-ylmethyl 2-phenylacetate" "(tetrahydrofuryl)methyl phenylacetate" "tetrahydrofurfuryl phenylacetate" "phenylacetic acid, 2-tetrahydrofurylmethyl ester" "benzeneacetic acid, (tetrahydrofuranyl)methyl ester (9ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -463920.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     505.52;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-188950.0
 }

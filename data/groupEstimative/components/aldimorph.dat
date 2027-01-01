@@ -14,7 +14,7 @@ MW          283.5;      // g/mol [origin=calculated method=formula-sum]
 Tc          836.40;      // K   [origin=predictive method=joback]
 Pc          12.664;      // bar [origin=predictive method=joback]
 omega       0.8258;      // -   [origin=predictive method=lee-kesler]
-Tb          661.44;      // K   [origin=predictive method=joback]
+Tb          661.44;      // K   [origin=predictive method=joback]  indicative only: Joback runs 40-60 K high here
 HvapTb      62163.0;      // J/mol [origin=predictive method=joback]
 
 vaporPressure
@@ -35,6 +35,7 @@ groups
 aliases     ( "4-dodecyl-2,6-dimethyl-morpholine" "aldimorph [iso]" "4-dodecyl-2,6-dimethylmorpholine" "morpholine, 4-dodecyl-2,6-dimethyl-" "agn-pc-00kqyw" "morpholine,4-dodecyl-2,6-dimethyl-, (2r,6s)-rel-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -439180.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     729.13;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=154180.0
 }

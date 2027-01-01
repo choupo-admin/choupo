@@ -1,0 +1,63 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3-(2-hydroxyethyl)-2-oxazolidone  (C5H9NO3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        32Hydroxyethyl2Oxazolidone;
+formula     C5H9NO3;
+reviewStatus interim;
+InChIKey    GOXNUYXRIQJIEF-UHFFFAOYSA-N;
+MW          131.131;      // g/mol [origin=calculated method=formula-sum]
+Tc          881.52;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          46.593;      // bar [origin=predictive method=joback]
+omega       1.0076;      // -   [origin=derived method=lee-kesler]
+Tb          648.13;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      62031.5;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.1602514  2237.7163  -109.508);
+    Trange        (330.0  668.1);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1603.1774 -1.393429 0.0004450579);
+    Trange        (330.0  648.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.0276061  0.00173597  0);
+    Trange        (330.0  648.1);
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.3434194;
+        D     -0.00071008;
+        E     0;
+        Tmin  330.0;
+        Tmax  648.1;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.079253598;
+    B     0;
+    Tc    997.12;
+    n     1.4026;
+    Tmin  330.0;
+    Tmax  648.1;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (12.677771 0.46840894 -0.00025222726 4.1068026e-08);
+    Trange        (298.15  1000);
+}

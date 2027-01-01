@@ -1,0 +1,70 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: N-Acetyl-L-methionine  (C7H13NO3S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        nAcetylLMethionine;
+formula     C7H13NO3S;
+reviewStatus interim;
+InChIKey    XUYPXLNMDZIRQH-LURJTMIESA-N;
+MW          191.245;      // g/mol [origin=calculated method=formula-sum]
+Tc          844.84;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          34.602;      // bar [origin=predictive method=joback]
+omega       1.1132;      // -   [origin=derived method=lee-kesler]
+Tb          640.76;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      68863.6;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.4549827  2259.5519  -132.908);
+    Trange        (380.0  660.8);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1671.593 -1.6592904 0.00058087836);
+    Trange        (380.0  640.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.4645558  0.00135341  0);
+    Trange        (380.0  640.8);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -16.475267;
+        B     4689.6738;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  380.0;
+        Tmax  640.8;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.2646232;
+        D     -0.00129174;
+        E     0;
+        Tmin  380.0;
+        Tmax  640.8;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.061666542;
+    B     0;
+    Tc    985.78;
+    n     1.31147;
+    Tmin  380.0;
+    Tmax  640.8;
+}

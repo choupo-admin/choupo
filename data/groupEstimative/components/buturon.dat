@@ -1,0 +1,61 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Buturon  (C12H13ClN2O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        buturon;
+formula     C12H13ClN2O;
+reviewStatus interim;
+InChIKey    BYYMILHAKOURNM-UHFFFAOYSA-N;
+MW          236.699;      // g/mol [origin=calculated method=formula-sum]
+Tc          933.12;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          28.874;      // bar [origin=predictive method=joback]
+omega       0.8006;      // -   [origin=derived method=lee-kesler]
+Tb          690.63;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      68910.9;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.146539  2272.1004  -141.924);
+    Trange        (200.0  710.6);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1604.4342 -1.5044205 0.00051906729);
+    Trange        (200.0  690.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.583588  0.00133515  0);
+    Trange        (200.0  690.6);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -15.951626;
+        B     4042.9919;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  690.6;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.684325;
+        D     -0.00054275;
+        E     0;
+        Tmin  200.0;
+        Tmax  690.6;
+    }
+}

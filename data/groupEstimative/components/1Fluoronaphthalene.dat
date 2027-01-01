@@ -1,40 +1,91 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 1-fluoronaphthalene  (C10H7F, CAS 321-38-0)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 1-Fluoronaphthalene  (C10H7F)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        1Fluoronaphthalene;
 formula     C10H7F;
+reviewStatus interim;
 CAS         321-38-0;
 InChIKey    CWLKTJOTWITYSI-UHFFFAOYSA-N;
 MW          146.164;      // g/mol [origin=calculated method=formula-sum]
-Tc          704.34;      // K   [origin=predictive method=joback]
+Tc          723.27;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          36.202;      // bar [origin=predictive method=joback]
-omega       0.4015;      // -   [origin=predictive method=lee-kesler]
-Tb          478.31;      // K   [origin=predictive method=joback]
-HvapTb      41615.0;      // J/mol [origin=predictive method=joback]
+omega       0.4015;      // -   [origin=derived method=lee-kesler]
+Tb          491.17;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      46235.3;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.2170853  1771.652  -70.4821);
+    Trange        (260.0  511.2);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1498.7015 -1.2548178 0.00041144058);
+    Trange        (260.0  491.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.9335566  0.00138182  0);
+    Trange        (260.0  491.2);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.265158;
+        B     1556.2627;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  260.0;
+        Tmax  491.2;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.951765;
+        D     -0.0004013;
+        E     0;
+        Tmin  260.0;
+        Tmax  491.2;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.060929739;
+    B     0;
+    Tc    755.64;
+    n     0.975887;
+    Tmin  260.0;
+    Tmax  491.2;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-51.16 0.8235 -0.00063748 1.951e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-64.005434 0.91865126 -0.00078083084 2.694085e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -37755.5;      // J/mol ideal gas [network, indicative only]
+    s_298     358.796;      // J/(mol K) absolute [network, expected within the project tolerance]
+    vaporisation { dH_298 56459.0; }
 }
 groups
 {
     unifac ( { group ACH; count 7; } { group AC; count 2; } { group ACF; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 7; } { group AC; count 2; } { group ACF; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group dCH_ring; count 7; } { group dC_ring; count 3; } { group F; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1-fluoranylnaphthalene" "fluoronaphthalene" "naphthalene, 1-fluoro-" "alpha-fluoronaphthalene" ".alpha.-fluoronaphthalene" "1-fluornaftalen" "naphthalene, fluoro-" "2-bromo-naphthalen;2-naphthyl bromide;naphthalene, 2-bromo-;naphthalene,2-bromo-" );
-standardThermochemistry
-{
-    dHf_298   -29710.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     355.74;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=47940.0
-}

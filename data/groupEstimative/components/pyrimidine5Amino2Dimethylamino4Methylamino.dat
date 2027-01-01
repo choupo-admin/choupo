@@ -1,0 +1,55 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyrimidine, 5-amino-2-dimethylamino-4-methylamino-  (C7H13N5)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        pyrimidine5Amino2Dimethylamino4Methylamino;
+formula     C7H13N5;
+reviewStatus interim;
+InChIKey    PLOOINVUACUUSP-UHFFFAOYSA-N;
+MW          167.216;      // g/mol [origin=calculated method=formula-sum]
+Tc          981.92;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          36.421;      // bar [origin=predictive method=joback]
+omega       0.7855;      // -   [origin=derived method=lee-kesler]
+Tb          713.13;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      59088.9;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.6404904  2176.9055  -114.222);
+    Trange        (200.0  733.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.4414383  0.00135164  0);
+    Trange        (200.0  713.1);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -17.485126;
+        B     4613.666;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  713.1;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.2451542;
+        D     -0.00099984;
+        E     0;
+        Tmin  200.0;
+        Tmax  713.1;
+    }
+}

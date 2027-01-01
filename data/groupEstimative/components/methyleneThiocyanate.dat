@@ -1,0 +1,63 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Methylene thiocyanate  (C3H2N2S2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        methyleneThiocyanate;
+formula     C3H2N2S2;
+reviewStatus interim;
+InChIKey    JWZXKXIUSSIAMR-UHFFFAOYSA-N;
+MW          130.183;      // g/mol [origin=calculated method=formula-sum]
+Tc          836.40;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          43.169;      // bar [origin=predictive method=joback]
+omega       0.6361;      // -   [origin=derived method=lee-kesler]
+Tb          586.15;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      52730.2;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.1314503  2123.2844  -71.5047);
+    Trange        (380.0  606.1);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1707.1274 -1.5717886 0.00052675118);
+    Trange        (380.0  586.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.0310751  0.00113684  0);
+    Trange        (380.0  586.1);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -11.594028;
+        B     1896.6791;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  380.0;
+        Tmax  586.1;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.068233148;
+    B     0;
+    Tc    901.77;
+    n     0.80747;
+    Tmin  380.0;
+    Tmax  586.1;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (23.707078 0.36469334 -0.00023985706 4.5477538e-08);
+    Trange        (298.15  1000);
+}

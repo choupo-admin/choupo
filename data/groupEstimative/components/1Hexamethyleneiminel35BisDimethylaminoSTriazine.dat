@@ -1,0 +1,61 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1-(Hexamethyleneiminel)-3,5-bis(dimethylamino)-s-triazine  (C13H24N6)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        1Hexamethyleneiminel35BisDimethylaminoSTriazine;
+formula     C13H24N6;
+reviewStatus interim;
+InChIKey    OVKBVJZVAZFSAB-UHFFFAOYSA-N;
+MW          264.377;      // g/mol [origin=calculated method=formula-sum]
+Tc          937.76;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          26.846;      // bar [origin=predictive method=joback]
+omega       0.9267;      // -   [origin=derived method=lee-kesler]
+Tb          708.76;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      57865.8;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.6557037  2214.1548  -102.139);
+    Trange        (200.0  728.8);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1402.4386 -1.2820887 0.0004317396);
+    Trange        (200.0  708.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.7624366  0.00139366  0);
+    Trange        (200.0  708.8);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -16.009855;
+        B     3790.3818;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  708.8;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.6757382;
+        D     -0.00068164;
+        E     0;
+        Tmin  200.0;
+        Tmax  708.8;
+    }
+}

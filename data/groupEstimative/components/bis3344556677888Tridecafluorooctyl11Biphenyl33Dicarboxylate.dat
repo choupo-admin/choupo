@@ -1,0 +1,46 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: bis(3,3,4,4,5,5,6,6,7,7,8,8,8-tridecafluorooctyl) [1,1'-biphenyl]-3,3'-dicarboxylate  (C30H16F26O4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        bis3344556677888Tridecafluorooctyl11Biphenyl33Dicarboxylate;
+formula     C30H16F26O4;
+reviewStatus interim;
+InChIKey    FOJIDPKPFPXXAC-UHFFFAOYSA-N;
+MW          934.402;      // g/mol [origin=calculated method=formula-sum]
+Tc          899.04;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          5.170;      // bar [origin=predictive method=joback]
+omega       0.0970;      // -   [origin=derived method=lee-kesler]
+Tb          704.86;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      76176.8;      // J/mol [origin=derived method=Clapeyron]
+Tm          345.15;      // K   [origin=measured doi=10.1016/j.fluid.2005.09.019]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.2850954  2286.5942  -170.527);
+    Trange        (345.1  724.9);
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -2.1170842;
+        D     -5.64e-06;
+        E     0;
+        Tmin  345.1;
+        Tmax  704.9;
+    }
+}
+surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
+{
+    A     0.041921363;
+    B     0;
+    Tc    1084.39;
+    n     1.8852;
+    Tmin  345.1;
+    Tmax  704.9;
+}

@@ -1,0 +1,26 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyrimidine, 2,4,5-trimethyl-6-sulpho-  (C7H10N2O3S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        pyrimidine245Trimethyl6Sulpho;
+formula     C7H10N2O3S;
+reviewStatus interim;
+InChIKey    KFMRGMKAGLDQJP-UHFFFAOYSA-N;
+MW          202.228;      // g/mol [origin=calculated method=formula-sum]
+Tb          612.63;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      65130.8;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.5147555  2242.9942  -115.186);
+    Trange        (200.0  632.6);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1797.8698 -1.9314095 0.00075612032);
+    Trange        (200.0  612.6);
+}

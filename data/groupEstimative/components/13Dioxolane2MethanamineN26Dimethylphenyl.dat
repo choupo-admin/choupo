@@ -14,7 +14,7 @@ MW          207.273;      // g/mol [origin=calculated method=formula-sum]
 Tc          857.74;      // K   [origin=predictive method=joback]
 Pc          27.877;      // bar [origin=predictive method=joback]
 omega       0.7278;      // -   [origin=predictive method=lee-kesler]
-Tb          630.15;      // K   [origin=predictive method=joback]
+Tb          630.15;      // K   [origin=predictive method=joback]  indicative only: Joback runs 40-60 K high here
 HvapTb      61619.0;      // J/mol [origin=predictive method=joback]
 
 vaporPressure
@@ -35,6 +35,7 @@ groups
 aliases     ( "n-(1,3-dioxolan-2-ylmethyl)-2,6-dimethyl-aniline" "n-(1,3-dioxolan-2-ylmethyl)-2,6-dimethylaniline" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -227470.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     392.29;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=97010.0
 }

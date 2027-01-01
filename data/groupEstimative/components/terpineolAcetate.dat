@@ -1,40 +1,91 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: terpineol acetate  (C12H20O2, CAS 80-26-2)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: α-Terpineol acetate  (C12H20O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        terpineolAcetate;
 formula     C12H20O2;
+reviewStatus interim;
 CAS         80-26-2;
 InChIKey    IGODOXYLBBXFDW-UHFFFAOYSA-N;
-MW          196.29;      // g/mol [origin=calculated method=formula-sum]
-Tc          764.86;      // K   [origin=predictive method=joback]
+MW          196.290;      // g/mol [origin=calculated method=formula-sum]
+Tc          696.90;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          22.250;      // bar [origin=predictive method=joback]
-omega       0.5080;      // -   [origin=predictive method=lee-kesler]
-Tb          552.84;      // K   [origin=predictive method=joback]
-HvapTb      49800.0;      // J/mol [origin=predictive method=joback]
+omega       0.5080;      // -   [origin=derived method=lee-kesler]
+Tb          503.72;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      50849.4;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.5439766  1967.5572  -70.1747);
+    Trange        (200.0  523.7);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1212.8893 -0.9245599 0.00028401535);
+    Trange        (200.0  503.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.4219979  0.0015271  0);
+    Trange        (200.0  503.7);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.983667;
+        B     2319.4143;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  503.7;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.7540424;
+        D     -0.00102118;
+        E     0;
+        Tmin  200.0;
+        Tmax  503.7;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.052032444;
+    B     0;
+    Tc    774.96;
+    n     1.15809;
+    Tmin  200.0;
+    Tmax  503.7;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-50.61 1.22148 -0.00070744 1.353e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-36.254655 1.2117732 -0.00077690842 1.9935127e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -490692.5;      // J/mol ideal gas [network, indicative only]
+    s_298     570.259;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 64634.0; }
 }
 groups
 {
     unifac ( { group CH3; count 3; } { group CH2; count 3; } { group CH; count 1; } { group C; count 1; } { group CH=C; count 1; } { group CH3COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 3; } { group C; count 1; } { group CH=C; count 1; } { group CH3COO; count 1; } { group c-CH2; count 3; } { group c-CH; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 4; } { group C; count 1; } { group CH2_ring; count 3; } { group CH_ring; count 1; } { group dCH_ring; count 1; } { group dC_ring; count 1; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-(4-methylcyclohex-3-en-1-yl)propan-2-yl ethanoate" "terpinenyl acetate" "a-terpinyl acetate" "terpineol, acetate" "4-terpinyl acetate" "alpha-terpinyl acetate" "3-cyclohexene-1-methanol, .alpha.,.alpha.,4-trimethyl-, acetate" "2-(4-methylcyclohex-3-en-1-yl)propan-2-yl acetate" "(+/-)-alpha-terpinyl acetate" "(+/-)-2-(4-methyl-3-cyclohexenyl)isopropyl acetate" "1-methyl-1-(4-methylcyclohex-3-en-1-yl)ethyl acetate" "terpenyl acetate" );
-standardThermochemistry
-{
-    dHf_298   -516410.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     561.8;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-212590.0
-}

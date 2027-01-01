@@ -14,7 +14,7 @@ MW          252.398;      // g/mol [origin=calculated method=formula-sum]
 Tc          812.11;      // K   [origin=predictive method=joback]
 Pc          14.403;      // bar [origin=predictive method=joback]
 omega       0.7739;      // -   [origin=predictive method=lee-kesler]
-Tb          631.98;      // K   [origin=predictive method=joback]
+Tb          631.98;      // K   [origin=predictive method=joback]  indicative only: Joback runs 40-60 K high here
 HvapTb      58693.0;      // J/mol [origin=predictive method=joback]
 
 vaporPressure
@@ -30,11 +30,13 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 4; } { group CH2; count 6; } { group CH=C; count 2; } { group CH2COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 4; } { group CH2; count 6; } { group CH=C; count 2; } { group CH2COO; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 4; } { group CH2; count 7; } { group dCH; count 2; } { group dC; count 2; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "3,7-dimethylocta-2,6-dienyl hexanoate" "hexanoic acid, (2e)-3,7-dimethyl-2,6-octadien-1-yl ester" "hexanoic acid, (2z)-3,7-dimethyl-2,6-octadien-1-yl ester" "hexanoic acid,(2e)-3,7-dimethyl-2,6-octadien-1-yl ester" "hexanoicacid, (2e)-3,7-dimethyl-2,6-octadienyl ester (9ci); hexanoic acid,3,7-dimethyl-2,6-octadienyl ester, (e)- (8ci); 2,6-octadien-1-ol,3,7-dimethyl-, hexanoate, (e)- (8ci); geraniol caproate; geraniol hexanoate;geranyl caproate; geranyl hexanoate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -475990.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     809.04;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-83190.0
 }

@@ -1,40 +1,88 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: diglyme  (C6H14O3, CAS 111-96-6)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 2,5,8-trioxanonane  (C6H14O3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        diglyme;
 formula     C6H14O3;
+reviewStatus interim;
 CAS         111-96-6;
 InChIKey    SBZXBUIDTXKZTM-UHFFFAOYSA-N;
 MW          134.175;      // g/mol [origin=calculated method=formula-sum]
-Tc          569.99;      // K   [origin=predictive method=joback]
-Pc          29.377;      // bar [origin=predictive method=joback]
-omega       0.5309;      // -   [origin=predictive method=lee-kesler]
-Tb          404.14;      // K   [origin=predictive method=joback]
-HvapTb      36180.0;      // J/mol [origin=predictive method=joback]
+Tc          619.70;      // K   [origin=measured doi=10.1021/acs.jced.8b00298]
+Pc          28.300;      // bar [origin=measured doi=10.1021/acs.jced.8b00298]
+omega       0.5068;      // -   [origin=derived method=lee-kesler]
+Tb          438.83;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      43474.9;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.528679  1734.7621  -55.2796);
+    Trange        (210.0  458.8);
+}
+liquidDensity
+{
+    model         polynomial;   // measured-fit
+    // sources: doi:10.1016/j.fluid.2010.08.014 doi:10.1016/j.fluid.2017.08.016 doi:10.1016/j.jct.2005.02.011 doi:10.1016/j.jct.2007.06.002
+    //          doi:10.1016/j.jct.2008.09.006 doi:10.1016/j.jct.2010.09.008 doi:10.1021/acs.jced.5b00662 doi:10.1021/acs.jced.7b00176
+    //          doi:10.1021/je0302304 doi:10.1021/je0340304 doi:10.1021/je100757w doi:10.1021/je101361u
+    //          doi:10.1021/je500389t doi:10.1021/je901072c
+    coefficients  (1183.97 -0.66400651 -0.00052861517);
+    Trange        (210.0  438.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.2538984  0.00118931  0);
+    Trange        (210.0  438.8);
+}
+liquidViscosity
+{
+    chemsepEq101   // measured-fit
+    // sources: doi:10.1016/j.fluid.2010.08.014 doi:10.1021/acs.jced.5b00662 doi:10.1021/je500389t
+    {
+        A     -11.387536;
+        B     1332.719;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  210.0;
+        Tmax  438.8;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // measured-fit
+    // sources: doi:10.1021/je900641w
+    {
+        A     0;
+        B     0;
+        C     -0.8933282;
+        D     -0.00339429;
+        E     0;
+        Tmin  210.0;
+        Tmax  438.8;
+    }
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (73.934 0.38424 3.04e-05 -1.042e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (7.9791524 0.70309437 -0.000371561 6.5220978e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -514713.5;      // J/mol ideal gas [network, indicative only]
+    s_298     493.133;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 50050.7; }
 }
 groups
 {
     unifac ( { group CH2; count 3; } { group CH3O; count 2; } { group CH2O; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 3; } { group CH3O; count 2; } { group CH2O; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group CH2; count 4; } { group O; count 3; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1-methoxy-2-(2-methoxyethoxy)ethane" "bis(2-methoxyethyl) ether" "2-methoxyethyl ether" "diethylene glycol dimethyl ether" "di(2-methoxyethyl) ether" "dimethyldiglycol" "ether, bis(2-methoxyethyl)" "dimethyl carbitol" "poly-solv" "2,5,8-trioxanonane" "methyldiglyme" "(2-methoxyethyl) ether" );
-standardThermochemistry
-{
-    dHf_298   -563830.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     423.54;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-315360.0
-}

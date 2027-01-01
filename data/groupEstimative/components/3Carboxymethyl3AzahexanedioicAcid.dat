@@ -1,0 +1,29 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3-carboxymethyl-3-Azahexanedioic acid  (C7H11NO6)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        3Carboxymethyl3AzahexanedioicAcid;
+formula     C7H11NO6;
+reviewStatus interim;
+InChIKey    UWRBFYBQPCJRRL-UHFFFAOYSA-N;
+MW          205.166;      // g/mol [origin=calculated method=formula-sum]
+Tc          858.70;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          37.870;      // bar [origin=predictive method=joback]
+omega       1.7051;      // -   [origin=derived method=lee-kesler]
+Tb          681.37;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      87804.3;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.9112186  2435.9546  -184.796);
+    Trange        (200.0  701.4);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (46.615575 0.67379416 -0.00031666326 2.4222293e-08);
+    Trange        (298.15  1000);
+}

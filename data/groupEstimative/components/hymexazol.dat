@@ -1,0 +1,57 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Hymexazol  (C4H5NO2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        hymexazol;
+formula     C4H5NO2;
+reviewStatus interim;
+InChIKey    KGVPNLBXJKTABS-UHFFFAOYSA-N;
+MW          99.089;      // g/mol [origin=calculated method=formula-sum]
+Tc          698.01;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          70.498;      // bar [origin=predictive method=joback]
+omega       0.5518;      // -   [origin=derived method=lee-kesler]
+Tb          464.35;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      48395.3;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.736736  1909.202  -60.8028);
+    Trange        (200.0  484.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.678915  0.00171011  0);
+    Trange        (200.0  464.4);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -12.12592;
+        B     1819.2681;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  464.4;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.071341069;
+    B     0;
+    Tc    714.39;
+    n     1.10648;
+    Tmin  200.0;
+    Tmax  464.4;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (3.6207024 0.43224936 -0.00027798254 6.519758e-08);
+    Trange        (298.15  1000);
+}

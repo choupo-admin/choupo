@@ -1,0 +1,76 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-phenyloxirane  (C8H8O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        2Phenyloxirane;
+formula     C8H8O;
+reviewStatus interim;
+InChIKey    AWMVMTVKBNGEAK-UHFFFAOYSA-N;
+MW          120.151;      // g/mol [origin=calculated method=formula-sum]
+Tc          696.53;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          42.496;      // bar [origin=predictive method=joback]
+omega       0.3422;      // -   [origin=derived method=lee-kesler]
+Tb          460.14;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      44699.3;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.4643895  1802.8035  -55.8081);
+    Trange        (200.0  480.1);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1405.7773 -1.2785424 0.00045919685);
+    Trange        (200.0  460.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.837274  0.0013807  0);
+    Trange        (200.0  460.1);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.449218;
+        B     1509.6892;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  460.1;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.6896376;
+        D     -0.00097767;
+        E     0;
+        Tmin  200.0;
+        Tmax  460.1;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.069940923;
+    B     0;
+    Tc    707.91;
+    n     1.14032;
+    Tmin  200.0;
+    Tmax  460.1;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-34.531499 0.67728866 -0.00051895221 1.635373e-07);
+    Trange        (298.15  1000);
+}

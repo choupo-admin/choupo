@@ -30,11 +30,13 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH2; count 5; } { group COOH; count 1; } { group CH2Cl; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 5; } { group COOH; count 1; } { group CH2Cl; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2; count 6; } { group Cl; count 1; } { group COOH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "7-chloranylheptanoic acid" "chlorenanthic acid" "enantic acid, 7-chloro-" "heptanoic acid,7-chloro-" "7-chloroheptanoicacid;w-chloroheptanoic acid;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -553820.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     515.22;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-347780.0
 }

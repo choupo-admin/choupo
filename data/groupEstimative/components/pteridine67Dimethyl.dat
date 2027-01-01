@@ -1,0 +1,57 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pteridine, 6,7-dimethyl-  (C8H8N4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        pteridine67Dimethyl;
+formula     C8H8N4;
+reviewStatus interim;
+InChIKey    HBHGSVQQEYTFFZ-UHFFFAOYSA-N;
+MW          160.180;      // g/mol [origin=calculated method=formula-sum]
+Tc          805.04;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          48.494;      // bar [origin=predictive method=joback]
+omega       0.6513;      // -   [origin=derived method=lee-kesler]
+Tb          560.80;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      53815.8;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.3221768  2084.5317  -77.8721);
+    Trange        (200.0  580.8);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1575.4276 -1.6460856 0.00064065823);
+    Trange        (200.0  560.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.2538931  0.00141034  0);
+    Trange        (200.0  560.8);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -15.246168;
+        B     3365.0449;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  560.8;
+    }
+}
+surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
+{
+    A     0.077772449;
+    B     0;
+    Tc    862.77;
+    n     1.44906;
+    Tmin  200.0;
+    Tmax  560.8;
+}

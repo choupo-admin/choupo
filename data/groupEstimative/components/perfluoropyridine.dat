@@ -1,0 +1,38 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: perfluoropyridine  (C5F5N)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        perfluoropyridine;
+formula     C5F5N;
+reviewStatus interim;
+InChIKey    XTGOWLIKIQLYRG-UHFFFAOYSA-N;
+MW          169.052;      // g/mol [origin=calculated method=formula-sum]
+Tc          523.57;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          36.686;      // bar [origin=predictive method=joback]
+omega       0.5308;      // -   [origin=derived method=lee-kesler]
+Tb          364.61;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      35286.5;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.1777035  1255.4268  -63.6949);
+    Trange        (200.0  384.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.8999277  0.00134047  0);
+    Trange        (200.0  364.6);
+}
+surfaceTension   // network, screening only
+{
+    A     0.11762805;
+    B     0;
+    Tc    560.94;
+    n     1.96635;
+    Tmin  200.0;
+    Tmax  364.6;
+}

@@ -1,0 +1,41 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-Pyridinecarbohydroxamic acid  (C6H6N2O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        2PyridinecarbohydroxamicAcid;
+formula     C6H6N2O2;
+reviewStatus interim;
+InChIKey    AWJLBFXUZYCIIH-UHFFFAOYSA-N;
+MW          138.126;      // g/mol [origin=calculated method=formula-sum]
+Tc          954.49;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          59.722;      // bar [origin=predictive method=joback]
+omega       1.1422;      // -   [origin=derived method=lee-kesler]
+Tb          701.94;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      58754.0;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.6588975  2142.6962  -115.416);
+    Trange        (200.0  721.9);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1803.002 -2.0683337 0.00082849124);
+    Trange        (200.0  701.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.2394368  0.00126556  0);
+    Trange        (200.0  701.9);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-3.6670205 0.50416165 -0.00033643867 8.1513941e-08);
+    Trange        (298.15  1000);
+}

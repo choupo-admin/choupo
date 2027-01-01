@@ -1,0 +1,38 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 5α-androstane-3-one-17β-ol  (C19H30O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        5Androstane3One17Ol;
+formula     C19H30O2;
+reviewStatus interim;
+InChIKey    NVKAWKQGWWIWPM-ABEVXSGRSA-N;
+MW          290.447;      // g/mol [origin=calculated method=formula-sum]
+Tc          828.84;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          19.254;      // bar [origin=predictive method=joback]
+omega       0.9966;      // -   [origin=derived method=lee-kesler]
+Tb          646.32;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      30389.0;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (2.2589814  1336.1351  -53.3405);
+    Trange        (460.0  666.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  6.295244  0.00012264  0);
+    Trange        (460.0  646.3);
+}
+surfaceTension   // network, screening only
+{
+    A     0.045769216;
+    B     0;
+    Tc    994.34;
+    n     1.15682;
+    Tmin  460.0;
+    Tmax  646.3;
+}

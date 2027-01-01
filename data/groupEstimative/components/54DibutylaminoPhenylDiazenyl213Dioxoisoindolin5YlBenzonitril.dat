@@ -1,0 +1,20 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 5-((4-(dibutylamino)phenyl)diazenyl)-2-(1,3-dioxoisoindolin-5-yl)benzonitrile  (C29H29N5O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        54DibutylaminoPhenylDiazenyl213Dioxoisoindolin5YlBenzonitril;
+formula     C29H29N5O2;
+reviewStatus interim;
+InChIKey    XGMKYUDFKPEKEW-UHFFFAOYSA-N;
+MW          479.584;      // g/mol [origin=calculated method=formula-sum]
+surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
+{
+    A     0.12655892;
+    B     0;
+    Tc    1153.85;
+    n     3.95514;
+    Tmin  460.0;
+    Tmax  550.0;
+}

@@ -1,25 +1,60 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 2-tert-butyl-4-methoxyphenol  (C11H16O2, CAS 121-00-6)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 2-tert-butyl-4-methoxyphenol  (C11H16O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        2TertButyl4Methoxyphenol;
 formula     C11H16O2;
+reviewStatus interim;
 CAS         121-00-6;
 InChIKey    MRBKEAMVRSLQPH-UHFFFAOYSA-N;
 MW          180.247;      // g/mol [origin=calculated method=formula-sum]
-Tc          809.35;      // K   [origin=predictive method=joback]
+Tc          749.45;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          30.626;      // bar [origin=predictive method=joback]
-omega       0.6418;      // -   [origin=predictive method=lee-kesler]
-Tb          582.75;      // K   [origin=predictive method=joback]
-HvapTb      57146.0;      // J/mol [origin=predictive method=joback]
+omega       0.6418;      // -   [origin=derived method=lee-kesler]
+Tb          539.62;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      58328.8;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.7849575  2183.0631  -82.8433);
+    Trange        (200.0  559.6);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1299.5113 -1.0042142 0.00030913323);
+    Trange        (200.0  539.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.4195737  0.00145636  0);
+    Trange        (200.0  539.6);
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.796674;
+        D     -0.00046285;
+        E     0;
+        Tmin  200.0;
+        Tmax  539.6;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.050998549;
+    B     0;
+    Tc    830.19;
+    n     0.897454;
+    Tmin  200.0;
+    Tmax  539.6;
 }
 idealGasHeatCapacity
 {
@@ -27,14 +62,16 @@ idealGasHeatCapacity
     coefficients  (-34.61 1.12768 -0.00085592 2.705e-07);
     Trange        (200 1000);
 }
-groups
-{
-    unifac ( { group CH3; count 3; } { group C; count 1; } { group ACH; count 3; } { group AC; count 2; } { group ACOH; count 1; } { group CH3O; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
-    joback ( { group CH3; count 4; } { group C; count 1; } { group dCH_ring; count 3; } { group dC_ring; count 3; } { group OH_phenol; count 1; } { group O; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
-}
-aliases     ( "2-tert-butyl-4-methoxy-phenol" "3-tert-butyl-4-hydroxyanisole" "3-bha" "butylated hydroxyanisole" "4-hydroxy-3-tert-butylanisole" "phenol, 2-(1,1-dimethylethyl)-4-methoxy-" "4-methoxy-2-tert-butylphenol" "3-t-butyl-4-hydroxyanisole" "2-butyl-4-hydroxyanisole" "phenol, (1,1-dimethylethyl)-4-methoxy-" "butylated hydroxyanisole i (d)" "2-(tert-butyl)-4-methoxyphenol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -363590.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     470.76;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-112260.0
 }
+groups
+{
+    unifac ( { group CH3; count 3; } { group C; count 1; } { group ACH; count 3; } { group AC; count 2; } { group ACOH; count 1; } { group CH3O; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 3; } { group C; count 1; } { group ACH; count 3; } { group AC; count 2; } { group ACOH; count 1; } { group CH3O; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 4; } { group C; count 1; } { group dCH_ring; count 3; } { group dC_ring; count 3; } { group OH_phenol; count 1; } { group O; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2-tert-butyl-4-methoxy-phenol" "3-tert-butyl-4-hydroxyanisole" "3-bha" "butylated hydroxyanisole" "4-hydroxy-3-tert-butylanisole" "phenol, 2-(1,1-dimethylethyl)-4-methoxy-" "4-methoxy-2-tert-butylphenol" "3-t-butyl-4-hydroxyanisole" "2-butyl-4-hydroxyanisole" "phenol, (1,1-dimethylethyl)-4-methoxy-" "butylated hydroxyanisole i (d)" "2-(tert-butyl)-4-methoxyphenol" );

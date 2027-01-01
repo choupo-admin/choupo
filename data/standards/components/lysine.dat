@@ -1,0 +1,85 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+  Component: L-Lysine (2,6-diaminohexanoic acid), crystal (C6H14N2O2).  MW 146.190 g/mol (the engine's atomic weights).
+
+  A NON-VOLATILE crystalline organic solid: never enters the vapour (K = 0), no Antoine block.  Built on the pattern of
+  components/glycine.dat.
+
+  WHAT THIS RECORD CARRIES, AND WHAT IT DELIBERATELY DOES NOT.
+
+    carries   the crystal formation enthalpy dHf = -678.7 +/- 1.5 kJ/mol (Zaitsau et al., J. Chem. Eng. Data 71 (2026)
+              321, doi 10.1021/acs.jced.5c00366, Table 3, p. 327, and Table 7, p. 330 (their ref. 95, Vasil'ev et al.,
+              Russ. J. Phys. Chem. 65 (1991) 29; the original was not read); read from page images).  Status in that
+              work: the authors recommend NO value for this compound (nothing bold in Table 3, blank in Table 7).  The
+              other value printed there, -1082.2 +/- 2.2, is not taken: it would need a sublimation enthalpy of 627
+              kJ/mol.  Lutkin, Chernikov, Krutova & Skvortsov, J. Therm. Anal. Calorim. 130 (2017) 457, doi
+              10.1007/s10973-017-6134-6, use -679.6 +/- 1.9.  The title of the original work speaks of values
+              calculated from group contributions, so this one may not be a direct measurement; the original was not
+              read.
+              one crystal heat capacity, 289.2 J/(mol K) at 298.15 K (Pokorny et al., Molecules 28 (2023) 451, doi
+              10.3390/molecules28010451, Supplementary Materials, Table S11; crystal anhydrous, form II; read from a
+              page image).  It is RAISED by a broad transition with its maximum at 291 K, seven kelvin below, and
+              another at 370 K, so it must not be used as a constant away from 298.15 K: Trange is 298 to 299 K and
+              any use elsewhere is announced.
+              the crystal entropy s_298 = 240.7 J/(mol K), same table; the low-temperature part rests on their own
+              relaxation calorimetry from 2 K (2 to 303 K), so only the part below 2 K is extrapolated; the authors
+              state 1 % at this temperature.
+              the heat of solution of the pair file parameters/solution/lysine-water.dat.
+    does NOT  a density; a critical temperature, a critical pressure, an acentric factor or a boiling point: this
+              solid decomposes on heating before it boils, no measured value was found in a work read for this record,
+              and no estimated value was put in its place.  The melting that Do et al., RSC Adv. 10 (2020) 44205,
+              Table 1, measured by ultra-fast heating (529 K, 22 kJ/mol) is not entered: at ordinary heating rates the
+              solid decomposes, and the record has no field for such a value.  The solubility in water is data of the
+              pair, not of this record.
+
+    FORM: the anhydrous crystal.  Lysine takes water from the air: the sample of Pokorny et al., Molecules 28 (2023)
+    451, was a hemihydrate as received and was dried by heating; Do et al., RSC Adv. 10 (2020) 44205, report a
+    monohydrate.
+
+    The dissociation ladder in water is NOT built for this compound.
+\*---------------------------------------------------------------------------*/
+
+name        lysine;
+formula     C6H14N2O2;
+MW          146.190;            // kg/kmol
+
+reviewStatus interim;          // transcribed; not yet read back by a curator
+
+role        nonvolatile;               // crystalline amino acid; never to the vapour (K = 0)
+dissociation 1;                 // molecular (any ions are species/, see the header)
+
+standardThermochemistry
+{
+    dHf_298   -678700;        // J/mol  crystalline [-678.7 +/- 1.5 kJ/mol, Zaitsau et al. 2026, Table 3]
+    s_298     240.7;           // J/(mol K)  crystalline, third law [Pokorny et al. 2023, Table S11]
+    referenceState     pureSolid;
+}
+
+solidHeatCapacity
+{
+    model         polynomial;
+    coefficients  ( 289.2 );             // J/(mol K) at 298.15 K, one value
+    Trange        ( 298  299 );        // [Pokorny et al. 2023, Table S11]
+    check         { T 298.15 K; value 289.2 J/mol/K; tolerance 0.00017; }   // printed there
+}
+
+provenance
+{
+    dHf_298
+    {
+        origin        literature;
+        method        "enthalpy of formation of the crystal, as tabulated; the original may be a calculated value (-678.7 +/- 1.5 kJ/mol)";
+        citation      "Zaitsau et al., J. Chem. Eng. Data 71 (2026) 321, doi 10.1021/acs.jced.5c00366, Table 3, p. 327, and Table 7, p. 330 (their ref. 95, Vasil'ev et al., Russ. J. Phys. Chem. 65 (1991) 29; the original was not read); read from page images";
+    }
+    s_298
+    {
+        origin        literature;
+        method        "third-law entropy at 298.15 K and 0.1 MPa, integral of the measured heat capacity; low-temperature part: their own relaxation calorimetry from 2 K (2 to 303 K), so only the part below 2 K is extrapolated";
+        citation      "Pokorny et al., Molecules 28 (2023) 451, doi 10.3390/molecules28010451, Supplementary Materials, Table S11; read from a page image";
+    }
+    solidHeatCapacity
+    {
+        origin        literature;
+        method        "crystal heat capacity at 298.15 K, one value, raised by a nearby phase transition";
+        citation      "Pokorny et al., Molecules 28 (2023) 451, doi 10.3390/molecules28010451, Supplementary Materials, Table S11; read from a page image";
+    }
+}

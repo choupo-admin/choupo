@@ -14,7 +14,7 @@ MW          204.269;      // g/mol [origin=calculated method=formula-sum]
 Tc          846.14;      // K   [origin=predictive method=joback]
 Pc          29.959;      // bar [origin=predictive method=joback]
 omega       0.5771;      // -   [origin=predictive method=lee-kesler]
-Tb          603.84;      // K   [origin=predictive method=joback]
+Tb          603.84;      // K   [origin=predictive method=joback]  indicative only: Joback runs 40-60 K high here
 HvapTb      55313.0;      // J/mol [origin=predictive method=joback]
 
 vaporPressure
@@ -35,6 +35,7 @@ groups
 aliases     ( "4,5a,6,9,9a,9b-hexahydro-1h-dibenzofuran-4a-carbaldehyde" "mgk 11" "mgk repellent ii" "phillips r-11" "dibutylene tetrafurfural" "mgk repellent r-11" "butadien-furfural copolymer" "r 11 (insect repellent)" "bisbutenylenetetrahydrofurfural" "4a(4h)-dibenzofurancarboxaldehyde, 1,5a,6,9,9a,9b-hexahydro-" "phillips repellent 11" "ent 17,596" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -225010.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     391.04;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=53510.0
 }

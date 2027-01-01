@@ -1,0 +1,76 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4-fluorobenzonitrile  (C7H4FN)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        4Fluorobenzonitrile;
+formula     C7H4FN;
+reviewStatus interim;
+InChIKey    AEKVBBNGWBBYLL-UHFFFAOYSA-N;
+MW          121.114;      // g/mol [origin=calculated method=formula-sum]
+Tc          672.27;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          37.000;      // bar [origin=predictive method=joback]
+omega       0.4642;      // -   [origin=derived method=lee-kesler]
+Tb          461.80;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      43097.2;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.2830712  1733.2245  -56.5882);
+    Trange        (310.0  481.8);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1585.1837 -1.6282185 0.00062482635);
+    Trange        (310.0  461.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.7827274  0.00137683  0);
+    Trange        (310.0  461.8);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.022927;
+        B     1320.7793;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  310.0;
+        Tmax  461.8;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.6512356;
+        D     -0.00109432;
+        E     0;
+        Tmin  310.0;
+        Tmax  461.8;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.068807152;
+    B     0;
+    Tc    710.46;
+    n     1.15951;
+    Tmin  310.0;
+    Tmax  461.8;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-49.792482 0.76290151 -0.00065962147 2.2617348e-07);
+    Trange        (298.15  1000);
+}

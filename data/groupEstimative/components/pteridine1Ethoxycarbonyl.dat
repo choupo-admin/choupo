@@ -1,0 +1,70 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pteridine, 1-ethoxycarbonyl-  (C9H10N4O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        pteridine1Ethoxycarbonyl;
+formula     C9H10N4O2;
+reviewStatus interim;
+InChIKey    GZHBQIGKUGQNDR-UHFFFAOYSA-N;
+MW          206.205;      // g/mol [origin=calculated method=formula-sum]
+Tc          797.64;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          41.039;      // bar [origin=predictive method=joback]
+omega       0.8770;      // -   [origin=derived method=lee-kesler]
+Tb          581.72;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      40234.6;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (3.0404543  1482.9446  -93.0666);
+    Trange        (200.0  601.7);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1611.0352 -1.5271475 0.00054749845);
+    Trange        (200.0  581.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.3884355  0.0014652  0);
+    Trange        (200.0  581.7);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -14.414231;
+        B     3153.7639;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  581.7;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.6258214;
+        D     -0.00068458;
+        E     0;
+        Tmin  200.0;
+        Tmax  581.7;
+    }
+}
+surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
+{
+    A     0.081791486;
+    B     0;
+    Tc    894.96;
+    n     1.558;
+    Tmin  200.0;
+    Tmax  581.7;
+}

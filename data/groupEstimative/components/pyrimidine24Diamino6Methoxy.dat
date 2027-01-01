@@ -1,0 +1,39 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyrimidine, 2,4-diamino-6-methoxy-  (C5H8N4O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        pyrimidine24Diamino6Methoxy;
+formula     C5H8N4O;
+reviewStatus interim;
+InChIKey    OSBMJXWHJWWZJP-UHFFFAOYSA-N;
+MW          140.146;      // g/mol [origin=calculated method=formula-sum]
+Tb          726.10;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      76275.2;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.2807251  2418.4223  -160.387);
+    Trange        (200.0  746.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.2962747  0.00136679  0);
+    Trange        (200.0  726.1);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (0.9048008 0.53186664 -0.00029749983 4.6783806e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   14434.5;      // J/mol ideal gas [network, indicative only]
+    s_298     366.161;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 37187.0; }
+}

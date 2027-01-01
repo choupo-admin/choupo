@@ -1,0 +1,73 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pentafluoropropionic fluorosulfuric acid anhydride  (C3F6O4S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        pentafluoropropionicFluorosulfuricAcidAnhydride;
+formula     C3F6O4S;
+reviewStatus interim;
+InChIKey    LQYWIGRPOXWSDJ-UHFFFAOYSA-N;
+MW          246.077;      // g/mol [origin=calculated method=formula-sum]
+Tb          341.64;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      31283.3;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.0632747  1176.0052  -51.8115);
+    Trange        (200.0  361.6);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (2851.3903 -4.3708173 0.0024765961);
+    Trange        (200.0  341.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.1432996  0.00143178  0);
+    Trange        (200.0  341.6);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -11.377666;
+        B     1455.9504;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  341.6;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.7702084;
+        D     -0.00229538;
+        E     0;
+        Tmin  200.0;
+        Tmax  341.6;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.12855301;
+    B     0;
+    Tc    525.60;
+    n     2.18709;
+    Tmin  200.0;
+    Tmax  341.6;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (81.664831 0.41146025 -0.00038757084 1.1986289e-07);
+    Trange        (298.15  1000);
+}

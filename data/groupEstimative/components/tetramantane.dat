@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: tetramantane  (C22H28)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        tetramantane;
+formula     C22H28;
+reviewStatus interim;
+InChIKey    YOKBFUOPNPIXQC-UHFFFAOYSA-N;
+MW          292.466;      // g/mol [origin=calculated method=formula-sum]
+Tc          915.70;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          17.955;      // bar [origin=predictive method=joback]
+omega       0.6796;      // -   [origin=derived method=lee-kesler]
+Tb          691.77;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      39255.1;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (2.3082668  1237.3509  -154.385);
+    Trange        (530.0  711.8);
+}

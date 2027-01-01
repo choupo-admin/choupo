@@ -1,0 +1,73 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Carbamic acid, diethyldithio-2chloroallyl ester  (C8H14ClNS2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        carbamicAcidDiethyldithio2chloroallylEster;
+formula     C8H14ClNS2;
+reviewStatus interim;
+InChIKey    XJCLWVXTCRQIDI-UHFFFAOYSA-N;
+MW          223.777;      // g/mol [origin=calculated method=formula-sum]
+Tb          597.66;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      63671.3;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.6481808  2314.8242  -99.0446);
+    Trange        (200.0  617.7);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1501.9937 -1.2494994 0.00040222143);
+    Trange        (200.0  597.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.4840037  0.0011799  0);
+    Trange        (200.0  597.7);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.081512;
+        B     2377.2554;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  597.7;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.6624248;
+        D     -0.00105126;
+        E     0;
+        Tmin  200.0;
+        Tmax  597.7;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.065960129;
+    B     0;
+    Tc    919.48;
+    n     1.55353;
+    Tmin  200.0;
+    Tmax  597.7;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (4.5462795 0.92634386 -0.00055979098 1.2455056e-07);
+    Trange        (298.15  1000);
+}

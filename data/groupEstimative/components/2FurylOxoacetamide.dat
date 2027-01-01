@@ -1,0 +1,63 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: (2-furyl)oxoacetamide  (C6H5NO3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        2FurylOxoacetamide;
+formula     C6H5NO3;
+reviewStatus interim;
+InChIKey    NXZIOYYELLCYTE-UHFFFAOYSA-N;
+MW          139.110;      // g/mol [origin=calculated method=formula-sum]
+Tc          851.07;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          54.870;      // bar [origin=predictive method=joback]
+omega       0.7844;      // -   [origin=derived method=lee-kesler]
+Tb          600.50;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      65728.4;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.6800841  2294.9376  -109.54);
+    Trange        (380.0  620.5);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1822.6193 -1.8144378 0.00064306299);
+    Trange        (380.0  600.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.8537979  0.00194244  0);
+    Trange        (380.0  600.5);
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.5636392;
+        D     -0.00045159;
+        E     0;
+        Tmin  380.0;
+        Tmax  600.5;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.073684191;
+    B     0;
+    Tc    923.85;
+    n     1.03845;
+    Tmin  380.0;
+    Tmax  600.5;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (3.7621646 0.53913936 -0.00037003679 9.3771174e-08);
+    Trange        (298.15  1000);
+}

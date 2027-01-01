@@ -1,45 +1,85 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 2-iodobenzaldehyde  (C7H5IO, CAS 26260-02-6)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
-  WARNING: Joback fragmentation INCOMPLETE -- group atoms do not close the
-  formula C7H5IO (delta C+1H+1O+1; Joback lacks these groups).  The `joback`
-  block AND every property estimate below are therefore UNRELIABLE for this
-  compound.  Identity and UNIFAC groups are still valid.
+  Component: 2-Iodobenzaldehyde  (C7H5IO)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        2Iodobenzaldehyde;
 formula     C7H5IO;
+reviewStatus interim;
 CAS         26260-02-6;
 InChIKey    WWKKTHALZAYYAI-UHFFFAOYSA-N;
-jobackIncomplete   true;   // group atoms do not close the formula
-MW          232.016;      // g/mol [origin=calculated method=formula-sum]
-Tc          714.52;      // K   [origin=predictive method=joback]
-Pc          41.516;      // bar [origin=predictive method=joback]
-omega       0.2453;      // -   [origin=predictive method=lee-kesler]
-Tb          460.98;      // K   [origin=predictive method=joback]
-HvapTb      41114.0;      // J/mol [origin=predictive method=joback]
+MW          232.020;      // g/mol [origin=calculated method=formula-sum]
+// no Joback value: the groups below do not cover the whole molecule
+Tc          797.32;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          43.169;      // bar [origin=predictive method=joback]
+omega       0.4419;      // -   [origin=derived method=lee-kesler]
+Tb          538.29;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      52930.4;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.4202392  2042.4534  -75.6276);
+    Trange        (320.0  558.3);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (2272.5405 -1.6520679 0.00047117352);
+    Trange        (320.0  538.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.8877571  0.00155706  0);
+    Trange        (320.0  538.3);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.296187;
+        B     1760.1278;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  320.0;
+        Tmax  538.3;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -2.0628738;
+        D     -0.00048096;
+        E     0;
+        Tmin  320.0;
+        Tmax  538.3;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.069331378;
+    B     0;
+    Tc    828.15;
+    n     0.907816;
+    Tmin  320.0;
+    Tmax  538.3;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-30.89 0.5775 -0.00055556 2.093e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-25.428997 0.68670567 -0.00057932077 1.9693599e-07);
+    Trange        (298.15  1000);
 }
 groups
 {
     unifac ( { group ACH; count 4; } { group AC; count 2; } { group CHO; count 1; } { group I; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 4; } { group AC; count 2; } { group CHO; count 1; } { group I; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group dCH_ring; count 4; } { group dC_ring; count 2; } { group I; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-iodanylbenzaldehyde" "benzaldehyde, 2-iodo-" "o-iodobenzaldehyde" "26260-02-6 2-iodobenzaldehyde" "benzaldehyde,o-iodo- (6ci,7ci,8ci);2-iodobenzaldehyde;o-iodobenzaldehyde;" );
-standardThermochemistry
-{
-    dHf_298   190570.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     452.56;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=212920.0
-}

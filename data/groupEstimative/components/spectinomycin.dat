@@ -11,16 +11,8 @@ formula     C14H24N2O7;
 CAS         1695-77-8;
 InChIKey    UNFWWIHTNXNPBV-WXKVUWSESA-N;
 MW          332.353;      // g/mol [origin=calculated method=formula-sum]
-Tc          1297.01;      // K   [origin=predictive method=joback]
-Pc          27.995;      // bar [origin=predictive method=joback]
-omega       1.9030;      // -   [origin=predictive method=lee-kesler]
-Tb          1059.26;      // K   [origin=predictive method=joback]
-HvapTb      125038.0;      // J/mol [origin=predictive method=joback]
+// Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
 
-vaporPressure
-{
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
-}
 idealGasHeatCapacity
 {
     model         polynomial;   // J/(mol K), T in K [est: joback_gc]
@@ -35,6 +27,7 @@ groups
 aliases     ( "actinospectacin" "trobicin" "togamycin" "spectam" "espectinomicina" "spectinomycine" "spectinomycinum" "actinospectacina" "spectinomicina" "stanilo" "spectinomycine [inn-french]" "spectinomycinum [inn-latin]" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1134940.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     346.77;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-475630.0
 }

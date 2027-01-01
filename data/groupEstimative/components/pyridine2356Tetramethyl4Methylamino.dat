@@ -1,0 +1,57 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyridine, 2,3,5,6-tetramethyl-4-methylamino-  (C10H16N2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        pyridine2356Tetramethyl4Methylamino;
+formula     C10H16N2;
+reviewStatus interim;
+InChIKey    APKBVNABERDZNB-UHFFFAOYSA-N;
+MW          164.252;      // g/mol [origin=calculated method=formula-sum]
+Tc          800.38;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          24.243;      // bar [origin=predictive method=joback]
+omega       0.5739;      // -   [origin=derived method=lee-kesler]
+Tb          580.76;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      61561.1;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.6433219  2255.9054  -94.3202);
+    Trange        (200.0  600.8);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1320.4865 -1.1356206 0.00037705215);
+    Trange        (200.0  580.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.3503944  0.00140286  0);
+    Trange        (200.0  580.8);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -15.025509;
+        B     3275.0396;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  580.8;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.05691994;
+    B     0;
+    Tc    893.47;
+    n     1.14479;
+    Tmin  200.0;
+    Tmax  580.8;
+}

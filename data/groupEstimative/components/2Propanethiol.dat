@@ -1,0 +1,70 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-propanethiol  (C3H8S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        2Propanethiol;
+formula     C3H8S;
+reviewStatus interim;
+InChIKey    KJRCEJOSASVSRA-UHFFFAOYSA-N;
+MW          76.157;      // g/mol [origin=calculated method=formula-sum]
+Tc          525.16;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          48.630;      // bar [origin=predictive method=joback]
+omega       0.2027;      // -   [origin=derived method=lee-kesler]
+Tb          329.67;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      31298.6;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.2069194  1173.3647  -50.3784);
+    Trange        (200.0  349.7);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1150.351 -1.2727345 0.00055900838);
+    Trange        (200.0  329.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.5679425  0.00128041  0);
+    Trange        (200.0  329.7);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -10.793713;
+        B     861.35046;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  329.7;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.5075498;
+        D     -0.00215901;
+        E     0;
+        Tmin  200.0;
+        Tmax  329.7;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.072110861;
+    B     0;
+    Tc    525.16;
+    n     1.41808;
+    Tmin  200.0;
+    Tmax  329.7;
+}

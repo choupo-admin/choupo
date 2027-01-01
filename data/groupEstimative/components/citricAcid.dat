@@ -1,40 +1,60 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: citric acid  (C6H8O7, CAS 77-92-9)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: citric acid  (C6H8O7)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        citricAcid;
 formula     C6H8O7;
+reviewStatus interim;
 CAS         77-92-9;
 InChIKey    KRKNYBCHXYNGOX-UHFFFAOYSA-N;
 MW          192.123;      // g/mol [origin=calculated method=formula-sum]
-Tc          1076.90;      // K   [origin=predictive method=joback]
+Tc          868.16;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          49.874;      // bar [origin=predictive method=joback]
-omega       2.0652;      // -   [origin=predictive method=lee-kesler]
-Tb          862.36;      // K   [origin=predictive method=joback]
-HvapTb      95825.0;      // J/mol [origin=predictive method=joback]
+omega       2.0652;      // -   [origin=derived method=lee-kesler]
+Tb          695.20;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      86753.2;      // J/mol [origin=derived method=Clapeyron]
+Tm          426.73;      // K   [origin=measured doi=10.1016/j.tca.2012.09.024,10.1021/acs.jced.8b00064]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.7736389  2424.6194  -186.674);
+    Trange        (426.7  715.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // measured-fit
+    // sources: doi:10.1021/acs.jced.8b00064
+    coefficients  (0  0  5.3311335  0.0003143  0);
+    Trange        (426.7  695.2);
+}
+surfaceTension   // network, screening only
+{
+    A     0.085441088;
+    B     0;
+    Tc    1069.54;
+    n     1.69673;
+    Tmin  426.7;
+    Tmax  695.2;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-7.948 0.886 -0.0007226 2.259e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (62.487064 0.50583798 -0.00021654464 1.8011757e-09);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -1378960.0;      // J/mol ideal-gas [origin=predictive method=joback]
+    s_298     561.11;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-1166070.0
 }
 groups
 {
     unifac ( { group CH2; count 2; } { group C; count 1; } { group OH; count 1; } { group COOH; count 3; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 2; } { group C; count 1; } { group COOH; count 3; } { group OH_t; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2; count 2; } { group C; count 1; } { group OH; count 1; } { group COOH; count 3; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-oxidanylpropane-1,2,3-tricarboxylic acid" "citro" "citrate" "aciletten" "citretten" "citric acid, anhydrous" "anhydrous citric acid" "chemfill" "2-hydroxypropane-1,2,3-tricarboxylic acid" "hydrocerol a" "2-hydroxytricarballylic acid" "1,2,3-propanetricarboxylic acid, 2-hydroxy-" );
-standardThermochemistry
-{
-    dHf_298   -1378960.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     561.11;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-1166070.0
-}

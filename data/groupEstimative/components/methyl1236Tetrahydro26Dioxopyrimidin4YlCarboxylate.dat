@@ -1,0 +1,11 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Methyl (1,2,3,6-tetrahydro-2,6-dioxopyrimidin-4-yl)carboxylate  (C6H6N2O4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        methyl1236Tetrahydro26Dioxopyrimidin4YlCarboxylate;
+formula     C6H6N2O4;
+reviewStatus interim;
+InChIKey    UUTDWTOZAWFKFW-UHFFFAOYSA-N;
+MW          170.124;      // g/mol [origin=calculated method=formula-sum]

@@ -1,0 +1,67 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: butane, 1-[2-(N-hydroxy)amidinoethyl]amino-  (C7H17N3O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        butane12NHydroxyAmidinoethylAmino;
+formula     C7H17N3O;
+reviewStatus interim;
+InChIKey    YHXOIFSKMTXDGR-UHFFFAOYSA-N;
+MW          159.233;      // g/mol [origin=calculated method=formula-sum]
+Tb          591.48;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      69905.3;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.8766284  2273.1889  -124.79);
+    Trange        (200.0  611.5);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1449.462 -1.5463027 0.00060595508);
+    Trange        (200.0  591.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.4179183  0.0015764  0);
+    Trange        (200.0  591.5);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -18.852118;
+        B     5227.8008;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  591.5;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.2104334;
+        D     -0.00126303;
+        E     0;
+        Tmin  200.0;
+        Tmax  591.5;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.071393053;
+    B     0;
+    Tc    909.96;
+    n     1.45364;
+    Tmin  200.0;
+    Tmax  591.5;
+}

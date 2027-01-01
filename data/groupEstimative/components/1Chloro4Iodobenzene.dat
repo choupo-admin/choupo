@@ -1,40 +1,91 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 1-chloro-4-iodobenzene  (C6H4ClI, CAS 637-87-6)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 1-chloro-4-iodobenzene  (C6H4ClI)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        1Chloro4Iodobenzene;
 formula     C6H4ClI;
+reviewStatus interim;
 CAS         637-87-6;
 InChIKey    GWQSENYKCGJTRI-UHFFFAOYSA-N;
-MW          238.448;      // g/mol [origin=calculated method=formula-sum]
-Tc          763.45;      // K   [origin=predictive method=joback]
+MW          238.452;      // g/mol [origin=calculated method=formula-sum]
+Tc          768.97;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          42.330;      // bar [origin=predictive method=joback]
-omega       0.2999;      // -   [origin=predictive method=lee-kesler]
-Tb          499.11;      // K   [origin=predictive method=joback]
-HvapTb      45646.0;      // J/mol [origin=predictive method=joback]
+omega       0.2999;      // -   [origin=derived method=lee-kesler]
+Tb          502.71;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      46027.0;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.2710377  1912.4071  -54.3507);
+    Trange        (330.0  522.7);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (2541.9265 -2.1286753 0.00068427033);
+    Trange        (330.0  502.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.7517954  0.00129947  0);
+    Trange        (330.0  502.7);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -10.780479;
+        B     1374.8722;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  330.0;
+        Tmax  502.7;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -2.0464436;
+        D     -0.00112807;
+        E     0;
+        Tmin  330.0;
+        Tmax  502.7;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.074362063;
+    B     0;
+    Tc    773.40;
+    n     1.25491;
+    Tmin  330.0;
+    Tmax  502.7;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (2.41 0.4812 -0.00036856 1.097e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-19.601667 0.61803692 -0.00055386167 1.9958136e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   139725.0;      // J/mol ideal gas [network, indicative only]
+    s_298     360.934;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 56308.0; }
 }
 groups
 {
     unifac ( { group ACH; count 4; } { group AC; count 1; } { group ACCl; count 1; } { group I; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 4; } { group AC; count 1; } { group ACCl; count 1; } { group I; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group dCH_ring; count 4; } { group dC_ring; count 2; } { group Cl; count 1; } { group I; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1-chloranyl-4-iodanyl-benzene" "p-chloroiodobenzene" "4-chloroiodobenzene" "4-iodochlorobenzene" "benzene, 1-chloro-4-iodo-" "p-iodochlorobenzene" "1-chloro-4-iodo-benzene" "i748" );
-standardThermochemistry
-{
-    dHf_298   119020.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     366.16;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=148610.0
-}

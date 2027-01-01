@@ -1,0 +1,40 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: N-cyanoguanidine  (C2H4N4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        nCyanoguanidine;
+formula     C2H4N4;
+reviewStatus interim;
+InChIKey    QGBSISYHAICWAH-UHFFFAOYSA-N;
+MW          84.082;      // g/mol [origin=calculated method=formula-sum]
+Tb          617.05;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      70278.7;      // J/mol [origin=derived method=Clapeyron]
+Tm          482.65;      // K   [origin=measured doi=10.1016/j.fluid.2013.12.001]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.7814992  2365.718  -121.698);
+    Trange        (482.6  637.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.4787576  0.00197658  0);
+    Trange        (482.6  617.1);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -11.276984;
+        B     2460.3589;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  482.6;
+        Tmax  617.1;
+    }
+}

@@ -1,25 +1,47 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 2-acetamidoacetamide  (C4H8N2O2, CAS 2620-63-5)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 2-acetamidoacetamide  (C4H8N2O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        2Acetamidoacetamide;
 formula     C4H8N2O2;
+reviewStatus interim;
 CAS         2620-63-5;
 InChIKey    WQELDIQOHGAHEM-UHFFFAOYSA-N;
-MW          116.12;      // g/mol [origin=calculated method=formula-sum]
-Tc          729.86;      // K   [origin=predictive method=joback]
+MW          116.120;      // g/mol [origin=calculated method=formula-sum]
+Tc          895.36;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          50.586;      // bar [origin=predictive method=joback]
-omega       0.8327;      // -   [origin=predictive method=lee-kesler]
-Tb          521.56;      // K   [origin=predictive method=joback]
-HvapTb      55067.0;      // J/mol [origin=predictive method=joback]
+omega       0.8327;      // -   [origin=derived method=lee-kesler]
+Tb          639.82;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      73330.3;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.7241042  2379.4363  -135.533);
+    Trange        (460.0  659.8);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1868.1848 -2.2345092 0.00088141014);
+    Trange        (460.0  639.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.9550999  0.0016616  0);
+    Trange        (460.0  639.8);
+}
+surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
+{
+    A     0.077345142;
+    B     0;
+    Tc    984.34;
+    n     1.32889;
+    Tmin  460.0;
+    Tmax  639.8;
 }
 idealGasHeatCapacity
 {
@@ -27,14 +49,16 @@ idealGasHeatCapacity
     coefficients  (19.251 0.46592 -0.0002484 3.982e-08);
     Trange        (200 1000);
 }
-groups
-{
-    unifac ( { group CH3; count 1; } { group CONH2; count 1; } { group CONHCH2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
-    joback ( { group CH3; count 1; } { group CH2; count 1; } { group CdO; count 2; } { group NH2; count 1; } { group NH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
-}
-aliases     ( "2-acetamidoethanamide" "n-acetylglycine amide" "n-.alpha.-acetylglycinamide" "ethanimidic acid, n-(2-amino-2-oxoethyl)-" "n" "a-acetylglycinamide" "nalpha-acetylglycinamide" "wqeldiqohgahem-uhfffaoysa-" "h845" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -263790.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     457.46;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-119200.0
 }
+groups
+{
+    unifac ( { group CH3; count 1; } { group CONH2; count 1; } { group CONHCH2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CONH2; count 1; } { group CONHCH2; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH2; count 1; } { group CdO; count 2; } { group NH2; count 1; } { group NH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2-acetamidoethanamide" "n-acetylglycine amide" "n-.alpha.-acetylglycinamide" "ethanimidic acid, n-(2-amino-2-oxoethyl)-" "n" "a-acetylglycinamide" "nalpha-acetylglycinamide" "wqeldiqohgahem-uhfffaoysa-" "h845" );

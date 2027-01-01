@@ -1,0 +1,12 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,4,8,10-tetraoxa-3,9-diphosphaspiro[5.5]undecane-3,9-dimethanol,alpha,alpha,alpha',alpha'-tetramethyl-3,9-dioxide  (C11H22O8P2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        24810Tetraoxa39Diphosphaspiro55Undecane39DimethanolAlphaAlph;
+formula     C11H22O8P2;
+reviewStatus interim;
+InChIKey    XSTCQMIXQXXYCY-UHFFFAOYSA-N;
+MW          344.237;      // g/mol [origin=calculated method=formula-sum]
+Tm          485.00;      // K   [origin=measured doi=10.1021/je700050r]

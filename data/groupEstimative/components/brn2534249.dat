@@ -11,16 +11,8 @@ formula     C25H16;
 CAS         2869-09-2;
 InChIKey    YBCLAXDVBPWLAK-UHFFFAOYSA-N;
 MW          316.403;      // g/mol [origin=calculated method=formula-sum]
-Tc          1174.71;      // K   [origin=predictive method=joback]
-Pc          20.236;      // bar [origin=predictive method=joback]
-omega       0.9714;      // -   [origin=predictive method=lee-kesler]
-Tb          910.38;      // K   [origin=predictive method=joback]
-HvapTb      84394.0;      // J/mol [origin=predictive method=joback]
+// Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
 
-vaporPressure
-{
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
-}
 idealGasHeatCapacity
 {
     model         polynomial;   // J/(mol K), T in K [est: joback_gc]
@@ -30,11 +22,13 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group ACH; count 13; } { group AC; count 10; } { group ACCH3; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 13; } { group AC; count 10; } { group ACCH3; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group dCH_ring; count 13; } { group dC_ring; count 11; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "5-methylnaphtho(1,2,3,4-def)chrysene" "naphtho(1,2,3,4-def)chrysene, 5-methyl-" "5-methyldibenzo[f,pqr]tetraphene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   529740.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     445.59;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=751370.0
 }

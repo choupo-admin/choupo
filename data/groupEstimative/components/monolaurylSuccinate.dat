@@ -1,40 +1,92 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: monolauryl succinate  (C16H30O4, CAS 21668-03-1)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: butanedioic acid, monododecyl ester  (C16H30O4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        monolaurylSuccinate;
 formula     C16H30O4;
+reviewStatus interim;
 CAS         21668-03-1;
 InChIKey    LWYAUHJRUCQFCX-UHFFFAOYSA-N;
 MW          286.412;      // g/mol [origin=calculated method=formula-sum]
-Tc          952.61;      // K   [origin=predictive method=joback]
+Tc          790.58;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          14.133;      // bar [origin=predictive method=joback]
-omega       1.1399;      // -   [origin=predictive method=lee-kesler]
-Tb          769.41;      // K   [origin=predictive method=joback]
-HvapTb      75781.0;      // J/mol [origin=predictive method=joback]
+omega       1.1399;      // -   [origin=derived method=lee-kesler]
+Tb          638.54;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      72518.3;      // J/mol [origin=derived method=Clapeyron]
+Tm          318.95;      // K   [origin=measured doi=10.1016/j.tca.2015.10.015]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.6210643  2292.9198  -141.738);
+    Trange        (318.9  658.5);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1270.1909 -1.0884777 0.00034550609);
+    Trange        (318.9  638.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.9022301  0.0015124  0);
+    Trange        (318.9  638.5);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -13.237615;
+        B     2942.3804;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  318.9;
+        Tmax  638.5;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.432482;
+        D     -0.00121845;
+        E     0;
+        Tmin  318.9;
+        Tmax  638.5;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.054496438;
+    B     0;
+    Tc    982.37;
+    n     1.50932;
+    Tmin  318.9;
+    Tmax  638.5;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (18.353 1.51982 -0.0008246 1.501e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-26.516746 1.6787477 -0.00098916708 2.19614e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -1028437.0;      // J/mol ideal gas [network, indicative only]
+    s_298     896.519;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 122556.0; }
 }
 groups
 {
     unifac ( { group CH3; count 1; } { group CH2; count 12; } { group CH2COO; count 1; } { group COOH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 12; } { group CH2COO; count 1; } { group COOH; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2; count 13; } { group COOH; count 1; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "4-dodecoxy-4-oxidanylidene-butanoic acid" "monododecyl succinate" "4-dodecoxy-4-oxobutanoic acid" "4-(dodecyloxy)-4-oxobutanoic acid" "butanedioic acid, monododecyl ester" );
-standardThermochemistry
-{
-    dHf_298   -1041120.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     883.65;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-570440.0
-}

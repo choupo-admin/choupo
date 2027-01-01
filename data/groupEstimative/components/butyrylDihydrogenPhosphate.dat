@@ -1,0 +1,32 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Butyryl dihydrogen phosphate  (C4H9O5P)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        butyrylDihydrogenPhosphate;
+formula     C4H9O5P;
+reviewStatus interim;
+InChIKey    JSHMCUNOMIZJDJ-UHFFFAOYSA-N;
+MW          168.085;      // g/mol [origin=calculated method=formula-sum]
+Tb          551.53;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      62491.0;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.8767582  2211.1298  -97.5963);
+    Trange        (200.0  571.5);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1748.7431 -1.6084086 0.00056786002);
+    Trange        (200.0  551.5);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (50.418618 0.30476964 -6.4090073e-05 -3.8847583e-08);
+    Trange        (298.15  1000);
+}

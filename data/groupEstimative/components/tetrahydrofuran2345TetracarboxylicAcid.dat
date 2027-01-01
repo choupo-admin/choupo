@@ -11,16 +11,8 @@ formula     C8H8O9;
 CAS         26106-63-8;
 InChIKey    UFOIOXZLTXNHQH-UHFFFAOYSA-N;
 MW          248.143;      // g/mol [origin=calculated method=formula-sum]
-Tc          1233.03;      // K   [origin=predictive method=joback]
-Pc          41.197;      // bar [origin=predictive method=joback]
-omega       2.0009;      // -   [origin=predictive method=lee-kesler]
-Tb          992.90;      // K   [origin=predictive method=joback]
-HvapTb      105898.0;      // J/mol [origin=predictive method=joback]
+// Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
 
-vaporPressure
-{
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
-}
 idealGasHeatCapacity
 {
     model         polynomial;   // J/(mol K), T in K [est: joback_gc]
@@ -35,6 +27,7 @@ groups
 aliases     ( "oxolane-2,3,4,5-tetracarboxylic acid" "2,5-anhydro-3,4-dicarboxy-3,4-dideoxyhexaric acid" "agn-pc-00hrda" "furantetracarboxylic acid, tetrahydro-" "2,3,4,5-furantetracarboxylicacid, tetrahydro-" "tetrahydrofuran-2,3,4,5-tetracarboxylic acid, mixed isomers" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1742070.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     451.32;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-1431860.0
 }

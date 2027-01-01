@@ -35,6 +35,7 @@ groups
 aliases     ( "(2r)-2-[(2s,5s)-5-ethenyl-5-methyl-oxolan-2-yl]propanal" "(2r)-2-[(2s,5s)-5-vinyl-5-methyl-oxolan-2-yl]propanal" "(2r,2's,5's)-lilac aldehyde" "lilac aldehyde, (2r,2's,5's)-" "(2r)-2-[(2s,5s)-5-ethenyl-5-methyloxolan-2-yl]propanal" "(2r)-2-[(2s,5s)-5-ethenyl-5-methyltetrahydrofuran-2-yl]propanal" "(2r)-2-[(2s,5s)-5-methyl-5-vinyltetrahydrofuran-2-yl]propanal" "2-furanacetaldehyde, 5-ethenyltetrahydro-alpha,5-dimethyl-, (2s-(2alpha(s*),5beta))-" "2-furanacetaldehyde, 5-ethenyltetrahydro-alpha,5-dimethyl-, (alphar,2s,5s)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -291780.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     475.48;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-43570.0
 }

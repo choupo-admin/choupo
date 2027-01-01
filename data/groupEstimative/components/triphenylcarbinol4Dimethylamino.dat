@@ -1,0 +1,48 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: triphenylcarbinol, 4-dimethylamino-  (C21H21NO)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        triphenylcarbinol4Dimethylamino;
+formula     C21H21NO;
+reviewStatus interim;
+InChIKey    RINGMELOOTUDIA-UHFFFAOYSA-N;
+MW          303.405;      // g/mol [origin=calculated method=formula-sum]
+Tc          957.01;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          21.694;      // bar [origin=predictive method=joback]
+omega       1.1202;      // -   [origin=derived method=lee-kesler]
+Tb          749.08;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      68588.6;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.8740578  2343.6924  -143.212);
+    Trange        (200.0  769.1);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1450.0814 -1.2156981 0.00037903597);
+    Trange        (200.0  749.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  6.0070869  0.00078062  0);
+    Trange        (200.0  749.1);
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -2.015214;
+        D     0.00024255;
+        E     0;
+        Tmin  200.0;
+        Tmax  749.1;
+    }
+}

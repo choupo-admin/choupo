@@ -35,6 +35,7 @@ groups
 aliases     ( "3,4-dimethyl-6-(2-methylprop-1-enyl)-3,6-dihydro-2h-pyran" "2h-pyran, 5,6-dihydro-4,5-dimethyl-2-(2-methyl-1-propenyl)-" "2h-pyran, 5,6-dihydro-4,5-dimethyl-2-(2-methyl-1-propen-1-yl)-" "5,6-dihydro-4,5-dimethyl-2-(2-methyl-1-propenyl)-2h-pyran" "3,4-dimethyl-6-(2-methylprop-1-en-1-yl)-3,6-dihydro-2h-pyran" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -214650.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     406.03;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=64360.0
 }

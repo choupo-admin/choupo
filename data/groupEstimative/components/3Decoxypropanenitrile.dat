@@ -14,7 +14,7 @@ MW          211.349;      // g/mol [origin=calculated method=formula-sum]
 Tc          797.73;      // K   [origin=predictive method=joback]
 Pc          15.898;      // bar [origin=predictive method=joback]
 omega       0.8538;      // -   [origin=predictive method=lee-kesler]
-Tb          621.54;      // K   [origin=predictive method=joback]
+Tb          621.54;      // K   [origin=predictive method=joback]  indicative only: Joback runs 40-60 K high here
 HvapTb      57420.0;      // J/mol [origin=predictive method=joback]
 
 vaporPressure
@@ -30,11 +30,13 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 1; } { group CH2; count 9; } { group CH2O; count 1; } { group CH2CN; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 9; } { group CH2O; count 1; } { group CH2CN; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2; count 11; } { group O; count 1; } { group CN; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "3-(decyloxy)propionitrile" "propanenitrile, 3-(decyloxy)-" "3-decyloxypropanenitrile" "3-(decyloxy)propanenitrile" "3-(decyloxy)propiononitrile" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -278990.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     679.76;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=86760.0
 }

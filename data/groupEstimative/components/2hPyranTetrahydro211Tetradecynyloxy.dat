@@ -11,16 +11,8 @@ formula     C19H34O2;
 CAS         71084-06-5;
 InChIKey    QPBHDSXBIQFNFW-UHFFFAOYSA-N;
 MW          294.479;      // g/mol [origin=calculated method=formula-sum]
-Tc          907.05;      // K   [origin=predictive method=joback]
-Pc          13.687;      // bar [origin=predictive method=joback]
-omega       0.8176;      // -   [origin=predictive method=lee-kesler]
-Tb          712.24;      // K   [origin=predictive method=joback]
-HvapTb      67389.0;      // J/mol [origin=predictive method=joback]
+// Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
 
-vaporPressure
-{
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
-}
 idealGasHeatCapacity
 {
     model         polynomial;   // J/(mol K), T in K [est: joback_gc]
@@ -35,6 +27,7 @@ groups
 aliases     ( "2-tetradec-11-ynoxyoxane" "2-(tetradec-11-yn-1-yloxy)tetrahydro-2h-pyran" "2h-pyran, tetrahydro-2-(11-tetradecyn-1-yloxy)-" "tetrahydro-2-(11-tetradecynyloxy)-2h-pyran" "2h-pyran, 2-((11-tetradecynyl)oxy)tetrahydro-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -373090.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     797.31;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=145230.0
 }

@@ -1,0 +1,70 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: chlorodifluoroacetonitrile  (C2ClF2N)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        chlorodifluoroacetonitrile;
+formula     C2ClF2N;
+reviewStatus interim;
+InChIKey    GUIPZCNIFDPABQ-UHFFFAOYSA-N;
+MW          111.475;      // g/mol [origin=calculated method=formula-sum]
+Tc          391.07;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          42.002;      // bar [origin=predictive method=joback]
+omega       0.3464;      // -   [origin=derived method=lee-kesler]
+Tb          258.88;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      22897.3;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.148697  961.77333  -26.7299);
+    Trange        (200.0  278.9);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (2262.0476 -4.6017398 0.0033706483);
+    Trange        (200.0  258.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.7459245  0.00064833  0);
+    Trange        (200.0  258.9);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -10.43606;
+        B     675.41052;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  258.9;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.428069;
+        D     -0.0031267;
+        E     0;
+        Tmin  200.0;
+        Tmax  258.9;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.18297168;
+    B     0;
+    Tc    398.27;
+    n     2.13175;
+    Tmin  200.0;
+    Tmax  258.9;
+}

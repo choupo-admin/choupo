@@ -14,7 +14,7 @@ MW          231.38;      // g/mol [origin=calculated method=formula-sum]
 Tc          785.54;      // K   [origin=predictive method=joback]
 Pc          17.699;      // bar [origin=predictive method=joback]
 omega       1.1148;      // -   [origin=predictive method=lee-kesler]
-Tb          623.20;      // K   [origin=predictive method=joback]
+Tb          623.20;      // K   [origin=predictive method=joback]  indicative only: Joback runs 40-60 K high here
 HvapTb      64888.0;      // J/mol [origin=predictive method=joback]
 
 vaporPressure
@@ -30,11 +30,13 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 3; } { group CH2; count 6; } { group CH; count 1; } { group CH3N; count 1; } { group C2H4O2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 3; } { group CH2; count 6; } { group CH; count 2; } { group CH2O; count 1; } { group CH3N; count 1; } { group OH_s; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 4; } { group CH2; count 7; } { group CH; count 2; } { group OH; count 1; } { group O; count 1; } { group N; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-propanol, 1-(dimethylamino)-3-((2-ethylhexyl)oxy)-" "2-propanol, 1-(dimethylamino)-3-[(2-ethylhexyl)oxy]-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -539130.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     721.57;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-77340.0
 }

@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3,7-Diazanonanedioic acid, 3,7-bis(carboxymethyl)-  (C11H18N2O8)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        37DiazanonanedioicAcid37BisCarboxymethyl;
+formula     C11H18N2O8;
+reviewStatus interim;
+InChIKey    DMQQXDPCRUGSQB-UHFFFAOYSA-N;
+MW          306.271;      // g/mol [origin=calculated method=formula-sum]
+Tc          908.96;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          27.070;      // bar [origin=predictive method=joback]
+omega       1.8749;      // -   [origin=derived method=lee-kesler]
+Tb          742.44;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      92756.5;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.6968639  2503.7325  -208.727);
+    Trange        (200.0  762.4);
+}

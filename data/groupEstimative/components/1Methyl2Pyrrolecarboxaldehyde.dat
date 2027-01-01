@@ -1,0 +1,57 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1-methyl-2-pyrrolecarboxaldehyde  (C6H7NO)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        1Methyl2Pyrrolecarboxaldehyde;
+formula     C6H7NO;
+reviewStatus interim;
+InChIKey    OUKQTRFCDKSEPL-UHFFFAOYSA-N;
+MW          109.128;      // g/mol [origin=calculated method=formula-sum]
+Tc          742.65;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          45.839;      // bar [origin=predictive method=joback]
+omega       0.4735;      // -   [origin=derived method=lee-kesler]
+Tb          502.33;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      48501.8;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.4094469  1931.6072  -63.7042);
+    Trange        (200.0  522.3);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1404.7368 -1.1534656 0.00037675083);
+    Trange        (200.0  502.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.7912042  0.0014908  0);
+    Trange        (200.0  502.3);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -11.41968;
+        B     1595.9033;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  502.3;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.068287581;
+    B     0;
+    Tc    772.82;
+    n     0.932712;
+    Tmin  200.0;
+    Tmax  502.3;
+}

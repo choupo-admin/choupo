@@ -35,6 +35,7 @@ groups
 aliases     ( "2-bromanyl-1-chloranyl-1,1-bis(fluoranyl)ethane" "ethane, 2-bromo-1-chloro-1,1-difluoro-" "ethane,2-bromo-1-chloro-1,1-difluoro-" "2-bromo-1-chloro-1,1-difluoro-ethane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -474990.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     342.9;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-418430.0
 }

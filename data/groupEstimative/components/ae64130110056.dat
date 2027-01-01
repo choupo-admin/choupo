@@ -14,7 +14,7 @@ MW          212.31;      // g/mol [origin=calculated method=formula-sum]
 Tc          914.31;      // K   [origin=predictive method=joback]
 Pc          31.811;      // bar [origin=predictive method=joback]
 omega       0.5174;      // -   [origin=predictive method=lee-kesler]
-Tb          642.48;      // K   [origin=predictive method=joback]
+Tb          642.48;      // K   [origin=predictive method=joback]  indicative only: Joback runs 40-60 K high here
 HvapTb      58668.0;      // J/mol [origin=predictive method=joback]
 
 vaporPressure
@@ -30,11 +30,13 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group ACH; count 8; } { group AC; count 3; } { group ACCH2; count 1; } { group CH2S; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 8; } { group AC; count 4; } { group c-CH2; count 1; } { group CH2S; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2_ring; count 2; } { group dCH_ring; count 8; } { group dC_ring; count 4; } { group S_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "6,11-dihydrobenzo[c][1]benzothiepine" "dibenzo[b,e]thiepin,6,11-dihydro-" "dibenzo(b,e)thiepin, 6,11-dihydro-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   256230.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     478.41;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=380880.0
 }

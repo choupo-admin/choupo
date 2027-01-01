@@ -1,0 +1,26 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: .beta.-D-glucose  (C6H12O6)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        betaDGlucose;
+formula     C6H12O6;
+reviewStatus interim;
+InChIKey    WQZGKKKJIJFFOK-VFUOTHLCSA-N;
+MW          180.156;      // g/mol [origin=calculated method=formula-sum]
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (2224.7286 -2.7826258 0.0011701954);
+    Trange        (430.0  550.0);
+}
+surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
+{
+    A     0.14648257;
+    B     0;
+    Tc    1153.85;
+    n     2.67584;
+    Tmin  430.0;
+    Tmax  550.0;
+}

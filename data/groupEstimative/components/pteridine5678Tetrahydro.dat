@@ -1,0 +1,29 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pteridine, 5,6,7,8-tetrahydro-  (C6H8N4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        pteridine5678Tetrahydro;
+formula     C6H8N4;
+reviewStatus interim;
+InChIKey    IDAICLIJTRXNER-UHFFFAOYSA-N;
+MW          136.158;      // g/mol [origin=calculated method=formula-sum]
+Tc          1022.21;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          65.247;      // bar [origin=predictive method=joback]
+omega       0.6088;      // -   [origin=derived method=lee-kesler]
+Tb          691.58;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      63040.9;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.9495074  2259.1329  -118.749);
+    Trange        (200.0  711.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.0891909  0.00157704  0);
+    Trange        (200.0  691.6);
+}

@@ -1,0 +1,76 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-chloro-N -isopropyl-N -phenylacetamide  (C11H14ClNO)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        2ChloroNIsopropylNPhenylacetamide;
+formula     C11H14ClNO;
+reviewStatus interim;
+InChIKey    MFOUDYKPLGXPGO-UHFFFAOYSA-N;
+MW          211.689;      // g/mol [origin=calculated method=formula-sum]
+Tc          787.84;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          27.383;      // bar [origin=predictive method=joback]
+omega       0.6550;      // -   [origin=derived method=lee-kesler]
+Tb          573.41;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      59446.6;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.5616276  2197.8823  -90.9859);
+    Trange        (360.0  593.4);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1409.9651 -1.0015017 0.00027582888);
+    Trange        (360.0  573.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.3867725  0.00131147  0);
+    Trange        (360.0  573.4);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -12.861698;
+        B     2367.0352;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  360.0;
+        Tmax  573.4;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.836329;
+        D     -0.00057355;
+        E     0;
+        Tmin  360.0;
+        Tmax  573.4;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.052414338;
+    B     0;
+    Tc    882.17;
+    n     1.01321;
+    Tmin  360.0;
+    Tmax  573.4;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-31.527439 1.0348942 -0.00071803102 2.0016082e-07);
+    Trange        (298.15  1000);
+}

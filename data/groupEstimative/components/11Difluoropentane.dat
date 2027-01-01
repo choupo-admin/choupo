@@ -1,0 +1,76 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,1-difluoropentane  (C5H10F2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        11Difluoropentane;
+formula     C5H10F2;
+reviewStatus interim;
+InChIKey    PSSHQAXMSKKIBE-UHFFFAOYSA-N;
+MW          108.131;      // g/mol [origin=calculated method=formula-sum]
+Tc          504.92;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          31.562;      // bar [origin=predictive method=joback]
+omega       0.3392;      // -   [origin=derived method=lee-kesler]
+Tb          342.14;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      31792.4;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.1270439  1197.283  -51.6261);
+    Trange        (200.0  362.1);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1512.1839 -2.4519242 0.0014505616);
+    Trange        (200.0  342.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.707045  0.00195801  0);
+    Trange        (200.0  342.1);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.402038;
+        B     1105.9415;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  342.1;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.4713036;
+        D     -0.00259952;
+        E     0;
+        Tmin  200.0;
+        Tmax  342.1;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.12345094;
+    B     0;
+    Tc    526.36;
+    n     2.2488;
+    Tmin  200.0;
+    Tmax  342.1;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, expected within the project tolerance at 298.15 K; group-contribution shape
+    coefficients  (-25.1086 0.67094491 -0.00048117821 1.444693e-07);
+    Trange        (298.15  1000);
+}

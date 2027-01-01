@@ -1,0 +1,70 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: di-decyl disulfide  (C20H42S2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        diDecylDisulfide;
+formula     C20H42S2;
+reviewStatus interim;
+InChIKey    IDJPKRIELSFBPE-UHFFFAOYSA-N;
+MW          346.676;      // g/mol [origin=calculated method=formula-sum]
+Tc          852.02;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          10.379;      // bar [origin=predictive method=joback]
+omega       0.8893;      // -   [origin=derived method=lee-kesler]
+Tb          688.99;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      67570.5;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.03927  2188.2229  -146.483);
+    Trange        (290.0  709.0);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1137.8985 -0.98081889 0.00031093666);
+    Trange        (290.0  689.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  6.2173333  0.00118665  0);
+    Trange        (290.0  689.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.891049;
+        B     2553.3611;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  290.0;
+        Tmax  689.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.593866;
+        D     -0.0009727;
+        E     0;
+        Tmin  290.0;
+        Tmax  689.0;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.055466584;
+    B     0;
+    Tc    1059.98;
+    n     1.94783;
+    Tmin  290.0;
+    Tmax  689.0;
+}

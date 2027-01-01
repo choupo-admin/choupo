@@ -1,0 +1,73 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-methyl-2-propanamine  (C4H11N)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        2Methyl2Propanamine;
+formula     C4H11N;
+reviewStatus interim;
+InChIKey    YBRBMKDOPFTVDT-UHFFFAOYSA-N;
+MW          73.139;      // g/mol [origin=calculated method=formula-sum]
+Tc          489.16;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          42.943;      // bar [origin=predictive method=joback]
+omega       0.2795;      // -   [origin=derived method=lee-kesler]
+Tb          317.64;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      30212.6;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network anchored to measurements
+    // sources: doi:10.1021/je201349k
+    coefficients  (4.1539124  1100.1422  -52.4293);
+    Trange        (210.0  337.6);
+}
+liquidDensity
+{
+    model         polynomial;   // measured-fit
+    // sources: doi:10.1007/s10765-010-0752-6 doi:10.1016/j.jct.2015.09.002
+    coefficients  (1267.7045 -2.4179419 0.0016299194);
+    Trange        (210.0  317.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.6261979  0.00217408  0);
+    Trange        (210.0  317.6);
+}
+liquidViscosity
+{
+    chemsepEq101   // measured-fit
+    // sources: doi:10.1007/s10765-010-0752-6
+    {
+        A     -11.522716;
+        B     1130.6327;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  210.0;
+        Tmax  317.6;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.5577128;
+        D     -0.00175096;
+        E     0;
+        Tmin  210.0;
+        Tmax  317.6;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.061748236;
+    B     0;
+    Tc    489.16;
+    n     1.25004;
+    Tmin  210.0;
+    Tmax  317.6;
+}

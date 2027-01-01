@@ -1,0 +1,63 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 6,7-Diethylpteridine  (C10H12N4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        67Diethylpteridine;
+formula     C10H12N4;
+reviewStatus interim;
+InChIKey    ULZKCUXGSDTDQB-UHFFFAOYSA-N;
+MW          188.234;      // g/mol [origin=calculated method=formula-sum]
+Tc          805.87;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          37.730;      // bar [origin=predictive method=joback]
+omega       0.7564;      // -   [origin=derived method=lee-kesler]
+Tb          581.34;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      56650.5;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.3328239  2138.4796  -87.1369);
+    Trange        (200.0  601.3);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1491.3628 -1.5040203 0.00056600454);
+    Trange        (200.0  581.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.4098846  0.00139035  0);
+    Trange        (200.0  581.3);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -15.057848;
+        B     3247.5444;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  581.3;
+    }
+}
+surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
+{
+    A     0.073658979;
+    B     0;
+    Tc    894.37;
+    n     1.62492;
+    Tmin  200.0;
+    Tmax  581.3;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-40.640875 1.0327517 -0.000698024 1.7834142e-07);
+    Trange        (298.15  1000);
+}

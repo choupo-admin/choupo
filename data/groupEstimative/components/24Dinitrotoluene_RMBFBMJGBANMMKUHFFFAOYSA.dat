@@ -1,0 +1,70 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,4-dinitrotoluene  (C7H6N2O4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        24Dinitrotoluene_RMBFBMJGBANMMKUHFFFAOYSA;
+formula     C7H6N2O4;
+reviewStatus interim;
+InChIKey    RMBFBMJGBANMMK-UHFFFAOYSA-N;
+MW          182.135;      // g/mol [origin=calculated method=formula-sum]
+Tc          910.87;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          40.829;      // bar [origin=predictive method=joback]
+omega       0.7679;      // -   [origin=derived method=lee-kesler]
+Tb          654.48;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      49511.7;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: boiling point within 25 K for half of the compounds
+    coefficients  (3.6821887  2238.727  -45.5491);
+    Trange        (350.0  674.5);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1732.0089 -1.1886684 0.00031372045);
+    Trange        (350.0  654.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.8960689  0.00199895  0);
+    Trange        (350.0  654.5);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -10.155885;
+        B     1440.5059;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  350.0;
+        Tmax  654.5;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.5192844;
+        D     -0.00103553;
+        E     0;
+        Tmin  350.0;
+        Tmax  654.5;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.069969824;
+    B     0;
+    Tc    1006.90;
+    n     0.9814;
+    Tmin  350.0;
+    Tmax  654.5;
+}

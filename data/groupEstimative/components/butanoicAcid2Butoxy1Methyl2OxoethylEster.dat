@@ -30,11 +30,13 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 3; } { group CH2; count 4; } { group CH; count 1; } { group CH2COO; count 1; } { group COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 3; } { group CH2; count 4; } { group CH; count 1; } { group CH2COO; count 1; } { group COO; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 3; } { group CH2; count 5; } { group CH; count 1; } { group COO; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "(1-butoxy-1-oxidanylidene-propan-2-yl) butanoate" "butyric acid, ester with butyl lactate" "butyl butyrolactate" "butyl butyryl lactate" "butyl o-butyryllactate" "1-butoxy-1-oxopropan-2-yl butanoate" "butyl butyryl lactate (natural)" "lactic acid, butyl ester, butyrate" "1-butoxy-1-oxopropan-2-yl butyrate" "2-butoxy-1-methyl-2-oxoethyl butanoate" "(1-butoxy-1-oxopropan-2-yl) butanoate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -910210.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     677.52;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-581440.0
 }

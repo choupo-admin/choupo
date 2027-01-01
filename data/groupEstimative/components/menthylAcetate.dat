@@ -30,11 +30,13 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 3; } { group CH2; count 3; } { group CH; count 4; } { group CH3COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 3; } { group CH; count 1; } { group CH3COO; count 1; } { group c-CH2; count 3; } { group c-CH; count 3; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 4; } { group CH; count 1; } { group CH2_ring; count 3; } { group CH_ring; count 3; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "(5-methyl-2-propan-2-yl-cyclohexyl) ethanoate" "menthol, acetate" "dl-menthyl acetate" "cyclohexanol, 5-methyl-2-(1-methylethyl)-, acetate" "menthyl acetate racemic" "(-)-menthyl acetate" "neomenthyl acetate" "acetic acid, p-menth-3-yl ester, dl-" "d-neomenthyl acetate" "cyclohexanol, 5-methyl-2-(1-methylethyl)-, acetate, (1r,2s,5r)-" "cyclohexanol, 5-methyl-2-(1-methylethyl)-, acetate, (1.alpha.,2.beta.,5.alpha.)-(.+/-.)-" "(+)-neomenthyl acetate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -599930.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     549.97;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-253620.0
 }

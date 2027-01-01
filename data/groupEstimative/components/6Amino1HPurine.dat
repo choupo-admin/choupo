@@ -1,0 +1,50 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 6-amino-1H-purine  (C5H5N5)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        6Amino1HPurine;
+formula     C5H5N5;
+reviewStatus interim;
+InChIKey    GFFGJBXGBJISGV-UHFFFAOYSA-N;
+MW          135.130;      // g/mol [origin=calculated method=formula-sum]
+Tc          1025.64;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          80.725;      // bar [origin=predictive method=joback]
+omega       0.7787;      // -   [origin=derived method=lee-kesler]
+Tb          704.53;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      59137.4;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.7392276  2239.8861  -104.593);
+    Trange        (640.0  724.5);
+}
+liquidDensity
+{
+    model         polynomial;   // measured-fit
+    // sources: doi:10.1016/j.jct.2012.07.022
+    coefficients  (1288.1761 -0.68569215 0.00013942024);
+    Trange        (640.0  704.5);
+}
+liquidViscosity
+{
+    chemsepEq101   // measured-fit
+    // sources: doi:10.1016/j.jct.2012.07.022
+    {
+        A     -17.080781;
+        B     4460.249;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  640.0;
+        Tmax  704.5;
+    }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-10.90895 0.55552317 -0.00035426663 7.1714498e-08);
+    Trange        (298.15  1000);
+}

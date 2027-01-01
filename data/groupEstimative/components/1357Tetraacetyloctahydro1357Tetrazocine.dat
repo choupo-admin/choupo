@@ -1,0 +1,32 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,3,5,7-tetraacetyloctahydro-1,3,5,7-tetrazocine  (C12H20N4O4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        1357Tetraacetyloctahydro1357Tetrazocine;
+formula     C12H20N4O4;
+reviewStatus interim;
+InChIKey    YRXAGMCNKRPUKD-UHFFFAOYSA-N;
+MW          284.316;      // g/mol [origin=calculated method=formula-sum]
+Tc          762.55;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          26.625;      // bar [origin=predictive method=joback]
+omega       1.3630;      // -   [origin=derived method=lee-kesler]
+Tb          601.72;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      38649.7;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (2.9064041  1508.9982  -81.495);
+    Trange        (380.0  621.7);
+}
+surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
+{
+    A     0.091455499;
+    B     0;
+    Tc    925.72;
+    n     1.83923;
+    Tmin  380.0;
+    Tmax  601.7;
+}

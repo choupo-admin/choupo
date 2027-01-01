@@ -1,0 +1,64 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: quinoline, 2,4-dimethyl-8-methylthio-  (C12H13NS)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        quinoline24Dimethyl8Methylthio;
+formula     C12H13NS;
+reviewStatus interim;
+InChIKey    JWUFETBJSSRYID-UHFFFAOYSA-N;
+MW          203.303;      // g/mol [origin=calculated method=formula-sum]
+Tc          854.24;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          30.156;      // bar [origin=predictive method=joback]
+omega       0.6106;      // -   [origin=derived method=lee-kesler]
+Tb          612.72;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      56631.9;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.157184  2187.3305  -85.8378);
+    Trange        (200.0  632.7);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1425.6356 -1.1241221 0.00034535379);
+    Trange        (200.0  612.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.4135294  0.00124749  0);
+    Trange        (200.0  612.7);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.530167;
+        B     2702.5815;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  612.7;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.062922044;
+    B     0;
+    Tc    942.64;
+    n     1.31678;
+    Tmin  200.0;
+    Tmax  612.7;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   163058.5;      // J/mol ideal gas [network, indicative only]
+    s_298     505.453;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 82052.0; }
+}

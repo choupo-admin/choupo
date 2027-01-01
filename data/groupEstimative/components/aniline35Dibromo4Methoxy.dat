@@ -1,0 +1,64 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: aniline, 3,5-dibromo-4-methoxy-  (C7H7Br2NO)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        aniline35Dibromo4Methoxy;
+formula     C7H7Br2NO;
+reviewStatus interim;
+InChIKey    UKRJDZBIXJWPJM-UHFFFAOYSA-N;
+MW          280.947;      // g/mol [origin=calculated method=formula-sum]
+Tc          838.47;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          49.177;      // bar [origin=predictive method=joback]
+omega       0.7739;      // -   [origin=derived method=lee-kesler]
+Tb          595.16;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      57707.1;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.3693507  2237.5814  -82.3767);
+    Trange        (200.0  615.2);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.443372;
+        B     2848.355;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  595.2;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -2.0515858;
+        D     -0.00038211;
+        E     0;
+        Tmin  200.0;
+        Tmax  595.2;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.081476172;
+    B     0;
+    Tc    915.62;
+    n     1.30922;
+    Tmin  200.0;
+    Tmax  595.2;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-2.6007963 0.75198965 -0.00056659741 1.6850055e-07);
+    Trange        (298.15  1000);
+}

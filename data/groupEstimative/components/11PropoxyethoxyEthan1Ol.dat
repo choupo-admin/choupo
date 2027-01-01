@@ -1,0 +1,70 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1-(1-propoxyethoxy)ethan-1-ol  (C7H16O3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        11PropoxyethoxyEthan1Ol;
+formula     C7H16O3;
+reviewStatus interim;
+InChIKey    XUWCWINOSWCCGC-UHFFFAOYSA-N;
+MW          148.202;      // g/mol [origin=calculated method=formula-sum]
+Tc          599.34;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          30.323;      // bar [origin=predictive method=joback]
+omega       0.9138;      // -   [origin=derived method=lee-kesler]
+Tb          448.43;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      47218.9;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.6018854  1722.3514  -73.6971);
+    Trange        (240.0  468.4);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1245.8276 -1.1848836 0.00043787839);
+    Trange        (240.0  448.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.2521233  0.00177973  0);
+    Trange        (240.0  448.4);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.474069;
+        B     2242.074;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  240.0;
+        Tmax  448.4;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.5450284;
+        D     -0.00137993;
+        E     0;
+        Tmin  240.0;
+        Tmax  448.4;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.055352647;
+    B     0;
+    Tc    689.90;
+    n     1.30411;
+    Tmin  240.0;
+    Tmax  448.4;
+}

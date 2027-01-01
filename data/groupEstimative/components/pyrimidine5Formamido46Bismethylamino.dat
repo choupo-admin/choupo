@@ -1,0 +1,11 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyrimidine, 5-formamido-4,6-bismethylamino-  (C7H11N5O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        pyrimidine5Formamido46Bismethylamino;
+formula     C7H11N5O;
+reviewStatus interim;
+InChIKey    FWQYIQMXOCOTHC-UHFFFAOYSA-N;
+MW          181.199;      // g/mol [origin=calculated method=formula-sum]

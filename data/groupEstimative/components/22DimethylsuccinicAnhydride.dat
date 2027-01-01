@@ -1,0 +1,70 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,2-Dimethylsuccinic anhydride  (C6H8O3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        22DimethylsuccinicAnhydride;
+formula     C6H8O3;
+reviewStatus interim;
+InChIKey    ACJPFLIEHGFXGP-UHFFFAOYSA-N;
+MW          128.127;      // g/mol [origin=calculated method=formula-sum]
+Tc          747.81;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          40.108;      // bar [origin=predictive method=joback]
+omega       0.4799;      // -   [origin=derived method=lee-kesler]
+Tb          511.95;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      53075.0;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.7711222  2146.9004  -61.4307);
+    Trange        (340.0  531.9);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1460.8704 -1.0998111 0.000323179);
+    Trange        (340.0  511.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.9223701  0.00151918  0);
+    Trange        (340.0  511.9);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -11.525337;
+        B     1726.9696;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  340.0;
+        Tmax  511.9;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.5365062;
+        D     -0.00092604;
+        E     0;
+        Tmin  340.0;
+        Tmax  511.9;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.056604135;
+    B     0;
+    Tc    787.61;
+    n     0.788092;
+    Tmin  340.0;
+    Tmax  511.9;
+}

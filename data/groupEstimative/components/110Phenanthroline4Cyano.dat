@@ -1,0 +1,55 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,10-Phenanthroline, 4-cyano-  (C13H7N3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        110Phenanthroline4Cyano;
+formula     C13H7N3;
+reviewStatus interim;
+InChIKey    CUXAWUIILQTNRW-UHFFFAOYSA-N;
+MW          205.220;      // g/mol [origin=calculated method=formula-sum]
+Tc          1017.81;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          34.684;      // bar [origin=predictive method=joback]
+omega       0.8417;      // -   [origin=derived method=lee-kesler]
+Tb          747.52;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      61455.3;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.5930472  2240.1478  -123.057);
+    Trange        (200.0  767.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.3390703  0.0013721  0);
+    Trange        (200.0  747.5);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.94273;
+        B     2780.1055;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  747.5;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.9648274;
+        D     8.182e-05;
+        E     0;
+        Tmin  200.0;
+        Tmax  747.5;
+    }
+}

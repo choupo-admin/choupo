@@ -1,0 +1,70 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1-[(3,3,4,4,5,5,6,6,7,7,8,8,8-tridecafluorooctyl)oxy]tetradecane  (C22H33F13O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        13344556677888TridecafluorooctylOxyTetradecane;
+formula     C22H33F13O;
+reviewStatus interim;
+InChIKey    BXZVVDOKDBKQQG-UHFFFAOYSA-N;
+MW          560.479;      // g/mol [origin=calculated method=formula-sum]
+Tc          763.64;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          6.860;      // bar [origin=predictive method=joback]
+omega       0.6221;      // -   [origin=derived method=lee-kesler]
+Tb          623.54;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      62677.7;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.2049711  2094.1366  -124.844);
+    Trange        (300.0  643.5);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1414.2358 -0.98279611 0.00026634793);
+    Trange        (300.0  623.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  6.4972215  0.000959  0);
+    Trange        (300.0  623.5);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.15495;
+        B     2173.5154;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  300.0;
+        Tmax  623.5;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -2.110374;
+        D     -0.0001786;
+        E     0;
+        Tmin  300.0;
+        Tmax  623.5;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.037061643;
+    B     0;
+    Tc    959.29;
+    n     1.04888;
+    Tmin  300.0;
+    Tmax  623.5;
+}

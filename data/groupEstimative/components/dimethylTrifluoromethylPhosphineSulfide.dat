@@ -1,0 +1,73 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: dimethyl(trifluoromethyl)phosphine sulfide  (C3H6F3PS)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        dimethylTrifluoromethylPhosphineSulfide;
+formula     C3H6F3PS;
+reviewStatus interim;
+InChIKey    BUXIJUVTXPKONZ-UHFFFAOYSA-N;
+MW          162.109;      // g/mol [origin=calculated method=formula-sum]
+Tb          448.30;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      42627.9;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.4486433  1781.6581  -47.2861);
+    Trange        (200.0  468.3);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1962.5731 -2.3689738 0.0010699191);
+    Trange        (200.0  448.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.7924703  0.00182287  0);
+    Trange        (200.0  448.3);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -11.665323;
+        B     1526.9104;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  448.3;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.8618996;
+        D     -0.00173192;
+        E     0;
+        Tmin  200.0;
+        Tmax  448.3;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.09270259;
+    B     0;
+    Tc    689.69;
+    n     2.28298;
+    Tmin  200.0;
+    Tmax  448.3;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (15.983891 0.39854898 -0.00026328444 6.6586846e-08);
+    Trange        (298.15  1000);
+}

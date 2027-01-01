@@ -1,0 +1,32 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Methylprednisolone  (C22H30O5)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        methylprednisolone;
+formula     C22H30O5;
+reviewStatus interim;
+InChIKey    VHRSUDSXCMQTMA-PJHHCJLFSA-N;
+MW          374.477;      // g/mol [origin=calculated method=formula-sum]
+Tc          689.05;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          19.736;      // bar [origin=predictive method=joback]
+omega       1.5798;      // -   [origin=derived method=lee-kesler]
+Tb          562.54;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      17530.0;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (1.600138  878.59359  -11.5016);
+    Trange        (510.0  582.5);
+}
+surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
+{
+    A     0.065079812;
+    B     0;
+    Tc    865.45;
+    n     1.51052;
+    Tmin  510.0;
+    Tmax  562.5;
+}

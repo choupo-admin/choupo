@@ -1,25 +1,49 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: hexachlorobenzene  (C6Cl6, CAS 118-74-1)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: hexachlorobenzene  (C6Cl6)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        hexachlorobenzene;
 formula     C6Cl6;
+reviewStatus interim;
 CAS         118-74-1;
 InChIKey    CKAPSXZOOQJIBF-UHFFFAOYSA-N;
 MW          284.766;      // g/mol [origin=calculated method=formula-sum]
-Tc          869.00;      // K   [origin=predictive method=joback]
+Tc          864.22;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          32.283;      // bar [origin=predictive method=joback]
-omega       0.5454;      // -   [origin=predictive method=lee-kesler]
-Tb          613.04;      // K   [origin=predictive method=joback]
-HvapTb      60846.0;      // J/mol [origin=predictive method=joback]
+omega       0.5454;      // -   [origin=derived method=lee-kesler]
+Tb          609.66;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      52530.1;      // J/mol [origin=derived method=Clapeyron]
+Tm          503.80;      // K   [origin=measured doi=10.1016/j.tca.2015.01.017,10.1016/j.tca.2017.09.023]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (3.9127769  2067.8546  -80.4007);
+    Trange        (503.8  629.7);
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -2.0069184;
+        D     -0.00084353;
+        E     0;
+        Tmin  503.8;
+        Tmax  609.7;
+    }
+}
+surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
+{
+    A     0.053527958;
+    B     0;
+    Tc    937.94;
+    n     1.11024;
+    Tmin  503.8;
+    Tmax  609.7;
 }
 idealGasHeatCapacity
 {
@@ -27,14 +51,16 @@ idealGasHeatCapacity
     coefficients  (112.37 0.2382 -0.000121 1.52e-08);
     Trange        (200 1000);
 }
-groups
-{
-    unifac ( { group ACCl; count 6; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
-    joback ( { group dC_ring; count 6; } { group Cl; count 6; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
-}
-aliases     ( "1,2,3,4,5,6-hexakis(chloranyl)benzene" "perchlorobenzene" "benzene, hexachloro-" "anticarie" "sanocide" "phenyl perchloryl" "hexachlorbenzol" "snieciotox" "amatin" "bunt-cure" "bunt-no-more" "no bunt liquid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -82430.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     452.97;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-7680.0
 }
+groups
+{
+    unifac ( { group ACCl; count 6; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACCl; count 6; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group dC_ring; count 6; } { group Cl; count 6; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1,2,3,4,5,6-hexakis(chloranyl)benzene" "perchlorobenzene" "benzene, hexachloro-" "anticarie" "sanocide" "phenyl perchloryl" "hexachlorbenzol" "snieciotox" "amatin" "bunt-cure" "bunt-no-more" "no bunt liquid" );

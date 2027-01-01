@@ -1,0 +1,42 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyrimidine, 4-hydroxy-6-mercapto-  (C4H4N2OS)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        pyrimidine4Hydroxy6Mercapto;
+formula     C4H4N2OS;
+reviewStatus interim;
+InChIKey    QXFVCKOCNCYDQD-UHFFFAOYSA-N;
+MW          128.149;      // g/mol [origin=calculated method=formula-sum]
+Tc          904.07;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          89.675;      // bar [origin=predictive method=joback]
+omega       0.6129;      // -   [origin=derived method=lee-kesler]
+Tb          598.54;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      57525.2;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.2791243  2177.3121  -89.0331);
+    Trange        (200.0  618.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.8423118  0.00166678  0);
+    Trange        (200.0  598.5);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.405665;
+        B     2787.2622;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  598.5;
+    }
+}

@@ -14,7 +14,7 @@ MW          257.462;      // g/mol [origin=calculated method=formula-sum]
 Tc          831.50;      // K   [origin=predictive method=joback]
 Pc          13.657;      // bar [origin=predictive method=joback]
 omega       0.9227;      // -   [origin=predictive method=lee-kesler]
-Tb          660.19;      // K   [origin=predictive method=joback]
+Tb          660.19;      // K   [origin=predictive method=joback]  indicative only: Joback runs 40-60 K high here
 HvapTb      63873.0;      // J/mol [origin=predictive method=joback]
 
 vaporPressure
@@ -30,11 +30,13 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 2; } { group CH2; count 11; } { group CH; count 1; } { group CH2O; count 1; } { group CH2NH2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 11; } { group CH; count 1; } { group CH2O; count 1; } { group CH2NH2; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group CH2; count 13; } { group CH; count 1; } { group O; count 1; } { group NH2; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1-propanamine, 3-(c11-14-isoalkyloxy) derivs., c13-rich" "3-(isotridecyloxy)propylamine" "3-isotridecyloxy propylamine" "propylamine, 3-isotridecoxy-" "3-(11-methyldodecoxy)-1-propanamine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -477280.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     832.59;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=42850.0
 }

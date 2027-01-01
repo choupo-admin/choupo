@@ -1,0 +1,57 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: cyclohexanecarboxylic acid, 4-oxo-  (C7H10O3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        cyclohexanecarboxylicAcid4Oxo;
+formula     C7H10O3;
+reviewStatus interim;
+InChIKey    OWLXUYGCLDGHJJ-UHFFFAOYSA-N;
+MW          142.154;      // g/mol [origin=calculated method=formula-sum]
+Tc          801.15;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          41.039;      // bar [origin=predictive method=joback]
+omega       0.7157;      // -   [origin=derived method=lee-kesler]
+Tb          570.91;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      63528.8;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.8297663  2285.7697  -97.0786);
+    Trange        (200.0  590.9);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1476.6314 -1.0555136 0.00030251116);
+    Trange        (200.0  570.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.9097543  0.00194007  0);
+    Trange        (200.0  570.9);
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.5606724;
+        D     -0.00085028;
+        E     0;
+        Tmin  200.0;
+        Tmax  570.9;
+    }
+}
+surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
+{
+    A     0.059964922;
+    B     0;
+    Tc    878.32;
+    n     0.835211;
+    Tmin  200.0;
+    Tmax  570.9;
+}

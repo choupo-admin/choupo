@@ -11,16 +11,8 @@ formula     C44H85NO;
 CAS         87075-61-4;
 InChIKey    ABCFHTQGKNXCHE-UHFFFAOYSA-N;
 MW          644.17;      // g/mol [origin=calculated method=formula-sum]
-Tc          1927.23;      // K   [origin=predictive method=joback]
-Pc          3.612;      // bar [origin=predictive method=joback]
-omega       -0.4786;      // -   [origin=predictive method=lee-kesler]
-Tb          1318.68;      // K   [origin=predictive method=joback]
-HvapTb      126636.0;      // J/mol [origin=predictive method=joback]
+// Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
 
-vaporPressure
-{
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
-}
 idealGasHeatCapacity
 {
     model         polynomial;   // J/(mol K), T in K [est: joback_gc]
@@ -30,11 +22,13 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 2; } { group CH2; count 36; } { group CH=CH; count 2; } { group CONHCH2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 36; } { group CH=CH; count 2; } { group CONHCH2; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group CH2; count 37; } { group dCH; count 4; } { group CdO; count 1; } { group NH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "13-docosenamide, n-(13z)-13-docosenyl-, (13z)-" "13-docosenamide, n-(13z)-13-docosen-1-yl-, (13z)-" "(z)-n-[(z)-docos-13-enyl]docos-13-enamide" "13-docosenamide,n-(13z)-13-docosen-1-yl-, (13z)-" "13-docosenamide,n-(13z)-13-docosenyl-, (13z)- (9ci); 13-docosenamide, n-13-docosenyl-, (z,z)-;erucyl erucamide; kemamide e 221; n-erucyl erucamide" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -776160.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1924.1;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=440510.0
 }

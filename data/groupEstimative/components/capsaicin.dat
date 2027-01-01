@@ -1,25 +1,73 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: capsaicin  (C18H27NO3, CAS 404-86-4)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: capsaicin  (C18H27NO3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        capsaicin;
 formula     C18H27NO3;
+reviewStatus interim;
 CAS         404-86-4;
 InChIKey    YKPUWZUDDOIDPM-SOFGYWHQSA-N;
 MW          305.418;      // g/mol [origin=calculated method=formula-sum]
-Tc          1066.71;      // K   [origin=predictive method=joback]
+Tc          893.79;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          17.924;      // bar [origin=predictive method=joback]
-omega       1.2293;      // -   [origin=predictive method=lee-kesler]
-Tb          853.90;      // K   [origin=predictive method=joback]
-HvapTb      86776.0;      // J/mol [origin=predictive method=joback]
+omega       1.2293;      // -   [origin=derived method=lee-kesler]
+Tb          715.48;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      73489.1;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.1572656  2298.4823  -161.834);
+    Trange        (340.0  735.5);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1479.4217 -1.4375772 0.00049058954);
+    Trange        (340.0  715.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  6.2337029  0.00059346  0);
+    Trange        (340.0  715.5);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -19.028473;
+        B     5525.1846;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  340.0;
+        Tmax  715.5;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.3725018;
+        D     -0.00103471;
+        E     0;
+        Tmin  340.0;
+        Tmax  715.5;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.064810968;
+    B     0;
+    Tc    1100.74;
+    n     1.97315;
+    Tmin  340.0;
+    Tmax  715.5;
 }
 idealGasHeatCapacity
 {
@@ -27,14 +75,16 @@ idealGasHeatCapacity
     coefficients  (-26.215 1.74096 -0.00118182 3.3026e-07);
     Trange        (200 1000);
 }
-groups
-{
-    unifac ( { group CH3; count 2; } { group CH2; count 4; } { group CH; count 1; } { group CH=CH; count 1; } { group ACH; count 3; } { group AC; count 2; } { group ACOH; count 1; } { group CH3O; count 1; } { group CONHCH2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
-    joback ( { group CH3; count 3; } { group CH2; count 5; } { group CH; count 1; } { group dCH; count 2; } { group dCH_ring; count 3; } { group dC_ring; count 3; } { group OH_phenol; count 1; } { group O; count 1; } { group CdO; count 1; } { group NH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
-}
-aliases     ( "(e)-n-[(3-methoxy-4-oxidanyl-phenyl)methyl]-8-methyl-non-6-enamide" "zostrix" "(e)-capsaicin" "styptysat" "axsain" "qutenza" "capsaicine" "transacin" "e-capsaicin" "isodecenoic acid vanillylamide" "capsaicin [usan]" "neurotoxic" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -446490.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     833.55;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-17910.0
 }
+groups
+{
+    unifac ( { group CH3; count 2; } { group CH2; count 4; } { group CH; count 1; } { group CH=CH; count 1; } { group ACH; count 3; } { group AC; count 2; } { group ACOH; count 1; } { group CH3O; count 1; } { group CONHCH2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 4; } { group CH; count 1; } { group CH=CH; count 1; } { group ACH; count 3; } { group AC; count 2; } { group ACOH; count 1; } { group CH3O; count 1; } { group CONHCH2; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 3; } { group CH2; count 5; } { group CH; count 1; } { group dCH; count 2; } { group dCH_ring; count 3; } { group dC_ring; count 3; } { group OH_phenol; count 1; } { group O; count 1; } { group CdO; count 1; } { group NH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "(e)-n-[(3-methoxy-4-oxidanyl-phenyl)methyl]-8-methyl-non-6-enamide" "zostrix" "(e)-capsaicin" "styptysat" "axsain" "qutenza" "capsaicine" "transacin" "e-capsaicin" "isodecenoic acid vanillylamide" "capsaicin [usan]" "neurotoxic" );

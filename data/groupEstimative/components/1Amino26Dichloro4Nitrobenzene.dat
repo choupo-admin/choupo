@@ -1,0 +1,55 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1-amino-2,6-dichloro-4-nitrobenzene  (C6H4Cl2N2O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        1Amino26Dichloro4Nitrobenzene;
+formula     C6H4Cl2N2O2;
+reviewStatus interim;
+InChIKey    BIXZHMJUSMUDOQ-UHFFFAOYSA-N;
+MW          207.010;      // g/mol [origin=calculated method=formula-sum]
+Tc          834.16;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          43.684;      // bar [origin=predictive method=joback]
+omega       0.7621;      // -   [origin=derived method=lee-kesler]
+Tb          595.98;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      50993.1;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: boiling point within 25 K for half of the compounds
+    coefficients  (4.1001568  2235.5796  -49.9758);
+    Trange        (470.0  616.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.0353162  0.00150093  0);
+    Trange        (470.0  596.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -10.595804;
+        B     1645.1223;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  470.0;
+        Tmax  596.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.744864;
+        D     -0.0007958;
+        E     0;
+        Tmin  470.0;
+        Tmax  596.0;
+    }
+}

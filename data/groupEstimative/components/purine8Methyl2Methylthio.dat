@@ -1,0 +1,42 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: purine, 8-methyl-2-methylthio-  (C7H8N4S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        purine8Methyl2Methylthio;
+formula     C7H8N4S;
+reviewStatus interim;
+InChIKey    IECSIYHEINZKEW-UHFFFAOYSA-N;
+MW          180.229;      // g/mol [origin=calculated method=formula-sum]
+Tc          945.67;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          54.066;      // bar [origin=predictive method=joback]
+omega       0.7471;      // -   [origin=derived method=lee-kesler]
+Tb          664.07;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      59157.7;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.9457368  2215.4473  -101.775);
+    Trange        (200.0  684.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.3950762  0.00138664  0);
+    Trange        (200.0  664.1);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -16.496817;
+        B     4010.0718;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  664.1;
+    }
+}

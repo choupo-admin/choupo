@@ -1,0 +1,61 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: ethane, 1,2-bis(di-2-aminoethylamino)-  (C10H28N6)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        ethane12BisDi2Aminoethylamino;
+formula     C10H28N6;
+reviewStatus interim;
+InChIKey    BPFBNAXGHSFGDC-UHFFFAOYSA-N;
+MW          232.376;      // g/mol [origin=calculated method=formula-sum]
+Tc          839.38;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          26.191;      // bar [origin=predictive method=joback]
+omega       1.3710;      // -   [origin=derived method=lee-kesler]
+Tb          663.44;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      46091.7;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.2001822  1865.6574  -79.4158);
+    Trange        (200.0  683.4);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1427.8006 -1.5464557 0.0006001127);
+    Trange        (200.0  663.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.9233495  0.00126645  0);
+    Trange        (200.0  663.4);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -17.620819;
+        B     4389.813;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  663.4;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.43521;
+        D     -0.0006402;
+        E     0;
+        Tmin  200.0;
+        Tmax  663.4;
+    }
+}

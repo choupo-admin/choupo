@@ -1,40 +1,91 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 2,3,4,6-tetrachlorophenol  (C6H2Cl4O, CAS 58-90-2)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 2,3,4,6-tetrachlorophenol  (C6H2Cl4O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        2346Tetrachlorophenol;
 formula     C6H2Cl4O;
+reviewStatus interim;
 CAS         58-90-2;
 InChIKey    VGVRPFIJEJYOFN-UHFFFAOYSA-N;
 MW          231.881;      // g/mol [origin=calculated method=formula-sum]
-Tc          865.60;      // K   [origin=predictive method=joback]
+Tc          814.81;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          44.033;      // bar [origin=predictive method=joback]
-omega       0.6666;      // -   [origin=predictive method=lee-kesler]
-Tb          608.84;      // K   [origin=predictive method=joback]
-HvapTb      63766.0;      // J/mol [origin=predictive method=joback]
+omega       0.6666;      // -   [origin=derived method=lee-kesler]
+Tb          573.12;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      53101.4;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.1982048  2081.481  -76.637);
+    Trange        (350.0  593.1);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1979.4358 -1.1391206 0.00026484771);
+    Trange        (350.0  573.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.134185  0.0010869  0);
+    Trange        (350.0  573.1);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.112108;
+        B     2249.7158;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  350.0;
+        Tmax  573.1;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.9851488;
+        D     -0.00065131;
+        E     0;
+        Tmin  350.0;
+        Tmax  573.1;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.060676212;
+    B     0;
+    Tc    881.72;
+    n     0.982063;
+    Tmin  350.0;
+    Tmax  573.1;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (49.07 0.4982 -0.00047064 1.801e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (39.201722 0.60373213 -0.00055834307 2.002964e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -196416.5;      // J/mol ideal gas [network, indicative only]
+    s_298     420.379;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 73759.0; }
 }
 groups
 {
     unifac ( { group ACH; count 1; } { group ACOH; count 1; } { group ACCl; count 4; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 1; } { group ACOH; count 1; } { group ACCl; count 4; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group dCH_ring; count 1; } { group dC_ring; count 5; } { group Cl; count 4; } { group OH_phenol; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2,3,4,6-tetrakis(chloranyl)phenol" "dowicide 6" "chlorophenols" "phenol, 2,3,4,6-tetrachloro-" "2,4,5,6-tetrachlorophenol" "2,3,4,6-tetrachloro-phenol" "2,3,4,6-tetrachlorophenol solution" "dowicide f" "1-hydroxy-2,3,4,6-tetrachlorobenzene" "2,3,4,6-tetrachlorophenol [polychlorophenols and their sodium salts]" "2,3,4,6-tetrachlorophenol sodium salt" "2,4,6-tetrachlorophenol" );
-standardThermochemistry
-{
-    dHf_298   -205320.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     424.94;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-119180.0
-}

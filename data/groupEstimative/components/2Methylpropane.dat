@@ -1,0 +1,84 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-methylpropane  (C4H10)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        2Methylpropane;
+formula     C4H10;
+reviewStatus interim;
+InChIKey    NNPPMTNAJDCUHE-UHFFFAOYSA-N;
+MW          58.124;      // g/mol [origin=calculated method=formula-sum]
+Tc          407.85;      // K   [origin=measured doi=10.1007/s10765-017-2256-0,10.1016/j.jct.2006.03.008,10.1021/je0496589,10.1021/je700132w]
+Pc          36.330;      // bar [origin=measured doi=10.1016/j.jct.2006.03.008,10.1021/je0496589,10.1021/je700132w]
+omega       0.1833;      // -   [origin=derived method=lee-kesler]
+Tb          261.58;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      23009.5;      // J/mol [origin=derived method=Clapeyron]
+Tm          113.71;      // K   [origin=measured doi=10.1021/je9001575]
+
+vaporPressure
+{
+    model         Antoine;   // network anchored to measurements
+    // sources: doi:10.1016/j.fluid.2009.12.029 doi:10.1016/j.fluid.2013.12.015 doi:10.1016/j.fluid.2014.09.017 doi:10.1016/j.fluid.2016.01.028
+    //          doi:10.1016/j.jct.2004.07.017 doi:10.1016/j.jct.2005.05.019 doi:10.1016/j.jct.2012.10.003 doi:10.1016/j.jct.2014.03.014
+    //          doi:10.1021/acs.jced.7b00964 doi:10.1021/je030106k doi:10.1021/je049672l doi:10.1021/je050317k
+    //          doi:10.1021/je2011055 doi:10.1021/je7001539 doi:10.1021/je9001575
+    coefficients  (4.0042641  910.27222  -33.934);
+    Trange        (200.0  281.6);
+}
+liquidDensity
+{
+    model         polynomial;   // measured-fit
+    // sources: doi:10.1016/j.fluid.2009.12.029 doi:10.1016/j.jct.2004.07.017 doi:10.1016/j.jct.2005.05.019 doi:10.1016/j.jct.2008.04.003
+    //          doi:10.1021/acs.jced.6b00980 doi:10.1021/je049672l doi:10.1021/je050328d
+    coefficients  (657.6844 0.97987414 -0.0044899159);
+    Trange        (200.0  261.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // measured-fit
+    // sources: doi:10.1016/j.jct.2017.03.033
+    coefficients  (0  0  4.341416  0.00200992  0);
+    Trange        (200.0  261.6);
+}
+liquidViscosity
+{
+    chemsepEq101   // measured-fit
+    // sources: doi:10.1016/j.fluid.2009.12.029
+    {
+        A     -11.312597;
+        B     775.85324;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  261.6;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.3397842;
+        D     -0.00338479;
+        E     0;
+        Tmin  200.0;
+        Tmax  261.6;
+    }
+}
+surfaceTension   // measured-fit
+{
+    // sources: doi:10.1016/j.fluid.2009.09.005 doi:10.1016/j.fluid.2011.12.015 doi:10.1021/acs.jced.7b00543 doi:10.1021/je034093m
+    A     0.023541529;
+    B     0;
+    Tc    407.85;
+    n     0.473729;
+    Tmin  200.0;
+    Tmax  261.6;
+}
+groups
+{
+    unifacDortmund ( { group CH3; count 3; } { group CH; count 1; } );   // modified UNIFAC (Dortmund) groups
+}

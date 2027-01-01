@@ -1,0 +1,57 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1-Benzoyl-1-phenylhydrazine  (C13H12N2O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        1Benzoyl1Phenylhydrazine;
+formula     C13H12N2O;
+reviewStatus interim;
+InChIKey    LACXDWHPYQPMCP-UHFFFAOYSA-N;
+MW          212.252;      // g/mol [origin=calculated method=formula-sum]
+Tc          955.81;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          35.179;      // bar [origin=predictive method=joback]
+omega       0.8157;      // -   [origin=derived method=lee-kesler]
+Tb          698.82;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      62360.8;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.8533146  2219.47  -121.975);
+    Trange        (350.0  718.8);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1564.3682 -1.4048448 0.00045256252);
+    Trange        (350.0  698.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.4323676  0.00135402  0);
+    Trange        (350.0  698.8);
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.8804956;
+        D     -5.162e-05;
+        E     0;
+        Tmin  350.0;
+        Tmax  698.8;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.069278979;
+    B     0;
+    Tc    1075.11;
+    n     1.60184;
+    Tmin  350.0;
+    Tmax  698.8;
+}

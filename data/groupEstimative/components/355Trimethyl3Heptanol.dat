@@ -30,11 +30,13 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 5; } { group CH2; count 3; } { group C; count 2; } { group OH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 5; } { group CH2; count 3; } { group C; count 2; } { group OH_t; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 5; } { group CH2; count 3; } { group C; count 2; } { group OH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "3,5,5-trimethylheptan-3-ol" "agn-pc-03wg0l" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -419460.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     518.66;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-97820.0
 }

@@ -30,11 +30,13 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 1; } { group CH2; count 6; } { group CF3; count 1; } { group COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 6; } { group CF3; count 1; } { group COO; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2; count 6; } { group C; count 1; } { group F; count 3; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "heptyl 2,2,2-tris(fluoranyl)ethanoate" "heptyl trifluoroacetate" "heptyl 2,2,2-trifluoroacetate" "acetic acid, trifluoro-, heptyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1143450.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     614.08;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-867060.0
 }

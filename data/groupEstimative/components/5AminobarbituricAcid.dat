@@ -1,0 +1,11 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 5-aminobarbituric acid  (C4H5N3O3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        5AminobarbituricAcid;
+formula     C4H5N3O3;
+reviewStatus interim;
+InChIKey    PSQZLWHRJMYZHD-UHFFFAOYSA-N;
+MW          143.102;      // g/mol [origin=calculated method=formula-sum]

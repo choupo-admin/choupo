@@ -1,40 +1,91 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: isopropyl acetoacetate  (C7H12O3, CAS 542-08-5)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: Isopropyl 3-oxobutanoate  (C7H12O3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        isopropylAcetoacetate;
 formula     C7H12O3;
+reviewStatus interim;
 CAS         542-08-5;
 InChIKey    GVIIRWAJDFKJMJ-UHFFFAOYSA-N;
-MW          144.17;      // g/mol [origin=calculated method=formula-sum]
-Tc          659.16;      // K   [origin=predictive method=joback]
+MW          144.170;      // g/mol [origin=calculated method=formula-sum]
+Tc          637.73;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          30.390;      // bar [origin=predictive method=joback]
-omega       0.5966;      // -   [origin=predictive method=lee-kesler]
-Tb          471.41;      // K   [origin=predictive method=joback]
-HvapTb      44941.0;      // J/mol [origin=predictive method=joback]
+omega       0.5966;      // -   [origin=derived method=lee-kesler]
+Tb          456.09;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      46548.0;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.6749203  1865.2354  -56.6128);
+    Trange        (250.0  476.1);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1351.5512 -1.3015023 0.00048335988);
+    Trange        (250.0  456.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.1598129  0.0014922  0);
+    Trange        (250.0  456.1);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.939353;
+        B     1659.8726;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  250.0;
+        Tmax  456.1;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.4687192;
+        D     -0.00154829;
+        E     0;
+        Tmin  250.0;
+        Tmax  456.1;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.058419277;
+    B     0;
+    Tc    701.68;
+    n     1.20681;
+    Tmin  250.0;
+    Tmax  456.1;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (27.611 0.59196 -0.0002469 5.46e-09);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-0.65011943 0.7338629 -0.00043976392 9.8892921e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -631429.0;      // J/mol ideal gas [network, indicative only]
+    s_298     497.715;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 55536.0; }
 }
 groups
 {
     unifac ( { group CH3; count 2; } { group CH; count 1; } { group CH3CO; count 1; } { group CH2COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH; count 1; } { group CH3CO; count 1; } { group CH2COO; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 3; } { group CH2; count 1; } { group CH; count 1; } { group CdO; count 1; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "propan-2-yl 3-oxidanylidenebutanoate" "acetoacetic acid isopropyl ester" "propan-2-yl 3-oxobutanoate" "butanoic acid, 3-oxo-, 1-methylethyl ester" "methylethyl 3-oxobutanoate" "isopropyl 3-oxobutyrate" "isopropyl 3-oxobutanoate" "acetoacetic acid, isopropyl ester" "3-oxobutyric acid isopropyl ester" "3-oxo-butyric acid isopropyl ester" "3-oxobutanoic acid isopropyl ester" "3-oxobutanoic acid propan-2-yl ester" );
-standardThermochemistry
-{
-    dHf_298   -622950.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     497.12;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-433670.0
-}

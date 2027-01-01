@@ -30,11 +30,13 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH2; count 2; } { group CH; count 1; } { group FCH2O; count 1; } { group COOH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group c-CH2OCH2; count 1; } { group COOH; count 1; } { group c-CH2; count 1; } { group c-CH; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2_ring; count 3; } { group CH_ring; count 1; } { group O_ring; count 1; } { group COOH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "oxolane-3-carboxylic acid" "tetrahydro-3-furoic acid" "tetrahydro-furan-3-carboxylic acid" "tetrahydro-3-furoicacid" "3-oxolanecarboxylic acid" "3-carboxytetrahydrofuran" "agn-pc-02wftr" "tetrahydro-3-furancarboxylic acid" "3-furancarboxylic acid, tetrahydro-" "(r)-tetrahydro-furan-3-carboxylic acid" "oxolane-3-carboxylic acid; 3-carboxytetrahydrofuran; tetrahydrofuran-3-carboxylic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -568320.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     302.16;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-402260.0
 }

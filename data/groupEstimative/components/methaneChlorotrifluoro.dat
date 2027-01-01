@@ -1,25 +1,39 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: methane, chlorotrifluoro-  (CClF3, CAS 75-72-9)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: chlorotrifluoromethane  (CClF3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        methaneChlorotrifluoro;
 formula     CClF3;
+reviewStatus interim;
 CAS         75-72-9;
 InChIKey    AFYPFACVUDMOHA-UHFFFAOYSA-N;
 MW          104.455;      // g/mol [origin=calculated method=formula-sum]
-Tc          403.84;      // K   [origin=predictive method=joback]
+Tc          315.47;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          46.466;      // bar [origin=predictive method=joback]
-omega       0.2016;      // -   [origin=predictive method=lee-kesler]
-Tb          254.49;      // K   [origin=predictive method=joback]
-HvapTb      18458.0;      // J/mol [origin=predictive method=joback]
+omega       0.2016;      // -   [origin=derived method=lee-kesler]
+Tb          198.80;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      17492.9;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.3290677  808.48668  -11.7979);
+    Trange        (200.0  230.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -10.886187;
+        B     598.64844;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  230.0;
+    }
 }
 idealGasHeatCapacity
 {
@@ -27,14 +41,15 @@ idealGasHeatCapacity
     coefficients  (8.67 0.2668 -0.000272 9.84e-08);
     Trange        (200 1000);
 }
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -676790.0;      // J/mol ideal-gas [origin=predictive method=joback]
+    s_298     284.6;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-635980.0
+}
 groups
 {
     unifac ( { group CClF3; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
     joback ( { group C; count 1; } { group F; count 3; } { group Cl; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "chloranyl-tris(fluoranyl)methane" "trifluoromethyl chloride" "monochlorotrifluoromethane" "chlorotrifluoromethane" "trifluorochloromethane" "fluorocarbon 13" "arcton 3" "genetron 13" "frigen 13" "cfc-13" "freon 13" "trifluoromonochlorocarbon" );
-standardThermochemistry
-{
-    dHf_298   -676790.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     284.6;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-635980.0
-}

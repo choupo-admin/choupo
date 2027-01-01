@@ -1,0 +1,63 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyrimidine, 2-butylamino-4-methyl-  (C9H15N3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        pyrimidine2Butylamino4Methyl;
+formula     C9H15N3;
+reviewStatus interim;
+InChIKey    FIWBMWDSMYHWSU-UHFFFAOYSA-N;
+MW          165.240;      // g/mol [origin=calculated method=formula-sum]
+Tc          828.18;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          28.024;      // bar [origin=predictive method=joback]
+omega       0.6277;      // -   [origin=derived method=lee-kesler]
+Tb          599.12;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      63362.4;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.5570532  2246.5814  -105.51);
+    Trange        (200.0  619.1);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1372.0053 -1.3578133 0.00050096353);
+    Trange        (200.0  599.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.3412529  0.00146744  0);
+    Trange        (200.0  599.1);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -14.855242;
+        B     3177.3738;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  599.1;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.067048345;
+    B     0;
+    Tc    921.72;
+    n     1.53952;
+    Tmin  200.0;
+    Tmax  599.1;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-31.44287 0.90648448 -0.00057400504 1.3767179e-07);
+    Trange        (298.15  1000);
+}

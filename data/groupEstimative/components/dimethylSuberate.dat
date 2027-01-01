@@ -1,40 +1,91 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: dimethyl suberate  (C10H18O4, CAS 1732-09-8)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: dimethyl octanedioate  (C10H18O4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        dimethylSuberate;
 formula     C10H18O4;
+reviewStatus interim;
 CAS         1732-09-8;
 InChIKey    LNLCRJXCNQABMV-UHFFFAOYSA-N;
-MW          202.25;      // g/mol [origin=calculated method=formula-sum]
-Tc          719.80;      // K   [origin=predictive method=joback]
-Pc          21.276;      // bar [origin=predictive method=joback]
-omega       0.7977;      // -   [origin=predictive method=lee-kesler]
-Tb          544.84;      // K   [origin=predictive method=joback]
-HvapTb      52668.0;      // J/mol [origin=predictive method=joback]
+MW          202.250;      // g/mol [origin=calculated method=formula-sum]
+Tc          723.00;      // K   [origin=measured doi=10.1021/je0602418]
+Pc          23.000;      // bar [origin=measured doi=10.1021/je0602418]
+omega       0.5962;      // -   [origin=derived method=lee-kesler]
+Tb          528.77;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      57902.3;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.7447401  2076.1874  -90.6662);
+    Trange        (280.0  548.8);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1342.7834 -1.1482076 0.00037732163);
+    Trange        (280.0  528.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.5344773  0.00132  0);
+    Trange        (280.0  528.8);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -12.476161;
+        B     2090.2366;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  280.0;
+        Tmax  528.8;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.5225622;
+        D     -0.00127124;
+        E     0;
+        Tmin  280.0;
+        Tmax  528.8;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.05330325;
+    B     0;
+    Tc    723.00;
+    n     0.96597;
+    Tmin  280.0;
+    Tmax  528.8;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (44.616 0.84424 -0.000331 -6.4e-09);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-0.71789885 1.036028 -0.00059853691 1.2553516e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -856654.0;      // J/mol ideal gas [network, expected within the project tolerance]
+    s_298     662.903;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 82076.3; }
 }
 groups
 {
     unifac ( { group CH3; count 2; } { group CH2; count 4; } { group CH2COO; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 4; } { group CH2COO; count 2; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group CH2; count 6; } { group COO; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "dimethyl octanedioate" "octanedioic acid, dimethyl ester" "suberic acid, dimethyl ester" "octanedioic acid dimethyl ester" "suberic acid dimethyl ester" "octanedioic acid, 1,8-dimethyl ester" "dimethyl octane-1,8-dioate" "octanedioic acid dimethyl" "1,8-dimethyl octanedioate" "octanedioic acid,dimethyl ester" "dimethyl 1,6-hexanedicarboxylate" "octanedioic acid,1,8-dimethyl ester" );
-standardThermochemistry
-{
-    dHf_298   -884290.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     648.09;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-587420.0
-}

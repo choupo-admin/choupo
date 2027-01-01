@@ -1,40 +1,64 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 3,4-dihydroxyphenylacetic acid  (C8H8O4, CAS 102-32-9)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: acetic acid, 2-(3,4-dihydroxyphenyl)-  (C8H8O4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        34DihydroxyphenylaceticAcid;
 formula     C8H8O4;
+reviewStatus interim;
 CAS         102-32-9;
 InChIKey    CFFZDZCDUFSOFZ-UHFFFAOYSA-N;
 MW          168.148;      // g/mol [origin=calculated method=formula-sum]
-Tc          961.88;      // K   [origin=predictive method=joback]
+Tc          861.50;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          62.196;      // bar [origin=predictive method=joback]
-omega       1.2785;      // -   [origin=predictive method=lee-kesler]
-Tb          716.07;      // K   [origin=predictive method=joback]
-HvapTb      78870.0;      // J/mol [origin=predictive method=joback]
+omega       1.2785;      // -   [origin=derived method=lee-kesler]
+Tb          641.34;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      72216.9;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.6213944  2323.0386  -138.046);
+    Trange        (200.0  661.3);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1823.9419 -1.8433534 0.00068292462);
+    Trange        (200.0  641.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.2880763  0.00132175  0);
+    Trange        (200.0  641.3);
+}
+surfaceTension   // network, screening only
+{
+    A     0.074707797;
+    B     0;
+    Tc    986.67;
+    n     1.15121;
+    Tmin  200.0;
+    Tmax  641.3;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-51.529 1.0449 -0.00102792 4.037e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (2.2274375 0.76476457 -0.00051553754 1.3311049e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -676810.0;      // J/mol ideal-gas [origin=predictive method=joback]
+    s_298     467.26;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-524260.0
 }
 groups
 {
     unifac ( { group ACH; count 3; } { group ACCH2; count 1; } { group ACOH; count 2; } { group COOH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 3; } { group ACCH2; count 1; } { group ACOH; count 2; } { group COOH; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2; count 1; } { group dCH_ring; count 3; } { group dC_ring; count 3; } { group OH_phenol; count 2; } { group COOH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-[3,4-bis(oxidanyl)phenyl]ethanoic acid" "dopac" "homoprotocatechuic acid" "dopacetic acid" "benzeneacetic acid, 3,4-dihydroxy-" "homoprotocatechuate" "dihydroxyphenylacetic acid" "2-(3,4-dihydroxyphenyl)acetic acid" "4-carboxymethylcatechol" "acetic acid, (3,4-dihydroxyphenyl)-" "3,4-dihydroxybenzeneacetic acid" "3,4-dihydroxy-phenylacetic acid" );
-standardThermochemistry
-{
-    dHf_298   -676810.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     467.26;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-524260.0
-}

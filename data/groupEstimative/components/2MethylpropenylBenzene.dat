@@ -1,40 +1,91 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: (2-methylpropenyl)benzene  (C10H12, CAS 768-49-0)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: (2-Methyl-1-propenyl)benzene  (C10H12)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        2MethylpropenylBenzene;
 formula     C10H12;
+reviewStatus interim;
 CAS         768-49-0;
 InChIKey    BTOVVHWKPVSLBI-UHFFFAOYSA-N;
 MW          132.206;      // g/mol [origin=calculated method=formula-sum]
-Tc          678.54;      // K   [origin=predictive method=joback]
+Tc          677.38;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          31.210;      // bar [origin=predictive method=joback]
-omega       0.3288;      // -   [origin=predictive method=lee-kesler]
-Tb          459.12;      // K   [origin=predictive method=joback]
-HvapTb      40168.0;      // J/mol [origin=predictive method=joback]
+omega       0.3288;      // -   [origin=derived method=lee-kesler]
+Tb          458.34;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      43526.6;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.2824684  1690.0239  -63.1717);
+    Trange        (230.0  478.3);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1232.1172 -1.2453097 0.00048303887);
+    Trange        (230.0  458.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.027382  0.00142645  0);
+    Trange        (230.0  458.3);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.087963;
+        B     1248.1622;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  230.0;
+        Tmax  458.3;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.610111;
+        D     -0.0013999;
+        E     0;
+        Tmin  230.0;
+        Tmax  458.3;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.062322744;
+    B     0;
+    Tc    705.13;
+    n     1.24741;
+    Tmin  230.0;
+    Tmax  458.3;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-53.98 0.89484 -0.0006375 1.825e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-54.510412 0.91019297 -0.00068215655 2.1297535e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   100173.5;      // J/mol ideal gas [network, indicative only]
+    s_298     427.015;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 50046.0; }
 }
 groups
 {
     unifac ( { group CH3; count 2; } { group CH=C; count 1; } { group ACH; count 5; } { group AC; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH=C; count 1; } { group ACH; count 5; } { group AC; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group dCH; count 1; } { group dC; count 1; } { group dCH_ring; count 5; } { group dC_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-methylprop-1-enylbenzene" "2-methyl-1-phenylpropene" "2-methyl-1-phenyl-1-propene" "benzene, (2-methyl-1-propenyl)-" "1-phenyl-2-methylpropene" "(2-methyl-1-propenyl)benzene" "benzene, (2-methylpropenyl)-" "propene, 2-methyl-1-phenyl-" "1,1-dimethyl-2-phenylethylene" "1-propene, 2-methyl-1-phenyl-" "(2-methylprop-1-en-1-yl)benzene" "benzene, (2-methyl-1-propen-1-yl)-" );
-standardThermochemistry
-{
-    dHf_298   94230.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     428.37;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=217400.0
-}

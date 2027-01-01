@@ -1,0 +1,45 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: decaethylene glycol monododecyl ether  (C32H66O11)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        decaethyleneGlycolMonododecylEther;
+formula     C32H66O11;
+reviewStatus interim;
+InChIKey    KOMQWDINDMFMPD-UHFFFAOYSA-N;
+MW          626.869;      // g/mol [origin=calculated method=formula-sum]
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1277.7465 -0.98432464 0.00030145187);
+    Trange        (200.0  550.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  6.9093359  0.00095207  0);
+    Trange        (200.0  550.0);
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.7354264;
+        D     -0.00022068;
+        E     0;
+        Tmin  200.0;
+        Tmax  550.0;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.10192614;
+    B     0;
+    Tc    1153.85;
+    n     3.28895;
+    Tmin  200.0;
+    Tmax  550.0;
+}

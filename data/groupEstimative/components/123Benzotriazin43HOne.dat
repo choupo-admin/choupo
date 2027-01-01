@@ -1,0 +1,42 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,2,3-benzotriazin-4(3H )-one  (C7H5N3O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        123Benzotriazin43HOne;
+formula     C7H5N3O;
+reviewStatus interim;
+InChIKey    DMSSTTLDFWKBSX-UHFFFAOYSA-N;
+MW          147.137;      // g/mol [origin=calculated method=formula-sum]
+Tc          984.06;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          74.061;      // bar [origin=predictive method=joback]
+omega       0.7635;      // -   [origin=derived method=lee-kesler]
+Tb          678.16;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      60454.2;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.9090481  2218.991  -109.671);
+    Trange        (200.0  698.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.031701  0.00152949  0);
+    Trange        (200.0  678.2);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.670815;
+        B     2894.1714;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  678.2;
+    }
+}

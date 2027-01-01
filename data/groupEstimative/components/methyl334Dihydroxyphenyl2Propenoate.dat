@@ -1,0 +1,44 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: methyl 3-(3,4-dihydroxyphenyl)-2-propenoate  (C10H10O4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        methyl334Dihydroxyphenyl2Propenoate;
+formula     C10H10O4;
+reviewStatus interim;
+InChIKey    OCNYGKNIVPVPPX-HYXAFXHYSA-N;
+MW          194.186;      // g/mol [origin=calculated method=formula-sum]
+Tc          881.02;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          44.922;      // bar [origin=predictive method=joback]
+omega       1.0303;      // -   [origin=derived method=lee-kesler]
+Tb          651.04;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      71213.7;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.4962242  2297.6933  -139.362);
+    Trange        (430.0  671.0);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1808.1984 -1.8102572 0.00062897529);
+    Trange        (430.0  651.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.4907308  0.00126007  0);
+    Trange        (430.0  651.0);
+}
+surfaceTension   // network, screening only
+{
+    A     0.067553881;
+    B     0;
+    Tc    1001.60;
+    n     1.07957;
+    Tmin  430.0;
+    Tmax  651.0;
+}

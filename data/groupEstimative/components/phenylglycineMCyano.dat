@@ -1,0 +1,55 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: phenylglycine, m-cyano-  (C9H8N2O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        phenylglycineMCyano;
+formula     C9H8N2O2;
+reviewStatus interim;
+InChIKey    ZXEFJAWHZVPDKS-UHFFFAOYSA-N;
+MW          176.175;      // g/mol [origin=calculated method=formula-sum]
+Tc          962.30;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          35.054;      // bar [origin=predictive method=joback]
+omega       1.1066;      // -   [origin=derived method=lee-kesler]
+Tb          728.72;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      65420.0;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.8213697  2262.5826  -135.751);
+    Trange        (200.0  748.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.2847235  0.00152865  0);
+    Trange        (200.0  728.7);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.903916;
+        B     3765.9409;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  728.7;
+    }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-24.493381 0.90877207 -0.00064574902 1.7570574e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -108937.0;      // J/mol ideal gas [network, indicative only]
+    s_298     486.617;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 124036.0; }
+}

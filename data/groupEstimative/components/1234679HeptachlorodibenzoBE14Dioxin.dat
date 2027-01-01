@@ -1,0 +1,24 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,2,3,4,6,7,9-heptachlorodibenzo[b,e][1,4]dioxin  (C12HCl7O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        1234679HeptachlorodibenzoBE14Dioxin;
+formula     C12HCl7O2;
+reviewStatus interim;
+InChIKey    KTJJIBIRZGQFQZ-UHFFFAOYSA-N;
+MW          425.288;      // g/mol [origin=calculated method=formula-sum]
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -2.0975634;
+        D     -0.00045163;
+        E     0;
+        Tmin  200.0;
+        Tmax  550.0;
+    }
+}

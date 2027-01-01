@@ -1,0 +1,70 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: propanetricarboxylate  (C14H22O8)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        propanetricarboxylate;
+formula     C14H22O8;
+reviewStatus interim;
+InChIKey    WBBUYACCVIYKCV-UHFFFAOYSA-N;
+MW          318.322;      // g/mol [origin=calculated method=formula-sum]
+Tc          757.39;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          17.879;      // bar [origin=predictive method=joback]
+omega       1.4086;      // -   [origin=derived method=lee-kesler]
+Tb          614.83;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      69116.3;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.7480182  2354.7918  -118.276);
+    Trange        (200.0  634.8);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1563.2866 -1.452949 0.00050820655);
+    Trange        (200.0  614.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.9600682  0.0013643  0);
+    Trange        (200.0  614.8);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -16.478186;
+        B     4141.1836;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  614.8;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.6927982;
+        D     -0.00055139;
+        E     0;
+        Tmin  200.0;
+        Tmax  614.8;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.063745041;
+    B     0;
+    Tc    945.89;
+    n     1.5053;
+    Tmin  200.0;
+    Tmax  614.8;
+}

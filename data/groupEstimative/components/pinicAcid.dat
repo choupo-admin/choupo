@@ -1,25 +1,60 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: pinic acid  (C9H14O4, CAS 473-73-4)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: acetic acid, 2-(3-carboxy-2,2-dimethylcyclobutyl)-  (C9H14O4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        pinicAcid;
 formula     C9H14O4;
+reviewStatus interim;
 CAS         473-73-4;
 InChIKey    LEVONNIFUFSRKZ-UHFFFAOYSA-N;
 MW          186.207;      // g/mol [origin=calculated method=formula-sum]
-Tc          919.16;      // K   [origin=predictive method=joback]
+Tc          811.02;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          31.919;      // bar [origin=predictive method=joback]
-omega       1.0814;      // -   [origin=predictive method=lee-kesler]
-Tb          698.45;      // K   [origin=predictive method=joback]
-HvapTb      68272.0;      // J/mol [origin=predictive method=joback]
+omega       1.0814;      // -   [origin=derived method=lee-kesler]
+Tb          616.28;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      74450.9;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.8898214  2329.721  -139.278);
+    Trange        (200.0  636.3);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1506.5161 -1.1195882 0.00032764868);
+    Trange        (200.0  616.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.4257967  0.0011675  0);
+    Trange        (200.0  616.3);
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.473001;
+        D     -0.0010833;
+        E     0;
+        Tmin  200.0;
+        Tmax  616.3;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.052741356;
+    B     0;
+    Tc    948.12;
+    n     0.972592;
+    Tmin  200.0;
+    Tmax  616.3;
 }
 idealGasHeatCapacity
 {
@@ -27,14 +62,16 @@ idealGasHeatCapacity
     coefficients  (-89.569 1.34064 -0.0012066 4.629e-07);
     Trange        (200 1000);
 }
-groups
-{
-    unifac ( { group CH3; count 2; } { group CH2; count 2; } { group CH; count 2; } { group C; count 1; } { group COOH; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
-    joback ( { group CH3; count 2; } { group CH2; count 1; } { group CH2_ring; count 1; } { group CH_ring; count 2; } { group C_ring; count 1; } { group COOH; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
-}
-aliases     ( "3-(2-hydroxy-2-oxoethyl)-2,2-dimethyl-cyclobutane-1-carboxylic acid" "cyclobutaneacetic acid, 3-carboxy-2,2-dimethyl-" "3-carboxy-2,2-dimethylcyclobutanacetic acid" "3-(carboxymethyl)-2,2-dimethylcyclobutane-1-carboxylic acid" "cyclobutaneacetic acid, 3-carboxy-2,2-dimethyl-, (1r,3s)-rel-(+)-" "3-(carboxymethyl)-2,2-dimethylcyclobutanecarboxylic acid;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -888430.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     527.3;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-635180.0
 }
+groups
+{
+    unifac ( { group CH3; count 2; } { group CH2; count 2; } { group CH; count 2; } { group C; count 1; } { group COOH; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 1; } { group COOH; count 2; } { group c-CH2; count 1; } { group c-CH; count 2; } { group c-C; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group CH2; count 1; } { group CH2_ring; count 1; } { group CH_ring; count 2; } { group C_ring; count 1; } { group COOH; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "3-(2-hydroxy-2-oxoethyl)-2,2-dimethyl-cyclobutane-1-carboxylic acid" "cyclobutaneacetic acid, 3-carboxy-2,2-dimethyl-" "3-carboxy-2,2-dimethylcyclobutanacetic acid" "3-(carboxymethyl)-2,2-dimethylcyclobutane-1-carboxylic acid" "cyclobutaneacetic acid, 3-carboxy-2,2-dimethyl-, (1r,3s)-rel-(+)-" "3-(carboxymethyl)-2,2-dimethylcyclobutanecarboxylic acid;" );

@@ -1,0 +1,20 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: d-Arginine, D-tyrosyl-  (C15H23N5O4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        dArginineDTyrosyl;
+formula     C15H23N5O4;
+reviewStatus interim;
+InChIKey    JXNRXNCCROJZFB-VXGBXAGGSA-N;
+MW          337.380;      // g/mol [origin=calculated method=formula-sum]
+surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
+{
+    A     0.47650253;
+    B     0;
+    Tc    1153.85;
+    n     5.79289;
+    Tmin  200.0;
+    Tmax  550.0;
+}

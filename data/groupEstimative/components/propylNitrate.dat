@@ -1,0 +1,70 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: propyl nitrate  (C3H7NO3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        propylNitrate;
+formula     C3H7NO3;
+reviewStatus interim;
+InChIKey    JNTOKFNBDFMTIV-UHFFFAOYSA-N;
+MW          105.093;      // g/mol [origin=calculated method=formula-sum]
+Tc          615.35;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          43.800;      // bar [origin=predictive method=joback]
+omega       0.4803;      // -   [origin=derived method=lee-kesler]
+Tb          418.33;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      34659.2;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: boiling point within 25 K for half of the compounds
+    coefficients  (3.9178217  1479.4263  -40.1654);
+    Trange        (200.0  438.3);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1419.4529 -1.3058024 0.00047925045);
+    Trange        (200.0  418.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.9832812  0.00092716  0);
+    Trange        (200.0  418.3);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.019412;
+        B     1243.877;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  418.3;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.272047;
+        D     -0.00197795;
+        E     0;
+        Tmin  200.0;
+        Tmax  418.3;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.067136153;
+    B     0;
+    Tc    643.59;
+    n     1.29866;
+    Tmin  200.0;
+    Tmax  418.3;
+}

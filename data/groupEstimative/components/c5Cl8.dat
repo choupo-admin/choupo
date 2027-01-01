@@ -1,0 +1,70 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: C5Cl8  (C5Cl8)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        c5Cl8;
+formula     C5Cl8;
+reviewStatus interim;
+InChIKey    IEQCQHOSIWSRIH-UHFFFAOYSA-N;
+MW          343.655;      // g/mol [origin=calculated method=formula-sum]
+Tc          787.65;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          29.187;      // bar [origin=predictive method=joback]
+omega       0.4434;      // -   [origin=derived method=lee-kesler]
+Tb          549.61;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      54978.8;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.5645808  2186.1188  -70.0762);
+    Trange        (200.0  569.6);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (2024.6528 -1.1812454 0.00028716728);
+    Trange        (200.0  549.6);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.012939;
+        B     2090.834;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  549.6;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.9530612;
+        D     -0.00124744;
+        E     0;
+        Tmin  200.0;
+        Tmax  549.6;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.06320193;
+    B     0;
+    Tc    845.55;
+    n     1.30159;
+    Tmin  200.0;
+    Tmax  549.6;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (143.34897 0.36691951 -0.00045513843 1.9155098e-07);
+    Trange        (298.15  1000);
+}

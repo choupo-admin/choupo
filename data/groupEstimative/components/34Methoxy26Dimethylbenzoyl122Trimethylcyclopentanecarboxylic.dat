@@ -1,0 +1,44 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3-(4-methoxy-2,6-dimethylbenzoyl)-1,2,2-trimethylcyclopentanecarboxylic acid  (C19H26O4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        34Methoxy26Dimethylbenzoyl122Trimethylcyclopentanecarboxylic;
+formula     C19H26O4;
+reviewStatus interim;
+InChIKey    BVHQTHMJJDWLKY-UHFFFAOYSA-N;
+MW          318.413;      // g/mol [origin=calculated method=formula-sum]
+Tc          930.25;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          17.118;      // bar [origin=predictive method=joback]
+omega       1.1034;      // -   [origin=derived method=lee-kesler]
+Tb          738.96;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      68832.5;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.9300675  2339.018  -142.933);
+    Trange        (420.0  759.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  6.2172112  0.00042029  0);
+    Trange        (420.0  739.0);
+}
+surfaceTension   // network, screening only
+{
+    A     0.047464881;
+    B     0;
+    Tc    1136.86;
+    n     1.43613;
+    Tmin  420.0;
+    Tmax  739.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-52.053344 1.8663907 -0.0012277316 3.2026752e-07);
+    Trange        (298.15  1000);
+}

@@ -1,0 +1,36 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: purine, 2-dimethylamino-  (C7H9N5)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        purine2Dimethylamino;
+formula     C7H9N5;
+reviewStatus interim;
+InChIKey    BXJVBCCMZKYRGE-UHFFFAOYSA-N;
+MW          163.184;      // g/mol [origin=calculated method=formula-sum]
+Tc          968.67;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          53.749;      // bar [origin=predictive method=joback]
+omega       0.7378;      // -   [origin=derived method=lee-kesler]
+Tb          679.50;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      59469.3;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.8623102  2210.7695  -106.256);
+    Trange        (200.0  699.5);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -16.150076;
+        B     3886.5618;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  679.5;
+    }
+}

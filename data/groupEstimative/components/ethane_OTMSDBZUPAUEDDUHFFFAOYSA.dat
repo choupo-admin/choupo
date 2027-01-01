@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: ethane  (C2H6)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        ethane_OTMSDBZUPAUEDDUHFFFAOYSA;
+formula     C2H6;
+reviewStatus interim;
+InChIKey    OTMSDBZUPAUEDD-UHFFFAOYSA-N;
+MW          30.070;      // g/mol [origin=calculated method=formula-sum]
+Tc          305.44;      // K   [origin=measured doi=10.1016/j.jct.2017.03.002]
+Pc          48.800;      // bar [origin=measured doi=10.1016/j.jct.2017.03.002]
+omega       0.0952;      // -   [origin=derived method=lee-kesler]
+Tb          184.59;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      15699.4;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network anchored to measurements
+    // sources: doi:10.1016/j.fluid.2017.07.002 doi:10.1016/j.jct.2006.03.013 doi:10.1021/je050525c doi:10.1021/je0601107
+    coefficients  (4.348594  783.70687  -4.13521);
+    Trange        (200.0  230.0);
+}
+liquidDensity
+{
+    model         polynomial;   // measured-fit
+    // sources: doi:10.1016/j.jct.2014.06.023
+    coefficients  (922.89549 -2.4214364 0.0021833972);
+    Trange        (200.0  230.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // measured-fit
+    // sources: doi:10.1021/je300762m
+    coefficients  (0  0  4.0843341  0.00120453  0);
+    Trange        (200.0  230.0);
+}
+surfaceTension   // measured-fit
+{
+    // sources: doi:10.1016/j.jct.2017.03.002
+    A     38949.674;
+    B     0;
+    Tc    305.44;
+    n     8.5073;
+    Tmin  200.0;
+    Tmax  230.0;
+}
+groups
+{
+    unifacDortmund ( { group CH3; count 2; } );   // modified UNIFAC (Dortmund) groups
+}

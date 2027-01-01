@@ -14,7 +14,7 @@ MW          240.391;      // g/mol [origin=calculated method=formula-sum]
 Tc          848.39;      // K   [origin=predictive method=joback]
 Pc          19.458;      // bar [origin=predictive method=joback]
 omega       0.9222;      // -   [origin=predictive method=lee-kesler]
-Tb          655.91;      // K   [origin=predictive method=joback]
+Tb          655.91;      // K   [origin=predictive method=joback]  indicative only: Joback runs 40-60 K high here
 HvapTb      62161.0;      // J/mol [origin=predictive method=joback]
 
 vaporPressure
@@ -30,11 +30,13 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 2; } { group CH2; count 8; } { group CH; count 1; } { group CH2N; count 1; } { group CONHCH2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 4; } { group CH; count 1; } { group CH2N; count 1; } { group c-CH2; count 4; } { group CONHCH2; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group CH2; count 5; } { group CH; count 1; } { group CH2_ring; count 5; } { group CdO; count 1; } { group NH; count 1; } { group N; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "n-(3-piperidin-1-ylheptyl)ethanamide" "n-(3-piperidin-1-ylheptyl)acetamide" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -248330.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     767.19;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=180070.0
 }

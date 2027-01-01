@@ -1,0 +1,48 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4,6-Dithianonanedioic acid  (C7H12O4S2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        46DithianonanedioicAcid;
+formula     C7H12O4S2;
+reviewStatus interim;
+InChIKey    KAHUZKHNNDOJNT-UHFFFAOYSA-N;
+MW          224.289;      // g/mol [origin=calculated method=formula-sum]
+Tc          871.72;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          35.515;      // bar [origin=predictive method=joback]
+omega       1.3471;      // -   [origin=derived method=lee-kesler]
+Tb          675.03;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      82529.1;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.8049185  2434.6023  -167.738);
+    Trange        (200.0  695.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.6018793  0.00139454  0);
+    Trange        (200.0  675.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -14.768259;
+        B     4280.6411;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  675.0;
+    }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, expected within the project tolerance at 298.15 K; group-contribution shape
+    coefficients  (46.987716 0.67786604 -0.0003285366 3.3892327e-08);
+    Trange        (298.15  1000);
+}

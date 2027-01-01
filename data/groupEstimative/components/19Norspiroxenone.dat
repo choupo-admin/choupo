@@ -11,16 +11,8 @@ formula     C21H30O2;
 CAS         1235-13-8;
 InChIKey    UVAQHLGVSKJLTI-XUDSTZEESA-N;
 MW          314.469;      // g/mol [origin=calculated method=formula-sum]
-Tc          1099.02;      // K   [origin=predictive method=joback]
-Pc          18.420;      // bar [origin=predictive method=joback]
-omega       0.7305;      // -   [origin=predictive method=lee-kesler]
-Tb          834.12;      // K   [origin=predictive method=joback]
-HvapTb      70037.0;      // J/mol [origin=predictive method=joback]
+// Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
 
-vaporPressure
-{
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
-}
 idealGasHeatCapacity
 {
     model         polynomial;   // J/(mol K), T in K [est: joback_gc]
@@ -35,6 +27,7 @@ groups
 aliases     ( "(8r,9s,10r,13s,14s,17r)-13-methylspiro[1,2,6,7,8,9,10,11,12,14,15,16-dodecahydrocyclopenta[a]phenanthrene-17,2'-oxolane]-3-one" "l 586.153" "2',3'-alpha-tetrahydrofuran-2'-spiro-17-(estr-4-en-3-one)" "spiro(estr-4-ene-17,2'(3'h)-furan)-3-one, 4',5'-dihydro-, (17r)-" "spiro(estr-4-ene-17,2'(3'h)-furan)-3-one, 4',5'-dihydro-,(17" "a)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -362980.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     565.27;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=150020.0
 }

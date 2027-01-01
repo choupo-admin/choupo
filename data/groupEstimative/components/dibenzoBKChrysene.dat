@@ -1,40 +1,41 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: dibenzo[b,k]chrysene  (C26H16, CAS 217-54-9)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: Dibenzo[b,k]chrysene  (C26H16)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        dibenzoBKChrysene;
 formula     C26H16;
+reviewStatus interim;
 CAS         217-54-9;
 InChIKey    DHCSBRKYHMINPB-UHFFFAOYSA-N;
 MW          328.414;      // g/mol [origin=calculated method=formula-sum]
-Tc          1210.19;      // K   [origin=predictive method=joback]
-Pc          20.327;      // bar [origin=predictive method=joback]
-omega       0.9553;      // -   [origin=predictive method=lee-kesler]
-Tb          935.98;      // K   [origin=predictive method=joback]
-HvapTb      86594.0;      // J/mol [origin=predictive method=joback]
-
-vaporPressure
+surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    A     0.048442446;
+    B     0;
+    Tc    1153.85;
+    n     1.58109;
+    Tmin  680.0;
+    Tmax  710.0;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-154.67 2.1384 -0.00183724 6.296e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-167.93424 2.2642717 -0.0018871664 6.3717083e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   420580.0;      // J/mol ideal gas [network, indicative only]
+    s_298     569.425;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 150566.0; }
 }
 groups
 {
     unifac ( { group ACH; count 16; } { group AC; count 10; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 16; } { group AC; count 10; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group dCH_ring; count 16; } { group dC_ring; count 10; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "dibenzo(b,k)chrysene" "anth(2,1-a)anthrene" "anthraceno(2,1-a)anthracene" "2',1'-anthra-1,2-anthracene" "anthraceno(2',1':1,2)anthracene" "2',1'-anthra-1,2-anthracene;anth[2,1-a]anthrene;anthraceno(2',1':1,2)anthracene;anthraceno[2,1-a]anthracene;" );
-standardThermochemistry
-{
-    dHf_298   566030.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     493.19;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=775180.0
-}

@@ -11,16 +11,8 @@ formula     C12H10O3;
 CAS         3934-76-7;
 InChIKey    XRBNDLYHPCVYGC-UHFFFAOYSA-N;
 MW          202.209;      // g/mol [origin=calculated method=formula-sum]
-Tc          1043.22;      // K   [origin=predictive method=joback]
-Pc          62.888;      // bar [origin=predictive method=joback]
-omega       1.1957;      // -   [origin=predictive method=lee-kesler]
-Tb          769.38;      // K   [origin=predictive method=joback]
-HvapTb      85900.0;      // J/mol [origin=predictive method=joback]
+// Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
 
-vaporPressure
-{
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
-}
 idealGasHeatCapacity
 {
     model         polynomial;   // J/(mol K), T in K [est: joback_gc]
@@ -30,11 +22,13 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group ACH; count 7; } { group AC; count 2; } { group ACOH; count 3; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 7; } { group AC; count 2; } { group ACOH; count 3; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group dCH_ring; count 7; } { group dC_ring; count 5; } { group OH_phenol; count 3; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "4-phenylbenzene-1,2,3-triol" "biphenyl-2,3,4-triol" "(1,1'-biphenyl)-2,3,4-triol" "[1,1'-biphenyl]-2,3,4-triol" "2,3,4-trihydroxybiphenyl" "pyrogallol,4-phenyl- (7ci,8ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -349880.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     489.99;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-188880.0
 }

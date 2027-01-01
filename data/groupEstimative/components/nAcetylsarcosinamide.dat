@@ -1,0 +1,57 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: N -acetylsarcosinamide  (C5H10N2O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        nAcetylsarcosinamide;
+formula     C5H10N2O2;
+reviewStatus interim;
+InChIKey    POGALDIVMZCXHF-UHFFFAOYSA-N;
+MW          130.147;      // g/mol [origin=calculated method=formula-sum]
+Tc          799.32;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          41.839;      // bar [origin=predictive method=joback]
+omega       0.8588;      // -   [origin=derived method=lee-kesler]
+Tb          580.76;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      68586.6;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.9412696  2293.377  -116.095);
+    Trange        (420.0  600.8);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1548.9839 -1.5130842 0.00052623437);
+    Trange        (420.0  580.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.0362987  0.00174168  0);
+    Trange        (420.0  580.8);
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.261554;
+        D     -0.00120085;
+        E     0;
+        Tmin  420.0;
+        Tmax  580.8;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.056388086;
+    B     0;
+    Tc    893.48;
+    n     0.963742;
+    Tmin  420.0;
+    Tmax  580.8;
+}

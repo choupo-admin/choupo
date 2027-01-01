@@ -1,0 +1,64 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-tert-butylanthraquinone  (C18H16O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        2TertButylanthraquinone;
+formula     C18H16O2;
+reviewStatus interim;
+InChIKey    YTPSFXZMJKMUJE-UHFFFAOYSA-N;
+MW          264.324;      // g/mol [origin=calculated method=formula-sum]
+Tc          887.54;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          22.633;      // bar [origin=predictive method=joback]
+omega       0.8190;      // -   [origin=derived method=lee-kesler]
+Tb          670.45;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      65460.4;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.2191804  2333.8833  -116.537);
+    Trange        (380.0  690.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.6811223  0.0011178  0);
+    Trange        (380.0  670.4);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.645447;
+        B     3208.7693;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  380.0;
+        Tmax  670.4;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -2.0845916;
+        D     0.00031308;
+        E     0;
+        Tmin  380.0;
+        Tmax  670.4;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.052684107;
+    B     0;
+    Tc    1031.46;
+    n     1.12518;
+    Tmin  380.0;
+    Tmax  670.4;
+}

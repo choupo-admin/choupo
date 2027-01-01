@@ -1,0 +1,77 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: (Z)-1,2,3,3,3-pentafluoro-1-propene  (C3HF5)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        z12333Pentafluoro1Propene;
+formula     C3HF5;
+reviewStatus interim;
+InChIKey    DMUPYMORYHFFCT-UPHRSURJSA-N;
+MW          132.031;      // g/mol [origin=calculated method=formula-sum]
+Tc          379.60;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          36.509;      // bar [origin=predictive method=joback]
+omega       0.2871;      // -   [origin=derived method=lee-kesler]
+Tb          250.62;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      22308.5;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.1235748  914.0372  -28.6537);
+    Trange        (200.0  270.6);
+}
+liquidDensity
+{
+    model         polynomial;   // measured-fit
+    // sources: doi:10.1021/acs.jced.5b00562
+    coefficients  (2980.2512 -7.7675318 0.0068841803);
+    Trange        (200.0  250.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.5110473  0.00207156  0);
+    Trange        (200.0  250.6);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.177017;
+        B     821.8999;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  250.6;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.3873864;
+        D     -0.00430743;
+        E     0;
+        Tmin  200.0;
+        Tmax  250.6;
+    }
+}
+surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
+{
+    A     0.56663954;
+    B     0;
+    Tc    385.57;
+    n     3.2435;
+    Tmin  200.0;
+    Tmax  250.6;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-24.040501 0.6289161 -0.00066280323 2.6007865e-07);
+    Trange        (298.15  1000);
+}

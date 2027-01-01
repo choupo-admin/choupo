@@ -1,40 +1,91 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 2-(1,1-Dimethylethoxy)-1-propanol  (C7H16O2, CAS 94023-15-1)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 1,2-Propylene glycol 2-tert-butyl ether  (C7H16O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        211Dimethylethoxy1Propanol;
 formula     C7H16O2;
+reviewStatus interim;
 CAS         94023-15-1;
 InChIKey    GIWJLGYZXWVBDL-UHFFFAOYSA-N;
 MW          132.203;      // g/mol [origin=calculated method=formula-sum]
-Tc          644.04;      // K   [origin=predictive method=joback]
+Tc          593.53;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          31.280;      // bar [origin=predictive method=joback]
-omega       0.7517;      // -   [origin=predictive method=lee-kesler]
-Tb          470.69;      // K   [origin=predictive method=joback]
-HvapTb      48581.0;      // J/mol [origin=predictive method=joback]
+omega       0.7517;      // -   [origin=derived method=lee-kesler]
+Tb          433.78;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      44157.8;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.5108838  1655.7662  -66.2517);
+    Trange        (200.0  453.8);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1185.4725 -1.1409911 0.00043243697);
+    Trange        (200.0  433.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.0088101  0.00238241  0);
+    Trange        (200.0  433.8);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -14.987893;
+        B     2891.7795;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  433.8;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.6197012;
+        D     -0.00131439;
+        E     0;
+        Tmin  200.0;
+        Tmax  433.8;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.055834368;
+    B     0;
+    Tc    667.35;
+    n     1.30417;
+    Tmin  200.0;
+    Tmax  433.8;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (1.161 0.77138 -0.0004514 9.85e-08);
-    Trange        (200 1000);
+    model         polynomial;   // network, expected within the project tolerance at 298.15 K; group-contribution shape
+    coefficients  (-9.4463839 0.82226953 -0.00046938112 1.0057579e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -515205.0;      // J/mol ideal gas [network, indicative only]
+    s_298     465.944;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 59935.0; }
 }
 groups
 {
     unifac ( { group CH3; count 4; } { group C; count 1; } { group C2H4O2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 4; } { group CH2; count 1; } { group C; count 1; } { group OH_p; count 1; } { group CH-O; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 4; } { group CH2; count 1; } { group CH; count 1; } { group C; count 1; } { group OH; count 1; } { group O; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-[(2-methylpropan-2-yl)oxy]propan-1-ol" "1-Propanol, 2-(1,1-dimethylethoxy)-" "2-tert-butoxy-1-propanol" "2-tert-butoxypropan-1-ol" "2-(tert-butoxy)propan-1-ol" "NS00064016" "en300-5230222" );
-standardThermochemistry
-{
-    dHf_298   -486290.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     442.43;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-233360.0
-}

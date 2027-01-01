@@ -1,0 +1,20 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-amino-5-chloro-4-methylbenzenesulfonic acid  (C7H8ClNO3S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        2Amino5Chloro4MethylbenzenesulfonicAcid;
+formula     C7H8ClNO3S;
+reviewStatus interim;
+InChIKey    VYZCFAPUHSSYCC-UHFFFAOYSA-N;
+MW          221.655;      // g/mol [origin=calculated method=formula-sum]
+Tb          711.91;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      68148.4;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.0548168  2334.3481  -135.403);
+    Trange        (470.0  731.9);
+}

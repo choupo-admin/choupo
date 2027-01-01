@@ -1,0 +1,54 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: benzylamine, α-(N-hydroxy)amidino-  (C8H11N3O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        benzylamineNHydroxyAmidino;
+formula     C8H11N3O;
+reviewStatus interim;
+InChIKey    ODVVJKFPWKUYTL-UHFFFAOYSA-N;
+MW          165.196;      // g/mol [origin=calculated method=formula-sum]
+Tb          650.70;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      74615.5;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.6550435  2348.3323  -145.607);
+    Trange        (200.0  670.7);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1849.0303 -2.1984868 0.000918551);
+    Trange        (200.0  650.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.478054  0.00112242  0);
+    Trange        (200.0  650.7);
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.3369938;
+        D     -0.00065351;
+        E     0;
+        Tmin  200.0;
+        Tmax  650.7;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.093022156;
+    B     0;
+    Tc    1001.07;
+    n     1.59218;
+    Tmin  200.0;
+    Tmax  650.7;
+}

@@ -1,0 +1,30 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyrazolo[3,4-d]pyrimidine, 4-anilino-1-methyl-  (C12H11N5)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        pyrazolo34DPyrimidine4Anilino1Methyl;
+formula     C12H11N5;
+reviewStatus interim;
+InChIKey    LTLUFTPFPWSLSB-UHFFFAOYSA-N;
+MW          225.255;      // g/mol [origin=calculated method=formula-sum]
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.692125  0.00111889  0);
+    Trange        (200.0  550.0);
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.6940512;
+        D     -0.00027559;
+        E     0;
+        Tmin  200.0;
+        Tmax  550.0;
+    }
+}

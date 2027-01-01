@@ -1,25 +1,73 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 1-Decanethiol  (C10H22S, CAS 143-10-2)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 1-Decanethiol  (C10H22S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        1Decanethiol;
 formula     C10H22S;
+reviewStatus interim;
 CAS         143-10-2;
 InChIKey    VTXVGVNLYGSIAR-UHFFFAOYSA-N;
 MW          174.346;      // g/mol [origin=calculated method=formula-sum]
-Tc          673.27;      // K   [origin=predictive method=joback]
+Tc          703.80;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          22.376;      // bar [origin=predictive method=joback]
-omega       0.5674;      // -   [origin=predictive method=lee-kesler]
-Tb          491.26;      // K   [origin=predictive method=joback]
-HvapTb      44591.0;      // J/mol [origin=predictive method=joback]
+omega       0.5674;      // -   [origin=derived method=lee-kesler]
+Tb          513.54;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      51019.5;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.3415989  1860.434  -84.4599);
+    Trange        (250.0  533.5);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1113.3863 -1.0319012 0.00036571636);
+    Trange        (250.0  513.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.4131238  0.00149554  0);
+    Trange        (250.0  513.5);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.839042;
+        B     1699.9802;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  250.0;
+        Tmax  513.5;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.5534456;
+        D     -0.00146007;
+        E     0;
+        Tmin  250.0;
+        Tmax  513.5;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.052942463;
+    B     0;
+    Tc    790.06;
+    n     1.34363;
+    Tmin  250.0;
+    Tmax  513.5;
 }
 idealGasHeatCapacity
 {
@@ -27,14 +75,16 @@ idealGasHeatCapacity
     coefficients  (8.689 0.98112 -0.0005426 1.134e-07);
     Trange        (200 1000);
 }
-groups
-{
-    unifac ( { group CH3; count 1; } { group CH2; count 8; } { group CH2SH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
-    joback ( { group CH3; count 1; } { group CH2; count 9; } { group SH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
-}
-aliases     ( "decane-1-thiol" "1-decylthiol" "1-mercaptodecane" "decanethiol" "decyl mercaptan" "n-decanethiol" "n-decylthiol" "decylmercaptan" "ai3-06520" "Decanethiol-(1)" "N-decatyl mercaptan" "decanthiol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -211250.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     608.06;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=62710.0
 }
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2; count 8; } { group CH2SH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 8; } { group CH2SH; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH2; count 9; } { group SH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "decane-1-thiol" "1-decylthiol" "1-mercaptodecane" "decanethiol" "decyl mercaptan" "n-decanethiol" "n-decylthiol" "decylmercaptan" "ai3-06520" "Decanethiol-(1)" "N-decatyl mercaptan" "decanthiol" );

@@ -1,0 +1,57 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,2-Cycloheptanedicarboxylic acid  (C9H14O4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        12CycloheptanedicarboxylicAcid_PTKFWXSRNGLQIHRNFRBKRXSA;
+formula     C9H14O4;
+reviewStatus interim;
+InChIKey    PTKFWXSRNGLQIH-RNFRBKRXSA-N;
+MW          186.207;      // g/mol [origin=calculated method=formula-sum]
+Tc          801.55;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          34.319;      // bar [origin=predictive method=joback]
+omega       1.0578;      // -   [origin=derived method=lee-kesler]
+Tb          604.65;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      74685.1;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (5.0194357  2355.8429  -134.772);
+    Trange        (200.0  624.7);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1507.9517 -1.1240987 0.00033070765);
+    Trange        (200.0  604.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.3524869  0.00139199  0);
+    Trange        (200.0  604.7);
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.4711902;
+        D     -0.00107759;
+        E     0;
+        Tmin  200.0;
+        Tmax  604.7;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.05649547;
+    B     0;
+    Tc    930.23;
+    n     0.952937;
+    Tmin  200.0;
+    Tmax  604.7;
+}

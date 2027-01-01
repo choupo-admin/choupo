@@ -35,6 +35,7 @@ groups
 aliases     ( "1, 4,4,6-trimethyl-" "4,6-trimethyl-1,3-dioxane" "agn-pc-03e92j" "m-dioxane, 4,4,6-trimethyl-" "1,3-dioxane,4,4,6-trimethyl-" "1,3-dioxane, 4,4,6-trimethyl-" "formaldehyde,1,3-trimethyltrimethylene acetal" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -402590.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     322.72;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-152930.0
 }

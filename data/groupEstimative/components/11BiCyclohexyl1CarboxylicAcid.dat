@@ -14,7 +14,7 @@ MW          210.317;      // g/mol [origin=calculated method=formula-sum]
 Tc          928.45;      // K   [origin=predictive method=joback]
 Pc          27.070;      // bar [origin=predictive method=joback]
 omega       0.7100;      // -   [origin=predictive method=lee-kesler]
-Tb          681.89;      // K   [origin=predictive method=joback]
+Tb          681.89;      // K   [origin=predictive method=joback]  indicative only: Joback runs 40-60 K high here
 HvapTb      61403.0;      // J/mol [origin=predictive method=joback]
 
 vaporPressure
@@ -30,11 +30,13 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH2; count 10; } { group CH; count 1; } { group C; count 1; } { group COOH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group COOH; count 1; } { group c-CH2; count 10; } { group c-CH; count 1; } { group c-C; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2_ring; count 10; } { group CH_ring; count 1; } { group C_ring; count 1; } { group COOH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1-cyclohexylcyclohexane-1-carboxylic acid" "(1,1'-bicyclohexyl)-1-carboxylic acid" "cyclohexanecarboxylic acid, 1-cyclohexyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -538040.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     724.05;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-241920.0
 }

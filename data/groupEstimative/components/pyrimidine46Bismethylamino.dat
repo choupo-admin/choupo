@@ -1,0 +1,64 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyrimidine, 4,6-bismethylamino-  (C6H10N4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        pyrimidine46Bismethylamino;
+formula     C6H10N4;
+reviewStatus interim;
+InChIKey    UPBCZSPIKHWKRX-UHFFFAOYSA-N;
+MW          138.174;      // g/mol [origin=calculated method=formula-sum]
+Tc          927.85;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          39.655;      // bar [origin=predictive method=joback]
+omega       0.6427;      // -   [origin=derived method=lee-kesler]
+Tb          655.11;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      66376.6;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.3347001  2319.7316  -119.252);
+    Trange        (200.0  675.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.1996761  0.00150087  0);
+    Trange        (200.0  655.1);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -16.308777;
+        B     3998.6216;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  655.1;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.3585366;
+        D     -0.00079687;
+        E     0;
+        Tmin  200.0;
+        Tmax  655.1;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.084492339;
+    B     0;
+    Tc    1007.86;
+    n     1.72994;
+    Tmin  200.0;
+    Tmax  655.1;
+}

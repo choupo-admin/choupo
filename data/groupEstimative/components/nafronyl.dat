@@ -11,16 +11,8 @@ formula     C24H33NO3;
 CAS         31329-57-4;
 InChIKey    KBAFPSLPKGSANY-UHFFFAOYSA-N;
 MW          383.532;      // g/mol [origin=calculated method=formula-sum]
-Tc          1132.24;      // K   [origin=predictive method=joback]
-Pc          12.949;      // bar [origin=predictive method=joback]
-omega       1.0315;      // -   [origin=predictive method=lee-kesler]
-Tb          911.81;      // K   [origin=predictive method=joback]
-HvapTb      87425.0;      // J/mol [origin=predictive method=joback]
+// Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
 
-vaporPressure
-{
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
-}
 idealGasHeatCapacity
 {
     model         polynomial;   // J/(mol K), T in K [est: joback_gc]
@@ -35,6 +27,7 @@ groups
 aliases     ( "2-(diethylamino)ethyl 2-(naphthalen-1-ylmethyl)-3-(oxolan-2-yl)propanoate" "naftidrofuryl" "naphtidrofuryl" "tridus" "dusodril" "praxilene" "ls 84" "naftidrofuryl [inn:ban]" "naftidrofurylum [inn-latin]" "dubimax" "iridus" "naftidrofuryl oxalate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -449110.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     825.48;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=109030.0
 }

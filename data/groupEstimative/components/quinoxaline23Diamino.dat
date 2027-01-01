@@ -1,0 +1,35 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: quinoxaline, 2,3-diamino-  (C8H8N4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        quinoxaline23Diamino;
+formula     C8H8N4;
+reviewStatus interim;
+InChIKey    LUDZVVVPVCUUBP-UHFFFAOYSA-N;
+MW          160.180;      // g/mol [origin=calculated method=formula-sum]
+Tc          970.49;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          57.046;      // bar [origin=predictive method=joback]
+omega       0.8434;      // -   [origin=derived method=lee-kesler]
+Tb          688.99;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      58394.6;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.742282  2172.9653  -107.453);
+    Trange        (200.0  709.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.3617573  0.00133718  0);
+    Trange        (200.0  689.0);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-31.253135 0.78858005 -0.00054877405 1.4241081e-07);
+    Trange        (298.15  1000);
+}

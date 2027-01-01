@@ -30,11 +30,13 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 1; } { group CH2=CH; count 2; } { group CH=C; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2=CH; count 2; } { group CH=C; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group dCH2; count 2; } { group dCH; count 3; } { group dC; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "3-ethenylpenta-1,3-diene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   170480.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     408.72;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=255410.0
 }

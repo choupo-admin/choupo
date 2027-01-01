@@ -1,0 +1,17 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,2,4-Triazine-3,5(2H,4H)-dione, 2-(B-D-ribofuranosyl)-  (C8H11N3O6)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        124Triazine352H4HDione2BDRibofuranosyl;
+formula     C8H11N3O6;
+reviewStatus interim;
+InChIKey    WYXSYVWAUAUWLD-SHUUEZRQSA-N;
+MW          245.191;      // g/mol [origin=calculated method=formula-sum]
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (49.564396 0.75801399 -0.00035678262 2.0275062e-08);
+    Trange        (298.15  1000);
+}

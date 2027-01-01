@@ -1,0 +1,20 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: aniline, 1-amino-4-sulpho-  (C6H10N2O3S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        aniline1Amino4Sulpho;
+formula     C6H10N2O3S;
+reviewStatus interim;
+InChIKey    VJYAAEBRCLLNBO-UHFFFAOYSA-N;
+MW          190.217;      // g/mol [origin=calculated method=formula-sum]
+Tb          665.62;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      70483.5;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.4196368  2344.6083  -134.44);
+    Trange        (200.0  685.6);
+}

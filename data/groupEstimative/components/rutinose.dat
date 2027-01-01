@@ -11,16 +11,8 @@ formula     C12H22O10;
 CAS         90-74-4;
 InChIKey    OVVGHDNPYGTYIT-ZLJAYJTQSA-N;
 MW          326.298;      // g/mol [origin=calculated method=formula-sum]
-Tc          1565.32;      // K   [origin=predictive method=joback]
-Pc          38.340;      // bar [origin=predictive method=joback]
-omega       1.2643;      // -   [origin=predictive method=lee-kesler]
-Tb          1197.48;      // K   [origin=predictive method=joback]
-HvapTb      168875.0;      // J/mol [origin=predictive method=joback]
+// Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
 
-vaporPressure
-{
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
-}
 idealGasHeatCapacity
 {
     model         polynomial;   // J/(mol K), T in K [est: joback_gc]
@@ -35,6 +27,7 @@ groups
 aliases     ( "(2r,3s,4s,5s)-6-[[(2r,3r,4r,5r,6s)-6-methyl-3,4,5-tris(oxidanyl)oxan-2-yl]oxymethyl]oxane-2,3,4,5-tetrol" "(5xi)-6-o-(6-deoxy-" "a-l-mannopyranosyl)-" "a-d-lyxo-hexopyranose" "6-o-(alpha-l-rhamnosyl)-d-glucose" "6-o-(alpha-l-rhamnopyranosyl)-d-glucopyranose" "(2r,3s,4s,5s)-6-[[(2r,3r,4r,5r,6s)-3,4,5-trihydroxy-6-methyloxan-2-yl]oxymethyl]oxane-2,3,4,5-tetrol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1806920.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     488.39;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-1197600.0
 }

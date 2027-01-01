@@ -97,6 +97,7 @@ uniquac
 groups
 {
     unifac ( { group CH2; count 1; } { group CH2NH2; count 1; } { group OH; count 1; } );   // derived from structure NCCO by bin/curate/unifac_groups.py
+    unifacDortmund ( { group CH2; count 1; } { group OH_p; count 1; } { group CH2NH2; count 1; } );   // from column modfac of data/groupEstimative/compounds.csv; the atoms add up to the formula
 }
 
 // ---- Aqueous-speciation FACT (substance-level, classifier-read) ----

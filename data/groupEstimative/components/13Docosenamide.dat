@@ -1,0 +1,83 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 13-Docosenamide  (C22H43NO)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        13Docosenamide;
+formula     C22H43NO;
+reviewStatus interim;
+InChIKey    UAUDZVJPLUQNMU-UHFFFAOYSA-N;
+MW          337.592;      // g/mol [origin=calculated method=formula-sum]
+Tc          824.72;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          10.027;      // bar [origin=predictive method=joback]
+omega       0.9481;      // -   [origin=derived method=lee-kesler]
+Tb          672.31;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      61840.9;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.6843571  1893.5977  -157.555);
+    Trange        (370.0  692.3);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1166.5929 -1.0225063 0.00032398221);
+    Trange        (370.0  672.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  6.217159  0.00126354  0);
+    Trange        (370.0  672.3);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.167295;
+        B     2961.7405;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  370.0;
+        Tmax  672.3;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.3133722;
+        D     -0.00140444;
+        E     0;
+        Tmin  370.0;
+        Tmax  672.3;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.056923088;
+    B     0;
+    Tc    1034.32;
+    n     1.83914;
+    Tmin  370.0;
+    Tmax  672.3;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-83.159357 2.4063373 -0.001472445 3.5420057e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -535074.5;      // J/mol ideal gas [network, indicative only]
+    s_298     1042.657;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 143575.0; }
+}

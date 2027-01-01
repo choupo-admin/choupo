@@ -1,25 +1,49 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 2,3,5,6-tetrabromo-p-xylene  (C8H6Br4, CAS 23488-38-2)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 1,2,4,5-tetrabromodimethylbenzene  (C8H6Br4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        2356TetrabromoPXylene;
 formula     C8H6Br4;
+reviewStatus interim;
 CAS         23488-38-2;
 InChIKey    RXKOKVQKECXYOT-UHFFFAOYSA-N;
 MW          421.752;      // g/mol [origin=calculated method=formula-sum]
-Tc          974.17;      // K   [origin=predictive method=joback]
+Tc          867.37;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          47.301;      // bar [origin=predictive method=joback]
-omega       0.8279;      // -   [origin=predictive method=lee-kesler]
-Tb          698.86;      // K   [origin=predictive method=joback]
-HvapTb      64728.0;      // J/mol [origin=predictive method=joback]
+omega       0.8279;      // -   [origin=derived method=lee-kesler]
+Tb          622.24;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      56429.0;      // J/mol [origin=derived method=Clapeyron]
+Tm          527.40;      // K   [origin=measured doi=10.1021/acs.jced.7b01040]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.130966  2235.477  -80.3438);
+    Trange        (527.4  642.2);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.966955;
+        B     2645.5513;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  527.4;
+        Tmax  622.2;
+    }
+}
+surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
+{
+    A     0.061152827;
+    B     0;
+    Tc    957.30;
+    n     1.47688;
+    Tmin  527.4;
+    Tmax  622.2;
 }
 idealGasHeatCapacity
 {
@@ -27,14 +51,16 @@ idealGasHeatCapacity
     coefficients  (65.97 0.54024 -0.000393 1.214e-07);
     Trange        (200 1000);
 }
-groups
-{
-    unifac ( { group AC; count 4; } { group ACCH3; count 2; } { group Br; count 4; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
-    joback ( { group CH3; count 2; } { group dC_ring; count 6; } { group Br; count 4; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
-}
-aliases     ( "1,2,4,5-tetrakis(bromanyl)-3,6-dimethyl-benzene" "tetrabromo-p-xylene" "1,4-dimethyltetrabromobenzene" "benzene, 1,2,4,5-tetrabromo-3,6-dimethyl-" "1,2,4,5-tetrabromo-3,6-dimethylbenzene" "p-tbx" "p-xylene, 2,3,5,6-tetrabromo- (6ci,8ci)" "p-xylene, alpha,alpha,alpha',alpha'-tetrabromo-" "tetrabromo-p-xylen" "1,4-bis(dibrommethyl)benzen" "2,3,5,6-tetrabromo-1,4-dimethylbenzene" "benzene, 1,2,4,5-tetrabormo-3,6-dimethyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   76050.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     534.51;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=138020.0
 }
+groups
+{
+    unifac ( { group AC; count 4; } { group ACCH3; count 2; } { group Br; count 4; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group AC; count 4; } { group ACCH3; count 2; } { group Br; count 4; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group dC_ring; count 6; } { group Br; count 4; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1,2,4,5-tetrakis(bromanyl)-3,6-dimethyl-benzene" "tetrabromo-p-xylene" "1,4-dimethyltetrabromobenzene" "benzene, 1,2,4,5-tetrabromo-3,6-dimethyl-" "1,2,4,5-tetrabromo-3,6-dimethylbenzene" "p-tbx" "p-xylene, 2,3,5,6-tetrabromo- (6ci,8ci)" "p-xylene, alpha,alpha,alpha',alpha'-tetrabromo-" "tetrabromo-p-xylen" "1,4-bis(dibrommethyl)benzen" "2,3,5,6-tetrabromo-1,4-dimethylbenzene" "benzene, 1,2,4,5-tetrabormo-3,6-dimethyl-" );

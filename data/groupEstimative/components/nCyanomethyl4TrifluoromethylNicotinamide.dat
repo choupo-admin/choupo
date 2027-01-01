@@ -1,0 +1,50 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: N-cyanomethyl-4-(trifluoromethyl)nicotinamide  (C9H6F3N3O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        nCyanomethyl4TrifluoromethylNicotinamide;
+formula     C9H6F3N3O;
+reviewStatus interim;
+InChIKey    RLQJEEJISHYWON-UHFFFAOYSA-N;
+MW          229.161;      // g/mol [origin=calculated method=formula-sum]
+Tc          829.09;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          29.861;      // bar [origin=predictive method=joback]
+omega       1.0039;      // -   [origin=derived method=lee-kesler]
+Tb          627.52;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      39043.7;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (2.8310731  1541.3638  -81.9768);
+    Trange        (430.0  647.5);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1770.8837 -1.7780056 0.00062263894);
+    Trange        (430.0  627.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.6304653  0.00134711  0);
+    Trange        (430.0  627.5);
+}
+surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
+{
+    A     0.068805635;
+    B     0;
+    Tc    965.42;
+    n     1.44211;
+    Tmin  430.0;
+    Tmax  627.5;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-30.935643 1.0369856 -0.00082090457 2.4749172e-07);
+    Trange        (298.15  1000);
+}

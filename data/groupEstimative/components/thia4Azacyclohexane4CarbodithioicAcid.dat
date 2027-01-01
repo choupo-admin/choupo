@@ -1,0 +1,42 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Thia-4-azacyclohexane-4-carbodithioic acid  (C5H9NS3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        thia4Azacyclohexane4CarbodithioicAcid;
+formula     C5H9NS3;
+reviewStatus interim;
+InChIKey    MTPLIXZKPXHJDE-UHFFFAOYSA-N;
+MW          179.314;      // g/mol [origin=calculated method=formula-sum]
+Tb          609.79;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      61553.6;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.4445479  2278.7149  -96.4277);
+    Trange        (200.0  629.8);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.965627;
+        B     2857.3127;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  609.8;
+    }
+}
+surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
+{
+    A     0.076150537;
+    B     0;
+    Tc    938.13;
+    n     1.15689;
+    Tmin  200.0;
+    Tmax  609.8;
+}

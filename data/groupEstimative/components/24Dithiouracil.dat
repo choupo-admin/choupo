@@ -1,0 +1,42 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,4-dithiouracil  (C4H4N2S2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        24Dithiouracil;
+formula     C4H4N2S2;
+reviewStatus interim;
+InChIKey    ZEQIWKHCJWRNTH-UHFFFAOYSA-N;
+MW          144.210;      // g/mol [origin=calculated method=formula-sum]
+Tc          1005.60;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          74.831;      // bar [origin=predictive method=joback]
+omega       0.4337;      // -   [origin=derived method=lee-kesler]
+Tb          648.78;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      53553.8;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (3.7597719  2120.5565  -83.9044);
+    Trange        (200.0  668.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.9411835  0.00151469  0);
+    Trange        (200.0  648.8);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.678537;
+        B     2790.7239;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  648.8;
+    }
+}

@@ -130,6 +130,18 @@ std::string declaredWords(const DeclaredHeat& d)
     return o.str();
 }
 
+//  The reacting species whose formation datum is a prediction, by name.
+std::string predictedSpecies(const ThermoPackage&            thermo,
+                             const std::vector<std::size_t>& comps,
+                             const std::vector<scalar>&      nu)
+{
+    std::string out;
+    for (std::size_t s = 0; s < comps.size(); ++s)
+        if (nu[s] != 0.0 && thermo.comp(comps[s]).hasPredictedFormation())
+            out += (out.empty() ? "" : ", ") + thermo.comp(comps[s]).name();
+    return out;
+}
+
 //  The entry of the result's divergence list for a heat that was declared and
 //  not used.  True the first time: a recycle solves the unit many times.
 bool recordNotApplied(const std::string& context, const DeclaredHeat& d,
@@ -152,13 +164,28 @@ scalar reactionHeat(const ThermoPackage&            thermo,
                     std::string&                    sourceOut,
                     std::string*                    whyUnpriced)
 {
-    // -- (a) Formation datum is complete: it is authoritative. --------------
+    // -- (0) A PREDICTED formation datum never outranks a declared heat. -----
     std::string missing, why;
+    const std::string predicted = predictedSpecies(thermo, comps, nu);
+    if (!predicted.empty() && dictOverride.has_value())
+    {
+        sourceOut = "dict-override";
+        std::cout << "  [reaction heat] " << context << ": the DECLARED heat, "
+                  << (*dictOverride / 1000.0) << " kJ/mol, is used: the formation datum of "
+                  << predicted << " is a prediction and never replaces it.\n";
+        return *dictOverride;
+    }
+
+    // -- (a) Formation datum is complete: it is authoritative. --------------
     if (const auto f = formationHeat(thermo, comps, nu, T, phase, context, verbosity,
                                      " -- using the dict override if any.", missing, why))
     {
         const scalar dH = *f;
         sourceOut = "formation";
+        if (!predicted.empty())
+            std::cout << "  [reaction heat] WARNING " << context << ": " << (dH / 1000.0)
+                      << " kJ/mol rests on a PREDICTED formation datum (" << predicted
+                      << ").  Declare a measured `heatOfReaction {}` to replace it.\n";
 
         // Cross-check (never silently override) an explicit dict value.
         if (dictOverride.has_value())
@@ -288,6 +315,15 @@ HeatCorrection resolveDeclaredHeat(const ThermoPackage&            thermo,
     // The bare key: unchanged behaviour, no evaluation, no output.
     if (decl->bare) { hc.overrideForResolver = decl->value_J_per_mol; return hc; }
 
+    if (const std::string p = predictedSpecies(thermo, comps, nu); !p.empty())
+    {
+        hc.overrideForResolver = decl->value_J_per_mol;   // measured beats predicted
+        std::cout << "  [reaction heat] " << context << ": heatOfReaction (" << decl->method
+                  << ", " << decl->source << ") is the heat of this reaction: the formation"
+                  << " datum of " << p << " is a prediction\n";
+        return hc;
+    }
+
     std::string missing, why;
     const auto f = formationHeat(thermo, comps, nu, decl->T_K, decl->phase, context, verbosity,
                                  " -- the declared heatOfReaction is the only heat.", missing, why);
@@ -355,8 +391,29 @@ std::map<std::string, scalar> steadyDeclaredHeats(const ThermoPackage&          
     std::map<std::string, scalar> kpis;
     for (std::size_t j = 0; j < rxns.size(); ++j)
     {
-        if (!rxns[j]->found("heatOfReaction")) continue;
         const std::string context = unitType + " '" + unitName + "' reaction '" + names[j] + "'";
+        //  A steady balance is written on the formation route, so a predicted
+        //  datum decides here.  Beside a declared heat it may not decide a
+        //  temperature; elsewhere it is said.
+        std::string predicted;
+        for (std::size_t i = 0; i < nu[j].size(); ++i)
+            if (nu[j][i] != 0.0 && thermo.comp(i).hasPredictedFormation())
+                predicted += (predicted.empty() ? "" : ", ") + thermo.comp(i).name();
+        if (!predicted.empty())
+        {
+            const bool declaredHere = rxns[j]->found("heatOfReaction") || rxns[j]->found("dH_rxn");
+            if (declaredHere && thermalMode != "isothermal")
+                throw std::runtime_error(context + ": the reaction declares its heat, and this"
+                    " unit runs `thermalMode " + thermalMode + "` on the formation route, where"
+                    " the formation datum of " + predicted + " is a PREDICTION.  A prediction"
+                    " never replaces a declared heat: give the record a measured formation"
+                    " datum, or run the reactor isothermal.");
+            std::cout << "  [reaction heat] WARNING " << context << ": the duty rests on a"
+                      << " PREDICTED formation datum (" << predicted << ")"
+                      << (declaredHere ? "; the declared heat is NOT used by a steady balance" : "")
+                      << ".\n";
+        }
+        if (!rxns[j]->found("heatOfReaction")) continue;
         const auto decl = parseDeclaredHeat(*rxns[j], context);
         std::vector<std::size_t> comps;
         std::vector<scalar>      nuR;

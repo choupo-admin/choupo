@@ -1,0 +1,44 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: hydrazine, 1-(carbobenzoxyglycyl)-  (C10H13N3O3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        hydrazine1Carbobenzoxyglycyl;
+formula     C10H13N3O3;
+reviewStatus interim;
+InChIKey    FBXJOIKPPWLCJU-UHFFFAOYSA-N;
+MW          223.232;      // g/mol [origin=calculated method=formula-sum]
+Tc          549.06;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          34.765;      // bar [origin=predictive method=joback]
+omega       1.2478;      // -   [origin=derived method=lee-kesler]
+Tb          421.90;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      29282.0;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (3.1219015  1130.0887  -59.2478);
+    Trange        (200.0  441.9);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1915.1486 -2.4368508 0.0011575844);
+    Trange        (200.0  421.9);
+}
+surfaceTension   // network, screening only
+{
+    A     0.11940362;
+    B     0;
+    Tc    649.08;
+    n     1.3287;
+    Tmin  200.0;
+    Tmax  421.9;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-4.6430783 0.94546467 -0.00057663376 1.214831e-07);
+    Trange        (298.15  1000);
+}

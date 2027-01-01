@@ -1,0 +1,63 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,6-dichloropyrazine  (C4H2Cl2N2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        26Dichloropyrazine;
+formula     C4H2Cl2N2;
+reviewStatus interim;
+InChIKey    LSEAAPGIZCDEEH-UHFFFAOYSA-N;
+MW          148.974;      // g/mol [origin=calculated method=formula-sum]
+Tc          728.39;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          54.225;      // bar [origin=predictive method=joback]
+omega       0.4048;      // -   [origin=derived method=lee-kesler]
+Tb          478.70;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      41672.3;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.0380153  1711.7306  -54.1955);
+    Trange        (360.0  498.7);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1854.8292 -1.6233776 0.00053976584);
+    Trange        (360.0  478.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.9028451  0.00111587  0);
+    Trange        (360.0  478.7);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.031785;
+        B     1954.5955;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  360.0;
+        Tmax  478.7;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.06487215;
+    B     0;
+    Tc    736.46;
+    n     0.865463;
+    Tmin  360.0;
+    Tmax  478.7;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (6.9339301 0.39434972 -0.00032294465 9.9622624e-08);
+    Trange        (298.15  1000);
+}

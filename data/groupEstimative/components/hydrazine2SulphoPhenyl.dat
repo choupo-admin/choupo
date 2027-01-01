@@ -1,0 +1,20 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: hydrazine, (2-sulpho)phenyl-  (C6H8N2O3S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        hydrazine2SulphoPhenyl;
+formula     C6H8N2O3S;
+reviewStatus interim;
+InChIKey    NNUQEZBWGDSLCX-UHFFFAOYSA-N;
+MW          188.201;      // g/mol [origin=calculated method=formula-sum]
+Tb          698.27;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      72171.7;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.2664781  2348.0161  -147.189);
+    Trange        (200.0  718.3);
+}

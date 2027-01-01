@@ -1,25 +1,38 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: n-methylhydroxylamine  (CH5NO, CAS 593-77-1)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: methane, N-hydroxyamino-  (CH5NO)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        nMethylhydroxylamine;
 formula     CH5NO;
+reviewStatus interim;
 CAS         593-77-1;
 InChIKey    CPQCSJYYDADLCZ-UHFFFAOYSA-N;
 MW          47.057;      // g/mol [origin=calculated method=formula-sum]
-Tc          533.59;      // K   [origin=predictive method=joback]
+Tc          574.62;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          68.414;      // bar [origin=predictive method=joback]
-omega       0.6850;      // -   [origin=predictive method=lee-kesler]
-Tb          364.83;      // K   [origin=predictive method=joback]
-HvapTb      40935.0;      // J/mol [origin=predictive method=joback]
+omega       0.6850;      // -   [origin=derived method=lee-kesler]
+Tb          392.89;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      45637.4;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.9865327  1606.4379  -70.3611);
+    Trange        (370.0  412.9);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1316.7292 -1.4033699 0.00055482953);
+    Trange        (370.0  400.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.0769404  0.0026341  0);
+    Trange        (370.0  400.0);
 }
 idealGasHeatCapacity
 {
@@ -27,14 +40,15 @@ idealGasHeatCapacity
     coefficients  (6.06 0.20902 -0.0001096 2.1e-08);
     Trange        (200 1000);
 }
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -162730.0;      // J/mol ideal-gas [origin=predictive method=joback]
+    s_298     286.5;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-89890.0
+}
 groups
 {
     unifac ( { group OH; count 1; } { group CH3NH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
     joback ( { group CH3; count 1; } { group OH; count 1; } { group NH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "methylhydroxylamine" "hydroxylamine, n-methyl-" "n-hydroxymethylamine" "methanamine, n-hydroxy-" "n-methyl-hydroxylamine" "4229-44-1 (hydrochloride)" "methanamine, n-hydroxy- (9ci)" "hydroxylamine,n-methyl- (6ci,7ci,8ci); methylhydroxylamine; n-hydroxymethanamine;n-hydroxymethylamine; n-methylhydroxyamine; n-methylhydroxylamine; b-methylhydroxylamine" "nsm" );
-standardThermochemistry
-{
-    dHf_298   -162730.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     286.5;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-89890.0
-}

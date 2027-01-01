@@ -1,0 +1,63 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3-Thiapentanedioic acid, 2,4-dimethyl-  (C6H10O4S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        3ThiapentanedioicAcid24Dimethyl;
+formula     C6H10O4S;
+reviewStatus interim;
+InChIKey    XVGDJNZHNCJHIP-UHFFFAOYSA-N;
+MW          178.202;      // g/mol [origin=calculated method=formula-sum]
+Tc          796.05;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          39.906;      // bar [origin=predictive method=joback]
+omega       1.1388;      // -   [origin=derived method=lee-kesler]
+Tb          599.91;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      77734.6;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (5.1799866  2373.0393  -141.286);
+    Trange        (200.0  619.9);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1748.362 -1.6300633 0.00057391417);
+    Trange        (200.0  599.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.2506019  0.00143808  0);
+    Trange        (200.0  599.9);
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.3199758;
+        D     -0.00132656;
+        E     0;
+        Tmin  200.0;
+        Tmax  599.9;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.060747958;
+    B     0;
+    Tc    922.94;
+    n     1.01351;
+    Tmin  200.0;
+    Tmax  599.9;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (36.783371 0.61598976 -0.00031346261 4.1505576e-08);
+    Trange        (298.15  1000);
+}

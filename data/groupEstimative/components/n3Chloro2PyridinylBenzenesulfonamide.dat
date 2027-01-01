@@ -1,0 +1,49 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: N-(3-chloro-2-pyridinyl)benzenesulfonamide  (C11H9ClN2O2S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        n3Chloro2PyridinylBenzenesulfonamide;
+formula     C11H9ClN2O2S;
+reviewStatus interim;
+InChIKey    MIPCZELJNQPXAK-UHFFFAOYSA-N;
+MW          268.715;      // g/mol [origin=calculated method=formula-sum]
+Tb          700.13;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      64119.4;      // J/mol [origin=derived method=Clapeyron]
+Tm          404.10;      // K   [origin=measured doi=10.1021/je500918t]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.9200487  2242.5334  -127.232);
+    Trange        (404.1  720.1);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1857.8872 -1.8293134 0.00062398154);
+    Trange        (404.1  700.1);
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.8827158;
+        D     -0.00020196;
+        E     0;
+        Tmin  404.1;
+        Tmax  700.1;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.073065078;
+    B     0;
+    Tc    1077.13;
+    n     1.88956;
+    Tmin  404.1;
+    Tmax  700.1;
+}

@@ -1,0 +1,26 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Mesitylenesulfonic acid  (C9H12O3S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        mesitylenesulfonicAcid;
+formula     C9H12O3S;
+reviewStatus interim;
+InChIKey    LXFQSRIDYRFTJW-UHFFFAOYSA-N;
+MW          200.252;      // g/mol [origin=calculated method=formula-sum]
+Tb          670.02;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      66369.6;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.2167926  2296.3702  -124.703);
+    Trange        (360.0  690.0);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1666.4242 -1.5625044 0.00052255853);
+    Trange        (360.0  670.0);
+}

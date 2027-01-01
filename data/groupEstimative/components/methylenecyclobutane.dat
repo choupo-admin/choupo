@@ -1,40 +1,90 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: methylenecyclobutane  (C5H8, CAS 1120-56-5)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: methylenecyclobutane  (C5H8)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        methylenecyclobutane;
 formula     C5H8;
+reviewStatus interim;
 CAS         1120-56-5;
 InChIKey    QIRVGKYPAOQVNP-UHFFFAOYSA-N;
 MW          68.119;      // g/mol [origin=calculated method=formula-sum]
-Tc          518.22;      // K   [origin=predictive method=joback]
+Tc          490.33;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          44.983;      // bar [origin=predictive method=joback]
-omega       0.2142;      // -   [origin=predictive method=lee-kesler]
-Tb          328.84;      // K   [origin=predictive method=joback]
-HvapTb      27277.0;      // J/mol [origin=predictive method=joback]
+omega       0.2142;      // -   [origin=derived method=lee-kesler]
+Tb          311.14;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      27078.9;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (3.9453681  1062.3107  -41.4963);
+    Trange        (200.0  331.1);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1163.5348 -1.7409894 0.00098075197);
+    Trange        (200.0  311.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.3167755  0.00182012  0);
+    Trange        (200.0  311.1);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -10.601837;
+        B     717.31738;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  311.1;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.2240392;
+        D     -0.00288924;
+        E     0;
+        Tmin  200.0;
+        Tmax  311.1;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.10625078;
+    B     0;
+    Tc    490.33;
+    n     1.75282;
+    Tmin  200.0;
+    Tmax  311.1;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-40.67 0.5291 -0.000385 1.168e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-30.48959 0.5526876 -0.00040177142 1.2370483e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   24690.0;      // J/mol ideal-gas [origin=predictive method=joback]
+    s_298     296.62;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=100660.0
 }
 groups
 {
     unifac ( { group CH2; count 3; } { group CH2=C; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2=C; count 1; } { group c-CH2; count 3; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group dCH2; count 1; } { group CH2_ring; count 3; } { group dC_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "methylidenecyclobutane" "cyclobutane, methylene-" "cyclobutylmethyl" );
-standardThermochemistry
-{
-    dHf_298   24690.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     296.62;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=100660.0
-}

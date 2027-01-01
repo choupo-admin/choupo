@@ -1,0 +1,64 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: perfluoro-1-decene  (C10F20)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        perfluoro1Decene;
+formula     C10F20;
+reviewStatus interim;
+InChIKey    IMVVEWPCRIJQCA-UHFFFAOYSA-N;
+MW          500.070;      // g/mol [origin=calculated method=formula-sum]
+Tc          518.92;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          12.191;      // bar [origin=predictive method=joback]
+omega       0.7100;      // -   [origin=derived method=lee-kesler]
+Tb          406.38;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      38714.7;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (3.9759828  1287.3094  -82.1449);
+    Trange        (200.0  426.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.9356494  0.00112082  0);
+    Trange        (200.0  406.4);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -11.646528;
+        B     1573.9729;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  406.4;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -2.2920178;
+        D     -0.00144536;
+        E     0;
+        Tmin  200.0;
+        Tmax  406.4;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.058302529;
+    B     0;
+    Tc    625.20;
+    n     1.83082;
+    Tmin  200.0;
+    Tmax  406.4;
+}

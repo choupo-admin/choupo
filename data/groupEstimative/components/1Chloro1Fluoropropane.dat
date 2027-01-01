@@ -35,6 +35,7 @@ groups
 aliases     ( "1-chloranyl-1-fluoranyl-propane" "propane, chlorofluoro-(9ci)" "propane, 1-chloro-1-fluoro-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -322380.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     328.46;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-234800.0
 }

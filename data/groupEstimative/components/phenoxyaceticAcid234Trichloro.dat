@@ -1,0 +1,57 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: phenoxyacetic acid, 2,3,4-trichloro-  (C8H5Cl3O3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        phenoxyaceticAcid234Trichloro;
+formula     C8H5Cl3O3;
+reviewStatus interim;
+InChIKey    QMSFHWZMMPPKIR-UHFFFAOYSA-N;
+MW          255.475;      // g/mol [origin=calculated method=formula-sum]
+Tc          845.18;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          33.067;      // bar [origin=predictive method=joback]
+omega       0.9597;      // -   [origin=derived method=lee-kesler]
+Tb          632.06;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      68086.9;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.5804969  2350.9794  -118.164);
+    Trange        (200.0  652.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.4568639  0.00139482  0);
+    Trange        (200.0  632.1);
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.7968308;
+        D     -0.00049761;
+        E     0;
+        Tmin  200.0;
+        Tmax  632.1;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.080424923;
+    B     0;
+    Tc    972.41;
+    n     1.58673;
+    Tmin  200.0;
+    Tmax  632.1;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (36.817463 0.7487233 -0.00057305795 1.7087384e-07);
+    Trange        (298.15  1000);
+}

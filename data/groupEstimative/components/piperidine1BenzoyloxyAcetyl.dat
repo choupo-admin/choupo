@@ -1,0 +1,76 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Piperidine, 1-[(benzoyloxy)acetyl]-  (C14H17NO3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        piperidine1BenzoyloxyAcetyl;
+formula     C14H17NO3;
+reviewStatus interim;
+InChIKey    BCNWJNNKUUMDHS-UHFFFAOYSA-N;
+MW          247.294;      // g/mol [origin=calculated method=formula-sum]
+Tc          909.40;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          26.245;      // bar [origin=predictive method=joback]
+omega       0.8668;      // -   [origin=derived method=lee-kesler]
+Tb          683.53;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      66377.6;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.1399095  2303.1707  -126.428);
+    Trange        (200.0  703.5);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1476.5388 -1.2496619 0.00039894433);
+    Trange        (200.0  683.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.624791  0.00143923  0);
+    Trange        (200.0  683.5);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -14.760031;
+        B     3591.7922;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  683.5;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.7383472;
+        D     -0.00041884;
+        E     0;
+        Tmin  200.0;
+        Tmax  683.5;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.073531711;
+    B     0;
+    Tc    1051.59;
+    n     1.71673;
+    Tmin  200.0;
+    Tmax  683.5;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-34.264658 1.2412203 -0.00083633892 2.2117189e-07);
+    Trange        (298.15  1000);
+}

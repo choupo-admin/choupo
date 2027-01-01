@@ -30,11 +30,13 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 4; } { group CH2; count 8; } { group C; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 4; } { group CH2; count 8; } { group C; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 4; } { group CH2; count 8; } { group C; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "undecane, 6,6-dimethyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -320400.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     623.51;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=61420.0
 }

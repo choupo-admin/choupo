@@ -1,0 +1,51 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: quinazoline, 2-hydroxy-  (C8H6N2O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        quinazoline2Hydroxy;
+formula     C8H6N2O;
+reviewStatus interim;
+InChIKey    AVRPFRMDMNDIDH-UHFFFAOYSA-N;
+MW          146.149;      // g/mol [origin=calculated method=formula-sum]
+Tc          934.46;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          63.088;      // bar [origin=predictive method=joback]
+omega       0.6962;      // -   [origin=derived method=lee-kesler]
+Tb          643.77;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      64120.8;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.2589339  2238.4683  -117.473);
+    Trange        (200.0  663.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.0114274  0.0015715  0);
+    Trange        (200.0  643.8);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.803166;
+        B     2985.9333;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  643.8;
+    }
+}
+surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
+{
+    A     0.082336165;
+    B     0;
+    Tc    990.42;
+    n     1.54794;
+    Tmin  200.0;
+    Tmax  643.8;
+}

@@ -1,0 +1,57 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Indolizine  (C8H7N)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        indolizine;
+formula     C8H7N;
+reviewStatus interim;
+InChIKey    HOBCFUWDNJPFHB-UHFFFAOYSA-N;
+MW          117.151;      // g/mol [origin=calculated method=formula-sum]
+Tc          742.60;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          45.469;      // bar [origin=predictive method=joback]
+omega       0.3722;      // -   [origin=derived method=lee-kesler]
+Tb          491.34;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      47032.3;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.3950305  1893.2869  -60.0027);
+    Trange        (350.0  511.3);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1438.2892 -1.2807348 0.00043135256);
+    Trange        (350.0  491.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.7879936  0.00154264  0);
+    Trange        (350.0  491.3);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.628666;
+        B     1701.6312;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  350.0;
+        Tmax  491.3;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.05949444;
+    B     0;
+    Tc    755.91;
+    n     0.748393;
+    Tmin  350.0;
+    Tmax  491.3;
+}

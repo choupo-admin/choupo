@@ -35,6 +35,7 @@ groups
 aliases     ( "8-tert-butyl-3-methyl-1,4-dioxaspiro[4.5]decane" "1,4-dioxaspiro(4.5)decane, 8-(1,1-dimethylethyl)-2-methyl-" "1,4-dioxaspiro[4.5]decane, 8-(1,1-dimethylethyl)-2-methyl-" "p-tert-butylcyclohexanone propylene glycol ketal" "8-(1,1-dimethylethyl)-2-methyl-1,4-dioxaspiro(4.5)decane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -468540.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     447.22;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-50920.0
 }

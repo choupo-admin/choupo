@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pteridine, 2-dimethylamino-7-hydroxy-  (C8H9N5O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        pteridine2Dimethylamino7Hydroxy;
+formula     C8H9N5O;
+reviewStatus interim;
+InChIKey    AYLVPWPWEXQCAJ-UHFFFAOYSA-N;
+MW          191.194;      // g/mol [origin=calculated method=formula-sum]
+Tc          1039.84;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          51.020;      // bar [origin=predictive method=joback]
+omega       0.8902;      // -   [origin=derived method=lee-kesler]
+Tb          748.64;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      58221.0;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.436904  2169.7522  -116.283);
+    Trange        (200.0  768.6);
+}

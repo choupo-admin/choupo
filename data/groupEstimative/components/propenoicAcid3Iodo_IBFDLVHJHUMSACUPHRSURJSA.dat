@@ -1,0 +1,77 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: propenoic acid, 3-iodo-  (C3H3IO2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        propenoicAcid3Iodo_IBFDLVHJHUMSACUPHRSURJSA;
+formula     C3H3IO2;
+reviewStatus interim;
+InChIKey    IBFDLVHJHUMSAC-UPHRSURJSA-N;
+MW          197.959;      // g/mol [origin=calculated method=formula-sum]
+Tc          751.33;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          51.981;      // bar [origin=predictive method=joback]
+omega       0.5427;      // -   [origin=derived method=lee-kesler]
+Tb          510.39;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      56102.1;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.8296264  2068.5743  -81.5719);
+    Trange        (200.0  530.4);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (2535.9894 -1.8949731 0.00057166006);
+    Trange        (200.0  510.4);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -11.01986;
+        B     2002.8203;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  510.4;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.7947918;
+        D     -0.00093191;
+        E     0;
+        Tmin  200.0;
+        Tmax  510.4;
+    }
+}
+surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
+{
+    A     0.066751224;
+    B     0;
+    Tc    785.21;
+    n     0.789891;
+    Tmin  200.0;
+    Tmax  510.4;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (19.685847 0.30589305 -0.0002355182 7.1317159e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -248291.5;      // J/mol ideal gas [network, indicative only]
+    s_298     377.812;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 74788.0; }
+}

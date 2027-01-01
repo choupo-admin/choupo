@@ -1,0 +1,20 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,2′ ,2′′ ,2′′′ -[(4,8-di-1-piperidinylpyrimido[5,4-d]pyrimidine-2,6-diyl)dinitrilo]tetrakisethanol  (C24H40N8O4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        222248Di1Piperidinylpyrimido54DPyrimidine26DiylDinitriloTetr;
+formula     C24H40N8O4;
+reviewStatus interim;
+InChIKey    IZEKFCXSFNUWAM-UHFFFAOYSA-N;
+MW          504.636;      // g/mol [origin=calculated method=formula-sum]
+surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
+{
+    A     0.39052626;
+    B     0;
+    Tc    1153.85;
+    n     6.48516;
+    Tmin  440.0;
+    Tmax  550.0;
+}

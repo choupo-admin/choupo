@@ -70,8 +70,9 @@ Isotope shift against ordinary water is computed by the witness, not quoted.
 
 ## 5. What stayed unverified, and why
 
-* **Formation datum (`dHf_298`, `s_298`): not entered.**  The loader requires
-  the pair.  S°(298.15 K, ideal gas, D2(16O)) is read (216.602 69(3)
+* **Formation datum (`dHf_298`, `s_298`): not entered.**  `s_298` alone
+  is not a formation datum: the block needs `dHf_298` (the entropy is the one
+  that may be absent).  S°(298.15 K, ideal gas, D2(16O)) is read (216.602 69(3)
   J mol⁻¹ K⁻¹, Simkó Table 6) but `ΔfH°` has no cleared primary read here: the
   NIST-JANAF table is NIST SRD (no grant, `check_source_licence`'s NEVER list),
   the ATcT server refused the request, and CODATA Key Values carry no D2O row.

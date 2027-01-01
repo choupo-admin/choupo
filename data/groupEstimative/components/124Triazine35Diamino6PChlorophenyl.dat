@@ -1,0 +1,17 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,2,4-Triazine, 3,5-diamino-6-(p-chlorophenyl)-  (C9H8ClN5)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        124Triazine35Diamino6PChlorophenyl;
+formula     C9H8ClN5;
+reviewStatus interim;
+InChIKey    SKUWJDFAYIADTK-UHFFFAOYSA-N;
+MW          221.648;      // g/mol [origin=calculated method=formula-sum]
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-21.032899 0.90184334 -0.00062288998 1.5568203e-07);
+    Trange        (298.15  1000);
+}

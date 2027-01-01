@@ -1,40 +1,77 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 2-iodopyridine  (C5H4IN, CAS 5029-67-4)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 2-Iodopyridine  (C5H4IN)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        2Iodopyridine;
 formula     C5H4IN;
+reviewStatus interim;
 CAS         5029-67-4;
 InChIKey    CCZWSTFVHJPCEM-UHFFFAOYSA-N;
-MW          204.994;      // g/mol [origin=calculated method=formula-sum]
-Tc          761.37;      // K   [origin=predictive method=joback]
+MW          204.998;      // g/mol [origin=calculated method=formula-sum]
+Tc          756.22;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          51.906;      // bar [origin=predictive method=joback]
-omega       0.2891;      // -   [origin=predictive method=lee-kesler]
-Tb          487.52;      // K   [origin=predictive method=joback]
-HvapTb      44583.0;      // J/mol [origin=predictive method=joback]
+omega       0.2891;      // -   [origin=derived method=lee-kesler]
+Tb          484.22;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      45968.2;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.4082531  1892.7287  -54.3046);
+    Trange        (200.0  504.2);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (2483.4405 -2.2067864 0.0007724256);
+    Trange        (200.0  484.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.7148093  0.00134973  0);
+    Trange        (200.0  484.2);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.178989;
+        B     1542.3087;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  484.2;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.084528056;
+    B     0;
+    Tc    756.22;
+    n     1.24219;
+    Tmin  200.0;
+    Tmax  484.2;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-13.81 0.47266 -0.00037006 1.155e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-19.436835 0.49842772 -0.00041869772 1.4024842e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   199660.0;      // J/mol ideal-gas [origin=predictive method=joback]
+    s_298     312.65;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=238800.0
 }
 groups
 {
     unifac ( { group C5H4N; count 1; } { group I; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 3; } { group AC2HN; count 1; } { group I; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group dCH_ring; count 4; } { group dC_ring; count 1; } { group I; count 1; } { group Nd_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-iodanylpyridine" "2-iodo-pyridine" "pyridine, iodo-" "2- iodopyridine" "pyridine, 2-iodo-" "agn-pc-03d0w6" "n407" );
-standardThermochemistry
-{
-    dHf_298   199660.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     312.65;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=238800.0
-}

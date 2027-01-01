@@ -1,40 +1,77 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 2-acetylpyridine  (C7H7NO, CAS 1122-62-9)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 2-acetylpyridine  (C7H7NO)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        2Acetylpyridine;
 formula     C7H7NO;
+reviewStatus interim;
 CAS         1122-62-9;
 InChIKey    AJKVQEKCUACUMD-UHFFFAOYSA-N;
 MW          121.139;      // g/mol [origin=calculated method=formula-sum]
-Tc          730.43;      // K   [origin=predictive method=joback]
+Tc          711.95;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          44.742;      // bar [origin=predictive method=joback]
-omega       0.4637;      // -   [origin=predictive method=lee-kesler]
-Tb          494.01;      // K   [origin=predictive method=joback]
-HvapTb      46408.0;      // J/mol [origin=predictive method=joback]
+omega       0.4637;      // -   [origin=derived method=lee-kesler]
+Tb          481.51;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      47751.7;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.5609771  1928.8598  -58.0758);
+    Trange        (300.0  501.5);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1433.4224 -1.2831597 0.00044057892);
+    Trange        (300.0  481.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.9051004  0.0013754  0);
+    Trange        (300.0  481.5);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.520804;
+        B     1587.0715;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  300.0;
+        Tmax  481.5;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.0621496;
+    B     0;
+    Tc    740.79;
+    n     0.940253;
+    Tmin  300.0;
+    Tmax  481.5;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-19.96 0.59568 -0.00037876 9.036e-08);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-26.446989 0.63333522 -0.00046890715 1.3899462e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -31070.0;      // J/mol ideal-gas [origin=predictive method=joback]
+    s_298     361.64;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=68600.0
 }
 groups
 {
     unifac ( { group CH3CO; count 1; } { group C5H4N; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 3; } { group CH3CO; count 1; } { group AC2HN; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group dCH_ring; count 4; } { group dC_ring; count 1; } { group CdO; count 1; } { group Nd_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1-pyridin-2-ylethanone" "methyl 2-pyridyl ketone" "ethanone, 1-(2-pyridinyl)-" "1-(pyridin-2-yl)ethanone" "ketone, methyl 2-pyridyl" "2-acetopyridine" "2-pyridyl methyl ketone" "1-(2-pyridinyl)ethanone" "1-pyridin-2-yl-ethanone" "2-acetylpyridine (natural)" "1-(pyridin-2-yl)ethan-1-one" "acetylpyridine" );
-standardThermochemistry
-{
-    dHf_298   -31070.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     361.64;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=68600.0
-}

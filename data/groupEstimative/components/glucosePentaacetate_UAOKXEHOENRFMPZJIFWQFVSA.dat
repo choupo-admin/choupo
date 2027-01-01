@@ -1,0 +1,38 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: glucose pentaacetate  (C16H22O11)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        glucosePentaacetate_UAOKXEHOENRFMPZJIFWQFVSA;
+formula     C16H22O11;
+reviewStatus interim;
+InChIKey    UAOKXEHOENRFMP-ZJIFWQFVSA-N;
+MW          390.341;      // g/mol [origin=calculated method=formula-sum]
+Tc          784.75;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          14.535;      // bar [origin=predictive method=joback]
+omega       1.2690;      // -   [origin=derived method=lee-kesler]
+Tb          639.10;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      73398.0;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.712631  2360.3167  -137.638);
+    Trange        (390.0  659.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  6.2473292  0.00109066  0);
+    Trange        (390.0  639.1);
+}
+surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
+{
+    A     0.063378511;
+    B     0;
+    Tc    983.22;
+    n     1.29541;
+    Tmin  390.0;
+    Tmax  639.1;
+}

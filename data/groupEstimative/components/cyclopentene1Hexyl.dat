@@ -30,11 +30,13 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 1; } { group CH2; count 8; } { group CH=C; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 5; } { group CH=C; count 1; } { group c-CH2; count 3; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2; count 5; } { group CH2_ring; count 3; } { group dCH_ring; count 1; } { group dC_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1-hexylcyclopentene" "1-hexyl-1-cyclopentene" "cyclopentene, 1-hexyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -143240.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     532.88;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=106330.0
 }

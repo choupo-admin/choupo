@@ -1,0 +1,42 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-Pyridinecarbaldehyde oxime, 3-hydroxy-  (C6H6N2O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        2PyridinecarbaldehydeOxime3Hydroxy;
+formula     C6H6N2O2;
+reviewStatus interim;
+InChIKey    JUOUALUXPLOLFO-UHFFFAOYSA-N;
+MW          138.126;      // g/mol [origin=calculated method=formula-sum]
+Tc          708.72;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          56.874;      // bar [origin=predictive method=joback]
+omega       1.1229;      // -   [origin=derived method=lee-kesler]
+Tb          521.60;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      57028.6;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.7820764  2083.6739  -85.3546);
+    Trange        (200.0  541.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.9930678  0.00190191  0);
+    Trange        (200.0  521.6);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-4.2283829 0.58134075 -0.00038794206 9.3992425e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -8912.5;      // J/mol ideal gas [network, indicative only]
+    s_298     381.545;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 91729.0; }
+}

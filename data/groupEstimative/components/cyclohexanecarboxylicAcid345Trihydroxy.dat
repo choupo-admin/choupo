@@ -1,0 +1,32 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: cyclohexanecarboxylic acid, 3,4,5-trihydroxy-  (C7H12O5)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        cyclohexanecarboxylicAcid345Trihydroxy;
+formula     C7H12O5;
+reviewStatus interim;
+InChIKey    SOWVWGZSLABJMC-UHFFFAOYSA-N;
+MW          176.168;      // g/mol [origin=calculated method=formula-sum]
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (2092.4727 -2.5303919 0.0011057347);
+    Trange        (200.0  550.0);
+}
+surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
+{
+    A     0.13254152;
+    B     0;
+    Tc    1153.85;
+    n     2.64285;
+    Tmin  200.0;
+    Tmax  550.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (28.199593 0.72380434 -0.00037952593 5.8803433e-08);
+    Trange        (298.15  1000);
+}

@@ -1,0 +1,11 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4-Pyrimidinecarboxylic acid, 1,2,3,6-tetrahydro-2,6-dioxo-  (C5H4N2O4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        4PyrimidinecarboxylicAcid1236Tetrahydro26Dioxo;
+formula     C5H4N2O4;
+reviewStatus interim;
+InChIKey    PXQPEWDEAKTCGB-UHFFFAOYSA-N;
+MW          156.097;      // g/mol [origin=calculated method=formula-sum]

@@ -35,6 +35,7 @@ groups
 aliases     ( "2-chloranyl-n-(2-chloroethyl)-n-(oxolan-2-ylmethyl)ethanamine" "furfurylamine, tetrahydro-n,n-bis(2-chloroethyl)-" "2-chloro-n-(2-chloroethyl)-n-(oxolan-2-ylmethyl)ethanamine" "2-chloro-n-(2-chloroethyl)-n-(tetrahydrofuran-2-ylmethyl)ethanamine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -264560.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     487.76;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=62250.0
 }

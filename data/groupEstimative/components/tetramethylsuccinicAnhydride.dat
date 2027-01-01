@@ -1,0 +1,49 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: tetramethylsuccinic anhydride  (C8H12O3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        tetramethylsuccinicAnhydride;
+formula     C8H12O3;
+reviewStatus interim;
+InChIKey    KYZIXHLDWJBHDI-UHFFFAOYSA-N;
+MW          156.181;      // g/mol [origin=calculated method=formula-sum]
+Tc          719.26;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          32.320;      // bar [origin=predictive method=joback]
+omega       0.5067;      // -   [origin=derived method=lee-kesler]
+Tb          503.76;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      51856.2;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.7709928  2127.5145  -57.2981);
+    Trange        (420.0  523.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.1122619  0.00150012  0);
+    Trange        (420.0  503.8);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -11.578472;
+        B     1748.4124;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  420.0;
+        Tmax  503.8;
+    }
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -641365.0;      // J/mol ideal gas [network, indicative only]
+    s_298     434.136;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 60638.0; }
+}

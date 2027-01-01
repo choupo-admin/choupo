@@ -1,0 +1,26 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: urea, O-methyl-  (C2H6N2O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        ureaOMethyl;
+formula     C2H6N2O;
+reviewStatus interim;
+InChIKey    RMAHPRNLQIRHIJ-UHFFFAOYSA-N;
+MW          74.083;      // g/mol [origin=calculated method=formula-sum]
+Tb          444.42;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      47014.5;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.8746654  1906.6346  -52.8253);
+    Trange        (200.0  464.4);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1651.7964 -1.6430753 0.00063741714);
+    Trange        (200.0  444.4);
+}

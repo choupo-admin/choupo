@@ -30,11 +30,13 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 5; } { group CH2; count 4; } { group CH; count 3; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 5; } { group CH2; count 4; } { group CH; count 3; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 5; } { group CH2; count 4; } { group CH; count 3; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "4-ethyl-2,6-dimethyl-octane" "agn-pc-01ulea" "4-ethyl-2,6-dimethyloctane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -306850.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     594.85;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=42840.0
 }

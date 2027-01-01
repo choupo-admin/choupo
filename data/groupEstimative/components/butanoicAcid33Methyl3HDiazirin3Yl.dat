@@ -1,0 +1,76 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: butanoic acid, 3-(3-methyl-3H-diazirin-3-yl)-  (C6H10N2O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        butanoicAcid33Methyl3HDiazirin3Yl;
+formula     C6H10N2O2;
+reviewStatus interim;
+InChIKey    AYJRMCJOXPIMQY-UHFFFAOYSA-N;
+MW          142.158;      // g/mol [origin=calculated method=formula-sum]
+Tc          754.93;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          45.408;      // bar [origin=predictive method=joback]
+omega       0.7877;      // -   [origin=derived method=lee-kesler]
+Tb          539.96;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      64024.1;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (5.0908285  2254.3713  -96.629);
+    Trange        (200.0  560.0);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1448.1622 -1.2872636 0.00044371218);
+    Trange        (200.0  540.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.0298538  0.0017944  0);
+    Trange        (200.0  540.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.661079;
+        B     2810.9902;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  540.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.4933984;
+        D     -0.00110998;
+        E     0;
+        Tmin  200.0;
+        Tmax  540.0;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.062056959;
+    B     0;
+    Tc    830.70;
+    n     1.1915;
+    Tmin  200.0;
+    Tmax  540.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (0.15693997 0.59050243 -0.00034336871 6.7273176e-08);
+    Trange        (298.15  1000);
+}

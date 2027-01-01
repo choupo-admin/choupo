@@ -1,0 +1,26 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-Naphthalenesulfonic acid  (C10H8O3S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        2NaphthalenesulfonicAcid;
+formula     C10H8O3S;
+reviewStatus interim;
+InChIKey    KVBGVZZKJNLNJU-UHFFFAOYSA-N;
+MW          208.231;      // g/mol [origin=calculated method=formula-sum]
+Tb          671.33;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      66893.2;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.2005079  2269.6777  -130.262);
+    Trange        (370.0  691.3);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1879.3005 -1.8236438 0.0006243027);
+    Trange        (370.0  671.3);
+}

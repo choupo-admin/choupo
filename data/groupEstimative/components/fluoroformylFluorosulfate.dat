@@ -1,0 +1,67 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: fluoroformyl fluorosulfate  (CF2O4S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        fluoroformylFluorosulfate;
+formula     CF2O4S;
+reviewStatus interim;
+InChIKey    ISVPOLIQNPIUMI-UHFFFAOYSA-N;
+MW          146.063;      // g/mol [origin=calculated method=formula-sum]
+Tb          312.11;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      27860.9;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.1120078  1128.6484  -37.2478);
+    Trange        (200.0  332.1);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (2691.6951 -3.834967 0.0020776975);
+    Trange        (200.0  312.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.9959096  0.00043196  0);
+    Trange        (200.0  312.1);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -10.550015;
+        B     1154.5577;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  312.1;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.5237154;
+        D     -0.00158713;
+        E     0;
+        Tmin  200.0;
+        Tmax  312.1;
+    }
+}
+surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
+{
+    A     0.078067855;
+    B     0;
+    Tc    480.16;
+    n     1.16469;
+    Tmin  200.0;
+    Tmax  312.1;
+}

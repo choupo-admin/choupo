@@ -1,25 +1,73 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 2-ethyl-1-butene  (C6H12, CAS 760-21-4)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 2-Ethyl-1-butene  (C6H12)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        2Ethyl1Butene;
 formula     C6H12;
+reviewStatus interim;
 CAS         760-21-4;
 InChIKey    RYKZRKKEYSRDNF-UHFFFAOYSA-N;
 MW          84.162;      // g/mol [origin=calculated method=formula-sum]
-Tc          503.71;      // K   [origin=predictive method=joback]
+Tc          509.99;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          32.765;      // bar [origin=predictive method=joback]
-omega       0.2593;      // -   [origin=predictive method=lee-kesler]
-Tb          333.44;      // K   [origin=predictive method=joback]
-HvapTb      28360.0;      // J/mol [origin=predictive method=joback]
+omega       0.2593;      // -   [origin=derived method=lee-kesler]
+Tb          337.60;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      30588.2;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (3.988702  1131.6501  -53.4766);
+    Trange        (200.0  357.6);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1093.328 -1.6381185 0.00091344195);
+    Trange        (200.0  337.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.7313386  0.00164388  0);
+    Trange        (200.0  337.6);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -10.770046;
+        B     757.6994;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  337.6;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.3151554;
+        D     -0.00269593;
+        E     0;
+        Tmin  200.0;
+        Tmax  337.6;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.09392571;
+    B     0;
+    Tc    519.38;
+    n     1.87529;
+    Tmin  200.0;
+    Tmax  337.6;
 }
 idealGasHeatCapacity
 {
@@ -27,14 +75,16 @@ idealGasHeatCapacity
     coefficients  (-5.248 0.55374 -0.0003278 7.94e-08);
     Trange        (200 1000);
 }
-groups
-{
-    unifac ( { group CH3; count 2; } { group CH2; count 2; } { group CH2=C; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
-    joback ( { group CH3; count 2; } { group CH2; count 2; } { group dCH2; count 1; } { group dC; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
-}
-aliases     ( "3-methylidenepentane" "pentane, 3-methylene-" "3-methylenepentane" "1-butene, 2-ethyl-" "2-ethylbut-1-ene" "1-butene, 2-ethyl- (8ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -51530.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     380.96;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=78930.0
 }
+groups
+{
+    unifac ( { group CH3; count 2; } { group CH2; count 2; } { group CH2=C; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 2; } { group CH2=C; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group CH2; count 2; } { group dCH2; count 1; } { group dC; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "3-methylidenepentane" "pentane, 3-methylene-" "3-methylenepentane" "1-butene, 2-ethyl-" "2-ethylbut-1-ene" "1-butene, 2-ethyl- (8ci)" );

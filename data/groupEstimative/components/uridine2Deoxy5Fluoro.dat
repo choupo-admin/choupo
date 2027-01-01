@@ -1,0 +1,20 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: uridine, 2'-deoxy-5-fluoro-  (C9H11FN2O5)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        uridine2Deoxy5Fluoro;
+formula     C9H11FN2O5;
+reviewStatus interim;
+InChIKey    ODKNJVUHOIMIIZ-RRKCRQDMSA-N;
+MW          246.194;      // g/mol [origin=calculated method=formula-sum]
+surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
+{
+    A     0.14038666;
+    B     0;
+    Tc    1153.85;
+    n     3.24494;
+    Tmin  430.0;
+    Tmax  550.0;
+}

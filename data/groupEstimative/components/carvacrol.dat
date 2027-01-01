@@ -1,25 +1,80 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: carvacrol  (C10H14O, CAS 499-75-2)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 2-methyl-5-(1-methylethyl)phenol  (C10H14O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        carvacrol;
 formula     C10H14O;
+reviewStatus interim;
 CAS         499-75-2;
 InChIKey    RECUKUPTGUEGMW-UHFFFAOYSA-N;
 MW          150.221;      // g/mol [origin=calculated method=formula-sum]
-Tc          764.80;      // K   [origin=predictive method=joback]
+Tc          718.61;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          34.399;      // bar [origin=predictive method=joback]
-omega       0.5814;      // -   [origin=predictive method=lee-kesler]
-Tb          540.24;      // K   [origin=predictive method=joback]
-HvapTb      53418.0;      // J/mol [origin=predictive method=joback]
+omega       0.5814;      // -   [origin=derived method=lee-kesler]
+Tb          507.62;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      54966.8;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.7959977  2059.4015  -77.7028);
+    Trange        (280.0  527.6);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1253.3884 -1.0236375 0.00032599661);
+    Trange        (280.0  507.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.2164653  0.001727  0);
+    Trange        (280.0  507.6);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -15.387476;
+        B     3302.2002;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  280.0;
+        Tmax  507.6;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.7359062;
+        D     -0.00069889;
+        E     0;
+        Tmin  280.0;
+        Tmax  507.6;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.045338042;
+    B     0;
+    Tc    780.95;
+    n     0.752753;
+    Tmin  280.0;
+    Tmax  507.6;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -202944.5;      // J/mol ideal gas [network, expected within the project tolerance]
+    s_298     458.396;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 72119.3; }
 }
 idealGasHeatCapacity
 {
@@ -30,11 +85,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 2; } { group ACH; count 3; } { group ACCH3; count 1; } { group ACCH; count 1; } { group ACOH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group ACH; count 3; } { group ACCH3; count 1; } { group ACCH; count 1; } { group ACOH; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 3; } { group CH; count 1; } { group dCH_ring; count 3; } { group dC_ring; count 3; } { group OH_phenol; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-methyl-5-propan-2-yl-phenol" "5-isopropyl-2-methylphenol" "isopropyl-o-cresol" "o-thymol" "5-isopropyl-o-cresol" "2-p-cymenol" "antioxine" "isothymol" "karvakrol" "2-hydroxy-p-cymene" "phenol, 2-methyl-5-(1-methylethyl)-" "p-cymen-2-ol" );
-standardThermochemistry
-{
-    dHf_298   -207260.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     449.88;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-20960.0
-}

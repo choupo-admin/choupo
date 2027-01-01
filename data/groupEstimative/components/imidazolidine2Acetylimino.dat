@@ -1,0 +1,44 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: imidazolidine, 2-acetylimino-  (C5H9N3O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        imidazolidine2Acetylimino;
+formula     C5H9N3O;
+reviewStatus interim;
+InChIKey    DNRFPVXCXURUTI-UHFFFAOYSA-N;
+MW          127.147;      // g/mol [origin=calculated method=formula-sum]
+Tc          931.60;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          53.907;      // bar [origin=predictive method=joback]
+omega       0.7059;      // -   [origin=derived method=lee-kesler]
+Tb          649.99;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      72485.9;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.6129191  2368.5619  -135.891);
+    Trange        (200.0  670.0);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1712.156 -1.8761888 0.00073742822);
+    Trange        (200.0  650.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.0264126  0.0016376  0);
+    Trange        (200.0  650.0);
+}
+surfaceTension   // network, screening only
+{
+    A     0.089726624;
+    B     0;
+    Tc    999.99;
+    n     1.57732;
+    Tmin  200.0;
+    Tmax  650.0;
+}

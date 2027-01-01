@@ -1,0 +1,61 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Diuron  (C9H10Cl2N2O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        diuron;
+formula     C9H10Cl2N2O;
+reviewStatus interim;
+InChIKey    XMTQQYYKAHVGBJ-UHFFFAOYSA-N;
+MW          233.092;      // g/mol [origin=calculated method=formula-sum]
+Tc          951.76;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          31.526;      // bar [origin=predictive method=joback]
+omega       0.8230;      // -   [origin=derived method=lee-kesler]
+Tb          702.04;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      69886.7;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.1528293  2322.0335  -142.123);
+    Trange        (200.0  722.0);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1779.9047 -1.7265189 0.00060950706);
+    Trange        (200.0  702.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.4842953  0.00142133  0);
+    Trange        (200.0  702.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -15.814837;
+        B     4098.4209;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  702.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.6747548;
+        D     -0.00059861;
+        E     0;
+        Tmin  200.0;
+        Tmax  702.0;
+    }
+}

@@ -1,40 +1,91 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 2-methoxyphenyl pentanoate  (C12H16O3, CAS 531-39-5)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 2-Methoxyphenyl pentanoate  (C12H16O3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        2MethoxyphenylPentanoate;
 formula     C12H16O3;
+reviewStatus interim;
 CAS         531-39-5;
 InChIKey    JIPVGERXYWGOOY-UHFFFAOYSA-N;
 MW          208.257;      // g/mol [origin=calculated method=formula-sum]
-Tc          789.10;      // K   [origin=predictive method=joback]
+Tc          735.57;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          23.428;      // bar [origin=predictive method=joback]
-omega       0.7150;      // -   [origin=predictive method=lee-kesler]
-Tb          586.46;      // K   [origin=predictive method=joback]
-HvapTb      55061.0;      // J/mol [origin=predictive method=joback]
+omega       0.7150;      // -   [origin=derived method=lee-kesler]
+Tb          546.68;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      58491.7;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.7379616  2190.5339  -83.7807);
+    Trange        (200.0  566.7);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1355.5725 -1.1284343 0.0003683213);
+    Trange        (200.0  546.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.5020434  0.00135176  0);
+    Trange        (200.0  546.7);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -13.13666;
+        B     2415.5764;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  546.7;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.7356178;
+        D     -0.00067576;
+        E     0;
+        Tmin  200.0;
+        Tmax  546.7;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.060927012;
+    B     0;
+    Tc    841.04;
+    n     1.29484;
+    Tmin  200.0;
+    Tmax  546.7;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (23.283 0.88744 -0.00038756 2.03e-08);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-29.923163 1.1818812 -0.00078791613 2.0913529e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -486653.5;      // J/mol ideal gas [network, indicative only]
+    s_298     628.374;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 83886.0; }
 }
 groups
 {
     unifac ( { group CH3; count 1; } { group CH2; count 2; } { group ACH; count 4; } { group AC; count 2; } { group CH2COO; count 1; } { group CH3O; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 2; } { group ACH; count 4; } { group AC; count 2; } { group CH2COO; count 1; } { group CH3O; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group CH2; count 3; } { group dCH_ring; count 4; } { group dC_ring; count 2; } { group O; count 1; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "(2-methoxyphenyl) pentanoate" "pentanoic acid, 2-methoxyphenyl ester" );
-standardThermochemistry
-{
-    dHf_298   -515450.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     573.4;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-262430.0
-}

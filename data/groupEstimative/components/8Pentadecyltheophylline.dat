@@ -1,0 +1,26 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 8-pentadecyltheophylline  (C22H38N4O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        8Pentadecyltheophylline;
+formula     C22H38N4O2;
+reviewStatus interim;
+InChIKey    GUMCBYVUVHQGJR-UHFFFAOYSA-N;
+MW          390.572;      // g/mol [origin=calculated method=formula-sum]
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  6.5251135  0.00062563  0);
+    Trange        (420.0  550.0);
+}
+surfaceTension   // network, screening only
+{
+    A     0.080589445;
+    B     0;
+    Tc    1153.85;
+    n     3.00886;
+    Tmin  420.0;
+    Tmax  550.0;
+}

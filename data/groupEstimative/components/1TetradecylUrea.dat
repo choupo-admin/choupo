@@ -1,0 +1,83 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1-tetradecyl urea  (C15H32N2O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        1TetradecylUrea;
+formula     C15H32N2O;
+reviewStatus interim;
+InChIKey    IPOBMWQSKXACEW-UHFFFAOYSA-N;
+MW          256.434;      // g/mol [origin=calculated method=formula-sum]
+Tc          807.64;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          15.685;      // bar [origin=predictive method=joback]
+omega       1.1092;      // -   [origin=derived method=lee-kesler]
+Tb          645.84;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      68801.3;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.2308625  2072.0073  -155.445);
+    Trange        (390.0  665.8);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1253.642 -1.1449215 0.0003750123);
+    Trange        (390.0  645.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.901761  0.00140835  0);
+    Trange        (390.0  645.8);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -14.855284;
+        B     3757.2227;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  390.0;
+        Tmax  645.8;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.232737;
+        D     -0.00149905;
+        E     0;
+        Tmin  390.0;
+        Tmax  645.8;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.056825824;
+    B     0;
+    Tc    993.61;
+    n     1.60392;
+    Tmin  390.0;
+    Tmax  645.8;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-45.464731 1.6892315 -0.00098618301 2.1546353e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -512640.5;      // J/mol ideal gas [network, indicative only]
+    s_298     817.401;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 113831.0; }
+}

@@ -1,0 +1,57 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyridine, 3-isopropyl-4-methylamino-  (C9H14N2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        pyridine3Isopropyl4Methylamino;
+formula     C9H14N2;
+reviewStatus interim;
+InChIKey    JATMIUSJTMOXNC-UHFFFAOYSA-N;
+MW          150.225;      // g/mol [origin=calculated method=formula-sum]
+Tc          812.16;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          28.233;      // bar [origin=predictive method=joback]
+omega       0.4934;      // -   [origin=derived method=lee-kesler]
+Tb          573.80;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      63444.9;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.7750925  2259.9718  -99.9532);
+    Trange        (200.0  593.8);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1343.2171 -1.2143854 0.00042033518);
+    Trange        (200.0  573.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.2074771  0.00149774  0);
+    Trange        (200.0  573.8);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -14.302649;
+        B     2978.2998;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  573.8;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.060852466;
+    B     0;
+    Tc    882.78;
+    n     1.16368;
+    Tmin  200.0;
+    Tmax  573.8;
+}

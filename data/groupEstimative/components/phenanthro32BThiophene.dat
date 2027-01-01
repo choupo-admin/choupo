@@ -11,16 +11,8 @@ formula     C16H10S;
 CAS         224-10-2;
 InChIKey    BKDNKFGDTSYPHA-UHFFFAOYSA-N;
 MW          234.316;      // g/mol [origin=calculated method=formula-sum]
-Tc          978.72;      // K   [origin=predictive method=joback]
-Pc          31.385;      // bar [origin=predictive method=joback]
-omega       0.6445;      // -   [origin=predictive method=lee-kesler]
-Tb          703.66;      // K   [origin=predictive method=joback]
-HvapTb      65078.0;      // J/mol [origin=predictive method=joback]
+// Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
 
-vaporPressure
-{
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
-}
 idealGasHeatCapacity
 {
     model         polynomial;   // J/(mol K), T in K [est: joback_gc]
@@ -30,11 +22,13 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group ACH; count 8; } { group AC; count 4; } { group C4H2S; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 9; } { group AC; count 5; } { group AC2HS; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group dCH_ring; count 10; } { group dC_ring; count 6; } { group S_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "naphtho[2,1-f][1]benzothiole" "phenanthro(3,2-b)thiophene" "phenanthro[3,2-b]thiophene(7ci,8ci,9ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   406870.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     401.41;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=518940.0
 }

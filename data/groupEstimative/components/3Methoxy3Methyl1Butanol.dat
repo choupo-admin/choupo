@@ -1,40 +1,91 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 3-methoxy-3-methyl-1-butanol  (C6H14O2, CAS 56539-66-3)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 3-Methoxy-3-methy]-1-butanol  (C6H14O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        3Methoxy3Methyl1Butanol;
 formula     C6H14O2;
+reviewStatus interim;
 CAS         56539-66-3;
 InChIKey    MFKRHJVUCZRDTF-UHFFFAOYSA-N;
 MW          118.176;      // g/mol [origin=calculated method=formula-sum]
-Tc          619.21;      // K   [origin=predictive method=joback]
+Tc          610.62;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          34.602;      // bar [origin=predictive method=joback]
-omega       0.7372;      // -   [origin=predictive method=lee-kesler]
-Tb          448.25;      // K   [origin=predictive method=joback]
-HvapTb      46743.0;      // J/mol [origin=predictive method=joback]
+omega       0.7372;      // -   [origin=derived method=lee-kesler]
+Tb          442.03;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      46586.2;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.642469  1726.31  -69.7173);
+    Trange        (200.0  462.0);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1186.0068 -0.99763169 0.00033787873);
+    Trange        (200.0  442.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.8982058  0.00223835  0);
+    Trange        (200.0  442.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -14.501157;
+        B     2774.8511;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  442.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.5851532;
+        D     -0.00118624;
+        E     0;
+        Tmin  200.0;
+        Tmax  442.0;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.054643619;
+    B     0;
+    Tc    680.04;
+    n     1.12507;
+    Tmin  200.0;
+    Tmax  442.0;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (3.752 0.67046 -0.0003938 8.71e-08);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-5.0856487 0.70394001 -0.00039786113 8.3542418e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -470734.0;      // J/mol ideal gas [network, indicative only]
+    s_298     444.823;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 61433.0; }
 }
 groups
 {
     unifac ( { group CH3; count 2; } { group CH2; count 2; } { group C; count 1; } { group OH; count 1; } { group CH3O; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 2; } { group C; count 1; } { group OH_p; count 1; } { group CH3O; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 3; } { group CH2; count 2; } { group C; count 1; } { group OH; count 1; } { group O; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "3-methoxy-3-methyl-butan-1-ol" "3-methoxy-3-methylbutan-1-ol" "3-methyl-3-methoxybutanol" "1-butanol, 3-methoxy-3-methyl-" "3-methoxy-3-methylbutanol" "mfkrhjvuczrdtf-uhfffaoysa-" "3-methoxy-3-methyl-1-butanol;3-methoxy-3-methyl-1-butyl alcohol;3-methoxy-3-methylbutan-1-ol;3-methoxy-3-methylbutanol;3-methyl-3-(methyloxy)butan-1-ol;3-methyl-3-methoxy-1-butanol;3-methyl-3-methoxy-1-hydroxybutane;3-methyl-3-methoxybutanol;solfit;solfit s 110;" );
-standardThermochemistry
-{
-    dHf_298   -460370.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     413.0;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-239340.0
-}

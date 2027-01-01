@@ -1,0 +1,21 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: olaparib  (C24H23FN4O3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        olaparib;
+formula     C24H23FN4O3;
+reviewStatus interim;
+InChIKey    FDLYAMZZIXQODN-UHFFFAOYSA-N;
+MW          434.471;      // g/mol [origin=calculated method=formula-sum]
+Tm          471.65;      // K   [origin=measured doi=10.1021/acs.jced.7b00489]
+surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
+{
+    A     0.1460753;
+    B     0;
+    Tc    1153.85;
+    n     4.21056;
+    Tmin  471.6;
+    Tmax  550.0;
+}

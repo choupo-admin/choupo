@@ -1,0 +1,44 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Lactic anhydride  (C6H10O5)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        lacticAnhydride;
+formula     C6H10O5;
+reviewStatus interim;
+InChIKey    AURKDQJEOYBJSQ-UHFFFAOYSA-N;
+MW          162.141;      // g/mol [origin=calculated method=formula-sum]
+Tc          702.14;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          42.943;      // bar [origin=predictive method=joback]
+omega       1.5954;      // -   [origin=derived method=lee-kesler]
+Tb          548.90;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      64530.5;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.9939287  2224.1764  -103.018);
+    Trange        (400.0  568.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.2973502  0.00153494  0);
+    Trange        (400.0  548.9);
+}
+surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
+{
+    A     0.056908139;
+    B     0;
+    Tc    844.47;
+    n     0.740796;
+    Tmin  400.0;
+    Tmax  548.9;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (32.828559 0.5936251 -0.00030097042 4.0198707e-08);
+    Trange        (298.15  1000);
+}

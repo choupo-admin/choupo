@@ -1,40 +1,91 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 2-chloroethylamine  (C2H6ClN, CAS 689-98-5)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: ethane, 1-amino-2-chloro-  (C2H6ClN)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        2Chloroethylamine;
 formula     C2H6ClN;
+reviewStatus interim;
 CAS         689-98-5;
 InChIKey    VKPPFDPXZWFDFA-UHFFFAOYSA-N;
 MW          79.527;      // g/mol [origin=calculated method=formula-sum]
-Tc          547.67;      // K   [origin=predictive method=joback]
+Tc          579.07;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          51.757;      // bar [origin=predictive method=joback]
-omega       0.3372;      // -   [origin=predictive method=lee-kesler]
-Tb          355.32;      // K   [origin=predictive method=joback]
-HvapTb      35072.0;      // J/mol [origin=predictive method=joback]
+omega       0.3372;      // -   [origin=derived method=lee-kesler]
+Tb          375.70;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      36847.6;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.4030346  1418.0491  -53.2161);
+    Trange        (200.0  395.7);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1357.3878 -1.2600597 0.00047198253);
+    Trange        (200.0  375.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.7483591  0.00108501  0);
+    Trange        (200.0  375.7);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.187688;
+        B     1273.4679;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  375.7;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.402623;
+        D     -0.0009997;
+        E     0;
+        Tmin  200.0;
+        Tmax  375.7;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.065766848;
+    B     0;
+    Tc    579.07;
+    n     0.807185;
+    Tmin  200.0;
+    Tmax  375.7;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (20.452 0.2625 -0.0001488 3.26e-08);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (4.732458 0.32534807 -0.00019140563 4.285147e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -74113.5;      // J/mol ideal gas [network, indicative only]
+    s_298     315.470;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 42460.0; }
 }
 groups
 {
     unifac ( { group CH2NH2; count 1; } { group CH2Cl; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2NH2; count 1; } { group CH2Cl; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2; count 2; } { group Cl; count 1; } { group NH2; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-chloranylethanamine" "2-chloroethanamine" "ethanamine, 2-chloro-" "ethanamine, 2-chloro-(9ci)" "2-aminoethyl hydrochloride" );
-standardThermochemistry
-{
-    dHf_298   -66560.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     318.93;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=20480.0
-}

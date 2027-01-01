@@ -1,0 +1,44 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: phenazine, 2-hydroxy-1,2,4-trimethyl-  (C15H16N2O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        phenazine2Hydroxy124Trimethyl;
+formula     C15H16N2O;
+reviewStatus interim;
+InChIKey    VHLSOUVRKAVCDO-UHFFFAOYSA-N;
+MW          240.306;      // g/mol [origin=calculated method=formula-sum]
+Tc          914.48;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          29.861;      // bar [origin=predictive method=joback]
+omega       1.1469;      // -   [origin=derived method=lee-kesler]
+Tb          702.61;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      66372.9;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.0346035  2311.3369  -128.923);
+    Trange        (200.0  722.6);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1441.3773 -1.1788825 0.00036466093);
+    Trange        (200.0  702.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.8677066  0.00076761  0);
+    Trange        (200.0  702.6);
+}
+surfaceTension   // network, screening only
+{
+    A     0.066180959;
+    B     0;
+    Tc    1080.95;
+    n     1.73087;
+    Tmin  200.0;
+    Tmax  702.6;
+}

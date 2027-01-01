@@ -1,0 +1,35 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,8-Phenanthroline, 4,5-dimethoxy-2,7-dimethyl-  (C16H16N2O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        18Phenanthroline45Dimethoxy27Dimethyl;
+formula     C16H16N2O2;
+reviewStatus interim;
+InChIKey    AJHJMLQOLCPTJY-UHFFFAOYSA-N;
+MW          268.316;      // g/mol [origin=calculated method=formula-sum]
+Tc          968.41;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          24.029;      // bar [origin=predictive method=joback]
+omega       0.9607;      // -   [origin=derived method=lee-kesler]
+Tb          740.53;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      64146.4;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.7899472  2343.7624  -121.176);
+    Trange        (200.0  760.5);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1462.0248 -1.124247 0.00032833026);
+    Trange        (200.0  740.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.8438485  0.00099538  0);
+    Trange        (200.0  740.5);
+}

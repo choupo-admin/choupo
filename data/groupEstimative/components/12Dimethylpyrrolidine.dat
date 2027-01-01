@@ -1,40 +1,90 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 1,2-dimethylpyrrolidine  (C6H13N, CAS 765-48-0)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: pyrrolidine, 1,2-dimethyl-  (C6H13N)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        12Dimethylpyrrolidine;
 formula     C6H13N;
+reviewStatus interim;
 CAS         765-48-0;
 InChIKey    PXHHIBMOFPCBJQ-UHFFFAOYSA-N;
 MW          99.177;      // g/mol [origin=calculated method=formula-sum]
-Tc          545.44;      // K   [origin=predictive method=joback]
+Tc          563.62;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          37.135;      // bar [origin=predictive method=joback]
-omega       0.2953;      // -   [origin=predictive method=lee-kesler]
-Tb          360.33;      // K   [origin=predictive method=joback]
-HvapTb      31078.0;      // J/mol [origin=predictive method=joback]
+omega       0.2953;      // -   [origin=derived method=lee-kesler]
+Tb          372.34;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      32810.0;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (3.826966  1181.2365  -63.2183);
+    Trange        (200.0  392.3);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1171.5329 -1.4332023 0.00067213425);
+    Trange        (200.0  372.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.7163201  0.00176569  0);
+    Trange        (200.0  372.3);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.08079;
+        B     1067.8239;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  372.3;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.3656182;
+        D     -0.00234319;
+        E     0;
+        Tmin  200.0;
+        Tmax  372.3;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.080743071;
+    B     0;
+    Tc    572.83;
+    n     1.55259;
+    Tmin  200.0;
+    Tmax  372.3;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-68.62 0.83904 -0.000589 1.67e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-21.695487 0.59605965 -0.00037213644 9.2583109e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -33000.0;      // J/mol ideal-gas [origin=predictive method=joback]
+    s_298     335.45;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=159070.0
 }
 groups
 {
     unifac ( { group CH3; count 1; } { group CH2; count 3; } { group CH; count 1; } { group CH3N; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH3N; count 1; } { group c-CH2; count 3; } { group c-CH; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group CH2_ring; count 3; } { group CH_ring; count 1; } { group N; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "pyrrolidine, 1,2-dimethyl-" );
-standardThermochemistry
-{
-    dHf_298   -33000.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     335.45;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=159070.0
-}

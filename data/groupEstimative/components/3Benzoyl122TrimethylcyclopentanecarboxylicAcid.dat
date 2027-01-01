@@ -1,0 +1,57 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3-benzoyl-1,2,2-trimethylcyclopentanecarboxylic acid  (C16H20O3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        3Benzoyl122TrimethylcyclopentanecarboxylicAcid;
+formula     C16H20O3;
+reviewStatus interim;
+InChIKey    JHRFQPHRISNABN-UHFFFAOYSA-N;
+MW          260.333;      // g/mol [origin=calculated method=formula-sum]
+Tc          872.17;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          23.406;      // bar [origin=predictive method=joback]
+omega       0.9498;      // -   [origin=derived method=lee-kesler]
+Tb          667.37;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      68876.9;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.3084018  2291.8827  -134.709);
+    Trange        (390.0  687.4);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1387.3457 -0.9933956 0.00026831002);
+    Trange        (390.0  667.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.8295263  0.0008935  0);
+    Trange        (390.0  667.4);
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.8176354;
+        D     -0.00029223;
+        E     0;
+        Tmin  390.0;
+        Tmax  667.4;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.047155047;
+    B     0;
+    Tc    1026.73;
+    n     1.07719;
+    Tmin  390.0;
+    Tmax  667.4;
+}

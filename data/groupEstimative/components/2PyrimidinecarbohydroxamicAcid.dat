@@ -1,0 +1,35 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-Pyrimidinecarbohydroxamic acid  (C5H5N3O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        2PyrimidinecarbohydroxamicAcid;
+formula     C5H5N3O2;
+reviewStatus interim;
+InChIKey    IZTVIIHVHRHUPA-UHFFFAOYSA-N;
+MW          139.114;      // g/mol [origin=calculated method=formula-sum]
+Tc          933.51;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          69.793;      // bar [origin=predictive method=joback]
+omega       1.2277;      // -   [origin=derived method=lee-kesler]
+Tb          686.67;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      50360.3;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.3130944  1960.7762  -93.823);
+    Trange        (200.0  706.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.2973207  0.00121944  0);
+    Trange        (200.0  686.7);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (6.0537111 0.44841467 -0.00027501356 5.2232632e-08);
+    Trange        (298.15  1000);
+}

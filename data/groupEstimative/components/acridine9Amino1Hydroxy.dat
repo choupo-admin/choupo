@@ -1,0 +1,20 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: acridine, 9-amino-1-hydroxy-  (C13H10N2O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        acridine9Amino1Hydroxy;
+formula     C13H10N2O;
+reviewStatus interim;
+InChIKey    GQVZAMDJPPXZMH-UHFFFAOYSA-N;
+MW          210.236;      // g/mol [origin=calculated method=formula-sum]
+surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
+{
+    A     0.10895643;
+    B     0;
+    Tc    1153.85;
+    n     2.50833;
+    Tmin  200.0;
+    Tmax  550.0;
+}

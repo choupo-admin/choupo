@@ -1,0 +1,83 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Isobutyl thiocyanate  (C5H9NS)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        isobutylThiocyanate;
+formula     C5H9NS;
+reviewStatus interim;
+InChIKey    BLSFLVKIPDSJJL-UHFFFAOYSA-N;
+MW          115.194;      // g/mol [origin=calculated method=formula-sum]
+Tc          668.56;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          34.684;      // bar [origin=predictive method=joback]
+omega       0.4528;      // -   [origin=derived method=lee-kesler]
+Tb          460.64;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      44116.5;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.499633  1859.59  -46.8357);
+    Trange        (220.0  480.6);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1267.0886 -1.204104 0.00044554739);
+    Trange        (220.0  460.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.9568128  0.00129988  0);
+    Trange        (220.0  460.6);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -11.45041;
+        B     1382.3257;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  220.0;
+        Tmax  460.6;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.4493554;
+        D     -0.00167803;
+        E     0;
+        Tmin  220.0;
+        Tmax  460.6;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.065298578;
+    B     0;
+    Tc    708.67;
+    n     1.33115;
+    Tmin  220.0;
+    Tmax  460.6;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-11.510275 0.62849185 -0.00039843517 9.7182979e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   94983.5;      // J/mol ideal gas [network, indicative only]
+    s_298     392.557;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 45261.0; }
+}

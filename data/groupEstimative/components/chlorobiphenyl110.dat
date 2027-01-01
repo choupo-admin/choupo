@@ -1,40 +1,84 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: chlorobiphenyl 110  (C12H5Cl5, CAS 38380-03-9)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 2,3,3′,4′,6-pentachlorobiphenyl  (C12H5Cl5)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        chlorobiphenyl110;
 formula     C12H5Cl5;
+reviewStatus interim;
 CAS         38380-03-9;
 InChIKey    ARXHIJMGSIYYRZ-UHFFFAOYSA-N;
 MW          326.422;      // g/mol [origin=calculated method=formula-sum]
-Tc          1008.49;      // K   [origin=predictive method=joback]
+Tc          920.20;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          25.820;      // bar [origin=predictive method=joback]
-omega       0.6747;      // -   [origin=predictive method=lee-kesler]
-Tb          739.57;      // K   [origin=predictive method=joback]
-HvapTb      72093.0;      // J/mol [origin=predictive method=joback]
+omega       0.6747;      // -   [origin=derived method=lee-kesler]
+Tb          674.82;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      57302.0;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.7807549  2168.2029  -100.468);
+    Trange        (330.0  694.8);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1910.2779 -1.3154572 0.00034800426);
+    Trange        (330.0  674.8);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.301954;
+        B     2407.6653;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  330.0;
+        Tmax  674.8;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -2.1721984;
+        D     -0.00031168;
+        E     0;
+        Tmin  330.0;
+        Tmax  674.8;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.065920374;
+    B     0;
+    Tc    1038.19;
+    n     1.64837;
+    Tmin  330.0;
+    Tmax  674.8;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (60.12 0.7225 -0.0004582 1.031e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-17.330094 1.2061167 -0.0010838756 3.861292e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   46000.0;      // J/mol ideal-gas [origin=predictive method=joback]
+    s_298     546.84;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=167180.0
 }
 groups
 {
     unifac ( { group ACH; count 5; } { group AC; count 2; } { group ACCl; count 5; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 5; } { group AC; count 2; } { group ACCl; count 5; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group dCH_ring; count 5; } { group dC_ring; count 7; } { group Cl; count 5; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1,2,4-tris(chloranyl)-3-(3,4-dichlorophenyl)benzene" "1,1'-biphenyl, 2,3,3',4',6-pentachloro-" "2,3,3',4',6-pentachloro-1,1'-biphenyl" "1,2,4-trichloro-3-(3,4-dichlorophenyl)benzene" "2,3,3 inverted exclamation marka,4 inverted exclamation marka,6-pcb" "2,3,3 inverted exclamation marka,4 inverted exclamation marka,6-pentachlorobiphenyl" );
-standardThermochemistry
-{
-    dHf_298   46000.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     546.84;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=167180.0
-}

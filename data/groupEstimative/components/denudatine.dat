@@ -11,16 +11,8 @@ formula     C22H33NO2;
 CAS         26166-37-0;
 InChIKey    OVXLNQAYPUEDSI-UQSSLJFWSA-N;
 MW          343.511;      // g/mol [origin=calculated method=formula-sum]
-Tc          1136.24;      // K   [origin=predictive method=joback]
-Pc          18.170;      // bar [origin=predictive method=joback]
-omega       1.4084;      // -   [origin=predictive method=lee-kesler]
-Tb          921.40;      // K   [origin=predictive method=joback]
-HvapTb      94915.0;      // J/mol [origin=predictive method=joback]
+// Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
 
-vaporPressure
-{
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
-}
 idealGasHeatCapacity
 {
     model         polynomial;   // J/(mol K), T in K [est: joback_gc]
@@ -30,11 +22,13 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 2; } { group CH2; count 7; } { group CH; count 7; } { group C; count 3; } { group CH2=C; count 1; } { group OH; count 2; } { group CH2N; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2=C; count 1; } { group CH2N; count 1; } { group c-CH2; count 7; } { group c-CH; count 7; } { group c-C; count 3; } { group OH_s; count 2; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group CH2; count 1; } { group dCH2; count 1; } { group CH2_ring; count 7; } { group CH_ring; count 7; } { group C_ring; count 3; } { group dC_ring; count 1; } { group OH; count 2; } { group N; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "16,17-didehydro-21-ethyl-4-methyl-7,20-cycloatidane-11-beta,15-beta-diol" "7,20-cycloatidane-11,15-diol, 16,17-didehydro-21-ethyl-4-methyl-, (11-beta,15-beta)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -248940.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     602.19;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=341770.0
 }

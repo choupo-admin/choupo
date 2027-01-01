@@ -1,40 +1,91 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: cyclohexanepropionic acid  (C9H16O2, CAS 701-97-3)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: Cyclohexanepropanoic acid  (C9H16O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        cyclohexanepropionicAcid;
 formula     C9H16O2;
+reviewStatus interim;
 CAS         701-97-3;
 InChIKey    HJZLEGIHUQOJBA-UHFFFAOYSA-N;
 MW          156.225;      // g/mol [origin=calculated method=formula-sum]
-Tc          787.27;      // K   [origin=predictive method=joback]
+Tc          741.28;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          31.280;      // bar [origin=predictive method=joback]
-omega       0.6946;      // -   [origin=predictive method=lee-kesler]
-Tb          570.58;      // K   [origin=predictive method=joback]
-HvapTb      53221.0;      // J/mol [origin=predictive method=joback]
+omega       0.6946;      // -   [origin=derived method=lee-kesler]
+Tb          537.25;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      60324.8;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.8398549  2140.6244  -94.4332);
+    Trange        (290.0  557.2);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1267.5373 -0.96296154 0.00028654948);
+    Trange        (290.0  537.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.0643344  0.00198418  0);
+    Trange        (290.0  537.2);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -13.017351;
+        B     2654.3494;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  290.0;
+        Tmax  537.2;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.6043632;
+        D     -0.00117614;
+        E     0;
+        Tmin  290.0;
+        Tmax  537.2;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.050304092;
+    B     0;
+    Tc    826.53;
+    n     0.987391;
+    Tmin  290.0;
+    Tmax  537.2;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-66.298 1.0317 -0.0006194 1.335e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-20.59514 0.88496691 -0.00055429717 1.3751455e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -535223.5;      // J/mol ideal gas [network, indicative only]
+    s_298     502.307;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 84086.0; }
 }
 groups
 {
     unifac ( { group CH2; count 7; } { group CH; count 1; } { group COOH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 2; } { group COOH; count 1; } { group c-CH2; count 5; } { group c-CH; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2; count 2; } { group CH2_ring; count 5; } { group CH_ring; count 1; } { group COOH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "3-cyclohexylpropanoic acid" "cyclohexanepropanoic acid" "3-cyclohexylpropionic acid" "3-cyclohexanepropionic acid" "cyclohexane propionic acid" "3-cyclohexylpropans" "cxp" "cyclohexane-propionic acid" "3-cyclohexyl-propionic acid" "beta-cyclohexylpropionic acid" "cyclohexanepropionic acid (8ci)" "l525" );
-standardThermochemistry
-{
-    dHf_298   -525040.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     529.21;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-294560.0
-}

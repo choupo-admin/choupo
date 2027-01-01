@@ -1,0 +1,57 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2′-fluoro-2-hydroxy-4-methoxybenzophenone  (C14H11FO3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        2Fluoro2Hydroxy4Methoxybenzophenone;
+formula     C14H11FO3;
+reviewStatus interim;
+InChIKey    VVOYPINUWBAVQM-UHFFFAOYSA-N;
+MW          246.237;      // g/mol [origin=calculated method=formula-sum]
+Tc          856.42;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          31.562;      // bar [origin=predictive method=joback]
+omega       1.0093;      // -   [origin=derived method=lee-kesler]
+Tb          646.17;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      66087.8;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.3951018  2330.3987  -115.253);
+    Trange        (200.0  666.2);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1584.7461 -1.2056566 0.00035699623);
+    Trange        (200.0  646.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.5847362  0.00126485  0);
+    Trange        (200.0  646.2);
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.989216;
+        D     0.00022115;
+        E     0;
+        Tmin  200.0;
+        Tmax  646.2;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.067284105;
+    B     0;
+    Tc    994.11;
+    n     1.20028;
+    Tmin  200.0;
+    Tmax  646.2;
+}

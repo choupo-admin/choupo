@@ -1,0 +1,62 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: difluoromethane  (CH2F2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        difluoromethane;
+formula     CH2F2;
+reviewStatus interim;
+InChIKey    RWRIWBAIICGTTQ-UHFFFAOYSA-N;
+MW          52.023;      // g/mol [origin=calculated method=formula-sum]
+Tc          351.42;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          50.730;      // bar [origin=predictive method=joback]
+omega       0.1861;      // -   [origin=derived method=lee-kesler]
+Tb          218.58;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      19759.2;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.3782828  885.02626  -16.1714);
+    Trange        (200.0  238.6);
+}
+liquidDensity
+{
+    model         polynomial;   // measured-fit
+    // sources: doi:10.1016/j.jct.2014.06.023
+    coefficients  (2116.4346 -4.9941291 0.0041594345);
+    Trange        (200.0  230.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.0073566  0.0015449  0);
+    Trange        (200.0  230.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -11.305387;
+        B     718.3241;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  230.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.0359808;
+        D     -0.00419271;
+        E     0;
+        Tmin  200.0;
+        Tmax  230.0;
+    }
+}

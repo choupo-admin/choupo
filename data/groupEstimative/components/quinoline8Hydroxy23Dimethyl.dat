@@ -1,0 +1,70 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: quinoline, 8-hydroxy-2,3-dimethyl-  (C11H11NO)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        quinoline8Hydroxy23Dimethyl;
+formula     C11H11NO;
+reviewStatus interim;
+InChIKey    ZBLCWYDHYTWUSK-UHFFFAOYSA-N;
+MW          173.215;      // g/mol [origin=calculated method=formula-sum]
+Tc          828.32;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          40.159;      // bar [origin=predictive method=joback]
+omega       0.7364;      // -   [origin=derived method=lee-kesler]
+Tb          593.08;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      60999.7;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.4587224  2189.0266  -101.493);
+    Trange        (200.0  613.1);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1443.0399 -1.2176459 0.00039691289);
+    Trange        (200.0  593.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.3331003  0.00135835  0);
+    Trange        (200.0  593.1);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -14.905264;
+        B     3402.3384;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  593.1;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.06129649;
+    B     0;
+    Tc    912.43;
+    n     1.09503;
+    Tmin  200.0;
+    Tmax  593.1;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-51.750751 1.0705138 -0.00079346314 2.3735332e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -41861.5;      // J/mol ideal gas [network, indicative only]
+    s_298     465.386;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 79242.0; }
+}

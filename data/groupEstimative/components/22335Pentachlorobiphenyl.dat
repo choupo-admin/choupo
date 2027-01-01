@@ -1,40 +1,78 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 2,2',3,3',5-pentachlorobiphenyl  (C12H5Cl5, CAS 60145-20-2)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 2,2ʹ,3,3ʹ,5-Pentachlorobiphenyl  (C12H5Cl5)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        22335Pentachlorobiphenyl;
 formula     C12H5Cl5;
+reviewStatus interim;
 CAS         60145-20-2;
 InChIKey    SUBRHHYLRGOTHL-UHFFFAOYSA-N;
 MW          326.422;      // g/mol [origin=calculated method=formula-sum]
-Tc          1008.49;      // K   [origin=predictive method=joback]
+Tc          912.89;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          25.820;      // bar [origin=predictive method=joback]
-omega       0.6747;      // -   [origin=predictive method=lee-kesler]
-Tb          739.57;      // K   [origin=predictive method=joback]
-HvapTb      72093.0;      // J/mol [origin=predictive method=joback]
+omega       0.6747;      // -   [origin=derived method=lee-kesler]
+Tb          669.46;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      62639.0;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.1494544  2352.0007  -101.855);
+    Trange        (200.0  689.5);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.929818;
+        B     2739.8306;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  669.5;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -2.1674036;
+        D     -0.00021062;
+        E     0;
+        Tmin  200.0;
+        Tmax  669.5;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.075441357;
+    B     0;
+    Tc    1029.94;
+    n     1.7927;
+    Tmin  200.0;
+    Tmax  669.5;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (60.12 0.7225 -0.0004582 1.031e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-17.347684 1.2073409 -0.0010849757 3.8652112e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   46000.0;      // J/mol ideal-gas [origin=predictive method=joback]
+    s_298     546.84;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=167180.0
 }
 groups
 {
     unifac ( { group ACH; count 5; } { group AC; count 2; } { group ACCl; count 5; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 5; } { group AC; count 2; } { group ACCl; count 5; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group dCH_ring; count 5; } { group dC_ring; count 7; } { group Cl; count 5; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1-[2,3-bis(chloranyl)phenyl]-2,3,5-tris(chloranyl)benzene" "1,1'-biphenyl, 2,2',3,3',5-pentachloro-" "2,2',3,3',5-pentachloro-1,1'-biphenyl" "biphenyl, 2,2',3,3',5-pentachloro-" "1,1'-biphenyl,2,2',3,3',5-pentachloro-" "1,2,5-trichloro-3-(2,3-dichlorophenyl)benzene" "2,2',3,3',5-pentachlorobiphenyl;2,2',3,3',5-pentrachloro-1,1'-biphenyl;2,3,2',3',5'-pentachlorobiphenyl;2,3,5,2',3'-pentachlorobiphenyl;pcb 83;" );
-standardThermochemistry
-{
-    dHf_298   46000.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     546.84;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=167180.0
-}

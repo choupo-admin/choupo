@@ -1,0 +1,83 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,3,4,6-Tetrachloroaniline  (C6H3Cl4N)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        2346Tetrachloroaniline;
+formula     C6H3Cl4N;
+reviewStatus interim;
+InChIKey    LXCLPHJRGDTDDB-UHFFFAOYSA-N;
+MW          230.897;      // g/mol [origin=calculated method=formula-sum]
+Tc          843.95;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          38.388;      // bar [origin=predictive method=joback]
+omega       0.6075;      // -   [origin=derived method=lee-kesler]
+Tb          593.78;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      50874.3;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (3.8862163  1997.9268  -78.9182);
+    Trange        (370.0  613.8);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1892.5419 -1.2874378 0.0003403342);
+    Trange        (370.0  593.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.2440812  0.00125016  0);
+    Trange        (370.0  593.8);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.330965;
+        B     2818.855;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  370.0;
+        Tmax  593.8;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.9055838;
+        D     -0.00052946;
+        E     0;
+        Tmin  370.0;
+        Tmax  593.8;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.064453461;
+    B     0;
+    Tc    913.51;
+    n     1.12831;
+    Tmin  370.0;
+    Tmax  593.8;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (24.955923 0.65407606 -0.00056637304 1.9179065e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -22050.0;      // J/mol ideal gas [network, indicative only]
+    s_298     405.147;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 74679.0; }
+}

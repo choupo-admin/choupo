@@ -1,0 +1,45 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-Bromo-2-(bromomethyl)-pentanedinitrile  (C6H6Br2N2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        2Bromo2BromomethylPentanedinitrile;
+formula     C6H6Br2N2;
+reviewStatus interim;
+InChIKey    DHVLDKHFGIVEIP-UHFFFAOYSA-N;
+MW          265.936;      // g/mol [origin=calculated method=formula-sum]
+Tc          874.76;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          35.137;      // bar [origin=predictive method=joback]
+omega       0.8116;      // -   [origin=derived method=lee-kesler]
+Tb          639.26;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      60168.9;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.1350697  2217.1399  -102.335);
+    Trange        (330.0  659.3);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.12486;
+        B     2844.3123;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  330.0;
+        Tmax  639.3;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.072107975;
+    B     0;
+    Tc    983.47;
+    n     1.16318;
+    Tmin  330.0;
+    Tmax  639.3;
+}

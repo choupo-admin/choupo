@@ -1,0 +1,35 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Atratone  (C9H17N5O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        atratone;
+formula     C9H17N5O;
+reviewStatus interim;
+InChIKey    PXWUKZGIHQRDHL-UHFFFAOYSA-N;
+MW          211.269;      // g/mol [origin=calculated method=formula-sum]
+Tc          899.14;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          24.100;      // bar [origin=predictive method=joback]
+omega       0.8689;      // -   [origin=derived method=lee-kesler]
+Tb          680.19;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      64448.2;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.0331138  2229.1678  -126.684);
+    Trange        (200.0  700.2);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1547.1282 -1.6582492 0.00063533122);
+    Trange        (200.0  680.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.6261133  0.00132123  0);
+    Trange        (200.0  680.2);
+}

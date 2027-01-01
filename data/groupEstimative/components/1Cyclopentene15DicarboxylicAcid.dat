@@ -1,0 +1,64 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1-Cyclopentene-1,5-dicarboxylic acid  (C7H8O4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        1Cyclopentene15DicarboxylicAcid;
+formula     C7H8O4;
+reviewStatus interim;
+InChIKey    WJEWRFNEVUOSFE-UHFFFAOYSA-N;
+MW          156.137;      // g/mol [origin=calculated method=formula-sum]
+Tc          831.51;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          43.800;      // bar [origin=predictive method=joback]
+omega       1.0766;      // -   [origin=derived method=lee-kesler]
+Tb          618.74;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      74139.9;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.8752104  2344.1541  -137.347);
+    Trange        (200.0  638.7);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1707.2837 -1.4826415 0.00049113043);
+    Trange        (200.0  618.7);
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.4193916;
+        D     -0.00110447;
+        E     0;
+        Tmin  200.0;
+        Tmax  618.7;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.06394543;
+    B     0;
+    Tc    951.91;
+    n     1.00059;
+    Tmin  200.0;
+    Tmax  618.7;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (8.349719 0.58573311 -0.0003747616 8.9338766e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -702437.0;      // J/mol ideal gas [network, indicative only]
+    s_298     504.599;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 103473.0; }
+}

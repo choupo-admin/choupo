@@ -1,40 +1,91 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 4-(aminomethyl)pyridine  (C6H8N2, CAS 3731-53-1)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 4-(Aminomethyl)-pyridine  (C6H8N2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        4AminomethylPyridine;
 formula     C6H8N2;
+reviewStatus interim;
 CAS         3731-53-1;
 InChIKey    TXQWFIVRZNOPCK-UHFFFAOYSA-N;
 MW          108.144;      // g/mol [origin=calculated method=formula-sum]
-Tc          731.49;      // K   [origin=predictive method=joback]
+Tc          736.34;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          50.658;      // bar [origin=predictive method=joback]
-omega       0.4631;      // -   [origin=predictive method=lee-kesler]
-Tb          489.79;      // K   [origin=predictive method=joback]
-HvapTb      48077.0;      // J/mol [origin=predictive method=joback]
+omega       0.4631;      // -   [origin=derived method=lee-kesler]
+Tb          493.04;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      50842.8;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.6999604  2017.0205  -63.3574);
+    Trange        (270.0  513.0);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1463.8594 -1.5604199 0.00061754627);
+    Trange        (270.0  493.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.8939778  0.00158143  0);
+    Trange        (270.0  493.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -12.667343;
+        B     2131.5881;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  270.0;
+        Tmax  493.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.546803;
+        D     -0.0005123;
+        E     0;
+        Tmin  270.0;
+        Tmax  493.0;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.0680383;
+    B     0;
+    Tc    758.52;
+    n     0.888998;
+    Tmin  270.0;
+    Tmax  493.0;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-19.919 0.59056 -0.00038646 9.85e-08);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-26.410988 0.60813802 -0.00042266786 1.1557039e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   145621.0;      // J/mol ideal gas [network, indicative only]
+    s_298     370.633;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 60133.0; }
 }
 groups
 {
     unifac ( { group CH2NH2; count 1; } { group C5H4N; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 2; } { group AC; count 1; } { group CH2NH2; count 1; } { group AC2H2N; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2; count 1; } { group dCH_ring; count 4; } { group dC_ring; count 1; } { group NH2; count 1; } { group Nd_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "pyridin-4-ylmethanamine" "4-pyridylmethylamine" "4-picolylamine" "4-pyridinemethaneamine" "4-pyridinemethanamine" "4-picolinylamine" "4-aminomethylpyridine" "4-pyridinemethylamine" "4-picolinamine" "1-pyridin-4-ylmethanamine" "c-pyridin-4-yl-methylamine" "(pyridin-4-yl)methylamine" );
-standardThermochemistry
-{
-    dHf_298   135940.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     347.59;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=255550.0
-}

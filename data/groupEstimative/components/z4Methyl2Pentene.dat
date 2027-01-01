@@ -1,0 +1,70 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: (Z)-4-methyl-2-pentene  (C6H12)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        z4Methyl2Pentene;
+formula     C6H12;
+reviewStatus interim;
+InChIKey    LGAQJENWWYGFSN-PLNGDYQASA-N;
+MW          84.162;      // g/mol [origin=calculated method=formula-sum]
+Tc          496.30;      // K   [origin=measured doi=10.1021/je0341357]
+Pc          33.258;      // bar [origin=predictive method=joback]
+omega       0.3228;      // -   [origin=derived method=lee-kesler]
+Tb          333.42;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      30012.5;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (3.8896234  1069.7167  -57.9973);
+    Trange        (200.0  353.4);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1094.1337 -1.6836353 0.00096019871);
+    Trange        (200.0  333.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.6614774  0.00181409  0);
+    Trange        (200.0  333.4);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.036339;
+        B     836.62415;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  333.4;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.3516754;
+        D     -0.00280873;
+        E     0;
+        Tmin  200.0;
+        Tmax  333.4;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.089840063;
+    B     0;
+    Tc    496.30;
+    n     1.75676;
+    Tmin  200.0;
+    Tmax  333.4;
+}

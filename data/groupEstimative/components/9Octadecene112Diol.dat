@@ -11,16 +11,8 @@ formula     C18H36O2;
 CAS         540-11-4;
 InChIKey    DKBBOWMEYUBDGN-JLHYYAGUSA-N;
 MW          284.484;      // g/mol [origin=calculated method=formula-sum]
-Tc          979.05;      // K   [origin=predictive method=joback]
-Pc          13.697;      // bar [origin=predictive method=joback]
-omega       1.2518;      // -   [origin=predictive method=lee-kesler]
-Tb          799.52;      // K   [origin=predictive method=joback]
-HvapTb      88590.0;      // J/mol [origin=predictive method=joback]
+// Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
 
-vaporPressure
-{
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
-}
 idealGasHeatCapacity
 {
     model         polynomial;   // J/(mol K), T in K [est: joback_gc]
@@ -30,11 +22,13 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 1; } { group CH2; count 14; } { group CH; count 1; } { group CH=CH; count 1; } { group OH; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 14; } { group CH; count 1; } { group CH=CH; count 1; } { group OH_p; count 1; } { group OH_s; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2; count 14; } { group CH; count 1; } { group dCH; count 2; } { group OH; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "(e)-octadec-9-ene-1,12-diol" "octadec-9-ene-1,12-diol" "12-hydroxy-cis-9-octadecenol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -607370.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     942.81;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-95180.0
 }

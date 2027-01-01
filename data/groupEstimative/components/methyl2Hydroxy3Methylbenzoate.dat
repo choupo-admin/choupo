@@ -1,40 +1,90 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: methyl 2-hydroxy-3-methylbenzoate  (C9H10O3, CAS 23287-26-5)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: Methyl 2-hydroxy-3-methyl-benzoate  (C9H10O3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        methyl2Hydroxy3Methylbenzoate;
 formula     C9H10O3;
+reviewStatus interim;
 CAS         23287-26-5;
 InChIKey    SUHLUMKZPUMAFP-UHFFFAOYSA-N;
 MW          166.176;      // g/mol [origin=calculated method=formula-sum]
-Tc          802.51;      // K   [origin=predictive method=joback]
+Tc          759.36;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          38.483;      // bar [origin=predictive method=joback]
-omega       0.7323;      // -   [origin=predictive method=lee-kesler]
-Tb          576.02;      // K   [origin=predictive method=joback]
-HvapTb      58987.0;      // J/mol [origin=predictive method=joback]
+omega       0.7323;      // -   [origin=derived method=lee-kesler]
+Tb          545.04;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      58576.6;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.7384928  2174.8026  -85.5242);
+    Trange        (310.0  565.0);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1490.3741 -1.2211966 0.00038360489);
+    Trange        (310.0  545.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.1658876  0.00159588  0);
+    Trange        (310.0  545.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.125662;
+        B     2496.9321;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  310.0;
+        Tmax  545.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.7130466;
+        D     -0.00055347;
+        E     0;
+        Tmin  310.0;
+        Tmax  545.0;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.057995261;
+    B     0;
+    Tc    838.53;
+    n     0.96381;
+    Tmin  310.0;
+    Tmax  545.0;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-8.41 0.82024 -0.00059172 1.725e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-17.464209 0.88818819 -0.00061528356 1.6935684e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -498620.0;      // J/mol ideal-gas [origin=predictive method=joback]
+    s_298     471.73;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-337310.0
 }
 groups
 {
     unifac ( { group CH3; count 1; } { group ACH; count 3; } { group AC; count 1; } { group ACCH3; count 1; } { group ACOH; count 1; } { group COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group ACH; count 3; } { group AC; count 1; } { group ACCH3; count 1; } { group ACOH; count 1; } { group COO; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group dCH_ring; count 3; } { group dC_ring; count 3; } { group OH_phenol; count 1; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "methyl 3-methyl-2-oxidanyl-benzoate" "methyl 3-methylsalicylate" "methyl o-cresotinate" "levegal pt" "2-hydroxy-3-methylbenzoic acid methyl ester" "benzoic acid, 2-hydroxy-3-methyl-, methyl ester" "2,3-cresotic acid, methyl ester" "methyl-3-methylsalicylate" "methyl 2-hydroxy-3-methyl-benzoate" "2,3-cresotic acid, methyl ester (8ci)" );
-standardThermochemistry
-{
-    dHf_298   -498620.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     471.73;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-337310.0
-}

@@ -1,0 +1,64 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,4,6-triisopropylbenzophenone  (C22H28O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        246Triisopropylbenzophenone;
+formula     C22H28O;
+reviewStatus interim;
+InChIKey    SVZMSRHLJPKAPP-UHFFFAOYSA-N;
+MW          308.465;      // g/mol [origin=calculated method=formula-sum]
+Tc          842.69;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          14.501;      // bar [origin=predictive method=joback]
+omega       0.8424;      // -   [origin=derived method=lee-kesler]
+Tb          660.46;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      64611.9;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.2150884  2290.1654  -116.398);
+    Trange        (200.0  680.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  6.0554035  0.00078883  0);
+    Trange        (200.0  660.5);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -16.820183;
+        B     4337.353;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  660.5;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.9778726;
+        D     2.263e-05;
+        E     0;
+        Tmin  200.0;
+        Tmax  660.5;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.049602;
+    B     0;
+    Tc    1016.09;
+    n     1.28436;
+    Tmin  200.0;
+    Tmax  660.5;
+}

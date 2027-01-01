@@ -30,11 +30,13 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 2; } { group CH2; count 8; } { group CONHCH2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 8; } { group CONHCH2; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group CH2; count 9; } { group CdO; count 1; } { group NH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "heptanamide, n-pentyl-" "ai3-35714-aga" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -350120.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     690.79;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=10630.0
 }

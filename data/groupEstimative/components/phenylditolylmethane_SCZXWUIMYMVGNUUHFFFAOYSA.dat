@@ -1,0 +1,76 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Phenylditolylmethane  (C21H20)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        phenylditolylmethane_SCZXWUIMYMVGNUUHFFFAOYSA;
+formula     C21H20;
+reviewStatus interim;
+InChIKey    SCZXWUIMYMVGNU-UHFFFAOYSA-N;
+MW          272.391;      // g/mol [origin=calculated method=formula-sum]
+Tc          902.89;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          19.527;      // bar [origin=predictive method=joback]
+omega       0.6699;      // -   [origin=derived method=lee-kesler]
+Tb          676.54;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      62527.9;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.0200876  2258.3932  -113.964);
+    Trange        (330.0  696.5);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1337.4161 -1.0172085 0.00029096288);
+    Trange        (330.0  676.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.7673015  0.00107129  0);
+    Trange        (330.0  676.5);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.966921;
+        B     3098.1475;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  330.0;
+        Tmax  676.5;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -2.1147352;
+        D     0.00028396;
+        E     0;
+        Tmin  330.0;
+        Tmax  676.5;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.052268383;
+    B     0;
+    Tc    1040.83;
+    n     1.19051;
+    Tmin  330.0;
+    Tmax  676.5;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-117.97971 1.8430621 -0.0014205403 4.5074787e-07);
+    Trange        (298.15  1000);
+}

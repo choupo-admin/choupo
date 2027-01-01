@@ -30,11 +30,13 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 2; } { group CH2; count 7; } { group CH; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 2; } { group CH; count 1; } { group c-CH2; count 5; } { group c-CH; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group CH2; count 2; } { group CH; count 1; } { group CH2_ring; count 5; } { group CH_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "3-methylbutylcyclohexane" "isopentylcyclohexane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -221330.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     544.46;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=63750.0
 }

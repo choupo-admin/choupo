@@ -1,0 +1,32 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: butane, 2-amidino-2-hydroxy-3-methyl-  (C6H14N2O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        butane2Amidino2Hydroxy3Methyl;
+formula     C6H14N2O;
+reviewStatus interim;
+InChIKey    FMAXRLKLLNJORO-UHFFFAOYSA-N;
+MW          130.191;      // g/mol [origin=calculated method=formula-sum]
+Tb          581.76;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      69102.4;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.9843091  2324.1025  -114.939);
+    Trange        (200.0  601.8);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1502.6844 -1.4850819 0.00055007161);
+    Trange        (200.0  581.8);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-8.905792 0.77458247 -0.00042863569 8.03636e-08);
+    Trange        (298.15  1000);
+}

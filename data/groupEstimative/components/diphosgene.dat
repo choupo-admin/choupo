@@ -1,0 +1,76 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Diphosgene  (C2Cl4O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        diphosgene;
+formula     C2Cl4O2;
+reviewStatus interim;
+InChIKey    HCUYBXPSSCRKRF-UHFFFAOYSA-N;
+MW          197.820;      // g/mol [origin=calculated method=formula-sum]
+Tc          606.82;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          42.496;      // bar [origin=predictive method=joback]
+omega       0.3889;      // -   [origin=derived method=lee-kesler]
+Tb          405.38;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      38210.5;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.2910609  1512.0571  -52.5388);
+    Trange        (220.0  425.4);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (2053.0215 -1.3691616 0.00038342126);
+    Trange        (220.0  405.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.073582  0.00052026  0);
+    Trange        (220.0  405.4);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -10.501184;
+        B     1238.8829;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  220.0;
+        Tmax  405.4;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.7568516;
+        D     -0.00155587;
+        E     0;
+        Tmin  220.0;
+        Tmax  405.4;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.059297206;
+    B     0;
+    Tc    623.67;
+    n     0.979206;
+    Tmin  220.0;
+    Tmax  405.4;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (114.55155 0.039440479 -5.5137564e-05 1.7568985e-08);
+    Trange        (298.15  1000);
+}

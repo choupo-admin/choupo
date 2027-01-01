@@ -1,0 +1,40 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: ethanone, 1-(2-pyridinyl)-, 2-(1-phthalazinyl)hydrazone  (C15H13N5)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        ethanone12Pyridinyl21PhthalazinylHydrazone;
+formula     C15H13N5;
+reviewStatus interim;
+InChIKey    WTHDKCXXDSISJP-WOJGMQOQSA-N;
+MW          263.304;      // g/mol [origin=calculated method=formula-sum]
+Tm          484.70;      // K   [origin=measured doi=10.1021/je400557z]
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.8316208  0.00106551  0);
+    Trange        (484.7  550.0);
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.8387844;
+        D     -3.163e-05;
+        E     0;
+        Tmin  484.7;
+        Tmax  550.0;
+    }
+}
+surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
+{
+    A     0.077603629;
+    B     0;
+    Tc    1153.85;
+    n     2.25299;
+    Tmin  484.7;
+    Tmax  550.0;
+}

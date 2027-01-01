@@ -1,0 +1,83 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: cyclopropanecarboxylic acid, 2-(p-tolyl)-  (C11H12O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        cyclopropanecarboxylicAcid2PTolyl;
+formula     C11H12O2;
+reviewStatus interim;
+InChIKey    GAGYDDATWSBNEG-UHFFFAOYSA-N;
+MW          176.215;      // g/mol [origin=calculated method=formula-sum]
+Tc          802.40;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          31.847;      // bar [origin=predictive method=joback]
+omega       0.7593;      // -   [origin=derived method=lee-kesler]
+Tb          586.28;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      65236.2;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.7250826  2246.6753  -110.227);
+    Trange        (200.0  606.3);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1439.1368 -1.1302281 0.00034840269);
+    Trange        (200.0  586.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.226588  0.00151318  0);
+    Trange        (200.0  586.3);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -14.155641;
+        B     3184.8916;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  586.3;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.7941848;
+        D     -0.00045031;
+        E     0;
+        Tmin  200.0;
+        Tmax  586.3;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.056603972;
+    B     0;
+    Tc    901.97;
+    n     0.989309;
+    Tmin  200.0;
+    Tmax  586.3;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-39.963221 1.0112494 -0.00073186371 2.1540766e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -234840.5;      // J/mol ideal gas [network, indicative only]
+    s_298     505.076;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 93680.0; }
+}

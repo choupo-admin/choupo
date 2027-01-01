@@ -1,0 +1,58 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: (S)-2-acetamido-N,4-dimethylpentanamide  (C9H18N2O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        s2AcetamidoN4Dimethylpentanamide;
+formula     C9H18N2O2;
+reviewStatus interim;
+InChIKey    GFQFFCFJVLJXRY-QMMMGPOBSA-N;
+MW          186.255;      // g/mol [origin=calculated method=formula-sum]
+Tc          814.32;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          27.297;      // bar [origin=predictive method=joback]
+omega       0.9797;      // -   [origin=derived method=lee-kesler]
+Tb          618.47;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      54409.1;      // J/mol [origin=derived method=Clapeyron]
+Tm          438.20;      // K   [origin=measured doi=10.1016/j.jct.2013.12.016]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (3.7391225  1875.9679  -115.988);
+    Trange        (438.2  638.5);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1496.8198 -1.4130914 0.00047261042);
+    Trange        (438.2  618.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.6753616  0.00088979  0);
+    Trange        (438.2  618.5);
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.2194568;
+        D     -0.00136716;
+        E     0;
+        Tmin  438.2;
+        Tmax  618.5;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.052681708;
+    B     0;
+    Tc    951.49;
+    n     1.23857;
+    Tmin  438.2;
+    Tmax  618.5;
+}

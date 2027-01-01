@@ -264,6 +264,49 @@ fit\_uniquac and fit\_nrtl: the same twenty numbers, composite fit with one LLE 
 \end{tutgolden}
 
 \clearpage
+\tutentry{cognac01\_ethylAcetate\_water}{tutorials/props/compare/cognac01\_ethylAcetate\_water}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (0.0,-0.0) {\textbf{tie\_343K}\\[-1pt]{\tiny propertyScanBinary}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (3.6,-0.0) {\textbf{tie\_343K\_unifac}\\[-1pt]{\tiny propertyScanBinary}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (7.2,-0.0) {\textbf{hz\_esterLayer}\\[-1pt]{\tiny propertyPoint}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (0.0,-1.3) {\textbf{hz\_waterLayer}\\[-1pt]{\tiny propertyPoint}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (3.6,-1.3) {\textbf{hz\_esterLayer\_unifac}\\[-1pt]{\tiny propertyPoint}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (7.2,-1.3) {\textbf{hz\_waterLayer\_unifac}\\[-1pt]{\tiny propertyPoint}};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{ethyl acetate + water with COGNAC (predicted per-atom parameters) beside the original UNIFAC: two liquids, and the heteroazeotrope at 1 atm against Merriman 1913}
+\begin{tutnarrative}
+COGNAC beside the original UNIFAC. README.md has the question and the reading.
+
+tie\_343K, tie\_343K\_unifac: the liquid-liquid split (common tangent on g\_mix) with COGNAC (the system) and with the original UNIFAC (variant `unifac`). hz\_$\ast$: the two layers of each split (compositions copied from its printout) priced as bubble points at 343.55 K. A heteroazeotrope boils where both layers reach the system pressure together; the pressure is compared with the measured 101.325 kPa (Merriman 1913: 70.38 C at 760 mm) and y\_ethylAcetate with the measured 0.6885 (8.47 \% water by mass).
+
+\end{tutnarrative}
+\tutreadme{Status: ONE INDEPENDENT ANCHOR. Both models are PREDICTIONS from structure; the anchor is a measurement neither used as a fit target in this tree: the boiling point and vapour of the ethyl acetate + water heteroazeotrope at 760 mm (Merriman 1913), the same anchor as predictedPair01\_ethylAcetate\_water.}
+\tutreadme{COGNAC (M. Hoffmann, S. Schmitt, H. Hasse, F. Jirasek, 2026, arXiv:2610.36440, MIT licence) is a graph neural network that gives every atom of a molecule its own modified-UNIFAC (Dortmund) size parameters and every pair of atoms its own interaction parameters. Read from the case as a table, it is evaluated by the engine's modified-UNIFAC equations. How does it place the two liquids and the heteroazeotrope of ethyl acetate + water, beside the original UNIFAC of the engine?}
+\tutreadme{constant/thermoPhysPropDict: gammaGamma, two named liquid phases, activityModel \{ model COGNAC; \}, ideal-gas vapour; the variant unifac changes only the activity model to the original UNIFAC. The parameters are in constant/parameters/COGNAC/table.dat, written once by}
+\tutreadme{with a Python that has the COGNAC package and torch (--cognac <dir> or CHOUPO\_COGNAC). The run never calls the network. It says, before anything else:}
+\tutreadme{The 15 points are the checks the curation tool stored (ln gamma and h\textasciicircum{}E of the package's own evaluator); the engine re-evaluates them at load and refuses the table above 1e-8. Without the table, or with a component the table does not hold, the run stops and names the command that writes it.}
+\tutreadme{Both layers of each split give the same bubble pressure (iso-activity: the split is right). COGNAC is 1.7 \% low in pressure and 0.003 low in the vapour; the original UNIFAC is 1.3 \% and 0.0014 low. On this one anchor the two predictions are equal within their known error; one heteroazeotrope does not rank them.}
+\begin{tutgolden}
+\goldrow{diag}{tie\_343K}{T}{343.55}
+\goldrow{diag}{tie\_343K}{split}{1}
+\goldrow{diag}{tie\_343K\_unifac}{T}{343.55}
+\goldrow{diag}{tie\_343K\_unifac}{split}{1}
+\goldrow{diag}{hz\_esterLayer}{Cp\_ig}{101.437551825}
+\goldrow{diag}{hz\_esterLayer}{H\_R}{0}
+\goldrow{diag}{hz\_esterLayer}{H\_ig}{-388798.97953}
+\goldrow{diag}{hz\_esterLayer}{H\_real}{-388798.97953}
+\goldrow{diag}{hz\_esterLayer}{P}{101325}
+\goldrow{diag}{hz\_esterLayer}{P\_bubble}{99570.8310748}
+\goldrow{diag}{hz\_esterLayer}{S\_R}{0}
+\goldrow{diag}{hz\_esterLayer}{S\_ig}{335.669925418}
+\goldrow{diag}{hz\_esterLayer}{S\_real}{335.669925418}
+\goldrow{diag}{hz\_esterLayer}{T}{343.55}
+\goldmore{46}
+\end{tutgolden}
+
+\clearpage
 \tutentry{compare\_activity\_etoh\_water}{tutorials/props/compare/compare\_activity\_etoh\_water}
 \begin{tutscheme}
 \begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
@@ -6178,7 +6221,7 @@ The card lists which properties the record has and which it lacks; it never prin
 \goldrow{diag}{c\_cas}{budget\_bytes}{2048}
 \goldrow{diag}{c\_cas}{card\_bytes}{806}
 \goldrow{diag}{c\_lake}{budget\_bytes}{2048}
-\goldrow{diag}{c\_lake}{card\_bytes}{663}
+\goldrow{diag}{c\_lake}{card\_bytes}{659}
 \goldrow{diag}{c\_none}{budget\_bytes}{2048}
 \goldrow{diag}{c\_none}{card\_bytes}{535}
 \goldrow{verdict}{c\_name}{tier}{catalogue}

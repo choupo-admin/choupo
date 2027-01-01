@@ -1,25 +1,61 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: phenyl 4-aminosalicylate  (C13H11NO3, CAS 133-11-9)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: Phenyl 4-amino-salicylate  (C13H11NO3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        phenyl4Aminosalicylate;
 formula     C13H11NO3;
+reviewStatus interim;
 CAS         133-11-9;
 InChIKey    DNVVZWSVACQWJE-UHFFFAOYSA-N;
 MW          229.235;      // g/mol [origin=calculated method=formula-sum]
-Tc          1025.78;      // K   [origin=predictive method=joback]
+Tc          892.02;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          38.675;      // bar [origin=predictive method=joback]
-omega       1.0456;      // -   [origin=predictive method=lee-kesler]
-Tb          766.75;      // K   [origin=predictive method=joback]
-HvapTb      80808.0;      // J/mol [origin=predictive method=joback]
+omega       1.0456;      // -   [origin=derived method=lee-kesler]
+Tb          666.77;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      61925.8;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.0308798  2226.8492  -113.533);
+    Trange        (430.0  686.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.5931672  0.00131526  0);
+    Trange        (430.0  666.8);
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.8192492;
+        D     0.00014976;
+        E     0;
+        Tmin  430.0;
+        Tmax  666.8;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.065942747;
+    B     0;
+    Tc    1025.79;
+    n     1.11712;
+    Tmin  430.0;
+    Tmax  666.8;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -325890.5;      // J/mol ideal gas [network, indicative only]
+    s_298     530.715;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 107637.0; }
 }
 idealGasHeatCapacity
 {
@@ -30,11 +66,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group ACH; count 8; } { group AC; count 2; } { group ACOH; count 1; } { group ACNH2; count 1; } { group COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 8; } { group AC; count 2; } { group ACOH; count 1; } { group ACNH2; count 1; } { group COO; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group dCH_ring; count 8; } { group dC_ring; count 4; } { group OH_phenol; count 1; } { group COO; count 1; } { group NH2; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "phenyl 4-azanyl-2-oxidanyl-benzoate" "fenamisal" "phenyl pas" "tebamyn" "tebanyl" "p-aminosalol" "tebamin-leo" "pheny-pas-tebamin" "tebamin" "phenyl aminosalicylate" "phenyl-pas-tebamin" "phenyl p-aminosalicylate" );
-standardThermochemistry
-{
-    dHf_298   -310860.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     572.72;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-124770.0
-}

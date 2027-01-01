@@ -1,0 +1,63 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: N-acetyl-L-cysteine  (C5H9NO3S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        nAcetylLCysteine;
+formula     C5H9NO3S;
+reviewStatus interim;
+InChIKey    PWKSKIMOESPYIA-BYPYZUCNSA-N;
+MW          163.191;      // g/mol [origin=calculated method=formula-sum]
+Tc          853.98;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          46.849;      // bar [origin=predictive method=joback]
+omega       1.0247;      // -   [origin=derived method=lee-kesler]
+Tb          628.95;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      69282.4;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.5856715  2292.8764  -128.316);
+    Trange        (390.0  648.9);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1792.1547 -1.7567951 0.00060961221);
+    Trange        (390.0  628.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.1795954  0.00153803  0);
+    Trange        (390.0  628.9);
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.270609;
+        D     -0.0012114;
+        E     0;
+        Tmin  390.0;
+        Tmax  628.9;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.062253435;
+    B     0;
+    Tc    967.61;
+    n     1.05171;
+    Tmin  390.0;
+    Tmax  628.9;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (30.037407 0.49759827 -0.00024203191 2.4061467e-08);
+    Trange        (298.15  1000);
+}

@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyrimidine, 5,6-diamino-1,4-dihydro-4-imino-1-methyl-  (C5H9N5)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        pyrimidine56Diamino14Dihydro4Imino1Methyl;
+formula     C5H9N5;
+reviewStatus interim;
+InChIKey    DPSXNLVBNVMJBL-UHFFFAOYSA-N;
+MW          139.162;      // g/mol [origin=calculated method=formula-sum]
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.438204  0.00111297  0);
+    Trange        (200.0  550.0);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-5.8927483 0.58581548 -0.00032519621 5.0169339e-08);
+    Trange        (298.15  1000);
+}

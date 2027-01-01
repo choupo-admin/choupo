@@ -1,0 +1,11 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: iopromide  (C18H24I3N3O8)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        iopromide;
+formula     C18H24I3N3O8;
+reviewStatus interim;
+InChIKey    DGAIEPBNLOQYER-UHFFFAOYSA-N;
+MW          791.115;      // g/mol [origin=calculated method=formula-sum]

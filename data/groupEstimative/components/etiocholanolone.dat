@@ -1,0 +1,38 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Etiocholanolone  (C19H30O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        etiocholanolone;
+formula     C19H30O2;
+reviewStatus interim;
+InChIKey    QGXBDMJGAMFCBF-BNSUEQOYSA-N;
+MW          290.447;      // g/mol [origin=calculated method=formula-sum]
+Tc          823.33;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          19.254;      // bar [origin=predictive method=joback]
+omega       0.9966;      // -   [origin=derived method=lee-kesler]
+Tb          642.02;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      29303.2;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (2.2024341  1299.5136  -50.4501);
+    Trange        (200.0  662.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  6.2938904  0.00011417  0);
+    Trange        (200.0  642.0);
+}
+surfaceTension   // network, screening only
+{
+    A     0.05796728;
+    B     0;
+    Tc    987.72;
+    n     1.43739;
+    Tmin  200.0;
+    Tmax  642.0;
+}

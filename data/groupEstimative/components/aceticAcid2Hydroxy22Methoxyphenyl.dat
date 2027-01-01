@@ -1,0 +1,70 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: acetic acid, 2-hydroxy-2-(2-methoxyphenyl)-  (C9H10O4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        aceticAcid2Hydroxy22Methoxyphenyl;
+formula     C9H10O4;
+reviewStatus interim;
+InChIKey    HNYBRPOTLDAYRG-UHFFFAOYSA-N;
+MW          182.175;      // g/mol [origin=calculated method=formula-sum]
+Tc          773.61;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          39.357;      // bar [origin=predictive method=joback]
+omega       1.3254;      // -   [origin=derived method=lee-kesler]
+Tb          594.24;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      69166.7;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.8431347  2287.1985  -121.426);
+    Trange        (200.0  614.2);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1680.2321 -1.4964986 0.00050903627);
+    Trange        (200.0  594.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.3359259  0.00140558  0);
+    Trange        (200.0  594.2);
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.6763488;
+        D     -0.00032801;
+        E     0;
+        Tmin  200.0;
+        Tmax  594.2;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.067316062;
+    B     0;
+    Tc    914.22;
+    n     1.01662;
+    Tmin  200.0;
+    Tmax  594.2;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-2.7137683 0.83228521 -0.00055263329 1.4127892e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -642746.5;      // J/mol ideal gas [network, indicative only]
+    s_298     536.672;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 111000.0; }
+}

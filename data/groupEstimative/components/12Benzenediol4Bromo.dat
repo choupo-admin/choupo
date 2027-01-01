@@ -1,0 +1,57 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,2-Benzenediol, 4-bromo-  (C6H5BrO2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        12Benzenediol4Bromo;
+formula     C6H5BrO2;
+reviewStatus interim;
+InChIKey    AQVKHRQMAUJBBP-UHFFFAOYSA-N;
+MW          189.008;      // g/mol [origin=calculated method=formula-sum]
+Tc          806.49;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          83.249;      // bar [origin=predictive method=joback]
+omega       0.8349;      // -   [origin=derived method=lee-kesler]
+Tb          557.85;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      59769.0;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.6764086  2174.5909  -92.2721);
+    Trange        (200.0  577.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.8994581  0.0019449  0);
+    Trange        (200.0  557.9);
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.9482246;
+        D     -0.00011617;
+        E     0;
+        Tmin  200.0;
+        Tmax  557.9;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.067760932;
+    B     0;
+    Tc    858.24;
+    n     0.760978;
+    Tmin  200.0;
+    Tmax  557.9;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-2.3702911 0.59176966 -0.0004594257 1.4239929e-07);
+    Trange        (298.15  1000);
+}

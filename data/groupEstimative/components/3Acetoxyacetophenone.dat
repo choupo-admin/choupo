@@ -1,0 +1,77 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3-acetoxyacetophenone  (C10H10O3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        3Acetoxyacetophenone;
+formula     C10H10O3;
+reviewStatus interim;
+InChIKey    OTHYPAMNTUGKDK-UHFFFAOYSA-N;
+MW          178.187;      // g/mol [origin=calculated method=formula-sum]
+Tc          757.14;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          31.071;      // bar [origin=predictive method=joback]
+omega       0.6725;      // -   [origin=derived method=lee-kesler]
+Tb          547.17;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      61244.6;      // J/mol [origin=derived method=Clapeyron]
+Tm          312.15;      // K   [origin=measured doi=10.1016/j.jct.2016.12.012]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.9616446  2298.6732  -83.3474);
+    Trange        (312.1  567.2);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1481.8915 -1.2050303 0.00037585939);
+    Trange        (312.1  547.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.2129849  0.00160722  0);
+    Trange        (312.1  547.2);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.592289;
+        B     2370.626;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  312.1;
+        Tmax  547.2;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.7417188;
+        D     -0.00044616;
+        E     0;
+        Tmin  312.1;
+        Tmax  547.2;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.059632867;
+    B     0;
+    Tc    841.80;
+    n     0.907707;
+    Tmin  312.1;
+    Tmax  547.2;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-23.472716 0.91411716 -0.00065333301 1.8656699e-07);
+    Trange        (298.15  1000);
+}

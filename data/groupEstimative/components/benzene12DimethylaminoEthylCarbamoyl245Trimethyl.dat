@@ -1,0 +1,63 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: benzene, 1-[(2-dimethylamino)ethyl]carbamoyl-2,4,5-trimethyl-  (C14H22N2O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        benzene12DimethylaminoEthylCarbamoyl245Trimethyl;
+formula     C14H22N2O;
+reviewStatus interim;
+InChIKey    SLVIKMCPPIIRSJ-UHFFFAOYSA-N;
+MW          234.343;      // g/mol [origin=calculated method=formula-sum]
+Tc          896.36;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          20.624;      // bar [origin=predictive method=joback]
+omega       0.9248;      // -   [origin=derived method=lee-kesler]
+Tb          690.25;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      59959.6;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.774303  2160.5444  -116.948);
+    Trange        (200.0  710.3);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1353.0962 -1.143181 0.00036383501);
+    Trange        (200.0  690.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.7811332  0.00103652  0);
+    Trange        (200.0  690.3);
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.6353486;
+        D     -0.00065642;
+        E     0;
+        Tmin  200.0;
+        Tmax  690.3;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.060735372;
+    B     0;
+    Tc    1061.93;
+    n     1.70793;
+    Tmin  200.0;
+    Tmax  690.3;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-52.191962 1.4860117 -0.00095859973 2.4203502e-07);
+    Trange        (298.15  1000);
+}

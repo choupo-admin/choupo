@@ -1,0 +1,70 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Tetrapropyloxamide  (C14H28N2O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        tetrapropyloxamide;
+formula     C14H28N2O2;
+reviewStatus interim;
+InChIKey    LWXKSSOYBJUTTP-UHFFFAOYSA-N;
+MW          256.390;      // g/mol [origin=calculated method=formula-sum]
+Tc          811.22;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          16.797;      // bar [origin=predictive method=joback]
+omega       1.0233;      // -   [origin=derived method=lee-kesler]
+Tb          640.50;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      63661.5;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.2035119  2173.9571  -122.617);
+    Trange        (320.0  660.5);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1239.6679 -1.0913813 0.00035348744);
+    Trange        (320.0  640.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.7564912  0.00143151  0);
+    Trange        (320.0  640.5);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -14.264948;
+        B     2931.3022;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  320.0;
+        Tmax  640.5;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.5552468;
+        D     -0.00111406;
+        E     0;
+        Tmin  320.0;
+        Tmax  640.5;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.052124059;
+    B     0;
+    Tc    985.38;
+    n     1.70779;
+    Tmin  320.0;
+    Tmax  640.5;
+}

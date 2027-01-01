@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: lactose octaacetate  (C28H38O19)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        lactoseOctaacetate;
+formula     C28H38O19;
+reviewStatus interim;
+InChIKey    WOTQVEKSRLZRSX-CWLXKMOZSA-N;
+MW          678.593;      // g/mol [origin=calculated method=formula-sum]
+Tc          901.05;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          7.092;      // bar [origin=predictive method=joback]
+omega       0.2329;      // -   [origin=derived method=lee-kesler]
+Tb          695.76;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      85816.1;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.8134294  2496.1569  -176.558);
+    Trange        (200.0  715.8);
+}

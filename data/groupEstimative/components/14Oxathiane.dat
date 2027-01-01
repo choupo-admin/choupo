@@ -1,25 +1,73 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 1,4-oxathiane  (C4H8OS, CAS 15980-15-1)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 1,4-oxathiane  (C4H8OS)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        14Oxathiane;
 formula     C4H8OS;
+reviewStatus interim;
 CAS         15980-15-1;
 InChIKey    JBYHSSAVUBIJMK-UHFFFAOYSA-N;
 MW          104.167;      // g/mol [origin=calculated method=formula-sum]
-Tc          618.04;      // K   [origin=predictive method=joback]
+Tc          695.63;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          52.586;      // bar [origin=predictive method=joback]
-omega       0.2435;      // -   [origin=predictive method=lee-kesler]
-Tb          390.12;      // K   [origin=predictive method=joback]
-HvapTb      35558.0;      // J/mol [origin=predictive method=joback]
+omega       0.2435;      // -   [origin=derived method=lee-kesler]
+Tb          439.09;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      41560.4;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.4386272  1745.2736  -45.3859);
+    Trange        (260.0  459.1);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1412.766 -1.0658167 0.00032524815);
+    Trange        (260.0  439.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.6778391  0.0013356  0);
+    Trange        (260.0  439.1);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.101208;
+        B     1440.0483;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  260.0;
+        Tmax  439.1;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.6140758;
+        D     -0.00125046;
+        E     0;
+        Tmin  260.0;
+        Tmax  439.1;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.062168286;
+    B     0;
+    Tc    695.63;
+    n     0.856665;
+    Tmin  260.0;
+    Tmax  439.1;
 }
 idealGasHeatCapacity
 {
@@ -27,14 +75,16 @@ idealGasHeatCapacity
     coefficients  (-33.15 0.54381 -0.000335 7.43e-08);
     Trange        (200 1000);
 }
-groups
-{
-    unifac ( { group CH2; count 2; } { group FCH2O; count 1; } { group CH2S; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
-    joback ( { group CH2_ring; count 4; } { group O_ring; count 1; } { group S_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
-}
-aliases     ( "1,4-thioxane" "p-thioxane" "oxathiane" "1-oxa-4-thiacyclohexane" "1,4-oxathiin, 2,3,5,6-tetrahydro-" "1, 2,3,5,6-tetrahydro-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -137970.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     322.53;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-31300.0
 }
+groups
+{
+    unifac ( { group CH2; count 2; } { group FCH2O; count 1; } { group CH2S; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group c-CH2OCH2; count 1; } { group c-CH2; count 1; } { group CH2S; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2_ring; count 4; } { group O_ring; count 1; } { group S_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1,4-thioxane" "p-thioxane" "oxathiane" "1-oxa-4-thiacyclohexane" "1,4-oxathiin, 2,3,5,6-tetrahydro-" "1, 2,3,5,6-tetrahydro-" );

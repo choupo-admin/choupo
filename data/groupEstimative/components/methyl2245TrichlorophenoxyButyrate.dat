@@ -1,0 +1,76 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Methyl 2-(2,4,5-trichlorophenoxy)butyrate  (C11H11Cl3O3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        methyl2245TrichlorophenoxyButyrate;
+formula     C11H11Cl3O3;
+reviewStatus interim;
+InChIKey    VPZKWNXTFJNMQV-UHFFFAOYSA-N;
+MW          297.556;      // g/mol [origin=calculated method=formula-sum]
+Tc          811.08;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          22.611;      // bar [origin=predictive method=joback]
+omega       0.8121;      // -   [origin=derived method=lee-kesler]
+Tb          612.21;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      59806.8;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.2926361  2204.8864  -97.8779);
+    Trange        (320.0  632.2);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1662.2085 -1.2094207 0.00033950172);
+    Trange        (320.0  612.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.6772478  0.00107022  0);
+    Trange        (320.0  612.2);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -14.264511;
+        B     3068.7607;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  320.0;
+        Tmax  612.2;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.9475862;
+        D     -0.00047964;
+        E     0;
+        Tmin  320.0;
+        Tmax  612.2;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.057433672;
+    B     0;
+    Tc    941.86;
+    n     1.35106;
+    Tmin  320.0;
+    Tmax  612.2;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (16.667176 1.1215838 -0.00078857211 2.1949821e-07);
+    Trange        (298.15  1000);
+}

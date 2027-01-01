@@ -1,40 +1,59 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: l-methionine  (C5H11NO2S, CAS 63-68-3)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: L-methionine  (C5H11NO2S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        lMethionine;
 formula     C5H11NO2S;
+reviewStatus interim;
 CAS         63-68-3;
 InChIKey    FFEARJCKVFRZRR-BYPYZUCNSA-N;
 MW          149.208;      // g/mol [origin=calculated method=formula-sum]
-Tc          825.30;      // K   [origin=predictive method=joback]
+Tc          789.48;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          42.887;      // bar [origin=predictive method=joback]
-omega       0.8805;      // -   [origin=predictive method=lee-kesler]
-Tb          600.38;      // K   [origin=predictive method=joback]
-HvapTb      60958.0;      // J/mol [origin=predictive method=joback]
+omega       0.8805;      // -   [origin=derived method=lee-kesler]
+Tb          574.32;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      68132.3;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (5.0071816  2318.4612  -110.764);
+    Trange        (480.0  594.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.1096172  0.00174069  0);
+    Trange        (480.0  574.3);
+}
+surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
+{
+    A     0.052705462;
+    B     0;
+    Tc    883.57;
+    n     0.853087;
+    Tmin  480.0;
+    Tmax  574.3;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (27.352 0.59181 -0.0003272 5.92e-08);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (19.644997 0.60914407 -0.00030616575 4.0591462e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -418541.5;      // J/mol ideal gas [network, indicative only]
+    s_298     511.423;      // J/(mol K) absolute [network, expected within the project tolerance]
+    vaporisation { dH_298 84443.0; }
 }
 groups
 {
     unifac ( { group CH2; count 2; } { group CHNH2; count 1; } { group COOH; count 1; } { group CH3S; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 2; } { group CHNH2; count 1; } { group COOH; count 1; } { group CH3S; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2; count 2; } { group CH; count 1; } { group COOH; count 1; } { group NH2; count 1; } { group S; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "(2s)-2-azanyl-4-methylsulfanyl-butanoic acid" "methionine" "l-(-)-methionine" "cymethion" "liquimeth" "h-met-oh" "methilanin" "l-methioninum" "s-methionine" "(s)-2-amino-4-(methylthio)butanoic acid" "(l)-methionine" "acimethin" );
-standardThermochemistry
-{
-    dHf_298   -426420.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     507.36;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-255560.0
-}

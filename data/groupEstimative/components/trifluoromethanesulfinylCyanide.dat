@@ -1,0 +1,61 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: trifluoromethanesulfinyl cyanide  (C2F3NOS)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        trifluoromethanesulfinylCyanide;
+formula     C2F3NOS;
+reviewStatus interim;
+InChIKey    OBWBUBFDULJYBV-UHFFFAOYSA-N;
+MW          143.082;      // g/mol [origin=calculated method=formula-sum]
+Tb          351.89;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      32475.6;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.2189584  1295.803  -44.3347);
+    Trange        (200.0  371.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.9181732  0.00075832  0);
+    Trange        (200.0  351.9);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -10.610723;
+        B     1049.0692;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  351.9;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.6012464;
+        D     -0.00201193;
+        E     0;
+        Tmin  200.0;
+        Tmax  351.9;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.10140453;
+    B     0;
+    Tc    541.37;
+    n     1.81645;
+    Tmin  200.0;
+    Tmax  351.9;
+}

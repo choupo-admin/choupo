@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1-(4-fluorophenyl)-4-[4-hydroxy-4-(4-fluorophenyl)-1-piperidinyl]-1-butanone  (C21H23F2NO2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        14Fluorophenyl44Hydroxy44Fluorophenyl1Piperidinyl1Butanone;
+formula     C21H23F2NO2;
+reviewStatus interim;
+InChIKey    XDFPJEPCZSJPQC-UHFFFAOYSA-N;
+MW          359.416;      // g/mol [origin=calculated method=formula-sum]
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  6.2923558  0.00065432  0);
+    Trange        (400.0  550.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -18.248964;
+        B     5091.9438;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  400.0;
+        Tmax  550.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.810448;
+        D     -0.000137;
+        E     0;
+        Tmin  400.0;
+        Tmax  550.0;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.07409439;
+    B     0;
+    Tc    1153.85;
+    n     2.33671;
+    Tmin  400.0;
+    Tmax  550.0;
+}

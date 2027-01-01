@@ -1,0 +1,57 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,5-dicarbomethoxyacenaphthene  (C16H14O4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        15Dicarbomethoxyacenaphthene;
+formula     C16H14O4;
+reviewStatus interim;
+InChIKey    LZNALRTZEAYXKI-UHFFFAOYSA-N;
+MW          270.284;      // g/mol [origin=calculated method=formula-sum]
+Tc          900.49;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          22.504;      // bar [origin=predictive method=joback]
+omega       0.9447;      // -   [origin=derived method=lee-kesler]
+Tb          690.59;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      67797.9;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.1826684  2349.5633  -128.078);
+    Trange        (390.0  710.6);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1543.4792 -1.1740129 0.00033079795);
+    Trange        (390.0  690.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.7325118  0.00114756  0);
+    Trange        (390.0  690.6);
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.9566506;
+        D     0.00011888;
+        E     0;
+        Tmin  390.0;
+        Tmax  690.6;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.059368053;
+    B     0;
+    Tc    1062.44;
+    n     1.38708;
+    Tmin  390.0;
+    Tmax  690.6;
+}

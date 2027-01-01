@@ -1,0 +1,11 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pteridine, 7,8-dihydro-2,4-dihydroxy-6,7-diisopropyl-8-methyl-  (C13H20N4O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        pteridine78Dihydro24Dihydroxy67Diisopropyl8Methyl;
+formula     C13H20N4O2;
+reviewStatus interim;
+InChIKey    NFILMIFSMRZRMB-UHFFFAOYSA-N;
+MW          264.329;      // g/mol [origin=calculated method=formula-sum]

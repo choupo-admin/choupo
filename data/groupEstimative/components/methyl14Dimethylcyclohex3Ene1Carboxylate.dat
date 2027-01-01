@@ -30,11 +30,13 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 3; } { group CH2; count 3; } { group C; count 1; } { group CH=C; count 1; } { group COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 3; } { group CH=C; count 1; } { group COO; count 1; } { group c-CH2; count 3; } { group c-C; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 3; } { group CH2_ring; count 3; } { group C_ring; count 1; } { group dCH_ring; count 1; } { group dC_ring; count 1; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "3-cyclohexene-1-carboxylic acid, 1,4-dimethyl-, methyl ester" "methyl 1,4-dimethyl-3-cyclohexene-1-carboxylate" "methyl (1)-1,4-dimethylcyclohexene-1-carboxylate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -451140.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     592.3;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-237760.0
 }

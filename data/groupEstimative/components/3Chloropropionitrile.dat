@@ -1,40 +1,91 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 3-chloropropionitrile  (C3H4ClN, CAS 542-76-7)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 3-Chloropropanenitrile  (C3H4ClN)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        3Chloropropionitrile;
 formula     C3H4ClN;
+reviewStatus interim;
 CAS         542-76-7;
 InChIKey    GNHMRTZZNHZDDM-UHFFFAOYSA-N;
 MW          89.522;      // g/mol [origin=calculated method=formula-sum]
-Tc          609.59;      // K   [origin=predictive method=joback]
+Tc          650.34;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          40.673;      // bar [origin=predictive method=joback]
-omega       0.3784;      // -   [origin=predictive method=lee-kesler]
-Tb          407.75;      // K   [origin=predictive method=joback]
-HvapTb      37135.0;      // J/mol [origin=predictive method=joback]
+omega       0.3784;      // -   [origin=derived method=lee-kesler]
+Tb          435.01;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      41301.9;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.4460128  1729.3917  -45.5292);
+    Trange        (230.0  455.0);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1443.998 -1.207631 0.00040465731);
+    Trange        (230.0  435.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.7195455  0.00098413  0);
+    Trange        (230.0  435.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -10.789653;
+        B     1280.0686;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  230.0;
+        Tmax  435.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.4694576;
+        D     -0.00116922;
+        E     0;
+        Tmin  230.0;
+        Tmax  435.0;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.06134283;
+    B     0;
+    Tc    669.24;
+    n     0.726134;
+    Tmin  230.0;
+    Tmax  435.0;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (30.052 0.2304 -0.0001288 2.72e-08);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-4.9333748 0.38461625 -0.00028562293 8.580124e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   36020.5;      // J/mol ideal gas [network, indicative only]
+    s_298     320.260;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 50665.0; }
 }
 groups
 {
     unifac ( { group CH2CN; count 1; } { group CH2Cl; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2CN; count 1; } { group CH2Cl; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2; count 2; } { group Cl; count 1; } { group CN; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "3-chloranylpropanenitrile" "3-chloropropanenitrile" "propanenitrile, 3-chloro-" "3-chloropropiononitrile" "1-chloro-2-cyanoethane" "3-chloropropanonitrile" ".beta.-chloropropionitrile" "propionitrile, 3-chloro-" "beta-chloropropionitrile" "3-chlorpropannitril" "a-chloropropionitrile" "l520" );
-standardThermochemistry
-{
-    dHf_298   43890.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     312.38;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=95630.0
-}

@@ -1,0 +1,76 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1-[2-(ethenyloxy)ethyl]-1-nitrosohydrazine  (C4H9N3O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        12EthenyloxyEthyl1Nitrosohydrazine;
+formula     C4H9N3O2;
+reviewStatus interim;
+InChIKey    UWNMGZCLWBRRHT-UHFFFAOYSA-N;
+MW          131.135;      // g/mol [origin=calculated method=formula-sum]
+Tc          786.16;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          42.166;      // bar [origin=predictive method=joback]
+omega       0.7289;      // -   [origin=derived method=lee-kesler]
+Tb          560.27;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      56792.1;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.5023795  2139.6495  -84.4429);
+    Trange        (200.0  580.3);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1514.1054 -1.4526293 0.00052894839);
+    Trange        (200.0  560.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.0767816  0.00154872  0);
+    Trange        (200.0  560.3);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.315504;
+        B     2537.3325;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  560.3;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.3629828;
+        D     -0.00102071;
+        E     0;
+        Tmin  200.0;
+        Tmax  560.3;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.079044195;
+    B     0;
+    Tc    861.96;
+    n     1.34373;
+    Tmin  200.0;
+    Tmax  560.3;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (17.791839 0.52288279 -0.00024253755 1.5833748e-08);
+    Trange        (298.15  1000);
+}

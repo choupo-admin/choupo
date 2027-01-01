@@ -1,25 +1,80 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 4-(dimethylamino)phenol  (C8H11NO, CAS 619-60-3)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: phenol, 4-dimethylamino-  (C8H11NO)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        4DimethylaminoPhenol;
 formula     C8H11NO;
+reviewStatus interim;
 CAS         619-60-3;
 InChIKey    JVVRCYWZTJLJSG-UHFFFAOYSA-N;
 MW          137.182;      // g/mol [origin=calculated method=formula-sum]
-Tc          725.04;      // K   [origin=predictive method=joback]
+Tc          787.29;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          43.974;      // bar [origin=predictive method=joback]
-omega       0.5800;      // -   [origin=predictive method=lee-kesler]
-Tb          502.38;      // K   [origin=predictive method=joback]
-HvapTb      50735.0;      // J/mol [origin=predictive method=joback]
+omega       0.5800;      // -   [origin=derived method=lee-kesler]
+Tb          545.51;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      62094.1;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.8997624  2197.5844  -96.4805);
+    Trange        (360.0  565.5);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1373.6246 -1.0524683 0.00030986758);
+    Trange        (360.0  545.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.0697232  0.00168085  0);
+    Trange        (360.0  545.5);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -14.830589;
+        B     3382.2368;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  360.0;
+        Tmax  545.5;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.6490244;
+        D     -0.00054928;
+        E     0;
+        Tmin  360.0;
+        Tmax  545.5;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.051425845;
+    B     0;
+    Tc    839.25;
+    n     0.660428;
+    Tmin  360.0;
+    Tmax  545.5;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -109934.0;      // J/mol ideal gas [network, indicative only]
+    s_298     428.262;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 83891.0; }
 }
 idealGasHeatCapacity
 {
@@ -30,11 +85,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 1; } { group ACH; count 4; } { group AC; count 1; } { group ACOH; count 1; } { group CH3N; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group ACH; count 4; } { group AC; count 1; } { group ACOH; count 1; } { group CH3N; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group dCH_ring; count 4; } { group dC_ring; count 2; } { group OH_phenol; count 1; } { group N; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "4-dimethylaminophenol" "p-(dimethylamino)phenol" "dmap (antidote)" "n,n-dimethyl-4-aminophenol" "phenol, p-(dimethylamino)-" "phenol, 4-(dimethylamino)-" "n,n-dimethyl-p-hydroxyaniline" "p-hydroxy-n,n-dimethylaniline" "4-dmap" "4-dimethylamino-phenol" "phenol,4-(dimethylamino)-" "5882-48-4 (hydrochloride)" );
-standardThermochemistry
-{
-    dHf_298   -81700.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     403.75;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=85050.0
-}

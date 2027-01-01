@@ -1,0 +1,29 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: tryptophan, glycyl-  (C13H15N3O3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        tryptophanGlycyl;
+formula     C13H15N3O3;
+reviewStatus interim;
+InChIKey    AJHCSUXXECOXOY-NSHDSACASA-N;
+MW          261.281;      // g/mol [origin=calculated method=formula-sum]
+Tc          924.21;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          34.159;      // bar [origin=predictive method=joback]
+omega       1.5831;      // -   [origin=derived method=lee-kesler]
+Tb          731.09;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      34616.7;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (2.2372614  1472.0397  -71.4415);
+    Trange        (200.0  751.1);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-23.248036 1.270927 -0.00082605903 1.9828862e-07);
+    Trange        (298.15  1000);
+}

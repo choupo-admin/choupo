@@ -1,0 +1,57 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: cinnoline, 5,6,7,8-tetrahydro-  (C8H10N2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        cinnoline5678Tetrahydro;
+formula     C8H10N2;
+reviewStatus interim;
+InChIKey    ZHWMMBNNMMYAIB-UHFFFAOYSA-N;
+MW          134.182;      // g/mol [origin=calculated method=formula-sum]
+Tc          785.47;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          45.654;      // bar [origin=predictive method=joback]
+omega       0.4416;      // -   [origin=derived method=lee-kesler]
+Tb          527.86;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      51985.2;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.5007174  2073.3157  -66.6098);
+    Trange        (200.0  547.9);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1382.0314 -1.2437407 0.00043442743);
+    Trange        (200.0  527.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.9841726  0.00151586  0);
+    Trange        (200.0  527.9);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.581481;
+        B     2173.3582;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  527.9;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.069444283;
+    B     0;
+    Tc    812.09;
+    n     1.22954;
+    Tmin  200.0;
+    Tmax  527.9;
+}

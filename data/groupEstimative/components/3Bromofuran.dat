@@ -1,0 +1,82 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3-Bromofuran  (C4H3BrO)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        3Bromofuran;
+formula     C4H3BrO;
+reviewStatus interim;
+InChIKey    LXWLEQZDXOQZGW-UHFFFAOYSA-N;
+MW          146.971;      // g/mol [origin=calculated method=formula-sum]
+Tc          573.91;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          61.805;      // bar [origin=predictive method=joback]
+omega       0.3415;      // -   [origin=derived method=lee-kesler]
+Tb          367.29;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      33341.3;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.1164211  1308.9426  -48.8683);
+    Trange        (200.0  387.3);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (2375.9597 -2.696826 0.0011933632);
+    Trange        (200.0  367.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.6082188  0.00083686  0);
+    Trange        (200.0  367.3);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -10.433834;
+        B     986.34815;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  367.3;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.7764552;
+        D     -0.00148129;
+        E     0;
+        Tmin  200.0;
+        Tmax  367.3;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.097581513;
+    B     0;
+    Tc    573.91;
+    n     1.43972;
+    Tmin  200.0;
+    Tmax  367.3;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-4.4580433 0.35252308 -0.00030110705 1.0325861e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -9241.5;      // J/mol ideal gas [network, indicative only]
+    vaporisation { dH_298 40250.0; }
+}

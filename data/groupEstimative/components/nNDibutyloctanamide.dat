@@ -1,25 +1,73 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: n,n-dibutyloctanamide  (C16H33NO, CAS 57303-23-8)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: N,N-dibutyloctanamide  (C16H33NO)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        nNDibutyloctanamide;
 formula     C16H33NO;
+reviewStatus interim;
 CAS         57303-23-8;
 InChIKey    IRACWGPKDYUZEC-UHFFFAOYSA-N;
 MW          255.446;      // g/mol [origin=calculated method=formula-sum]
-Tc          798.29;      // K   [origin=predictive method=joback]
+Tc          773.39;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          13.789;      // bar [origin=predictive method=joback]
-omega       0.9012;      // -   [origin=predictive method=lee-kesler]
-Tb          631.99;      // K   [origin=predictive method=joback]
-HvapTb      59999.0;      // J/mol [origin=predictive method=joback]
+omega       0.9012;      // -   [origin=derived method=lee-kesler]
+Tb          612.28;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      64324.8;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.3631538  2118.5489  -126.092);
+    Trange        (270.0  632.3);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1134.6764 -1.0291298 0.0003475046);
+    Trange        (270.0  612.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.8593738  0.001343  0);
+    Trange        (270.0  612.3);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -13.131161;
+        B     2456.0105;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  270.0;
+        Tmax  612.3;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.4979682;
+        D     -0.00129784;
+        E     0;
+        Tmin  270.0;
+        Tmax  612.3;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.052568679;
+    B     0;
+    Tc    941.97;
+    n     1.70042;
+    Tmin  270.0;
+    Tmax  612.3;
 }
 idealGasHeatCapacity
 {
@@ -27,14 +75,16 @@ idealGasHeatCapacity
     coefficients  (-14.988 1.61976 -0.0009405 2.0756e-07);
     Trange        (200 1000);
 }
-groups
-{
-    unifac ( { group CH3; count 3; } { group CH2; count 10; } { group CON_CH2_2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
-    joback ( { group CH3; count 3; } { group CH2; count 12; } { group CdO; count 1; } { group N; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
-}
-aliases     ( "octanamide, n,n-dibutyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -418620.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     822.01;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=65700.0
 }
+groups
+{
+    unifac ( { group CH3; count 3; } { group CH2; count 10; } { group CON_CH2_2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 3; } { group CH2; count 10; } { group AM_CH2_2; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 3; } { group CH2; count 12; } { group CdO; count 1; } { group N; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "octanamide, n,n-dibutyl-" );

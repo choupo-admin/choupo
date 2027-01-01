@@ -1,0 +1,26 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: acridine, 9-amino-4-methyl-  (C14H12N2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        acridine9Amino4Methyl;
+formula     C14H12N2;
+reviewStatus interim;
+InChIKey    DQZVUDZSBQMLJC-UHFFFAOYSA-N;
+MW          208.264;      // g/mol [origin=calculated method=formula-sum]
+Tb          746.77;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      67473.7;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.8196768  2301.6488  -143.288);
+    Trange        (200.0  766.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.6018978  0.00095412  0);
+    Trange        (200.0  746.8);
+}

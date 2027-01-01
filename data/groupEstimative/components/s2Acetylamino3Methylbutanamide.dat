@@ -1,0 +1,44 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: (S)-2-(acetylamino)-3-methylbutanamide  (C7H14N2O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        s2Acetylamino3Methylbutanamide;
+formula     C7H14N2O2;
+reviewStatus interim;
+InChIKey    WEHJKQHCMGQEEF-LURJTMIESA-N;
+MW          158.201;      // g/mol [origin=calculated method=formula-sum]
+Tc          867.89;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          35.515;      // bar [origin=predictive method=joback]
+omega       0.9103;      // -   [origin=derived method=lee-kesler]
+Tb          642.02;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      75601.3;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.7747668  2373.9847  -144.228);
+    Trange        (530.0  662.0);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1644.2628 -1.6664748 0.00057268411);
+    Trange        (530.0  642.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.3551985  0.00125213  0);
+    Trange        (530.0  642.0);
+}
+surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
+{
+    A     0.054189425;
+    B     0;
+    Tc    987.72;
+    n     1.10079;
+    Tmin  530.0;
+    Tmax  642.0;
+}

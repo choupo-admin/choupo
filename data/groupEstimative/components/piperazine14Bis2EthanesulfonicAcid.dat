@@ -1,0 +1,11 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: piperazine-1,4-bis(2-ethanesulfonic acid)  (C8H18N2O6S2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        piperazine14Bis2EthanesulfonicAcid;
+formula     C8H18N2O6S2;
+reviewStatus interim;
+InChIKey    IHPYMWDTONKSCO-UHFFFAOYSA-N;
+MW          302.360;      // g/mol [origin=calculated method=formula-sum]

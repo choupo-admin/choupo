@@ -1,0 +1,57 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: octyl 3-(3,4-dihydroxyphenyl)-2-propenoate  (C17H24O4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        octyl334Dihydroxyphenyl2Propenoate;
+formula     C17H24O4;
+reviewStatus interim;
+InChIKey    RXIINIWPQBLXAP-LUAWRHEFSA-N;
+MW          292.375;      // g/mol [origin=calculated method=formula-sum]
+Tc          899.41;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          21.354;      // bar [origin=predictive method=joback]
+omega       1.2894;      // -   [origin=derived method=lee-kesler]
+Tb          715.29;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      71012.2;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.0985685  2310.6409  -150.734);
+    Trange        (390.0  735.3);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1517.6645 -1.4631483 0.00049102901);
+    Trange        (390.0  715.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  6.1481949  0.0007547  0);
+    Trange        (390.0  715.3);
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.3683342;
+        D     -0.00100579;
+        E     0;
+        Tmin  390.0;
+        Tmax  715.3;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.061907357;
+    B     0;
+    Tc    1100.45;
+    n     1.72825;
+    Tmin  390.0;
+    Tmax  715.3;
+}

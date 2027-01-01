@@ -14,7 +14,7 @@ MW          270.457;      // g/mol [origin=calculated method=formula-sum]
 Tc          811.77;      // K   [origin=predictive method=joback]
 Pc          12.355;      // bar [origin=predictive method=joback]
 omega       0.8795;      // -   [origin=predictive method=lee-kesler]
-Tb          646.78;      // K   [origin=predictive method=joback]
+Tb          646.78;      // K   [origin=predictive method=joback]  indicative only: Joback runs 40-60 K high here
 HvapTb      60843.0;      // J/mol [origin=predictive method=joback]
 
 vaporPressure
@@ -30,11 +30,13 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 2; } { group CH2; count 13; } { group CH2COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 13; } { group CH2COO; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group CH2; count 14; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "tetradecyl propanoate" "tetradecyl propionate" "myristyl propionate" "1-tetradecanol, 1-propanoate" "propanoic acid, tetradecyl ester" "1-tetradecanol,1-propanoate" "we(14:0/3:0)" "1-tetradecanol,propanoate (9ci);1-tetradecanol, propionate (7ci,8ci);myristyl propionate;tetradecyl propanoate;tetradecyl propionate;n-tetradecyl propionate;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -711490.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     869.48;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-218110.0
 }

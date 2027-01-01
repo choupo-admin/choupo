@@ -30,11 +30,13 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 1; } { group CH2=C; count 1; } { group CH3N; count 1; } { group CH3S; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2=C; count 1; } { group CH3N; count 1; } { group CH3S; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 3; } { group dCH2; count 1; } { group dC; count 1; } { group N; count 1; } { group S; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "n,n-dimethyl-1-methylsulfanyl-ethenamine" "n,n-dimethyl-1-methylsulfanylethenamine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   78510.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     419.48;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=214410.0
 }

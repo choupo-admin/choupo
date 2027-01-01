@@ -11,16 +11,8 @@ formula     C15H20O5;
 CAS         68083-99-8;
 InChIKey    ISFIHGMRNGUEGX-UHFFFAOYSA-N;
 MW          280.32;      // g/mol [origin=calculated method=formula-sum]
-Tc          1000.36;      // K   [origin=predictive method=joback]
-Pc          24.435;      // bar [origin=predictive method=joback]
-omega       1.2975;      // -   [origin=predictive method=lee-kesler]
-Tb          789.30;      // K   [origin=predictive method=joback]
-HvapTb      83472.0;      // J/mol [origin=predictive method=joback]
+// Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
 
-vaporPressure
-{
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
-}
 idealGasHeatCapacity
 {
     model         polynomial;   // J/(mol K), T in K [est: joback_gc]
@@ -35,6 +27,7 @@ groups
 aliases     ( "2-hydroxyethyl 3-[2-(phenylmethyl)-1,3-dioxolan-2-yl]propanoate" "hydroxyethyl 4-ethylenedioxy-5-phenylvalerate" "1,3-dioxolane-2-propanoic acid, 2-(phenylmethyl)-, 2-hydroxyethyl ester" "hydroxyethyl-4-ethylenedioxy-5-phenylvalerate" "2-hydroxyethyl 2-benzyl-1,3-dioxolane-2-propionate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -774190.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     652.52;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-400540.0
 }

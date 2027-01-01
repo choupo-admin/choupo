@@ -1,0 +1,11 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4H-1-benzopyran-4-one, 8-.beta.-D-glucopyranosyl-7-hydroxy-3-(4-hydroxyphenyl)-  (C21H20O9)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        4H1Benzopyran4One8BetaDGlucopyranosyl7Hydroxy34Hydroxyphenyl;
+formula     C21H20O9;
+reviewStatus interim;
+InChIKey    HKEAFJYKMMKDOR-VPRICQMDSA-N;
+MW          416.382;      // g/mol [origin=calculated method=formula-sum]

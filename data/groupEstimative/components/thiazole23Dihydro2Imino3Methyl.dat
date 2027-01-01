@@ -1,0 +1,60 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: thiazole, 2,3-dihydro-2-imino-3-methyl-  (C4H6N2S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        thiazole23Dihydro2Imino3Methyl;
+formula     C4H6N2S;
+reviewStatus interim;
+InChIKey    YGUHKHFHVUKJQH-UHFFFAOYSA-N;
+MW          114.166;      // g/mol [origin=calculated method=formula-sum]
+Tb          626.19;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      63592.1;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.4233887  2303.805  -104.692);
+    Trange        (200.0  646.2);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1728.3563 -1.8074037 0.00069037122);
+    Trange        (200.0  626.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.7558363  0.0017888  0);
+    Trange        (200.0  626.2);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.217941;
+        B     2682.0398;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  626.2;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.087931044;
+    B     0;
+    Tc    963.37;
+    n     1.42412;
+    Tmin  200.0;
+    Tmax  626.2;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-2.1951566 0.43364682 -0.00027313313 6.0561442e-08);
+    Trange        (298.15  1000);
+}

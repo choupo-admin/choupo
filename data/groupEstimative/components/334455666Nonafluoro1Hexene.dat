@@ -1,25 +1,80 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 3,3,4,4,5,5,6,6,6-nonafluoro-1-hexene  (C6H3F9, CAS 19430-93-4)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 3,3,4,4,5,5,6,6,6-nonafluoro-1-hexene  (C6H3F9)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        334455666Nonafluoro1Hexene;
 formula     C6H3F9;
+reviewStatus interim;
 CAS         19430-93-4;
 InChIKey    GVEUEBXMTMZVSD-UHFFFAOYSA-N;
 MW          246.072;      // g/mol [origin=calculated method=formula-sum]
-Tc          444.32;      // K   [origin=predictive method=joback]
+Tc          470.52;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          23.092;      // bar [origin=predictive method=joback]
-omega       0.4051;      // -   [origin=predictive method=lee-kesler]
-Tb          314.07;      // K   [origin=predictive method=joback]
-HvapTb      15743.0;      // J/mol [origin=predictive method=joback]
+omega       0.4051;      // -   [origin=derived method=lee-kesler]
+Tb          332.58;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      31778.1;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.081565  1107.027  -60.9764);
+    Trange        (220.0  352.6);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (2652.6123 -5.0399228 0.0033489023);
+    Trange        (220.0  332.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.0659721  0.00200784  0);
+    Trange        (220.0  332.6);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.300701;
+        B     1128.7554;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  220.0;
+        Tmax  332.6;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.8566604;
+        D     -0.00294318;
+        E     0;
+        Tmin  220.0;
+        Tmax  332.6;
+    }
+}
+surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
+{
+    A     0.17617755;
+    B     0;
+    Tc    511.67;
+    n     2.93982;
+    Tmin  220.0;
+    Tmax  332.6;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -1839193.5;      // J/mol ideal gas [network, indicative only]
+    s_298     536.046;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 32463.0; }
 }
 idealGasHeatCapacity
 {
@@ -30,11 +85,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH2=CH; count 1; } { group CF3; count 1; } { group CF2; count 3; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2=CH; count 1; } { group CF3; count 1; } { group CF2; count 3; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group C; count 4; } { group dCH2; count 1; } { group dCH; count 1; } { group F; count 9; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "3,3,4,4,5,5,6,6,6-nonakis(fluoranyl)hex-1-ene" "(perfluorobutyl)ethylene" "perfluorobutylethylene" "(perfluorobutyl)ethene" "1h,1h,2h-perfluoro-1-hexene" "1-hexene, 3,3,4,4,5,5,6,6,6-nonafluoro-" "1h,1h,2h-nonafluorohex-1-ene" "3,3,4,4,5,5,6,6,6-nonafluorohex-1-ene" "zonyl(r) pfbe fluorotelomer intermediate" "3,3,4,4,5,5,6,6,6-nonafluorohexene" "3,3,4,4,5,5,6,6-nonafluoro-1-hexene" "(nonafluorobutyl)ethylene" );
-standardThermochemistry
-{
-    dHf_298   -1841730.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     514.92;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-1654450.0
-}

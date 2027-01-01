@@ -1,0 +1,29 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyrimidine-2,4,6(1H,3H,5H)-trione, 5-(2-bromoallyl)-5-isopropyl-  (C10H13BrN2O3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        pyrimidine2461H3H5HTrione52Bromoallyl5Isopropyl;
+formula     C10H13BrN2O3;
+reviewStatus interim;
+InChIKey    KTGWBBOJAGDSHN-UHFFFAOYSA-N;
+MW          289.129;      // g/mol [origin=calculated method=formula-sum]
+Tc          962.12;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          36.776;      // bar [origin=predictive method=joback]
+omega       0.9922;      // -   [origin=derived method=lee-kesler]
+Tb          717.12;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      74430.2;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.2605031  2394.64  -154.31);
+    Trange        (460.0  737.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.6751469  0.00149734  0);
+    Trange        (460.0  717.1);
+}

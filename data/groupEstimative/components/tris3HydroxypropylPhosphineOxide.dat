@@ -1,0 +1,34 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: tris(3-hydroxypropyl)phosphine oxide  (C9H21O4P)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        tris3HydroxypropylPhosphineOxide;
+formula     C9H21O4P;
+reviewStatus interim;
+InChIKey    SZTDSGCADFWGKM-UHFFFAOYSA-N;
+MW          224.237;      // g/mol [origin=calculated method=formula-sum]
+Tm          387.76;      // K   [origin=measured doi=10.1021/je301029j]
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -24.60845;
+        B     8278.208;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  387.8;
+        Tmax  550.0;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.14312165;
+    B     0;
+    Tc    1153.85;
+    n     3.35784;
+    Tmin  387.8;
+    Tmax  550.0;
+}

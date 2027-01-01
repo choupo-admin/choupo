@@ -1,25 +1,64 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: bromopentafluoroethane  (C2BrF5, CAS 354-55-2)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: bromopentafluoroethane  (C2BrF5)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        bromopentafluoroethane;
 formula     C2BrF5;
+reviewStatus interim;
 CAS         354-55-2;
 InChIKey    USYVEDJTMCGMKN-UHFFFAOYSA-N;
 MW          198.916;      // g/mol [origin=calculated method=formula-sum]
-Tc          459.07;      // K   [origin=predictive method=joback]
+Tc          388.76;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          42.831;      // bar [origin=predictive method=joback]
-omega       0.3204;      // -   [origin=predictive method=lee-kesler]
-Tb          301.41;      // K   [origin=predictive method=joback]
-HvapTb      19804.0;      // J/mol [origin=predictive method=joback]
+omega       0.3204;      // -   [origin=derived method=lee-kesler]
+Tb          255.24;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      22393.2;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.0837999  926.3092  -28.1003);
+    Trange        (200.0  275.2);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (3996.392 -10.524214 0.0093732044);
+    Trange        (200.0  255.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.6143459  0.00189762  0);
+    Trange        (200.0  255.2);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -10.865988;
+        B     839.87158;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  255.2;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.5654;
+        D     -0.0043471;
+        E     0;
+        Tmin  200.0;
+        Tmax  255.2;
+    }
 }
 idealGasHeatCapacity
 {
@@ -27,14 +66,16 @@ idealGasHeatCapacity
     coefficients  (-9.23 0.5426 -0.000582 2.185e-07);
     Trange        (200 1000);
 }
-groups
-{
-    unifac ( { group Br; count 1; } { group CF3; count 1; } { group CF2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
-    joback ( { group C; count 2; } { group F; count 5; } { group Br; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
-}
-aliases     ( "1-bromanyl-1,1,2,2,2-pentakis(fluoranyl)ethane" "ethane, bromopentafluoro-" "1-bromo-1,1,2,2,2-pentafluoroethane" "2-bromo-1,1,1,2,2-pentafluoroethane" "ethane,1-bromo-1,1,2,2,2-pentafluoro-" "ethane,bromopentafluoro- (6ci,7ci,8ci,9ci);bromopentafluoroethane;pentafluoroethylbromide;perfluoroethyl bromide;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1056330.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     365.7;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-988090.0
 }
+groups
+{
+    unifac ( { group Br; count 1; } { group CF3; count 1; } { group CF2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group Br; count 1; } { group CF3; count 1; } { group CF2; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group C; count 2; } { group F; count 5; } { group Br; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1-bromanyl-1,1,2,2,2-pentakis(fluoranyl)ethane" "ethane, bromopentafluoro-" "1-bromo-1,1,2,2,2-pentafluoroethane" "2-bromo-1,1,1,2,2-pentafluoroethane" "ethane,1-bromo-1,1,2,2,2-pentafluoro-" "ethane,bromopentafluoro- (6ci,7ci,8ci,9ci);bromopentafluoroethane;pentafluoroethylbromide;perfluoroethyl bromide;" );

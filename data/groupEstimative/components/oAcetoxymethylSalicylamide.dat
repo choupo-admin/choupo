@@ -1,0 +1,64 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: O-(Acetoxymethyl) salicylamide  (C10H11NO4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        oAcetoxymethylSalicylamide;
+formula     C10H11NO4;
+reviewStatus interim;
+InChIKey    PYRPQKYUJJHSQH-UHFFFAOYSA-N;
+MW          209.201;      // g/mol [origin=calculated method=formula-sum]
+Tc          848.91;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          32.504;      // bar [origin=predictive method=joback]
+omega       0.9599;      // -   [origin=derived method=lee-kesler]
+Tb          635.61;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      73687.0;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.7799379  2392.4409  -134.491);
+    Trange        (200.0  655.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.4383848  0.00159732  0);
+    Trange        (200.0  635.6);
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.63121;
+        D     -0.0002603;
+        E     0;
+        Tmin  200.0;
+        Tmax  635.6;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.088281745;
+    B     0;
+    Tc    977.86;
+    n     1.51357;
+    Tmin  200.0;
+    Tmax  635.6;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-3.4381791 0.93801325 -0.00061086484 1.482591e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -542560.0;      // J/mol ideal gas [network, indicative only]
+    s_298     538.694;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 113760.0; }
+}

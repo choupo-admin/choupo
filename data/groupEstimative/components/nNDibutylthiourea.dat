@@ -1,0 +1,36 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: N,N'-Dibutylthiourea  (C9H20N2S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        nNDibutylthiourea;
+formula     C9H20N2S;
+reviewStatus interim;
+InChIKey    KFFQABQEJATQAT-UHFFFAOYSA-N;
+MW          188.333;      // g/mol [origin=calculated method=formula-sum]
+Tc          745.87;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          22.568;      // bar [origin=predictive method=joback]
+omega       0.6951;      // -   [origin=derived method=lee-kesler]
+Tb          554.41;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      56953.3;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.4960887  2083.3471  -90.454);
+    Trange        (340.0  574.4);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1226.2606 -1.0476968 0.00033702382);
+    Trange        (340.0  554.4);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   17838.0;      // J/mol ideal gas [network, indicative only]
+    s_298     602.678;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 72360.0; }
+}

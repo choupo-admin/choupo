@@ -1,25 +1,73 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 2-bromobutane  (C4H9Br, CAS 78-76-2)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 2-Bromobutane  (C4H9Br)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        2Bromobutane;
 formula     C4H9Br;
+reviewStatus interim;
 CAS         78-76-2;
 InChIKey    UPSXAPQYNGXVBF-UHFFFAOYSA-N;
-MW          137.02;      // g/mol [origin=calculated method=formula-sum]
-Tc          547.12;      // K   [origin=predictive method=joback]
+MW          137.020;      // g/mol [origin=calculated method=formula-sum]
+Tc          557.47;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          42.999;      // bar [origin=predictive method=joback]
-omega       0.2962;      // -   [origin=predictive method=lee-kesler]
-Tb          356.84;      // K   [origin=predictive method=joback]
-HvapTb      30545.0;      // J/mol [origin=predictive method=joback]
+omega       0.2962;      // -   [origin=derived method=lee-kesler]
+Tb          363.59;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      32833.3;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.0055357  1233.2023  -55.2734);
+    Trange        (200.0  383.6);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1673.9101 -1.5714201 0.00059632435);
+    Trange        (200.0  363.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.8013776  0.00084235  0);
+    Trange        (200.0  363.6);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -10.565264;
+        B     935.26233;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  363.6;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.8260014;
+        D     -0.00181608;
+        E     0;
+        Tmin  200.0;
+        Tmax  363.6;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.073499597;
+    B     0;
+    Tc    559.37;
+    n     1.36802;
+    Tmin  200.0;
+    Tmax  363.6;
 }
 idealGasHeatCapacity
 {
@@ -27,14 +75,16 @@ idealGasHeatCapacity
     coefficients  (5.761 0.42794 -0.0002684 7e-08);
     Trange        (200 1000);
 }
-groups
-{
-    unifac ( { group CH3; count 2; } { group CH2; count 1; } { group CH; count 1; } { group Br; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
-    joback ( { group CH3; count 2; } { group CH2; count 1; } { group CH; count 1; } { group Br; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
-}
-aliases     ( "2-bromanylbutane" "sec-butyl bromide" "butane, 2-bromo-" "2-butyl bromide" "methylethylbromomethane" "2-bromo-butane" "secondary butyl bromide" "1-bromo-1-methylpropane" "sec-butylbromide" "sjphabilup@" "s-butyl bromide" "bromobutane, 2-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -104840.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     353.33;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-5320.0
 }
+groups
+{
+    unifac ( { group CH3; count 2; } { group CH2; count 1; } { group CH; count 1; } { group Br; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 1; } { group CH; count 1; } { group Br; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group CH2; count 1; } { group CH; count 1; } { group Br; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2-bromanylbutane" "sec-butyl bromide" "butane, 2-bromo-" "2-butyl bromide" "methylethylbromomethane" "2-bromo-butane" "secondary butyl bromide" "1-bromo-1-methylpropane" "sec-butylbromide" "sjphabilup@" "s-butyl bromide" "bromobutane, 2-" );

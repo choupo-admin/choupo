@@ -30,11 +30,13 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 1; } { group CH2; count 5; } { group CH2=CH; count 1; } { group CH2COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 5; } { group CH2=CH; count 1; } { group CH2COO; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2; count 6; } { group dCH2; count 1; } { group dCH; count 1; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "prop-2-enyl heptanoate" "allyl heptylate" "allyl enanthate" "allyl heptoate" "heptanoic acid, 2-propenyl ester" "2-propenyl heptanoate" "allyl heptanoate (natural)" "heptanoic acid allyl ester" "prop-2-en-1-yl heptanoate" "heptanoic acid, 2-propen-1-yl ester" "allylester kyseliny enanthove" "l938" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -441580.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     592.21;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-189210.0
 }

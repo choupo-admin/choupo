@@ -1,0 +1,11 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: curcumin  (C21H20O6)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        curcumin;
+formula     C21H20O6;
+reviewStatus interim;
+InChIKey    VFLDPWHFBUODDF-FCXRPNKRSA-N;
+MW          368.385;      // g/mol [origin=calculated method=formula-sum]

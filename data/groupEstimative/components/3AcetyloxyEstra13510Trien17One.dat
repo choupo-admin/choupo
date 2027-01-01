@@ -1,0 +1,38 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3-(acetyloxy )-estra-1,3,5(10)-trien-17-one  (C20H24O3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        3AcetyloxyEstra13510Trien17One;
+formula     C20H24O3;
+reviewStatus interim;
+InChIKey    KDPQTPZDVJHMET-XSYGEPLQSA-N;
+MW          312.409;      // g/mol [origin=calculated method=formula-sum]
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1417.615 -0.99791002 0.0002753946);
+    Trange        (340.0  550.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  6.0604937  0.00072571  0);
+    Trange        (340.0  550.0);
+}
+surfaceTension   // network, screening only
+{
+    A     0.067278266;
+    B     0;
+    Tc    1153.85;
+    n     1.95186;
+    Tmin  340.0;
+    Tmax  550.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-69.618333 1.7910396 -0.0012468194 3.508553e-07);
+    Trange        (298.15  1000);
+}

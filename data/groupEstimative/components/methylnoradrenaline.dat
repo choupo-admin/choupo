@@ -1,25 +1,35 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: methylnoradrenaline  (C9H13NO3, CAS 6539-57-7)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: benzene, 1-(2-amino-1-hydroxy)propyl-3,4-dihydroxy-  (C9H13NO3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        methylnoradrenaline;
 formula     C9H13NO3;
+reviewStatus interim;
 CAS         6539-57-7;
 InChIKey    GEFQWZLICWMTKF-UHFFFAOYSA-N;
 MW          183.207;      // g/mol [origin=calculated method=formula-sum]
-Tc          986.47;      // K   [origin=predictive method=joback]
+Tc          864.49;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          60.279;      // bar [origin=predictive method=joback]
-omega       1.5966;      // -   [origin=predictive method=lee-kesler]
-Tb          757.27;      // K   [origin=predictive method=joback]
-HvapTb      90476.0;      // J/mol [origin=predictive method=joback]
+omega       1.5966;      // -   [origin=derived method=lee-kesler]
+Tb          663.63;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      74818.2;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.5740406  2351.8584  -148.814);
+    Trange        (200.0  683.6);
+}
+surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
+{
+    A     0.09301715;
+    B     0;
+    Tc    1020.97;
+    n     1.64593;
+    Tmin  200.0;
+    Tmax  663.6;
 }
 idealGasHeatCapacity
 {
@@ -27,14 +37,16 @@ idealGasHeatCapacity
     coefficients  (-48.62 1.19682 -0.00108992 4.074e-07);
     Trange        (200 1000);
 }
-groups
-{
-    unifac ( { group CH3; count 1; } { group ACH; count 3; } { group ACCH; count 1; } { group OH; count 1; } { group ACOH; count 2; } { group CHNH2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
-    joback ( { group CH3; count 1; } { group CH; count 2; } { group dCH_ring; count 3; } { group dC_ring; count 3; } { group OH; count 1; } { group OH_phenol; count 2; } { group NH2; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
-}
-aliases     ( "4-(2-azanyl-1-oxidanyl-propyl)benzene-1,2-diol" "isoadrenaline" "alpha-methylnorepinephrine" "nordefrin" "dioxynorepinephrine" "nordephrine" "dihydroxyphenylpropanolamine" "l-alpha-methylnorepinephrine" "1,2-benzenediol, 4-(2-amino-1-hydroxypropyl)-" "(+-)-3,4-dihydroxynorephedrine" "nordefrin (unspecified)" "2-amino-1-(3,4-dihydroxyphenyl)propan-1-ol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -476180.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     536.52;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-247180.0
 }
+groups
+{
+    unifac ( { group CH3; count 1; } { group ACH; count 3; } { group ACCH; count 1; } { group OH; count 1; } { group ACOH; count 2; } { group CHNH2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group ACH; count 3; } { group ACCH; count 1; } { group ACOH; count 2; } { group CHNH2; count 1; } { group OH_s; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH; count 2; } { group dCH_ring; count 3; } { group dC_ring; count 3; } { group OH; count 1; } { group OH_phenol; count 2; } { group NH2; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "4-(2-azanyl-1-oxidanyl-propyl)benzene-1,2-diol" "isoadrenaline" "alpha-methylnorepinephrine" "nordefrin" "dioxynorepinephrine" "nordephrine" "dihydroxyphenylpropanolamine" "l-alpha-methylnorepinephrine" "1,2-benzenediol, 4-(2-amino-1-hydroxypropyl)-" "(+-)-3,4-dihydroxynorephedrine" "nordefrin (unspecified)" "2-amino-1-(3,4-dihydroxyphenyl)propan-1-ol" );

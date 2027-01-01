@@ -14,7 +14,7 @@ MW          269.517;      // g/mol [origin=calculated method=formula-sum]
 Tc          827.94;      // K   [origin=predictive method=joback]
 Pc          11.752;      // bar [origin=predictive method=joback]
 omega       0.8558;      // -   [origin=predictive method=lee-kesler]
-Tb          660.73;      // K   [origin=predictive method=joback]
+Tb          660.73;      // K   [origin=predictive method=joback]  indicative only: Joback runs 40-60 K high here
 HvapTb      61322.0;      // J/mol [origin=predictive method=joback]
 
 vaporPressure
@@ -30,11 +30,13 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 4; } { group CH2; count 11; } { group CH; count 2; } { group CH2NH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 4; } { group CH2; count 11; } { group CH; count 2; } { group CH2NH; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 4; } { group CH2; count 12; } { group CH; count 2; } { group NH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "7-methyl-n-(7-methyloctyl)octan-1-amine" "isononanamine, n-isononyl-" "diisononylamine(8ci)" "isononanamine,n-isononyl-" "1-isononanamine, n-isononyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -371940.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     878.76;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=185190.0
 }

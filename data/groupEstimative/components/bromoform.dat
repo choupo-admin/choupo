@@ -1,25 +1,73 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: bromoform  (CHBr3, CAS 75-25-2)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: tribromomethane  (CHBr3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        bromoform;
 formula     CHBr3;
+reviewStatus interim;
 CAS         75-25-2;
 InChIKey    DIKBFYAXUHHXCS-UHFFFAOYSA-N;
 MW          252.731;      // g/mol [origin=calculated method=formula-sum]
-Tc          662.07;      // K   [origin=predictive method=joback]
+Tc          666.35;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          82.795;      // bar [origin=predictive method=joback]
-omega       0.4020;      // -   [origin=predictive method=lee-kesler]
-Tb          420.52;      // K   [origin=predictive method=joback]
-HvapTb      36737.0;      // J/mol [origin=predictive method=joback]
+omega       0.4020;      // -   [origin=derived method=lee-kesler]
+Tb          423.24;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      38196.9;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.2042254  1582.6623  -46.2835);
+    Trange        (290.0  443.2);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (3509.0301 -2.5117867 0.00073145889);
+    Trange        (290.0  423.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.5234266  0.00107154  0);
+    Trange        (290.0  423.2);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -10.368203;
+        B     1251.934;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  290.0;
+        Tmax  423.2;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.7647936;
+        D     -0.00197487;
+        E     0;
+        Tmin  290.0;
+        Tmax  423.2;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.096149697;
+    B     0;
+    Tc    666.35;
+    n     1.23537;
+    Tmin  290.0;
+    Tmax  423.2;
 }
 idealGasHeatCapacity
 {
@@ -27,14 +75,16 @@ idealGasHeatCapacity
     coefficients  (24.87 0.2193 -0.000248 1.025e-07);
     Trange        (200 1000);
 }
-groups
-{
-    unifac ( { group CH; count 1; } { group Br; count 3; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
-    joback ( { group CH; count 1; } { group Br; count 3; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
-}
-aliases     ( "tris(bromanyl)methane" "tribromomethane" "methane, tribromo-" "methyl tribromide" "methenyl tribromide" "tribrommethan" "bromoforme" "bromoformio" "tribrommethaan" "tribromometan" "bromoforme [french]" "tribrommethaan [dutch]" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   9740.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     338.55;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-1940.0
 }
+groups
+{
+    unifac ( { group CH; count 1; } { group Br; count 3; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH; count 1; } { group Br; count 3; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH; count 1; } { group Br; count 3; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "tris(bromanyl)methane" "tribromomethane" "methane, tribromo-" "methyl tribromide" "methenyl tribromide" "tribrommethan" "bromoforme" "bromoformio" "tribrommethaan" "tribromometan" "bromoforme [french]" "tribrommethaan [dutch]" );

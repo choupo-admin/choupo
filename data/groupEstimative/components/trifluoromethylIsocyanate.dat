@@ -1,0 +1,74 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: trifluoromethyl isocyanate  (C2F3NO)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        trifluoromethylIsocyanate;
+formula     C2F3NO;
+reviewStatus interim;
+InChIKey    VYPHMDCIYPHFKS-UHFFFAOYSA-N;
+MW          111.022;      // g/mol [origin=calculated method=formula-sum]
+Tc          366.57;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          47.431;      // bar [origin=predictive method=joback]
+omega       0.3561;      // -   [origin=derived method=lee-kesler]
+Tb          240.74;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      22069.9;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.2353826  899.3962  -28.0983);
+    Trange        (200.0  260.7);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (2805.8974 -7.8000802 0.0072925004);
+    Trange        (200.0  240.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.7488955  0.00096298  0);
+    Trange        (200.0  240.7);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -10.861357;
+        B     682.7937;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  240.7;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.3066264;
+        D     -0.00391038;
+        E     0;
+        Tmin  200.0;
+        Tmax  240.7;
+    }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (5.6622376 0.35927583 -0.00036295779 1.3074595e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -650204.0;      // J/mol ideal gas [network, indicative only]
+    s_298     328.927;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 25696.0; }
+}

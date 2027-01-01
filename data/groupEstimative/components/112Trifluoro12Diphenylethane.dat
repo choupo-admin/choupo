@@ -1,0 +1,70 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,1,2-trifluoro-1,2-diphenylethane  (C14H11F3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        112Trifluoro12Diphenylethane;
+formula     C14H11F3;
+reviewStatus interim;
+InChIKey    DSSQFJAXTVBOCK-UHFFFAOYSA-N;
+MW          236.236;      // g/mol [origin=calculated method=formula-sum]
+Tc          769.84;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          24.801;      // bar [origin=predictive method=joback]
+omega       0.5168;      // -   [origin=derived method=lee-kesler]
+Tb          552.18;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      54568.8;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.2077059  1888.7702  -102.687);
+    Trange        (360.0  572.2);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1498.8188 -1.1591519 0.00034329455);
+    Trange        (360.0  552.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.4683186  0.00132812  0);
+    Trange        (360.0  552.2);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.995883;
+        B     2430.7974;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  360.0;
+        Tmax  552.2;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -2.1464652;
+        D     4.391e-05;
+        E     0;
+        Tmin  360.0;
+        Tmax  552.2;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.047798995;
+    B     0;
+    Tc    849.51;
+    n     0.845062;
+    Tmin  360.0;
+    Tmax  552.2;
+}

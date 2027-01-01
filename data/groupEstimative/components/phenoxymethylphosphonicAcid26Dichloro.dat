@@ -1,0 +1,20 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: phenoxymethylphosphonic acid, 2,6-dichloro-  (C7H7Cl2O4P)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        phenoxymethylphosphonicAcid26Dichloro;
+formula     C7H7Cl2O4P;
+reviewStatus interim;
+InChIKey    COUPWLQPCDMCBK-UHFFFAOYSA-N;
+MW          257.003;      // g/mol [origin=calculated method=formula-sum]
+Tb          733.06;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      63830.9;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.7567275  2267.7435  -128.491);
+    Trange        (200.0  753.1);
+}

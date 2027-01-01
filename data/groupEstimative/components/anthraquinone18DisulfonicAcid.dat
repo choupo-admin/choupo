@@ -1,0 +1,11 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Anthraquinone-1,8-disulfonic acid  (C14H8O8S2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        anthraquinone18DisulfonicAcid;
+formula     C14H8O8S2;
+reviewStatus interim;
+InChIKey    IJNPIHLZSZCGOC-UHFFFAOYSA-N;
+MW          368.330;      // g/mol [origin=calculated method=formula-sum]

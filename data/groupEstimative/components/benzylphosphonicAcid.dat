@@ -1,0 +1,20 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Benzylphosphonic acid  (C7H9O3P)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        benzylphosphonicAcid;
+formula     C7H9O3P;
+reviewStatus interim;
+InChIKey    OGBVRMYSNSKIEF-UHFFFAOYSA-N;
+MW          172.120;      // g/mol [origin=calculated method=formula-sum]
+Tb          684.18;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      69289.9;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.2443495  2323.6455  -135.972);
+    Trange        (200.0  704.2);
+}

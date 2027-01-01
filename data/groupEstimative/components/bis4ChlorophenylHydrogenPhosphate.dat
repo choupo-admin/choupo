@@ -1,0 +1,20 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Bis(4-chlorophenyl) hydrogen phosphate  (C12H9Cl2O4P)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        bis4ChlorophenylHydrogenPhosphate;
+formula     C12H9Cl2O4P;
+reviewStatus interim;
+InChIKey    PLDCKYUUCIJIKY-UHFFFAOYSA-N;
+MW          319.074;      // g/mol [origin=calculated method=formula-sum]
+Tb          697.33;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      70587.4;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.2884225  2419.0232  -132.498);
+    Trange        (200.0  717.3);
+}

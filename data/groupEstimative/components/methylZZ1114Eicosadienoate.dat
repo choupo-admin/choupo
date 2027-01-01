@@ -1,0 +1,77 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: methyl Z,Z 11,14-eicosadienoate  (C21H38O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        methylZZ1114Eicosadienoate;
+formula     C21H38O2;
+reviewStatus interim;
+InChIKey    GWJCFAOQCNNFAM-NQLNTKRDSA-N;
+MW          322.533;      // g/mol [origin=calculated method=formula-sum]
+Tc          798.06;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          10.240;      // bar [origin=predictive method=joback]
+omega       0.8785;      // -   [origin=derived method=lee-kesler]
+Tb          645.40;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      67592.4;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.1787801  2054.5501  -153.061);
+    Trange        (240.0  665.4);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1148.8584 -0.99620327 0.00032431476);
+    Trange        (240.0  645.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  6.1647222  0.0010515  0);
+    Trange        (240.0  645.4);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -11.903225;
+        B     2057.1934;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  240.0;
+        Tmax  645.4;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.5051524;
+        D     -0.00121093;
+        E     0;
+        Tmin  240.0;
+        Tmax  645.4;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.05688232;
+    B     0;
+    Tc    992.92;
+    n     1.74326;
+    Tmin  240.0;
+    Tmax  645.4;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -549575.0;      // J/mol ideal gas [network, indicative only]
+    s_298     1013.646;      // J/(mol K) absolute [network, expected within the project tolerance]
+    vaporisation { dH_298 166099.7; }
+}

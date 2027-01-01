@@ -1,40 +1,42 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: dibenz[a,h]anthracene  (C22H14, CAS 53-70-3)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: dibenz[a,h]anthracene  (C22H14)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        dibenzAHAnthracene;
 formula     C22H14;
+reviewStatus interim;
 CAS         53-70-3;
 InChIKey    LHRCREOYAASXPZ-UHFFFAOYSA-N;
 MW          278.354;      // g/mol [origin=calculated method=formula-sum]
-Tc          1090.15;      // K   [origin=predictive method=joback]
-Pc          23.474;      // bar [origin=predictive method=joback]
-omega       0.8117;      // -   [origin=predictive method=lee-kesler]
-Tb          820.50;      // K   [origin=predictive method=joback]
-HvapTb      75388.0;      // J/mol [origin=predictive method=joback]
-
-vaporPressure
+Tm          542.65;      // K   [origin=measured doi=10.1016/j.jct.2011.05.030]
+surfaceTension   // network, screening only
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    A     0.061794336;
+    B     0;
+    Tc    1153.85;
+    n     1.53845;
+    Tmin  542.6;
+    Tmax  572.6;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-133.89 1.8216 -0.00154996 5.258e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-140.13401 1.8990893 -0.0015797166 5.3320955e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   346727.5;      // J/mol ideal gas [network, indicative only]
+    s_298     514.030;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 139457.2; }
 }
 groups
 {
     unifac ( { group ACH; count 14; } { group AC; count 8; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 14; } { group AC; count 8; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group dCH_ring; count 14; } { group dC_ring; count 8; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "naphtho[1,2-b]phenanthrene" "dibenzo[a,h]anthracene" "benzo[k]tetraphene" "dibenz(a,h)anthracene" "1,2:5,6-dibenzanthracene" "dibenzo(a,h)anthracene" "1,2:5,6-benzanthracene" "1,2:5,6-dibenzoanthracene" "dibenz(a,h)antracene" "db(a,h)a" "dibenz[a,h]anthracene solution" "1,2:5,6-dibenz(a)anthracene" );
-standardThermochemistry
-{
-    dHf_298   468990.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     452.44;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=644480.0
-}

@@ -1,0 +1,11 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: purine, 2-amino-6-hydroxy-7-methyl-8-trifluoromethyl-  (C7H6F3N5O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        purine2Amino6Hydroxy7Methyl8Trifluoromethyl;
+formula     C7H6F3N5O;
+reviewStatus interim;
+InChIKey    UNDUSVLWHVOTFM-UHFFFAOYSA-N;
+MW          233.153;      // g/mol [origin=calculated method=formula-sum]

@@ -1,0 +1,60 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-propyl-4-pyridinecarbothioamide  (C9H12N2S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        2Propyl4Pyridinecarbothioamide;
+formula     C9H12N2S;
+reviewStatus interim;
+InChIKey    VRDIULHPQTYCLN-UHFFFAOYSA-N;
+MW          180.269;      // g/mol [origin=calculated method=formula-sum]
+Tb          597.75;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      58812.6;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.3266418  2171.5772  -95.1801);
+    Trange        (420.0  617.8);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1500.82 -1.28853 0.00040442403);
+    Trange        (420.0  597.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.2580817  0.00150406  0);
+    Trange        (420.0  597.8);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.764048;
+        B     2867.0281;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  420.0;
+        Tmax  597.8;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.054627382;
+    B     0;
+    Tc    919.62;
+    n     0.962493;
+    Tmin  420.0;
+    Tmax  597.8;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-30.145661 0.96646488 -0.0006491759 1.6871778e-07);
+    Trange        (298.15  1000);
+}

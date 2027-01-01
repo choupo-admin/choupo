@@ -1,0 +1,35 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: tyrosine, glycyl-  (C11H14N2O4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        tyrosineGlycyl;
+formula     C11H14N2O4;
+reviewStatus interim;
+InChIKey    XBGGUPMXALFZOT-VIFPVBQESA-N;
+MW          238.243;      // g/mol [origin=calculated method=formula-sum]
+Tc          883.84;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          40.881;      // bar [origin=predictive method=joback]
+omega       1.6523;      // -   [origin=derived method=lee-kesler]
+Tb          695.78;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      47292.1;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.0205432  1781.2622  -104.944);
+    Trange        (200.0  715.8);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (2292.9882 -3.2377523 0.0015124269);
+    Trange        (200.0  695.8);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-1.8758032 1.0669489 -0.00065634077 1.4323942e-07);
+    Trange        (298.15  1000);
+}

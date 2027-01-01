@@ -1,0 +1,29 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1-(N,N-Dimethylcarbamoyl)-5-fluorouracil  (C7H8FN3O3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        1NNDimethylcarbamoyl5Fluorouracil;
+formula     C7H8FN3O3;
+reviewStatus interim;
+InChIKey    WMGRASJOZJGTSP-UHFFFAOYSA-N;
+MW          201.157;      // g/mol [origin=calculated method=formula-sum]
+Tc          898.99;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          49.524;      // bar [origin=predictive method=joback]
+omega       1.1186;      // -   [origin=derived method=lee-kesler]
+Tb          666.95;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      64513.0;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.0787452  2189.9301  -129.289);
+    Trange        (200.0  687.0);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1885.2393 -2.093283 0.00082681618);
+    Trange        (200.0  667.0);
+}

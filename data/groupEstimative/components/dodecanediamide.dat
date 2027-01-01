@@ -1,0 +1,51 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: dodecanediamide  (C12H24N2O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        dodecanediamide;
+formula     C12H24N2O2;
+reviewStatus interim;
+InChIKey    FTZSDHHWPWGCDI-UHFFFAOYSA-N;
+MW          228.336;      // g/mol [origin=calculated method=formula-sum]
+Tc          844.75;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          22.041;      // bar [origin=predictive method=joback]
+omega       1.2095;      // -   [origin=derived method=lee-kesler]
+Tb          665.90;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      76371.7;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.5611126  2306.6546  -159.54);
+    Trange        (470.0  685.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.8480303  0.00121668  0);
+    Trange        (470.0  665.9);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -15.398928;
+        B     4575.5322;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  470.0;
+        Tmax  665.9;
+    }
+}
+surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
+{
+    A     0.068696036;
+    B     0;
+    Tc    1024.46;
+    n     1.71178;
+    Tmin  470.0;
+    Tmax  665.9;
+}

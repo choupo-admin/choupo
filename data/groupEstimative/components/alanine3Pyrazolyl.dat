@@ -1,0 +1,29 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: alanine, 3-pyrazolyl-  (C6H9N3O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        alanine3Pyrazolyl;
+formula     C6H9N3O2;
+reviewStatus interim;
+InChIKey    VOWKMMDXKYIBPG-YFKPBYRVSA-N;
+MW          155.157;      // g/mol [origin=calculated method=formula-sum]
+Tc          917.51;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          55.361;      // bar [origin=predictive method=joback]
+omega       1.0593;      // -   [origin=derived method=lee-kesler]
+Tb          671.41;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      75908.7;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.5702627  2368.8107  -152.452);
+    Trange        (200.0  691.4);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (4.4181454 0.70893121 -0.0004056881 7.146271e-08);
+    Trange        (298.15  1000);
+}

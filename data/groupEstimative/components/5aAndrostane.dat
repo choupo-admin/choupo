@@ -1,0 +1,77 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 5a-androstane  (C19H32)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        5aAndrostane;
+formula     C19H32;
+reviewStatus interim;
+InChIKey    QZLYKIGBANMMBK-UGCZWRCOSA-N;
+MW          260.465;      // g/mol [origin=calculated method=formula-sum]
+Tc          859.37;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          17.758;      // bar [origin=predictive method=joback]
+omega       0.4854;      // -   [origin=derived method=lee-kesler]
+Tb          631.10;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      55823.0;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (3.7945242  1960.8353  -113.569);
+    Trange        (200.0  651.1);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1154.9813 -0.74773657 0.00019486955);
+    Trange        (200.0  631.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.7345666  0.00120858  0);
+    Trange        (200.0  631.1);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -15.142642;
+        B     3479.6758;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  631.1;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -2.0224238;
+        D     -0.00028256;
+        E     0;
+        Tmin  200.0;
+        Tmax  631.1;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.050462586;
+    B     0;
+    Tc    970.93;
+    n     1.33546;
+    Tmin  200.0;
+    Tmax  631.1;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -265845.5;      // J/mol ideal gas [network, indicative only]
+    s_298     590.457;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 85592.0; }
+}

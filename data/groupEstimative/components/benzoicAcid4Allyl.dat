@@ -1,0 +1,83 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: benzoic acid, 4-allyl-  (C10H10O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        benzoicAcid4Allyl;
+formula     C10H10O2;
+reviewStatus interim;
+InChIKey    YBCFIVNTXHMQGZ-UHFFFAOYSA-N;
+MW          162.188;      // g/mol [origin=calculated method=formula-sum]
+Tc          779.76;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          33.374;      // bar [origin=predictive method=joback]
+omega       0.7527;      // -   [origin=derived method=lee-kesler]
+Tb          567.25;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      66109.7;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.8626054  2198.1243  -114.673);
+    Trange        (200.0  587.3);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1454.9375 -1.2725014 0.00042976506);
+    Trange        (200.0  567.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.0805471  0.00178284  0);
+    Trange        (200.0  567.3);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.580692;
+        B     2412.113;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  567.3;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.6733916;
+        D     -0.00074827;
+        E     0;
+        Tmin  200.0;
+        Tmax  567.3;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.061152377;
+    B     0;
+    Tc    872.69;
+    n     1.09275;
+    Tmin  200.0;
+    Tmax  567.3;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-38.2184 0.96351075 -0.0007119136 2.1367333e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -247086.0;      // J/mol ideal gas [network, indicative only]
+    s_298     458.175;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 87104.0; }
+}

@@ -1,0 +1,61 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: quinoline, 4-(2-diethylamino)ethylamino-  (C15H21N3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        quinoline42DiethylaminoEthylamino;
+formula     C15H21N3;
+reviewStatus interim;
+InChIKey    DPCDGNQEAIAECL-UHFFFAOYSA-N;
+MW          243.354;      // g/mol [origin=calculated method=formula-sum]
+Tc          953.15;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          20.236;      // bar [origin=predictive method=joback]
+omega       0.8359;      // -   [origin=derived method=lee-kesler]
+Tb          727.59;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      64914.0;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.8323543  2286.2038  -130.142);
+    Trange        (200.0  747.6);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1381.4047 -1.2237675 0.00040029415);
+    Trange        (200.0  727.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.7852589  0.00108625  0);
+    Trange        (200.0  727.6);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -16.7197;
+        B     4104.9258;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  727.6;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.7980652;
+        D     -0.00026424;
+        E     0;
+        Tmin  200.0;
+        Tmax  727.6;
+    }
+}

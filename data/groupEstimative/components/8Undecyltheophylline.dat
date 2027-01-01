@@ -1,0 +1,39 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 8-undecyltheophylline  (C18H30N4O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        8Undecyltheophylline;
+formula     C18H30N4O2;
+reviewStatus interim;
+InChIKey    GWHSJGVPKWCBKU-UHFFFAOYSA-N;
+MW          334.464;      // g/mol [origin=calculated method=formula-sum]
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  6.3164326  0.00071117  0);
+    Trange        (440.0  550.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -18.750669;
+        B     5187.7075;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  440.0;
+        Tmax  550.0;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.076025809;
+    B     0;
+    Tc    1153.85;
+    n     2.75934;
+    Tmin  440.0;
+    Tmax  550.0;
+}

@@ -1,0 +1,70 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: (dl)-m-fluoromandelic acid  (C8H7FO3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        dlMFluoromandelicAcid;
+formula     C8H7FO3;
+reviewStatus interim;
+InChIKey    HNUJOYMRHWMPOM-UHFFFAOYSA-N;
+MW          170.139;      // g/mol [origin=calculated method=formula-sum]
+Tc          763.90;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          42.943;      // bar [origin=predictive method=joback]
+omega       1.2540;      // -   [origin=derived method=lee-kesler]
+Tb          579.81;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      66318.3;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.7460625  2180.7465  -119.769);
+    Trange        (390.0  599.8);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1751.5427 -1.5230929 0.00048806044);
+    Trange        (390.0  579.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.1153249  0.00168658  0);
+    Trange        (390.0  579.8);
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.7246418;
+        D     -0.00038931;
+        E     0;
+        Tmin  390.0;
+        Tmax  579.8;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.058004323;
+    B     0;
+    Tc    892.01;
+    n     0.804177;
+    Tmin  390.0;
+    Tmax  579.8;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-11.260299 0.75034672 -0.0005606287 1.6596363e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -675610.5;      // J/mol ideal gas [network, indicative only]
+    s_298     472.142;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 98229.0; }
+}

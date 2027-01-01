@@ -1,0 +1,61 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,4-dichlorophenoxyacetic acid, 4-hydroxybutyl ester  (C12H14Cl2O4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        24DichlorophenoxyaceticAcid4HydroxybutylEster;
+formula     C12H14Cl2O4;
+reviewStatus interim;
+InChIKey    CTJHMNLYFUNLIM-UHFFFAOYSA-N;
+MW          293.140;      // g/mol [origin=calculated method=formula-sum]
+Tc          863.42;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          23.496;      // bar [origin=predictive method=joback]
+omega       1.2986;      // -   [origin=derived method=lee-kesler]
+Tb          683.00;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      72765.1;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.431348  2403.9228  -139.82);
+    Trange        (200.0  703.0);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1649.8257 -1.4281559 0.00046409346);
+    Trange        (200.0  683.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.8954288  0.00124381  0);
+    Trange        (200.0  683.0);
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.7768972;
+        D     -0.00019654;
+        E     0;
+        Tmin  200.0;
+        Tmax  683.0;
+    }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (10.795204 1.1798219 -0.00077949743 1.9959963e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -677635.5;      // J/mol ideal gas [network, indicative only]
+    s_298     709.847;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 118000.0; }
+}

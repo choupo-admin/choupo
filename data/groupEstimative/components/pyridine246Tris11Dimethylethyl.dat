@@ -1,0 +1,58 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyridine, 2,4,6-tris(1,1-dimethylethyl)-  (C17H29N)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        pyridine246Tris11Dimethylethyl;
+formula     C17H29N;
+reviewStatus interim;
+InChIKey    IDOFMGSESVXXQI-UHFFFAOYSA-N;
+MW          247.426;      // g/mol [origin=calculated method=formula-sum]
+Tc          686.19;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          16.116;      // bar [origin=predictive method=joback]
+omega       0.5218;      // -   [origin=derived method=lee-kesler]
+Tb          511.31;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      49908.7;      // J/mol [origin=derived method=Clapeyron]
+Tm          341.00;      // K   [origin=measured doi=10.1021/je800155q]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.4698343  1998.5439  -63.6192);
+    Trange        (341.0  531.3);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1071.9387 -0.76842941 0.00021702031);
+    Trange        (341.0  511.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.7848187  0.00140793  0);
+    Trange        (341.0  511.3);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.274261;
+        B     2454.248;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  341.0;
+        Tmax  511.3;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.037837701;
+    B     0;
+    Tc    786.63;
+    n     0.877101;
+    Tmin  341.0;
+    Tmax  511.3;
+}

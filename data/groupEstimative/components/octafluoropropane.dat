@@ -1,0 +1,82 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: octafluoropropane  (C3F8)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        octafluoropropane;
+formula     C3F8;
+reviewStatus interim;
+InChIKey    QYSGYZVSCZSLHT-UHFFFAOYSA-N;
+MW          188.017;      // g/mol [origin=calculated method=formula-sum]
+Tc          350.29;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          30.558;      // bar [origin=predictive method=joback]
+omega       0.3245;      // -   [origin=derived method=lee-kesler]
+Tb          237.22;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      21066.9;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network anchored to measurements
+    // sources: doi:10.1016/j.fluid.2017.07.002 doi:10.1021/je4000857 doi:10.1021/je401123k
+    coefficients  (4.1036229  858.79974  -27.6541);
+    Trange        (200.0  257.2);
+}
+liquidDensity
+{
+    model         polynomial;   // measured-fit
+    // sources: doi:10.1021/je300148f
+    coefficients  (3505.1905 -10.443508 0.010294632);
+    Trange        (200.0  237.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.7022589  0.00231131  0);
+    Trange        (200.0  237.2);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.195479;
+        B     842.03284;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  237.2;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.5146956;
+        D     -0.00466262;
+        E     0;
+        Tmin  200.0;
+        Tmax  237.2;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.74965071;
+    B     0;
+    Tc    364.96;
+    n     3.36593;
+    Tmin  200.0;
+    Tmax  237.2;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-17.433792 0.76903716 -0.00086084332 3.4484671e-07);
+    Trange        (298.15  1000);
+}
+groups
+{
+    unifacDortmund ( { group CF3; count 2; } { group CF2; count 1; } );   // modified UNIFAC (Dortmund) groups
+}

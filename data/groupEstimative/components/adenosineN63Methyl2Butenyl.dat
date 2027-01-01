@@ -1,0 +1,11 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: adenosine, N(6)-(3-methyl-2-butenyl)-  (C15H21N5O4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        adenosineN63Methyl2Butenyl;
+formula     C15H21N5O4;
+reviewStatus interim;
+InChIKey    USVMJSALORZVDV-SDBHATRESA-N;
+MW          335.364;      // g/mol [origin=calculated method=formula-sum]

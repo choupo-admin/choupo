@@ -14,7 +14,7 @@ MW          198.306;      // g/mol [origin=calculated method=formula-sum]
 Tc          797.26;      // K   [origin=predictive method=joback]
 Pc          19.948;      // bar [origin=predictive method=joback]
 omega       0.9385;      // -   [origin=predictive method=lee-kesler]
-Tb          616.35;      // K   [origin=predictive method=joback]
+Tb          616.35;      // K   [origin=predictive method=joback]  indicative only: Joback runs 40-60 K high here
 HvapTb      58800.0;      // J/mol [origin=predictive method=joback]
 
 vaporPressure
@@ -30,11 +30,13 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH2; count 9; } { group CH2=CH; count 1; } { group COOH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 9; } { group CH2=CH; count 1; } { group COOH; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2; count 9; } { group dCH2; count 1; } { group dCH; count 1; } { group COOH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "dodec-11-enoic acid" "11-lauroleic acid" "ambap65423-25-8" "c12:1n-1" "11-dodecenoic acid;11c-dodecenoic acid;delta 11 cis dodecenoic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -515850.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     671.96;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-205910.0
 }

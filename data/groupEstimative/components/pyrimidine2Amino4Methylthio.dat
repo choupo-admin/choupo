@@ -1,0 +1,51 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyrimidine, 2-amino-4-methylthio-  (C5H7N3S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        pyrimidine2Amino4Methylthio;
+formula     C5H7N3S;
+reviewStatus interim;
+InChIKey    DTGVQKUDTNRETI-UHFFFAOYSA-N;
+MW          141.192;      // g/mol [origin=calculated method=formula-sum]
+Tb          675.46;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      71628.6;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.421083  2377.3829  -137.028);
+    Trange        (200.0  695.5);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1836.1228 -2.2167494 0.00092963084);
+    Trange        (200.0  675.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.126731  0.00157512  0);
+    Trange        (200.0  675.5);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -16.089808;
+        B     4090.9062;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  675.5;
+    }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-2.6834057 0.49808869 -0.00030651962 6.2853455e-08);
+    Trange        (298.15  1000);
+}

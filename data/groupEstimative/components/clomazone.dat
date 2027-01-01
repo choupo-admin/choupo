@@ -1,0 +1,76 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Clomazone  (C12H14ClNO2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        clomazone;
+formula     C12H14ClNO2;
+reviewStatus interim;
+InChIKey    KIEDNEWSYUYDSN-UHFFFAOYSA-N;
+MW          239.699;      // g/mol [origin=calculated method=formula-sum]
+Tc          852.77;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          28.689;      // bar [origin=predictive method=joback]
+omega       0.7012;      // -   [origin=derived method=lee-kesler]
+Tb          622.74;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      65372.4;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.540828  2335.8556  -107.681);
+    Trange        (200.0  642.7);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1485.7546 -1.1471955 0.00034569822);
+    Trange        (200.0  622.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.4977385  0.00132231  0);
+    Trange        (200.0  622.7);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.619148;
+        B     2823.252;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  622.7;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.8870346;
+        D     -0.00034042;
+        E     0;
+        Tmin  200.0;
+        Tmax  622.7;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.067592509;
+    B     0;
+    Tc    958.06;
+    n     1.50042;
+    Tmin  200.0;
+    Tmax  622.7;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-23.926566 1.0240841 -0.0007075655 1.9377762e-07);
+    Trange        (298.15  1000);
+}

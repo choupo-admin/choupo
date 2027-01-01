@@ -1,0 +1,63 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyridine, 5-iodo-2-methoxy-  (C6H6INO)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        pyridine5Iodo2Methoxy;
+formula     C6H6INO;
+reviewStatus interim;
+InChIKey    NTXRNCUPGYOZCN-UHFFFAOYSA-N;
+MW          235.024;      // g/mol [origin=calculated method=formula-sum]
+Tc          794.23;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          43.511;      // bar [origin=predictive method=joback]
+omega       0.4106;      // -   [origin=derived method=lee-kesler]
+Tb          532.17;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      51907.5;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.4630428  2075.2331  -66.5902);
+    Trange        (200.0  552.2);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (2295.8423 -1.9968667 0.00067785968);
+    Trange        (200.0  532.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.03982  0.00125632  0);
+    Trange        (200.0  532.2);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -11.8919;
+        B     1905.3965;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  532.2;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.078671238;
+    B     0;
+    Tc    818.72;
+    n     1.22191;
+    Tmin  200.0;
+    Tmax  532.2;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-10.741005 0.63852121 -0.00048406037 1.4559128e-07);
+    Trange        (298.15  1000);
+}

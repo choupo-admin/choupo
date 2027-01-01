@@ -1,0 +1,64 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: o-Benzylbenzamide  (C14H13NO)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        oBenzylbenzamide;
+formula     C14H13NO;
+reviewStatus interim;
+InChIKey    OPUPBQQWLWFCPU-UHFFFAOYSA-N;
+MW          211.264;      // g/mol [origin=calculated method=formula-sum]
+Tc          882.73;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          31.036;      // bar [origin=predictive method=joback]
+omega       0.7963;      // -   [origin=derived method=lee-kesler]
+Tb          649.52;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      67301.6;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.3739408  2289.8987  -125.301);
+    Trange        (440.0  669.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.4712761  0.00135261  0);
+    Trange        (440.0  649.5);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -14.287266;
+        B     3409.5967;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  440.0;
+        Tmax  649.5;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.8948464;
+        D     7.192e-05;
+        E     0;
+        Tmin  440.0;
+        Tmax  649.5;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.057502352;
+    B     0;
+    Tc    999.26;
+    n     1.05202;
+    Tmin  440.0;
+    Tmax  649.5;
+}

@@ -11,16 +11,8 @@ formula     C6H10O6;
 CAS         54910-68-8;
 InChIKey    PHOQVHQSTUBQQK-UHFFFAOYSA-N;
 MW          178.14;      // g/mol [origin=calculated method=formula-sum]
-Tc          937.13;      // K   [origin=predictive method=joback]
-Pc          53.670;      // bar [origin=predictive method=joback]
-omega       2.3760;      // -   [origin=predictive method=lee-kesler]
-Tb          760.82;      // K   [origin=predictive method=joback]
-HvapTb      102231.0;      // J/mol [origin=predictive method=joback]
+// Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
 
-vaporPressure
-{
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
-}
 idealGasHeatCapacity
 {
     model         polynomial;   // J/(mol K), T in K [est: joback_gc]
@@ -30,11 +22,13 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH2; count 1; } { group CH; count 4; } { group OH; count 4; } { group COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 1; } { group OH_p; count 1; } { group COO; count 1; } { group c-CH; count 4; } { group OH_s; count 3; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2; count 1; } { group CH_ring; count 4; } { group OH; count 4; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "6-(hydroxymethyl)-3,4,5-tris(oxidanyl)oxan-2-one" "d-gluconic acid, .delta.-lactone" "gluconic acid, .delta.-lactone, d-" "3,4,5-trihydroxy-6-(hydroxymethyl)tetrahydro-2h-pyran-2-on" "d-glucono-delta-lactone" ".delta.-gluconolactone" "d-talonic acid lactone" "an aldono-1,5-lactone" "galactonic acid, 8ci," "agn-pc-00yhty" "gluconic acid-1,5-lactone" "d -gluconic acid-d -lactone" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1087750.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     447.11;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-832490.0
 }

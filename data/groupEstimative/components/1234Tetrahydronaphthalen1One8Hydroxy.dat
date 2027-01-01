@@ -1,0 +1,64 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,2,3,4-Tetrahydronaphthalen-1-one, 8-hydroxy-  (C10H10O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        1234Tetrahydronaphthalen1One8Hydroxy;
+formula     C10H10O2;
+reviewStatus interim;
+InChIKey    ZZBDJLNCCKCFIE-UHFFFAOYSA-N;
+MW          162.188;      // g/mol [origin=calculated method=formula-sum]
+Tc          831.81;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          45.043;      // bar [origin=predictive method=joback]
+omega       0.7011;      // -   [origin=derived method=lee-kesler]
+Tb          587.41;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      61703.7;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.5728203  2233.0742  -98.4626);
+    Trange        (200.0  607.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.1412335  0.00160362  0);
+    Trange        (200.0  587.4);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.454063;
+        B     2927.146;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  587.4;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.7930846;
+        D     -0.00027377;
+        E     0;
+        Tmin  200.0;
+        Tmax  587.4;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.062025786;
+    B     0;
+    Tc    903.71;
+    n     0.922148;
+    Tmin  200.0;
+    Tmax  587.4;
+}

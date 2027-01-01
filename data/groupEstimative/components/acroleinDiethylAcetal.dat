@@ -1,40 +1,90 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: acrolein diethyl acetal  (C7H14O2, CAS 3054-95-3)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 3,3-Diethoxy-1-propene  (C7H14O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        acroleinDiethylAcetal;
 formula     C7H14O2;
+reviewStatus interim;
 CAS         3054-95-3;
 InChIKey    MCIPQLOKVXSHTD-UHFFFAOYSA-N;
 MW          130.187;      // g/mol [origin=calculated method=formula-sum]
-Tc          572.93;      // K   [origin=predictive method=joback]
+Tc          570.82;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          28.475;      // bar [origin=predictive method=joback]
-omega       0.4461;      // -   [origin=predictive method=lee-kesler]
-Tb          400.84;      // K   [origin=predictive method=joback]
-HvapTb      34938.0;      // J/mol [origin=predictive method=joback]
+omega       0.4461;      // -   [origin=derived method=lee-kesler]
+Tb          399.37;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      37340.6;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.1397045  1397.4885  -61.3168);
+    Trange        (200.0  419.4);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1247.2358 -1.5166903 0.00070100795);
+    Trange        (200.0  399.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.215111  0.00116813  0);
+    Trange        (200.0  399.4);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.215366;
+        B     1118.0933;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  399.4;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.4060938;
+        D     -0.00225726;
+        E     0;
+        Tmin  200.0;
+        Tmax  399.4;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.075271752;
+    B     0;
+    Tc    614.41;
+    n     1.76107;
+    Tmin  200.0;
+    Tmax  399.4;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (42.852 0.52834 -0.0001611 -2.06e-08);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-11.635173 0.78521882 -0.0004709432 1.0937902e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -332100.0;      // J/mol ideal-gas [origin=predictive method=joback]
+    s_298     437.09;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-116540.0
 }
 groups
 {
     unifac ( { group CH3; count 2; } { group CH; count 1; } { group CH2=CH; count 1; } { group CH2O; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH; count 1; } { group CH2=CH; count 1; } { group CH2O; count 2; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group CH2; count 2; } { group CH; count 1; } { group dCH2; count 1; } { group dCH; count 1; } { group O; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "3,3-diethoxyprop-1-ene" "acrolein diethylacetal" "acrolein acetal" "3,3-diethoxy-1-propene" "1-propene, 3,3-diethoxy-" "acrolein, diethyl acetal" "1,1-diethoxy-2-propene" "3,3-diethoxypropene" "propenal diethyl acetal" "acrylaldehyde diethyl acetal" "acrolein, diethylacetal" "2-propenal diethyl acetal" );
-standardThermochemistry
-{
-    dHf_298   -332100.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     437.09;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-116540.0
-}

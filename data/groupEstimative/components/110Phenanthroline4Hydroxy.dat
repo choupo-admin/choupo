@@ -1,0 +1,45 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,10-Phenanthroline, 4-hydroxy-  (C12H8N2O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        110Phenanthroline4Hydroxy;
+formula     C12H8N2O;
+reviewStatus interim;
+InChIKey    IZYBEGHUZQSYII-UHFFFAOYSA-N;
+MW          196.209;      // g/mol [origin=calculated method=formula-sum]
+Tc          960.90;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          50.086;      // bar [origin=predictive method=joback]
+omega       0.8724;      // -   [origin=derived method=lee-kesler]
+Tb          690.97;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      64382.1;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.0095269  2275.892  -122.54);
+    Trange        (200.0  711.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.966291;
+        B     3266.7798;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  691.0;
+    }
+}
+surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
+{
+    A     0.078694236;
+    B     0;
+    Tc    1063.03;
+    n     1.59076;
+    Tmin  200.0;
+    Tmax  691.0;
+}

@@ -23,8 +23,7 @@ vaporPressure
 }
 groups
 {
-    unifac ( { group CH3; count 2; } { group ACH; count 4; } { group AC; count 1; } { group ACCH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
-    // UNRESOLVED unifac subgroup(s) not yet in data/standards/unifac/groups.dat: ?109:1
+    unifac ( { group CH3; count 2; } { group ACH; count 4; } { group AC; count 1; } { group ACCH; count 1; } { group NCO; count 1; } );   // NCO is a group of the UNIFAC2 table only
     joback ( { group CH3; count 2; } { group CH; count 1; } { group dCd; count 1; } { group dCH_ring; count 4; } { group dC_ring; count 2; } { group dO_oth; count 1; } { group Nd; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1-isocyanato-4-propan-2-yl-benzene" "4-isopropylphenylisocyanate" "1-isocyanato-4-isopropylbenzene" "4-(methylethyl)benzenisocyanate" "p-isopropylphenyl isocyanate" "4-isopropyl phenylisocyanate" "1-isocyanato-4-isopropyl-benzene" "1-isocyanato-4-propan-2-ylbenzene" "1-isocyanato-4-(propan-2-yl)benzene" "q132" "isocyanicacid, p-isopropylphenyl ester (8ci);1-isocyanato-4-isopropylbenzene;4-(1-methylethyl)phenylisocyanate;p-cumenylisocyanate;p-isopropylphenyl isocyanate;" );

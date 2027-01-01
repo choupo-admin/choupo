@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-chloro-4,6-dinitrobenzenamine  (C6H4ClN3O4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        2Chloro46Dinitrobenzenamine;
+formula     C6H4ClN3O4;
+reviewStatus interim;
+InChIKey    LHRIICYSGQGXSX-UHFFFAOYSA-N;
+MW          217.565;      // g/mol [origin=calculated method=formula-sum]
+Tc          971.50;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          46.657;      // bar [origin=predictive method=joback]
+omega       1.0012;      // -   [origin=derived method=lee-kesler]
+Tb          713.67;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      51107.0;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: boiling point within 25 K for half of the compounds
+    coefficients  (3.5015721  2331.711  -46.6801);
+    Trange        (440.0  733.7);
+}

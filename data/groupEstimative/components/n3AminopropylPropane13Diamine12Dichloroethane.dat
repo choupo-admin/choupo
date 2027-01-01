@@ -14,7 +14,7 @@ MW          230.177;      // g/mol [origin=calculated method=formula-sum]
 Tc          857.44;      // K   [origin=predictive method=joback]
 Pc          24.483;      // bar [origin=predictive method=joback]
 omega       0.9515;      // -   [origin=predictive method=lee-kesler]
-Tb          654.13;      // K   [origin=predictive method=joback]
+Tb          654.13;      // K   [origin=predictive method=joback]  indicative only: Joback runs 40-60 K high here
 HvapTb      70184.0;      // J/mol [origin=predictive method=joback]
 
 vaporPressure
@@ -30,11 +30,13 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH2; count 3; } { group CH2NH2; count 2; } { group CH2NH; count 1; } { group CH2Cl; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 3; } { group CH2NH2; count 2; } { group CH2NH; count 1; } { group CH2Cl; count 2; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2; count 8; } { group Cl; count 2; } { group NH2; count 2; } { group NH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "n'-(3-azanylpropyl)propane-1,3-diamine;1,2-bis(chloranyl)ethane" "1,3-propanediamine, n-(3-aminopropyl)-, polymer with 1,2-dichloroethane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -230500.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     785.99;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=110150.0
 }

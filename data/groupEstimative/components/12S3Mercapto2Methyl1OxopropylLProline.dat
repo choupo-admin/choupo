@@ -1,0 +1,63 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1-[(2S)-3-mercapto-2-methyl-1-oxopropyl]-L-proline  (C9H15NO3S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        12S3Mercapto2Methyl1OxopropylLProline;
+formula     C9H15NO3S;
+reviewStatus interim;
+InChIKey    FAKRSMQSSFJEIM-RQJHMYQMSA-N;
+MW          217.283;      // g/mol [origin=calculated method=formula-sum]
+Tc          887.87;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          34.399;      // bar [origin=predictive method=joback]
+omega       1.0356;      // -   [origin=derived method=lee-kesler]
+Tb          668.02;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      69569.5;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.3421361  2309.2884  -135.491);
+    Trange        (380.0  688.0);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1566.7304 -1.3206591 0.00040566622);
+    Trange        (380.0  668.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.5219612  0.00129546  0);
+    Trange        (380.0  668.0);
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.5223584;
+        D     -0.00088153;
+        E     0;
+        Tmin  380.0;
+        Tmax  668.0;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.058326716;
+    B     0;
+    Tc    1027.73;
+    n     1.32152;
+    Tmin  380.0;
+    Tmax  668.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (9.0566751 0.86046156 -0.00048975552 9.3978108e-08);
+    Trange        (298.15  1000);
+}

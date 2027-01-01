@@ -1,0 +1,76 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Benzoyl cyanide  (C8H5NO)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        benzoylCyanide;
+formula     C8H5NO;
+reviewStatus interim;
+InChIKey    GJQBHOAJJGIPRH-UHFFFAOYSA-N;
+MW          131.134;      // g/mol [origin=calculated method=formula-sum]
+Tc          721.86;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          38.245;      // bar [origin=predictive method=joback]
+omega       0.5888;      // -   [origin=derived method=lee-kesler]
+Tb          506.37;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      49813.3;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.4542106  1950.1387  -67.9878);
+    Trange        (310.0  526.4);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1473.9692 -1.2711501 0.000419913);
+    Trange        (310.0  506.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.8726502  0.00152206  0);
+    Trange        (310.0  506.4);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.152723;
+        B     1518.6194;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  310.0;
+        Tmax  506.4;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.6948138;
+        D     -0.00068931;
+        E     0;
+        Tmin  310.0;
+        Tmax  506.4;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.063249413;
+    B     0;
+    Tc    779.03;
+    n     0.926161;
+    Tmin  310.0;
+    Tmax  506.4;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-38.989237 0.72931631 -0.00059106175 1.9035469e-07);
+    Trange        (298.15  1000);
+}

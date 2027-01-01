@@ -1,0 +1,70 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1-(1-methoxybutoxy)butan-1-ol  (C9H20O3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        11MethoxybutoxyButan1Ol;
+formula     C9H20O3;
+reviewStatus interim;
+InChIKey    ZMKXDOSMUBZHCH-UHFFFAOYSA-N;
+MW          176.256;      // g/mol [origin=calculated method=formula-sum]
+Tc          625.18;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          24.801;      // bar [origin=predictive method=joback]
+omega       1.0040;      // -   [origin=derived method=lee-kesler]
+Tb          479.25;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      52143.5;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.7072983  1864.0801  -82.772);
+    Trange        (240.0  499.3);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1216.9509 -1.1220866 0.00040092207);
+    Trange        (240.0  479.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.4532772  0.0016768  0);
+    Trange        (240.0  479.3);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.638524;
+        B     2383.145;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  240.0;
+        Tmax  479.3;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.5313628;
+        D     -0.00133341;
+        E     0;
+        Tmin  240.0;
+        Tmax  479.3;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.053825194;
+    B     0;
+    Tc    737.31;
+    n     1.33331;
+    Tmin  240.0;
+    Tmax  479.3;
+}

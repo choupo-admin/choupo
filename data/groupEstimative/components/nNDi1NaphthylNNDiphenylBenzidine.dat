@@ -1,0 +1,12 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: N,N'-di(1-naphthyl)-N,N'-diphenyl benzidine  (C44H32N2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        nNDi1NaphthylNNDiphenylBenzidine;
+formula     C44H32N2;
+reviewStatus interim;
+InChIKey    IBHBKWKFFTZAHE-UHFFFAOYSA-N;
+MW          588.754;      // g/mol [origin=calculated method=formula-sum]
+Tm          551.75;      // K   [origin=measured doi=10.1021/acs.jced.8b00536]

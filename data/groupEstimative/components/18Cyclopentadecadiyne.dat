@@ -14,7 +14,7 @@ MW          202.341;      // g/mol [origin=calculated method=formula-sum]
 Tc          886.58;      // K   [origin=predictive method=joback]
 Pc          25.637;      // bar [origin=predictive method=joback]
 omega       0.2978;      // -   [origin=predictive method=lee-kesler]
-Tb          606.37;      // K   [origin=predictive method=joback]
+Tb          606.37;      // K   [origin=predictive method=joback]  indicative only: Joback runs 40-60 K high here
 HvapTb      54886.0;      // J/mol [origin=predictive method=joback]
 
 vaporPressure
@@ -30,11 +30,13 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH2; count 11; } { group C_C; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CtripleC; count 2; } { group c-CH2; count 11; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group tC; count 4; } { group CH2_ring; count 11; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "cyclopentadeca-1,8-diyne" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   235530.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     795.26;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=452680.0
 }

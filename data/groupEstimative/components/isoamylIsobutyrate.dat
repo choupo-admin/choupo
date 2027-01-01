@@ -1,40 +1,92 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: isoamyl isobutyrate  (C9H18O2, CAS 2050-01-3)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 3-methylbutyl 2-methylpropanoate  (C9H18O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        isoamylIsobutyrate;
 formula     C9H18O2;
+reviewStatus interim;
 CAS         2050-01-3;
 InChIKey    VFTGLSWXJMRZNB-UHFFFAOYSA-N;
 MW          158.241;      // g/mol [origin=calculated method=formula-sum]
-Tc          640.80;      // K   [origin=predictive method=joback]
+Tc          615.66;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          23.542;      // bar [origin=predictive method=joback]
-omega       0.5319;      // -   [origin=predictive method=lee-kesler]
-Tb          462.86;      // K   [origin=predictive method=joback]
-HvapTb      42259.0;      // J/mol [origin=predictive method=joback]
+omega       0.5319;      // -   [origin=derived method=lee-kesler]
+Tb          444.70;      // K   [origin=measured doi=10.1016/j.jct.2015.02.015]
+HvapTb      42469.7;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network anchored to measurements
+    // sources: doi:10.1016/j.jct.2015.02.015
+    coefficients  (4.1758586  1550.2663  -72.9462);
+    Trange        (210.0  464.7);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1169.6252 -1.1764316 0.00045909779);
+    Trange        (210.0  444.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.2908809  0.0014637  0);
+    Trange        (210.0  444.7);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.374718;
+        B     1344.6261;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  210.0;
+        Tmax  444.7;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.5530868;
+        D     -0.00180756;
+        E     0;
+        Tmin  210.0;
+        Tmax  444.7;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.059292351;
+    B     0;
+    Tc    684.15;
+    n     1.51916;
+    Tmin  210.0;
+    Tmax  444.7;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (16.752 0.81588 -0.0003776 3.78e-08);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-19.836879 0.98568956 -0.00059265965 1.3862595e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -546186.5;      // J/mol ideal gas [network, expected within the project tolerance]
+    s_298     541.651;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 52020.5; }
 }
 groups
 {
     unifac ( { group CH3; count 4; } { group CH2; count 2; } { group CH; count 2; } { group COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 4; } { group CH2; count 2; } { group CH; count 2; } { group COO; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 4; } { group CH2; count 2; } { group CH; count 2; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "3-methylbutyl 2-methylpropanoate" "isopentyl isobutyrate" "isobutyric acid isoamyl ester" "isobutyric acid, isopentyl ester" "propanoic acid, 2-methyl-, 3-methylbutyl ester" "iso-amyl iso-butyrate" "3-methylbutyl isobutyrate" "isoamyl 2-methylpropanoate" "isopentyl 2-methylpropanoate" "3-methyl-1-butyl isobutyrate" "isopentyl alcohol, isobutyrate" "3-methylbutyl 2-methylpropionate" );
-standardThermochemistry
-{
-    dHf_298   -556930.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     538.81;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-290350.0
-}

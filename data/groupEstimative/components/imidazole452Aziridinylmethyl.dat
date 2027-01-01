@@ -1,0 +1,64 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: imidazole, 4(5)-(2-aziridinylmethyl)-  (C6H9N3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        imidazole452Aziridinylmethyl;
+formula     C6H9N3;
+reviewStatus interim;
+InChIKey    VLBIFZRXPKFCDT-UHFFFAOYSA-N;
+MW          123.159;      // g/mol [origin=calculated method=formula-sum]
+Tc          951.68;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          55.443;      // bar [origin=predictive method=joback]
+omega       0.5374;      // -   [origin=derived method=lee-kesler]
+Tb          642.65;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      58098.1;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (3.9751334  2144.3422  -102.437);
+    Trange        (200.0  662.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.1563369  0.00132585  0);
+    Trange        (200.0  642.7);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -16.596306;
+        B     4219.4141;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  642.7;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.4729634;
+        D     -0.00047698;
+        E     0;
+        Tmin  200.0;
+        Tmax  642.7;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.071420766;
+    B     0;
+    Tc    988.70;
+    n     1.20558;
+    Tmin  200.0;
+    Tmax  642.7;
+}

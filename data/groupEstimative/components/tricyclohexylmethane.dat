@@ -1,25 +1,73 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: tricyclohexylmethane  (C19H34, CAS 1610-24-8)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: Tricyclohexylmethane  (C19H34)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        tricyclohexylmethane;
 formula     C19H34;
+reviewStatus interim;
 CAS         1610-24-8;
 InChIKey    SQDGPLNZHYWEOB-UHFFFAOYSA-N;
 MW          262.481;      // g/mol [origin=calculated method=formula-sum]
-Tc          937.52;      // K   [origin=predictive method=joback]
+Tc          854.72;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          17.089;      // bar [origin=predictive method=joback]
-omega       0.5001;      // -   [origin=predictive method=lee-kesler]
-Tb          692.53;      // K   [origin=predictive method=joback]
-HvapTb      58787.0;      // J/mol [origin=predictive method=joback]
+omega       0.5001;      // -   [origin=derived method=lee-kesler]
+Tb          631.37;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      58007.4;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (3.9456443  2042.2581  -113.021);
+    Trange        (200.0  651.4);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1125.1092 -0.72466148 0.00018804722);
+    Trange        (200.0  631.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.7662752  0.00133116  0);
+    Trange        (200.0  631.4);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -15.286083;
+        B     3558.8516;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  631.4;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.8863904;
+        D     -0.00052573;
+        E     0;
+        Tmin  200.0;
+        Tmax  631.4;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.053518915;
+    B     0;
+    Tc    971.34;
+    n     1.39201;
+    Tmin  200.0;
+    Tmax  631.4;
 }
 idealGasHeatCapacity
 {
@@ -27,14 +75,16 @@ idealGasHeatCapacity
     coefficients  (-212.88 2.181 -0.001256 2.432e-07);
     Trange        (200 1000);
 }
-groups
-{
-    unifac ( { group CH2; count 15; } { group CH; count 4; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
-    joback ( { group CH; count 1; } { group CH2_ring; count 15; } { group CH_ring; count 3; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
-}
-aliases     ( "dicyclohexylmethylcyclohexane" "methane, tricyclohexyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -277810.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     795.08;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=180010.0
 }
+groups
+{
+    unifac ( { group CH2; count 15; } { group CH; count 4; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH; count 1; } { group c-CH2; count 15; } { group c-CH; count 3; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH; count 1; } { group CH2_ring; count 15; } { group CH_ring; count 3; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "dicyclohexylmethylcyclohexane" "methane, tricyclohexyl-" );

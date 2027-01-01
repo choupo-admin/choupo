@@ -1,0 +1,66 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: dihexadecyl carbonate  (C33H66O3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        dihexadecylCarbonate;
+formula     C33H66O3;
+reviewStatus interim;
+InChIKey    RAIOXDBEGGPDRH-UHFFFAOYSA-N;
+MW          510.888;      // g/mol [origin=calculated method=formula-sum]
+Tm          320.15;      // K   [origin=measured doi=10.1016/j.tca.2017.10.003]
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1120.6987 -0.92015911 0.00028848314);
+    Trange        (320.1  550.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  6.6621509  0.00110581  0);
+    Trange        (320.1  550.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.237462;
+        B     2556.2773;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  320.1;
+        Tmax  550.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.5367724;
+        D     -0.00094428;
+        E     0;
+        Tmin  320.1;
+        Tmax  550.0;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.07916798;
+    B     0;
+    Tc    1153.85;
+    n     3.02341;
+    Tmin  320.1;
+    Tmax  550.0;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -1202269.5;      // J/mol ideal gas [network, indicative only]
+    s_298     1479.659;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 170568.0; }
+}

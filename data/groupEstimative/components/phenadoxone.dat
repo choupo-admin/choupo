@@ -1,40 +1,78 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: phenadoxone  (C23H29NO2, CAS 467-84-5)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: morpholine, N-(3-ethylcarbonyl-1-methyl-3,3-diphenyl)propyl-  (C23H29NO2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        phenadoxone;
 formula     C23H29NO2;
+reviewStatus interim;
 CAS         467-84-5;
 InChIKey    LOXCOAXRHYDLOW-UHFFFAOYSA-N;
-MW          351.49;      // g/mol [origin=calculated method=formula-sum]
-Tc          1132.03;      // K   [origin=predictive method=joback]
-Pc          16.365;      // bar [origin=predictive method=joback]
-omega       0.9466;      // -   [origin=predictive method=lee-kesler]
-Tb          888.74;      // K   [origin=predictive method=joback]
-HvapTb      83525.0;      // J/mol [origin=predictive method=joback]
-
-vaporPressure
+MW          351.490;      // g/mol [origin=calculated method=formula-sum]
+liquidDensity
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         polynomial;   // network, screening only
+    coefficients  (1367.9232 -1.0804985 0.00033771402);
+    Trange        (200.0  550.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  6.1965364  0.00073473  0);
+    Trange        (200.0  550.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -17.460543;
+        B     4607.7061;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  550.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.9694094;
+        D     7.467e-05;
+        E     0;
+        Tmin  200.0;
+        Tmax  550.0;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.071048643;
+    B     0;
+    Tc    1153.85;
+    n     2.27673;
+    Tmin  200.0;
+    Tmax  550.0;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-164.418 2.41384 -0.0017276 4.7226e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-90.404618 2.1105239 -0.0014569983 4.054355e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -155250.0;      // J/mol ideal-gas [origin=predictive method=joback]
+    s_298     774.07;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=308000.0
 }
 groups
 {
     unifac ( { group CH3; count 2; } { group CH2; count 3; } { group CH; count 1; } { group C; count 1; } { group ACH; count 10; } { group AC; count 2; } { group CH2CO; count 1; } { group FCH2O; count 1; } { group CH2N; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 1; } { group CH; count 1; } { group C; count 1; } { group ACH; count 10; } { group AC; count 2; } { group CH2CO; count 1; } { group c-CH2OCH2; count 1; } { group CH2N; count 1; } { group c-CH2; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group CH2; count 2; } { group CH; count 1; } { group C; count 1; } { group CH2_ring; count 4; } { group dCH_ring; count 10; } { group dC_ring; count 2; } { group O_ring; count 1; } { group CdO; count 1; } { group N; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "6-morpholin-4-yl-4,4-diphenyl-heptan-3-one" "phenodoxone" "fenadossone [dcit]" "phenadoxonum [inn-latin]" "3-heptanone, 6-(4-morpholinyl)-4,4-diphenyl-" "4,4-diphenyl-6-morpholino-3-heptanone" "6-(4-morpholinyl)-4,4-diphenyl-3-heptanone" "fenadossone" "fenadoxona" "phenadoxonum" "cb-11 [as hydrochloride]" "phenadoxone [inn:ban:dcf]" );
-standardThermochemistry
-{
-    dHf_298   -155250.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     774.07;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=308000.0
-}

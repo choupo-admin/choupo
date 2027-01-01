@@ -1,0 +1,70 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: N,N,Nʹ,Nʹ-Tetraethylfumaramide  (C12H22N2O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        nNNNTetraethylfumaramide;
+formula     C12H22N2O2;
+reviewStatus interim;
+InChIKey    OLWOGCIWEBYFKD-UHFFFAOYSA-N;
+MW          226.320;      // g/mol [origin=calculated method=formula-sum]
+Tc          844.14;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          20.736;      // bar [origin=predictive method=joback]
+omega       0.9351;      // -   [origin=derived method=lee-kesler]
+Tb          650.51;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      51809.8;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.3921282  1793.207  -120.983);
+    Trange        (200.0  670.5);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1364.595 -1.2173644 0.0004084388);
+    Trange        (200.0  650.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.6455986  0.0014073  0);
+    Trange        (200.0  650.5);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -16.062059;
+        B     3853.8833;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  650.5;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.4738998;
+        D     -0.00102051;
+        E     0;
+        Tmin  200.0;
+        Tmax  650.5;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.066304268;
+    B     0;
+    Tc    1000.79;
+    n     1.77426;
+    Tmin  200.0;
+    Tmax  650.5;
+}

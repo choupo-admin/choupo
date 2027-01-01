@@ -1,0 +1,29 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: butanedioic acid, 2-hydroxy-3,3-diphenyl-  (C16H14O5)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        butanedioicAcid2Hydroxy33Diphenyl;
+formula     C16H14O5;
+reviewStatus interim;
+InChIKey    YVLIKMQTMWOUEW-UHFFFAOYSA-N;
+MW          286.283;      // g/mol [origin=calculated method=formula-sum]
+Tc          891.33;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          31.036;      // bar [origin=predictive method=joback]
+omega       1.7252;      // -   [origin=derived method=lee-kesler]
+Tb          715.95;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      74550.7;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.2494368  2370.572  -157.34);
+    Trange        (200.0  735.9);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1858.0653 -1.9569668 0.00073246878);
+    Trange        (200.0  715.9);
+}

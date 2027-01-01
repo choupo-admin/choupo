@@ -35,6 +35,7 @@ groups
 aliases     ( "1-(4-methoxy-3-methyl-oxolan-2-yl)ethanone" "2-methoxy-3-methyl-4-acetyltetrahydrofuran" "2-acetyl-4-methoxy-3-methyl-tetrahydrofuran" "tetrahydro-2-acetyl-4-methoxy-3-methylfuran" "furan, tetrahydro-2-acetyl-4-methoxy-3-methyl-" "1-(4-methoxy-3-methyloxolan-2-yl)ethanone" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -565450.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     319.14;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-282430.0
 }

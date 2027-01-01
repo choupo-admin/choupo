@@ -1,0 +1,63 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: isoquinolin-1(2H)-one, 3-chloro-5,6,7,8-tetrahydro-2-methyl-  (C10H12ClNO)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        isoquinolin12HOne3Chloro5678Tetrahydro2Methyl;
+formula     C10H12ClNO;
+reviewStatus interim;
+InChIKey    WSJATWAZEHODIM-UHFFFAOYSA-N;
+MW          197.662;      // g/mol [origin=calculated method=formula-sum]
+Tc          855.81;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          32.504;      // bar [origin=predictive method=joback]
+omega       0.6138;      // -   [origin=derived method=lee-kesler]
+Tb          610.57;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      55194.3;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.0540095  2119.2095  -87.0903);
+    Trange        (200.0  630.6);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1463.4995 -1.0248189 0.0002861412);
+    Trange        (200.0  610.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.2471338  0.00143572  0);
+    Trange        (200.0  610.6);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.086676;
+        B     2652.8867;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  610.6;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.067753451;
+    B     0;
+    Tc    939.34;
+    n     1.35697;
+    Tmin  200.0;
+    Tmax  610.6;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-28.704691 0.97279903 -0.00068522672 1.9381573e-07);
+    Trange        (298.15  1000);
+}

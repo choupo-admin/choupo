@@ -1,0 +1,63 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1-Bromo-2,3-epoxy-propane  (C3H5BrO)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        1Bromo23EpoxyPropane;
+formula     C3H5BrO;
+reviewStatus interim;
+InChIKey    GKIPXFAANLTWBM-UHFFFAOYSA-N;
+MW          136.976;      // g/mol [origin=calculated method=formula-sum]
+Tc          640.06;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          57.742;      // bar [origin=predictive method=joback]
+omega       0.3311;      // -   [origin=derived method=lee-kesler]
+Tb          410.81;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      38483.8;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.3166269  1560.2439  -48.8813);
+    Trange        (240.0  430.8);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (2045.8569 -1.767322 0.00061063257);
+    Trange        (240.0  410.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.7899738  0.00079173  0);
+    Trange        (240.0  410.8);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.069248;
+        B     1347.3682;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  240.0;
+        Tmax  410.8;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.071937339;
+    B     0;
+    Tc    640.06;
+    n     0.974475;
+    Tmin  240.0;
+    Tmax  410.8;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (4.7261845 0.34428362 -0.00024491712 7.1808209e-08);
+    Trange        (298.15  1000);
+}

@@ -1,0 +1,20 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-(p-terphenyl-4-yl)-4-phenylthiophene  (C28H20S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        2PTerphenyl4Yl4Phenylthiophene;
+formula     C28H20S;
+reviewStatus interim;
+InChIKey    PJEYUHHOULVOQT-UHFFFAOYSA-N;
+MW          388.528;      // g/mol [origin=calculated method=formula-sum]
+surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
+{
+    A     0.071879816;
+    B     0;
+    Tc    1153.85;
+    n     2.23982;
+    Tmin  560.0;
+    Tmax  590.0;
+}

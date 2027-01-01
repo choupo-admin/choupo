@@ -14,7 +14,7 @@ MW          161.201;      // g/mol [origin=calculated method=formula-sum]
 Tc          781.86;      // K   [origin=predictive method=joback]
 Pc          44.682;      // bar [origin=predictive method=joback]
 omega       1.4554;      // -   [origin=predictive method=lee-kesler]
-Tb          603.02;      // K   [origin=predictive method=joback]
+Tb          603.02;      // K   [origin=predictive method=joback]  indicative only: Joback runs 40-60 K high here
 HvapTb      71265.0;      // J/mol [origin=predictive method=joback]
 
 vaporPressure
@@ -30,11 +30,13 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH2; count 4; } { group CH; count 1; } { group OH; count 2; } { group FCH2O; count 1; } { group CH2N; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 2; } { group CH; count 1; } { group OH_p; count 1; } { group c-CH2OCH2; count 1; } { group CH2N; count 1; } { group c-CH2; count 1; } { group OH_s; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2; count 2; } { group CH; count 1; } { group CH2_ring; count 4; } { group OH; count 2; } { group O_ring; count 1; } { group N; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "3-morpholin-4-ylpropane-1,2-diol" "3-(morpholin-4-yl)propane-1,2-diol" "3-morpholinopropane-1,2-diol" "1,2-propanediol,3-(4-morpholinyl)-" "1,2-propanediol, 3-(4-morpholinyl)-" "(2s)-3-(morpholin-4-yl)propane-1,2-diol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -481200.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     477.62;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-199100.0
 }

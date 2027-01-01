@@ -1,40 +1,92 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 1-hexen-3-ol  (C6H12O, CAS 4798-44-1)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 1-hexen-3-ol  (C6H12O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        1Hexen3Ol;
 formula     C6H12O;
+reviewStatus interim;
 CAS         4798-44-1;
 InChIKey    BVOSSZSHBZQJOI-UHFFFAOYSA-N;
 MW          100.161;      // g/mol [origin=calculated method=formula-sum]
-Tc          593.15;      // K   [origin=predictive method=joback]
+Tc          570.09;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          36.642;      // bar [origin=predictive method=joback]
-omega       0.7018;      // -   [origin=predictive method=lee-kesler]
-Tb          425.30;      // K   [origin=predictive method=joback]
-HvapTb      44571.0;      // J/mol [origin=predictive method=joback]
+omega       0.7018;      // -   [origin=derived method=lee-kesler]
+Tb          408.76;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      44200.1;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.4758367  1446.1367  -85.2516);
+    Trange        (210.0  428.8);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1202.8909 -1.4417163 0.00065441576);
+    Trange        (210.0  408.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // measured-fit
+    // sources: doi:10.1016/j.fluid.2015.05.026
+    coefficients  (0  0  3.1537985  0.013059948  -1.63997e-05);
+    Trange        (210.0  408.8);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -14.960838;
+        B     2660.5227;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  210.0;
+        Tmax  408.8;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.4698882;
+        D     -0.00161069;
+        E     0;
+        Tmin  210.0;
+        Tmax  408.8;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.062801853;
+    B     0;
+    Tc    628.87;
+    n     1.38702;
+    Tmin  210.0;
+    Tmax  408.8;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-1.948 0.59372 -0.0003591 8.69e-08);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-20.229571 0.69549376 -0.00044075744 1.1351462e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -208961.0;      // J/mol ideal gas [network, indicative only]
+    s_298     420.858;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 54298.0; }
 }
 groups
 {
     unifac ( { group CH3; count 1; } { group CH2; count 2; } { group CH; count 1; } { group CH2=CH; count 1; } { group OH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 2; } { group CH; count 1; } { group CH2=CH; count 1; } { group OH_s; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2; count 2; } { group CH; count 1; } { group dCH2; count 1; } { group dCH; count 1; } { group OH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "hex-1-en-3-ol" "propylvinylcarbinol" "vinyl propyl carbinol" "3-hydroxy-1-hexene" "1-vinylbutanol" "1-vinylbutan-1-ol" "propyl vinyl carbinol" "1-hexen-3-ol, (r)-" "1-hexen-3-ol, (s)-" "1-hexene-3-ol" "bvosszshbzqjoi-uhfffaoysa-" "i123" );
-standardThermochemistry
-{
-    dHf_298   -199250.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     426.47;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-51780.0
-}

@@ -1,0 +1,70 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: cis-1,2-diphenylcyclopropane  (C15H14)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        cis12Diphenylcyclopropane;
+formula     C15H14;
+reviewStatus interim;
+InChIKey    ZSIYTDQNAOYUNE-GASCZTMLSA-N;
+MW          194.277;      // g/mol [origin=calculated method=formula-sum]
+Tc          811.12;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          27.730;      // bar [origin=predictive method=joback]
+omega       0.4583;      // -   [origin=derived method=lee-kesler]
+Tb          570.13;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      56102.4;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.3126145  2057.5464  -92.4002);
+    Trange        (340.0  590.1);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1324.3965 -0.98352154 0.00028208354);
+    Trange        (340.0  570.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.3449589  0.00134829  0);
+    Trange        (340.0  570.1);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.809118;
+        B     2421.4067;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  340.0;
+        Tmax  570.1;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -2.0918016;
+        D     0.00015308;
+        E     0;
+        Tmin  340.0;
+        Tmax  570.1;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.050658454;
+    B     0;
+    Tc    877.13;
+    n     0.784062;
+    Tmin  340.0;
+    Tmax  570.1;
+}

@@ -1,0 +1,70 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyrimidine, 5-cyano-4-dimethylamino-2-methyl-  (C8H10N4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        pyrimidine5Cyano4Dimethylamino2Methyl;
+formula     C8H10N4;
+reviewStatus interim;
+InChIKey    PNHLLAGSSXEOED-UHFFFAOYSA-N;
+MW          162.196;      // g/mol [origin=calculated method=formula-sum]
+Tc          742.63;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          34.199;      // bar [origin=predictive method=joback]
+omega       0.7268;      // -   [origin=derived method=lee-kesler]
+Tb          537.23;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      52927.1;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.4899547  2099.2497  -69.0867);
+    Trange        (200.0  557.2);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1425.7354 -1.3023578 0.00045914723);
+    Trange        (200.0  537.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.2400428  0.00142182  0);
+    Trange        (200.0  537.2);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.058747;
+        B     2329.0576;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  537.2;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.5176332;
+        D     -0.00096359;
+        E     0;
+        Tmin  200.0;
+        Tmax  537.2;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.072732156;
+    B     0;
+    Tc    826.50;
+    n     1.36014;
+    Tmin  200.0;
+    Tmax  537.2;
+}

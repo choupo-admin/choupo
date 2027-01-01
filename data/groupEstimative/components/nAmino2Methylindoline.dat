@@ -1,0 +1,77 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: N -amino-2-methylindoline  (C9H12N2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        nAmino2Methylindoline;
+formula     C9H12N2;
+reviewStatus interim;
+InChIKey    YELHZVMLYJGTFN-UHFFFAOYSA-N;
+MW          148.209;      // g/mol [origin=calculated method=formula-sum]
+Tc          819.01;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          38.771;      // bar [origin=predictive method=joback]
+omega       0.5728;      // -   [origin=derived method=lee-kesler]
+Tb          572.28;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      60571.1;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.6540251  2236.5973  -91.1139);
+    Trange        (320.0  592.3);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1369.9572 -1.1048183 0.00033967428);
+    Trange        (320.0  572.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.1395578  0.00147952  0);
+    Trange        (320.0  572.3);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.906717;
+        B     2815.2456;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  320.0;
+        Tmax  572.3;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.7176194;
+        D     -0.00046958;
+        E     0;
+        Tmin  320.0;
+        Tmax  572.3;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.057974808;
+    B     0;
+    Tc    880.43;
+    n     0.98455;
+    Tmin  320.0;
+    Tmax  572.3;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   214916.5;      // J/mol ideal gas [network, indicative only]
+    s_298     406.674;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 63561.0; }
+}

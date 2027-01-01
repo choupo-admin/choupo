@@ -1,0 +1,70 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: azulene, 1-cyano-  (C11H7N)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        azulene1Cyano;
+formula     C11H7N;
+reviewStatus interim;
+InChIKey    NOUOSAZUOXMSHD-UHFFFAOYSA-N;
+MW          153.184;      // g/mol [origin=calculated method=formula-sum]
+Tc          803.61;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          33.106;      // bar [origin=predictive method=joback]
+omega       0.5626;      // -   [origin=derived method=lee-kesler]
+Tb          567.50;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      53035.5;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.1445925  1991.4771  -86.3336);
+    Trange        (200.0  587.5);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1418.9831 -1.0458778 0.00030762217);
+    Trange        (200.0  567.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.0461111  0.00141137  0);
+    Trange        (200.0  567.5);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -11.394651;
+        B     1806.4026;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  567.5;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.9371208;
+        D     -8.771e-05;
+        E     0;
+        Tmin  200.0;
+        Tmax  567.5;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.064454206;
+    B     0;
+    Tc    873.07;
+    n     0.940125;
+    Tmin  200.0;
+    Tmax  567.5;
+}

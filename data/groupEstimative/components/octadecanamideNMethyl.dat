@@ -11,16 +11,8 @@ formula     C19H39NO;
 CAS         20198-92-9;
 InChIKey    HNUFCQUTJXHEPI-UHFFFAOYSA-N;
 MW          297.527;      // g/mol [origin=calculated method=formula-sum]
-Tc          911.91;      // K   [origin=predictive method=joback]
-Pc          11.367;      // bar [origin=predictive method=joback]
-omega       0.9817;      // -   [origin=predictive method=lee-kesler]
-Tb          738.36;      // K   [origin=predictive method=joback]
-HvapTb      71070.0;      // J/mol [origin=predictive method=joback]
+// Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
 
-vaporPressure
-{
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
-}
 idealGasHeatCapacity
 {
     model         polynomial;   // J/(mol K), T in K [est: joback_gc]
@@ -30,11 +22,13 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 1; } { group CH2; count 16; } { group CONHCH3; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 16; } { group CONHCH3; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group CH2; count 16; } { group CdO; count 1; } { group NH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "n-methyloctadecanamide" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -494600.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     963.45;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=69570.0
 }

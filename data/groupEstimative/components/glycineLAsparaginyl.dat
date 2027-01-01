@@ -1,0 +1,29 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: glycine, L-asparaginyl-  (C6H11N3O4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        glycineLAsparaginyl;
+formula     C6H11N3O4;
+reviewStatus interim;
+InChIKey    KLKHFFMNGWULBN-VKHMYHEASA-N;
+MW          189.171;      // g/mol [origin=calculated method=formula-sum]
+Tc          826.61;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          47.959;      // bar [origin=predictive method=joback]
+omega       1.6232;      // -   [origin=derived method=lee-kesler]
+Tb          643.72;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      43166.2;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (3.0389082  1690.8119  -86.2802);
+    Trange        (200.0  663.7);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (32.412463 0.62387065 -0.00028293345 1.3184074e-08);
+    Trange        (298.15  1000);
+}

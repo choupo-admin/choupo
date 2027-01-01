@@ -1,0 +1,78 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-phenyl-1H-indene  (C15H12)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        2Phenyl1HIndene;
+formula     C15H12;
+reviewStatus interim;
+InChIKey    BSBXLZYWGGAVHD-UHFFFAOYSA-N;
+MW          192.261;      // g/mol [origin=calculated method=formula-sum]
+Tc          873.37;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          29.959;      // bar [origin=predictive method=joback]
+omega       0.5140;      // -   [origin=derived method=lee-kesler]
+Tb          616.36;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      59946.6;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network anchored to measurements
+    // sources: doi:10.1021/je800300x
+    coefficients  (4.2064121  2140.8665  -106.709);
+    Trange        (380.0  636.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.3070561  0.00130627  0);
+    Trange        (380.0  616.4);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.853565;
+        B     2143.7251;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  380.0;
+        Tmax  616.4;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -2.1061778;
+        D     0.00027989;
+        E     0;
+        Tmin  380.0;
+        Tmax  616.4;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.052394805;
+    B     0;
+    Tc    948.24;
+    n     0.781005;
+    Tmin  380.0;
+    Tmax  616.4;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-85.236367 1.2265781 -0.0009898155 3.2743492e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   280364.5;      // J/mol ideal gas [network, indicative only]
+    s_298     454.820;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 99412.5; }
+}

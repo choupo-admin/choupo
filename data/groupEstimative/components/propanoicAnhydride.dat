@@ -1,0 +1,76 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: propanoic anhydride  (C6H10O3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        propanoicAnhydride;
+formula     C6H10O3;
+reviewStatus interim;
+InChIKey    WYVAMUWZEOHJOQ-UHFFFAOYSA-N;
+MW          130.143;      // g/mol [origin=calculated method=formula-sum]
+Tc          624.33;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          33.567;      // bar [origin=predictive method=joback]
+omega       0.5806;      // -   [origin=derived method=lee-kesler]
+Tb          441.80;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      45780.8;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.6427109  1755.0726  -63.3085);
+    Trange        (230.0  461.8);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1365.2971 -1.3794896 0.00053766427);
+    Trange        (230.0  441.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.0541078  0.00147409  0);
+    Trange        (230.0  441.8);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -11.625428;
+        B     1461.3208;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  230.0;
+        Tmax  441.8;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.4272494;
+        D     -0.00160708;
+        E     0;
+        Tmin  230.0;
+        Tmax  441.8;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.063645803;
+    B     0;
+    Tc    679.70;
+    n     1.30343;
+    Tmin  230.0;
+    Tmax  441.8;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (3.6446865 0.57779757 -0.00034544537 7.6698643e-08);
+    Trange        (298.15  1000);
+}

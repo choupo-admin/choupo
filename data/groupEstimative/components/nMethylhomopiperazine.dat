@@ -1,25 +1,73 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: n-methylhomopiperazine  (C6H14N2, CAS 4318-37-0)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: Hexahydro-1-methyl-1H-1,4-diazepine  (C6H14N2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        nMethylhomopiperazine;
 formula     C6H14N2;
+reviewStatus interim;
 CAS         4318-37-0;
 InChIKey    FXHRAKUEZPSMLJ-UHFFFAOYSA-N;
 MW          114.192;      // g/mol [origin=calculated method=formula-sum]
-Tc          633.89;      // K   [origin=predictive method=joback]
+Tc          646.97;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          42.552;      // bar [origin=predictive method=joback]
-omega       0.3754;      // -   [origin=predictive method=lee-kesler]
-Tb          422.09;      // K   [origin=predictive method=joback]
-HvapTb      38489.0;      // J/mol [origin=predictive method=joback]
+omega       0.3754;      // -   [origin=derived method=lee-kesler]
+Tb          430.80;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      39378.8;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (3.9598141  1410.7079  -74.0307);
+    Trange        (200.0  450.8);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1216.806 -1.1456387 0.00042689242);
+    Trange        (200.0  430.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.9353518  0.00168201  0);
+    Trange        (200.0  430.8);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -12.14397;
+        B     1787.5408;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  430.8;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.5566792;
+        D     -0.00130784;
+        E     0;
+        Tmin  200.0;
+        Tmax  430.8;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.06004761;
+    B     0;
+    Tc    662.77;
+    n     1.02375;
+    Tmin  200.0;
+    Tmax  430.8;
 }
 idealGasHeatCapacity
 {
@@ -27,14 +75,16 @@ idealGasHeatCapacity
     coefficients  (-67.88 0.83292 -0.000491 1.025e-07);
     Trange        (200 1000);
 }
-groups
-{
-    unifac ( { group CH2; count 4; } { group CH2NH; count 1; } { group CH3N; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
-    joback ( { group CH3; count 1; } { group CH2_ring; count 5; } { group NH_ring; count 1; } { group N; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
-}
-aliases     ( "1-methyl-1,4-diazepane" "n-methyl homopiperazine" "1-methylhomopiperazine" "1h-1,4-diazepine, hexahydro-1-methyl-" "hexahydro-1-methyl-1h-1,4-diazepine" "1-methyl-1,4-diazaperhydroepine" "agn-pc-0cq738" "ht471" "4318-37-0 1-methyl-1,4-diazepane" "1-methyl-1,4-diazepane;n-methyl-homopiperazine;1-methylhomopiperazine;n-methylhomopiperazinen-methyl-1,4-diazacycloheptane;hexahydro-1-methyl-1h-1,4-diazepine;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   12830.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     411.44;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=230290.0
 }
+groups
+{
+    unifac ( { group CH2; count 4; } { group CH2NH; count 1; } { group CH3N; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2NH; count 1; } { group CH3N; count 1; } { group c-CH2; count 4; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH2_ring; count 5; } { group NH_ring; count 1; } { group N; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1-methyl-1,4-diazepane" "n-methyl homopiperazine" "1-methylhomopiperazine" "1h-1,4-diazepine, hexahydro-1-methyl-" "hexahydro-1-methyl-1h-1,4-diazepine" "1-methyl-1,4-diazaperhydroepine" "agn-pc-0cq738" "ht471" "4318-37-0 1-methyl-1,4-diazepane" "1-methyl-1,4-diazepane;n-methyl-homopiperazine;1-methylhomopiperazine;n-methylhomopiperazinen-methyl-1,4-diazacycloheptane;hexahydro-1-methyl-1h-1,4-diazepine;" );

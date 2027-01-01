@@ -1,41 +1,77 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: tribromochloromethane  (CBr3Cl, CAS 594-15-0)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: Tribromochloromethane  (CBr3Cl)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        tribromochloromethane;
 formula     CBr3Cl;
+reviewStatus interim;
 CAS         594-15-0;
 InChIKey    GKXZMEXQUWZGJK-UHFFFAOYSA-N;
 MW          287.173;      // g/mol [origin=calculated method=formula-sum]
-Tc          715.84;      // K   [origin=predictive method=joback]
+Tc          678.62;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          79.012;      // bar [origin=predictive method=joback]
-omega       0.3920;      // -   [origin=predictive method=lee-kesler]
-Tb          455.16;      // K   [origin=predictive method=joback]
-HvapTb      40214.0;      // J/mol [origin=predictive method=joback]
+omega       0.3920;      // -   [origin=derived method=lee-kesler]
+Tb          431.49;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      38371.6;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.1338241  1583.0355  -48.0164);
+    Trange        (200.0  451.5);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (3323.59 -2.0676184 0.00054470826);
+    Trange        (200.0  431.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.5942851  0.00117162  0);
+    Trange        (200.0  431.5);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -10.284837;
+        B     1270.4343;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  431.5;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.10183349;
+    B     0;
+    Tc    678.62;
+    n     1.52964;
+    Tmin  200.0;
+    Tmax  431.5;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (14.97 0.346 -0.000437 1.839e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (83.714365 0.065184817 -0.00018693064 9.8918202e-08);
+    Trange        (298.15  1000);
 }
-groups
-{
-    unifac ( { group Br; count 3; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
-    // UNRESOLVED unifac subgroup(s) not yet in data/standards/unifac/groups.dat: ?46:1
-    joback ( { group C; count 1; } { group Cl; count 1; } { group Br; count 3; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
-}
-aliases     ( "tris(bromanyl)-chloranyl-methane" "tribromo(chloro)methane" "methane, tribromochloro-" "chlorotribromomethane" "chlorotribromomethane;tribromochloromethane" "methane,tribromochloro- (6ci,7ci,8ci,9ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -9470.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     342.63;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-8590.0
 }
+groups
+{
+    unifac ( { group Br; count 3; } { group CCl; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CCl; count 1; } { group Br; count 3; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group C; count 1; } { group Cl; count 1; } { group Br; count 3; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "tris(bromanyl)-chloranyl-methane" "tribromo(chloro)methane" "methane, tribromochloro-" "chlorotribromomethane" "chlorotribromomethane;tribromochloromethane" "methane,tribromochloro- (6ci,7ci,8ci,9ci)" );

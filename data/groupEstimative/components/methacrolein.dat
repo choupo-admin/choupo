@@ -1,40 +1,91 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: methacrolein  (C4H6O, CAS 78-85-3)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 2-methyl-2-propenal  (C4H6O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        methacrolein;
 formula     C4H6O;
+reviewStatus interim;
 CAS         78-85-3;
 InChIKey    STNJBCKSHOAVAJ-UHFFFAOYSA-N;
 MW          70.091;      // g/mol [origin=calculated method=formula-sum]
-Tc          516.85;      // K   [origin=predictive method=joback]
+Tc          522.10;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          45.592;      // bar [origin=predictive method=joback]
-omega       0.3071;      // -   [origin=predictive method=lee-kesler]
-Tb          336.34;      // K   [origin=predictive method=joback]
-HvapTb      30628.0;      // J/mol [origin=predictive method=joback]
+omega       0.3071;      // -   [origin=derived method=lee-kesler]
+Tb          339.75;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      31849.9;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.2264044  1236.0497  -46.8984);
+    Trange        (200.0  359.8);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1245.5412 -1.5496609 0.0007455741);
+    Trange        (200.0  339.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.5478661  0.00137325  0);
+    Trange        (200.0  339.8);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -10.881705;
+        B     875.16272;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  339.8;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.2009776;
+        D     -0.00226627;
+        E     0;
+        Tmin  200.0;
+        Tmax  339.8;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.07933864;
+    B     0;
+    Tc    522.70;
+    n     1.35609;
+    Tmin  200.0;
+    Tmax  339.8;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (7.97 0.33822 -0.000212 5.35e-08);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-14.620617 0.45270409 -0.00032129256 9.4767924e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -104274.5;      // J/mol ideal gas [network, indicative only]
+    s_298     332.990;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 34328.0; }
 }
 groups
 {
     unifac ( { group CH3; count 1; } { group CH2=C; count 1; } { group CHO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2=C; count 1; } { group CHO; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group dCH2; count 1; } { group dC; count 1; } { group OdCH_al; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-methylprop-2-enal" "methacrylaldehyde" "2-propenal, 2-methyl-" "isobutenal" "2-methyl-2-propenal" "2-methylacrolein" "2-methylpropenal" "methylacrylaldehyde" "2-methylenepropanal" "methacrylic aldehyde" "acrolein, 2-methyl-" "alpha-methylacrolein" );
-standardThermochemistry
-{
-    dHf_298   -95830.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     321.7;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-37430.0
-}

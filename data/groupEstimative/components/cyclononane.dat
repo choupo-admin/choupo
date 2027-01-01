@@ -1,25 +1,73 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: cyclononane  (C9H18, CAS 293-55-0)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: cyclononane  (C9H18)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        cyclononane;
 formula     C9H18;
+reviewStatus interim;
 CAS         293-55-0;
 InChIKey    GPTJTTCOVDDHER-UHFFFAOYSA-N;
 MW          126.243;      // g/mol [origin=calculated method=formula-sum]
-Tc          667.75;      // K   [origin=predictive method=joback]
+Tc          669.58;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          31.955;      // bar [origin=predictive method=joback]
-omega       0.2549;      // -   [origin=predictive method=lee-kesler]
-Tb          442.55;      // K   [origin=predictive method=joback]
-HvapTb      36882.0;      // J/mol [origin=predictive method=joback]
+omega       0.2549;      // -   [origin=derived method=lee-kesler]
+Tb          443.76;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      38728.1;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (3.74139  1358.5124  -80.1039);
+    Trange        (290.0  463.8);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1095.3441 -0.965323 0.00033151817);
+    Trange        (290.0  443.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.8266489  0.00219242  0);
+    Trange        (290.0  443.8);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -11.285322;
+        B     1604.9124;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  290.0;
+        Tmax  443.8;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.6105718;
+        D     -0.00173036;
+        E     0;
+        Tmin  290.0;
+        Tmax  443.8;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.052643715;
+    B     0;
+    Tc    682.71;
+    n     1.00095;
+    Tmin  290.0;
+    Tmax  443.8;
 }
 idealGasHeatCapacity
 {
@@ -27,14 +75,16 @@ idealGasHeatCapacity
     coefficients  (-92.2 0.9786 -0.000463 4.4e-08);
     Trange        (200 1000);
 }
-groups
-{
-    unifac ( { group CH2; count 9; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
-    joback ( { group CH2_ring; count 9; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
-}
-aliases     ( "aromatic hydrocarbons, c9-17" "cyclononane." );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -172910.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     578.21;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=20760.0
 }
+groups
+{
+    unifac ( { group CH2; count 9; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group c-CH2; count 9; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2_ring; count 9; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "aromatic hydrocarbons, c9-17" "cyclononane." );

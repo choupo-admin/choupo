@@ -1,40 +1,79 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: hexacosane, 9-octyl-  (C34H70, CAS 55429-83-9)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 9-octylhexacosane  (C34H70)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        hexacosane9Octyl;
 formula     C34H70;
+reviewStatus interim;
 CAS         55429-83-9;
 InChIKey    CDTWRIBBCOMBSI-UHFFFAOYSA-N;
 MW          478.934;      // g/mol [origin=calculated method=formula-sum]
-Tc          1227.02;      // K   [origin=predictive method=joback]
-Pc          4.996;      // bar [origin=predictive method=joback]
-omega       0.1602;      // -   [origin=predictive method=lee-kesler]
-Tb          977.08;      // K   [origin=predictive method=joback]
-HvapTb      90890.0;      // J/mol [origin=predictive method=joback]
-
-vaporPressure
+liquidDensity
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1080.3278 -0.9965642 0.00035281963);
+    Trange        (200.0  550.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  6.6189635  0.0011384  0);
+    Trange        (200.0  550.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.837994;
+        B     2704.3425;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  550.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.4614946;
+        D     -0.00122512;
+        E     0;
+        Tmin  200.0;
+        Tmax  550.0;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.085812682;
+    B     0;
+    Tc    1153.85;
+    n     3.41324;
+    Tmin  200.0;
+    Tmax  550.0;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-29.7 3.23976 -0.001829 3.929e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-145.44668 3.7504633 -0.0022922885 5.5922336e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -747556.0;      // J/mol ideal gas [network, indicative only]
+    s_298     1471.227;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 163997.0; }
 }
 groups
 {
     unifac ( { group CH3; count 3; } { group CH2; count 30; } { group CH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 3; } { group CH2; count 30; } { group CH; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 3; } { group CH2; count 30; } { group CH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "9-octylhexacosane" "9-n-octylhexacosane" );
-standardThermochemistry
-{
-    dHf_298   -750370.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     1470.86;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=232960.0
-}

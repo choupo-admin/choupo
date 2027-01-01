@@ -1,0 +1,11 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyridine, pentacarboxy-  (C10H5NO10)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        pyridinePentacarboxy;
+formula     C10H5NO10;
+reviewStatus interim;
+InChIKey    GHADIPDSBPQFIC-UHFFFAOYSA-N;
+MW          299.147;      // g/mol [origin=calculated method=formula-sum]

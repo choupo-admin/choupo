@@ -1,0 +1,76 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4-chloroazobenzene  (C12H9ClN2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        4Chloroazobenzene;
+formula     C12H9ClN2;
+reviewStatus interim;
+InChIKey    NJFDMENHTAYHMA-UHFFFAOYSA-N;
+MW          216.668;      // g/mol [origin=calculated method=formula-sum]
+Tc          895.19;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          24.459;      // bar [origin=predictive method=joback]
+omega       0.5666;      // -   [origin=derived method=lee-kesler]
+Tb          648.31;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      65075.0;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.3588086  2343.0989  -110.045);
+    Trange        (370.0  668.3);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1563.5339 -1.2231797 0.00035696034);
+    Trange        (370.0  648.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.3146115  0.00123182  0);
+    Trange        (370.0  648.3);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -11.978649;
+        B     2069.3835;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  370.0;
+        Tmax  648.3;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -2.0277562;
+        D     -0.00014969;
+        E     0;
+        Tmin  370.0;
+        Tmax  648.3;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.061193265;
+    B     0;
+    Tc    997.39;
+    n     1.26981;
+    Tmin  370.0;
+    Tmax  648.3;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-55.031477 1.0949056 -0.0008590656 2.6870484e-07);
+    Trange        (298.15  1000);
+}

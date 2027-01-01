@@ -1,0 +1,21 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3,9-dichloro-2,4,8,10-tetraoxa-3,9-diphosphaspiro[5.5]undecane-3,9-dioxide  (C5H8Cl2O6P2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        39Dichloro24810Tetraoxa39Diphosphaspiro55Undecane39Dioxide;
+formula     C5H8Cl2O6P2;
+reviewStatus interim;
+InChIKey    OCSPARJUBMYNLY-UHFFFAOYSA-N;
+MW          296.961;      // g/mol [origin=calculated method=formula-sum]
+Tb          725.69;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      69390.8;      // J/mol [origin=derived method=Clapeyron]
+Tm          512.15;      // K   [origin=measured doi=10.1021/je060138i]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.0613291  2389.8394  -136.428);
+    Trange        (512.1  745.7);
+}

@@ -1,0 +1,44 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,2-Cycloheptanedione dioxime  (C7H12N2O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        12CycloheptanedioneDioxime;
+formula     C7H12N2O2;
+reviewStatus interim;
+InChIKey    LJIRXNPXTVQOEU-UHFFFAOYSA-N;
+MW          156.185;      // g/mol [origin=calculated method=formula-sum]
+Tc          787.04;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          34.643;      // bar [origin=predictive method=joback]
+omega       1.3379;      // -   [origin=derived method=lee-kesler]
+Tb          609.88;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      70912.7;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.8193059  2326.7706  -126.505);
+    Trange        (200.0  629.9);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1444.2785 -1.2058907 0.00038809103);
+    Trange        (200.0  609.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.2328277  0.00171501  0);
+    Trange        (200.0  609.9);
+}
+surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
+{
+    A     0.070315806;
+    B     0;
+    Tc    938.28;
+    n     1.22997;
+    Tmin  200.0;
+    Tmax  609.9;
+}

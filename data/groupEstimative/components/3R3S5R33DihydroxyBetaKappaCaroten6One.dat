@@ -1,0 +1,20 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: (3R,3'S,5'R)-3,3'-dihydroxy-.beta.,.kappa.-caroten-6'-one  (C40H56O3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        3R3S5R33DihydroxyBetaKappaCaroten6One;
+formula     C40H56O3;
+reviewStatus interim;
+InChIKey    VYIRVAXUEZSDNC-RDJLEWNRSA-N;
+MW          584.885;      // g/mol [origin=calculated method=formula-sum]
+surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
+{
+    A     0.12244189;
+    B     0;
+    Tc    1153.85;
+    n     4.34074;
+    Tmin  450.0;
+    Tmax  550.0;
+}

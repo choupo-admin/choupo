@@ -1,0 +1,70 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: hydrazine, (2-bromo)phenyl-  (C6H7BrN2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        hydrazine2BromoPhenyl;
+formula     C6H7BrN2;
+reviewStatus interim;
+InChIKey    NBXGIIMMSBYDKU-UHFFFAOYSA-N;
+MW          187.040;      // g/mol [origin=calculated method=formula-sum]
+Tc          779.64;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          55.775;      // bar [origin=predictive method=joback]
+omega       0.5592;      // -   [origin=derived method=lee-kesler]
+Tb          528.52;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      54847.6;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.6896707  2139.1359  -71.8246);
+    Trange        (200.0  548.5);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1837.7721 -1.5101102 0.00049009995);
+    Trange        (200.0  528.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.9790802  0.00147045  0);
+    Trange        (200.0  528.5);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.031041;
+        B     1980.5953;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  528.5;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.9025598;
+        D     -0.00052876;
+        E     0;
+        Tmin  200.0;
+        Tmax  528.5;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.074441869;
+    B     0;
+    Tc    813.11;
+    n     1.04362;
+    Tmin  200.0;
+    Tmax  528.5;
+}

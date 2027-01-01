@@ -1,0 +1,77 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3-(undecylamino)-1,2-propanediol  (C14H31NO2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        3Undecylamino12Propanediol;
+formula     C14H31NO2;
+reviewStatus interim;
+InChIKey    YAMSJBUKBHJDAS-UHFFFAOYSA-N;
+MW          245.407;      // g/mol [origin=calculated method=formula-sum]
+Tc          754.46;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          18.000;      // bar [origin=predictive method=joback]
+omega       1.4630;      // -   [origin=derived method=lee-kesler]
+Tb          614.55;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      66855.0;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.3594901  2050.0228  -143.686);
+    Trange        (350.0  634.5);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1284.6264 -1.2664275 0.00044710582);
+    Trange        (350.0  614.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.9395292  0.00152368  0);
+    Trange        (350.0  614.5);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -20.262691;
+        B     5731.752;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  350.0;
+        Tmax  614.5;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.1400812;
+        D     -0.00155354;
+        E     0;
+        Tmin  350.0;
+        Tmax  614.5;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.058644383;
+    B     0;
+    Tc    945.46;
+    n     1.55694;
+    Tmin  350.0;
+    Tmax  614.5;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -602771.5;      // J/mol ideal gas [network, indicative only]
+    s_298     828.092;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 131914.0; }
+}

@@ -14,7 +14,7 @@ MW          202.294;      // g/mol [origin=calculated method=formula-sum]
 Tc          864.32;      // K   [origin=predictive method=joback]
 Pc          22.828;      // bar [origin=predictive method=joback]
 omega       1.3706;      // -   [origin=predictive method=lee-kesler]
-Tb          688.97;      // K   [origin=predictive method=joback]
+Tb          688.97;      // K   [origin=predictive method=joback]  indicative only: Joback runs 40-60 K high here
 HvapTb      73923.0;      // J/mol [origin=predictive method=joback]
 
 vaporPressure
@@ -30,11 +30,13 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH2; count 10; } { group OH; count 1; } { group COOH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 10; } { group OH_p; count 1; } { group COOH; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2; count 10; } { group OH; count 1; } { group COOH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "11-oxidanylundecanoic acid" "11-hydroxy-undecanoic acid" "11-hydroxyundecanoicacid" "undecanoic acid,11-hydroxy-" "omega-hydroxy hendecanoic acid" "undecanoic acid, 11-hydroxy-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -772870.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     688.49;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-438990.0
 }

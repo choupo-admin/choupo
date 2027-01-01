@@ -1,31 +1,86 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: tetrahydrofurfuryl methacrylate  (C9H14O3, CAS 2455-24-5)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: (tetrahydrofuran-2-yl)methyl methacrylate  (C9H14O3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        tetrahydrofurfurylMethacrylate;
 formula     C9H14O3;
+reviewStatus interim;
 CAS         2455-24-5;
 InChIKey    LCXXNKZQVOXMEH-UHFFFAOYSA-N;
 MW          170.208;      // g/mol [origin=calculated method=formula-sum]
-Tc          707.52;      // K   [origin=predictive method=joback]
+Tc          710.10;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          28.936;      // bar [origin=predictive method=joback]
-omega       0.5338;      // -   [origin=predictive method=lee-kesler]
-Tb          502.53;      // K   [origin=predictive method=joback]
-HvapTb      47212.0;      // J/mol [origin=predictive method=joback]
+omega       0.5338;      // -   [origin=derived method=lee-kesler]
+Tb          504.36;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      51101.6;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.6014694  2012.837  -66.3813);
+    Trange        (240.0  524.4);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1355.1495 -1.095045 0.00034939384);
+    Trange        (240.0  504.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.2872567  0.00133191  0);
+    Trange        (240.0  504.4);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -12.617723;
+        B     2084.114;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  240.0;
+        Tmax  504.4;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.5839646;
+        D     -0.00126082;
+        E     0;
+        Tmin  240.0;
+        Tmax  504.4;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.060367834;
+    B     0;
+    Tc    775.94;
+    n     1.23924;
+    Tmin  240.0;
+    Tmax  504.4;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-25.729 0.91262 -0.0005099 8.88e-08);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-10.863274 0.84347865 -0.00052988719 1.2917499e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -498472.5;      // J/mol ideal gas [network, indicative only]
+    s_298     526.501;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 63831.0; }
 }
 groups
 {
@@ -33,8 +88,3 @@ groups
     joback ( { group CH3; count 1; } { group CH2; count 1; } { group dCH2; count 1; } { group dC; count 1; } { group CH2_ring; count 3; } { group CH_ring; count 1; } { group O_ring; count 1; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "oxolan-2-ylmethyl 2-methylprop-2-enoate" "tetrahydrofurfurylmethacrylate" "methacrylic acid tetrahydrofurfuryl ester" "methacrylic acid, tetrahydrofurfuryl ester" "2-propenoic acid, 2-methyl-, (tetrahydro-2-furanyl)methyl ester" "tetrahydrofuran-2-ylmethyl 2-methylprop-2-enoate" "tetrahydrofuran-2-ylmethyl 2-methylacrylate" "methacrylic acid, tetrahydrofurfuryl ester (8ci)" );
-standardThermochemistry
-{
-    dHf_298   -502250.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     447.36;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-255750.0
-}

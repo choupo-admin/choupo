@@ -30,11 +30,13 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 2; } { group CH2; count 2; } { group CH2O; count 1; } { group CH3N; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 2; } { group CH2O; count 1; } { group CH3N; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 3; } { group CH2; count 3; } { group O; count 1; } { group N; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-ethoxy-n,n-dimethyl-ethanamine" "2-ethoxy-n,n-dimethylethanamine" "n,n-dimethyl-2-ethoxyethylamine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -231860.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     417.07;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=5420.0
 }

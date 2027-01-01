@@ -14,7 +14,7 @@ MW          242.274;      // g/mol [origin=calculated method=formula-sum]
 Tc          920.92;      // K   [origin=predictive method=joback]
 Pc          24.076;      // bar [origin=predictive method=joback]
 omega       0.7554;      // -   [origin=predictive method=lee-kesler]
-Tb          686.76;      // K   [origin=predictive method=joback]
+Tb          686.76;      // K   [origin=predictive method=joback]  indicative only: Joback runs 40-60 K high here
 HvapTb      64677.0;      // J/mol [origin=predictive method=joback]
 
 vaporPressure
@@ -30,11 +30,13 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group ACH; count 8; } { group AC; count 3; } { group ACCH3; count 1; } { group CH3O; count 1; } { group COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 8; } { group AC; count 3; } { group ACCH3; count 1; } { group CH3O; count 1; } { group COO; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group dCH_ring; count 8; } { group dC_ring; count 4; } { group O; count 1; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "(2-methylphenyl) 4-methoxybenzoate" "p-methoxybenzoic acid, 2-methylphenyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -352310.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     577.66;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-134390.0
 }

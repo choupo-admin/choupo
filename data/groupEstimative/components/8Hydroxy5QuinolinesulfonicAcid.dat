@@ -1,0 +1,20 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 8-Hydroxy-5-quinolinesulfonic acid  (C9H7NO4S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        8Hydroxy5QuinolinesulfonicAcid;
+formula     C9H7NO4S;
+reviewStatus interim;
+InChIKey    LGDFHDKSYGVKDC-UHFFFAOYSA-N;
+MW          225.218;      // g/mol [origin=calculated method=formula-sum]
+Tb          728.13;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      72924.0;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.1203454  2356.4467  -155.43);
+    Trange        (600.0  748.1);
+}

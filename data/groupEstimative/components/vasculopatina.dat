@@ -14,7 +14,7 @@ MW          230.129;      // g/mol [origin=calculated method=formula-sum]
 Tc          864.50;      // K   [origin=predictive method=joback]
 Pc          24.459;      // bar [origin=predictive method=joback]
 omega       0.8686;      // -   [origin=predictive method=lee-kesler]
-Tb          653.26;      // K   [origin=predictive method=joback]
+Tb          653.26;      // K   [origin=predictive method=joback]  indicative only: Joback runs 40-60 K high here
 HvapTb      64902.0;      // J/mol [origin=predictive method=joback]
 
 vaporPressure
@@ -30,11 +30,13 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 4; } { group CH; count 1; } { group CHNH; count 1; } { group COOH; count 1; } { group CHCl2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 4; } { group CH; count 1; } { group CHNH; count 1; } { group COOH; count 1; } { group CHCl2; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 4; } { group CH; count 3; } { group Cl; count 2; } { group COOH; count 1; } { group NH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2,2-bis(chloranyl)ethanoic acid;n-propan-2-ylpropan-2-amine" "diisopropylamine dichloroacetate" "dipromonium" "cubisol" "dapocel" "disotat" "kalodil" "oxypangam" "tensicor" "dedyl" "beta-anoxin" "diisopropylammonium dichloroacetate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -664190.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     707.35;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-373980.0
 }

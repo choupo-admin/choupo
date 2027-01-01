@@ -1,40 +1,71 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: coumarin-3-carboxylic acid  (C10H6O4, CAS 531-81-7)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: coumarin-3-carboxylic acid  (C10H6O4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        coumarin3CarboxylicAcid;
 formula     C10H6O4;
+reviewStatus interim;
 CAS         531-81-7;
 InChIKey    ACMLKANOGIVEPB-UHFFFAOYSA-N;
 MW          190.154;      // g/mol [origin=calculated method=formula-sum]
-Tc          908.39;      // K   [origin=predictive method=joback]
+Tc          875.58;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          38.627;      // bar [origin=predictive method=joback]
-omega       0.9946;      // -   [origin=predictive method=lee-kesler]
-Tb          675.07;      // K   [origin=predictive method=joback]
-HvapTb      66367.0;      // J/mol [origin=predictive method=joback]
+omega       0.9946;      // -   [origin=derived method=lee-kesler]
+Tb          650.68;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      71159.7;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.5319171  2333.5788  -135.112);
+    Trange        (470.0  670.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.1982524  0.00164958  0);
+    Trange        (470.0  650.7);
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.7595246;
+        D     -0.00020697;
+        E     0;
+        Tmin  470.0;
+        Tmax  650.7;
+    }
+}
+surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
+{
+    A     0.062206269;
+    B     0;
+    Tc    1001.05;
+    n     1.08819;
+    Tmin  470.0;
+    Tmax  650.7;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-24.78 0.8829 -0.0007046 2.16e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-14.596798 0.81901696 -0.00062807583 1.884916e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -546610.0;      // J/mol ideal-gas [origin=predictive method=joback]
+    s_298     425.98;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-417290.0
 }
 groups
 {
     unifac ( { group CH=C; count 1; } { group ACH; count 4; } { group AC; count 2; } { group COOH; count 1; } { group COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH=C; count 1; } { group ACH; count 4; } { group AC; count 2; } { group COOH; count 1; } { group COO; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group dCH_ring; count 5; } { group dC_ring; count 3; } { group COOH; count 1; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-oxidanylidenechromene-3-carboxylic acid" "3-carboxycoumarin" "2-oxo-2h-chromene-3-carboxylic acid" "2-oxochromene-3-carboxylic acid" "2h-1-benzopyran-3-carboxylic acid, 2-oxo-" "g 1 (rodenticide)" "2-oxobenzopyran-3-carboxylic acid" "g 1 (the rodenticide) (van)" "g 1 (van)" "malonic acid, salicylidene-, delta-lactone" "g 1 (the rodenticide)" "malonic acid, .delta.-lactone" );
-standardThermochemistry
-{
-    dHf_298   -546610.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     425.98;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-417290.0
-}

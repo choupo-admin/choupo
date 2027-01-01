@@ -1,0 +1,29 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pteridine-2(1H)-thione, 3,4-dihydro-  (C6H6N4S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        pteridine21HThione34Dihydro;
+formula     C6H6N4S;
+reviewStatus interim;
+InChIKey    UWWNMAGLGZPJNM-UHFFFAOYSA-N;
+MW          166.202;      // g/mol [origin=calculated method=formula-sum]
+Tc          985.07;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          72.185;      // bar [origin=predictive method=joback]
+omega       0.6647;      // -   [origin=derived method=lee-kesler]
+Tb          668.59;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      57973.6;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.863514  2196.9172  -99.1124);
+    Trange        (200.0  688.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.234397  0.00148153  0);
+    Trange        (200.0  668.6);
+}

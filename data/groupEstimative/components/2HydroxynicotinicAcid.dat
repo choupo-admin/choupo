@@ -1,0 +1,35 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-hydroxynicotinic acid  (C6H5NO3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        2HydroxynicotinicAcid;
+formula     C6H5NO3;
+reviewStatus interim;
+InChIKey    UEYQJQVBUVAELZ-UHFFFAOYSA-N;
+MW          139.110;      // g/mol [origin=calculated method=formula-sum]
+Tc          831.50;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          66.748;      // bar [origin=predictive method=joback]
+omega       0.9771;      // -   [origin=derived method=lee-kesler]
+Tb          595.25;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      69097.0;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.7878312  2245.0366  -125.781);
+    Trange        (200.0  615.2);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1816.313 -1.7947732 0.00066212665);
+    Trange        (200.0  595.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.8218935  0.00195181  0);
+    Trange        (200.0  595.2);
+}

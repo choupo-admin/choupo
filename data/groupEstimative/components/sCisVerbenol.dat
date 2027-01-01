@@ -1,25 +1,62 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: (s)-cis-verbenol  (C10H16O, CAS 1845-30-3)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: (-)-cis-verbenol  (C10H16O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        sCisVerbenol;
 formula     C10H16O;
+reviewStatus interim;
 CAS         1845-30-3;
 InChIKey    WONIGEXYPVIKFS-YIZRAAEISA-N;
 MW          152.237;      // g/mol [origin=calculated method=formula-sum]
-Tc          729.57;      // K   [origin=predictive method=joback]
+Tc          681.11;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          30.830;      // bar [origin=predictive method=joback]
-omega       0.7464;      // -   [origin=predictive method=lee-kesler]
-Tb          533.37;      // K   [origin=predictive method=joback]
-HvapTb      53716.0;      // J/mol [origin=predictive method=joback]
+omega       0.7464;      // -   [origin=derived method=lee-kesler]
+Tb          497.95;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      50121.4;      // J/mol [origin=derived method=Clapeyron]
+Tm          343.60;      // K   [origin=measured doi=10.1016/j.jct.2013.01.009]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.3436253  1782.1787  -87.1074);
+    Trange        (343.6  517.9);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1230.9487 -0.94421307 0.00028236035);
+    Trange        (343.6  497.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // measured-fit
+    // sources: doi:10.1016/j.jct.2013.01.009
+    coefficients  (0  0  5.307891  0.00178496  0);
+    Trange        (343.6  497.9);
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.772596;
+        D     -0.00077045;
+        E     0;
+        Tmin  343.6;
+        Tmax  497.9;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.043227905;
+    B     0;
+    Tc    766.07;
+    n     0.803904;
+    Tmin  343.6;
+    Tmax  497.9;
 }
 idealGasHeatCapacity
 {
@@ -27,14 +64,16 @@ idealGasHeatCapacity
     coefficients  (-122.55 1.40346 -0.00128664 5.072e-07);
     Trange        (200 1000);
 }
-groups
-{
-    unifac ( { group CH3; count 3; } { group CH2; count 1; } { group CH; count 3; } { group C; count 1; } { group CH=C; count 1; } { group OH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
-    joback ( { group CH3; count 3; } { group CH2_ring; count 1; } { group CH_ring; count 3; } { group C_ring; count 1; } { group dCH_ring; count 1; } { group dC_ring; count 1; } { group OH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
-}
-aliases     ( "(1s,2s,5s)-4,6,6-trimethylbicyclo[3.1.1]hept-3-en-2-ol" "bicyclo(3.1.1)hept-3-en-2-ol,4,6,6-trimethyl-,(1s,2s,5s)-" "(+)-cis-verbenol" "cis-verbenol" "(1s,2s)-4,6,6-trimethylbicyclo[3.1.1]hept-3-en-2-ol" "bicyclo(3.1.1)hept-3-en-2-ol, 4,6,6-trimethyl-, (1s,2s,5s)-" "(1s-(1alpha,2beta,5alpha))-4,6,6-trimethylbicyclo(3.1.1)hept-3-en-2-ol" "bicyclo(3.1.1)hept-3-en-2-ol, 4,6,6-trimethyl-, (1r,2r,5r)-rel-" "bicyclo(3.1.1)hept-3-en-2-ol, 4,6,6-trimethyl-, (1alpha,2beta,5alpha)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -241650.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     377.07;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=5320.0
 }
+groups
+{
+    unifac ( { group CH3; count 3; } { group CH2; count 1; } { group CH; count 3; } { group C; count 1; } { group CH=C; count 1; } { group OH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 3; } { group CH=C; count 1; } { group c-CH2; count 1; } { group c-CH; count 3; } { group c-C; count 1; } { group OH_s; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 3; } { group CH2_ring; count 1; } { group CH_ring; count 3; } { group C_ring; count 1; } { group dCH_ring; count 1; } { group dC_ring; count 1; } { group OH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "(1s,2s,5s)-4,6,6-trimethylbicyclo[3.1.1]hept-3-en-2-ol" "bicyclo(3.1.1)hept-3-en-2-ol,4,6,6-trimethyl-,(1s,2s,5s)-" "(+)-cis-verbenol" "cis-verbenol" "(1s,2s)-4,6,6-trimethylbicyclo[3.1.1]hept-3-en-2-ol" "bicyclo(3.1.1)hept-3-en-2-ol, 4,6,6-trimethyl-, (1s,2s,5s)-" "(1s-(1alpha,2beta,5alpha))-4,6,6-trimethylbicyclo(3.1.1)hept-3-en-2-ol" "bicyclo(3.1.1)hept-3-en-2-ol, 4,6,6-trimethyl-, (1r,2r,5r)-rel-" "bicyclo(3.1.1)hept-3-en-2-ol, 4,6,6-trimethyl-, (1alpha,2beta,5alpha)-" );

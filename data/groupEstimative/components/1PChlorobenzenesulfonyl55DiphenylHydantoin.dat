@@ -1,0 +1,26 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1-(p-Chlorobenzenesulfonyl)-5,5-diphenyl-hydantoin  (C21H15ClN2O4S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        1PChlorobenzenesulfonyl55DiphenylHydantoin;
+formula     C21H15ClN2O4S;
+reviewStatus interim;
+InChIKey    ARUSAIJPUSNEOA-UHFFFAOYSA-N;
+MW          426.871;      // g/mol [origin=calculated method=formula-sum]
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1954.5244 -2.347573 0.0010205535);
+    Trange        (200.0  550.0);
+}
+surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
+{
+    A     0.17030163;
+    B     0;
+    Tc    1153.85;
+    n     4.02723;
+    Tmin  200.0;
+    Tmax  550.0;
+}

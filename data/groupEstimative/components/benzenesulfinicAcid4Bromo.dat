@@ -1,0 +1,20 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: benzenesulfinic acid, 4-bromo-  (C6H5BrO2S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        benzenesulfinicAcid4Bromo;
+formula     C6H5BrO2S;
+reviewStatus interim;
+InChIKey    QBLQHDHWTVMHRH-UHFFFAOYSA-N;
+MW          221.068;      // g/mol [origin=calculated method=formula-sum]
+Tb          573.67;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      61107.4;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.6634341  2236.818  -93.4336);
+    Trange        (200.0  593.7);
+}

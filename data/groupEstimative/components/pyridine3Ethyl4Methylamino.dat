@@ -1,0 +1,57 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyridine, 3-ethyl-4-methylamino-  (C8H12N2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        pyridine3Ethyl4Methylamino;
+formula     C8H12N2;
+reviewStatus interim;
+InChIKey    ROUXTDYIQSLWBU-UHFFFAOYSA-N;
+MW          136.198;      // g/mol [origin=calculated method=formula-sum]
+Tc          813.80;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          31.071;      // bar [origin=predictive method=joback]
+omega       0.4768;      // -   [origin=derived method=lee-kesler]
+Tb          568.58;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      63146.0;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.7979707  2250.9585  -98.8729);
+    Trange        (200.0  588.6);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1385.4058 -1.3352303 0.00048678536);
+    Trange        (200.0  568.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.0942028  0.00157343  0);
+    Trange        (200.0  568.6);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.749504;
+        B     2721.7778;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  568.6;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.067172083;
+    B     0;
+    Tc    874.74;
+    n     1.2317;
+    Tmin  200.0;
+    Tmax  568.6;
+}

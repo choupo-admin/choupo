@@ -1,0 +1,57 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-(3,4-dihydroxyphenyl)ethyl octanoate  (C16H24O4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        234DihydroxyphenylEthylOctanoate;
+formula     C16H24O4;
+reviewStatus interim;
+InChIKey    BSMMTDHVUMNCEC-UHFFFAOYSA-N;
+MW          280.364;      // g/mol [origin=calculated method=formula-sum]
+Tc          857.76;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          22.250;      // bar [origin=predictive method=joback]
+omega       1.2897;      // -   [origin=derived method=lee-kesler]
+Tb          680.39;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      65147.2;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.0304625  2203.6647  -132.86);
+    Trange        (360.0  700.4);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1427.8633 -1.2965858 0.00042215806);
+    Trange        (360.0  680.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  6.0203665  0.00105015  0);
+    Trange        (360.0  680.4);
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.4550054;
+        D     -0.00090938;
+        E     0;
+        Tmin  360.0;
+        Tmax  680.4;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.059896832;
+    B     0;
+    Tc    1046.75;
+    n     1.586;
+    Tmin  360.0;
+    Tmax  680.4;
+}

@@ -30,11 +30,13 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 1; } { group CH2; count 5; } { group CH_C; count 1; } { group C_C; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 5; } { group CHtripleC; count 1; } { group CtripleC; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2; count 5; } { group tCH; count 1; } { group tC; count 3; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "deca-1,5-diyne" "1,5-decadiyne;timtec-bb sbb008878;1,5-decadiynne;decadiynne;1,5-decadiyne (9ci);1,5-decadiyne 96%" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   314470.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     486.77;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=459190.0
 }

@@ -1,0 +1,38 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4-bromo-1,8-naphthalic anhydride  (C12H5BrO3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        4Bromo18NaphthalicAnhydride;
+formula     C12H5BrO3;
+reviewStatus interim;
+InChIKey    DTUOTSLAFJCQHN-UHFFFAOYSA-N;
+MW          277.073;      // g/mol [origin=calculated method=formula-sum]
+Tc          972.06;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          38.245;      // bar [origin=predictive method=joback]
+omega       0.9350;      // -   [origin=derived method=lee-kesler]
+Tb          717.67;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      67420.4;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.0241821  2361.7091  -129.954);
+    Trange        (500.0  737.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.3520117  0.0015907  0);
+    Trange        (500.0  717.7);
+}
+surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
+{
+    A     0.068136928;
+    B     0;
+    Tc    1104.10;
+    n     1.56857;
+    Tmin  500.0;
+    Tmax  717.7;
+}

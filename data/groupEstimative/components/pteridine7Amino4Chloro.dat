@@ -1,0 +1,42 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pteridine, 7-amino-4-chloro-  (C6H4ClN5)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        pteridine7Amino4Chloro;
+formula     C6H4ClN5;
+reviewStatus interim;
+InChIKey    FCLLONQOWRHUOE-UHFFFAOYSA-N;
+MW          181.583;      // g/mol [origin=calculated method=formula-sum]
+Tc          886.73;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          66.748;      // bar [origin=predictive method=joback]
+omega       0.8295;      // -   [origin=derived method=lee-kesler]
+Tb          621.72;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      48555.8;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (3.6075691  1977.2047  -72.7802);
+    Trange        (200.0  641.7);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -15.565962;
+        B     3794.1357;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  621.7;
+    }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-4.9747503 0.6146861 -0.00042487399 9.8914652e-08);
+    Trange        (298.15  1000);
+}

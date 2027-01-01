@@ -1,0 +1,42 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,3,3’,4,5,5’,6-heptachlorobiphenyl  (C12H3Cl7)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        2334556Heptachlorobiphenyl;
+formula     C12H3Cl7;
+reviewStatus interim;
+InChIKey    ZUTDUGMNROUBOX-UHFFFAOYSA-N;
+MW          395.306;      // g/mol [origin=calculated method=formula-sum]
+Tc          991.87;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          23.293;      // bar [origin=predictive method=joback]
+omega       0.7943;      // -   [origin=derived method=lee-kesler]
+Tb          745.31;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      60450.8;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.5868619  2256.1666  -115.302);
+    Trange        (200.0  765.3);
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -2.1051734;
+        D     -0.00047543;
+        E     0;
+        Tmin  200.0;
+        Tmax  745.3;
+    }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (21.636537 1.2153961 -0.0011573862 4.2640054e-07);
+    Trange        (298.15  1000);
+}

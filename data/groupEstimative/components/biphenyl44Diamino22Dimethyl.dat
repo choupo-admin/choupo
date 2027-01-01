@@ -1,0 +1,51 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: biphenyl, 4,4-diamino-2,2'-dimethyl-  (C14H16N2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        biphenyl44Diamino22Dimethyl;
+formula     C14H16N2;
+reviewStatus interim;
+InChIKey    QYIMZXITLDTULQ-UHFFFAOYSA-N;
+MW          212.296;      // g/mol [origin=calculated method=formula-sum]
+Tc          1004.10;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          29.345;      // bar [origin=predictive method=joback]
+omega       0.8446;      // -   [origin=derived method=lee-kesler]
+Tb          746.57;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      49290.6;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.0494516  2005.6067  -87.6449);
+    Trange        (200.0  766.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.727498  0.00091951  0);
+    Trange        (200.0  746.6);
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.7000532;
+        D     -4.564e-05;
+        E     0;
+        Tmin  200.0;
+        Tmax  746.6;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.075188516;
+    B     0;
+    Tc    1148.58;
+    n     1.60739;
+    Tmin  200.0;
+    Tmax  746.6;
+}

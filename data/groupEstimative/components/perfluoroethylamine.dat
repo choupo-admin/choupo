@@ -1,0 +1,64 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: perfluoroethylamine  (C2F7N)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        perfluoroethylamine;
+formula     C2F7N;
+reviewStatus interim;
+InChIKey    XEIJMVGQZDKEPZ-UHFFFAOYSA-N;
+MW          171.015;      // g/mol [origin=calculated method=formula-sum]
+Tc          352.32;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          35.054;      // bar [origin=predictive method=joback]
+omega       0.3725;      // -   [origin=derived method=lee-kesler]
+Tb          238.36;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      21269.6;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.1607252  882.88935  -25.8737);
+    Trange        (200.0  258.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.6829218  0.00199396  0);
+    Trange        (200.0  238.4);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.227585;
+        B     905.11902;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  238.4;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.4577532;
+        D     -0.00443894;
+        E     0;
+        Tmin  200.0;
+        Tmax  238.4;
+    }
+}
+surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
+{
+    A     0.59846991;
+    B     0;
+    Tc    366.71;
+    n     3.04725;
+    Tmin  200.0;
+    Tmax  238.4;
+}

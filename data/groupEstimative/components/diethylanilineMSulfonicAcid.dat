@@ -1,0 +1,20 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Diethylaniline-m-sulfonic acid  (C10H15NO3S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        diethylanilineMSulfonicAcid;
+formula     C10H15NO3S;
+reviewStatus interim;
+InChIKey    TYXZQVMCGZKDEK-UHFFFAOYSA-N;
+MW          229.294;      // g/mol [origin=calculated method=formula-sum]
+Tb          662.26;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      69752.4;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.4001956  2324.7054  -133.258);
+    Trange        (550.0  682.3);
+}

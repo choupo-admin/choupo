@@ -11,16 +11,8 @@ formula     C19H38O2;
 CAS         69868-08-2;
 InChIKey    GLPAVTPSAJIFMB-UHFFFAOYSA-N;
 MW          298.511;      // g/mol [origin=calculated method=formula-sum]
-Tc          960.86;      // K   [origin=predictive method=joback]
-Pc          11.530;      // bar [origin=predictive method=joback]
-omega       1.0145;      // -   [origin=predictive method=lee-kesler]
-Tb          779.39;      // K   [origin=predictive method=joback]
-HvapTb      74664.0;      // J/mol [origin=predictive method=joback]
+// Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
 
-vaporPressure
-{
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
-}
 idealGasHeatCapacity
 {
     model         polynomial;   // J/(mol K), T in K [est: joback_gc]
@@ -30,11 +22,13 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 2; } { group CH2; count 15; } { group CH; count 1; } { group COOH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 15; } { group CH; count 1; } { group COOH; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group CH2; count 15; } { group CH; count 1; } { group COOH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "heptadecanoic acid, 2-ethyl-" "2-ethylheptadecanoicacid" "heptadecanoic acid,2-ethyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -791040.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     939.7;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-237250.0
 }

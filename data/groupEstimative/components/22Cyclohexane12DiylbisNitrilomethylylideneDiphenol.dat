@@ -1,0 +1,45 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,2'-[cyclohexane-1,2-diylbis(nitrilomethylylidene)]diphenol  (C20H22N2O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        22Cyclohexane12DiylbisNitrilomethylylideneDiphenol;
+formula     C20H22N2O2;
+reviewStatus interim;
+InChIKey    WCSLPBBQHFXWBW-UHFFFAOYSA-N;
+MW          322.408;      // g/mol [origin=calculated method=formula-sum]
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1556.1225 -1.4019981 0.00045449915);
+    Trange        (490.0  550.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  6.2389441  0.00047402  0);
+    Trange        (490.0  550.0);
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.7278508;
+        D     -0.00017471;
+        E     0;
+        Tmin  490.0;
+        Tmax  550.0;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.075437027;
+    B     0;
+    Tc    1153.85;
+    n     2.19231;
+    Tmin  490.0;
+    Tmax  550.0;
+}

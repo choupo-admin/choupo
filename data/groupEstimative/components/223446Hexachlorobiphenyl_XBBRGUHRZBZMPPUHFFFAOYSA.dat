@@ -1,0 +1,55 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,2’,3,4,4’,6’-hexachlorobiphenyl  (C12H4Cl6)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        223446Hexachlorobiphenyl_XBBRGUHRZBZMPPUHFFFAOYSA;
+formula     C12H4Cl6;
+reviewStatus interim;
+InChIKey    XBBRGUHRZBZMPP-UHFFFAOYSA-N;
+MW          360.864;      // g/mol [origin=calculated method=formula-sum]
+Tc          952.52;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          24.507;      // bar [origin=predictive method=joback]
+omega       0.7349;      // -   [origin=derived method=lee-kesler]
+Tb          707.39;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      58898.4;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.6582278  2169.963  -113.293);
+    Trange        (200.0  727.4);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.869656;
+        B     2698.2852;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  707.4;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -2.158726;
+        D     -0.0003873;
+        E     0;
+        Tmin  200.0;
+        Tmax  707.4;
+    }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (0.86773652 1.21399 -0.0011214716 4.0611809e-07);
+    Trange        (298.15  1000);
+}

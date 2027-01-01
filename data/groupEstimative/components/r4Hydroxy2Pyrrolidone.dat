@@ -1,0 +1,57 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: (R)-4-hydroxy-2-pyrrolidone  (C4H7NO2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        r4Hydroxy2Pyrrolidone;
+formula     C4H7NO2;
+reviewStatus interim;
+InChIKey    IOGISYQVOGVIEU-GSVOUGTGSA-N;
+MW          101.105;      // g/mol [origin=calculated method=formula-sum]
+Tc          860.18;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          62.000;      // bar [origin=predictive method=joback]
+omega       0.8309;      // -   [origin=derived method=lee-kesler]
+Tb          606.18;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      63914.8;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.4432377  2167.3716  -117.761);
+    Trange        (400.0  626.2);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1659.0428 -1.4305241 0.00045159134);
+    Trange        (400.0  606.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.8137267  0.00167838  0);
+    Trange        (400.0  606.2);
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.3448532;
+        D     -0.00056209;
+        E     0;
+        Tmin  400.0;
+        Tmax  606.2;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.068071402;
+    B     0;
+    Tc    932.59;
+    n     0.773587;
+    Tmin  400.0;
+    Tmax  606.2;
+}

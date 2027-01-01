@@ -1,0 +1,29 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: purine, 2-mercapto-6,8-dimethyl-  (C7H8N4S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        purine2Mercapto68Dimethyl;
+formula     C7H8N4S;
+reviewStatus interim;
+InChIKey    CICYIQBBTSDPHN-UHFFFAOYSA-N;
+MW          180.229;      // g/mol [origin=calculated method=formula-sum]
+Tc          973.08;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          56.703;      // bar [origin=predictive method=joback]
+omega       0.7514;      // -   [origin=derived method=lee-kesler]
+Tb          681.53;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      58686.1;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.8050871  2187.3127  -105.828);
+    Trange        (200.0  701.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.4241918  0.00136001  0);
+    Trange        (200.0  681.5);
+}

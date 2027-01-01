@@ -1,40 +1,91 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: isopropyl methacrylate  (C7H12O2, CAS 4655-34-9)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 1-methylethyl 2-methyl-2-propenoate  (C7H12O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        isopropylMethacrylate;
 formula     C7H12O2;
+reviewStatus interim;
 CAS         4655-34-9;
 InChIKey    BOQSSGDQNWEFSX-UHFFFAOYSA-N;
 MW          128.171;      // g/mol [origin=calculated method=formula-sum]
-Tc          598.06;      // K   [origin=predictive method=joback]
+Tc          571.47;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          29.861;      // bar [origin=predictive method=joback]
-omega       0.4151;      // -   [origin=predictive method=lee-kesler]
-Tb          414.10;      // K   [origin=predictive method=joback]
-HvapTb      37605.0;      // J/mol [origin=predictive method=joback]
+omega       0.4151;      // -   [origin=derived method=lee-kesler]
+Tb          395.69;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      37007.1;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.1342254  1380.5626  -61.2904);
+    Trange        (200.0  415.7);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1276.3037 -1.4864166 0.00066476163);
+    Trange        (200.0  395.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.0470016  0.00148542  0);
+    Trange        (200.0  395.7);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.148108;
+        B     1137.5352;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  395.7;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.4252844;
+        D     -0.00214443;
+        E     0;
+        Tmin  200.0;
+        Tmax  395.7;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.072721591;
+    B     0;
+    Tc    608.75;
+    n     1.58093;
+    Tmin  200.0;
+    Tmax  395.7;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (17.57 0.59986 -0.0002908 3.37e-08);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-13.955781 0.75076067 -0.0004748716 1.1901979e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -406852.0;      // J/mol ideal gas [network, indicative only]
+    s_298     464.635;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 43597.0; }
 }
 groups
 {
     unifac ( { group CH3; count 3; } { group CH; count 1; } { group CH2=C; count 1; } { group COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 3; } { group CH; count 1; } { group CH2=C; count 1; } { group COO; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 3; } { group CH; count 1; } { group dCH2; count 1; } { group dC; count 1; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "propan-2-yl 2-methylprop-2-enoate" "methacrylic acid, isopropyl ester" "2-propenoic acid, 2-methyl-, 1-methylethyl ester" "isopropyl 2-methyl-2-propenoate" "1-methylethyl 2-methyl-2-propenoate" "acrylic acid, 2-methyl-, isopropyl ester" "isopropyl 2-methylacrylate" "methacrylic acid isopropyl ester" "2-propenoic acid,2-methyl-, 1-methylethyl ester" );
-standardThermochemistry
-{
-    dHf_298   -394730.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     461.67;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-225460.0
-}

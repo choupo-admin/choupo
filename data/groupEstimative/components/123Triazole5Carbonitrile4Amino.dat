@@ -1,0 +1,29 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,2,3-Triazole-5-carbonitrile, 4-amino-  (C3H3N5)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        123Triazole5Carbonitrile4Amino;
+formula     C3H3N5;
+reviewStatus interim;
+InChIKey    RWNZAMWJEFJGJT-UHFFFAOYSA-N;
+MW          109.092;      // g/mol [origin=calculated method=formula-sum]
+Tc          919.70;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          70.380;      // bar [origin=predictive method=joback]
+omega       0.7888;      // -   [origin=derived method=lee-kesler]
+Tb          638.55;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      50592.3;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (3.5596073  1948.7968  -90.1968);
+    Trange        (200.0  658.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.8928347  0.00166558  0);
+    Trange        (200.0  638.6);
+}

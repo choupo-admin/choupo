@@ -1,0 +1,57 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4,9-Dihydroxystearic acid  (C18H36O4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        49DihydroxystearicAcid;
+formula     C18H36O4;
+reviewStatus interim;
+InChIKey    YIUWRELUUDYPCW-UHFFFAOYSA-N;
+MW          316.482;      // g/mol [origin=calculated method=formula-sum]
+Tc          867.36;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          14.165;      // bar [origin=predictive method=joback]
+omega       1.2338;      // -   [origin=derived method=lee-kesler]
+Tb          705.71;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      77643.7;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.2767982  2240.1541  -181.222);
+    Trange        (410.0  725.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  6.4730697  0.00052127  0);
+    Trange        (410.0  705.7);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -21.811394;
+        B     6940.3838;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  410.0;
+        Tmax  705.7;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.0651628;
+    B     0;
+    Tc    1085.72;
+    n     2.13519;
+    Tmin  410.0;
+    Tmax  705.7;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-33.677355 1.984624 -0.0011497303 2.4918029e-07);
+    Trange        (298.15  1000);
+}

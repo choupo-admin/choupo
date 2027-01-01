@@ -1,0 +1,80 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: m-Ethoxyphenyl isothiocyanate  (C9H9NOS)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        mEthoxyphenylIsothiocyanate;
+formula     C9H9NOS;
+reviewStatus interim;
+InChIKey    QETAUIVXAOCKML-UHFFFAOYSA-N;
+MW          179.237;      // g/mol [origin=calculated method=formula-sum]
+Tb          558.23;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      55585.8;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.4530036  2122.7648  -80.9125);
+    Trange        (200.0  578.2);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1493.1173 -1.2842842 0.00042904123);
+    Trange        (200.0  558.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.2840679  0.00121944  0);
+    Trange        (200.0  558.2);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -12.05851;
+        B     1912.0969;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  558.2;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.7360114;
+        D     -0.00065698;
+        E     0;
+        Tmin  200.0;
+        Tmax  558.2;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.067665142;
+    B     0;
+    Tc    858.81;
+    n     1.22615;
+    Tmin  200.0;
+    Tmax  558.2;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-26.217459 0.90803181 -0.00065225715 1.8428253e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   100081.0;      // J/mol ideal gas [network, indicative only]
+    s_298     481.227;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 66501.0; }
+}

@@ -1,40 +1,91 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: biphenylene  (C12H8, CAS 259-79-0)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: biphenylene  (C12H8)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        biphenylene;
 formula     C12H8;
+reviewStatus interim;
 CAS         259-79-0;
 InChIKey    IFVTZJHWGZSXFD-UHFFFAOYSA-N;
 MW          152.196;      // g/mol [origin=calculated method=formula-sum]
-Tc          779.84;      // K   [origin=predictive method=joback]
+Tc          803.77;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          36.731;      // bar [origin=predictive method=joback]
-omega       0.4649;      // -   [origin=predictive method=lee-kesler]
-Tb          536.08;      // K   [origin=predictive method=joback]
-HvapTb      47888.0;      // J/mol [origin=predictive method=joback]
+omega       0.4649;      // -   [origin=derived method=lee-kesler]
+Tb          552.53;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      50838.1;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network anchored to measurements
+    // sources: doi:10.1021/je800300x
+    coefficients  (4.135828  1961.0873  -77.7043);
+    Trange        (400.0  572.5);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1376.812 -0.87889625 0.00022126263);
+    Trange        (400.0  552.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.0311127  0.00131046  0);
+    Trange        (400.0  552.5);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -11.411963;
+        B     1812.2163;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  400.0;
+        Tmax  552.5;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -2.0895168;
+        D     0.00016259;
+        E     0;
+        Tmin  400.0;
+        Tmax  552.5;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.049879539;
+    B     0;
+    Tc    850.05;
+    n     0.607218;
+    Tmin  400.0;
+    Tmax  552.5;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-88.05 1.0732 -0.00097212 3.5e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-83.218001 1.1155884 -0.00093790189 3.2107463e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   270730.0;      // J/mol ideal-gas [origin=predictive method=joback]
+    s_298     290.58;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=360480.0
 }
 groups
 {
     unifac ( { group ACH; count 8; } { group AC; count 4; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 8; } { group AC; count 4; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group dCH_ring; count 8; } { group dC_ring; count 4; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "diphenylene" "cyclobutadibenzene" "dibenzocyclobutadiene" "1,1'-biphenylene" "biphenylene (8ci)(9ci)" );
-standardThermochemistry
-{
-    dHf_298   270730.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     290.58;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=360480.0
-}

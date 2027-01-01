@@ -1,0 +1,76 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: trans-1-Methyl-4-isopropylcy-clohexane  (C10H20)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        trans1Methyl4IsopropylcyClohexane;
+formula     C10H20;
+reviewStatus interim;
+InChIKey    CFJYNSNXFXLKNS-MGCOHNPYSA-N;
+MW          140.270;      // g/mol [origin=calculated method=formula-sum]
+Tc          641.53;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          25.050;      // bar [origin=predictive method=joback]
+omega       0.3115;      // -   [origin=derived method=lee-kesler]
+Tb          441.14;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      39265.2;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (3.8468263  1399.9471  -76.6776);
+    Trange        (200.0  461.1);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1099.5254 -1.1802967 0.00048716527);
+    Trange        (200.0  441.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.9996815  0.00196062  0);
+    Trange        (200.0  441.1);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -11.546728;
+        B     1426.7386;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  441.1;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.6155918;
+        D     -0.00194251;
+        E     0;
+        Tmin  200.0;
+        Tmax  441.1;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.062264518;
+    B     0;
+    Tc    678.68;
+    n     1.57897;
+    Tmin  200.0;
+    Tmax  441.1;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-44.043278 1.0231057 -0.00065797876 1.7436551e-07);
+    Trange        (298.15  1000);
+}

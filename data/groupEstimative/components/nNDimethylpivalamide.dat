@@ -1,40 +1,90 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: n,n-dimethylpivalamide  (C7H15NO, CAS 24331-71-3)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: N, N -dimethyl-tert-butylcarboxamide  (C7H15NO)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        nNDimethylpivalamide;
 formula     C7H15NO;
+reviewStatus interim;
 CAS         24331-71-3;
 InChIKey    RLVGHTRVYWUWSH-UHFFFAOYSA-N;
 MW          129.203;      // g/mol [origin=calculated method=formula-sum]
-Tc          609.26;      // K   [origin=predictive method=joback]
+Tc          631.92;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          30.524;      // bar [origin=predictive method=joback]
-omega       0.4356;      // -   [origin=predictive method=lee-kesler]
-Tb          422.84;      // K   [origin=predictive method=joback]
-HvapTb      38669.0;      // J/mol [origin=predictive method=joback]
+omega       0.4356;      // -   [origin=derived method=lee-kesler]
+Tb          438.57;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      41539.6;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.2228853  1576.5668  -64.7275);
+    Trange        (200.0  458.6);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1142.0461 -0.97500677 0.00033459792);
+    Trange        (200.0  438.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.0777381  0.00136227  0);
+    Trange        (200.0  438.6);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.002895;
+        B     1216.6834;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  438.6;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.5483802;
+        D     -0.00169874;
+        E     0;
+        Tmin  200.0;
+        Tmax  438.6;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.058333361;
+    B     0;
+    Tc    674.73;
+    n     1.27091;
+    Tmin  200.0;
+    Tmax  438.6;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-31.28 0.8906 -0.0006227 1.7236e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-17.781773 0.79406125 -0.00047146323 1.0634006e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -241610.0;      // J/mol ideal-gas [origin=predictive method=joback]
+    s_298     432.57;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-7240.0
 }
 groups
 {
     unifac ( { group CH3; count 3; } { group C; count 1; } { group CON_CH3_2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 3; } { group C; count 1; } { group AM_CH3_2; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 5; } { group C; count 1; } { group CdO; count 1; } { group N; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "n,n,2,2-tetramethylpropanamide" "n,n,2,2-tetramethylpropionamide" "nn-dimethylpivalamide" "n,n-dimethyl-tert-butylcarboxamide" "propanamide,n,n,2,2-tetramethyl-" "2,2-dimethyl-n,n-dimethylpropanamide" "propionamide,n,n,2,2-tetramethyl- (8ci); 2,2,n,n-tetramethylpropanamide;2,2,n,n-tetramethylpropionamide; n,n,2,2-tetramethylpropionamide;n,n-dimethylpivalamide" );
-standardThermochemistry
-{
-    dHf_298   -241610.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     432.57;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-7240.0
-}

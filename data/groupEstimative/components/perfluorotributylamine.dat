@@ -1,0 +1,64 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: perfluorotributylamine  (C12F27N)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        perfluorotributylamine;
+formula     C12F27N;
+reviewStatus interim;
+InChIKey    RVZRBWKZFJCCIB-UHFFFAOYSA-N;
+MW          671.085;      // g/mol [origin=calculated method=formula-sum]
+Tc          555.14;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          8.863;      // bar [origin=predictive method=joback]
+omega       0.7642;      // -   [origin=derived method=lee-kesler]
+Tb          449.38;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      42122.8;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (3.8602512  1363.6746  -95.5988);
+    Trange        (200.0  469.4);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (2265.1954 -1.5389752 0.00043523377);
+    Trange        (200.0  449.4);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -11.709945;
+        B     1751.2545;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  449.4;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -2.450662;
+        D     -0.0009085;
+        E     0;
+        Tmin  200.0;
+        Tmax  449.4;
+    }
+}
+surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
+{
+    A     0.038140363;
+    B     0;
+    Tc    691.36;
+    n     1.35581;
+    Tmin  200.0;
+    Tmax  449.4;
+}

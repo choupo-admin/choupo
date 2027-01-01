@@ -1,0 +1,41 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: hydrazine, (4-carboxy)phenyl-  (C7H8N2O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        hydrazine4CarboxyPhenyl;
+formula     C7H8N2O2;
+reviewStatus interim;
+InChIKey    PCNFLKVWBDNNOW-UHFFFAOYSA-N;
+MW          152.153;      // g/mol [origin=calculated method=formula-sum]
+Tc          949.88;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          49.944;      // bar [origin=predictive method=joback]
+omega       1.0276;      // -   [origin=derived method=lee-kesler]
+Tb          696.97;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      78922.6;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.5303033  2412.3317  -163.811);
+    Trange        (200.0  717.0);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1934.6605 -2.333658 0.00097160559);
+    Trange        (200.0  697.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.2545265  0.00128209  0);
+    Trange        (200.0  697.0);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-9.1973362 0.72474565 -0.00047595496 1.1510473e-07);
+    Trange        (298.15  1000);
+}

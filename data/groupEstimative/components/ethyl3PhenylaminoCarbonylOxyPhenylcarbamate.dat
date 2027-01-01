@@ -1,0 +1,26 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Ethyl [3-[[(phenylamino)carbonyl]oxy]phenylcarbamate]  (C16H16N2O4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        ethyl3PhenylaminoCarbonylOxyPhenylcarbamate;
+formula     C16H16N2O4;
+reviewStatus interim;
+InChIKey    WZJZMXBKUWKXTQ-UHFFFAOYSA-N;
+MW          300.314;      // g/mol [origin=calculated method=formula-sum]
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1846.1837 -2.0300874 0.00078194022);
+    Trange        (400.0  550.0);
+}
+surfaceTension   // network, screening only
+{
+    A     0.10160502;
+    B     0;
+    Tc    1153.85;
+    n     2.59355;
+    Tmin  400.0;
+    Tmax  550.0;
+}

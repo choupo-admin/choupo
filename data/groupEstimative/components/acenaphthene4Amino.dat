@@ -1,0 +1,70 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: acenaphthene, 4-amino-  (C12H11N)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        acenaphthene4Amino;
+formula     C12H11N;
+reviewStatus interim;
+InChIKey    USPFODDAZNDECA-UHFFFAOYSA-N;
+MW          169.227;      // g/mol [origin=calculated method=formula-sum]
+Tc          968.98;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          37.000;      // bar [origin=predictive method=joback]
+omega       0.6510;      // -   [origin=derived method=lee-kesler]
+Tb          688.68;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      58650.1;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.7778481  2202.8631  -104.695);
+    Trange        (200.0  708.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.2412913  0.00139477  0);
+    Trange        (200.0  688.7);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.819446;
+        B     3106.5483;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  688.7;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.8595478;
+        D     -3.066e-05;
+        E     0;
+        Tmin  200.0;
+        Tmax  688.7;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.069183866;
+    B     0;
+    Tc    1059.51;
+    n     1.26137;
+    Tmin  200.0;
+    Tmax  688.7;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-77.130936 1.2446036 -0.00096347603 3.0373484e-07);
+    Trange        (298.15  1000);
+}

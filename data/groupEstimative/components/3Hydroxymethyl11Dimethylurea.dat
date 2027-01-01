@@ -30,11 +30,13 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group OH; count 1; } { group CH2NH; count 1; } { group CON_CH3_2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group OH_p; count 1; } { group CH2NH; count 1; } { group AM_CH3_2; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group CH2; count 1; } { group OH; count 1; } { group CdO; count 1; } { group NH; count 1; } { group N; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "3-(hydroxymethyl)-1,1-dimethyl-urea" "urea, n'-(hydroxymethyl)-n,n-dimethyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -269700.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     446.13;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-82770.0
 }

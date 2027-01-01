@@ -1,0 +1,76 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: N-Methylformanilide  (C8H9NO)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        nMethylformanilide;
+formula     C8H9NO;
+reviewStatus interim;
+InChIKey    JIKUXBYRTXDNIY-UHFFFAOYSA-N;
+MW          135.166;      // g/mol [origin=calculated method=formula-sum]
+Tc          772.46;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          39.906;      // bar [origin=predictive method=joback]
+omega       0.5058;      // -   [origin=derived method=lee-kesler]
+Tb          531.78;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      58712.6;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.7871025  2108.1006  -90.8835);
+    Trange        (290.0  551.8);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1400.1271 -1.1019139 0.00033780034);
+    Trange        (290.0  531.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.9767032  0.00150411  0);
+    Trange        (290.0  531.8);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.018169;
+        B     1958.8456;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  290.0;
+        Tmax  531.8;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.6470552;
+        D     -0.00067149;
+        E     0;
+        Tmin  290.0;
+        Tmax  531.8;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.063727527;
+    B     0;
+    Tc    818.12;
+    n     0.896184;
+    Tmin  290.0;
+    Tmax  531.8;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-30.257105 0.73344034 -0.00052834935 1.5283406e-07);
+    Trange        (298.15  1000);
+}

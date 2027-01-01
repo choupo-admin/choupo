@@ -1,0 +1,63 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3-Ketopimelic acid  (C7H10O5)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        3KetopimelicAcid;
+formula     C7H10O5;
+reviewStatus interim;
+InChIKey    IYNRULSFFKEOLT-UHFFFAOYSA-N;
+MW          174.152;      // g/mol [origin=calculated method=formula-sum]
+Tc          821.57;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          36.776;      // bar [origin=predictive method=joback]
+omega       1.3420;      // -   [origin=derived method=lee-kesler]
+Tb          634.59;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      79737.6;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.9701976  2382.9751  -154.584);
+    Trange        (420.0  654.6);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1790.1074 -1.8373947 0.00065450155);
+    Trange        (420.0  634.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.2518486  0.00160208  0);
+    Trange        (420.0  634.6);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.977354;
+        B     3629.1445;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  420.0;
+        Tmax  634.6;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.062848811;
+    B     0;
+    Tc    976.29;
+    n     1.08277;
+    Tmin  420.0;
+    Tmax  634.6;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (25.75688 0.66536963 -0.00037134892 6.6505795e-08);
+    Trange        (298.15  1000);
+}

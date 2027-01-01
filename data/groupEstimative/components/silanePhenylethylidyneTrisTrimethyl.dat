@@ -16,30 +16,11 @@ CAS         35449-08-2;
 InChIKey    RRMMCVWTYVTPKU-UHFFFAOYSA-N;
 jobackIncomplete   true;   // group atoms do not close the formula
 MW          322.714;      // g/mol [origin=calculated method=formula-sum]
-Tc          831.20;      // K   [origin=predictive method=joback]
-Pc          12.226;      // bar [origin=predictive method=joback]
-omega       0.3368;      // -   [origin=predictive method=lee-kesler]
-Tb          616.21;      // K   [origin=predictive method=joback]
-HvapTb      55298.0;      // J/mol [origin=predictive method=joback]
+// no Joback value: the groups below do not cover the whole molecule
 
-vaporPressure
-{
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
-}
-idealGasHeatCapacity
-{
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (51.511 1.04728 0.0001404 -3.631e-07);
-    Trange        (200 1000);
-}
 groups
 {
     unifac ( { group CH3; count 9; } { group C; count 1; } { group ACH; count 5; } { group ACCH2; count 1; } { group Si; count 3; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
     joback ( { group CH3; count 9; } { group CH2; count 1; } { group C; count 1; } { group dCH_ring; count 5; } { group dC_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "trimethyl-[2-phenyl-1,1-bis(trimethylsilyl)ethyl]silane" "alpha,alpha,alpha-tris(trimethylsilyl)ethylbenzene" "(2-phenylethane-1,1,1-triyl)tris(trimethylsilane)" "(.alpha.,.alpha.,.alpha.-tris(trimethylsilyl)ethylbenzene" );
-standardThermochemistry
-{
-    dHf_298   -501290.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     1052.34;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-106770.0
-}

@@ -1,0 +1,44 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: N-(2-hydroxyphenyl)ethanamide  (C8H9NO2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        n2HydroxyphenylEthanamide;
+formula     C8H9NO2;
+reviewStatus interim;
+InChIKey    ADVGKWPZRIDURE-UHFFFAOYSA-N;
+MW          151.165;      // g/mol [origin=calculated method=formula-sum]
+Tc          814.73;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          48.902;      // bar [origin=predictive method=joback]
+omega       0.8427;      // -   [origin=derived method=lee-kesler]
+Tb          584.38;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      71570.6;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.9551597  2237.7823  -132.251);
+    Trange        (490.0  604.4);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1593.9909 -1.4414407 0.00046493827);
+    Trange        (490.0  584.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.2252119  0.00148069  0);
+    Trange        (490.0  584.4);
+}
+surfaceTension   // network, screening only
+{
+    A     0.054561361;
+    B     0;
+    Tc    899.05;
+    n     0.692856;
+    Tmin  490.0;
+    Tmax  584.4;
+}

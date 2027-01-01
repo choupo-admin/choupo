@@ -11,16 +11,8 @@ formula     C16H33ClO2;
 CAS         68334-56-5;
 InChIKey    KRJPINKFDNZHTL-UHFFFAOYSA-N;
 MW          292.888;      // g/mol [origin=calculated method=formula-sum]
-Tc          886.16;      // K   [origin=predictive method=joback]
-Pc          13.636;      // bar [origin=predictive method=joback]
-omega       1.1350;      // -   [origin=predictive method=lee-kesler]
-Tb          717.27;      // K   [origin=predictive method=joback]
-HvapTb      74296.0;      // J/mol [origin=predictive method=joback]
+// Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
 
-vaporPressure
-{
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
-}
 idealGasHeatCapacity
 {
     model         polynomial;   // J/(mol K), T in K [est: joback_gc]
@@ -30,11 +22,13 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 1; } { group CH2; count 12; } { group CH2Cl; count 1; } { group C2H4O2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 12; } { group CH; count 1; } { group CH2O; count 1; } { group CH2Cl; count 1; } { group OH_s; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2; count 14; } { group CH; count 1; } { group Cl; count 1; } { group OH; count 1; } { group O; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1-chloranyl-3-tridecoxy-propan-2-ol" "1-chloro-3-(tridecyloxy)propan-2-ol" "2-propanol, 1-chloro-3-(tridecyloxy)-" "1-chloro-3-tridecoxypropan-2-ol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -679040.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     865.29;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-172350.0
 }

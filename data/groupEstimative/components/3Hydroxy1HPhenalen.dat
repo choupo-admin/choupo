@@ -1,0 +1,64 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3-Hydroxy-1H-phenalen-  (C13H10O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        3Hydroxy1HPhenalen;
+formula     C13H10O;
+reviewStatus interim;
+InChIKey    COOFKGGFAMDKAE-UHFFFAOYSA-N;
+MW          182.222;      // g/mol [origin=calculated method=formula-sum]
+Tc          895.04;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          37.000;      // bar [origin=predictive method=joback]
+omega       0.9821;      // -   [origin=derived method=lee-kesler]
+Tb          666.07;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      68361.9;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.2889537  2279.3727  -133.905);
+    Trange        (200.0  686.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.3347446  0.00125454  0);
+    Trange        (200.0  666.1);
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.9243604;
+        D     8.082e-05;
+        E     0;
+        Tmin  200.0;
+        Tmax  666.1;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.065295229;
+    B     0;
+    Tc    1024.72;
+    n     1.18104;
+    Tmin  200.0;
+    Tmax  666.1;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-69.702903 1.1444731 -0.00091602583 2.9878713e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   24746.5;      // J/mol ideal gas [network, indicative only]
+    s_298     396.504;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 94838.0; }
+}

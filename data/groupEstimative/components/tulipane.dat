@@ -1,40 +1,90 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: tulipane  (C5H6O2, CAS 547-65-9)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: Dihydro-3-methylene-2(3H)-furanone  (C5H6O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        tulipane;
 formula     C5H6O2;
+reviewStatus interim;
 CAS         547-65-9;
 InChIKey    GSLDEZOOOSBFGP-UHFFFAOYSA-N;
 MW          98.101;      // g/mol [origin=calculated method=formula-sum]
-Tc          575.07;      // K   [origin=predictive method=joback]
+Tc          764.00;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          43.800;      // bar [origin=predictive method=joback]
-omega       0.3843;      // -   [origin=predictive method=lee-kesler]
-Tb          382.79;      // K   [origin=predictive method=joback]
-HvapTb      34512.0;      // J/mol [origin=predictive method=joback]
+omega       0.3843;      // -   [origin=derived method=lee-kesler]
+Tb          508.55;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      50664.8;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.5973948  2060.3969  -59.8244);
+    Trange        (200.0  528.5);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1438.4991 -1.11681 0.00034785332);
+    Trange        (200.0  508.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.6719797  0.00143553  0);
+    Trange        (200.0  508.5);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -10.952705;
+        B     1380.5474;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  508.5;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.3999858;
+        D     -0.00124166;
+        E     0;
+        Tmin  200.0;
+        Tmax  508.5;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.069411253;
+    B     0;
+    Tc    782.38;
+    n     1.02652;
+    Tmin  200.0;
+    Tmax  508.5;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-10.14 0.4839 -0.0003368 8.96e-08);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-6.1355045 0.40366963 -0.00028317202 7.9933974e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -286430.0;      // J/mol ideal-gas [origin=predictive method=joback]
+    s_298     327.98;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-197610.0
 }
 groups
 {
     unifac ( { group CH2; count 2; } { group CH2=C; count 1; } { group COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2=C; count 1; } { group COO; count 1; } { group c-CH2; count 2; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group dCH2; count 1; } { group CH2_ring; count 2; } { group dC_ring; count 1; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "3-methylideneoxolan-2-one" "alpha-methylene-gamma-butyrolactone" "3-methylenedihydro-2(3h)-furanone" "tulipalin a" "2(3h)-furanone, dihydro-3-methylene-" "2-methylenebutyrolactone" "alpha-methylene butyrolactone" "dihydro-3-methylene-2(3h)-furanone" ".alpha.-methylene butyrolactone" "alpha-methylene gamma-butyrolactone" "3-methylenedihydrofuran-2(3h)-one" "a-methylen-r-butyrolactone" );
-standardThermochemistry
-{
-    dHf_298   -286430.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     327.98;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-197610.0
-}

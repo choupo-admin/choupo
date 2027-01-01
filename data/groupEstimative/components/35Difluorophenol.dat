@@ -1,40 +1,90 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 3,5-difluorophenol  (C6H4F2O, CAS 2713-34-0)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 3,5-Difluorophenol  (C6H4F2O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        35Difluorophenol;
 formula     C6H4F2O;
+reviewStatus interim;
 CAS         2713-34-0;
 InChIKey    HJSSBIMVTMYKPD-UHFFFAOYSA-N;
 MW          130.093;      // g/mol [origin=calculated method=formula-sum]
-Tc          657.62;      // K   [origin=predictive method=joback]
+Tc          681.45;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          49.663;      // bar [origin=predictive method=joback]
-omega       0.5361;      // -   [origin=predictive method=lee-kesler]
-Tb          447.70;      // K   [origin=predictive method=joback]
-HvapTb      43268.0;      // J/mol [origin=predictive method=joback]
+omega       0.5361;      // -   [origin=derived method=lee-kesler]
+Tb          463.92;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      49704.7;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.6348931  1776.4502  -80.1728);
+    Trange        (320.0  483.9);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1786.0036 -1.6463064 0.00057831926);
+    Trange        (320.0  463.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.7223199  0.00202152  0);
+    Trange        (320.0  463.9);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.745838;
+        B     2302.9824;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  320.0;
+        Tmax  463.9;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.7979224;
+        D     -0.00058563;
+        E     0;
+        Tmin  320.0;
+        Tmax  463.9;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.061434505;
+    B     0;
+    Tc    713.73;
+    n     0.942038;
+    Tmin  320.0;
+    Tmax  463.9;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-18.91 0.6136 -0.00055592 2.051e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-30.478558 0.6953002 -0.00060468361 2.0948875e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -511640.0;      // J/mol ideal-gas [origin=predictive method=joback]
+    s_298     366.99;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-441820.0
 }
 groups
 {
     unifac ( { group ACH; count 3; } { group ACOH; count 1; } { group ACF; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 3; } { group ACOH; count 1; } { group ACF; count 2; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group dCH_ring; count 3; } { group dC_ring; count 3; } { group F; count 2; } { group OH_phenol; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "3,5-bis(fluoranyl)phenol" "phenol, 3,5-difluoro-" "3,5-difluoro phenol" "phenol,3,5-difluoro-" "3.5-difluorophenol" "phenol derivative, 6" "hjssbimvtmykpd-uhfffaoysa-" "phenol, 3,5-difluoro-;3,5-difluoro phenol;" );
-standardThermochemistry
-{
-    dHf_298   -511640.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     366.99;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-441820.0
-}

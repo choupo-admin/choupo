@@ -1,25 +1,83 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: hexamethyleneimine  (C6H13N, CAS 111-49-9)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: azacycloheptane  (C6H13N)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        hexamethyleneimine;
 formula     C6H13N;
+reviewStatus interim;
 CAS         111-49-9;
 InChIKey    ZSIQJIWKELUFRJ-UHFFFAOYSA-N;
 MW          99.177;      // g/mol [origin=calculated method=formula-sum]
-Tc          637.67;      // K   [origin=predictive method=joback]
+Tc          626.43;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          44.091;      // bar [origin=predictive method=joback]
-omega       0.2867;      // -   [origin=predictive method=lee-kesler]
-Tb          413.92;      // K   [origin=predictive method=joback]
-HvapTb      36618.0;      // J/mol [origin=predictive method=joback]
+omega       0.2867;      // -   [origin=derived method=lee-kesler]
+Tb          406.63;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      38000.9;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network anchored to measurements
+    // sources: doi:10.1016/j.tca.2018.07.016 doi:10.1021/acs.jced.6b00576
+    coefficients  (3.8713904  1244.7995  -84.6139);
+    Trange        (270.0  426.6);
+}
+liquidDensity
+{
+    model         polynomial;   // measured-fit
+    // sources: doi:10.1016/j.tca.2008.12.007
+    coefficients  (1134.0175 -0.83885213 -8.1116989e-05);
+    Trange        (270.0  406.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.7371981  0.00187399  0);
+    Trange        (270.0  406.6);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -11.271908;
+        B     1510.0391;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  270.0;
+        Tmax  406.6;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // measured-fit
+    // sources: doi:10.1021/je0498661
+    {
+        A     0;
+        B     0;
+        C     -1.4333564;
+        D     -0.00191108;
+        E     0;
+        Tmin  270.0;
+        Tmax  406.6;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.052654084;
+    B     0;
+    Tc    626.43;
+    n     0.829672;
+    Tmin  270.0;
+    Tmax  406.6;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -53172.0;      // J/mol ideal gas [network, indicative only]
+    s_298     336.715;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 46459.7; }
 }
 idealGasHeatCapacity
 {
@@ -30,11 +88,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH2; count 5; } { group CH2NH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2NH; count 1; } { group c-CH2; count 5; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2_ring; count 6; } { group NH_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "azepane" "1h-azepine, hexahydro-" "homopiperidine" "perhydroazepine" "hexahydroazepine" "hexahydro-1h-azepine" "hexamethylenimine" "azacycloheptane" "hexamethylene imine" "azepine, hexahydro-" "cyclohexamethylenimine" "azepan" );
-standardThermochemistry
-{
-    dHf_298   -60860.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     415.28;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=107410.0
-}

@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Nonadecanoic acid, 2-[(1-oxononadecyl)amino]ethyl ester  (C40H79NO3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        nonadecanoicAcid21OxononadecylAminoEthylEster;
+formula     C40H79NO3;
+reviewStatus interim;
+InChIKey    ZNCPRPPPUZTDBS-UHFFFAOYSA-N;
+MW          622.076;      // g/mol [origin=calculated method=formula-sum]
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  6.9767434  0.00086248  0);
+    Trange        (370.0  550.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.536017;
+        B     3302.2766;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  370.0;
+        Tmax  550.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.2919802;
+        D     -0.00128624;
+        E     0;
+        Tmin  370.0;
+        Tmax  550.0;
+    }
+}
+surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
+{
+    A     0.10478952;
+    B     0;
+    Tc    1153.85;
+    n     3.95091;
+    Tmin  370.0;
+    Tmax  550.0;
+}

@@ -11,16 +11,8 @@ formula     C15H12O6;
 CAS         552-58-9;
 InChIKey    SBHXYTNGIZCORC-UHFFFAOYSA-N;
 MW          288.255;      // g/mol [origin=calculated method=formula-sum]
-Tc          1315.39;      // K   [origin=predictive method=joback]
-Pc          65.670;      // bar [origin=predictive method=joback]
-omega       1.9144;      // -   [origin=predictive method=lee-kesler]
-Tb          1029.40;      // K   [origin=predictive method=joback]
-HvapTb      115096.0;      // J/mol [origin=predictive method=joback]
+// Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
 
-vaporPressure
-{
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
-}
 idealGasHeatCapacity
 {
     model         polynomial;   // J/(mol K), T in K [est: joback_gc]
@@ -35,6 +27,7 @@ groups
 aliases     ( "2-[3,4-bis(oxidanyl)phenyl]-5,7-bis(oxidanyl)-2,3-dihydrochromen-4-one" "3',4',5,7-tetrahydroxyflavanone" "(s)-2-(3,4-dihydroxyphenyl)-2,3-dihydro-5,7-dihydroxy-4-benzopyrone" "5,7,3',5'-tetrahydroxyflavanone" "( inverted exclamation marka)-eriodictyol" "2-(3,4-dihydroxyphenyl)-5,7-dihydroxychroman-4-one" "b50dd53a-d1b0-4fb5-ac5f-c0f43001b7d8" "brd-a35033682-001-01-0" "2-(3,4-dihydroxyphenyl)-5,7-dihydroxy-2,3-dihydrochromen-4-one" "3 inverted exclamation marka,4 inverted exclamation marka,5,7-tetrahydroxyflavanone" "4h-1-benzopyran-4-one, 2-(3,4-dihydroxy-phenyl)-2,3-dihydro-5,7-dihydroxy-, (2s)-" "flavanone,3',4',5,7-tetrahydroxy- (7ci,8ci); (?a'a a'a currency)-5,7,3',4'-tetrahydroxyflavanone; (?a'a a'a currency)-eriodictyol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -803640.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     426.7;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-487930.0
 }

@@ -1,0 +1,44 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4H-pyran-4-one, 3-hydroxy-5-hydroxymethyl-  (C6H6O4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        4HPyran4One3Hydroxy5Hydroxymethyl;
+formula     C6H6O4;
+reviewStatus interim;
+InChIKey    NHBDGROGUJAWGI-UHFFFAOYSA-N;
+MW          142.110;      // g/mol [origin=calculated method=formula-sum]
+Tc          853.82;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          65.884;      // bar [origin=predictive method=joback]
+omega       1.2160;      // -   [origin=derived method=lee-kesler]
+Tb          629.36;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      63861.8;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.3325043  2223.0118  -115.584);
+    Trange        (200.0  649.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.1004341  0.00161965  0);
+    Trange        (200.0  629.4);
+}
+surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
+{
+    A     0.079060801;
+    B     0;
+    Tc    968.25;
+    n     1.04941;
+    Tmin  200.0;
+    Tmax  629.4;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (13.139342 0.48591067 -0.00031483354 7.4971859e-08);
+    Trange        (298.15  1000);
+}

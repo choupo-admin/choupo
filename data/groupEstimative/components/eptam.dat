@@ -1,0 +1,70 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Eptam  (C9H19NOS)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        eptam;
+formula     C9H19NOS;
+reviewStatus interim;
+InChIKey    GUVLYNGULCJVDO-UHFFFAOYSA-N;
+MW          189.317;      // g/mol [origin=calculated method=formula-sum]
+Tc          713.22;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          24.900;      // bar [origin=predictive method=joback]
+omega       0.7085;      // -   [origin=derived method=lee-kesler]
+Tb          527.08;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      50356.1;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.1942875  1853.0627  -84.6751);
+    Trange        (200.0  547.1);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1236.5798 -1.0486579 0.00034927171);
+    Trange        (200.0  527.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.4706604  0.00121851  0);
+    Trange        (200.0  527.1);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.146912;
+        B     1832.9878;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  527.1;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.550582;
+        D     -0.00138;
+        E     0;
+        Tmin  200.0;
+        Tmax  527.1;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.058773877;
+    B     0;
+    Tc    810.90;
+    n     1.48254;
+    Tmin  200.0;
+    Tmax  527.1;
+}

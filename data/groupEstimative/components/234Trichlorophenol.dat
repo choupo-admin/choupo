@@ -1,40 +1,91 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 2,3,4-trichlorophenol  (C6H3Cl3O, CAS 15950-66-0)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 2,3,4-Trichlorophenol  (C6H3Cl3O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        234Trichlorophenol;
 formula     C6H3Cl3O;
+reviewStatus interim;
 CAS         15950-66-0;
 InChIKey    HSQFVBWFPBKHEB-UHFFFAOYSA-N;
 MW          197.439;      // g/mol [origin=calculated method=formula-sum]
-Tc          818.64;      // K   [origin=predictive method=joback]
+Tc          771.85;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          47.236;      // bar [origin=predictive method=joback]
-omega       0.6019;      // -   [origin=predictive method=lee-kesler]
-Tb          566.43;      // K   [origin=predictive method=joback]
-HvapTb      58719.0;      // J/mol [origin=predictive method=joback]
+omega       0.6019;      // -   [origin=derived method=lee-kesler]
+Tb          534.05;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      51226.1;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.3639268  2024.6279  -69.4988);
+    Trange        (200.0  554.1);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1856.4877 -1.0262476 0.00023905551);
+    Trange        (200.0  534.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.0397318  0.00119018  0);
+    Trange        (200.0  534.1);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.0161;
+        B     2162.1021;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  534.1;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.9834786;
+        D     -0.00047982;
+        E     0;
+        Tmin  200.0;
+        Tmax  534.1;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.062566978;
+    B     0;
+    Tc    821.62;
+    n     0.840189;
+    Tmin  200.0;
+    Tmax  534.1;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (21.88 0.5509 -0.00051728 1.96e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (16.306692 0.61273031 -0.00053527286 1.8555993e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -177557.5;      // J/mol ideal gas [network, indicative only]
+    s_298     394.938;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 69512.0; }
 }
 groups
 {
     unifac ( { group ACH; count 2; } { group ACOH; count 1; } { group ACCl; count 3; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 2; } { group ACOH; count 1; } { group ACCl; count 3; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group dCH_ring; count 2; } { group dC_ring; count 4; } { group Cl; count 3; } { group OH_phenol; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2,3,4-tris(chloranyl)phenol" "phenol, 2,3,4-trichloro-" "trichlorophenol;trichlorophenol, isomer mixture;trichlorphenol and its salts (all isomers over 2, 4, 5- and 2, 4, 6- trichlorphenol);" );
-standardThermochemistry
-{
-    dHf_298   -178110.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     397.69;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-97620.0
-}

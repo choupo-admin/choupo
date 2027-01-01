@@ -30,11 +30,13 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH2; count 4; } { group CH2=CH; count 1; } { group CH3COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 4; } { group CH2=CH; count 1; } { group CH3COO; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2; count 4; } { group dCH2; count 1; } { group dCH; count 1; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "hex-5-enyl ethanoate" "hex-5-en-1-yl acetate" "acetic acid 5-hexenyl ester" "5-hexene-1-ol, acetate" "hex-5-enyl acetate" "6-acetoxy-1-hexene" "6-acetoxyhex-1-ene" "acetic acid 5-hexen-1-yl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -400300.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     514.3;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-206050.0
 }

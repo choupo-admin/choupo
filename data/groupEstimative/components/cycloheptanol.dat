@@ -1,25 +1,82 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: cycloheptanol  (C7H14O, CAS 502-41-0)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: cycloheptanol  (C7H14O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        cycloheptanol;
 formula     C7H14O;
+reviewStatus interim;
 CAS         502-41-0;
 InChIKey    QCRFMSUKWRQZEM-UHFFFAOYSA-N;
 MW          114.188;      // g/mol [origin=calculated method=formula-sum]
-Tc          676.01;      // K   [origin=predictive method=joback]
+Tc          645.89;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          40.673;      // bar [origin=predictive method=joback]
-omega       0.6348;      // -   [origin=predictive method=lee-kesler]
-Tb          475.76;      // K   [origin=predictive method=joback]
-HvapTb      48456.0;      // J/mol [origin=predictive method=joback]
+omega       0.6348;      // -   [origin=derived method=lee-kesler]
+Tb          454.56;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      50373.8;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.6516621  1695.043  -89.7189);
+    Trange        (290.0  474.6);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1171.92 -0.87325894 0.00026091694);
+    Trange        (290.0  454.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // measured-fit
+    // sources: doi:10.1016/j.tca.2014.10.002
+    coefficients  (0  0  2.509285  0.015552436  -1.82619e-05);
+    Trange        (290.0  454.6);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -16.203075;
+        B     3803.4612;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  290.0;
+        Tmax  454.6;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.5818068;
+        D     -0.00129146;
+        E     0;
+        Tmin  290.0;
+        Tmax  454.6;
+    }
+}
+surfaceTension   // measured-fit
+{
+    // sources: doi:10.1021/je050055m
+    A     0.092231984;
+    B     0;
+    Tc    699.33;
+    n     2.15564;
+    Tmin  290.0;
+    Tmax  454.6;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -295423.5;      // J/mol ideal gas [network, expected within the project tolerance]
+    s_298     377.049;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 66401.1; }
 }
 idealGasHeatCapacity
 {
@@ -30,11 +87,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH2; count 6; } { group CH; count 1; } { group OH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group c-CH2; count 6; } { group c-CH; count 1; } { group OH_s; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2_ring; count 6; } { group CH_ring; count 1; } { group OH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "suberol" "hydroxycycloheptane" "suberyl alcohol" );
-standardThermochemistry
-{
-    dHf_298   -291880.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     468.98;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-116410.0
-}

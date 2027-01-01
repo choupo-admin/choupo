@@ -1,0 +1,76 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-Bromo-3'-chloroacetophe-none  (C8H6BrClO)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        2Bromo3ChloroacetopheNone;
+formula     C8H6BrClO;
+reviewStatus interim;
+InChIKey    KJVRURZDIOVSSQ-UHFFFAOYSA-N;
+MW          233.489;      // g/mol [origin=calculated method=formula-sum]
+Tc          817.52;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          40.312;      // bar [origin=predictive method=joback]
+omega       0.6074;      // -   [origin=derived method=lee-kesler]
+Tb          573.03;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      58570.8;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.5646712  2230.732  -83.7179);
+    Trange        (320.0  593.0);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1999.0672 -1.6016205 0.00048977412);
+    Trange        (320.0  573.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.1153959  0.00143109  0);
+    Trange        (320.0  573.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -12.245053;
+        B     2169.9058;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  320.0;
+        Tmax  573.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.95102;
+        D     -0.00062435;
+        E     0;
+        Tmin  320.0;
+        Tmax  573.0;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.067850063;
+    B     0;
+    Tc    881.58;
+    n     1.19164;
+    Tmin  320.0;
+    Tmax  573.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-16.377598 0.78462871 -0.00064251742 2.1242878e-07);
+    Trange        (298.15  1000);
+}

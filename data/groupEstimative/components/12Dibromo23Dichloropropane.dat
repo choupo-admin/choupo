@@ -29,13 +29,14 @@ idealGasHeatCapacity
 }
 groups
 {
-    unifac ( { group CH2; count 1; } { group CH2Cl; count 1; } { group Br; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
-    // UNRESOLVED unifac subgroup(s) not yet in data/standards/unifac/groups.dat: ?46:1
+    unifac ( { group CH2; count 1; } { group CH2Cl; count 1; } { group Br; count 2; } { group CCl; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 1; } { group CH2Cl; count 1; } { group CCl; count 1; } { group Br; count 2; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2; count 2; } { group C; count 1; } { group Cl; count 2; } { group Br; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1,2-bis(bromanyl)-2,3-bis(chloranyl)propane" "propane,1,2-dibromo-2,3-dichloro-" "propane, 1,2-dibromo-2,3-dichloro-" "propane, 1,2-dibromo-2,3-dichloro-," );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -92820.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     402.91;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-18000.0
 }

@@ -1,40 +1,84 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 2,3',4',5-tetrachlorobiphenyl  (C12H6Cl4, CAS 32598-11-1)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 2,3ʹ,4ʹ,5-Tetrachlorobiphenyl  (C12H6Cl4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        2345Tetrachlorobiphenyl;
 formula     C12H6Cl4;
+reviewStatus interim;
 CAS         32598-11-1;
 InChIKey    KENZYIHFBRWMOD-UHFFFAOYSA-N;
-MW          291.98;      // g/mol [origin=calculated method=formula-sum]
-Tc          963.63;      // K   [origin=predictive method=joback]
+MW          291.980;      // g/mol [origin=calculated method=formula-sum]
+Tc          885.44;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          27.240;      // bar [origin=predictive method=joback]
-omega       0.6141;      // -   [origin=predictive method=lee-kesler]
-Tb          697.16;      // K   [origin=predictive method=joback]
-HvapTb      67046.0;      // J/mol [origin=predictive method=joback]
+omega       0.6141;      // -   [origin=derived method=lee-kesler]
+Tb          640.59;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      59834.3;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.1827904  2290.9235  -92.1427);
+    Trange        (200.0  660.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.3909212  0.00115434  0);
+    Trange        (200.0  640.6);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.150678;
+        B     2319.2542;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  640.6;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -2.160504;
+        D     -0.00022455;
+        E     0;
+        Tmin  200.0;
+        Tmax  640.6;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.07206664;
+    B     0;
+    Tc    985.53;
+    n     1.54785;
+    Tmin  200.0;
+    Tmax  640.6;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (32.93 0.7752 -0.00050484 1.19e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-33.057137 1.1899266 -0.0010427248 3.6572081e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   73210.0;      // J/mol ideal-gas [origin=predictive method=joback]
+    s_298     519.59;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=188740.0
 }
 groups
 {
     unifac ( { group ACH; count 6; } { group AC; count 2; } { group ACCl; count 4; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 6; } { group AC; count 2; } { group ACCl; count 4; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group dCH_ring; count 6; } { group dC_ring; count 6; } { group Cl; count 4; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1,4-bis(chloranyl)-2-(3,4-dichlorophenyl)benzene" "1,1'-biphenyl, 2,3',4',5-tetrachloro-" "pcb 70" "pcb no 70" "biphenyl, 2,3',4',5-tetrachloro-" "2,3',4',5-tetrachloro-1,1'-biphenyl" "1,1'-biphenyl,2,3',4',5-tetrachloro-" "1,2-dichloro-4-(2,5-dichlorophenyl)benzene" "2,3 inverted exclamation marka,4 inverted exclamation marka,5-pcb" "2,3 inverted exclamation marka,4 inverted exclamation marka,5-tetrachlorobiphenyl" );
-standardThermochemistry
-{
-    dHf_298   73210.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     519.59;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=188740.0
-}

@@ -1,0 +1,48 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pteridin-2(1H)-one, 1,6,7-trimethyl-  (C9H10N4O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        pteridin21HOne167Trimethyl;
+formula     C9H10N4O;
+reviewStatus interim;
+InChIKey    URCMNHYIARQMHB-UHFFFAOYSA-N;
+MW          190.206;      // g/mol [origin=calculated method=formula-sum]
+Tc          931.59;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          41.039;      // bar [origin=predictive method=joback]
+omega       0.8272;      // -   [origin=derived method=lee-kesler]
+Tb          674.84;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      62878.5;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.0115498  2225.0073  -119.396);
+    Trange        (200.0  694.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.4967106  0.00125149  0);
+    Trange        (200.0  674.8);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -16.640358;
+        B     4175.3354;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  674.8;
+    }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-24.250321 0.93834513 -0.00061875732 1.4779809e-07);
+    Trange        (298.15  1000);
+}

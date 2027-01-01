@@ -30,11 +30,13 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 1; } { group COOH; count 1; } { group CHCl; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group COOH; count 1; } { group CHCl; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH; count 1; } { group Cl; count 1; } { group COOH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "(2r)-2-chloranylpropanoic acid" "(r)-2-chloropropanoic acid" "sgphcqdilusrx@" "(2r)-2-chloropropanoic acid" "(r)-2-chloro-propionic acid" "propanoicacid, 2-chloro-, (r)-;propionic acid, 2-chloro-, d- (8ci);(+)-2-chloropropanoic acid;(+)-2-chloropropionic acid;(+)-a-chloropropanoic acid;(2r)-2-chloropropionic acid;(r)-2-chloropropanoic acid;(r)-2-chloropropionicacid;(r)-a-chloropropionic acid;d-2-chloropropanoic acid;d-2-chloropropionic acid;d-chloropropionic acid;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -476540.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     349.88;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-383900.0
 }

@@ -1,0 +1,26 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1-Naphthalenesulfonic acid, 8-hydroxy-  (C10H8O4S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        1NaphthalenesulfonicAcid8Hydroxy;
+formula     C10H8O4S;
+reviewStatus interim;
+InChIKey    ZPLBZGGKAUXTRT-UHFFFAOYSA-N;
+MW          224.230;      // g/mol [origin=calculated method=formula-sum]
+Tb          717.34;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      73022.7;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.1761361  2346.4286  -154.708);
+    Trange        (200.0  737.3);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (2038.074 -2.2444601 0.00086823176);
+    Trange        (200.0  717.3);
+}

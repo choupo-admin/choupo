@@ -14,7 +14,7 @@ MW          199.228;      // g/mol [origin=calculated method=formula-sum]
 Tc          855.62;      // K   [origin=predictive method=joback]
 Pc          30.323;      // bar [origin=predictive method=joback]
 omega       0.5293;      // -   [origin=predictive method=lee-kesler]
-Tb          604.91;      // K   [origin=predictive method=joback]
+Tb          604.91;      // K   [origin=predictive method=joback]  indicative only: Joback runs 40-60 K high here
 HvapTb      54549.0;      // J/mol [origin=predictive method=joback]
 
 vaporPressure
@@ -30,11 +30,13 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH2=C; count 1; } { group ACH; count 4; } { group AC; count 1; } { group C5H4N; count 1; } { group ACF; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2=C; count 1; } { group ACH; count 7; } { group AC; count 1; } { group AC2HN; count 1; } { group ACF; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group dCH2; count 1; } { group dC; count 1; } { group dCH_ring; count 8; } { group dC_ring; count 3; } { group F; count 1; } { group Nd_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-[1-(4-fluorophenyl)ethenyl]pyridine" "pyridine, 2-(1-(4-fluorophenyl)ethenyl)-" "imidazolidine,2-(2,6-difluorophenylimino)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   102260.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     479.0;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=235300.0
 }

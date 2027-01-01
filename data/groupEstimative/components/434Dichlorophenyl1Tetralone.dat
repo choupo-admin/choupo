@@ -1,0 +1,76 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4-(3,4-dichlorophenyl)-1-tetralone  (C16H12Cl2O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        434Dichlorophenyl1Tetralone;
+formula     C16H12Cl2O;
+reviewStatus interim;
+InChIKey    JGMBHJNMQVKDMW-UHFFFAOYSA-N;
+MW          291.171;      // g/mol [origin=calculated method=formula-sum]
+Tc          969.07;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          24.483;      // bar [origin=predictive method=joback]
+omega       0.7360;      // -   [origin=derived method=lee-kesler]
+Tb          719.85;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      68272.1;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.0526189  2379.7741  -131.801);
+    Trange        (420.0  739.8);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1576.1294 -1.1576899 0.00031373012);
+    Trange        (420.0  719.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.7191364  0.00109485  0);
+    Trange        (420.0  719.8);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -14.370468;
+        B     3500.6174;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  420.0;
+        Tmax  719.8;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -2.092305;
+        D     0.0002095;
+        E     0;
+        Tmin  420.0;
+        Tmax  719.8;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.058699639;
+    B     0;
+    Tc    1107.46;
+    n     1.54401;
+    Tmin  420.0;
+    Tmax  719.8;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-64.313837 1.4518529 -0.0011588231 3.7582261e-07);
+    Trange        (298.15  1000);
+}

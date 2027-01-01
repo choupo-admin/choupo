@@ -1,0 +1,59 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: dodecamethylpentasiloxane  (C12H36O4Si5)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        dodecamethylpentasiloxane;
+formula     C12H36O4Si5;
+reviewStatus interim;
+InChIKey    FBZANXDWQAVSTQ-UHFFFAOYSA-N;
+MW          384.841;      // g/mol [origin=calculated method=formula-sum]
+Tb          520.12;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      51823.8;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network anchored to measurements
+    // sources: doi:10.1021/je100835n
+    coefficients  (4.4962872  2015.2519  -71.3452);
+    Trange        (200.0  540.1);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1264.6242 -1.4973685 0.00065022361);
+    Trange        (200.0  520.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  6.1862964  0.00116038  0);
+    Trange        (200.0  520.1);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -11.159987;
+        B     1443.3813;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  520.1;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.6341066;
+        D     -0.00172122;
+        E     0;
+        Tmin  200.0;
+        Tmax  520.1;
+    }
+}

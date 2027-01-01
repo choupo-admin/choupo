@@ -1,0 +1,63 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pentanedioic acid, 3-ethyl-3-phenyl-  (C13H16O4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        pentanedioicAcid3Ethyl3Phenyl;
+formula     C13H16O4;
+reviewStatus interim;
+InChIKey    QGUKASLBZHWGCO-UHFFFAOYSA-N;
+MW          236.267;      // g/mol [origin=calculated method=formula-sum]
+Tc          834.12;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          26.625;      // bar [origin=predictive method=joback]
+omega       1.2303;      // -   [origin=derived method=lee-kesler]
+Tb          650.72;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      81170.0;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.8998123  2392.1712  -161.937);
+    Trange        (200.0  670.7);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1632.1059 -1.5621749 0.00055356012);
+    Trange        (200.0  650.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.8086798  0.00083637  0);
+    Trange        (200.0  650.7);
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.4166578;
+        D     -0.00099671;
+        E     0;
+        Tmin  200.0;
+        Tmax  650.7;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.066075646;
+    B     0;
+    Tc    1001.11;
+    n     1.43299;
+    Tmin  200.0;
+    Tmax  650.7;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-22.31309 1.1843473 -0.00078739328 2.0555782e-07);
+    Trange        (298.15  1000);
+}

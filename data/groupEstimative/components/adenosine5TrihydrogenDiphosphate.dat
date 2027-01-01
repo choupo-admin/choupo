@@ -1,0 +1,11 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Adenosine-5'-(trihydrogen diphosphate)  (C10H15N5O10P2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        adenosine5TrihydrogenDiphosphate;
+formula     C10H15N5O10P2;
+reviewStatus interim;
+InChIKey    XTWYTFMLZFPYCI-KQYNXXCUSA-N;
+MW          427.203;      // g/mol [origin=calculated method=formula-sum]

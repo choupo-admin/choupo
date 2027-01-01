@@ -1,0 +1,76 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-thiopheneacetamide  (C6H7NOS)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        2Thiopheneacetamide;
+formula     C6H7NOS;
+reviewStatus interim;
+InChIKey    UUPZTFTUZUQRQT-UHFFFAOYSA-N;
+MW          141.188;      // g/mol [origin=calculated method=formula-sum]
+Tc          856.99;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          50.299;      // bar [origin=predictive method=joback]
+omega       0.5874;      // -   [origin=derived method=lee-kesler]
+Tb          588.62;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      64192.9;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.7367651  2312.8747  -99.7514);
+    Trange        (400.0  608.6);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1720.602 -1.7951714 0.00065799641);
+    Trange        (400.0  588.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.9690937  0.00189312  0);
+    Trange        (400.0  588.6);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -13.4193;
+        B     2983.9954;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  400.0;
+        Tmax  588.6;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.5480994;
+        D     -0.00042878;
+        E     0;
+        Tmin  400.0;
+        Tmax  588.6;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.070367308;
+    B     0;
+    Tc    905.57;
+    n     1.00174;
+    Tmin  400.0;
+    Tmax  588.6;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-5.9547054 0.57461686 -0.00039028372 1.0116914e-07);
+    Trange        (298.15  1000);
+}

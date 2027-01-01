@@ -14,7 +14,7 @@ MW          174.199;      // g/mol [origin=calculated method=formula-sum]
 Tc          891.58;      // K   [origin=predictive method=joback]
 Pc          36.290;      // bar [origin=predictive method=joback]
 omega       0.7919;      // -   [origin=predictive method=lee-kesler]
-Tb          648.27;      // K   [origin=predictive method=joback]
+Tb          648.27;      // K   [origin=predictive method=joback]  indicative only: Joback runs 40-60 K high here
 HvapTb      61530.0;      // J/mol [origin=predictive method=joback]
 
 vaporPressure
@@ -30,11 +30,13 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH2; count 1; } { group CH=C; count 1; } { group ACH; count 4; } { group AC; count 1; } { group ACCH2; count 1; } { group COOH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH=C; count 1; } { group ACH; count 4; } { group AC; count 2; } { group COOH; count 1; } { group c-CH2; count 2; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2_ring; count 2; } { group dCH_ring; count 5; } { group dC_ring; count 3; } { group COOH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "3,4-dihydronaphthalene-1-carboxylic acid" "3,4-dihydro-.alpha.-naphthoic acid" "3,4-dihydro-1-naphthoicacid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -262290.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     453.49;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-122700.0
 }

@@ -1,25 +1,73 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: butane, 1-(propylthio)-  (C7H16S, CAS 1613-46-3)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: butyl propyl sulfide  (C7H16S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        butane1Propylthio;
 formula     C7H16S;
+reviewStatus interim;
 CAS         1613-46-3;
 InChIKey    ZBRWJPVULTZZCE-UHFFFAOYSA-N;
 MW          132.265;      // g/mol [origin=calculated method=formula-sum]
-Tc          615.92;      // K   [origin=predictive method=joback]
+Tc          627.00;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          28.505;      // bar [origin=predictive method=joback]
-omega       0.4191;      // -   [origin=predictive method=lee-kesler]
-Tb          428.54;      // K   [origin=predictive method=joback]
-HvapTb      37993.0;      // J/mol [origin=predictive method=joback]
+omega       0.4191;      // -   [origin=derived method=lee-kesler]
+Tb          436.25;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      39886.4;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.1163082  1543.4895  -60.7587);
+    Trange        (200.0  456.2);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1165.0625 -1.2439051 0.00051202874);
+    Trange        (200.0  436.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.1174078  0.00144137  0);
+    Trange        (200.0  436.2);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -11.184875;
+        B     1220.5645;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  436.2;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.5062236;
+        D     -0.00177887;
+        E     0;
+        Tmin  200.0;
+        Tmax  436.2;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.066637192;
+    B     0;
+    Tc    671.15;
+    n     1.55459;
+    Tmin  200.0;
+    Tmax  436.2;
 }
 idealGasHeatCapacity
 {
@@ -27,14 +75,16 @@ idealGasHeatCapacity
     coefficients  (16.125 0.66323 -0.0003168 4.45e-08);
     Trange        (200 1000);
 }
-groups
-{
-    unifac ( { group CH3; count 2; } { group CH2; count 4; } { group CH2S; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
-    joback ( { group CH3; count 2; } { group CH2; count 5; } { group S; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
-}
-aliases     ( "1-propylsulfanylbutane" "sulfide, butyl propyl" "n-butyl-n-propyl sulfide" "propyl butyl sulfide" "4-thiaoctane" "butyl propyl sulfide" "n-butyl n-propyl sulfide" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -145940.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     490.07;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=41180.0
 }
+groups
+{
+    unifac ( { group CH3; count 2; } { group CH2; count 4; } { group CH2S; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 4; } { group CH2S; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group CH2; count 5; } { group S; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1-propylsulfanylbutane" "sulfide, butyl propyl" "n-butyl-n-propyl sulfide" "propyl butyl sulfide" "4-thiaoctane" "butyl propyl sulfide" "n-butyl n-propyl sulfide" );

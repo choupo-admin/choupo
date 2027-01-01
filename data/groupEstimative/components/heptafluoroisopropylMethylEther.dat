@@ -1,40 +1,91 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: heptafluoroisopropyl methyl ether  (C4H3F7O, CAS 22052-84-2)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: Perfluoroisopropyl methyl ether  (C4H3F7O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        heptafluoroisopropylMethylEther;
 formula     C4H3F7O;
+reviewStatus interim;
 CAS         22052-84-2;
 InChIKey    HRXXERHTOVVTQF-UHFFFAOYSA-N;
 MW          200.053;      // g/mol [origin=calculated method=formula-sum]
-Tc          431.94;      // K   [origin=predictive method=joback]
+Tc          442.04;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          28.384;      // bar [origin=predictive method=joback]
-omega       0.3887;      // -   [origin=predictive method=lee-kesler]
-Tb          298.74;      // K   [origin=predictive method=joback]
-HvapTb      17301.0;      // J/mol [origin=predictive method=joback]
+omega       0.3887;      // -   [origin=derived method=lee-kesler]
+Tb          305.73;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      28920.3;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.1538351  1064.6931  -49.0605);
+    Trange        (200.0  325.7);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (2832.694 -6.3352272 0.0048618384);
+    Trange        (200.0  305.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.8954253  0.00200834  0);
+    Trange        (200.0  305.7);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.243309;
+        B     1023.1788;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  305.7;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.6634598;
+        D     -0.00348876;
+        E     0;
+        Tmin  200.0;
+        Tmax  305.7;
+    }
+}
+surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
+{
+    A     0.28872247;
+    B     0;
+    Tc    470.35;
+    n     3.25279;
+    Tmin  200.0;
+    Tmax  305.7;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-6.03 0.78062 -0.000713 2.365e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-4.1262706 0.79297403 -0.00075176951 2.7190401e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -1751165.5;      // J/mol ideal gas [network, indicative only]
+    s_298     441.213;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 25756.0; }
 }
 groups
 {
     unifac ( { group CH3O; count 1; } { group CF3; count 2; } { group CF; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3O; count 1; } { group CF3; count 2; } { group CF; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group C; count 3; } { group F; count 7; } { group O; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1,1,1,2,3,3,3-heptakis(fluoranyl)-2-methoxy-propane" "heptafluoroisopropyl methyl ether 99+%" "1,1,1,2,3,3,3-heptafluoro-2-methoxypropane" "propane,1,1,1,2,3,3,3-heptafluoro-2-methoxy-" "1,2,2,2-tetrafluoro-1-methoxy-1-(trifluoromethyl)ethane" "ether,methyl tetrafluoro-1-(trifluoromethyl)ethyl (8ci);1,1,1,2,3,3,3-heptafluoro-2-methoxypropane; hfe 347i; hfe 347mmy;heptafluoroisopropyl methyl ether; methyl perfluoroisopropyl ether;perfluoroisopropyl methyl ether" );
-standardThermochemistry
-{
-    dHf_298   -1657130.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     428.36;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-1477350.0
-}

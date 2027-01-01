@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: acridine, 3-chloro-9-(7-diethylaminoheptylamino)-7-methoxy-  (C25H34ClN3O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        acridine3Chloro97Diethylaminoheptylamino7Methoxy;
+formula     C25H34ClN3O;
+reviewStatus interim;
+InChIKey    XDESOPZVFRSNRT-UHFFFAOYSA-N;
+MW          428.017;      // g/mol [origin=calculated method=formula-sum]
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  6.5184734  0.00058161  0);
+    Trange        (200.0  550.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -18.999886;
+        B     5230.8457;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  550.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.8326512;
+        D     -0.00016194;
+        E     0;
+        Tmin  200.0;
+        Tmax  550.0;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.094408998;
+    B     0;
+    Tc    1153.85;
+    n     3.21629;
+    Tmin  200.0;
+    Tmax  550.0;
+}

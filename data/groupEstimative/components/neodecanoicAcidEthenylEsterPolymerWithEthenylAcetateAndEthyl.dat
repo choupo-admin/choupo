@@ -11,16 +11,8 @@ formula     C21H36O6;
 CAS         141667-71-2;
 InChIKey    FOYFDGRDNQTNAZ-UHFFFAOYSA-N;
 MW          384.513;      // g/mol [origin=calculated method=formula-sum]
-Tc          1041.82;      // K   [origin=predictive method=joback]
-Pc          9.514;      // bar [origin=predictive method=joback]
-omega       0.8323;      // -   [origin=predictive method=lee-kesler]
-Tb          843.91;      // K   [origin=predictive method=joback]
-HvapTb      81455.0;      // J/mol [origin=predictive method=joback]
+// Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
 
-vaporPressure
-{
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
-}
 idealGasHeatCapacity
 {
     model         polynomial;   // J/(mol K), T in K [est: joback_gc]
@@ -30,11 +22,13 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 5; } { group CH2; count 4; } { group CH; count 1; } { group C; count 1; } { group CH2=CH; count 3; } { group CH3COO; count 1; } { group COO; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 5; } { group CH2; count 4; } { group CH; count 1; } { group C; count 1; } { group CH2=CH; count 3; } { group CH3COO; count 1; } { group COO; count 2; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 6; } { group CH2; count 4; } { group CH; count 1; } { group C; count 1; } { group dCH2; count 3; } { group dCH; count 3; } { group COO; count 3; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "ethenyl ethanoate;ethenyl 2-ethyl-2,5-dimethyl-hexanoate;ethyl prop-2-enoate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1289590.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1280.99;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-750770.0
 }

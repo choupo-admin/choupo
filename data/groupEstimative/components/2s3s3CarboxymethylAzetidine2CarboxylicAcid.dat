@@ -14,7 +14,7 @@ MW          159.141;      // g/mol [origin=calculated method=formula-sum]
 Tc          910.09;      // K   [origin=predictive method=joback]
 Pc          46.340;      // bar [origin=predictive method=joback]
 omega       1.1845;      // -   [origin=predictive method=lee-kesler]
-Tb          682.79;      // K   [origin=predictive method=joback]
+Tb          682.79;      // K   [origin=predictive method=joback]  indicative only: Joback runs 40-60 K high here
 HvapTb      69812.0;      // J/mol [origin=predictive method=joback]
 
 vaporPressure
@@ -30,11 +30,13 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH2; count 1; } { group CH; count 2; } { group CH2NH; count 1; } { group COOH; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 1; } { group CH2NH; count 1; } { group COOH; count 2; } { group c-CH; count 2; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2; count 1; } { group CH2_ring; count 1; } { group CH_ring; count 2; } { group COOH; count 2; } { group NH_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "(2s,3s)-3-(2-hydroxy-2-oxoethyl)azetidine-2-carboxylic acid" "(2s,3s)-trans-3-(carboxymethyl)-azetidine-2-acetic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -783600.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     377.05;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-559530.0
 }

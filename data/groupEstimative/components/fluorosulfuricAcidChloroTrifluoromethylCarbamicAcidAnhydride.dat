@@ -1,0 +1,67 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: fluorosulfuric acid, chloro(trifluoromethyl)carbamic acid anhydride  (C2ClF4NO4S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        fluorosulfuricAcidChloroTrifluoromethylCarbamicAcidAnhydride;
+formula     C2ClF4NO4S;
+reviewStatus interim;
+InChIKey    LAVQVBFBCRRIOV-UHFFFAOYSA-N;
+MW          245.527;      // g/mol [origin=calculated method=formula-sum]
+Tb          381.07;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      33912.2;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (3.9585481  1280.9057  -57.0213);
+    Trange        (200.0  401.1);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (2570.8621 -2.8359801 0.0012206135);
+    Trange        (200.0  381.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.2179746  0.0010084  0);
+    Trange        (200.0  381.1);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -11.616157;
+        B     1705.7985;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  381.1;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.6922018;
+        D     -0.00182236;
+        E     0;
+        Tmin  200.0;
+        Tmax  381.1;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.08485435;
+    B     0;
+    Tc    586.26;
+    n     1.40848;
+    Tmin  200.0;
+    Tmax  381.1;
+}

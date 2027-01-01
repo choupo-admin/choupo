@@ -1,40 +1,93 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: methyl nonadecanoate  (C20H40O2, CAS 1731-94-8)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: methyl nonadecanoate  (C20H40O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        methylNonadecanoate;
 formula     C20H40O2;
+reviewStatus interim;
 CAS         1731-94-8;
 InChIKey    BDXAHSJUDUZLDU-UHFFFAOYSA-N;
 MW          312.538;      // g/mol [origin=calculated method=formula-sum]
-Tc          883.67;      // K   [origin=predictive method=joback]
+Tc          796.62;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          10.188;      // bar [origin=predictive method=joback]
-omega       0.8858;      // -   [origin=predictive method=lee-kesler]
-Tb          715.42;      // K   [origin=predictive method=joback]
-HvapTb      67521.0;      // J/mol [origin=predictive method=joback]
+omega       0.8858;      // -   [origin=derived method=lee-kesler]
+Tb          644.94;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      65988.3;      // J/mol [origin=derived method=Clapeyron]
+Tm          311.49;      // K   [origin=measured doi=10.1021/je0499364]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.2117296  2134.8171  -137.375);
+    Trange        (311.5  664.9);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1119.3022 -0.93889004 0.00029314987);
+    Trange        (311.5  644.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // measured-fit
+    // sources: doi:10.1021/je0499364
+    coefficients  (0  0  6.4631924  0.00020552  0);
+    Trange        (311.5  644.9);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -12.142281;
+        B     2167.6533;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  311.5;
+        Tmax  644.9;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.5410994;
+        D     -0.00113613;
+        E     0;
+        Tmin  311.5;
+        Tmax  644.9;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.051814366;
+    B     0;
+    Tc    992.21;
+    n     1.68681;
+    Tmin  311.5;
+    Tmax  644.9;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (10.117 1.84904 -0.0009696 1.697e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-65.808544 2.177214 -0.001315311 3.1175746e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -760800.0;      // J/mol ideal gas [network, expected within the project tolerance]
+    s_298     994.678;      // J/(mol K) absolute [network, expected within the project tolerance]
+    vaporisation { dH_298 140554.1; }
 }
 groups
 {
     unifac ( { group CH3; count 2; } { group CH2; count 16; } { group CH2COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 16; } { group CH2COO; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group CH2; count 17; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "nonadecanoic acid methyl ester" "nonadecanoic acid, methyl ester" "methylnonadecanoate;" "methyl nonadecan-1-oate" "nonadecanoic acid methylester" "e(r)(3/4)aieea(1/4)xo yen" );
-standardThermochemistry
-{
-    dHf_298   -773410.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     986.33;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-192850.0
-}

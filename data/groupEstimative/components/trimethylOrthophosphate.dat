@@ -1,0 +1,75 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: trimethyl orthophosphate  (C3H9O4P)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        trimethylOrthophosphate;
+formula     C3H9O4P;
+reviewStatus interim;
+InChIKey    WVLBCYQITXONBZ-UHFFFAOYSA-N;
+MW          140.075;      // g/mol [origin=calculated method=formula-sum]
+Tb          468.16;      // K   [origin=measured doi=10.1016/j.tca.2010.07.032]
+HvapTb      48822.0;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network anchored to measurements
+    // sources: doi:10.1016/j.tca.2010.07.032
+    coefficients  (4.7990656  1974.7429  -56.1894);
+    Trange        (230.0  488.2);
+}
+liquidDensity
+{
+    model         polynomial;   // measured-fit
+    // sources: doi:10.1016/j.fluid.2009.02.011
+    coefficients  (1556.4348 -1.2775961 0.00041785054);
+    Trange        (230.0  468.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.1737785  0.00093726  0);
+    Trange        (230.0  468.2);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -11.758243;
+        B     1506.965;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  230.0;
+        Tmax  468.2;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.4333156;
+        D     -0.00170012;
+        E     0;
+        Tmin  230.0;
+        Tmax  468.2;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.064983557;
+    B     0;
+    Tc    720.25;
+    n     1.32636;
+    Tmin  230.0;
+    Tmax  468.2;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (46.24552 0.2814766 -4.5194577e-05 -4.2873188e-08);
+    Trange        (298.15  1000);
+}

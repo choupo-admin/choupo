@@ -1,0 +1,76 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: N -trifluoroacetyl-l-aspartic acid, dimethyl ester  (C8H10F3NO5)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        nTrifluoroacetylLAsparticAcidDimethylEster;
+formula     C8H10F3NO5;
+reviewStatus interim;
+InChIKey    BMMOKCXZISDJCQ-BYPYZUCNSA-N;
+MW          257.164;      // g/mol [origin=calculated method=formula-sum]
+Tc          723.61;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          24.801;      // bar [origin=predictive method=joback]
+omega       1.0520;      // -   [origin=derived method=lee-kesler]
+Tb          557.51;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      61103.0;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.5905321  2047.0547  -111.02);
+    Trange        (200.0  577.5);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1826.0787 -1.7475885 0.00063561271);
+    Trange        (200.0  557.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.5654669  0.00156224  0);
+    Trange        (200.0  557.5);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -15.198366;
+        B     3585.5757;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  557.5;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.6964884;
+        D     -0.00080993;
+        E     0;
+        Tmin  200.0;
+        Tmax  557.5;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.067267821;
+    B     0;
+    Tc    857.70;
+    n     1.3753;
+    Tmin  200.0;
+    Tmax  557.5;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (31.257876 0.86479468 -0.00055122478 1.2314738e-07);
+    Trange        (298.15  1000);
+}

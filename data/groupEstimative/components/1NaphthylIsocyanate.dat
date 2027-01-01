@@ -1,31 +1,84 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 1-naphthyl isocyanate  (C11H7NO, CAS 86-84-0)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 1-Isocyanatonaphthalene  (C11H7NO)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        1NaphthylIsocyanate;
 formula     C11H7NO;
+reviewStatus interim;
 CAS         86-84-0;
 InChIKey    BDQNKCYCTYYMAA-UHFFFAOYSA-N;
 MW          169.183;      // g/mol [origin=calculated method=formula-sum]
-Tc          810.72;      // K   [origin=predictive method=joback]
+Tc          783.38;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          37.226;      // bar [origin=predictive method=joback]
-omega       0.5758;      // -   [origin=predictive method=lee-kesler]
-Tb          568.59;      // K   [origin=predictive method=joback]
-HvapTb      54190.0;      // J/mol [origin=predictive method=joback]
+omega       0.5758;      // -   [origin=derived method=lee-kesler]
+Tb          549.41;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      54134.0;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.2629347  1934.7798  -94.944);
+    Trange        (200.0  569.4);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1502.4942 -1.1518226 0.00035139791);
+    Trange        (200.0  549.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.1154721  0.00133463  0);
+    Trange        (200.0  549.4);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -11.510637;
+        B     1783.8102;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  549.4;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.9302942;
+        D     -0.00022264;
+        E     0;
+        Tmin  200.0;
+        Tmax  549.4;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.065703717;
+    B     0;
+    Tc    845.25;
+    n     1.0292;
+    Tmin  200.0;
+    Tmax  549.4;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   128768.0;      // J/mol ideal gas [network, indicative only]
+    s_298     407.879;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 63025.0; }
 }
 groups
 {
-    unifac ( { group ACH; count 7; } { group AC; count 3; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
-    // UNRESOLVED unifac subgroup(s) not yet in data/standards/unifac/groups.dat: ?109:1
+    unifac ( { group ACH; count 7; } { group AC; count 3; } { group NCO; count 1; } );   // NCO is a group of the UNIFAC2 table only
     joback ( { group dCd; count 1; } { group dCH_ring; count 7; } { group dC_ring; count 3; } { group dO_oth; count 1; } { group Nd; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1-isocyanatonaphthalene" "naphthalene, 1-isocyanato-" "isocyanatonaphthalene" "1-isocyanatonapthalene" "isocyanic acid, 1-naphthyl ester" "alpha naphthyl isocyanate" "isocyanic acid 1-naphthyl ester" "alpha-naphthylisocyanate" "1-isocyanato-naphthalene" ".alpha.-naphthyl isocyanate" "1-naphthyl carbimide" "a-naphthyl isocyanate" );
-// formation datum unavailable (element entropy missing): dHf_298=140350.0 dGf_298=None

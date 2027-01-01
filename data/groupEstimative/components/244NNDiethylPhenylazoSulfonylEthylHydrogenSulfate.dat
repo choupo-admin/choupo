@@ -1,0 +1,11 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-((4-(4-N,N-diethyl)-phenylazo)sulfonyl)ethyl hydrogen sulfate  (C18H23N3O6S2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        244NNDiethylPhenylazoSulfonylEthylHydrogenSulfate;
+formula     C18H23N3O6S2;
+reviewStatus interim;
+InChIKey    CEJQQQZQZIOLPX-FMQUCBEESA-N;
+MW          441.517;      // g/mol [origin=calculated method=formula-sum]

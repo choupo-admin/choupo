@@ -35,6 +35,7 @@ groups
 aliases     ( "2,5-bis(ethenyl)oxane" "2h-pyran, 2,5-diethenyltetrahydro-" "tetrahydro-2,5-divinylpyran" "2,5-divinyltetrahydro-2h-pyran" "tetrahydro-2,5-divinyl-2h-pyran" "pyran, 2,5-divinyl tetrahydro-" "2h-pyran, tetrahydro-2,5-divinyl-" "2h-pyran, 2,5-diethenyltetrahydro- (9ci)" "2h-pyran, tetrahydro-2,5-divinyl- (8ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -76250.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     373.2;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=131200.0
 }

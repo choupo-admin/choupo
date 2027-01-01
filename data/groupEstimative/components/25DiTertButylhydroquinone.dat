@@ -1,25 +1,60 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 2,5-di-tert-butylhydroquinone  (C14H22O2, CAS 88-58-4)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 2,5-di-tert-butylhydroquinone  (C14H22O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        25DiTertButylhydroquinone;
 formula     C14H22O2;
+reviewStatus interim;
 CAS         88-58-4;
 InChIKey    JZODKRWQWUWGCD-UHFFFAOYSA-N;
 MW          222.328;      // g/mol [origin=calculated method=formula-sum]
-Tc          944.72;      // K   [origin=predictive method=joback]
+Tc          801.58;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          27.412;      // bar [origin=predictive method=joback]
-omega       0.8499;      // -   [origin=predictive method=lee-kesler]
-Tb          706.36;      // K   [origin=predictive method=joback]
-HvapTb      73132.0;      // J/mol [origin=predictive method=joback]
+omega       0.8499;      // -   [origin=derived method=lee-kesler]
+Tb          599.33;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      63453.1;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.569732  2257.4744  -104.705);
+    Trange        (500.0  619.3);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1267.822 -0.90845349 0.00024363086);
+    Trange        (500.0  599.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.9798381  0.00061052  0);
+    Trange        (500.0  599.3);
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.6933856;
+        D     -0.00061572;
+        E     0;
+        Tmin  500.0;
+        Tmax  599.3;
+    }
+}
+surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
+{
+    A     0.037203677;
+    B     0;
+    Tc    922.05;
+    n     0.661748;
+    Tmin  500.0;
+    Tmax  599.3;
 }
 idealGasHeatCapacity
 {
@@ -27,14 +62,16 @@ idealGasHeatCapacity
     coefficients  (-96.23 1.75632 -0.00155828 5.66e-07);
     Trange        (200 1000);
 }
-groups
-{
-    unifac ( { group CH3; count 6; } { group C; count 2; } { group ACH; count 2; } { group AC; count 2; } { group ACOH; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
-    joback ( { group CH3; count 6; } { group C; count 2; } { group dCH_ring; count 2; } { group dC_ring; count 4; } { group OH_phenol; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
-}
-aliases     ( "2,5-ditert-butylbenzene-1,4-diol" "dibug" "dtbhq" "dybug" "santovar o" "nonflex alba" "antage dbh" "2,5-di-tert-butyl-1,4-hydroquinone" "t-bubhq" "nocrac ns 7" "dbhq" "di-t-butylhydroquinone" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -479350.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     563.93;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-133780.0
 }
+groups
+{
+    unifac ( { group CH3; count 6; } { group C; count 2; } { group ACH; count 2; } { group AC; count 2; } { group ACOH; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 6; } { group C; count 2; } { group ACH; count 2; } { group AC; count 2; } { group ACOH; count 2; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 6; } { group C; count 2; } { group dCH_ring; count 2; } { group dC_ring; count 4; } { group OH_phenol; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2,5-ditert-butylbenzene-1,4-diol" "dibug" "dtbhq" "dybug" "santovar o" "nonflex alba" "antage dbh" "2,5-di-tert-butyl-1,4-hydroquinone" "t-bubhq" "nocrac ns 7" "dbhq" "di-t-butylhydroquinone" );

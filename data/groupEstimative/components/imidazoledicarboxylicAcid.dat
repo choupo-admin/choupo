@@ -1,0 +1,29 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: α,β-Imidazoledicarboxylic acid  (C5H4N2O4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        imidazoledicarboxylicAcid;
+formula     C5H4N2O4;
+reviewStatus interim;
+InChIKey    ZEVWQFWTGHFIDH-UHFFFAOYSA-N;
+MW          156.097;      // g/mol [origin=calculated method=formula-sum]
+Tc          999.31;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          65.141;      // bar [origin=predictive method=joback]
+omega       1.3261;      // -   [origin=derived method=lee-kesler]
+Tb          745.54;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      78276.1;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.1641648  2350.8403  -180.222);
+    Trange        (200.0  765.5);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (2363.4337 -3.2809529 0.0014899433);
+    Trange        (200.0  745.5);
+}

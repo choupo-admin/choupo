@@ -1,0 +1,64 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: trans-1,4-cyclohexanediol  (C6H12O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        trans14Cyclohexanediol;
+formula     C6H12O2;
+reviewStatus interim;
+InChIKey    VKONPUDBRVKQLM-IZLXSQMJSA-N;
+MW          116.160;      // g/mol [origin=calculated method=formula-sum]
+Tc          723.62;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          48.360;      // bar [origin=predictive method=joback]
+omega       1.1304;      // -   [origin=derived method=lee-kesler]
+Tb          538.34;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      60908.3;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.7070134  2013.3867  -110.081);
+    Trange        (400.0  558.3);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1367.0814 -1.0558475 0.00031062063);
+    Trange        (400.0  538.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // measured-fit
+    // sources: doi:10.1021/je800047t
+    coefficients  (0  0  4.9997463  0.00186555  0);
+    Trange        (400.0  538.3);
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.454935;
+        D     -0.0009375;
+        E     0;
+        Tmin  400.0;
+        Tmax  538.3;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.050472255;
+    B     0;
+    Tc    828.22;
+    n     0.757913;
+    Tmin  400.0;
+    Tmax  538.3;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-6.8694138 0.63545714 -0.00038040058 8.7874085e-08);
+    Trange        (298.15  1000);
+}

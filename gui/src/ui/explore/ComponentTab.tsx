@@ -54,10 +54,11 @@ License
 \*---------------------------------------------------------------------------*/
 
 import { Box, Button, Code, Stack, Text } from "@mantine/core";
-import { useMemo } from "react";
+import { useEffect, useMemo, useState } from "react";
 
 import { rawRecordFor } from "../../case/catalogue.js";
 import { readComponentRecord } from "../../case/componentRecord.js";
+import { predictedRecord } from "../../case/predictedCatalogue.js";
 import { ComponentInspector } from "./ComponentInspector.js";
 
 /** The component name carried by the tab's URL, or "" when absent. */
@@ -70,11 +71,23 @@ export function ComponentTab() {
     () => (typeof window === "undefined" ? "" : componentTabName(window.location.search)),
     [],
   );
+  //  A name the reviewed catalogue does not hold may be in the predicted one,
+  //  which is fetched one record at a time.
+  const [predicted, setPredicted] = useState<string | null>(null);
+  const [looking, setLooking] = useState(() => !!name && !rawRecordFor(name));
+  useEffect(() => {
+    if (!looking) return;
+    let live = true;
+    predictedRecord(name).then((raw) => { if (live) setPredicted(raw); }, () => { /* refused below */ })
+      .finally(() => { if (live) setLooking(false); });
+    return () => { live = false; };
+  }, [name, looking]);
   const record = useMemo(() => {
-    const raw = name ? rawRecordFor(name) : null;
+    const raw = name ? rawRecordFor(name) ?? predicted : null;
     return raw ? readComponentRecord(raw) : null;
-  }, [name]);
+  }, [name, predicted]);
 
+  if (!record && looking) return <Text size="sm" c="dimmed" p={24}>looking for {name}…</Text>;
   if (!record) {
     return (
       <Box style={{ padding: 24, maxWidth: 640 }}>
@@ -83,7 +96,8 @@ export function ComponentTab() {
           <Text size="sm" c="dimmed">
             {name
               ? <>No component named <Code>{name}</Code> is in the shared catalogue
-                  (<Code>data/standards/</Code> or the local <Code>data/local/</Code>).
+                  (<Code>data/standards/</Code> or the local <Code>data/local/</Code>) or in the
+                  predicted one.
                   A name resolves to <Code>{name}.dat</Code>, or to the record that
                   declares it in its own <Code>aliases</Code> line (as the engine
                   does); CAS numbers are not resolved here.</>

@@ -1,0 +1,67 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: fluorosulfonic acid trifluoromethane sulfonic acid anhydride  (CF4O5S2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        fluorosulfonicAcidTrifluoromethaneSulfonicAcidAnhydride;
+formula     CF4O5S2;
+reviewStatus interim;
+InChIKey    WLHDMPLRNTXVPA-UHFFFAOYSA-N;
+MW          232.118;      // g/mol [origin=calculated method=formula-sum]
+Tb          345.14;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      31157.7;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.1185443  1238.12  -44.1042);
+    Trange        (200.0  365.1);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (2937.7142 -3.969313 0.0020348292);
+    Trange        (200.0  345.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.1178268  0.00115379  0);
+    Trange        (200.0  345.1);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -11.126755;
+        B     1515.9766;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  345.1;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.67616;
+        D     -0.0017451;
+        E     0;
+        Tmin  200.0;
+        Tmax  345.1;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.096312185;
+    B     0;
+    Tc    530.99;
+    n     1.50593;
+    Tmin  200.0;
+    Tmax  345.1;
+}

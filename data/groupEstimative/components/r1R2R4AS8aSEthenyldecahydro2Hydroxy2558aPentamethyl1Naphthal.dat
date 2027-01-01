@@ -1,0 +1,50 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: (αR,1R,2R,4 aS,8aS)-α-ethenyldecahydro-2-hydroxy-α,2,5,5,8a-pentamethyl-1-naphthalenepropanol  (C20H36O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        r1R2R4AS8aSEthenyldecahydro2Hydroxy2558aPentamethyl1Naphthal;
+formula     C20H36O2;
+reviewStatus interim;
+InChIKey    XVULBTBTFGYVRC-HHUCQEJWSA-N;
+MW          308.506;      // g/mol [origin=calculated method=formula-sum]
+Tc          824.24;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          16.038;      // bar [origin=predictive method=joback]
+omega       1.2080;      // -   [origin=derived method=lee-kesler]
+Tb          663.61;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      45579.2;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.085796  1754.8225  -93.8772);
+    Trange        (380.0  683.6);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1237.6805 -0.91684424 0.00025502436);
+    Trange        (380.0  663.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  6.5345252  4.694e-05  0);
+    Trange        (380.0  663.6);
+}
+surfaceTension   // network, screening only
+{
+    A     0.044539705;
+    B     0;
+    Tc    1020.94;
+    n     1.41233;
+    Tmin  380.0;
+    Tmax  663.6;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-70.513147 2.1063266 -0.0013197027 3.2945573e-07);
+    Trange        (298.15  1000);
+}

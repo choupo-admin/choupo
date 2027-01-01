@@ -1,0 +1,51 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,2-Ethanedione dioxime, 1,2-diphenyl-  (C14H12N2O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        12EthanedioneDioxime12Diphenyl;
+formula     C14H12N2O2;
+reviewStatus interim;
+InChIKey    JJZONEUCDUQVGR-UHFFFAOYSA-N;
+MW          240.262;      // g/mol [origin=calculated method=formula-sum]
+Tc          918.30;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          27.240;      // bar [origin=predictive method=joback]
+omega       1.4672;      // -   [origin=derived method=lee-kesler]
+Tb          729.60;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      60330.3;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.61798  2204.1741  -119.411);
+    Trange        (200.0  749.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.6018389  0.00127694  0);
+    Trange        (200.0  729.6);
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.8919408;
+        D     5.244e-05;
+        E     0;
+        Tmin  200.0;
+        Tmax  729.6;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.073243347;
+    B     0;
+    Tc    1122.47;
+    n     1.68706;
+    Tmin  200.0;
+    Tmax  729.6;
+}

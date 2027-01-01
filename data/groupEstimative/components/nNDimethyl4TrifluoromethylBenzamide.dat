@@ -30,11 +30,13 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group ACH; count 4; } { group AC; count 2; } { group CF3; count 1; } { group CON_CH3_2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 4; } { group AC; count 2; } { group CF3; count 1; } { group AM_CH3_2; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group C; count 1; } { group dCH_ring; count 4; } { group dC_ring; count 2; } { group F; count 3; } { group CdO; count 1; } { group N; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "n,n-dimethyl-p-trifluorobenzamide" "benzamide,n,n-dimethyl-4-(trifluoromethyl)-" "p-toluamide,a,a,a-trifluoro-n,n-dimethyl- (8ci); n,n-dimethyl-4-(trifluoromethyl)benzamide" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -666800.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     531.93;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-463630.0
 }

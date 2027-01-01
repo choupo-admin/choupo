@@ -14,7 +14,7 @@ MW          273.298;      // g/mol [origin=calculated method=formula-sum]
 Tc          805.68;      // K   [origin=predictive method=joback]
 Pc          20.946;      // bar [origin=predictive method=joback]
 omega       0.6710;      // -   [origin=predictive method=lee-kesler]
-Tb          600.39;      // K   [origin=predictive method=joback]
+Tb          600.39;      // K   [origin=predictive method=joback]  indicative only: Joback runs 40-60 K high here
 HvapTb      52371.0;      // J/mol [origin=predictive method=joback]
 
 vaporPressure
@@ -35,6 +35,7 @@ groups
 aliases     ( "4-propan-2-yl-2-[3-(trifluoromethyl)phenyl]morpholine" "conflictan" "oxaflozane (inn)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -713580.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     549.79;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-353040.0
 }

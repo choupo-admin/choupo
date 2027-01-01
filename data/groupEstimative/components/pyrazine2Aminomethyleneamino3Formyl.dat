@@ -1,0 +1,17 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyrazine, 2-aminomethyleneamino-3-formyl-  (C6H6N4O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        pyrazine2Aminomethyleneamino3Formyl;
+formula     C6H6N4O;
+reviewStatus interim;
+InChIKey    OGWKQNFHPMONHA-UHFFFAOYSA-N;
+MW          150.141;      // g/mol [origin=calculated method=formula-sum]
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.2279046  0.0015604  0);
+    Trange        (200.0  550.0);
+}

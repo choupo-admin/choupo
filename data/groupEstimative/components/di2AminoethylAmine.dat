@@ -1,0 +1,81 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: di(2-aminoethyl)amine  (C4H13N3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        di2AminoethylAmine;
+formula     C4H13N3;
+reviewStatus interim;
+InChIKey    RPNUMPOLZDHAAY-UHFFFAOYSA-N;
+MW          103.169;      // g/mol [origin=calculated method=formula-sum]
+Tc          674.00;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          45.964;      // bar [origin=predictive method=joback]
+omega       0.7327;      // -   [origin=derived method=lee-kesler]
+Tb          477.66;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      51160.2;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.7376385  1911.7796  -73.6463);
+    Trange        (240.0  497.7);
+}
+liquidDensity
+{
+    model         polynomial;   // measured-fit
+    // sources: doi:10.1016/j.fluid.2013.11.028 doi:10.1016/j.fluid.2017.06.018 doi:10.1016/j.jct.2008.11.012 doi:10.1016/j.tca.2011.06.003
+    //          doi:10.1021/acs.jced.7b00321
+    coefficients  (1178.3811 -0.73846174 -0.00013800279);
+    Trange        (240.0  477.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // measured-fit
+    // sources: doi:10.1016/j.tca.2013.10.016
+    coefficients  (0  0  5.4855601  0.00036525  0);
+    Trange        (240.0  477.7);
+}
+liquidViscosity
+{
+    chemsepEq101   // measured-fit
+    // sources: doi:10.1016/j.fluid.2017.06.018 doi:10.1016/j.jct.2008.11.012 doi:10.1016/j.tca.2011.06.003 doi:10.1021/acs.jced.7b00321
+    {
+        A     -14.32799;
+        B     2722.9192;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  240.0;
+        Tmax  477.7;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.3225656;
+        D     -0.00052557;
+        E     0;
+        Tmin  240.0;
+        Tmax  477.7;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.064423459;
+    B     0;
+    Tc    734.87;
+    n     0.804198;
+    Tmin  240.0;
+    Tmax  477.7;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -4371.0;      // J/mol ideal gas [network, indicative only]
+    s_298     436.395;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 64552.1; }
+}

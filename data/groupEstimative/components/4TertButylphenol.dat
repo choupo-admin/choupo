@@ -1,25 +1,80 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 4-tert-butylphenol  (C10H14O, CAS 98-54-4)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 4-(1,1-dimethylethyl)phenol  (C10H14O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        4TertButylphenol;
 formula     C10H14O;
+reviewStatus interim;
 CAS         98-54-4;
 InChIKey    QHPQWRBYOIRBIT-UHFFFAOYSA-N;
 MW          150.221;      // g/mol [origin=calculated method=formula-sum]
-Tc          765.45;      // K   [origin=predictive method=joback]
+Tc          736.10;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          35.473;      // bar [origin=predictive method=joback]
-omega       0.5107;      // -   [origin=predictive method=lee-kesler]
-Tb          532.47;      // K   [origin=predictive method=joback]
-HvapTb      51848.0;      // J/mol [origin=predictive method=joback]
+omega       0.5107;      // -   [origin=derived method=lee-kesler]
+Tb          512.06;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      55881.3;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.8557258  2113.0246  -76.3822);
+    Trange        (380.0  532.1);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1254.0997 -0.95821418 0.00028240194);
+    Trange        (380.0  512.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.1619905  0.00184924  0);
+    Trange        (380.0  512.1);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -15.949707;
+        B     3672.5923;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  380.0;
+        Tmax  512.1;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.7892448;
+        D     -0.00062671;
+        E     0;
+        Tmin  380.0;
+        Tmax  512.1;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.041768294;
+    B     0;
+    Tc    787.78;
+    n     0.641807;
+    Tmin  380.0;
+    Tmax  512.1;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -198511.5;      // J/mol ideal gas [network, expected within the project tolerance]
+    s_298     458.203;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 73118.5; }
 }
 idealGasHeatCapacity
 {
@@ -30,11 +85,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 3; } { group C; count 1; } { group ACH; count 4; } { group AC; count 1; } { group ACOH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 3; } { group C; count 1; } { group ACH; count 4; } { group AC; count 1; } { group ACOH; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 3; } { group C; count 1; } { group dCH_ring; count 4; } { group dC_ring; count 2; } { group OH_phenol; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "butylphen" "p-tert-butylphenol" "ptbp" "4-(1,1-dimethylethyl)phenol" "4-(tert-butyl)phenol" "phenol, p-tert-butyl-" "p-t-butyl phenol" "phenol, 4-(1,1-dimethylethyl)-" "para-tertiary-butylphenol" "4-t-butylphenol" "p-terc.butylfenol" "phenol, p-(tert-butyl)-" );
-standardThermochemistry
-{
-    dHf_298   -199260.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     426.7;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-6050.0
-}

@@ -11,16 +11,8 @@ formula     C21H34O2;
 CAS         71673-33-1;
 InChIKey    DVYGANATDQMVTE-NRFANRHFSA-N;
 MW          318.501;      // g/mol [origin=calculated method=formula-sum]
-Tc          975.04;      // K   [origin=predictive method=joback]
-Pc          13.369;      // bar [origin=predictive method=joback]
-omega       0.8168;      // -   [origin=predictive method=lee-kesler]
-Tb          767.00;      // K   [origin=predictive method=joback]
-HvapTb      73993.0;      // J/mol [origin=predictive method=joback]
+// Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
 
-vaporPressure
-{
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
-}
 idealGasHeatCapacity
 {
     model         polynomial;   // J/(mol K), T in K [est: joback_gc]
@@ -35,6 +27,7 @@ groups
 aliases     ( "2h-pyran, 2-(11,13-hexadecadiyn-1-yloxy)tetrahydro-" "2-((11,13-hexadecadiynyl)oxy)tetrahydro-2h-pyran" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -142070.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     846.95;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=364870.0
 }

@@ -103,6 +103,7 @@ uniquac
 groups
 {
     unifac ( { group AC; count 2; } { group ACH; count 4; } { group COOH; count 2; } );   // derived from structure c1(C(=O)O)c(C(=O)O)cccc1 by bin/curate/unifac_groups.py
+    unifacDortmund ( { group ACH; count 4; } { group AC; count 2; } { group COOH; count 2; } );   // from column modfac of data/groupEstimative/compounds.csv; the atoms add up to the formula
 }
 
 provenance

@@ -1,0 +1,61 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-ethyl-4-pyridinecarbothioamide  (C8H10N2S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        2Ethyl4Pyridinecarbothioamide;
+formula     C8H10N2S;
+reviewStatus interim;
+InChIKey    AEOCXXJPGCBFJA-UHFFFAOYSA-N;
+MW          166.242;      // g/mol [origin=calculated method=formula-sum]
+Tb          590.37;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      57237.5;      // J/mol [origin=derived method=Clapeyron]
+Tm          435.90;      // K   [origin=measured doi=10.1016/j.tca.2015.10.009]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.2603623  2110.2963  -94.371);
+    Trange        (435.9  610.4);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1557.0016 -1.345806 0.00042383222);
+    Trange        (435.9  590.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.1508995  0.00154569  0);
+    Trange        (435.9  590.4);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.477278;
+        B     2782.761;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  435.9;
+        Tmax  590.4;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.056200874;
+    B     0;
+    Tc    908.26;
+    n     0.871226;
+    Tmin  435.9;
+    Tmax  590.4;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-25.890834 0.85865834 -0.00058486248 1.5353688e-07);
+    Trange        (298.15  1000);
+}

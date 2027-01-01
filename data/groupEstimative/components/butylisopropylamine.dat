@@ -1,25 +1,80 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: butylisopropylamine  (C7H17N, CAS 39099-23-5)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: N -butyl isopropylamine  (C7H17N)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        butylisopropylamine;
 formula     C7H17N;
+reviewStatus interim;
 CAS         39099-23-5;
 InChIKey    OKRJGUKZYSEUOY-UHFFFAOYSA-N;
-MW          115.22;      // g/mol [origin=calculated method=formula-sum]
-Tc          582.63;      // K   [origin=predictive method=joback]
+MW          115.220;      // g/mol [origin=calculated method=formula-sum]
+Tc          562.09;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          28.627;      // bar [origin=predictive method=joback]
-omega       0.4719;      // -   [origin=predictive method=lee-kesler]
-Tb          409.49;      // K   [origin=predictive method=joback]
-HvapTb      37224.0;      // J/mol [origin=predictive method=joback]
+omega       0.4719;      // -   [origin=derived method=lee-kesler]
+Tb          395.05;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      36693.4;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (3.9106354  1241.6458  -77.0836);
+    Trange        (200.0  415.1);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1113.9786 -1.4373267 0.00069711383);
+    Trange        (200.0  395.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.0963611  0.0017245  0);
+    Trange        (200.0  395.1);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.274965;
+        B     1140.2095;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  395.1;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.5303822;
+        D     -0.00178684;
+        E     0;
+        Tmin  200.0;
+        Tmax  395.1;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.064296552;
+    B     0;
+    Tc    607.77;
+    n     1.52785;
+    Tmin  200.0;
+    Tmax  395.1;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -150809.5;      // J/mol ideal gas [network, expected within the project tolerance]
+    s_298     465.244;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 43238.6; }
 }
 idealGasHeatCapacity
 {
@@ -30,11 +85,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 3; } { group CH2; count 2; } { group CH; count 1; } { group CH2NH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 3; } { group CH2; count 2; } { group CH; count 1; } { group CH2NH; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 3; } { group CH2; count 3; } { group CH; count 1; } { group NH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "n-propan-2-ylbutan-1-amine" "1-butanamine, n-(1-methylethyl)-" "butyl-isopropylamine" "n-isopropylbutylamine" "butyl(isopropyl)amine" "butyl-isopropyl-amine" "n-butyl-n-isopropylamine" "n-(propan-2-yl)butan-1-amine" "1-butanamine,n-(1-methylethyl)-" "butylamine,n-isopropyl- (6ci); butylisopropylamine; isopropylbutylamine;n-butyl-n-isopropylamine; n-isopropylbutylamine" );
-standardThermochemistry
-{
-    dHf_298   -139620.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     459.81;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=95010.0
-}

@@ -1,40 +1,90 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 2-chloroethyl vinyl ether  (C4H7ClO, CAS 110-75-8)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 2-Chloroethyl vinyl ether  (C4H7ClO)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        2ChloroethylVinylEther;
 formula     C4H7ClO;
+reviewStatus interim;
 CAS         110-75-8;
 InChIKey    DNJRKFKAFWSXSE-UHFFFAOYSA-N;
 MW          106.549;      // g/mol [origin=calculated method=formula-sum]
-Tc          524.99;      // K   [origin=predictive method=joback]
+Tc          583.53;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          38.388;      // bar [origin=predictive method=joback]
-omega       0.3162;      // -   [origin=predictive method=lee-kesler]
-Tb          347.65;      // K   [origin=predictive method=joback]
-HvapTb      30623.0;      // J/mol [origin=predictive method=joback]
+omega       0.3162;      // -   [origin=derived method=lee-kesler]
+Tb          386.41;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      35558.9;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.1958631  1411.4562  -49.5636);
+    Trange        (210.0  406.4);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1429.854 -1.5270276 0.00063712576);
+    Trange        (210.0  386.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.8577503  0.00105722  0);
+    Trange        (210.0  386.4);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.072334;
+        B     1113.387;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  210.0;
+        Tmax  386.4;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.4498384;
+        D     -0.00186933;
+        E     0;
+        Tmin  210.0;
+        Tmax  386.4;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.074849772;
+    B     0;
+    Tc    594.48;
+    n     1.36115;
+    Tmin  210.0;
+    Tmax  386.4;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (34.652 0.3074 -0.0001261 8e-09);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (0.97378762 0.46767135 -0.00031074384 8.4859607e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -148420.0;      // J/mol ideal-gas [origin=predictive method=joback]
+    s_298     351.9;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-46290.0
 }
 groups
 {
     unifac ( { group CH2=CH; count 1; } { group CH2O; count 1; } { group CH2Cl; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2=CH; count 1; } { group CH2O; count 1; } { group CH2Cl; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2; count 2; } { group dCH2; count 1; } { group dCH; count 1; } { group Cl; count 1; } { group O; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1-chloranyl-2-ethenoxy-ethane" "(2-chloroethoxy)ethene" "ethene, (2-chloroethoxy)-" "ether, 2-chloroethyl vinyl" "2-vinyloxyethyl chloride" "vinyl 2-chloroethyl ether" "ethene, 2-chloroethoxy-" "2-chlorethyl vinyl ether" "ether, 2-chlorethyl vinyl" "beta-chloroethyl vinyl ether" "vinyl beta-chloroethyl ether" "2-chloro-1-vinyloxyethane" );
-standardThermochemistry
-{
-    dHf_298   -148420.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     351.9;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-46290.0
-}

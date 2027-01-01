@@ -1,0 +1,20 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2',3'-Dideoxyinosine  (C10H12N4O3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        23Dideoxyinosine;
+formula     C10H12N4O3;
+reviewStatus interim;
+InChIKey    BXZVVICBKDXVGW-NKWVEPMBSA-N;
+MW          236.231;      // g/mol [origin=calculated method=formula-sum]
+surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
+{
+    A     0.13718404;
+    B     0;
+    Tc    1153.85;
+    n     3.51933;
+    Tmin  440.0;
+    Tmax  550.0;
+}

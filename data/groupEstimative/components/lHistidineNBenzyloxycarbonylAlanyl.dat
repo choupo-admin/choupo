@@ -1,0 +1,32 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: L-Histidine, N-benzyloxycarbonyl-β-alanyl-  (C17H20N4O5)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        lHistidineNBenzyloxycarbonylAlanyl;
+formula     C17H20N4O5;
+reviewStatus interim;
+InChIKey    PPVXINSOEHGBIV-AWEZNQCLSA-N;
+MW          360.370;      // g/mol [origin=calculated method=formula-sum]
+Tc          591.73;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          24.219;      // bar [origin=predictive method=joback]
+omega       1.7054;      // -   [origin=derived method=lee-kesler]
+Tb          481.28;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      30858.9;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (2.6504635  1005.1703  -101.22);
+    Trange        (200.0  501.3);
+}
+surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
+{
+    A     0.19259439;
+    B     0;
+    Tc    740.44;
+    n     2.3226;
+    Tmin  200.0;
+    Tmax  481.3;
+}

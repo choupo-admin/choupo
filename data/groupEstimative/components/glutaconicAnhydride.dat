@@ -1,0 +1,70 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Glutaconic anhydride  (C5H4O3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        glutaconicAnhydride;
+formula     C5H4O3;
+reviewStatus interim;
+InChIKey    SYIUWAVTBADRJG-UHFFFAOYSA-N;
+MW          112.084;      // g/mol [origin=calculated method=formula-sum]
+Tc          807.44;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          48.630;      // bar [origin=predictive method=joback]
+omega       0.4698;      // -   [origin=derived method=lee-kesler]
+Tb          543.17;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      55059.0;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.577211  2143.9634  -74.1897);
+    Trange        (370.0  563.2);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1675.3574 -1.4018715 0.00044177492);
+    Trange        (370.0  543.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.7595121  0.00156676  0);
+    Trange        (370.0  543.2);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -11.191725;
+        B     1739.8837;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  370.0;
+        Tmax  543.2;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.5278238;
+        D     -0.00047101;
+        E     0;
+        Tmin  370.0;
+        Tmax  543.2;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.066770021;
+    B     0;
+    Tc    835.65;
+    n     0.684706;
+    Tmin  370.0;
+    Tmax  543.2;
+}

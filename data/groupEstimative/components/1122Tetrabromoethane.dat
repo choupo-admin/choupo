@@ -1,25 +1,75 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 1,1,2,2-tetrabromoethane  (C2H2Br4, CAS 79-27-6)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 1,1,2,2-tetrabromoethane  (C2H2Br4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        1122Tetrabromoethane;
 formula     C2H2Br4;
+reviewStatus interim;
 CAS         79-27-6;
 InChIKey    QXSZNDIIPUOQMB-UHFFFAOYSA-N;
 MW          345.654;      // g/mol [origin=calculated method=formula-sum]
-Tc          771.87;      // K   [origin=predictive method=joback]
+Tc          773.84;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          80.005;      // bar [origin=predictive method=joback]
-omega       0.5549;      // -   [origin=predictive method=lee-kesler]
-Tb          509.12;      // K   [origin=predictive method=joback]
-HvapTb      45010.0;      // J/mol [origin=predictive method=joback]
+omega       0.5549;      // -   [origin=derived method=lee-kesler]
+Tb          510.42;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      47952.4;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.3650894  1976.7312  -56.9787);
+    Trange        (280.0  530.4);
+}
+liquidDensity
+{
+    model         polynomial;   // measured-fit
+    // sources: doi:10.1016/j.jct.2005.03.027
+    coefficients  (3588.3019 -2.3173292 0.00060866327);
+    Trange        (280.0  510.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.6476228  0.00163826  0);
+    Trange        (280.0  510.4);
+}
+liquidViscosity
+{
+    chemsepEq101   // measured-fit
+    // sources: doi:10.1016/j.jct.2005.03.027
+    {
+        A     -11.504718;
+        B     2044.0887;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  280.0;
+        Tmax  510.4;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.9208618;
+        D     -0.00173106;
+        E     0;
+        Tmin  280.0;
+        Tmax  510.4;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.10349025;
+    B     0;
+    Tc    785.27;
+    n     1.43499;
+    Tmin  280.0;
+    Tmax  510.4;
 }
 idealGasHeatCapacity
 {
@@ -27,14 +77,16 @@ idealGasHeatCapacity
     coefficients  (30.47 0.3584 -0.000377 1.48e-07);
     Trange        (200 1000);
 }
-groups
-{
-    unifac ( { group CH; count 2; } { group Br; count 4; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
-    joback ( { group CH; count 2; } { group Br; count 4; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
-}
-aliases     ( "1,1,2,2-tetrakis(bromanyl)ethane" "acetylene tetrabromide" "muthmann's liquid" "ethane, 1,1,2,2-tetrabromo-" "tetrabromoacetylene" "sym-tetrabromoethane" "s-tetrabromoethane" "muthmanns liquid" "tbe" "1,1,2,2-tetrabromaethan [german]" "1,1,2,2-tetrabroomethaan [dutch]" "acetylene tetrabomide" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   10150.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     419.02;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=18360.0
 }
+groups
+{
+    unifac ( { group CH; count 2; } { group Br; count 4; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH; count 2; } { group Br; count 4; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH; count 2; } { group Br; count 4; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1,1,2,2-tetrakis(bromanyl)ethane" "acetylene tetrabromide" "muthmann's liquid" "ethane, 1,1,2,2-tetrabromo-" "tetrabromoacetylene" "sym-tetrabromoethane" "s-tetrabromoethane" "muthmanns liquid" "tbe" "1,1,2,2-tetrabromaethan [german]" "1,1,2,2-tetrabroomethaan [dutch]" "acetylene tetrabomide" );

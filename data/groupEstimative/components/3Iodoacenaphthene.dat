@@ -1,0 +1,71 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3-Iodoacenaphthene  (C12H9I)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        3Iodoacenaphthene;
+formula     C12H9I;
+reviewStatus interim;
+InChIKey    MSVOXBXPBZBINZ-UHFFFAOYSA-N;
+MW          280.108;      // g/mol [origin=calculated method=formula-sum]
+Tc          935.49;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          33.684;      // bar [origin=predictive method=joback]
+omega       0.5143;      // -   [origin=derived method=lee-kesler]
+Tb          653.93;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      57122.2;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.9007483  2174.3352  -95.6946);
+    Trange        (340.0  673.9);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.324781;
+        B     2376.8542;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  340.0;
+        Tmax  653.9;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -2.2293792;
+        D     -7.994e-05;
+        E     0;
+        Tmin  340.0;
+        Tmax  653.9;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.064558084;
+    B     0;
+    Tc    1006.04;
+    n     1.203;
+    Tmin  340.0;
+    Tmax  653.9;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-76.923266 1.2659249 -0.0010563298 3.5895223e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   213395.5;      // J/mol ideal gas [network, indicative only]
+    s_298     467.287;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 79353.0; }
+}

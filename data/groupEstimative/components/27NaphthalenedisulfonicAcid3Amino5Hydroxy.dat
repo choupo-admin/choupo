@@ -1,0 +1,11 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,7-Naphthalenedisulfonic acid, 3-amino-5-hydroxy-  (C10H9NO7S2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        27NaphthalenedisulfonicAcid3Amino5Hydroxy;
+formula     C10H9NO7S2;
+reviewStatus interim;
+InChIKey    VNWVMZDJPMCAKD-UHFFFAOYSA-N;
+MW          319.302;      // g/mol [origin=calculated method=formula-sum]

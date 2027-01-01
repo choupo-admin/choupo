@@ -1,0 +1,17 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: purine, 1,6-dihydro-6-imino-1-methyl-  (C6H7N5)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        purine16Dihydro6Imino1Methyl;
+formula     C6H7N5;
+reviewStatus interim;
+InChIKey    SATCOUWSAZBIJO-UHFFFAOYSA-N;
+MW          149.157;      // g/mol [origin=calculated method=formula-sum]
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-14.67967 0.63959526 -0.00040434296 8.4395097e-08);
+    Trange        (298.15  1000);
+}

@@ -11,16 +11,8 @@ formula     C14H16O4;
 CAS         35817-13-1;
 InChIKey    IRBPQIXYOCSHLL-UHFFFAOYSA-N;
 MW          248.278;      // g/mol [origin=calculated method=formula-sum]
-Tc          978.16;      // K   [origin=predictive method=joback]
-Pc          27.326;      // bar [origin=predictive method=joback]
-omega       1.0521;      // -   [origin=predictive method=lee-kesler]
-Tb          748.70;      // K   [origin=predictive method=joback]
-HvapTb      77023.0;      // J/mol [origin=predictive method=joback]
+// Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
 
-vaporPressure
-{
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
-}
 idealGasHeatCapacity
 {
     model         polynomial;   // J/(mol K), T in K [est: joback_gc]
@@ -35,6 +27,7 @@ groups
 aliases     ( "1-(7-methoxy-6-oxidanyl-2-prop-1-en-2-yl-2,3-dihydro-1-benzofuran-5-yl)ethanone" "1-(6-hydroxy-7-methoxy-2-prop-1-en-2-yl-2,3-dihydro-1-benzofuran-5-yl)ethanone" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -495840.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     490.5;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-184100.0
 }

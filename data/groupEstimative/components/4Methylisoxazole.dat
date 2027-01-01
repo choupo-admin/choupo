@@ -1,0 +1,64 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4-Methylisoxazole  (C4H5NO)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        4Methylisoxazole;
+formula     C4H5NO;
+reviewStatus interim;
+InChIKey    VHWFNFITHSPBSR-UHFFFAOYSA-N;
+MW          83.090;      // g/mol [origin=calculated method=formula-sum]
+Tc          616.01;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          55.692;      // bar [origin=predictive method=joback]
+omega       0.3144;      // -   [origin=derived method=lee-kesler]
+Tb          394.81;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      37421.2;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.3877261  1531.2744  -45.3632);
+    Trange        (200.0  414.8);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1507.8442 -1.9181505 0.00092012085);
+    Trange        (200.0  394.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.5789863  0.00134629  0);
+    Trange        (200.0  394.8);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.192403;
+        B     1198.3446;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  394.8;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.086251008;
+    B     0;
+    Tc    616.01;
+    n     1.40793;
+    Tmin  200.0;
+    Tmax  394.8;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   31944.5;      // J/mol ideal gas [network, indicative only]
+    s_298     301.815;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 40525.0; }
+}

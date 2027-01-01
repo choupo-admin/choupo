@@ -1,0 +1,70 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: ethyl acetamidoacetate  (C6H11NO3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        ethylAcetamidoacetate;
+formula     C6H11NO3;
+reviewStatus interim;
+InChIKey    AMBDTBHJFINMSE-UHFFFAOYSA-N;
+MW          145.158;      // g/mol [origin=calculated method=formula-sum]
+Tc          726.35;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          34.079;      // bar [origin=predictive method=joback]
+omega       0.7519;      // -   [origin=derived method=lee-kesler]
+Tb          527.52;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      57629.1;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.6579476  2000.8193  -97.4425);
+    Trange        (200.0  547.5);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1484.0585 -1.3753008 0.00049181431);
+    Trange        (200.0  527.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.0716315  0.00187575  0);
+    Trange        (200.0  527.5);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -13.704508;
+        B     2800.2261;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  527.5;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.3888366;
+        D     -0.00116407;
+        E     0;
+        Tmin  200.0;
+        Tmax  527.5;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.066919959;
+    B     0;
+    Tc    811.57;
+    n     1.21138;
+    Tmin  200.0;
+    Tmax  527.5;
+}

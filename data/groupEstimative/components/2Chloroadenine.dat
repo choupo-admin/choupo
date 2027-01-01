@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-Chloroadenine  (C5H4ClN5)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        2Chloroadenine;
+formula     C5H4ClN5;
+reviewStatus interim;
+InChIKey    HBJGQJWNMZDFKL-UHFFFAOYSA-N;
+MW          169.572;      // g/mol [origin=calculated method=formula-sum]
+Tc          992.80;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          73.680;      // bar [origin=predictive method=joback]
+omega       0.8483;      // -   [origin=derived method=lee-kesler]
+Tb          693.58;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      58511.1;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.7540531  2211.4759  -103.592);
+    Trange        (200.0  713.6);
+}

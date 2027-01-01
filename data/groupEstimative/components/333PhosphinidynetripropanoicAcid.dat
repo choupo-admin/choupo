@@ -1,0 +1,20 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3,3',3"-Phosphinidynetripropanoic acid  (C9H15O6P)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        333PhosphinidynetripropanoicAcid;
+formula     C9H15O6P;
+reviewStatus interim;
+InChIKey    PZBFGYYEXUXCOF-UHFFFAOYSA-N;
+MW          250.187;      // g/mol [origin=calculated method=formula-sum]
+Tb          698.91;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      90484.0;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.8808662  2456.3793  -195.052);
+    Trange        (200.0  718.9);
+}

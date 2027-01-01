@@ -1,0 +1,26 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Naphthalene, 2-amino-5-methylsulphonyl-  (C11H11NO2S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        naphthalene2Amino5Methylsulphonyl;
+formula     C11H11NO2S;
+reviewStatus interim;
+InChIKey    QMHWFKGHIYSRNL-UHFFFAOYSA-N;
+MW          221.274;      // g/mol [origin=calculated method=formula-sum]
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.5925347  0.00126209  0);
+    Trange        (200.0  550.0);
+}
+surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
+{
+    A     0.11666834;
+    B     0;
+    Tc    1153.85;
+    n     2.49422;
+    Tmin  200.0;
+    Tmax  550.0;
+}

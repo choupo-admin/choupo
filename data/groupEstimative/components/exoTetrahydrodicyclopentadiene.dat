@@ -1,0 +1,75 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: exo-tetrahydrodicyclopentadiene  (C10H16)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        exoTetrahydrodicyclopentadiene;
+formula     C10H16;
+reviewStatus interim;
+InChIKey    LPSXSORODABQKT-FIRGSJFUSA-N;
+MW          136.238;      // g/mol [origin=calculated method=formula-sum]
+Tc          676.62;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          31.002;      // bar [origin=predictive method=joback]
+omega       0.3295;      // -   [origin=derived method=lee-kesler]
+Tb          458.09;      // K   [origin=measured doi=10.1016/j.fluid.2011.03.030]
+HvapTb      40638.4;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network anchored to measurements
+    // sources: doi:10.1016/j.fluid.2011.03.030 doi:10.1021/je800984q
+    coefficients  (3.859367  1468.7653  -77.0387);
+    Trange        (280.0  478.1);
+}
+liquidDensity
+{
+    model         polynomial;   // measured-fit
+    // sources: doi:10.1021/je800984q
+    coefficients  (1246.3758 -1.1852316 0.00043199947);
+    Trange        (280.0  458.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // measured-fit
+    // sources: doi:10.1016/j.fluid.2016.11.031
+    coefficients  (0  0  5.084441  7.6882e-05  2.7512e-06);
+    Trange        (280.0  458.1);
+}
+liquidViscosity
+{
+    chemsepEq101   // measured-fit
+    // sources: doi:10.1021/je800984q
+    {
+        A     -12.252312;
+        B     1893.8933;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  280.0;
+        Tmax  458.1;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.6838146;
+        D     -0.00151242;
+        E     0;
+        Tmin  280.0;
+        Tmax  458.1;
+    }
+}
+surfaceTension   // measured-fit
+{
+    // sources: doi:10.1021/je200757a
+    A     0.062475602;
+    B     0;
+    Tc    704.75;
+    n     1.27216;
+    Tmin  280.0;
+    Tmax  458.1;
+}

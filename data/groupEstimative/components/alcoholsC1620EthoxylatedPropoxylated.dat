@@ -14,7 +14,7 @@ MW          270.501;      // g/mol [origin=calculated method=formula-sum]
 Tc          793.76;      // K   [origin=predictive method=joback]
 Pc          11.390;      // bar [origin=predictive method=joback]
 omega       0.8372;      // -   [origin=predictive method=lee-kesler]
-Tb          633.86;      // K   [origin=predictive method=joback]
+Tb          633.86;      // K   [origin=predictive method=joback]  indicative only: Joback runs 40-60 K high here
 HvapTb      58072.0;      // J/mol [origin=predictive method=joback]
 
 vaporPressure
@@ -30,11 +30,13 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 2; } { group CH2; count 15; } { group CH2O; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 15; } { group CH2O; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group CH2; count 16; } { group O; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1-ethoxyhexadecane" "hexadecane, 1-ethoxy-" "alcohols, c16-2o, ethoxylated propoxylated" "(c16-c20)alcohols, ethoxylated and propoxylated" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -547070.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     868.42;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-4320.0
 }

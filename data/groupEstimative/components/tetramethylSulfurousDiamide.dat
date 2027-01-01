@@ -1,0 +1,61 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: tetramethyl sulfurous diamide  (C4H12N2OS)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        tetramethylSulfurousDiamide;
+formula     C4H12N2OS;
+reviewStatus interim;
+InChIKey    HYIDEDUTFDYUHM-UHFFFAOYSA-N;
+MW          136.213;      // g/mol [origin=calculated method=formula-sum]
+Tb          457.81;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      44550.4;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.4564654  1784.1984  -56.9382);
+    Trange        (200.0  477.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.0548112  0.00117782  0);
+    Trange        (200.0  457.8);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.800969;
+        B     1581.5369;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  457.8;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.5142002;
+        D     -0.00144824;
+        E     0;
+        Tmin  200.0;
+        Tmax  457.8;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.066279126;
+    B     0;
+    Tc    704.33;
+    n     1.23523;
+    Tmin  200.0;
+    Tmax  457.8;
+}

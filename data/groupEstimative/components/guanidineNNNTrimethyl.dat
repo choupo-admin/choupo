@@ -1,0 +1,29 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: guanidine, N,N',N"-trimethyl-  (C4H11N3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        guanidineNNNTrimethyl;
+formula     C4H11N3;
+reviewStatus interim;
+InChIKey    XKFPXMVATQCVKN-UHFFFAOYSA-N;
+MW          101.153;      // g/mol [origin=calculated method=formula-sum]
+Tc          698.39;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          35.600;      // bar [origin=predictive method=joback]
+omega       0.5339;      // -   [origin=derived method=lee-kesler]
+Tb          487.81;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      52257.7;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.7459487  1958.8183  -74.5742);
+    Trange        (200.0  507.8);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1262.4584 -1.1395902 0.00040357199);
+    Trange        (200.0  487.8);
+}

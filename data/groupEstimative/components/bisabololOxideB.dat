@@ -14,7 +14,7 @@ MW          238.371;      // g/mol [origin=calculated method=formula-sum]
 Tc          909.93;      // K   [origin=predictive method=joback]
 Pc          21.877;      // bar [origin=predictive method=joback]
 omega       0.8687;      // -   [origin=predictive method=lee-kesler]
-Tb          693.24;      // K   [origin=predictive method=joback]
+Tb          693.24;      // K   [origin=predictive method=joback]  indicative only: Joback runs 40-60 K high here
 HvapTb      69057.0;      // J/mol [origin=predictive method=joback]
 
 vaporPressure
@@ -35,6 +35,7 @@ groups
 aliases     ( "2-[5-methyl-5-(4-methylcyclohex-3-en-1-yl)oxolan-2-yl]propan-2-ol" ".alpha.-bisabolol oxide b" "2-[5-methyl-5-(4-methylcyclohex-3-en-1-yl)tetrahydrofuran-2-yl]propan-2-ol" "2-furanmethanol, tetrahydro-.alpha.,.alpha.,5-trimethyl-5-(4-methyl-3-cyclohexen-1-yl)-, [2s-[2.alpha.,5.beta.(r*)]]-" "2-furanmethanol, tetrahydro-alpha,alpha,5-trimethyl-5-(methyl-3-cyclohexen-1-yl)-" "tetrahydro-alpha,alpha,5-trimethyl-5-(4-methyl-3-cyclohexen-1-yl)furan-2-methanol" "(2s-(2alpha,5beta(r*)))-tetrahydro-alpha,alpha,5-trimethyl-5-(4-methyl-3-cyclohexen-1-yl)furan-2-methanol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -489900.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     603.7;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-76550.0
 }

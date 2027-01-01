@@ -35,6 +35,7 @@ groups
 aliases     ( "3-methyl-2-phenyl-morpholine" "3-methyl-2-phenylmorpholine" "fenmetrazin" "oxazimedrine" "defenmetrazin" "morpholine, 3-methyl-2-phenyl-" "phenmetrazin" "dexphenmetrazine" "probese-p" "psychamine a 66" "fenmetrazina" "phenmetraline" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -94050.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     347.66;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=172480.0
 }

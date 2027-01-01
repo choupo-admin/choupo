@@ -1,40 +1,90 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 2-chlorobut-2-enoic acid  (C4H5ClO2, CAS 22038-56-8)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 2-Butenoic acid, 2-chloro-  (C4H5ClO2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        2Chlorobut2EnoicAcid;
 formula     C4H5ClO2;
+reviewStatus interim;
 CAS         22038-56-8;
 InChIKey    WMDBQMYVAIBBDH-UHFFFAOYSA-N;
 MW          120.532;      // g/mol [origin=calculated method=formula-sum]
-Tc          691.55;      // K   [origin=predictive method=joback]
+Tc          698.26;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          44.862;      // bar [origin=predictive method=joback]
-omega       0.5760;      // -   [origin=predictive method=lee-kesler]
-Tb          478.10;      // K   [origin=predictive method=joback]
-HvapTb      46085.0;      // J/mol [origin=predictive method=joback]
+omega       0.5760;      // -   [origin=derived method=lee-kesler]
+Tb          482.74;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      55167.1;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (5.0198504  2033.2658  -77.2363);
+    Trange        (200.0  502.7);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1580.7599 -1.2146697 0.0003776341);
+    Trange        (200.0  482.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.6481102  0.00188204  0);
+    Trange        (200.0  482.7);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -11.487892;
+        B     1745.6614;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  482.7;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.6018552;
+        D     -0.00126494;
+        E     0;
+        Tmin  200.0;
+        Tmax  482.7;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.057066872;
+    B     0;
+    Tc    742.68;
+    n     0.986901;
+    Tmin  200.0;
+    Tmax  482.7;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (2.87 0.46132 -0.0003729 1.226e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (14.029837 0.4078544 -0.0002763847 7.399594e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -384470.0;      // J/mol ideal-gas [origin=predictive method=joback]
+    s_298     387.62;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-301370.0
 }
 groups
 {
     unifac ( { group CH3; count 1; } { group CH=C; count 1; } { group COOH; count 1; } { group Cl_C=C_; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH=C; count 1; } { group COOH; count 1; } { group Cl_C=C_; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group dCH; count 1; } { group dC; count 1; } { group Cl; count 1; } { group COOH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-chloranylbut-2-enoic acid" "2-butenoicacid, 2-chloro-, (e)- (9ci)" );
-standardThermochemistry
-{
-    dHf_298   -384470.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     387.62;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-301370.0
-}

@@ -14,7 +14,7 @@ MW          178.184;      // g/mol [origin=calculated method=formula-sum]
 Tc          862.54;      // K   [origin=predictive method=joback]
 Pc          40.725;      // bar [origin=predictive method=joback]
 omega       1.8072;      // -   [origin=predictive method=lee-kesler]
-Tb          686.54;      // K   [origin=predictive method=joback]
+Tb          686.54;      // K   [origin=predictive method=joback]  indicative only: Joback runs 40-60 K high here
 HvapTb      87326.0;      // J/mol [origin=predictive method=joback]
 
 vaporPressure
@@ -35,6 +35,7 @@ groups
 aliases     ( "(2r,3s,4r,5s,6s)-2-methoxy-6-methyl-oxane-3,4,5-triol" "methyl a-l-fucopyranoside" "mfu" "alpha-l-1-methyl-fucose" "methyl alpha-l-fucopyranoside" "(2r,3s,4r,5s,6s)-2-methoxy-6-methyloxane-3,4,5-triol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -935760.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     341.34;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-599910.0
 }

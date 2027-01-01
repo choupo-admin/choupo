@@ -1,0 +1,77 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: prop-2-ynyl (2E,4E)-3,7,11-trimethyldodeca-2,4-dienoate  (C18H28O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        prop2Ynyl2E4E3711Trimethyldodeca24Dienoate;
+formula     C18H28O2;
+reviewStatus interim;
+InChIKey    FZRBKIRIBLNOAM-WHVZTFIZSA-N;
+MW          276.420;      // g/mol [origin=calculated method=formula-sum]
+Tc          779.46;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          14.048;      // bar [origin=predictive method=joback]
+omega       0.7604;      // -   [origin=derived method=lee-kesler]
+Tb          606.85;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      64599.7;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network anchored to measurements
+    // sources: doi:10.1021/acs.jced.5b00892
+    coefficients  (4.4257378  2132.1819  -124.454);
+    Trange        (270.0  626.8);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1220.4877 -1.0393849 0.00033456574);
+    Trange        (270.0  606.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.904808  0.00125206  0);
+    Trange        (270.0  606.8);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.542903;
+        B     2668.1179;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  270.0;
+        Tmax  606.8;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.6157966;
+        D     -0.00099702;
+        E     0;
+        Tmin  270.0;
+        Tmax  606.8;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.051027128;
+    B     0;
+    Tc    933.61;
+    n     1.44326;
+    Tmin  270.0;
+    Tmax  606.8;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-71.256398 1.9327806 -0.0012690469 3.3639911e-07);
+    Trange        (298.15  1000);
+}

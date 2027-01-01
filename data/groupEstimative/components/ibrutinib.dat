@@ -1,0 +1,39 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Ibrutinib  (C25H24N6O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        ibrutinib;
+formula     C25H24N6O2;
+reviewStatus interim;
+InChIKey    XYFPWWZEPKGCCK-GOSISDBHSA-N;
+MW          440.507;      // g/mol [origin=calculated method=formula-sum]
+Tc          893.22;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          20.908;      // bar [origin=predictive method=joback]
+omega       1.5052;      // -   [origin=derived method=lee-kesler]
+Tb          723.04;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      19919.3;      // J/mol [origin=derived method=Clapeyron]
+Tm          426.28;      // K   [origin=measured doi=10.1016/j.jct.2016.08.034]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (1.4276314  1015.8941  -8.58548);
+    Trange        (426.3  743.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  6.6942131  0.00027135  0);
+    Trange        (426.3  723.0);
+}
+surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
+{
+    A     0.10422767;
+    B     0;
+    Tc    1112.37;
+    n     3.39111;
+    Tmin  426.3;
+    Tmax  723.0;
+}

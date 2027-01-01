@@ -30,11 +30,13 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group ACH; count 7; } { group AC; count 3; } { group ACCH3; count 1; } { group ACCH2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 7; } { group AC; count 4; } { group ACCH3; count 1; } { group c-CH2; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2_ring; count 1; } { group dCH_ring; count 7; } { group dC_ring; count 5; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "9h-fluorene, 3-methyl-" "fluorene,3-methyl- (6ci,7ci,8ci); 3-methylfluorene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   211820.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     382.23;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=355590.0
 }

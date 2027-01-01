@@ -1,40 +1,86 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 2-methylanthracene  (C15H12, CAS 613-12-7)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 2-methylanthracene  (C15H12)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        2Methylanthracene;
 formula     C15H12;
+reviewStatus interim;
 CAS         613-12-7;
 InChIKey    GYMFBYTZOGMSQJ-UHFFFAOYSA-N;
 MW          192.261;      // g/mol [origin=calculated method=formula-sum]
-Tc          866.63;      // K   [origin=predictive method=joback]
+Tc          891.81;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          28.689;      // bar [origin=predictive method=joback]
-omega       0.5469;      // -   [origin=predictive method=lee-kesler]
-Tb          617.40;      // K   [origin=predictive method=joback]
-HvapTb      55864.0;      // J/mol [origin=predictive method=joback]
+omega       0.5469;      // -   [origin=derived method=lee-kesler]
+Tb          635.34;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      57538.4;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network anchored to measurements
+    // sources: doi:10.1021/je800300x
+    coefficients  (3.9771867  2118.3848  -101.938);
+    Trange        (490.0  655.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.2841577  0.00130819  0);
+    Trange        (490.0  635.3);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -11.839347;
+        B     2135.4683;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  490.0;
+        Tmax  635.3;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -2.0901678;
+        D     0.00017469;
+        E     0;
+        Tmin  490.0;
+        Tmax  635.3;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.048622446;
+    B     0;
+    Tc    977.44;
+    n     0.775524;
+    Tmin  490.0;
+    Tmax  635.3;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-78.94 1.22352 -0.00096276 3.052e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-91.580005 1.317865 -0.0010634816 3.5180396e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   188848.0;      // J/mol ideal gas [network, indicative only]
+    s_298     435.095;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 93642.3; }
 }
 groups
 {
     unifac ( { group ACH; count 9; } { group AC; count 4; } { group ACCH3; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 9; } { group AC; count 4; } { group ACCH3; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group dCH_ring; count 9; } { group dC_ring; count 5; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "anthracene, 2-methyl-" "anthracene, methyl-" "methylanthracene" );
-standardThermochemistry
-{
-    dHf_298   242800.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     403.74;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=381870.0
-}

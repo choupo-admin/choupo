@@ -1,0 +1,70 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: ethyl nitrate  (C2H5NO3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        ethylNitrate;
+formula     C2H5NO3;
+reviewStatus interim;
+InChIKey    IDNUEBSJWINEMI-UHFFFAOYSA-N;
+MW          91.066;      // g/mol [origin=calculated method=formula-sum]
+Tc          584.31;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          49.944;      // bar [origin=predictive method=joback]
+omega       0.4303;      // -   [origin=derived method=lee-kesler]
+Tb          388.85;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      28997.2;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: boiling point within 25 K for half of the compounds
+    coefficients  (3.5653057  1264.8956  -33.4998);
+    Trange        (200.0  408.8);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1462.6833 -1.3594018 0.00050763478);
+    Trange        (200.0  388.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.0290896  0.00037793  0);
+    Trange        (200.0  388.8);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -10.778336;
+        B     1089.6133;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  388.8;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.151111;
+        D     -0.00209995;
+        E     0;
+        Tmin  200.0;
+        Tmax  388.8;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.061543322;
+    B     0;
+    Tc    598.23;
+    n     1.12983;
+    Tmin  200.0;
+    Tmax  388.8;
+}

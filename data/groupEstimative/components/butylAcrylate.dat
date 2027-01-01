@@ -1,40 +1,96 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: butyl acrylate  (C7H12O2, CAS 141-32-2)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: butyl 2-propenoate  (C7H12O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        butylAcrylate;
 formula     C7H12O2;
+reviewStatus interim;
 CAS         141-32-2;
 InChIKey    CQEYYJKEWSMYFG-UHFFFAOYSA-N;
 MW          128.171;      // g/mol [origin=calculated method=formula-sum]
-Tc          591.01;      // K   [origin=predictive method=joback]
-Pc          29.441;      // bar [origin=predictive method=joback]
-omega       0.4752;      // -   [origin=predictive method=lee-kesler]
-Tb          414.66;      // K   [origin=predictive method=joback]
-HvapTb      37913.0;      // J/mol [origin=predictive method=joback]
+Tc          601.20;      // K   [origin=measured doi=10.1021/je060269j]
+Pc          28.400;      // bar [origin=measured doi=10.1021/je060269j]
+omega       0.4473;      // -   [origin=derived method=lee-kesler]
+Tb          420.81;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      40378.2;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network anchored to measurements
+    // sources: doi:10.1021/je060269j doi:10.1021/je301333b
+    coefficients  (4.2468289  1510.2179  -64.7226);
+    Trange        (210.0  440.8);
+}
+liquidDensity
+{
+    model         polynomial;   // measured-fit
+    // sources: doi:10.1007/s10765-005-5571-9 doi:10.1007/s10765-009-0562-x doi:10.1007/s10765-010-0768-y doi:10.1016/j.jct.2006.05.012
+    //          doi:10.1016/j.jct.2012.10.015 doi:10.1021/je301333b
+    coefficients  (1242.1861 -1.3319679 0.00055126135);
+    Trange        (210.0  420.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.0108658  0.00163441  0);
+    Trange        (210.0  420.8);
+}
+liquidViscosity
+{
+    chemsepEq101   // measured-fit
+    // sources: doi:10.1007/s10765-009-0562-x doi:10.1021/je301333b
+    {
+        A     -11.421871;
+        B     1288.4584;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  210.0;
+        Tmax  420.8;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.4086426;
+        D     -0.00196922;
+        E     0;
+        Tmin  210.0;
+        Tmax  420.8;
+    }
+}
+surfaceTension   // measured-fit
+{
+    // sources: doi:10.1021/je301333b
+    A     0.061977635;
+    B     0;
+    Tc    601.20;
+    n     1.23504;
+    Tmin  210.0;
+    Tmax  420.8;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (18.943 0.59402 -0.0002853 3.24e-08);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-13.747864 0.73957562 -0.00046779682 1.172466e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -390142.0;      // J/mol ideal gas [network, indicative only]
+    s_298     473.422;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 47168.9; }
 }
 groups
 {
     unifac ( { group CH3; count 1; } { group CH2; count 3; } { group CH2=CH; count 1; } { group COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 3; } { group CH2=CH; count 1; } { group COO; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2; count 3; } { group dCH2; count 1; } { group dCH; count 1; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "butyl prop-2-enoate" "n-butyl acrylate" "acrylic acid butyl ester" "2-propenoic acid, butyl ester" "n-butyl propenoate" "butyl 2-propenoate" "acrylic acid, butyl ester" "acrylic acid n-butyl ester" "2-propenoic acid butyl ester" "poly(butyl acrylate) solution" "butyl acrylate homopolymer" "poly(butyl acrylate)" );
-standardThermochemistry
-{
-    dHf_298   -379660.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     475.35;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-214470.0
-}

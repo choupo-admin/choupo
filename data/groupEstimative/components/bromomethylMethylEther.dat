@@ -1,40 +1,91 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: bromomethyl methyl ether  (C2H5BrO, CAS 13057-17-5)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: Bromomethyl methyl ether  (C2H5BrO)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        bromomethylMethylEther;
 formula     C2H5BrO;
+reviewStatus interim;
 CAS         13057-17-5;
 InChIKey    JAMFGQBENKSWOF-UHFFFAOYSA-N;
 MW          124.965;      // g/mol [origin=calculated method=formula-sum]
-Tc          521.04;      // K   [origin=predictive method=joback]
+Tc          551.44;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          54.225;      // bar [origin=predictive method=joback]
-omega       0.3061;      // -   [origin=predictive method=lee-kesler]
-Tb          333.94;      // K   [origin=predictive method=joback]
-HvapTb      28891.0;      // J/mol [origin=predictive method=joback]
+omega       0.3061;      // -   [origin=derived method=lee-kesler]
+Tb          353.43;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      32640.3;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.2077458  1293.6261  -45.5677);
+    Trange        (200.0  373.4);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (2118.5587 -2.433741 0.0010927724);
+    Trange        (200.0  353.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.7313896  0.00071284  0);
+    Trange        (200.0  353.4);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -10.804963;
+        B     1018.2555;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  353.4;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.5164696;
+        D     -0.00196292;
+        E     0;
+        Tmin  200.0;
+        Tmax  353.4;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.090179356;
+    B     0;
+    Tc    551.44;
+    n     1.37909;
+    Tmin  200.0;
+    Tmax  353.4;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (34.761 0.16882 -4.54e-05 -8.1e-09);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (11.737625 0.27161069 -0.00017399476 4.5376376e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -180485.5;      // J/mol ideal gas [network, indicative only]
+    s_298     311.788;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 33566.0; }
 }
 groups
 {
     unifac ( { group CH2; count 1; } { group CH3O; count 1; } { group Br; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 1; } { group CH3O; count 1; } { group Br; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2; count 1; } { group Br; count 1; } { group O; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "bromanyl(methoxy)methane" "methane, bromomethoxy-" "bromo(methoxy)methane" "ether, bromomethyl methyl" "methoxymethyl bromide" "bromomethylil methul ether" );
-standardThermochemistry
-{
-    dHf_298   -190500.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     296.22;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-124720.0
-}

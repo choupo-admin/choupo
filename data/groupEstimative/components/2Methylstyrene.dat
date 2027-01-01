@@ -1,25 +1,73 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 2-methylstyrene  (C9H10, CAS 611-15-4)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: ortho Methylstyrene  (C9H10)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        2Methylstyrene;
 formula     C9H10;
+reviewStatus interim;
 CAS         611-15-4;
 InChIKey    NVZWEEGUWXZOKI-UHFFFAOYSA-N;
 MW          118.179;      // g/mol [origin=calculated method=formula-sum]
-Tc          647.29;      // K   [origin=predictive method=joback]
+Tc          658.66;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          33.645;      // bar [origin=predictive method=joback]
-omega       0.3177;      // -   [origin=predictive method=lee-kesler]
-Tb          433.86;      // K   [origin=predictive method=joback]
-HvapTb      37896.0;      // J/mol [origin=predictive method=joback]
+omega       0.3177;      // -   [origin=derived method=lee-kesler]
+Tb          441.48;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      42341.2;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.2938043  1620.4603  -63.583);
+    Trange        (210.0  461.5);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1255.4999 -1.2741027 0.0005012752);
+    Trange        (210.0  441.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.8713835  0.00152763  0);
+    Trange        (210.0  441.5);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.048414;
+        B     1216.1675;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  210.0;
+        Tmax  441.5;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.6258322;
+        D     -0.00136499;
+        E     0;
+        Tmin  210.0;
+        Tmax  441.5;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.065552002;
+    B     0;
+    Tc    679.20;
+    n     1.24629;
+    Tmin  210.0;
+    Tmax  441.5;
 }
 idealGasHeatCapacity
 {
@@ -27,14 +75,16 @@ idealGasHeatCapacity
     coefficients  (-27.89 0.70042 -0.00045286 1.139e-07);
     Trange        (200 1000);
 }
-groups
-{
-    unifac ( { group CH2=CH; count 1; } { group ACH; count 4; } { group AC; count 1; } { group ACCH3; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
-    joback ( { group CH3; count 1; } { group dCH2; count 1; } { group dCH; count 1; } { group dCH_ring; count 4; } { group dC_ring; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
-}
-aliases     ( "1-ethenyl-2-methyl-benzene" "2-vinyltoluene" "styrene, o-methyl-" "o-vinyltoluene" "benzene, 1-ethenyl-2-methyl-" "1-ethenyl-2-methylbenzene" "o-methylstyrene" "ortho-methylstyrene" "1-methyl-2-vinylbenzene" "benzene, ethenylmethyl-, homopolymer" "o-methyl styrene" "nvzweeguwxzoki-uhfffaoysa-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   121400.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     389.38;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=215520.0
 }
+groups
+{
+    unifac ( { group CH2=CH; count 1; } { group ACH; count 4; } { group AC; count 1; } { group ACCH3; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2=CH; count 1; } { group ACH; count 4; } { group AC; count 1; } { group ACCH3; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group dCH2; count 1; } { group dCH; count 1; } { group dCH_ring; count 4; } { group dC_ring; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1-ethenyl-2-methyl-benzene" "2-vinyltoluene" "styrene, o-methyl-" "o-vinyltoluene" "benzene, 1-ethenyl-2-methyl-" "1-ethenyl-2-methylbenzene" "o-methylstyrene" "ortho-methylstyrene" "1-methyl-2-vinylbenzene" "benzene, ethenylmethyl-, homopolymer" "o-methyl styrene" "nvzweeguwxzoki-uhfffaoysa-" );

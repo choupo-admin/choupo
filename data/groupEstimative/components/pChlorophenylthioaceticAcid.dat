@@ -1,40 +1,91 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: p-chlorophenylthioacetic acid  (C8H7ClO2S, CAS 3405-88-7)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: acetic acid, 2-(4-chlorophenyl)thio-  (C8H7ClO2S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        pChlorophenylthioaceticAcid;
 formula     C8H7ClO2S;
+reviewStatus interim;
 CAS         3405-88-7;
 InChIKey    YPKLXLYGMAWXDO-UHFFFAOYSA-N;
 MW          202.652;      // g/mol [origin=calculated method=formula-sum]
-Tc          916.90;      // K   [origin=predictive method=joback]
+Tc          870.72;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          39.014;      // bar [origin=predictive method=joback]
-omega       0.8215;      // -   [origin=predictive method=lee-kesler]
-Tb          666.02;      // K   [origin=predictive method=joback]
-HvapTb      64706.0;      // J/mol [origin=predictive method=joback]
+omega       0.8215;      // -   [origin=derived method=lee-kesler]
+Tb          632.48;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      71235.8;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.6831015  2352.0734  -129.619);
+    Trange        (200.0  652.5);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1822.1887 -1.8397388 0.00068278411);
+    Trange        (200.0  632.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.2564187  0.00166646  0);
+    Trange        (200.0  632.5);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -14.210926;
+        B     3408.2925;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  632.5;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.6978618;
+        D     -0.00056551;
+        E     0;
+        Tmin  200.0;
+        Tmax  632.5;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.079179694;
+    B     0;
+    Tc    973.05;
+    n     1.5467;
+    Tmin  200.0;
+    Tmax  632.5;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (13.101 0.67739 -0.00042836 9.4e-08);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (3.7525494 0.72561172 -0.00052811309 1.5100218e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -284466.5;      // J/mol ideal gas [network, indicative only]
+    s_298     488.173;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 102322.0; }
 }
 groups
 {
     unifac ( { group ACH; count 4; } { group AC; count 1; } { group COOH; count 1; } { group ACCl; count 1; } { group CH2S; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 4; } { group AC; count 1; } { group COOH; count 1; } { group ACCl; count 1; } { group CH2S; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2; count 1; } { group dCH_ring; count 4; } { group dC_ring; count 2; } { group Cl; count 1; } { group COOH; count 1; } { group S; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-(4-chlorophenyl)sulfanylethanoic acid" "(4-chlorophenylthio)acetic acid" "p-chlorophenylmercaptoacetic acid" "[(4-chlorophenyl)thio]acetic acid" "[(4-chlorophenyl)sulfanyl]acetic acid" "((p-chlorophenyl)thio)acetic acid" "2-(p-chlorophenylthio)acetic acid" "2-[(4-chlorophenyl)thio]acetic acid" "(4-chloro-phenylsulfanyl)-acetic acid" "2-(4-chlorophenylthio)acetic acid" "acetic acid, ((4-chlorophenyl)thio)-" "acetic acid, [(4-chlorophenyl)thio]-" );
-standardThermochemistry
-{
-    dHf_298   -307530.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     502.98;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-203460.0
-}

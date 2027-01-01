@@ -1,0 +1,70 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: cis-2-pentenoic acid amide  (C5H9NO)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        cis2PentenoicAcidAmide;
+formula     C5H9NO;
+reviewStatus interim;
+InChIKey    MZDYAVCNKNXCIS-ARJAWSKDSA-N;
+MW          99.133;      // g/mol [origin=calculated method=formula-sum]
+Tc          755.84;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          42.943;      // bar [origin=predictive method=joback]
+omega       0.5189;      // -   [origin=derived method=lee-kesler]
+Tb          518.66;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      59392.6;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (5.0285963  2187.6787  -83.1145);
+    Trange        (200.0  538.7);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1365.6383 -1.2749261 0.00045977556);
+    Trange        (200.0  518.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.6837715  0.00211838  0);
+    Trange        (200.0  518.7);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -12.5385;
+        B     2258.3228;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  518.7;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.3357864;
+        D     -0.00119393;
+        E     0;
+        Tmin  200.0;
+        Tmax  518.7;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.061903421;
+    B     0;
+    Tc    797.93;
+    n     1.01001;
+    Tmin  200.0;
+    Tmax  518.7;
+}

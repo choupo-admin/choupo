@@ -14,7 +14,7 @@ MW          209.292;      // g/mol [origin=calculated method=formula-sum]
 Tc          860.80;      // K   [origin=predictive method=joback]
 Pc          26.846;      // bar [origin=predictive method=joback]
 omega       0.6439;      // -   [origin=predictive method=lee-kesler]
-Tb          626.41;      // K   [origin=predictive method=joback]
+Tb          626.41;      // K   [origin=predictive method=joback]  indicative only: Joback runs 40-60 K high here
 HvapTb      57443.0;      // J/mol [origin=predictive method=joback]
 
 vaporPressure
@@ -30,11 +30,13 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 1; } { group ACH; count 7; } { group AC; count 4; } { group ACCH2; count 1; } { group CH3N; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group ACH; count 7; } { group AC; count 5; } { group CH3N; count 1; } { group c-CH2; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group CH2_ring; count 1; } { group dCH_ring; count 7; } { group dC_ring; count 5; } { group N; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "n,n-dimethyl-9h-fluoren-2-amine" "2-fluorenyldimethylamine" "n,n-dimethyl-2-aminofluorene" "2-dimethylamino-fluoren" "2-(dimethylamino)fluorene" "9h-fluoren-2-amine, n,n-dimethyl-" "2-dimethylamino-fluoren [german]" "fluoren-2-amine, n,n-dimethyl-" "fluoren-2-amine,n-dimethyl-" "9h-fluoren-2-amine,n-dimethyl-" "9h-fluoren-2-amine,n,n-dimethyl-" "9h-fluoren-2-amine, n,n-dimethyl- (9ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   258710.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     437.26;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=474790.0
 }

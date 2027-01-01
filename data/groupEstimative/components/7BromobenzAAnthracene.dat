@@ -1,40 +1,67 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 7-bromobenz[a]anthracene  (C18H11Br, CAS 32795-84-9)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 7-bromobenz [a]anthracene  (C18H11Br)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        7BromobenzAAnthracene;
 formula     C18H11Br;
+reviewStatus interim;
 CAS         32795-84-9;
 InChIKey    LGRNWCDRODWMOH-UHFFFAOYSA-N;
-MW          307.19;      // g/mol [origin=calculated method=formula-sum]
-Tc          1050.25;      // K   [origin=predictive method=joback]
-Pc          29.030;      // bar [origin=predictive method=joback]
-omega       0.7923;      // -   [origin=predictive method=lee-kesler]
-Tb          776.16;      // K   [origin=predictive method=joback]
-HvapTb      71279.0;      // J/mol [origin=predictive method=joback]
-
-vaporPressure
+MW          307.190;      // g/mol [origin=calculated method=formula-sum]
+liquidViscosity
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    chemsepEq101   // network, screening only
+    {
+        A     -12.844168;
+        B     2985.1865;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  430.0;
+        Tmax  550.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -2.3558244;
+        D     0.00072482;
+        E     0;
+        Tmin  430.0;
+        Tmax  550.0;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.069029294;
+    B     0;
+    Tc    1153.85;
+    n     1.61767;
+    Tmin  430.0;
+    Tmax  550.0;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-90.62 1.4835 -0.00126704 4.312e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-106.25857 1.573385 -0.0013301285 4.5429798e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   301323.0;      // J/mol ideal gas [network, indicative only]
+    s_298     473.762;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 110716.0; }
 }
 groups
 {
     unifac ( { group ACH; count 11; } { group AC; count 7; } { group Br; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 11; } { group AC; count 7; } { group Br; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group dCH_ring; count 11; } { group dC_ring; count 7; } { group Br; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "7-bromanylbenzo[a]anthracene" "7-bromobenzanthracene" "7-bromobenz(a)anthracene" "benz(a)anthracene, 7-bromo-" "10-bromo-1,2-benzanthracene" "10-brom-1,2-benzanthracen [german]" "benz[a]anthracene, 7-bromo-" "7-bromobenzo[a]anthracene" "7-bromo-benz[a]anthracene" "benz[a]anthracene,7-bromo-" "10-brom-1,2-benzanthracen" );
-standardThermochemistry
-{
-    dHf_298   386810.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     456.57;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=518470.0
-}

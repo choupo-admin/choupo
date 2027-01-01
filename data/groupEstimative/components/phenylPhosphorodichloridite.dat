@@ -1,0 +1,70 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: phenyl phosphorodichloridite  (C6H5Cl2OP)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        phenylPhosphorodichloridite;
+formula     C6H5Cl2OP;
+reviewStatus interim;
+InChIKey    LXHWDUISRBUGRA-UHFFFAOYSA-N;
+MW          194.979;      // g/mol [origin=calculated method=formula-sum]
+Tb          483.81;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      45318.3;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network anchored to measurements
+    // sources: doi:10.1021/je8000427
+    coefficients  (4.4574608  1959.6743  -43.6048);
+    Trange        (200.0  503.8);
+}
+liquidDensity
+{
+    model         polynomial;   // measured-fit
+    // sources: doi:10.1021/je8000427
+    coefficients  (1662.8108 -0.63194943 -0.0014013015);
+    Trange        (200.0  483.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.2012622  0.00091432  0);
+    Trange        (200.0  483.8);
+}
+liquidViscosity
+{
+    chemsepEq101   // measured-fit
+    // sources: doi:10.1021/je8000427
+    {
+        A     -11.185636;
+        B     1478.3852;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  483.8;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.8642996;
+        D     -0.00079497;
+        E     0;
+        Tmin  200.0;
+        Tmax  483.8;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.065849499;
+    B     0;
+    Tc    744.32;
+    n     1.08803;
+    Tmin  200.0;
+    Tmax  483.8;
+}

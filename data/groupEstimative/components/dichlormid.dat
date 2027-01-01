@@ -1,25 +1,73 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: dichlormid  (C8H11Cl2NO, CAS 37764-25-3)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: N,N-diallyl-2,2-dichloroacetamide  (C8H11Cl2NO)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        dichlormid;
 formula     C8H11Cl2NO;
+reviewStatus interim;
 CAS         37764-25-3;
 InChIKey    YRMLFORXOOIJDR-UHFFFAOYSA-N;
 MW          208.082;      // g/mol [origin=calculated method=formula-sum]
-Tc          713.33;      // K   [origin=predictive method=joback]
+Tc          755.44;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          27.498;      // bar [origin=predictive method=joback]
-omega       0.6268;      // -   [origin=predictive method=lee-kesler]
-Tb          516.73;      // K   [origin=predictive method=joback]
-HvapTb      49233.0;      // J/mol [origin=predictive method=joback]
+omega       0.6268;      // -   [origin=derived method=lee-kesler]
+Tb          547.23;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      57618.0;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.64077  2137.7009  -86.0305);
+    Trange        (250.0  567.2);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1459.7329 -1.0718819 0.00031232889);
+    Trange        (250.0  547.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.4068964  0.00112928  0);
+    Trange        (250.0  547.2);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.455779;
+        B     2065.4795;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  250.0;
+        Tmax  547.2;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.6375694;
+        D     -0.00121018;
+        E     0;
+        Tmin  250.0;
+        Tmax  547.2;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.059179286;
+    B     0;
+    Tc    841.90;
+    n     1.21981;
+    Tmin  250.0;
+    Tmax  547.2;
 }
 idealGasHeatCapacity
 {
@@ -27,14 +75,16 @@ idealGasHeatCapacity
     coefficients  (10.402 0.8392 -0.0005951 1.6466e-07);
     Trange        (200 1000);
 }
-groups
-{
-    unifac ( { group CH2=CH; count 2; } { group CHCl2; count 1; } { group CON_CH2_2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
-    joback ( { group CH2; count 2; } { group CH; count 1; } { group dCH2; count 2; } { group dCH; count 2; } { group Cl; count 2; } { group CdO; count 1; } { group N; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
-}
-aliases     ( "2,2-bis(chloranyl)-n,n-bis(prop-2-enyl)ethanamide" "n,n-diallyldichloroacetamide" "dichloromid" "n,n-diallyl-2,2-dichloroacetamide" "acetamide, 2,2-dichloro-n,n-di-2-propenyl-" "acetamide, n,n-diallyl-2,2-dichloro-" "n,n-diallyl-2,3-dichloroacetamide" "2,2-dichloro-n,n-di-2-propenylacetamide" "2,2-dichloro-n,n-bis(prop-2-enyl)acetamide" "acetamide, 2,2-dichloro-n,n-di-2-propen-1-yl-" "yrmlforxooijdr-uhfffaoysa-" "2,2-dichloro-n,n-diprop-2-enylacetamide" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -39400.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     558.51;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=147720.0
 }
+groups
+{
+    unifac ( { group CH2=CH; count 2; } { group CHCl2; count 1; } { group CON_CH2_2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2=CH; count 2; } { group CHCl2; count 1; } { group AM_CH2_2; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2; count 2; } { group CH; count 1; } { group dCH2; count 2; } { group dCH; count 2; } { group Cl; count 2; } { group CdO; count 1; } { group N; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2,2-bis(chloranyl)-n,n-bis(prop-2-enyl)ethanamide" "n,n-diallyldichloroacetamide" "dichloromid" "n,n-diallyl-2,2-dichloroacetamide" "acetamide, 2,2-dichloro-n,n-di-2-propenyl-" "acetamide, n,n-diallyl-2,2-dichloro-" "n,n-diallyl-2,3-dichloroacetamide" "2,2-dichloro-n,n-di-2-propenylacetamide" "2,2-dichloro-n,n-bis(prop-2-enyl)acetamide" "acetamide, 2,2-dichloro-n,n-di-2-propen-1-yl-" "yrmlforxooijdr-uhfffaoysa-" "2,2-dichloro-n,n-diprop-2-enylacetamide" );

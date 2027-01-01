@@ -1,0 +1,57 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyrimidine, 2-allylamino-  (C7H9N3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        pyrimidine2Allylamino;
+formula     C7H9N3;
+reviewStatus interim;
+InChIKey    OLWCTDSSMHOOOC-UHFFFAOYSA-N;
+MW          135.170;      // g/mol [origin=calculated method=formula-sum]
+Tc          832.35;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          37.180;      // bar [origin=predictive method=joback]
+omega       0.5021;      // -   [origin=derived method=lee-kesler]
+Tb          575.85;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      60828.5;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.6002395  2203.1649  -96.3331);
+    Trange        (200.0  595.9);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1496.5363 -1.5408404 0.00059022636);
+    Trange        (200.0  575.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.0794  0.00148315  0);
+    Trange        (200.0  575.9);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.621397;
+        B     2637.0891;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  575.9;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.07440054;
+    B     0;
+    Tc    885.93;
+    n     1.34627;
+    Tmin  200.0;
+    Tmax  575.9;
+}

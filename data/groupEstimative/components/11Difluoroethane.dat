@@ -1,0 +1,62 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,1-difluoroethane  (C2H4F2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        11Difluoroethane;
+formula     C2H4F2;
+reviewStatus interim;
+InChIKey    NPNPZTNLOVBDOC-UHFFFAOYSA-N;
+MW          66.050;      // g/mol [origin=calculated method=formula-sum]
+Tc          394.63;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          44.922;      // bar [origin=predictive method=joback]
+omega       0.2012;      // -   [origin=derived method=lee-kesler]
+Tb          249.44;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      22791.3;      // J/mol [origin=derived method=Clapeyron]
+Tm          154.30;      // K   [origin=measured doi=10.1021/je700384e]
+
+vaporPressure
+{
+    model         Antoine;   // network anchored to measurements
+    // sources: doi:10.1016/j.fluid.2007.07.010 doi:10.1016/j.fluid.2008.07.007 doi:10.1016/j.fluid.2013.06.017 doi:10.1016/j.fluid.2014.04.015
+    //          doi:10.1016/j.jct.2008.06.002 doi:10.1016/j.jct.2015.04.011 doi:10.1021/acs.jced.7b00950 doi:10.1021/je049925a
+    //          doi:10.1021/je060501l doi:10.1021/je900744x
+    coefficients  (4.2663117  948.74111  -26.7601);
+    Trange        (200.0  269.4);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1918.8541 -4.5727761 0.003794305);
+    Trange        (200.0  249.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.2585018  0.00165925  0);
+    Trange        (200.0  249.4);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -11.231402;
+        B     784.93933;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  249.4;
+    }
+}
+surfaceTension   // measured-fit
+{
+    // sources: doi:10.1016/j.fluid.2009.09.005
+    A     0.36253469;
+    B     0;
+    Tc    394.63;
+    n     2.8107;
+    Tmin  200.0;
+    Tmax  249.4;
+}

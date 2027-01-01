@@ -1,0 +1,70 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyridine, 3-(dimethylaminomethyl)-  (C8H12N2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        pyridine3Dimethylaminomethyl;
+formula     C8H12N2;
+reviewStatus interim;
+InChIKey    SLZCOYDOFRTTHF-UHFFFAOYSA-N;
+MW          136.198;      // g/mol [origin=calculated method=formula-sum]
+Tc          692.83;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          36.465;      // bar [origin=predictive method=joback]
+omega       0.4456;      // -   [origin=derived method=lee-kesler]
+Tb          474.66;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      46013.3;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.4832948  1879.4179  -54.923);
+    Trange        (200.0  494.7);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1332.1968 -1.3815766 0.00054891306);
+    Trange        (200.0  474.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.0954218  0.00138848  0);
+    Trange        (200.0  474.7);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -11.986844;
+        B     1674.3553;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  474.7;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.5590004;
+        D     -0.00121078;
+        E     0;
+        Tmin  200.0;
+        Tmax  474.7;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.068030231;
+    B     0;
+    Tc    730.25;
+    n     1.31769;
+    Tmin  200.0;
+    Tmax  474.7;
+}

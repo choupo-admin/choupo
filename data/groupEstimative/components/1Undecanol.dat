@@ -1,25 +1,79 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 1-undecanol  (C11H24O, CAS 112-42-5)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 1-undecanol  (C11H24O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        1Undecanol;
 formula     C11H24O;
+reviewStatus interim;
 CAS         112-42-5;
 InChIKey    KJIOQYGWTQBHNH-UHFFFAOYSA-N;
 MW          172.312;      // g/mol [origin=calculated method=formula-sum]
-Tc          701.55;      // K   [origin=predictive method=joback]
+Tc          669.07;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          21.003;      // bar [origin=predictive method=joback]
-omega       0.9927;      // -   [origin=predictive method=lee-kesler]
-Tb          543.46;      // K   [origin=predictive method=joback]
-HvapTb      56759.0;      // J/mol [origin=predictive method=joback]
+omega       0.9927;      // -   [origin=derived method=lee-kesler]
+Tb          518.30;      // K   [origin=measured doi=10.1016/j.fluid.2012.06.020]
+HvapTb      56882.7;      // J/mol [origin=derived method=Clapeyron]
+Tm          289.63;      // K   [origin=measured doi=10.1016/j.fluid.2005.07.009,10.1016/j.fluid.2006.11.012]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network anchored to measurements
+    // sources: doi:10.1016/j.fluid.2012.06.020
+    coefficients  (4.5165939  1839.7283  -110.457);
+    Trange        (289.6  538.3);
+}
+liquidDensity
+{
+    model         polynomial;   // measured-fit
+    // sources: doi:10.1016/j.fluid.2012.06.020 doi:10.1016/j.jct.2011.10.023 doi:10.1021/acs.jced.8b00992 doi:10.1021/je0301895
+    //          doi:10.1021/je050200w doi:10.1021/je800497u
+    coefficients  (954.55533 -0.17551392 -0.00082921095);
+    Trange        (289.6  518.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // measured-fit
+    // sources: doi:10.1016/j.fluid.2005.07.009
+    coefficients  (0  0  5.1186391  0.00298887  0);
+    Trange        (289.6  518.3);
+}
+liquidViscosity
+{
+    chemsepEq101   // measured-fit
+    // sources: doi:10.1021/acs.jced.8b00992 doi:10.1021/je050200w doi:10.1021/je800497u
+    {
+        A     -15.615464;
+        B     3383.2253;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  289.6;
+        Tmax  518.3;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.390716;
+        D     -0.00147135;
+        E     0;
+        Tmin  289.6;
+        Tmax  518.3;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.048462753;
+    B     0;
+    Tc    797.38;
+    n     1.22304;
+    Tmin  289.6;
+    Tmax  518.3;
 }
 idealGasHeatCapacity
 {
@@ -27,14 +81,16 @@ idealGasHeatCapacity
     coefficients  (-1.82 1.08282 -0.000605 1.295e-07);
     Trange        (200 1000);
 }
-groups
-{
-    unifac ( { group CH3; count 1; } { group CH2; count 10; } { group OH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
-    joback ( { group CH3; count 1; } { group CH2; count 10; } { group OH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
-}
-aliases     ( "undecan-1-ol" "undecanol" "n-undecanol" "hendecyl alcohol" "1-hendecanol" "n-undecyl alcohol" "tip-nip" "hendecanoic alcohol" "n-undecan-1-ol" "alcohol c-11" "decyl carbinol" "n-hendecylenic alcohol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -422600.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     635.36;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-95080.0
 }
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2; count 10; } { group OH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 10; } { group OH_p; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH2; count 10; } { group OH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "undecan-1-ol" "undecanol" "n-undecanol" "hendecyl alcohol" "1-hendecanol" "n-undecyl alcohol" "tip-nip" "hendecanoic alcohol" "n-undecan-1-ol" "alcohol c-11" "decyl carbinol" "n-hendecylenic alcohol" );

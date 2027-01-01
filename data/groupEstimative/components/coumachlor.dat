@@ -11,16 +11,8 @@ formula     C19H15ClO4;
 CAS         81-82-3;
 InChIKey    DEKWZWCFHUABHE-UHFFFAOYSA-N;
 MW          342.775;      // g/mol [origin=calculated method=formula-sum]
-Tc          1186.85;      // K   [origin=predictive method=joback]
-Pc          23.496;      // bar [origin=predictive method=joback]
-omega       1.2957;      // -   [origin=predictive method=lee-kesler]
-Tb          938.62;      // K   [origin=predictive method=joback]
-HvapTb      95932.0;      // J/mol [origin=predictive method=joback]
+// Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
 
-vaporPressure
-{
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
-}
 idealGasHeatCapacity
 {
     model         polynomial;   // J/(mol K), T in K [est: joback_gc]
@@ -30,11 +22,13 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH2; count 1; } { group ACH; count 8; } { group AC; count 2; } { group ACCH; count 1; } { group OH; count 1; } { group CH3CO; count 1; } { group ACCl; count 1; } { group C=C; count 1; } { group COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 1; } { group ACH; count 8; } { group AC; count 2; } { group ACCH; count 1; } { group CH3CO; count 1; } { group ACCl; count 1; } { group C=C; count 1; } { group COO; count 1; } { group OH_t; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2; count 1; } { group CH; count 1; } { group dCH_ring; count 8; } { group dC_ring; count 6; } { group Cl; count 1; } { group OH_phenol; count 1; } { group CdO; count 1; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "3-[1-(4-chlorophenyl)-3-oxidanylidene-butyl]-4-oxidanyl-chromen-2-one" "ratilan" "tomorin" "p-chlorowarfarin" "cumachloor [dutch]" "cumachlor [german]" "coumachlore [french]" "coumachlor [iso:bsi]" "coumachlore [iso-french]" "3-(alpha-acetonyl-4-chlorobenzyl)-4-hydroxycoumarin" "3-(alpha-acetonyl-p-chlorobenzyl)-4-hydroxycoumarin" "3-(1-(4-chlorophenyl)-3-oxobutyl)-4-hydroxycoumarin" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -467950.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     687.89;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-192730.0
 }

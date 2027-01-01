@@ -1,0 +1,64 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3,5-dimethyl-4-(dimethylamino)phenyl methylcarbamate  (C12H18N2O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        35Dimethyl4DimethylaminoPhenylMethylcarbamate;
+formula     C12H18N2O2;
+reviewStatus interim;
+InChIKey    YNEVBPNZHBAYOA-UHFFFAOYSA-N;
+MW          222.288;      // g/mol [origin=calculated method=formula-sum]
+Tc          901.78;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          23.383;      // bar [origin=predictive method=joback]
+omega       0.8596;      // -   [origin=derived method=lee-kesler]
+Tb          682.94;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      64012.1;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.0227055  2250.8694  -122.6);
+    Trange        (370.0  702.9);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1443.9154 -1.2716395 0.00040339218);
+    Trange        (370.0  682.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.6678908  0.00122484  0);
+    Trange        (370.0  682.9);
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.5604962;
+        D     -0.00070799;
+        E     0;
+        Tmin  370.0;
+        Tmax  682.9;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.056961938;
+    B     0;
+    Tc    1050.67;
+    n     1.52966;
+    Tmin  370.0;
+    Tmax  682.9;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -233428.0;      // J/mol ideal gas [network, indicative only]
+    s_298     599.957;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 110134.0; }
+}

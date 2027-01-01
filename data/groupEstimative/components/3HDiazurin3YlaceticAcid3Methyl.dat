@@ -1,0 +1,54 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3H-Diazurin-3-ylacetic acid, 3-methyl-  (C4H6N2O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        3HDiazurin3YlaceticAcid3Methyl;
+formula     C4H6N2O2;
+reviewStatus interim;
+InChIKey    IZMJXSJIJTWBBX-UHFFFAOYSA-N;
+MW          114.104;      // g/mol [origin=calculated method=formula-sum]
+Tc          766.10;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          59.172;      // bar [origin=predictive method=joback]
+omega       0.7207;      // -   [origin=derived method=lee-kesler]
+Tb          532.34;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      60692.0;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.9929624  2223.3685  -86.5248);
+    Trange        (200.0  552.3);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1575.7526 -1.4758453 0.0005315125);
+    Trange        (200.0  532.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.7675666  0.00188932  0);
+    Trange        (200.0  532.3);
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.403842;
+        D     -0.00106;
+        E     0;
+        Tmin  200.0;
+        Tmax  532.3;
+    }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (7.9781607 0.36685575 -0.00020823352 3.5406115e-08);
+    Trange        (298.15  1000);
+}

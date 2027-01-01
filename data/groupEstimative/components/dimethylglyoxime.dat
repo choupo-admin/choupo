@@ -1,0 +1,44 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: dimethylglyoxime  (C4H8N2O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        dimethylglyoxime;
+formula     C4H8N2O2;
+reviewStatus interim;
+InChIKey    JGUQDUKBUKFFRO-UHFFFAOYSA-N;
+MW          116.120;      // g/mol [origin=calculated method=formula-sum]
+Tc          647.62;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          38.198;      // bar [origin=predictive method=joback]
+omega       1.2362;      // -   [origin=derived method=lee-kesler]
+Tb          494.21;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      59871.4;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (5.118338  2041.4538  -94.9124);
+    Trange        (350.0  514.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.8614709  0.0021113  0);
+    Trange        (350.0  494.2);
+}
+surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
+{
+    A     0.057393301;
+    B     0;
+    Tc    760.32;
+    n     0.775174;
+    Tmin  350.0;
+    Tmax  494.2;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (10.131167 0.42380259 -0.00021975523 2.976523e-08);
+    Trange        (298.15  1000);
+}

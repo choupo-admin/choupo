@@ -1,0 +1,77 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: N -methyl-tert-butylsulfenamide  (C5H13NS)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        nMethylTertButylsulfenamide;
+formula     C5H13NS;
+reviewStatus interim;
+InChIKey    MKVZGPCDUCJUAA-UHFFFAOYSA-N;
+MW          119.226;      // g/mol [origin=calculated method=formula-sum]
+Tc          592.90;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          36.776;      // bar [origin=predictive method=joback]
+omega       0.3736;      // -   [origin=derived method=lee-kesler]
+Tb          399.57;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      36764.1;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.1411116  1421.8244  -55.7521);
+    Trange        (200.0  419.6);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1187.2874 -1.1942362 0.00047413397);
+    Trange        (200.0  399.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.0397696  0.0015733  0);
+    Trange        (200.0  399.6);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.508522;
+        B     1363.5447;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  399.6;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.7362654;
+        D     -0.00129418;
+        E     0;
+        Tmin  200.0;
+        Tmax  399.6;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.055836044;
+    B     0;
+    Tc    614.72;
+    n     1.16811;
+    Tmin  200.0;
+    Tmax  399.6;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -106205.5;      // J/mol ideal gas [network, indicative only]
+    s_298     387.051;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 26394.0; }
+}

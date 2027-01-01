@@ -1,0 +1,39 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: N'-(2-hydroxybenzylidene)isonicotinohydrazide  (C13H11N3O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        n2HydroxybenzylideneIsonicotinohydrazide;
+formula     C13H11N3O2;
+reviewStatus interim;
+InChIKey    VBIZUNYMJSPHBH-OQLLNIDSSA-N;
+MW          241.250;      // g/mol [origin=calculated method=formula-sum]
+Tc          952.12;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          35.305;      // bar [origin=predictive method=joback]
+omega       1.1624;      // -   [origin=derived method=lee-kesler]
+Tb          724.84;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      70550.0;      // J/mol [origin=derived method=Clapeyron]
+Tm          521.35;      // K   [origin=measured doi=10.1016/j.tca.2016.07.008]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.0811512  2368.0464  -143.791);
+    Trange        (521.4  744.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.6380215  0.00131125  0);
+    Trange        (521.4  724.8);
+}
+surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
+{
+    A     0.0636434;
+    B     0;
+    Tc    1115.15;
+    n     1.54593;
+    Tmin  521.4;
+    Tmax  724.8;
+}

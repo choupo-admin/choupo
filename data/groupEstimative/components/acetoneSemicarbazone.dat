@@ -1,0 +1,57 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Acetone semicarbazone  (C4H9N3O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        acetoneSemicarbazone;
+formula     C4H9N3O;
+reviewStatus interim;
+InChIKey    HQDAJGNZGNZGCO-UHFFFAOYSA-N;
+MW          115.136;      // g/mol [origin=calculated method=formula-sum]
+Tc          848.39;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          40.621;      // bar [origin=predictive method=joback]
+omega       0.6965;      // -   [origin=derived method=lee-kesler]
+Tb          603.19;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      70120.8;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.8858367  2365.7806  -118.412);
+    Trange        (200.0  623.2);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1621.9233 -1.7410015 0.00068308746);
+    Trange        (200.0  603.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.8635952  0.00191018  0);
+    Trange        (200.0  603.2);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.707569;
+        B     3182.4836;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  603.2;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.080066029;
+    B     0;
+    Tc    927.99;
+    n     1.31709;
+    Tmin  200.0;
+    Tmax  603.2;
+}

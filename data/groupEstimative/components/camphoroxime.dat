@@ -1,0 +1,57 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Camphoroxime  (C10H17NO)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        camphoroxime;
+formula     C10H17NO;
+reviewStatus interim;
+InChIKey    OVFDEGGJFJECAT-UHFFFAOYSA-N;
+MW          167.252;      // g/mol [origin=calculated method=formula-sum]
+Tc          716.64;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          28.536;      // bar [origin=predictive method=joback]
+omega       0.8009;      // -   [origin=derived method=lee-kesler]
+Tb          530.88;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      54665.9;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.57577  2061.4354  -79.8061);
+    Trange        (400.0  550.9);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1230.4985 -0.86790979 0.00023789295);
+    Trange        (400.0  530.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.2236746  0.00164834  0);
+    Trange        (400.0  530.9);
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.7818184;
+        D     -0.00079388;
+        E     0;
+        Tmin  400.0;
+        Tmax  530.9;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.042753282;
+    B     0;
+    Tc    816.74;
+    n     0.82913;
+    Tmin  400.0;
+    Tmax  530.9;
+}

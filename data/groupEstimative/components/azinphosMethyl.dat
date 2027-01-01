@@ -1,0 +1,41 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Azinphos-methyl  (C10H12N3O3PS2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        azinphosMethyl;
+formula     C10H12N3O3PS2;
+reviewStatus interim;
+InChIKey    CJJOSEISRRTUQB-UHFFFAOYSA-N;
+MW          317.318;      // g/mol [origin=calculated method=formula-sum]
+Tb          434.99;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      31093.3;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (3.3320184  1289.0301  -47.4625);
+    Trange        (200.0  455.0);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1807.7637 -1.9674893 0.00082268727);
+    Trange        (200.0  435.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.8737765  0.00119313  0);
+    Trange        (200.0  435.0);
+}
+surfaceTension   // network, screening only
+{
+    A     0.10272147;
+    B     0;
+    Tc    669.21;
+    n     1.40046;
+    Tmin  200.0;
+    Tmax  435.0;
+}

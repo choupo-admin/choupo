@@ -1,0 +1,26 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,2,2-trifluoro-N -methyl-N -[(trifluoromethyl)thio]ethanimidamide  (C4H4F6N2S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        222TrifluoroNMethylNTrifluoromethylThioEthanimidamide;
+formula     C4H4F6N2S;
+reviewStatus interim;
+InChIKey    BMRSVIHUVDTZBK-UHFFFAOYSA-N;
+MW          226.138;      // g/mol [origin=calculated method=formula-sum]
+Tb          390.36;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      35244.4;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.0184078  1332.7741  -58.2181);
+    Trange        (200.0  410.4);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (2460.4562 -3.6796023 0.0020046678);
+    Trange        (200.0  390.4);
+}

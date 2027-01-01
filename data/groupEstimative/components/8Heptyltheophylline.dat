@@ -1,0 +1,33 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 8-heptyltheophylline  (C14H22N4O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        8Heptyltheophylline;
+formula     C14H22N4O2;
+reviewStatus interim;
+InChIKey    IDRUVEWEPXUION-UHFFFAOYSA-N;
+MW          278.356;      // g/mol [origin=calculated method=formula-sum]
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -18.352236;
+        B     5013.8682;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  480.0;
+        Tmax  550.0;
+    }
+}
+surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
+{
+    A     0.073635703;
+    B     0;
+    Tc    1153.85;
+    n     2.54956;
+    Tmin  480.0;
+    Tmax  550.0;
+}

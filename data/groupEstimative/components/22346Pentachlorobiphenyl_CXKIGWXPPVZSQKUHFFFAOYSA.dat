@@ -1,0 +1,64 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,2’,3,4’,6-pentachlorobiphenyl  (C12H5Cl5)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        22346Pentachlorobiphenyl_CXKIGWXPPVZSQKUHFFFAOYSA;
+formula     C12H5Cl5;
+reviewStatus interim;
+InChIKey    CXKIGWXPPVZSQK-UHFFFAOYSA-N;
+MW          326.422;      // g/mol [origin=calculated method=formula-sum]
+Tc          917.41;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          25.820;      // bar [origin=predictive method=joback]
+omega       0.6747;      // -   [origin=derived method=lee-kesler]
+Tb          672.77;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      57410.9;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.7824521  2152.9074  -102.728);
+    Trange        (200.0  692.8);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.403749;
+        B     2442.6777;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  672.8;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -2.1734688;
+        D     -0.00031386;
+        E     0;
+        Tmin  200.0;
+        Tmax  672.8;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.07375548;
+    B     0;
+    Tc    1035.03;
+    n     1.78959;
+    Tmin  200.0;
+    Tmax  672.8;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-17.265823 1.2016437 -0.0010798559 3.8469718e-07);
+    Trange        (298.15  1000);
+}

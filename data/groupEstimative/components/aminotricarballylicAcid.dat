@@ -1,0 +1,29 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: α-Aminotricarballylic acid  (C6H9NO6)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        aminotricarballylicAcid;
+formula     C6H9NO6;
+reviewStatus interim;
+InChIKey    BZJZJZZWFXEMRG-UHFFFAOYSA-N;
+MW          191.139;      // g/mol [origin=calculated method=formula-sum]
+Tc          854.95;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          47.301;      // bar [origin=predictive method=joback]
+omega       1.7777;      // -   [origin=derived method=lee-kesler]
+Tb          673.85;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      86792.9;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.9349246  2433.5918  -180.143);
+    Trange        (200.0  693.9);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (53.926991 0.57431748 -0.00025190483 6.2231856e-09);
+    Trange        (298.15  1000);
+}

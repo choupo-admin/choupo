@@ -1,0 +1,76 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: nitrosobenzene  (C6H5NO)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        nitrosobenzene;
+formula     C6H5NO;
+reviewStatus interim;
+InChIKey    NLRKCXQQSUWLCH-UHFFFAOYSA-N;
+MW          107.112;      // g/mol [origin=calculated method=formula-sum]
+Tc          661.82;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          45.592;      // bar [origin=predictive method=joback]
+omega       0.4057;      // -   [origin=derived method=lee-kesler]
+Tb          441.25;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      41171.6;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.3498179  1708.5501  -47.9497);
+    Trange        (350.0  461.3);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1482.4929 -1.4133544 0.000508992);
+    Trange        (350.0  441.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.7237541  0.00133688  0);
+    Trange        (350.0  441.3);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -10.958712;
+        B     1272.5537;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  350.0;
+        Tmax  441.3;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.590319;
+        D     -0.0008887;
+        E     0;
+        Tmin  350.0;
+        Tmax  441.3;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.063454346;
+    B     0;
+    Tc    678.85;
+    n     0.861132;
+    Tmin  350.0;
+    Tmax  441.3;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-24.567351 0.57835679 -0.00044470204 1.360708e-07);
+    Trange        (298.15  1000);
+}

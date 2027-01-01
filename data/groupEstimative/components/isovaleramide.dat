@@ -1,40 +1,91 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: isovaleramide  (C5H11NO, CAS 541-46-8)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 3-Methylbutanamide  (C5H11NO)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        isovaleramide;
 formula     C5H11NO;
+reviewStatus interim;
 CAS         541-46-8;
 InChIKey    SANOUVWGPVYVAV-UHFFFAOYSA-N;
 MW          101.149;      // g/mol [origin=calculated method=formula-sum]
-Tc          638.02;      // K   [origin=predictive method=joback]
+Tc          742.60;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          40.570;      // bar [origin=predictive method=joback]
-omega       0.5210;      // -   [origin=predictive method=lee-kesler]
-Tb          439.96;      // K   [origin=predictive method=joback]
-HvapTb      43723.0;      // J/mol [origin=predictive method=joback]
+omega       0.5210;      // -   [origin=derived method=lee-kesler]
+Tb          512.07;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      57519.6;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (5.0245109  2198.3569  -74.049);
+    Trange        (420.0  532.1);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1298.4345 -1.1356656 0.00036896439);
+    Trange        (420.0  512.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.7371414  0.0020354  0);
+    Trange        (420.0  512.1);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -12.844898;
+        B     2357.1099;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  420.0;
+        Tmax  512.1;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.4289826;
+        D     -0.00120502;
+        E     0;
+        Tmin  420.0;
+        Tmax  512.1;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.046337537;
+    B     0;
+    Tc    787.81;
+    n     0.793009;
+    Tmin  420.0;
+    Tmax  512.1;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (10.511 0.51864 -0.0002761 4.976e-08);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-9.3712513 0.5686683 -0.00033496755 7.3771575e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -310327.5;      // J/mol ideal gas [network, indicative only]
+    s_298     378.602;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 68841.0; }
 }
 groups
 {
     unifac ( { group CH3; count 2; } { group CH2; count 1; } { group CH; count 1; } { group CONH2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 1; } { group CH; count 1; } { group CONH2; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group CH2; count 1; } { group CH; count 1; } { group CdO; count 1; } { group NH2; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "3-methylbutanamide" "butanamide, 3-methyl-" "3-methylbutyramide" "isovaleric amide" "isopentanamide" "beta-methylbutyramide" "isovaleric acid amide" "isovaleramide (usan)" ".beta.-methylbutyramide" "s4116,541-46-8" );
-standardThermochemistry
-{
-    dHf_298   -230600.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     419.53;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-73690.0
-}

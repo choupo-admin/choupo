@@ -14,7 +14,7 @@ MW          233.355;      // g/mol [origin=calculated method=formula-sum]
 Tc          905.00;      // K   [origin=predictive method=joback]
 Pc          16.810;      // bar [origin=predictive method=joback]
 omega       0.7931;      // -   [origin=predictive method=lee-kesler]
-Tb          697.22;      // K   [origin=predictive method=joback]
+Tb          697.22;      // K   [origin=predictive method=joback]  indicative only: Joback runs 40-60 K high here
 HvapTb      63934.0;      // J/mol [origin=predictive method=joback]
 
 vaporPressure
@@ -30,11 +30,13 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 2; } { group CH2; count 4; } { group CH; count 2; } { group C; count 1; } { group CH2=C; count 1; } { group CH3CO; count 1; } { group CH2CN; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 3; } { group CH2=C; count 1; } { group CH3CO; count 1; } { group CH2CN; count 1; } { group c-CH2; count 1; } { group c-CH; count 2; } { group c-C; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 3; } { group CH2; count 4; } { group dCH2; count 1; } { group dC; count 1; } { group CH2_ring; count 1; } { group CH_ring; count 2; } { group C_ring; count 1; } { group CdO; count 1; } { group CN; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "4-[(1s,2r)-3,3-dimethyl-2-(3-oxidanylidenebutyl)cyclobutyl]pent-4-enenitrile" "cyclobutanebutanenitrile,3,3-dimethyl-g-methylene-2-(3-oxobutyl)-,(1s-trans)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -143790.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     678.79;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=186710.0
 }

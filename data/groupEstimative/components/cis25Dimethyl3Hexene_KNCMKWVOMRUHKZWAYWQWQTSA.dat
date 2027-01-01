@@ -1,0 +1,70 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: cis-2,5-Dimethyl-3-hexene  (C8H16)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        cis25Dimethyl3Hexene_KNCMKWVOMRUHKZWAYWQWQTSA;
+formula     C8H16;
+reviewStatus interim;
+InChIKey    KNCMKWVOMRUHKZ-WAYWQWQTSA-N;
+MW          112.216;      // g/mol [origin=calculated method=formula-sum]
+Tc          556.02;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          27.183;      // bar [origin=predictive method=joback]
+omega       0.3073;      // -   [origin=derived method=lee-kesler]
+Tb          379.07;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      34251.9;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (3.8556576  1190.426  -69.8597);
+    Trange        (210.0  399.1);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1070.5447 -1.4089996 0.00069582592);
+    Trange        (210.0  379.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.9613935  0.00177884  0);
+    Trange        (210.0  379.1);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -11.086393;
+        B     986.26318;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  210.0;
+        Tmax  379.1;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.486778;
+        D     -0.00238765;
+        E     0;
+        Tmin  210.0;
+        Tmax  379.1;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.070924249;
+    B     0;
+    Tc    583.18;
+    n     1.71864;
+    Tmin  210.0;
+    Tmax  379.1;
+}

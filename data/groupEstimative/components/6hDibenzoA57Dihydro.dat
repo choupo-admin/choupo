@@ -1,25 +1,73 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 6h-dibenzo[a, 5,7-dihydro-  (C15H12O, CAS 1139-82-8)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 5,7-dihydro-6H -dibenzo[a,c]cyclohepten-6-one  (C15H12O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        6hDibenzoA57Dihydro;
 formula     C15H12O;
+reviewStatus interim;
 CAS         1139-82-8;
 InChIKey    YGWVVRDRBWXLNX-UHFFFAOYSA-N;
-MW          208.26;      // g/mol [origin=calculated method=formula-sum]
-Tc          952.01;      // K   [origin=predictive method=joback]
+MW          208.260;      // g/mol [origin=calculated method=formula-sum]
+Tc          916.89;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          29.926;      // bar [origin=predictive method=joback]
-omega       0.6295;      // -   [origin=predictive method=lee-kesler]
-Tb          685.35;      // K   [origin=predictive method=joback]
-HvapTb      59329.0;      // J/mol [origin=predictive method=joback]
+omega       0.6295;      // -   [origin=derived method=lee-kesler]
+Tb          660.06;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      61807.3;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.0986914  2260.7963  -107.705);
+    Trange        (360.0  680.1);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1413.812 -0.9339386 0.00023836435);
+    Trange        (360.0  660.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.4220576  0.00125502  0);
+    Trange        (360.0  660.1);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.965855;
+        B     2784.2478;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  360.0;
+        Tmax  660.1;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -2.07847;
+        D     0.00036745;
+        E     0;
+        Tmin  360.0;
+        Tmax  660.1;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.056544441;
+    B     0;
+    Tc    1015.48;
+    n     0.959591;
+    Tmin  360.0;
+    Tmax  660.1;
 }
 idealGasHeatCapacity
 {
@@ -27,14 +75,16 @@ idealGasHeatCapacity
     coefficients  (-69.71 1.1611 -0.00075212 1.83e-07);
     Trange        (200 1000);
 }
-groups
-{
-    unifac ( { group ACH; count 8; } { group AC; count 3; } { group ACCH2; count 1; } { group CH2CO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
-    joback ( { group CH2_ring; count 2; } { group dCH_ring; count 8; } { group dC_ring; count 4; } { group CdO_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
-}
-aliases     ( "5,7-dihydrodibenzo[1,2-a:1',2'-d][7]annulen-6-one" "6h-dibenzo(a,c)cyclohepten-6-one, 5,7-dihydro-" "5,7-dihydro-6h-dibenzo[a,c]cyclohepten-6-one" "5,7-dihydro-6h-dibenzo[a,c][7]annulen-6-one" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   52630.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     388.41;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=226850.0
 }
+groups
+{
+    unifac ( { group ACH; count 8; } { group AC; count 3; } { group ACCH2; count 1; } { group CH2CO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 8; } { group AC; count 4; } { group CH2CO; count 1; } { group c-CH2; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2_ring; count 2; } { group dCH_ring; count 8; } { group dC_ring; count 4; } { group CdO_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "5,7-dihydrodibenzo[1,2-a:1',2'-d][7]annulen-6-one" "6h-dibenzo(a,c)cyclohepten-6-one, 5,7-dihydro-" "5,7-dihydro-6h-dibenzo[a,c]cyclohepten-6-one" "5,7-dihydro-6h-dibenzo[a,c][7]annulen-6-one" );

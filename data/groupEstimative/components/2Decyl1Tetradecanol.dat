@@ -11,16 +11,8 @@ formula     C24H50O;
 CAS         58670-89-6;
 InChIKey    CAYHVMBQBLYQMT-UHFFFAOYSA-N;
 MW          354.663;      // g/mol [origin=calculated method=formula-sum]
-Tc          1030.34;      // K   [origin=predictive method=joback]
-Pc          8.540;      // bar [origin=predictive method=joback]
-omega       0.8103;      // -   [origin=predictive method=lee-kesler]
-Tb          840.46;      // K   [origin=predictive method=joback]
-HvapTb      85309.0;      // J/mol [origin=predictive method=joback]
+// Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
 
-vaporPressure
-{
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
-}
 idealGasHeatCapacity
 {
     model         polynomial;   // J/(mol K), T in K [est: joback_gc]
@@ -30,11 +22,13 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 2; } { group CH2; count 21; } { group CH; count 1; } { group OH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 21; } { group CH; count 1; } { group OH_p; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group CH2; count 21; } { group CH; count 1; } { group OH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-decyltetradecan-1-ol" "1-tetradecanol, 2-decyl-" "2-decyltetradecanol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -696200.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1132.22;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=11940.0
 }

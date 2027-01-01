@@ -1,0 +1,77 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-Hydroxybenzoyl chloride  (C7H5ClO2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        2HydroxybenzoylChloride;
+formula     C7H5ClO2;
+reviewStatus interim;
+InChIKey    DVIHKVWYFXLBEM-UHFFFAOYSA-N;
+MW          156.565;      // g/mol [origin=calculated method=formula-sum]
+Tc          708.12;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          52.207;      // bar [origin=predictive method=joback]
+omega       0.6715;      // -   [origin=derived method=lee-kesler]
+Tb          492.34;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      48894.3;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.4953964  1913.1949  -66.2123);
+    Trange        (300.0  512.3);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1630.6813 -1.1542444 0.00032694177);
+    Trange        (300.0  492.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.9057516  0.00153177  0);
+    Trange        (300.0  492.3);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -11.25175;
+        B     1616.4482;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  300.0;
+        Tmax  492.3;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.84111;
+        D     -0.00052975;
+        E     0;
+        Tmin  300.0;
+        Tmax  492.3;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.058202828;
+    B     0;
+    Tc    757.45;
+    n     0.791593;
+    Tmin  300.0;
+    Tmax  492.3;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -290654.5;      // J/mol ideal gas [network, indicative only]
+    s_298     399.793;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 54411.0; }
+}

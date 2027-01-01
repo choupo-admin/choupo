@@ -30,11 +30,13 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH; count 1; } { group OH; count 1; } { group CHO; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH; count 1; } { group CHO; count 2; } { group OH_s; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH; count 1; } { group OH; count 1; } { group OdCH_al; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-oxidanylpropanedial" "2-hydroxymalonaldehyde" "2-hydroxymalondialdehyde" "propanedial, 2-hydroxy-" "glucose-reductone, triose reductone, tartronal" "propanedial,hydroxy- (9ci); reductone (6ci,7ci); tartronaldehyde (8ci);2-hydroxymalonaldehyde; 2-hydroxymalondialdehyde; glucic acid; glucose-reductone;tartronal; tartronic aldehyde; triose reductone" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -433920.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     351.51;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-363920.0
 }

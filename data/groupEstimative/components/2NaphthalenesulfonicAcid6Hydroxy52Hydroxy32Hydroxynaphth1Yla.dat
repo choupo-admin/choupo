@@ -1,0 +1,11 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-Naphthalenesulfonic acid, 6-hydroxy-5-[2-hydroxy-3-(2-hydroxynaphth-1-ylazo)-5-sulfophenylazo]-  (C26H18N4O9S2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        2NaphthalenesulfonicAcid6Hydroxy52Hydroxy32Hydroxynaphth1Yla;
+formula     C26H18N4O9S2;
+reviewStatus interim;
+InChIKey    UNQKGOZAZKPDEY-UHFFFAOYSA-N;
+MW          594.569;      // g/mol [origin=calculated method=formula-sum]

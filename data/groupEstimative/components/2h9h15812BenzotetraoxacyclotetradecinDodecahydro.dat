@@ -14,7 +14,7 @@ MW          258.358;      // g/mol [origin=calculated method=formula-sum]
 Tc          951.85;      // K   [origin=predictive method=joback]
 Pc          24.076;      // bar [origin=predictive method=joback]
 omega       0.5862;      // -   [origin=predictive method=lee-kesler]
-Tb          692.44;      // K   [origin=predictive method=joback]
+Tb          692.44;      // K   [origin=predictive method=joback]  indicative only: Joback runs 40-60 K high here
 HvapTb      66688.0;      // J/mol [origin=predictive method=joback]
 
 vaporPressure
@@ -35,6 +35,7 @@ groups
 aliases     ( "2,6,9,13-tetraoxabicyclo[12.4.0]octadecane" "cyclohexyl-14-crown-4" "dodecahydro-2h,9h-1,5,8,12-benzotetraoxacyclotetradecine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -788610.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     554.63;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-301180.0
 }

@@ -1,0 +1,11 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Cytidine-5'-(dihydrogen phosphate)  (C9H14N3O8P)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        cytidine5DihydrogenPhosphate;
+formula     C9H14N3O8P;
+reviewStatus interim;
+InChIKey    IERHLVCPSMICTF-XVFCMESISA-N;
+MW          323.198;      // g/mol [origin=calculated method=formula-sum]

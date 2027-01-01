@@ -11,16 +11,8 @@ formula     C16H34N2O4;
 CAS         75113-48-3;
 InChIKey    XAVBWLUBRPYLNE-UHFFFAOYSA-N;
 MW          318.458;      // g/mol [origin=calculated method=formula-sum]
-Tc          1201.23;      // K   [origin=predictive method=joback]
-Pc          15.747;      // bar [origin=predictive method=joback]
-omega       1.3778;      // -   [origin=predictive method=lee-kesler]
-Tb          980.90;      // K   [origin=predictive method=joback]
-HvapTb      108782.0;      // J/mol [origin=predictive method=joback]
+// Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
 
-vaporPressure
-{
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
-}
 idealGasHeatCapacity
 {
     model         polynomial;   // J/(mol K), T in K [est: joback_gc]
@@ -30,11 +22,13 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 2; } { group CH2; count 9; } { group CH; count 1; } { group OH; count 1; } { group CH2NH2; count 1; } { group COOH; count 1; } { group CONHCH2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 9; } { group CH; count 1; } { group OH_p; count 1; } { group CH2NH2; count 1; } { group COOH; count 1; } { group CONHCH2; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group CH2; count 11; } { group CH; count 1; } { group OH; count 1; } { group CdO; count 1; } { group COOH; count 1; } { group NH2; count 1; } { group NH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "hexanoic acid, 6-((2-ethyl-1-oxohexyl)amino)-, compd. with 2-aminoethanol (1:1)" "hexanoic acid, 6-((2-ethylhexanoyl)amino)-, compd. with 2-aminoethanol (1:1)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1018290.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1100.35;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-477170.0
 }

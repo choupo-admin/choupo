@@ -1,0 +1,74 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: phosphine, trimethyl-  (C3H9P)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        phosphineTrimethyl;
+formula     C3H9P;
+reviewStatus interim;
+InChIKey    YWWDBCBWQNCYNR-UHFFFAOYSA-N;
+MW          76.079;      // g/mol [origin=calculated method=formula-sum]
+Tb          299.59;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      26991.7;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.1054421  1069.9725  -38.5998);
+    Trange        (200.0  319.6);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1114.7725 -1.9054593 0.0011967791);
+    Trange        (200.0  299.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.6170194  0.00163533  0);
+    Trange        (200.0  299.6);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -10.992867;
+        B     738.05579;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  299.6;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.2231408;
+        D     -0.00320711;
+        E     0;
+        Tmin  200.0;
+        Tmax  299.6;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.11240981;
+    B     0;
+    Tc    460.90;
+    n     2.03088;
+    Tmin  200.0;
+    Tmax  299.6;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -109326.0;      // J/mol ideal gas [network, indicative only]
+    s_298     282.917;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 33153.0; }
+}

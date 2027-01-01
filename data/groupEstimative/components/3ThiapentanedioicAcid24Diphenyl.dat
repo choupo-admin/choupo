@@ -1,0 +1,29 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3-Thiapentanedioic acid, 2,4-diphenyl-  (C16H14O4S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        3ThiapentanedioicAcid24Diphenyl;
+formula     C16H14O4S;
+reviewStatus interim;
+InChIKey    LUJIGLVVKMCXHP-UHFFFAOYSA-N;
+MW          302.344;      // g/mol [origin=calculated method=formula-sum]
+Tc          869.91;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          28.263;      // bar [origin=predictive method=joback]
+omega       1.3946;      // -   [origin=derived method=lee-kesler]
+Tb          685.71;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      55644.8;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.5137267  1990.7749  -118.211);
+    Trange        (200.0  705.7);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-29.529588 1.3341706 -0.00095834753 2.7084754e-07);
+    Trange        (298.15  1000);
+}

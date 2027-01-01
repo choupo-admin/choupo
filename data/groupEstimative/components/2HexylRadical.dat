@@ -32,6 +32,7 @@ groups
 aliases     ( "hexane" "1-methylpentyl" "hexan-2-yl" "2-c6h13" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -108560.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     386.43;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=39750.0
 }

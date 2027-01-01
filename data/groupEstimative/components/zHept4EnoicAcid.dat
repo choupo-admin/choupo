@@ -30,11 +30,13 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 1; } { group CH2; count 3; } { group CH=CH; count 1; } { group COOH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 3; } { group CH=CH; count 1; } { group COOH; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2; count 3; } { group dCH; count 2; } { group COOH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "hept-4-enoic acid" "4-heptenoic acid" "4-heptenoic acid, (4e)-" "4(e)-hept-4-enoic acid;(e)-hept-4-enoic acid;(z)-hept-4-enoic acid;4-heptenoic acid, (z)-;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -420860.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     475.22;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-255630.0
 }

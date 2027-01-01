@@ -1,0 +1,64 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: dichlorodifluoromethane  (CCl2F2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        dichlorodifluoromethane;
+formula     CCl2F2;
+reviewStatus interim;
+InChIKey    PXBRQCKWGAHEHS-UHFFFAOYSA-N;
+MW          120.907;      // g/mol [origin=calculated method=formula-sum]
+Tc          388.38;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          46.977;      // bar [origin=predictive method=joback]
+omega       0.2022;      // -   [origin=derived method=lee-kesler]
+Tb          244.55;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      21435.8;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.1511586  917.85011  -23.1337);
+    Trange        (200.0  264.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.4615734  0.0010292  0);
+    Trange        (200.0  244.5);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -10.47298;
+        B     662.28528;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  244.5;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.4659656;
+        D     -0.00376917;
+        E     0;
+        Tmin  200.0;
+        Tmax  244.5;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.33066251;
+    B     0;
+    Tc    388.38;
+    n     2.71846;
+    Tmin  200.0;
+    Tmax  244.5;
+}

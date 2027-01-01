@@ -11,16 +11,8 @@ formula     C21H42O2;
 CAS         31478-84-9;
 InChIKey    NEOZOXKVMDBOSG-UHFFFAOYSA-N;
 MW          326.565;      // g/mol [origin=calculated method=formula-sum]
-Tc          910.05;      // K   [origin=predictive method=joback]
-Pc          9.687;      // bar [origin=predictive method=joback]
-omega       0.8515;      // -   [origin=predictive method=lee-kesler]
-Tb          737.42;      // K   [origin=predictive method=joback]
-HvapTb      68971.0;      // J/mol [origin=predictive method=joback]
+// Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
 
-vaporPressure
-{
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
-}
 idealGasHeatCapacity
 {
     model         polynomial;   // J/(mol K), T in K [est: joback_gc]
@@ -30,11 +22,13 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 4; } { group CH2; count 13; } { group CH; count 2; } { group CH2COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 4; } { group CH2; count 13; } { group CH; count 2; } { group CH2COO; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 4; } { group CH2; count 14; } { group CH; count 2; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "propan-2-yl 16-methylheptadecanoate" "isopropyl 16-methylheptadecanoate" "nikkol ipis" "isostearic acid, isopropyl ester" "2-propyl isooctadecanoate" "1-methylethyl isooctadecanoate" "isooctadecanoic acid, 1-methylethyl ester" "isopropyl 16-methylheptadecanoate;" "heptadecanoic acid,16-methyl-, 1-methylethyl ester" "heptadecanoic acid, 16-methyl-, 1-methylethyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -804610.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1006.23;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-189310.0
 }

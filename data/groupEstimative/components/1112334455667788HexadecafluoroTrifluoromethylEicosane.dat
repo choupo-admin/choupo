@@ -1,0 +1,58 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,1,1,2,3,3,4,4,5,5,6,6,7,7,8,8-hexadecafluoro-(trifluoromethyl)eicosane  (C21H25F19)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        1112334455667788HexadecafluoroTrifluoromethylEicosane;
+formula     C21H25F19;
+reviewStatus interim;
+InChIKey    PAPZHCMJWVYPIN-UHFFFAOYSA-N;
+MW          638.393;      // g/mol [origin=calculated method=formula-sum]
+Tc          714.53;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          6.514;      // bar [origin=predictive method=joback]
+omega       0.5769;      // -   [origin=derived method=lee-kesler]
+Tb          583.55;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      58214.8;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.0705787  1850.4232  -128.331);
+    Trange        (320.0  603.6);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.11084;
+        B     2113.8455;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  320.0;
+        Tmax  583.6;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -2.331084;
+        D     -3e-05;
+        E     0;
+        Tmin  320.0;
+        Tmax  583.6;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.030777946;
+    B     0;
+    Tc    897.78;
+    n     0.784624;
+    Tmin  320.0;
+    Tmax  583.6;
+}

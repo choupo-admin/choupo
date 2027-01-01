@@ -1,0 +1,63 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,2,3-propanetriyl tri(hexadecanoate)  (C51H98O6)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        123PropanetriylTriHexadecanoate;
+formula     C51H98O6;
+reviewStatus interim;
+InChIKey    PVNIQBQSYATKKL-UHFFFAOYSA-N;
+MW          807.339;      // g/mol [origin=calculated method=formula-sum]
+Tm          339.00;      // K   [origin=measured doi=10.1016/j.fluid.2005.12.017,10.1016/j.fluid.2019.05.020,10.1021/acs.jced.6b00355,10.1021/acs.jced.8b01200,10.1021/je101092j,10.1021/je200033b,10.1021/je900342a]
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1167.8137 -1.0684758 0.00036308529);
+    Trange        (339.0  550.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  7.1983154  0.0008796  0);
+    Trange        (339.0  550.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.387545;
+        B     3112.1021;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  339.0;
+        Tmax  550.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.4562198;
+        D     -0.00088926;
+        E     0;
+        Tmin  339.0;
+        Tmax  550.0;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.12009015;
+    B     0;
+    Tc    1153.85;
+    n     4.47999;
+    Tmin  339.0;
+    Tmax  550.0;
+}
+groups
+{
+    unifacDortmund ( { group CH3; count 3; } { group CH2; count 41; } { group CH; count 1; } { group CH2COO; count 3; } );   // modified UNIFAC (Dortmund) groups
+}

@@ -11,16 +11,8 @@ formula     C28H29NO3;
 CAS         13619-98-2;
 InChIKey    UYFNTTSLCDBZMY-UHFFFAOYSA-N;
 MW          427.544;      // g/mol [origin=calculated method=formula-sum]
-Tc          1316.27;      // K   [origin=predictive method=joback]
-Pc          14.557;      // bar [origin=predictive method=joback]
-omega       1.1288;      // -   [origin=predictive method=lee-kesler]
-Tb          1059.93;      // K   [origin=predictive method=joback]
-HvapTb      100513.0;      // J/mol [origin=predictive method=joback]
+// Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
 
-vaporPressure
-{
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
-}
 idealGasHeatCapacity
 {
     model         polynomial;   // J/(mol K), T in K [est: joback_gc]
@@ -35,6 +27,7 @@ groups
 aliases     ( "1-[2-[4-(7-methoxy-3-phenyl-2h-chromen-4-yl)phenoxy]ethyl]pyrrolidine" "1-(2-(4-(7-methoxy-3-phenyl-2h-1-benzopyran-4-yl)phenoxy)ethyl)pyrrolidine" "pyrrolidine, 1-(2-(4-(7-methoxy-3-phenyl-2h-1-benzopyran-4-yl)phenoxy)ethyl)-" "pyrrolidine, 1-(2-(p-(7-methoxy-3-phenyl-2h-1-benzopyran-4-yl)phenoxy)ethyl)-" "pyrrolidine, 1-(2-(p-(7-methoxy-3-phenyl-2h-1-benzopyran-4-yl)phenoxy)ethyl)- (8ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -66180.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     790.53;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=431300.0
 }

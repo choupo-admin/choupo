@@ -1,40 +1,92 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: thiodiglycol  (C4H10O2S, CAS 111-48-8)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: .beta.,.beta.'-dihydroxydiethyl sulfide  (C4H10O2S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        thiodiglycol;
 formula     C4H10O2S;
+reviewStatus interim;
 CAS         111-48-8;
 InChIKey    YODZTKMDCQEPHD-UHFFFAOYSA-N;
 MW          122.182;      // g/mol [origin=calculated method=formula-sum]
-Tc          720.02;      // K   [origin=predictive method=joback]
+Tc          742.58;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          50.948;      // bar [origin=predictive method=joback]
-omega       1.3160;      // -   [origin=predictive method=lee-kesler]
-Tb          544.26;      // K   [origin=predictive method=joback]
-HvapTb      64673.0;      // J/mol [origin=predictive method=joback]
+omega       1.3160;      // -   [origin=derived method=lee-kesler]
+Tb          561.31;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      60723.0;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network anchored to measurements
+    // sources: doi:10.1021/je400978j
+    coefficients  (4.597341  2094.2986  -105.2);
+    Trange        (270.0  581.3);
+}
+liquidDensity
+{
+    model         polynomial;   // measured-fit
+    // sources: doi:10.1016/j.jct.2019.02.024
+    coefficients  (1420.4999 -0.87832932 0.00022057186);
+    Trange        (270.0  561.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.0298357  0.00191454  0);
+    Trange        (270.0  561.3);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -15.776777;
+        B     3812.7412;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  270.0;
+        Tmax  561.3;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.4403946;
+        D     -0.00024667;
+        E     0;
+        Tmin  270.0;
+        Tmax  561.3;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.073564056;
+    B     0;
+    Tc    863.56;
+    n     0.994083;
+    Tmin  270.0;
+    Tmax  561.3;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (29.434 0.44619 -0.0002144 2.84e-08);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (19.442649 0.47847603 -0.00023543038 3.1842264e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -388480.0;      // J/mol ideal-gas [origin=predictive method=joback]
+    s_298     474.98;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-257720.0
 }
 groups
 {
     unifac ( { group CH2; count 3; } { group OH; count 2; } { group CH2S; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 3; } { group OH_p; count 2; } { group CH2S; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2; count 4; } { group OH; count 2; } { group S; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-(2-hydroxyethylsulfanyl)ethanol" "2,2'-thiodiethanol" "thiodiethylene glycol" "thiodiethanol" "tedegyl" "bis(2-hydroxyethyl) sulfide" "bis(2-hydroxyethyl)sulfide" "ethanol, 2,2'-thiobis-" "kromfax solvent" "di(2-hydroxyethyl) sulfide" "2,2'-thiodiglycol" "2,2'-thiobisethanol" );
-standardThermochemistry
-{
-    dHf_298   -388480.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     474.98;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-257720.0
-}

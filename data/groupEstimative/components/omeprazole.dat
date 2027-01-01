@@ -1,0 +1,18 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Omeprazole  (C17H19N3O3S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        omeprazole;
+formula     C17H19N3O3S;
+reviewStatus interim;
+InChIKey    SUBDBMMJDZJVOS-UHFFFAOYSA-N;
+MW          345.417;      // g/mol [origin=calculated method=formula-sum]
+Tm          429.15;      // K   [origin=measured doi=10.1016/j.jct.2015.11.005]
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  6.4070243  0.00049019  0);
+    Trange        (429.1  550.0);
+}

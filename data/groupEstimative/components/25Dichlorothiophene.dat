@@ -1,0 +1,76 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,5-dichlorothiophene  (C4H2Cl2S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        25Dichlorothiophene;
+formula     C4H2Cl2S;
+reviewStatus interim;
+InChIKey    FGYBDASKYMSNCX-UHFFFAOYSA-N;
+MW          153.020;      // g/mol [origin=calculated method=formula-sum]
+Tc          672.44;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          49.108;      // bar [origin=predictive method=joback]
+omega       0.2976;      // -   [origin=derived method=lee-kesler]
+Tb          433.66;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      38865.5;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.2018941  1631.1616  -44.9366);
+    Trange        (240.0  453.7);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1888.5672 -1.5477565 0.00050893633);
+    Trange        (240.0  433.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.8097782  0.00084356  0);
+    Trange        (240.0  433.7);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -10.61061;
+        B     1188.7668;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  240.0;
+        Tmax  433.7;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.7571092;
+        D     -0.00119289;
+        E     0;
+        Tmin  240.0;
+        Tmax  433.7;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.07130874;
+    B     0;
+    Tc    672.44;
+    n     1.06866;
+    Tmin  240.0;
+    Tmax  433.7;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (15.997512 0.38486728 -0.00034885464 1.237264e-07);
+    Trange        (298.15  1000);
+}

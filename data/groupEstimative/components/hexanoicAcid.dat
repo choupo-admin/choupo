@@ -1,40 +1,97 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: hexanoic acid  (C6H12O2, CAS 142-62-1)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: hexanoic acid  (C6H12O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        hexanoicAcid;
 formula     C6H12O2;
+reviewStatus interim;
 CAS         142-62-1;
 InChIKey    FUZZWVXGSFPDMH-UHFFFAOYSA-N;
-MW          116.16;      // g/mol [origin=calculated method=formula-sum]
-Tc          671.48;      // K   [origin=predictive method=joback]
+MW          116.160;      // g/mol [origin=calculated method=formula-sum]
+Tc          667.29;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          34.399;      // bar [origin=predictive method=joback]
-omega       0.6839;      // -   [origin=predictive method=lee-kesler]
-Tb          482.39;      // K   [origin=predictive method=joback]
-HvapTb      46114.0;      // J/mol [origin=predictive method=joback]
+omega       0.6839;      // -   [origin=derived method=lee-kesler]
+Tb          479.38;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      55131.5;      // J/mol [origin=derived method=Clapeyron]
+Tm          270.70;      // K   [origin=measured doi=10.1016/j.jct.2012.09.019]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network anchored to measurements
+    // sources: doi:10.1016/j.fluid.2014.04.026 doi:10.1021/je034180e
+    coefficients  (5.0419443  2024.0269  -77.4844);
+    Trange        (270.7  499.4);
+}
+liquidDensity
+{
+    model         polynomial;   // measured-fit
+    // sources: doi:10.1016/j.jct.2011.07.018 doi:10.1016/j.jct.2018.10.030 doi:10.1021/acs.jced.5b00971 doi:10.1021/acs.jced.8b01025
+    //          doi:10.1021/je1002829
+    coefficients  (1158.3768 -0.72390448 -0.00022538108);
+    Trange        (270.7  479.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.7474605  0.00243134  0);
+    Trange        (270.7  479.4);
+}
+liquidViscosity
+{
+    chemsepEq101   // measured-fit
+    // sources: doi:10.1021/acs.jced.5b00971
+    {
+        A     -11.634123;
+        B     1715.7341;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  270.7;
+        Tmax  479.4;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // measured-fit
+    // sources: doi:10.1021/acs.jced.5b00971
+    {
+        A     0;
+        B     0;
+        C     -1.4497665;
+        D     -0.001820408;
+        E     5.567e-07;
+        Tmin  270.7;
+        Tmax  479.4;
+    }
+}
+surfaceTension   // measured-fit
+{
+    // sources: doi:10.1021/je1002829
+    A     0.051825173;
+    B     0;
+    Tc    737.50;
+    n     1.23989;
+    Tmin  270.7;
+    Tmax  479.4;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (2.034 0.62462 -0.0003752 8.82e-08);
-    Trange        (200 1000);
+    model         polynomial;   // network, expected within the project tolerance at 298.15 K; group-contribution shape
+    coefficients  (-6.9612448 0.64395199 -0.00038548582 8.9048794e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -517440.0;      // J/mol ideal-gas [origin=predictive method=joback]
+    s_298     442.84;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-344270.0
 }
 groups
 {
     unifac ( { group CH3; count 1; } { group CH2; count 4; } { group COOH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 4; } { group COOH; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2; count 4; } { group COOH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "caproic acid" "n-caproic acid" "capronic acid" "n-hexanoic acid" "hexoic acid" "butylacetic acid" "n-hexylic acid" "n-hexoic acid" "pentylformic acid" "1-hexanoic acid" "pentiformic acid" "1-pentanecarboxylic acid" );
-standardThermochemistry
-{
-    dHf_298   -517440.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     442.84;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-344270.0
-}

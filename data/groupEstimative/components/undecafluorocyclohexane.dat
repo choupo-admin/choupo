@@ -1,0 +1,70 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: undecafluorocyclohexane  (C6HF11)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        undecafluorocyclohexane;
+formula     C6HF11;
+reviewStatus interim;
+InChIKey    AWQSRASHARXGAH-UHFFFAOYSA-N;
+MW          282.052;      // g/mol [origin=calculated method=formula-sum]
+Tc          484.27;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          24.411;      // bar [origin=predictive method=joback]
+omega       0.4515;      // -   [origin=derived method=lee-kesler]
+Tb          343.71;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      31926.3;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.0171483  1139.9412  -59.5358);
+    Trange        (260.0  363.7);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (3098.1053 -5.4653776 0.0033613395);
+    Trange        (260.0  343.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.0948662  0.00191055  0);
+    Trange        (260.0  343.7);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -11.680923;
+        B     1521.0432;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  260.0;
+        Tmax  343.7;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.8743346;
+        D     -0.00282757;
+        E     0;
+        Tmin  260.0;
+        Tmax  343.7;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.13966857;
+    B     0;
+    Tc    528.78;
+    n     2.64471;
+    Tmin  260.0;
+    Tmax  343.7;
+}

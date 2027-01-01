@@ -1,0 +1,17 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Lombricine  (C6H15N4O6P)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        lombricine;
+formula     C6H15N4O6P;
+reviewStatus interim;
+InChIKey    GSDBGCKBBJVPNC-BYPYZUCNSA-N;
+MW          270.182;      // g/mol [origin=calculated method=formula-sum]
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (81.660412 0.62312437 -0.00012419069 -9.3396304e-08);
+    Trange        (298.15  1000);
+}

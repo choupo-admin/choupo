@@ -1,0 +1,67 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: triphenylphosphine oxide  (C18H15OP)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        triphenylphosphineOxide;
+formula     C18H15OP;
+reviewStatus interim;
+InChIKey    FIQMHBFVRAXMOP-UHFFFAOYSA-N;
+MW          278.291;      // g/mol [origin=calculated method=formula-sum]
+Tb          730.85;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      69155.1;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.9767246  2331.7606  -143.654);
+    Trange        (440.0  750.9);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1531.5656 -1.3718693 0.00042969461);
+    Trange        (440.0  730.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.784752  0.0010987  0);
+    Trange        (440.0  730.9);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -14.957075;
+        B     3670.446;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  440.0;
+        Tmax  730.9;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -2.0434542;
+        D     0.00026706;
+        E     0;
+        Tmin  440.0;
+        Tmax  730.9;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.05778415;
+    B     0;
+    Tc    1124.38;
+    n     1.64704;
+    Tmin  440.0;
+    Tmax  730.9;
+}

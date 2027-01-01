@@ -35,6 +35,7 @@ groups
 aliases     ( "5-[(e)-but-2-en-2-yl]-2,2-dimethyl-oxolane" "5-(but-2-en-2-yl)-2,2-dimethyltetrahydrofuran" "2,2-dimethyl-5-(1-methylpropen-1-yl)tetrahydrofuran" "furan, tetrahydro-2,2-dimethyl-5-(1-methyl-1-propenyl)-" "2,2-dimethyl-5-[(1e)-1-methyl-1-propenyl]tetrahydrofuran" "(+/-)-2,2-dimethyl-5-(1-methyl-1-propenyl)tetrahydrofuran" "(e)-tetrahydro-2,2-dimethyl-5-(1-methyl-1-propenyl)furan" "5-[(e)-but-2-en-2-yl]-2,2-dimethyloxolane" "(e)-5-(but-2-en-2-yl)-2,2-dimethyltetrahydrofuran" "furan, tetrahydro-2,2-dimethyl-5-(1-methyl-1-propenyl)-, (e)-" "( inverted exclamation marka)-2,2-dimethyl-5-(1-methyl-1-propenyl)tetrahydrofuran" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -218920.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     460.22;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=42220.0
 }

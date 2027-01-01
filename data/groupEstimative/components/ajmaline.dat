@@ -1,0 +1,38 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Ajmaline  (C20H26N2O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        ajmaline;
+formula     C20H26N2O2;
+reviewStatus interim;
+InChIKey    CJDRUOGAGYHKKD-RQBLFBSQSA-N;
+MW          326.440;      // g/mol [origin=calculated method=formula-sum]
+Tc          646.40;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          21.061;      // bar [origin=predictive method=joback]
+omega       1.5545;      // -   [origin=derived method=lee-kesler]
+Tb          524.80;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      16709.4;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (1.628004  830.47549  -12.8804);
+    Trange        (200.0  544.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  6.7252455  -0.00068253  0);
+    Trange        (200.0  524.8);
+}
+surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
+{
+    A     0.08541674;
+    B     0;
+    Tc    807.38;
+    n     1.58412;
+    Tmin  200.0;
+    Tmax  524.8;
+}

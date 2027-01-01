@@ -11,16 +11,8 @@ formula     C22H47N;
 CAS         45275-74-9;
 InChIKey    AYNZRGVSQNDHIX-UHFFFAOYSA-N;
 MW          325.625;      // g/mol [origin=calculated method=formula-sum]
-Tc          880.29;      // K   [origin=predictive method=joback]
-Pc          9.007;      // bar [origin=predictive method=joback]
-omega       0.8186;      // -   [origin=predictive method=lee-kesler]
-Tb          715.40;      // K   [origin=predictive method=joback]
-HvapTb      66609.0;      // J/mol [origin=predictive method=joback]
+// Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
 
-vaporPressure
-{
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
-}
 idealGasHeatCapacity
 {
     model         polynomial;   // J/(mol K), T in K [est: joback_gc]
@@ -30,11 +22,13 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 2; } { group CH2; count 19; } { group CH3N; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 19; } { group CH3N; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 3; } { group CH2; count 19; } { group N; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "n,n-dimethylicosan-1-amine" "1-eicosanamine,n,n-dimethyl-" "eicosyldimethylamine;n,n-dimethyleicosanamine; n,n-dimethyleicosylamine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -429880.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1029.03;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=245140.0
 }

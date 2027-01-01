@@ -1,40 +1,67 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 1-bromopyrene  (C16H9Br, CAS 1714-29-0)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 1-bromopyrene  (C16H9Br)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        1Bromopyrene;
 formula     C16H9Br;
+reviewStatus interim;
 CAS         1714-29-0;
 InChIKey    HYGLETVERPVXOS-UHFFFAOYSA-N;
 MW          281.152;      // g/mol [origin=calculated method=formula-sum]
-Tc          990.54;      // K   [origin=predictive method=joback]
-Pc          32.653;      // bar [origin=predictive method=joback]
-omega       0.7620;      // -   [origin=predictive method=lee-kesler]
-Tb          722.70;      // K   [origin=predictive method=joback]
-HvapTb      66191.0;      // J/mol [origin=predictive method=joback]
-
-vaporPressure
+liquidViscosity
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    chemsepEq101   // network, screening only
+    {
+        A     -12.187571;
+        B     2575.0293;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  450.0;
+        Tmax  550.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -2.3221762;
+        D     0.00047031;
+        E     0;
+        Tmin  450.0;
+        Tmax  550.0;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.070142425;
+    B     0;
+    Tc    1153.85;
+    n     1.59692;
+    Tmin  450.0;
+    Tmax  550.0;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-86.34 1.3687 -0.00126376 4.63e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-96.21867 1.4036729 -0.0012067417 4.1760406e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   247853.5;      // J/mol ideal gas [network, indicative only]
+    s_298     431.695;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 100307.0; }
 }
 groups
 {
     unifac ( { group ACH; count 9; } { group AC; count 7; } { group Br; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 9; } { group AC; count 7; } { group Br; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group dCH_ring; count 9; } { group dC_ring; count 7; } { group Br; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1-bromanylpyrene" "1-bromo-pyrene" "pyrene, 1-bromo-" "1-brompyren" "bromopyrene" "pyrene, bromo-" "1-brpy" "hygletverpvxos-uhfffaoysa-" );
-standardThermochemistry
-{
-    dHf_298   382630.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     376.19;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=495870.0
-}

@@ -1,0 +1,67 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: m-Carboxylpentylphenylisothiocyanate  (C13H15NO2S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        mCarboxylpentylphenylisothiocyanate;
+formula     C13H15NO2S;
+reviewStatus interim;
+InChIKey    FGAGVVVYRIBWLI-UHFFFAOYSA-N;
+MW          249.328;      // g/mol [origin=calculated method=formula-sum]
+Tb          669.43;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      77858.9;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.6749828  2402.3966  -154.914);
+    Trange        (200.0  689.4);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1549.2797 -1.5178083 0.00054474715);
+    Trange        (200.0  669.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.6794728  0.00144231  0);
+    Trange        (200.0  669.4);
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.5509526;
+        D     -0.00079597;
+        E     0;
+        Tmin  200.0;
+        Tmax  669.4;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.076461756;
+    B     0;
+    Tc    1029.89;
+    n     1.77847;
+    Tmin  200.0;
+    Tmax  669.4;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-31.994188 1.2760965 -0.00087058974 2.3214682e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -187750.5;      // J/mol ideal gas [network, indicative only]
+    s_298     653.501;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 117748.0; }
+}

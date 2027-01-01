@@ -1,40 +1,91 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 2-fluoroaniline  (C6H6FN, CAS 348-54-9)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: aniline, 2-fluoro-  (C6H6FN)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        2Fluoroaniline;
 formula     C6H6FN;
+reviewStatus interim;
 CAS         348-54-9;
 InChIKey    FTZQXOJYPFINKJ-UHFFFAOYSA-N;
 MW          111.119;      // g/mol [origin=calculated method=formula-sum]
-Tc          659.15;      // K   [origin=predictive method=joback]
+Tc          660.56;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          46.530;      // bar [origin=predictive method=joback]
-omega       0.4218;      // -   [origin=predictive method=lee-kesler]
-Tb          440.34;      // K   [origin=predictive method=joback]
-HvapTb      41712.0;      // J/mol [origin=predictive method=joback]
+omega       0.4218;      // -   [origin=derived method=lee-kesler]
+Tb          441.28;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      42913.7;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.3813425  1663.2835  -61.1572);
+    Trange        (250.0  461.3);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1553.4147 -1.5599886 0.00060169413);
+    Trange        (250.0  441.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.7657742  0.00163431  0);
+    Trange        (250.0  441.3);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.913187;
+        B     1710.5747;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  250.0;
+        Tmax  441.3;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.6927624;
+        D     -0.00062683;
+        E     0;
+        Tmin  250.0;
+        Tmax  441.3;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.067626431;
+    B     0;
+    Tc    678.90;
+    n     0.953738;
+    Tmin  250.0;
+    Tmax  441.3;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-9.59 0.5091 -0.00032656 7.74e-08);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-34.460589 0.64722293 -0.00051272959 1.6414236e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -102731.5;      // J/mol ideal gas [network, indicative only]
+    s_298     320.724;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 50398.3; }
 }
 groups
 {
     unifac ( { group ACH; count 4; } { group ACNH2; count 1; } { group ACF; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 4; } { group ACNH2; count 1; } { group ACF; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group dCH_ring; count 4; } { group dC_ring; count 2; } { group F; count 1; } { group NH2; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-fluoranylaniline" "o-fluoroaniline" "benzenamine, 2-fluoro-" "1-amino-2-fluorobenzene" "2-fluoro-phenylamine" "fluoroaniline-2" "2-fluorobenzenamine" "aniline, o-fluoro-" "2-fluoro-benzenamine" "2-fluoranilin" "ortho fluoro aniline" "2-fluorophenylamine" );
-standardThermochemistry
-{
-    dHf_298   -104430.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     360.42;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-25940.0
-}

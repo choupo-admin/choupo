@@ -1,0 +1,26 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Sempervirine  (C19H16N2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        sempervirine;
+formula     C19H16N2;
+reviewStatus interim;
+InChIKey    UQVUEULZDJRMJR-UHFFFAOYSA-N;
+MW          272.351;      // g/mol [origin=calculated method=formula-sum]
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.7949116  0.00094614  0);
+    Trange        (200.0  550.0);
+}
+surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
+{
+    A     0.091899082;
+    B     0;
+    Tc    1153.85;
+    n     2.62357;
+    Tmin  200.0;
+    Tmax  550.0;
+}

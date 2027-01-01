@@ -1,0 +1,83 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: o-Toluic anhydride  (C16H14O3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        oToluicAnhydride;
+formula     C16H14O3;
+reviewStatus interim;
+InChIKey    YLBSXJWDERHYFY-UHFFFAOYSA-N;
+MW          254.285;      // g/mol [origin=calculated method=formula-sum]
+Tc          833.82;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          23.703;      // bar [origin=predictive method=joback]
+omega       0.8599;      // -   [origin=derived method=lee-kesler]
+Tb          630.86;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      65562.3;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.4335312  2278.4456  -116.283);
+    Trange        (320.0  650.9);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1447.6192 -1.0991706 0.00031785925);
+    Trange        (320.0  630.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.636275  0.00131107  0);
+    Trange        (320.0  630.9);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -14.197219;
+        B     3292.0728;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  320.0;
+        Tmax  630.9;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.9782674;
+        D     0.00013847;
+        E     0;
+        Tmin  320.0;
+        Tmax  630.9;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.056692779;
+    B     0;
+    Tc    970.55;
+    n     1.08579;
+    Tmin  320.0;
+    Tmax  630.9;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-59.749406 1.4235148 -0.0010647935 3.2122536e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -377413.0;      // J/mol ideal gas [network, indicative only]
+    s_298     556.661;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 90329.0; }
+}

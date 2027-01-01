@@ -1,0 +1,70 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: (dichloromethyl)(fluorodichloromethyl) sulfide  (C2HCl4FS)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        dichloromethylFluorodichloromethylSulfide;
+formula     C2HCl4FS;
+reviewStatus interim;
+InChIKey    VRWBSOUUJSLLPO-UHFFFAOYSA-N;
+MW          217.888;      // g/mol [origin=calculated method=formula-sum]
+Tc          665.90;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          41.144;      // bar [origin=predictive method=joback]
+omega       0.3348;      // -   [origin=derived method=lee-kesler]
+Tb          440.33;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      40998.0;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.3259365  1689.8575  -49.1765);
+    Trange        (200.0  460.3);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (2081.8096 -1.4017786 0.00039429364);
+    Trange        (200.0  440.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.0442213  0.00075333  0);
+    Trange        (200.0  440.3);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -10.946031;
+        B     1401.5233;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  440.3;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.8642746;
+        D     -0.00153942;
+        E     0;
+        Tmin  200.0;
+        Tmax  440.3;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.068842168;
+    B     0;
+    Tc    677.43;
+    n     1.2548;
+    Tmin  200.0;
+    Tmax  440.3;
+}

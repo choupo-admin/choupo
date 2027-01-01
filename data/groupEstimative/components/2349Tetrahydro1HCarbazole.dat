@@ -1,0 +1,58 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,3,4,9-tetrahydro-1H-carbazole  (C12H13N)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        2349Tetrahydro1HCarbazole;
+formula     C12H13N;
+reviewStatus interim;
+InChIKey    XKLNOVWDVMWTOB-UHFFFAOYSA-N;
+MW          171.243;      // g/mol [origin=calculated method=formula-sum]
+Tc          851.81;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          35.771;      // bar [origin=predictive method=joback]
+omega       0.5600;      // -   [origin=derived method=lee-kesler]
+Tb          597.58;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      57343.1;      // J/mol [origin=derived method=Clapeyron]
+Tm          391.30;      // K   [origin=measured doi=10.1021/acs.jced.5b00679]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.2321119  2129.6215  -93.6948);
+    Trange        (391.3  617.6);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1375.4749 -1.0606143 0.00030811254);
+    Trange        (391.3  597.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.2578721  0.00139996  0);
+    Trange        (391.3  597.6);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -14.283534;
+        B     3125.135;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  391.3;
+        Tmax  597.6;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.052012438;
+    B     0;
+    Tc    919.36;
+    n     0.872345;
+    Tmin  391.3;
+    Tmax  597.6;
+}

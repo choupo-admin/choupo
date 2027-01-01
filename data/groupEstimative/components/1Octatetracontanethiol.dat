@@ -1,0 +1,56 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1-octatetracontanethiol  (C48H98S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        1Octatetracontanethiol;
+formula     C48H98S;
+reviewStatus interim;
+InChIKey    QBRWJOCQNBTNPN-UHFFFAOYSA-N;
+MW          707.372;      // g/mol [origin=calculated method=formula-sum]
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  7.1167274  0.0009621  0);
+    Trange        (200.0  550.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.091619;
+        B     2743.8625;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  550.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.2191274;
+        D     -0.00150683;
+        E     0;
+        Tmin  200.0;
+        Tmax  550.0;
+    }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-192.25169 5.3114668 -0.0032175475 7.7003497e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -989510.5;      // J/mol ideal gas [network, indicative only]
+    s_298     2086.078;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 254830.0; }
+}

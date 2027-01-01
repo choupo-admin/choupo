@@ -1,25 +1,64 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: perfluoro(2-methylpentane)  (C6F14, CAS 355-04-4)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: tetradecafluoro-2-methylpentane  (C6F14)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        perfluoro2Methylpentane;
 formula     C6F14;
+reviewStatus interim;
 CAS         355-04-4;
 InChIKey    ROVMKEZVKFJNBD-UHFFFAOYSA-N;
 MW          338.038;      // g/mol [origin=calculated method=formula-sum]
-Tc          418.36;      // K   [origin=predictive method=joback]
+Tc          446.71;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          18.740;      // bar [origin=predictive method=joback]
-omega       0.5150;      // -   [origin=predictive method=lee-kesler]
-Tb          307.28;      // K   [origin=predictive method=joback]
-HvapTb      9736.0;      // J/mol [origin=predictive method=joback]
+omega       0.5150;      // -   [origin=derived method=lee-kesler]
+Tb          328.11;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      30656.5;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (3.9105959  1025.1279  -65.5837);
+    Trange        (230.0  348.1);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (2986.6451 -5.3807394 0.0034274845);
+    Trange        (230.0  328.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.3221494  0.00182518  0);
+    Trange        (230.0  328.1);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -11.312653;
+        B     1188.7914;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  230.0;
+        Tmax  328.1;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.9746844;
+        D     -0.00289218;
+        E     0;
+        Tmin  230.0;
+        Tmax  328.1;
+    }
 }
 idealGasHeatCapacity
 {
@@ -27,14 +66,16 @@ idealGasHeatCapacity
     coefficients  (-64.13 1.4938 -0.001563 5.7e-07);
     Trange        (200 1000);
 }
-groups
-{
-    unifac ( { group CF3; count 3; } { group CF2; count 2; } { group CF; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
-    joback ( { group C; count 6; } { group F; count 14; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
-}
-aliases     ( "1,1,1,2,2,3,3,4,5,5,5-undecakis(fluoranyl)-4-(trifluoromethyl)pentane" "tetradecafluoro-2-methylpentane" "perfluoroisohexane" "perfluoro-2-methylpentane" "1,1,1,2,2,3,3,4,5,5,5-undecafluoro-4-(trifluoromethyl)pentane" "pentane, 1,1,1,2,2,3,3,4,5,5,5-undecafluoro-4-(trifluoromethyl)-" "perfluoroiso-hexane" "tetradecafluoro-2-methyl pentane" "perfluoro-2 methylpentane; perfluoroisohexane" "pentane,1,1,1,2,2,3,3,4,5,5,5-undecafluoro-4-(trifluoromethyl)-" "pentane,undecafluoro-2-(trifluoromethyl)- (6ci,7ci,8ci);1,1,1,2,2,3,3,4,5,5,5-undecafluoro-4-(trifluoromethyl)pentane;2-(trifluoromethyl)perfluoropentane; perfluoro(2-methylpentane);tetradecafluoro-2-methylpentane; undecafluoro-2-(trifluoromethyl)pentane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -2965210.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     600.28;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-2710660.0
 }
+groups
+{
+    unifac ( { group CF3; count 3; } { group CF2; count 2; } { group CF; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CF3; count 3; } { group CF2; count 2; } { group CF; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group C; count 6; } { group F; count 14; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1,1,1,2,2,3,3,4,5,5,5-undecakis(fluoranyl)-4-(trifluoromethyl)pentane" "tetradecafluoro-2-methylpentane" "perfluoroisohexane" "perfluoro-2-methylpentane" "1,1,1,2,2,3,3,4,5,5,5-undecafluoro-4-(trifluoromethyl)pentane" "pentane, 1,1,1,2,2,3,3,4,5,5,5-undecafluoro-4-(trifluoromethyl)-" "perfluoroiso-hexane" "tetradecafluoro-2-methyl pentane" "perfluoro-2 methylpentane; perfluoroisohexane" "pentane,1,1,1,2,2,3,3,4,5,5,5-undecafluoro-4-(trifluoromethyl)-" "pentane,undecafluoro-2-(trifluoromethyl)- (6ci,7ci,8ci);1,1,1,2,2,3,3,4,5,5,5-undecafluoro-4-(trifluoromethyl)pentane;2-(trifluoromethyl)perfluoropentane; perfluoro(2-methylpentane);tetradecafluoro-2-methylpentane; undecafluoro-2-(trifluoromethyl)pentane" );

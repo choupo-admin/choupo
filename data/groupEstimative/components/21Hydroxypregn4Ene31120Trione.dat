@@ -1,0 +1,38 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 21-Hydroxypregn-4-ene-3,11,20-trione  (C21H28O4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        21Hydroxypregn4Ene31120Trione;
+formula     C21H28O4;
+reviewStatus interim;
+InChIKey    FUFLCEKSBBHCMO-KJQYFISQSA-N;
+MW          344.451;      // g/mol [origin=calculated method=formula-sum]
+Tc          692.70;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          18.595;      // bar [origin=predictive method=joback]
+omega       1.3007;      // -   [origin=derived method=lee-kesler]
+Tb          556.35;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      22872.8;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (2.0618147  1095.2462  -23.6663);
+    Trange        (460.0  576.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  6.4823812  -6.78e-06  0);
+    Trange        (460.0  556.3);
+}
+surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
+{
+    A     0.057721613;
+    B     0;
+    Tc    855.92;
+    n     1.15321;
+    Tmin  460.0;
+    Tmax  556.3;
+}

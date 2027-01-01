@@ -1,0 +1,76 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,2,3,3,5,5,6-Heptafluoro-1,4-dioxane  (C4HF7O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        2233556Heptafluoro14Dioxane;
+formula     C4HF7O2;
+reviewStatus interim;
+InChIKey    ALCGIVQJMLKPLY-UHFFFAOYSA-N;
+MW          214.036;      // g/mol [origin=calculated method=formula-sum]
+Tc          455.63;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          34.848;      // bar [origin=predictive method=joback]
+omega       0.4400;      // -   [origin=derived method=lee-kesler]
+Tb          312.98;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      30513.9;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.2712149  1118.2165  -50.8266);
+    Trange        (200.0  333.0);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (3146.0684 -6.6382684 0.0048603334);
+    Trange        (200.0  313.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.0401135  0.00159752  0);
+    Trange        (200.0  313.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -11.393803;
+        B     1335.196;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  313.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.6665298;
+        D     -0.00309656;
+        E     0;
+        Tmin  200.0;
+        Tmax  313.0;
+    }
+}
+surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
+{
+    A     0.22912883;
+    B     0;
+    Tc    481.51;
+    n     2.96368;
+    Tmin  200.0;
+    Tmax  313.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (11.153793 0.64814075 -0.00065028559 2.3906793e-07);
+    Trange        (298.15  1000);
+}

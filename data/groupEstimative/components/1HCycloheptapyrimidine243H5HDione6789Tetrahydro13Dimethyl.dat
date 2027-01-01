@@ -1,0 +1,44 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1H-cycloheptapyrimidine-2,4(3H,5H)-dione, 6,7,8,9-tetrahydro-1,3-dimethyl-  (C11H16N2O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        1HCycloheptapyrimidine243H5HDione6789Tetrahydro13Dimethyl;
+formula     C11H16N2O2;
+reviewStatus interim;
+InChIKey    OHBMPRBFSTVMJF-UHFFFAOYSA-N;
+MW          208.261;      // g/mol [origin=calculated method=formula-sum]
+Tc          908.86;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          30.830;      // bar [origin=predictive method=joback]
+omega       0.7899;      // -   [origin=derived method=lee-kesler]
+Tb          668.49;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      64233.2;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.1650916  2304.2798  -114.492);
+    Trange        (390.0  688.5);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1436.0484 -1.142936 0.00033514237);
+    Trange        (390.0  668.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.4519684  0.00142767  0);
+    Trange        (390.0  668.5);
+}
+surfaceTension   // network, screening only
+{
+    A     0.061558044;
+    B     0;
+    Tc    1028.44;
+    n     1.51783;
+    Tmin  390.0;
+    Tmax  668.5;
+}

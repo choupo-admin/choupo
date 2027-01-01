@@ -1,0 +1,45 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Perfluoro-N -(4-methylcyclohexyl)piperidine  (C12F23N)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        perfluoroN4MethylcyclohexylPiperidine;
+formula     C12F23N;
+reviewStatus interim;
+InChIKey    WDWGWHKCNGASHA-UHFFFAOYSA-N;
+MW          595.093;      // g/mol [origin=calculated method=formula-sum]
+Tc          585.13;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          12.710;      // bar [origin=predictive method=joback]
+omega       0.8431;      // -   [origin=derived method=lee-kesler]
+Tb          463.44;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      43375.9;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (3.9081491  1443.6561  -93.5049);
+    Trange        (300.0  483.4);
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -2.2704652;
+        D     -0.00117209;
+        E     0;
+        Tmin  300.0;
+        Tmax  463.4;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.04514311;
+    B     0;
+    Tc    712.99;
+    n     1.49001;
+    Tmin  300.0;
+    Tmax  463.4;
+}

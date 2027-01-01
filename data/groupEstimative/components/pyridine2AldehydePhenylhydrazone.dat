@@ -1,0 +1,64 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Pyridine-2-aldehyde phenylhydrazone  (C12H11N3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        pyridine2AldehydePhenylhydrazone;
+formula     C12H11N3;
+reviewStatus interim;
+InChIKey    ZVOIMYHOERDLNX-UHFFFAOYSA-N;
+MW          197.241;      // g/mol [origin=calculated method=formula-sum]
+Tc          1005.70;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          30.899;      // bar [origin=predictive method=joback]
+omega       0.6868;      // -   [origin=derived method=lee-kesler]
+Tb          728.70;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      64723.6;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.8139979  2277.9674  -130.542);
+    Trange        (450.0  748.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.4513643  0.00133179  0);
+    Trange        (450.0  728.7);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -14.59009;
+        B     3412.0298;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  450.0;
+        Tmax  728.7;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.8386724;
+        D     1.432e-05;
+        E     0;
+        Tmin  450.0;
+        Tmax  728.7;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.062176897;
+    B     0;
+    Tc    1121.08;
+    n     1.42254;
+    Tmin  450.0;
+    Tmax  728.7;
+}

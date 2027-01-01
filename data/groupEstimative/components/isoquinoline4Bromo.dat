@@ -1,0 +1,70 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: isoquinoline, 4-bromo-  (C9H6BrN)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        isoquinoline4Bromo;
+formula     C9H6BrN;
+reviewStatus interim;
+InChIKey    SCRBSGZBTHKAHU-UHFFFAOYSA-N;
+MW          208.058;      // g/mol [origin=calculated method=formula-sum]
+Tc          852.51;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          47.497;      // bar [origin=predictive method=joback]
+omega       0.5198;      // -   [origin=derived method=lee-kesler]
+Tb          580.51;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      54324.2;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.2227225  2111.941  -79.6928);
+    Trange        (320.0  600.5);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1932.2994 -1.4533689 0.00042192601);
+    Trange        (320.0  580.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.0068344  0.00135916  0);
+    Trange        (320.0  580.5);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -11.87755;
+        B     2057.772;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  320.0;
+        Tmax  580.5;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.065770178;
+    B     0;
+    Tc    893.09;
+    n     1.01409;
+    Tmin  320.0;
+    Tmax  580.5;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-43.537926 0.8017729 -0.00066853034 2.2292414e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   224802.5;      // J/mol ideal gas [network, expected within the project tolerance]
+    s_298     371.936;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 70210.0; }
+}

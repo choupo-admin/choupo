@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(5-chloranylpentoxy)oxane" "2h-pyran, 2-((5-chloropentyl)oxy)tetrahydro-" "2h-pyran, 2-[(5-chloropentyl)oxy]tetrahydro-" "2-(5-chloropentoxy)oxane" "1-[2-tertahydropyranyloxy]-5-chloropentane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -475370.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     508.41;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-145280.0
 }

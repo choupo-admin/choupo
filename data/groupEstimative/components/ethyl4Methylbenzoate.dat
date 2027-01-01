@@ -1,40 +1,91 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: ethyl 4-methylbenzoate  (C10H12O2, CAS 94-08-6)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: Ethyl 4-methyl-benzoate  (C10H12O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        ethyl4Methylbenzoate;
 formula     C10H12O2;
+reviewStatus interim;
 CAS         94-08-6;
 InChIKey    NWPWRAWAUYIELB-UHFFFAOYSA-N;
 MW          164.204;      // g/mol [origin=calculated method=formula-sum]
-Tc          729.36;      // K   [origin=predictive method=joback]
+Tc          715.26;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          28.999;      // bar [origin=predictive method=joback]
-omega       0.5374;      // -   [origin=predictive method=lee-kesler]
-Tb          518.28;      // K   [origin=predictive method=joback]
-HvapTb      48199.0;      // J/mol [origin=predictive method=joback]
+omega       0.5374;      // -   [origin=derived method=lee-kesler]
+Tb          508.26;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      51658.1;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.6214178  2039.6615  -66.3633);
+    Trange        (200.0  528.3);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1370.5532 -1.2383405 0.0004363306);
+    Trange        (200.0  508.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.1641539  0.00148232  0);
+    Trange        (200.0  508.3);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.822178;
+        B     1722.4055;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  508.3;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.660243;
+        D     -0.0010267;
+        E     0;
+        Tmin  200.0;
+        Tmax  508.3;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.064191264;
+    B     0;
+    Tc    781.94;
+    n     1.28207;
+    Tmin  200.0;
+    Tmax  508.3;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-0.399 0.76064 -0.00038976 5.13e-08);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-33.730825 0.95322922 -0.00067270675 1.9279435e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -345034.0;      // J/mol ideal gas [network, expected within the project tolerance]
+    s_298     454.596;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 62625.0; }
 }
 groups
 {
     unifac ( { group CH3; count 1; } { group CH2; count 1; } { group ACH; count 4; } { group AC; count 1; } { group ACCH3; count 1; } { group COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 1; } { group ACH; count 4; } { group AC; count 1; } { group ACCH3; count 1; } { group COO; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group CH2; count 1; } { group dCH_ring; count 4; } { group dC_ring; count 2; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "ethyl p-toluate" "ethyl p-methylbenzoate" "4-methylbenzoic acid ethyl ester" "p-toluic acid ethyl ester" "benzoic acid, 4-methyl-, ethyl ester" "ethyl-p-toluate" "ethyl p-methyl benzoate" "agn-pc-0cqhgo" "p-toluic acid, ethyl ester" "nwpwrawauyielb-uhfffaoysa-" "4-methyl-benzoic acid ethyl ester" );
-standardThermochemistry
-{
-    dHf_298   -341950.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     484.22;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-174270.0
-}

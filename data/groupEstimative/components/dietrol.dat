@@ -11,16 +11,8 @@ formula     C20H29NO13;
 CAS         63868-62-2;
 InChIKey    BCCGKQFZUUQSEX-WBPXWQEISA-N;
 MW          491.446;      // g/mol [origin=calculated method=formula-sum]
-Tc          2429.09;      // K   [origin=predictive method=joback]
-Pc          22.871;      // bar [origin=predictive method=joback]
-omega       0.3140;      // -   [origin=predictive method=lee-kesler]
-Tb          1685.68;      // K   [origin=predictive method=joback]
-HvapTb      203299.0;      // J/mol [origin=predictive method=joback]
+// Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
 
-vaporPressure
-{
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
-}
 idealGasHeatCapacity
 {
     model         polynomial;   // J/(mol K), T in K [est: joback_gc]
@@ -35,6 +27,7 @@ groups
 aliases     ( "(2r,3r)-2,3-bis(oxidanyl)butanedioic acid;3,4-dimethyl-2-phenyl-morpholine" "hourbese" "reducto" "trimstat" "trimtabs" "obepar" "neo-nilorex" "3,4-dimethyl-2-phenylmorpholine bitartrate" "morpholine, 3,4-dimethyl-2-phenyl-, bitartrate" "phendimetrazine tartrate, (r-(r*,r*))-isomer" "(2r,3r)-2,3-dihydroxybutanedioic acid; 3,4-dimethyl-2-phenylmorpholine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -2498290.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1293.91;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-1858770.0
 }

@@ -1,40 +1,79 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: mitotane  (C14H10Cl4, CAS 53-19-0)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 1,1-dichloro-2-(2-chlorophenyl)-2-(4-chlorophenyl)ethane  (C14H10Cl4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        mitotane;
 formula     C14H10Cl4;
+reviewStatus interim;
 CAS         53-19-0;
 InChIKey    JWBOIMRXGHLCPP-UHFFFAOYSA-N;
 MW          320.034;      // g/mol [origin=calculated method=formula-sum]
-Tc          995.16;      // K   [origin=predictive method=joback]
+Tc          853.13;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          23.519;      // bar [origin=predictive method=joback]
-omega       0.6461;      // -   [origin=predictive method=lee-kesler]
-Tb          732.08;      // K   [origin=predictive method=joback]
-HvapTb      69398.0;      // J/mol [origin=predictive method=joback]
+omega       0.6461;      // -   [origin=derived method=lee-kesler]
+Tb          627.59;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      66519.0;      // J/mol [origin=derived method=Clapeyron]
+Tm          353.15;      // K   [origin=measured doi=10.1016/j.jct.2009.08.017]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.6035705  2396.4755  -106.378);
+    Trange        (353.1  647.6);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1735.9819 -1.3068179 0.0003730285);
+    Trange        (353.1  627.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.6406712  0.00113304  0);
+    Trange        (353.1  627.6);
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -2.1675434;
+        D     4.592e-05;
+        E     0;
+        Tmin  353.1;
+        Tmax  627.6;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.060123642;
+    B     0;
+    Tc    965.53;
+    n     1.25947;
+    Tmin  353.1;
+    Tmax  627.6;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-0.85 1.096 -0.00075412 1.916e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-39.490303 1.3174875 -0.0010809397 3.6073734e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   48276.5;      // J/mol ideal gas [network, indicative only]
+    s_298     590.764;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 93559.0; }
 }
 groups
 {
     unifac ( { group ACH; count 8; } { group AC; count 1; } { group ACCH; count 1; } { group CHCl2; count 1; } { group ACCl; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 8; } { group AC; count 1; } { group ACCH; count 1; } { group CHCl2; count 1; } { group ACCl; count 2; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH; count 2; } { group dCH_ring; count 8; } { group dC_ring; count 4; } { group Cl; count 4; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1-[2,2-bis(chloranyl)-1-(2-chlorophenyl)ethyl]-4-chloranyl-benzene" "o,p'-ddd" "lysodren" "chlodithane" "mitotan" "chloditan" "khlodithan" "chlodithan" "2,4'-ddd" "khloditan" "mitotano" "mitotanum" );
-standardThermochemistry
-{
-    dHf_298   44310.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     590.79;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=219960.0
-}

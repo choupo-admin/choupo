@@ -1,0 +1,73 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: ethanoic anhydride  (C4H6O3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        ethanoicAnhydride;
+formula     C4H6O3;
+reviewStatus interim;
+InChIKey    WFDIJRYMOXRFFG-UHFFFAOYSA-N;
+MW          102.089;      // g/mol [origin=calculated method=formula-sum]
+Tc          605.74;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          42.496;      // bar [origin=predictive method=joback]
+omega       0.4786;      // -   [origin=derived method=lee-kesler]
+Tb          412.65;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      42276.9;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.656379  1667.8061  -54.0357);
+    Trange        (210.0  432.7);
+}
+liquidDensity
+{
+    model         polynomial;   // measured-fit
+    // sources: doi:10.1021/je8003782
+    coefficients  (1512.3138 -1.6810431 0.00071791422);
+    Trange        (210.0  412.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // measured-fit
+    // sources: doi:10.1021/je9006579
+    coefficients  (0  0  4.8777973  0.00134017  0);
+    Trange        (210.0  412.7);
+}
+liquidViscosity
+{
+    chemsepEq101   // measured-fit
+    // sources: doi:10.1021/je8003782
+    {
+        A     -11.03346;
+        B     1174.4067;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  210.0;
+        Tmax  412.7;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.3983794;
+        D     -0.00140453;
+        E     0;
+        Tmin  210.0;
+        Tmax  412.7;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.059922904;
+    B     0;
+    Tc    634.85;
+    n     1.00957;
+    Tmin  210.0;
+    Tmax  412.7;
+}

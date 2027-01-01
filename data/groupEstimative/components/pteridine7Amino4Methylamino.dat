@@ -1,0 +1,11 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pteridine, 7-amino-4-methylamino-  (C7H8N6)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        pteridine7Amino4Methylamino;
+formula     C7H8N6;
+reviewStatus interim;
+InChIKey    WUSIWQYMJNBESW-UHFFFAOYSA-N;
+MW          176.183;      // g/mol [origin=calculated method=formula-sum]

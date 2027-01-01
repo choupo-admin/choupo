@@ -14,7 +14,7 @@ MW          191.23;      // g/mol [origin=calculated method=formula-sum]
 Tc          932.17;      // K   [origin=predictive method=joback]
 Pc          35.347;      // bar [origin=predictive method=joback]
 omega       0.8299;      // -   [origin=predictive method=lee-kesler]
-Tb          682.63;      // K   [origin=predictive method=joback]
+Tb          682.63;      // K   [origin=predictive method=joback]  indicative only: Joback runs 40-60 K high here
 HvapTb      66226.0;      // J/mol [origin=predictive method=joback]
 
 vaporPressure
@@ -30,11 +30,13 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH2; count 1; } { group CH; count 1; } { group ACH; count 5; } { group ACCH; count 1; } { group CH2NH; count 1; } { group COOH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 5; } { group AC; count 1; } { group CH2NH; count 1; } { group COOH; count 1; } { group c-CH2; count 1; } { group c-CH; count 2; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2_ring; count 2; } { group CH_ring; count 2; } { group dCH_ring; count 5; } { group dC_ring; count 1; } { group COOH; count 1; } { group NH_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "l-proline, 3-phenyl-,(3r)-" "(2r,3r)-3-phenylpyrrolidine-2-carboxylic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -306160.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     432.18;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-73210.0
 }

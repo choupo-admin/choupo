@@ -1,0 +1,64 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: quinazoline, 3,4-dihydro-2-hydroxy-3-methyl-  (C9H10N2O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        quinazoline34Dihydro2Hydroxy3Methyl;
+formula     C9H10N2O;
+reviewStatus interim;
+InChIKey    GINUUQLRYXHAPB-UHFFFAOYSA-N;
+MW          162.192;      // g/mol [origin=calculated method=formula-sum]
+Tc          913.11;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          41.893;      // bar [origin=predictive method=joback]
+omega       0.6338;      // -   [origin=derived method=lee-kesler]
+Tb          641.08;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      67239.1;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.3981266  2257.6886  -127.087);
+    Trange        (200.0  661.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.1305095  0.00158335  0);
+    Trange        (200.0  641.1);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.54003;
+        B     2923.1873;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  641.1;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.654588;
+        D     -0.0005067;
+        E     0;
+        Tmin  200.0;
+        Tmax  641.1;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.078270525;
+    B     0;
+    Tc    986.28;
+    n     1.48663;
+    Tmin  200.0;
+    Tmax  641.1;
+}

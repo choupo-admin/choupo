@@ -1,40 +1,91 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: ethyl l-leucinate  (C8H17NO2, CAS 2743-60-4)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: Leucine ethyl ester  (C8H17NO2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        ethylLLeucinate;
 formula     C8H17NO2;
+reviewStatus interim;
 CAS         2743-60-4;
 InChIKey    QIGLJVBIRIXQRN-ZETCQYMHSA-N;
 MW          159.229;      // g/mol [origin=calculated method=formula-sum]
-Tc          703.53;      // K   [origin=predictive method=joback]
+Tc          653.37;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          27.469;      // bar [origin=predictive method=joback]
-omega       0.6625;      // -   [origin=predictive method=lee-kesler]
-Tb          512.51;      // K   [origin=predictive method=joback]
-HvapTb      50674.0;      // J/mol [origin=predictive method=joback]
+omega       0.6625;      // -   [origin=derived method=lee-kesler]
+Tb          475.97;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      49319.1;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.6314453  1881.7051  -69.1776);
+    Trange        (200.0  496.0);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1257.3888 -1.1502291 0.00041315069);
+    Trange        (200.0  476.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.3210113  0.00155404  0);
+    Trange        (200.0  476.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -13.020767;
+        B     2159.2371;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  476.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.5681024;
+        D     -0.00129278;
+        E     0;
+        Tmin  200.0;
+        Tmax  476.0;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.057171755;
+    B     0;
+    Tc    732.26;
+    n     1.2936;
+    Tmin  200.0;
+    Tmax  476.0;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (24.152 0.78276 -0.0003666 3.69e-08);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-10.157616 0.92370604 -0.0005254429 1.0761109e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -514738.0;      // J/mol ideal gas [network, indicative only]
+    s_298     548.565;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 59571.0; }
 }
 groups
 {
     unifac ( { group CH3; count 3; } { group CH2; count 2; } { group CH; count 1; } { group CHNH2; count 1; } { group COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 3; } { group CH2; count 2; } { group CH; count 1; } { group CHNH2; count 1; } { group COO; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 3; } { group CH2; count 2; } { group CH; count 2; } { group COO; count 1; } { group NH2; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "ethyl (2s)-2-azanyl-4-methyl-pentanoate" "(s)-ethyl 2-amino-4-methylpentanoate" "l-leucine, ethyl ester" "(s)-ethyl-2-amino-4-methylpentanoate" "ethyl (2s)-2-amino-4-methylpentanoate" "leucine,ethyl ester, l- (8ci); (+)-l-leucine ethyl ester; ethyl l-leucinate; ethylleucinate; leucine ethyl ester; o-ethyl-l-leucine" );
-standardThermochemistry
-{
-    dHf_298   -502500.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     551.45;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-232320.0
-}

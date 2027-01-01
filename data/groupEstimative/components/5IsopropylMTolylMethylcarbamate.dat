@@ -1,0 +1,77 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 5-isopropyl-m-tolyl methylcarbamate  (C12H17NO2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        5IsopropylMTolylMethylcarbamate;
+formula     C12H17NO2;
+reviewStatus interim;
+InChIKey    DTAPQAJKAFRNJB-UHFFFAOYSA-N;
+MW          207.273;      // g/mol [origin=calculated method=formula-sum]
+Tc          830.84;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          23.959;      // bar [origin=predictive method=joback]
+omega       0.7632;      // -   [origin=derived method=lee-kesler]
+Tb          620.46;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      53268.9;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (3.7398852  1929.2913  -103.805);
+    Trange        (370.0  640.5);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1402.9012 -1.2171265 0.00038732158);
+    Trange        (370.0  620.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.5752657  0.00131554  0);
+    Trange        (370.0  620.5);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -16.77585;
+        B     4265.9565;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  370.0;
+        Tmax  620.5;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.5735694;
+        D     -0.00076118;
+        E     0;
+        Tmin  370.0;
+        Tmax  620.5;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.053243732;
+    B     0;
+    Tc    954.56;
+    n     1.26032;
+    Tmin  370.0;
+    Tmax  620.5;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -272579.5;      // J/mol ideal gas [network, indicative only]
+    s_298     561.756;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 103150.0; }
+}

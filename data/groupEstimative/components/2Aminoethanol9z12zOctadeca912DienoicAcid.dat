@@ -11,16 +11,8 @@ formula     C38H71NO5;
 CAS         68299-13-8;
 InChIKey    HBYKLXANDGKJGK-GRVYQHKQSA-N;
 MW          621.988;      // g/mol [origin=calculated method=formula-sum]
-Tc          2342.28;      // K   [origin=predictive method=joback]
-Pc          4.923;      // bar [origin=predictive method=joback]
-omega       -0.4106;      // -   [origin=predictive method=lee-kesler]
-Tb          1544.21;      // K   [origin=predictive method=joback]
-HvapTb      162250.0;      // J/mol [origin=predictive method=joback]
+// Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
 
-vaporPressure
-{
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
-}
 idealGasHeatCapacity
 {
     model         polynomial;   // J/(mol K), T in K [est: joback_gc]
@@ -30,11 +22,13 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 2; } { group CH2; count 25; } { group CH=CH; count 4; } { group OH; count 1; } { group CH2NH2; count 1; } { group COOH; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 25; } { group CH=CH; count 4; } { group OH_p; count 1; } { group CH2NH2; count 1; } { group COOH; count 2; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group CH2; count 26; } { group dCH; count 8; } { group OH; count 1; } { group COOH; count 2; } { group NH2; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-azanylethanol;(9z,12z)-octadeca-9,12-dienoic acid" "9,12-octadecadienoic acid (9z,12z)-, dimer, compd. with 2-aminoethanol (1:?)" "(9z,12z)-octadeca-9,12-dienoic acid, dimer, compound with 2-aminoethanol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1400990.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     2033.95;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-377750.0
 }

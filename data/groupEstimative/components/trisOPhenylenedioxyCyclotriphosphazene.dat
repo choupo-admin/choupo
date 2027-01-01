@@ -1,0 +1,12 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: tris(o-phenylenedioxy)cyclotriphosphazene  (C18H12N3O6P3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        trisOPhenylenedioxyCyclotriphosphazene;
+formula     C18H12N3O6P3;
+reviewStatus interim;
+InChIKey    XGNHEICZCRPVHP-UHFFFAOYSA-N;
+MW          459.231;      // g/mol [origin=calculated method=formula-sum]
+Tm          522.20;      // K   [origin=measured doi=10.1021/je200252c]

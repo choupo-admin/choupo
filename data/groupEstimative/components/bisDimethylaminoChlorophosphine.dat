@@ -1,0 +1,67 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: bis(dimethylamino)chlorophosphine  (C4H12ClN2P)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        bisDimethylaminoChlorophosphine;
+formula     C4H12ClN2P;
+reviewStatus interim;
+InChIKey    MAJFLEHNBOUSIY-UHFFFAOYSA-N;
+MW          154.578;      // g/mol [origin=calculated method=formula-sum]
+Tb          495.03;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      48045.6;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.5106519  1981.7006  -55.1354);
+    Trange        (200.0  515.0);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1430.4672 -1.2330091 0.000419789);
+    Trange        (200.0  495.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.1272743  0.00116341  0);
+    Trange        (200.0  495.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -12.191582;
+        B     1781.9949;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  495.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.6179994;
+        D     -0.00139198;
+        E     0;
+        Tmin  200.0;
+        Tmax  495.0;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.066388913;
+    B     0;
+    Tc    761.59;
+    n     1.43759;
+    Tmin  200.0;
+    Tmax  495.0;
+}

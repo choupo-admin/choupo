@@ -1,0 +1,77 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,3-benzenedicarboxylic acid, monomethyl ester  (C9H8O4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        13BenzenedicarboxylicAcidMonomethylEster;
+formula     C9H8O4;
+reviewStatus interim;
+InChIKey    WMZNGTSLFSJHMZ-UHFFFAOYSA-N;
+MW          180.159;      // g/mol [origin=calculated method=formula-sum]
+Tc          830.75;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          35.771;      // bar [origin=predictive method=joback]
+omega       0.9010;      // -   [origin=derived method=lee-kesler]
+Tb          613.52;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      70688.2;      // J/mol [origin=derived method=Clapeyron]
+Tm          466.68;      // K   [origin=measured doi=10.1021/je0503305]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.7762803  2320.069  -127.191);
+    Trange        (466.7  633.5);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1705.6785 -1.5670398 0.00051077611);
+    Trange        (466.7  613.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.1324035  0.0018006  0);
+    Trange        (466.7  613.5);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.378371;
+        B     3121.2761;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  466.7;
+        Tmax  613.5;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.6378658;
+        D     -0.00057181;
+        E     0;
+        Tmin  466.7;
+        Tmax  613.5;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.058520749;
+    B     0;
+    Tc    943.88;
+    n     0.978853;
+    Tmin  466.7;
+    Tmax  613.5;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-5.2808362 0.83073693 -0.00058329403 1.5920953e-07);
+    Trange        (298.15  1000);
+}

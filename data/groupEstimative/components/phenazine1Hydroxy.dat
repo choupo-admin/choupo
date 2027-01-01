@@ -1,0 +1,57 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: phenazine, 1-hydroxy-  (C12H8N2O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        phenazine1Hydroxy;
+formula     C12H8N2O;
+reviewStatus interim;
+InChIKey    SVRNCBGWUMMBQB-UHFFFAOYSA-N;
+MW          196.209;      // g/mol [origin=calculated method=formula-sum]
+Tc          908.39;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          50.086;      // bar [origin=predictive method=joback]
+omega       0.8724;      // -   [origin=derived method=lee-kesler]
+Tb          653.21;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      64058.6;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.209734  2253.7462  -117.115);
+    Trange        (440.0  673.2);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1569.0771 -1.3466561 0.00041549014);
+    Trange        (440.0  653.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.4324293  0.00124399  0);
+    Trange        (440.0  653.2);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -14.712095;
+        B     3497.2622;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  440.0;
+        Tmax  653.2;
+    }
+}
+surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
+{
+    A     0.059981322;
+    B     0;
+    Tc    1004.94;
+    n     1.22005;
+    Tmin  440.0;
+    Tmax  653.2;
+}

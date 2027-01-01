@@ -1,0 +1,76 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,3-dichloro-1,1,1,2,3-pentafluoropropane  (C3HCl2F5)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        23Dichloro11123Pentafluoropropane;
+formula     C3HCl2F5;
+reviewStatus interim;
+InChIKey    YGFIGGVCQHKDOL-UHFFFAOYSA-N;
+MW          202.931;      // g/mol [origin=calculated method=formula-sum]
+Tc          476.55;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          32.320;      // bar [origin=predictive method=joback]
+omega       0.3336;      // -   [origin=derived method=lee-kesler]
+Tb          321.80;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      29357.5;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.0830655  1122.7061  -46.4507);
+    Trange        (220.0  341.8);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (2754.0303 -4.8700656 0.0030806148);
+    Trange        (220.0  321.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.8402727  0.00168195  0);
+    Trange        (220.0  321.8);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.180496;
+        B     1154.8084;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  220.0;
+        Tmax  321.8;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.7557868;
+        D     -0.00296721;
+        E     0;
+        Tmin  220.0;
+        Tmax  321.8;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.17767077;
+    B     0;
+    Tc    495.08;
+    n     2.61535;
+    Tmin  220.0;
+    Tmax  321.8;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (18.42831 0.57598499 -0.00061971203 2.4446095e-07);
+    Trange        (298.15  1000);
+}

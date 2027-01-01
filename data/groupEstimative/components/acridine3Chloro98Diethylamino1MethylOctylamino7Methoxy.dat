@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: acridine, 3-chloro-9-(8-diethylamino-1-methyl)octylamino-7-methoxy-  (C27H38ClN3O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        acridine3Chloro98Diethylamino1MethylOctylamino7Methoxy;
+formula     C27H38ClN3O;
+reviewStatus interim;
+InChIKey    ZHVXSDRVLNSHEQ-UHFFFAOYSA-N;
+MW          456.071;      // g/mol [origin=calculated method=formula-sum]
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  6.6176678  0.00047452  0);
+    Trange        (200.0  550.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -19.656086;
+        B     5480.3262;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  550.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.850929;
+        D     -0.0001238;
+        E     0;
+        Tmin  200.0;
+        Tmax  550.0;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.090335801;
+    B     0;
+    Tc    1153.85;
+    n     3.19173;
+    Tmin  200.0;
+    Tmax  550.0;
+}

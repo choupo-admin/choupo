@@ -1,0 +1,51 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1-[(2,4-Dimethylphenyl) azo]-2-naphthol  (C18H16N2O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        124DimethylphenylAzo2Naphthol;
+formula     C18H16N2O;
+reviewStatus interim;
+InChIKey    JBTHDAVBDKKSRW-UHFFFAOYSA-N;
+MW          276.339;      // g/mol [origin=calculated method=formula-sum]
+Tc          965.86;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          20.718;      // bar [origin=predictive method=joback]
+omega       0.9829;      // -   [origin=derived method=lee-kesler]
+Tb          748.17;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      60722.1;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.5953033  2274.0206  -114.667);
+    Trange        (440.0  768.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.7657577  0.00106432  0);
+    Trange        (440.0  748.2);
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -2.059263;
+        D     0.00024605;
+        E     0;
+        Tmin  440.0;
+        Tmax  748.2;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.052677493;
+    B     0;
+    Tc    1151.03;
+    n     1.36818;
+    Tmin  440.0;
+    Tmax  748.2;
+}

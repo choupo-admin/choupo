@@ -1,40 +1,91 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 3-ethyl-3-hexanol  (C8H18O, CAS 597-76-2)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 3-ethyl-3-hexanol  (C8H18O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        3Ethyl3Hexanol;
 formula     C8H18O;
+reviewStatus interim;
 CAS         597-76-2;
 InChIKey    WNDLTOTUHMHNOC-UHFFFAOYSA-N;
 MW          130.231;      // g/mol [origin=calculated method=formula-sum]
-Tc          640.52;      // K   [origin=predictive method=joback]
+Tc          584.72;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          28.444;      // bar [origin=predictive method=joback]
-omega       0.7540;      // -   [origin=predictive method=lee-kesler]
-Tb          471.59;      // K   [origin=predictive method=joback]
-HvapTb      48785.0;      // J/mol [origin=predictive method=joback]
+omega       0.7540;      // -   [origin=derived method=lee-kesler]
+Tb          430.51;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      45051.2;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.2762645  1436.3989  -94.159);
+    Trange        (200.0  450.5);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1107.3797 -1.1329421 0.000451531);
+    Trange        (200.0  430.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.0514191  0.00248632  0);
+    Trange        (200.0  430.5);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -15.22059;
+        B     2920.0569;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  430.5;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.6157348;
+        D     -0.00136276;
+        E     0;
+        Tmin  200.0;
+        Tmax  430.5;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.051117504;
+    B     0;
+    Tc    662.32;
+    n     1.20329;
+    Tmin  200.0;
+    Tmax  430.5;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-23.566 0.92366 -0.0006136 1.657e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-24.934319 0.90014086 -0.00054090894 1.289852e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -394526.5;      // J/mol ideal gas [network, indicative only]
+    s_298     478.343;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 63099.0; }
 }
 groups
 {
     unifac ( { group CH3; count 3; } { group CH2; count 4; } { group C; count 1; } { group OH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 3; } { group CH2; count 4; } { group C; count 1; } { group OH_t; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 3; } { group CH2; count 4; } { group C; count 1; } { group OH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "3-ethylhexan-3-ol" "3-hexanol, 3-ethyl-" "1,1-diethyl-1-butanol" "diethyl n-propyl carbinol" );
-standardThermochemistry
-{
-    dHf_298   -369430.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     479.63;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-117500.0
-}

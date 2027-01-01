@@ -1,0 +1,70 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 5,7-Dichloroquinoline  (C9H5Cl2N)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        57Dichloroquinoline;
+formula     C9H5Cl2N;
+reviewStatus interim;
+InChIKey    SOYGNPWMLQHOGD-UHFFFAOYSA-N;
+MW          198.046;      // g/mol [origin=calculated method=formula-sum]
+Tc          835.04;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          38.627;      // bar [origin=predictive method=joback]
+omega       0.5110;      // -   [origin=derived method=lee-kesler]
+Tb          576.95;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      53453.0;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.2267193  2124.1449  -73.7169);
+    Trange        (400.0  596.9);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1733.6549 -1.297884 0.000369358);
+    Trange        (400.0  576.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.1047022  0.00115084  0);
+    Trange        (400.0  576.9);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.691588;
+        B     1917.7505;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  400.0;
+        Tmax  576.9;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.058556318;
+    B     0;
+    Tc    887.61;
+    n     1.03136;
+    Tmin  400.0;
+    Tmax  576.9;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, expected within the project tolerance at 298.15 K; group-contribution shape
+    coefficients  (-33.847436 0.85318762 -0.00072266271 2.4368447e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   151075.5;      // J/mol ideal gas [network, indicative only]
+    s_298     414.312;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 72893.0; }
+}

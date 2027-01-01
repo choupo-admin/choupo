@@ -1,0 +1,70 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: propane, 1-dimethylamino-3-(3-dimethylamino-1-phenyl)propylcarbonyl-  (C17H28N2O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        propane1Dimethylamino33Dimethylamino1PhenylPropylcarbonyl;
+formula     C17H28N2O;
+reviewStatus interim;
+InChIKey    AOKSNWCMVFPVSX-UHFFFAOYSA-N;
+MW          276.424;      // g/mol [origin=calculated method=formula-sum]
+Tc          812.28;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          16.633;      // bar [origin=predictive method=joback]
+omega       0.9131;      // -   [origin=derived method=lee-kesler]
+Tb          634.73;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      61556.0;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.2079678  2212.7228  -108.177);
+    Trange        (200.0  654.7);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1267.9465 -1.0775022 0.00034940896);
+    Trange        (200.0  634.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.8739456  0.001178  0);
+    Trange        (200.0  634.7);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -14.691593;
+        B     3149.1628;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  634.7;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.7615298;
+        D     -0.00062361;
+        E     0;
+        Tmin  200.0;
+        Tmax  634.7;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.058102945;
+    B     0;
+    Tc    976.51;
+    n     1.62381;
+    Tmin  200.0;
+    Tmax  634.7;
+}

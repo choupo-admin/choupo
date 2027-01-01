@@ -1,0 +1,42 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyrimidine, 5-carboxy-4-dimethylamino-2-methyl-  (C8H11N3O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        pyrimidine5Carboxy4Dimethylamino2Methyl;
+formula     C8H11N3O2;
+reviewStatus interim;
+InChIKey    OVXVCMVJJWYHMF-UHFFFAOYSA-N;
+MW          181.195;      // g/mol [origin=calculated method=formula-sum]
+Tc          903.67;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          39.259;      // bar [origin=predictive method=joback]
+omega       0.9746;      // -   [origin=derived method=lee-kesler]
+Tb          669.23;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      67337.2;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.2223108  2263.9882  -132.31);
+    Trange        (200.0  689.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.3575639  0.00148473  0);
+    Trange        (200.0  669.2);
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.4183686;
+        D     -0.00097082;
+        E     0;
+        Tmin  200.0;
+        Tmax  669.2;
+    }
+}

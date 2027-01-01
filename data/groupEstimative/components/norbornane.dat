@@ -1,40 +1,84 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: norbornane  (C7H12, CAS 279-23-2)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: bicyclo(2,2,1}heptane  (C7H12)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        norbornane;
 formula     C7H12;
+reviewStatus interim;
 CAS         279-23-2;
 InChIKey    UMRZSTCPUPJPOJ-UHFFFAOYSA-N;
 MW          96.173;      // g/mol [origin=calculated method=formula-sum]
-Tc          580.55;      // K   [origin=predictive method=joback]
+Tc          582.73;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          38.819;      // bar [origin=predictive method=joback]
-omega       0.2514;      // -   [origin=predictive method=lee-kesler]
-Tb          377.51;      // K   [origin=predictive method=joback]
-HvapTb      31174.0;      // J/mol [origin=predictive method=joback]
+omega       0.2514;      // -   [origin=derived method=lee-kesler]
+Tb          378.92;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      33864.0;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (3.8701618  1212.2514  -65.2314);
+    Trange        (230.0  398.9);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1234.1975 -1.513343 0.00070210642);
+    Trange        (230.0  378.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.4832296  0.00197814  0);
+    Trange        (230.0  378.9);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.099037;
+        B     1148.1128;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  230.0;
+        Tmax  378.9;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.4511954;
+        D     -0.00238343;
+        E     0;
+        Tmin  230.0;
+        Tmax  378.9;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.082021323;
+    B     0;
+    Tc    582.96;
+    n     1.55511;
+    Tmin  230.0;
+    Tmax  378.9;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-109.08 0.961 -0.000751 2.408e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-26.355441 0.52373372 -0.00036251174 1.0534961e-07);
+    Trange        (298.15  1000);
 }
 groups
 {
     unifac ( { group CH2; count 5; } { group CH; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group c-CH2; count 5; } { group c-CH; count 2; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2_ring; count 5; } { group CH_ring; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "bicyclo[2.2.1]heptane" "norbornylane" "norcamphane" "norfenchane" "norsantane" "1,4-endomethylenecyclohexane" "bicyclo(2.2.1)heptane" "cyclohexane, 1,4-endo-methylene-" "1,4-endo-methylenecyclohexane" "cyclohexane,4-endo-methylene-" "agn-pc-01m079" "bicyclo(2.2.1)heptane (9ci)" );
-standardThermochemistry
-{
-    dHf_298   -48370.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     268.06;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=117460.0
-}

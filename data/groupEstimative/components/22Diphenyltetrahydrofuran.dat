@@ -14,7 +14,7 @@ MW          224.303;      // g/mol [origin=calculated method=formula-sum]
 Tc          932.64;      // K   [origin=predictive method=joback]
 Pc          28.414;      // bar [origin=predictive method=joback]
 omega       0.5177;      // -   [origin=predictive method=lee-kesler]
-Tb          661.51;      // K   [origin=predictive method=joback]
+Tb          661.51;      // K   [origin=predictive method=joback]  indicative only: Joback runs 40-60 K high here
 HvapTb      59378.0;      // J/mol [origin=predictive method=joback]
 
 vaporPressure
@@ -35,6 +35,7 @@ groups
 aliases     ( "2,2-diphenyloxolane" "diphenyltetrahydrofuran" "2,2-di(phenyl)oxolane" "furan,tetrahydro-2,2-diphenyl-" "furan, tetrahydro-2,2-diphenyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   43210.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     534.2;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=253600.0
 }

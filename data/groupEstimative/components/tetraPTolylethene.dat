@@ -11,16 +11,8 @@ formula     C30H28;
 CAS         5831-43-6;
 InChIKey    KNBCWMJBIJTDTC-UHFFFAOYSA-N;
 MW          388.554;      // g/mol [origin=calculated method=formula-sum]
-Tc          1283.33;      // K   [origin=predictive method=joback]
-Pc          13.014;      // bar [origin=predictive method=joback]
-omega       0.8624;      // -   [origin=predictive method=lee-kesler]
-Tb          1016.56;      // K   [origin=predictive method=joback]
-HvapTb      94244.0;      // J/mol [origin=predictive method=joback]
+// Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
 
-vaporPressure
-{
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
-}
 idealGasHeatCapacity
 {
     model         polynomial;   // J/(mol K), T in K [est: joback_gc]
@@ -30,11 +22,13 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group ACH; count 16; } { group AC; count 4; } { group ACCH3; count 4; } { group C=C; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 16; } { group AC; count 4; } { group ACCH3; count 4; } { group C=C; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 4; } { group dC; count 2; } { group dCH_ring; count 16; } { group dC_ring; count 8; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1-methyl-4-[1,2,2-tris(4-methylphenyl)ethenyl]benzene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   335350.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     859.31;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=675960.0
 }

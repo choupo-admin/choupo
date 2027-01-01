@@ -1,40 +1,78 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: butylmalonic acid  (C7H12O4, CAS 534-59-8)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: butylmalonic acid  (C7H12O4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        butylmalonicAcid;
 formula     C7H12O4;
+reviewStatus interim;
 CAS         534-59-8;
 InChIKey    MCRZWYDXIGCFKO-UHFFFAOYSA-N;
 MW          160.169;      // g/mol [origin=calculated method=formula-sum]
-Tc          855.05;      // K   [origin=predictive method=joback]
+Tc          760.74;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          34.440;      // bar [origin=predictive method=joback]
-omega       1.1377;      // -   [origin=predictive method=lee-kesler]
-Tb          650.34;      // K   [origin=predictive method=joback]
-HvapTb      65116.0;      // J/mol [origin=predictive method=joback]
+omega       1.1377;      // -   [origin=derived method=lee-kesler]
+Tb          578.61;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      74145.0;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (5.178407  2312.9756  -131.458);
+    Trange        (380.0  598.6);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1494.792 -1.24818 0.00038854498);
+    Trange        (380.0  578.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.1255792  0.00176445  0);
+    Trange        (380.0  578.6);
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.3463152;
+        D     -0.00143949;
+        E     0;
+        Tmin  380.0;
+        Tmax  578.6;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.047817115;
+    B     0;
+    Tc    890.17;
+    n     0.83861;
+    Tmin  380.0;
+    Tmax  578.6;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (4.043 0.77632 -0.0005054 1.276e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (12.893627 0.70697438 -0.00039823845 7.7111862e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -870108.0;      // J/mol ideal gas [network, expected within the project tolerance]
+    s_298     555.013;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 99346.0; }
 }
 groups
 {
     unifac ( { group CH3; count 1; } { group CH2; count 3; } { group CH; count 1; } { group COOH; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 3; } { group CH; count 1; } { group COOH; count 2; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2; count 3; } { group CH; count 1; } { group COOH; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-butylpropanedioic acid" "2-butylmalonic acid" "butylmalonate" "2-butylmalonate" "propanedioic acid, butyl-" "n-butylmalonic acid" "2-n-butylmalonic acid" "1,1-pentanedicarboxylic acid" "butyl malonate" "n-butyl malonate" "2-n-butylmalonate" "malonic acid, butyl-" );
-standardThermochemistry
-{
-    dHf_298   -893630.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     525.4;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-682200.0
-}

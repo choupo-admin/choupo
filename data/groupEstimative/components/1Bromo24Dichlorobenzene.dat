@@ -30,11 +30,13 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group ACH; count 3; } { group AC; count 1; } { group ACCl; count 2; } { group Br; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 3; } { group AC; count 1; } { group ACCl; count 2; } { group Br; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group dCH_ring; count 3; } { group dC_ring; count 3; } { group Cl; count 2; } { group Br; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1-bromanyl-2,4-bis(chloranyl)benzene" "2,4-dichlorobromobenzene" "bromo(2-)-4-dichlorobenzene" "benzene, 1-bromo-2,4-dichloro-" "2,4-dichlorobromobenze" "2,4-dichlorobromobenzene," "ishyfwkkwkxxpl-uhfffaoysa-" "2-bromo-3,5-dichlorobenzene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   41270.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     388.84;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=83250.0
 }

@@ -14,7 +14,7 @@ MW          202.25;      // g/mol [origin=calculated method=formula-sum]
 Tc          817.59;      // K   [origin=predictive method=joback]
 Pc          23.025;      // bar [origin=predictive method=joback]
 omega       1.0365;      // -   [origin=predictive method=lee-kesler]
-Tb          632.13;      // K   [origin=predictive method=joback]
+Tb          632.13;      // K   [origin=predictive method=joback]  indicative only: Joback runs 40-60 K high here
 HvapTb      62425.0;      // J/mol [origin=predictive method=joback]
 
 vaporPressure
@@ -30,11 +30,13 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 1; } { group CH2; count 6; } { group CH2COO; count 1; } { group COOH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 6; } { group CH2COO; count 1; } { group COOH; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2; count 7; } { group COOH; count 1; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "9-methoxy-9-oxidanylidene-nonanoic acid" "monomethyl azelate" "azelaic acid monomethyl ester" "mono-methyl azelate" "nonanedioic acid, monomethyl ester" "9-methoxy-9-oxononanoic acid" "azelaic acid, monomethyl ester" "monomethyl nonanedioate" "mono-methyl nonanedioate" "8-carbomethoxyoctanoic acid" "monomethyl azelaate" "8-methoxycarbonyloctanoic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -917280.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     649.94;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-620960.0
 }

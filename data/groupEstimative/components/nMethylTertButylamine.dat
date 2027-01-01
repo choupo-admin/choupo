@@ -1,25 +1,80 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: n-methyl-tert-butylamine  (C5H13N, CAS 14610-37-8)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: tert-butylmethylamine  (C5H13N)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        nMethylTertButylamine;
 formula     C5H13N;
+reviewStatus interim;
 CAS         14610-37-8;
 InChIKey    ZQGJEUVBUVKZKS-UHFFFAOYSA-N;
 MW          87.166;      // g/mol [origin=calculated method=formula-sum]
-Tc          542.94;      // K   [origin=predictive method=joback]
+Tc          515.26;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          36.029;      // bar [origin=predictive method=joback]
-omega       0.3093;      // -   [origin=predictive method=lee-kesler]
-Tb          360.94;      // K   [origin=predictive method=joback]
-HvapTb      31864.0;      // J/mol [origin=predictive method=joback]
+omega       0.3093;      // -   [origin=derived method=lee-kesler]
+Tb          342.53;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      31993.9;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.0385408  1141.852  -59.395);
+    Trange        (200.0  362.5);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1105.088 -1.5214407 0.00079239891);
+    Trange        (200.0  342.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.7729619  0.00204911  0);
+    Trange        (200.0  342.5);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -11.279581;
+        B     1087.7266;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  342.5;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.5988288;
+        D     -0.00184121;
+        E     0;
+        Tmin  200.0;
+        Tmax  342.5;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.066850666;
+    B     0;
+    Tc    526.98;
+    n     1.43158;
+    Tmin  200.0;
+    Tmax  342.5;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -114653.0;      // J/mol ideal gas [network, indicative only]
+    s_298     373.214;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 34089.8; }
 }
 idealGasHeatCapacity
 {
@@ -30,11 +85,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 3; } { group C; count 1; } { group CH3NH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 3; } { group C; count 1; } { group CH3NH; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 4; } { group C; count 1; } { group NH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "n,2-dimethylpropan-2-amine" "n-tert-butylmethylamine" "2-propanamine, n,2-dimethyl-" "n-methyl-tert.-butylamine" "methyl-tert-butylamine" "tert-butyl(methyl)amine" "agn-pc-0d8inn" );
-standardThermochemistry
-{
-    dHf_298   -101810.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     352.55;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=83450.0
-}

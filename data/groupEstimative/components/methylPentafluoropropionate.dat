@@ -1,40 +1,91 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: methyl pentafluoropropionate  (C4H3F5O2, CAS 378-75-6)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: Methyl pentafluoropropanoate  (C4H3F5O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        methylPentafluoropropionate;
 formula     C4H3F5O2;
+reviewStatus interim;
 CAS         378-75-6;
 InChIKey    JMKJCPUVEMZGEC-UHFFFAOYSA-N;
 MW          178.056;      // g/mol [origin=calculated method=formula-sum]
-Tc          489.28;      // K   [origin=predictive method=joback]
+Tc          481.86;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          31.420;      // bar [origin=predictive method=joback]
-omega       0.4428;      // -   [origin=predictive method=lee-kesler]
-Tb          339.23;      // K   [origin=predictive method=joback]
-HvapTb      25228.0;      // J/mol [origin=predictive method=joback]
+omega       0.4428;      // -   [origin=derived method=lee-kesler]
+Tb          334.09;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      32675.9;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.2073602  1154.4726  -59.3213);
+    Trange        (200.0  354.1);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (2519.6821 -4.8711715 0.0033057982);
+    Trange        (200.0  334.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.9119684  0.00177127  0);
+    Trange        (200.0  334.1);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.260427;
+        B     1129.0898;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  334.1;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.6320994;
+        D     -0.00297748;
+        E     0;
+        Tmin  200.0;
+        Tmax  334.1;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.19381335;
+    B     0;
+    Tc    513.98;
+    n     2.92005;
+    Tmin  200.0;
+    Tmax  334.1;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (6.17 0.63962 -0.0005248 1.511e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (8.4706986 0.6297878 -0.00056179109 1.9214772e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -1454271.5;      // J/mol ideal gas [network, indicative only]
+    s_298     458.603;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 34191.0; }
 }
 groups
 {
     unifac ( { group CH3; count 1; } { group CF3; count 1; } { group CF2; count 1; } { group COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CF3; count 1; } { group CF2; count 1; } { group COO; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group C; count 2; } { group F; count 5; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "methyl 2,2,3,3,3-pentakis(fluoranyl)propanoate" "methyl perfluoropropionate" "methyl 2,2,3,3,3-pentafluoropropanoate" "pentafluoropropionic acid methyl ester" "methylpentafluoropropionate" "methyl pentafluoropropanoate" "2,2,3,3,3-pentafluoro-propionic acid methyl ester" "propanoic acid, pentafluoro-, methyl ester" "perfluoropropionic acid, methyl ester" "propionic acid, pentafluoro-, methyl ester" "propanoic acid, 2,2,3,3,3-pentafluoro-, methyl ester" "methyl perfluoropropanoate" );
-standardThermochemistry
-{
-    dHf_298   -1441220.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     443.85;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-1295940.0
-}

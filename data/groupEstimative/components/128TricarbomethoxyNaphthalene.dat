@@ -1,0 +1,57 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,2,8-tricarbomethoxy naphthalene  (C16H14O6)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        128TricarbomethoxyNaphthalene;
+formula     C16H14O6;
+reviewStatus interim;
+InChIKey    HHCFLFJUAVVDBM-UHFFFAOYSA-N;
+MW          302.282;      // g/mol [origin=calculated method=formula-sum]
+Tc          879.40;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          20.512;      // bar [origin=predictive method=joback]
+omega       1.0858;      // -   [origin=derived method=lee-kesler]
+Tb          688.72;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      72683.9;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.3990204  2411.4689  -139.825);
+    Trange        (370.0  708.7);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1646.4541 -1.4642358 0.00046732054);
+    Trange        (370.0  688.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.8714239  0.00117971  0);
+    Trange        (370.0  688.7);
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.840834;
+        D     -0.0001108;
+        E     0;
+        Tmin  370.0;
+        Tmax  688.7;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.065347645;
+    B     0;
+    Tc    1059.57;
+    n     1.62392;
+    Tmin  370.0;
+    Tmax  688.7;
+}

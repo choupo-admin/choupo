@@ -1,0 +1,24 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: cis-1,6-dimethyltetrahydroimidazo[4,5-d]imidazole-2,5(1H,3H)-dione  (C6H10N4O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        cis16Dimethyltetrahydroimidazo45DImidazole251H3HDione;
+formula     C6H10N4O2;
+reviewStatus interim;
+InChIKey    HLUPMHLFSSGNIU-ZXZARUISSA-N;
+MW          170.172;      // g/mol [origin=calculated method=formula-sum]
+Tc          702.09;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          49.733;      // bar [origin=predictive method=joback]
+omega       0.8645;      // -   [origin=derived method=lee-kesler]
+Tb          504.56;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      24228.3;      // J/mol [origin=derived method=Clapeyron]
+Tm          576.00;      // K   [origin=measured doi=10.1016/j.tca.2016.01.003]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (2.225297  991.03424  -58.0607);
+    Trange        (354.6  524.6);
+}

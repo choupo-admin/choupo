@@ -14,7 +14,7 @@ MW          147.13;      // g/mol [origin=calculated method=formula-sum]
 Tc          878.33;      // K   [origin=predictive method=joback]
 Pc          51.832;      // bar [origin=predictive method=joback]
 omega       1.5586;      // -   [origin=predictive method=lee-kesler]
-Tb          677.65;      // K   [origin=predictive method=joback]
+Tb          677.65;      // K   [origin=predictive method=joback]  indicative only: Joback runs 40-60 K high here
 HvapTb      77566.0;      // J/mol [origin=predictive method=joback]
 
 vaporPressure
@@ -30,11 +30,13 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH2; count 1; } { group OH; count 1; } { group CH2CO; count 1; } { group CHNH2; count 1; } { group COOH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 1; } { group OH_p; count 1; } { group CH2CO; count 1; } { group CHNH2; count 1; } { group COOH; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2; count 2; } { group CH; count 1; } { group OH; count 1; } { group CdO; count 1; } { group COOH; count 1; } { group NH2; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "(2s)-2-azanyl-5-oxidanyl-4-oxidanylidene-pentanoic acid" "5-hydroxy-4-oxo-norvaline" "norvaline, 5-hydroxy-4-oxo-" "2-amino-5-hydroxylevulinic acid" "l-norvaline, 5-hydroxy-4-oxo-" "delta-hydroxy-gamma-oxo-l-norvaline" "levulinic acid, 2-amino-5-hydroxy-" "2-amino-5-hydroxy-4-oxopentanoic acid" "pentanoic acid, 2-amino-5-hydroxy-4-oxo-" "(s)-2-amino-5-hydroxy-4-oxopentanoic acid" "hon" "5-hydroxy-4-oxonorvaline" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -733100.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     523.54;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-554420.0
 }

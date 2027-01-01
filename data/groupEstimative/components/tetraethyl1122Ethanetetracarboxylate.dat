@@ -11,16 +11,8 @@ formula     C14H22O8;
 CAS         632-56-4;
 InChIKey    UQSBVZIXVVORQC-UHFFFAOYSA-N;
 MW          318.322;      // g/mol [origin=calculated method=formula-sum]
-Tc          938.60;      // K   [origin=predictive method=joback]
-Pc          15.672;      // bar [origin=predictive method=joback]
-omega       1.1292;      // -   [origin=predictive method=lee-kesler]
-Tb          751.92;      // K   [origin=predictive method=joback]
-HvapTb      75610.0;      // J/mol [origin=predictive method=joback]
+// Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
 
-vaporPressure
-{
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
-}
 idealGasHeatCapacity
 {
     model         polynomial;   // J/(mol K), T in K [est: joback_gc]
@@ -30,11 +22,13 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 4; } { group CH2; count 4; } { group CH; count 2; } { group COO; count 4; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 4; } { group CH2; count 4; } { group CH; count 2; } { group COO; count 4; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 4; } { group CH2; count 4; } { group CH; count 2; } { group COO; count 4; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "tetraethyl ethane-1,1,2,2-tetracarboxylate" "1,1,2,2-tetracarbethoxyethane" "1,1,2,2-ethanetetracarboxylic acid, tetraethyl ester" "1,2,2-tetracarbethoxyethane" "tetrakis(ethoxycarbonyl)ethane" "tetraethyl 1,2,2-ethanetetracarboxylate" "tetraethyl-1,1,2,2-ethanetetracarboxylate" "diethyl 2,3-bis(ethoxycarbonyl)butane-1,4-dioate" "1,2,2-ethanetetracarboxylic acid, tetraethyl ester" "1,1,2,2-ethanetetracarboxylicacid, 1,1,2,2-tetraethyl ester" "1,1,2,2-ethanetetracarboxylic acid, tetraethyl ester; tetraethyl 1,1,2,2-ethanetetracarboxylate; tetrakis(ethoxycarbonyl)ethane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1611970.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     887.42;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-1179360.0
 }

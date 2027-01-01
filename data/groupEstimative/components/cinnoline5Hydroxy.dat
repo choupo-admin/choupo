@@ -1,0 +1,38 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: cinnoline, 5-hydroxy-  (C8H6N2O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        cinnoline5Hydroxy;
+formula     C8H6N2O;
+reviewStatus interim;
+InChIKey    ZZVUPNFZGYTAAN-UHFFFAOYSA-N;
+MW          146.149;      // g/mol [origin=calculated method=formula-sum]
+Tc          933.37;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          63.088;      // bar [origin=predictive method=joback]
+omega       0.6962;      // -   [origin=derived method=lee-kesler]
+Tb          643.03;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      63852.1;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.2552155  2238.7533  -116.198);
+    Trange        (200.0  663.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.122088  0.00146702  0);
+    Trange        (200.0  643.0);
+}
+surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
+{
+    A     0.075669826;
+    B     0;
+    Tc    989.27;
+    n     1.29009;
+    Tmin  200.0;
+    Tmax  643.0;
+}

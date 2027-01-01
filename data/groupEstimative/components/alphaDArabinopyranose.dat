@@ -1,25 +1,29 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: alpha-d-arabinopyranose  (C5H10O5, CAS 608-45-7)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: α-D-Arabinopyranose  (C5H10O5)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        alphaDArabinopyranose;
 formula     C5H10O5;
+reviewStatus interim;
 CAS         608-45-7;
 InChIKey    SRBFZHDQGSBBOR-MBMOQRBOSA-N;
-MW          150.13;      // g/mol [origin=calculated method=formula-sum]
-Tc          890.67;      // K   [origin=predictive method=joback]
-Pc          65.777;      // bar [origin=predictive method=joback]
-omega       2.3407;      // -   [origin=predictive method=lee-kesler]
-Tb          715.21;      // K   [origin=predictive method=joback]
-HvapTb      97452.0;      // J/mol [origin=predictive method=joback]
-
-vaporPressure
+MW          150.130;      // g/mol [origin=calculated method=formula-sum]
+liquidDensity
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         polynomial;   // network, screening only
+    coefficients  (2005.2745 -2.1651641 0.0008164294);
+    Trange        (430.0  550.0);
+}
+surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
+{
+    A     0.10609927;
+    B     0;
+    Tc    1153.85;
+    n     1.89135;
+    Tmin  430.0;
+    Tmax  550.0;
 }
 idealGasHeatCapacity
 {
@@ -27,14 +31,15 @@ idealGasHeatCapacity
     coefficients  (-10.96 0.6544 -0.0002707 3.8e-09);
     Trange        (200 1000);
 }
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -894150.0;      // J/mol ideal-gas [origin=predictive method=joback]
+    s_298     345.41;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-640860.0
+}
 groups
 {
     unifac ( { group CH; count 4; } { group OH; count 4; } { group FCH2O; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
     joback ( { group CH2_ring; count 1; } { group CH_ring; count 4; } { group OH; count 4; } { group O_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "(2s,3s,4r,5r)-oxane-2,3,4,5-tetrol" "a-d-arabinopyranose" "arabinopyranose,a-d- (8ci); a-d-arabinose" "a03e59e2-0e3d-45ea-9eec-35666f4ae7ce" );
-standardThermochemistry
-{
-    dHf_298   -894150.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     345.41;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-640860.0
-}

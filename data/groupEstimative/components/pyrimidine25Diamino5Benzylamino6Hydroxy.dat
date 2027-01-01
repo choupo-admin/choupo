@@ -1,0 +1,17 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyrimidine, 2,5-diamino-5-benzylamino-6-hydroxy-  (C11H15N5O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        pyrimidine25Diamino5Benzylamino6Hydroxy;
+formula     C11H15N5O;
+reviewStatus interim;
+InChIKey    HCFPRBRGCBIGRN-UHFFFAOYSA-N;
+MW          233.275;      // g/mol [origin=calculated method=formula-sum]
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.9121813  0.00083692  0);
+    Trange        (200.0  550.0);
+}

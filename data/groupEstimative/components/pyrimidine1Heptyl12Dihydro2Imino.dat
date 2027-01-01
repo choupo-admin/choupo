@@ -1,0 +1,58 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyrimidine, 1-heptyl-1,2-dihydro-2-imino-  (C11H19N3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        pyrimidine1Heptyl12Dihydro2Imino;
+formula     C11H19N3;
+reviewStatus interim;
+InChIKey    MJAMVEJILQIVJT-UHFFFAOYSA-N;
+MW          193.294;      // g/mol [origin=calculated method=formula-sum]
+Tb          672.38;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      64491.7;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.1098724  2260.5723  -121.575);
+    Trange        (200.0  692.4);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1381.2665 -1.3608656 0.00049013702);
+    Trange        (200.0  672.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.5305079  0.00140326  0);
+    Trange        (200.0  672.4);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -15.818929;
+        B     3779.3774;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  672.4;
+    }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-39.69839 1.1226283 -0.00070537289 1.6913882e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   61756.5;      // J/mol ideal gas [network, indicative only]
+    s_298     594.645;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 38227.0; }
+}

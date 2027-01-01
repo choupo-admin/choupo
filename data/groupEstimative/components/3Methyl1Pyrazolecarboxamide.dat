@@ -1,0 +1,77 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3-methyl-1-pyrazolecarboxamide  (C5H7N3O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        3Methyl1Pyrazolecarboxamide;
+formula     C5H7N3O;
+reviewStatus interim;
+InChIKey    PNZZQMXKKNDHNS-UHFFFAOYSA-N;
+MW          125.131;      // g/mol [origin=calculated method=formula-sum]
+Tc          796.02;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          56.194;      // bar [origin=predictive method=joback]
+omega       0.6942;      // -   [origin=derived method=lee-kesler]
+Tb          552.68;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      60135.8;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.7850986  2221.3295  -87.9101);
+    Trange        (430.0  572.7);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1647.2006 -1.6529989 0.00058946511);
+    Trange        (430.0  552.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.8929317  0.00181896  0);
+    Trange        (430.0  552.7);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.1721;
+        B     2694.3604;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  430.0;
+        Tmax  552.7;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.4189948;
+        D     -0.00069776;
+        E     0;
+        Tmin  430.0;
+        Tmax  552.7;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.067586411;
+    B     0;
+    Tc    850.28;
+    n     0.950038;
+    Tmin  430.0;
+    Tmax  552.7;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   57408.0;      // J/mol ideal gas [network, indicative only]
+    s_298     423.069;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 77029.0; }
+}

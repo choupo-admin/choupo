@@ -1,25 +1,80 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: n-butylpentanamide  (C9H19NO, CAS 2763-67-9)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: N-Butylpentanamide  (C9H19NO)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        nButylpentanamide;
 formula     C9H19NO;
+reviewStatus interim;
 CAS         2763-67-9;
 InChIKey    PKOPLDUHARSIKV-UHFFFAOYSA-N;
 MW          157.257;      // g/mol [origin=calculated method=formula-sum]
-Tc          686.68;      // K   [origin=predictive method=joback]
+Tc          729.96;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          24.851;      // bar [origin=predictive method=joback]
-omega       0.7368;      // -   [origin=predictive method=lee-kesler]
-Tb          509.56;      // K   [origin=predictive method=joback]
-HvapTb      48810.0;      // J/mol [origin=predictive method=joback]
+omega       0.7368;      // -   [origin=derived method=lee-kesler]
+Tb          541.67;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      58911.8;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.5893982  2003.33  -104.617);
+    Trange        (270.0  561.7);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1190.7969 -1.0914706 0.00037859058);
+    Trange        (270.0  541.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.2601967  0.00185972  0);
+    Trange        (270.0  541.7);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -13.581917;
+        B     2662.6211;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  270.0;
+        Tmax  541.7;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.413803;
+        D     -0.0014109;
+        E     0;
+        Tmin  270.0;
+        Tmax  541.7;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.05159637;
+    B     0;
+    Tc    833.34;
+    n     1.28984;
+    Tmin  270.0;
+    Tmax  541.7;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -370233.0;      // J/mol ideal gas [network, indicative only]
+    s_298     540.086;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 81866.0; }
 }
 idealGasHeatCapacity
 {
@@ -30,11 +85,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 2; } { group CH2; count 5; } { group CONHCH2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 5; } { group CONHCH2; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group CH2; count 6; } { group CdO; count 1; } { group NH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "pentanamide, n-butyl" "pentanamide, n-butyl-" "valeramide,n-butyl- (6ci,7ci,8ci)" );
-standardThermochemistry
-{
-    dHf_298   -288200.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     573.93;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-14630.0
-}

@@ -30,11 +30,13 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 1; } { group CH; count 1; } { group OH; count 1; } { group CF3; count 1; } { group CF2; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH; count 1; } { group CF3; count 1; } { group CF2; count 2; } { group OH_s; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH; count 1; } { group C; count 3; } { group F; count 7; } { group OH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "3,3,4,4,5,5,5-heptakis(fluoranyl)pentan-2-ol" "3,3,4,4,5,5,5-heptafluoro-2-pentanol" "2-pentanol,3,3,4,4,5,5,5-heptafluoro-" "2-pentanol, 3,3,4,4,5,5,5-heptafluoro-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1703060.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     497.4;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-1503190.0
 }

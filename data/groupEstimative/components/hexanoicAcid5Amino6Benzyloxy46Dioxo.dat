@@ -1,0 +1,61 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: hexanoic acid, 5-amino-6-benzyloxy-4,6-dioxo-  (C13H15NO5)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        hexanoicAcid5Amino6Benzyloxy46Dioxo;
+formula     C13H15NO5;
+reviewStatus interim;
+InChIKey    ZSZCQLBYEJFFLW-UHFFFAOYSA-N;
+MW          265.265;      // g/mol [origin=calculated method=formula-sum]
+Tc          884.67;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          27.326;      // bar [origin=predictive method=joback]
+omega       1.3923;      // -   [origin=derived method=lee-kesler]
+Tb          698.63;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      77762.1;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.482748  2408.5751  -160.648);
+    Trange        (200.0  718.6);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1789.5057 -1.905394 0.00072255994);
+    Trange        (200.0  698.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.8110816  0.00122202  0);
+    Trange        (200.0  698.6);
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.508003;
+        D     -0.0006484;
+        E     0;
+        Tmin  200.0;
+        Tmax  698.6;
+    }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-5.6242453 1.1983907 -0.00076791022 1.8285166e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -801838.0;      // J/mol ideal gas [network, indicative only]
+    s_298     713.589;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 128716.0; }
+}

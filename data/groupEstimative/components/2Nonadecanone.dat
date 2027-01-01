@@ -1,40 +1,91 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 2-nonadecanone  (C19H38O, CAS 629-66-3)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 2-nonadecanone  (C19H38O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        2Nonadecanone;
 formula     C19H38O;
+reviewStatus interim;
 CAS         629-66-3;
 InChIKey    IEDKVDCIEARIIU-UHFFFAOYSA-N;
 MW          282.512;      // g/mol [origin=calculated method=formula-sum]
-Tc          856.14;      // K   [origin=predictive method=joback]
+Tc          786.51;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          11.268;      // bar [origin=predictive method=joback]
-omega       0.8955;      // -   [origin=predictive method=lee-kesler]
-Tb          688.19;      // K   [origin=predictive method=joback]
-HvapTb      64634.0;      // J/mol [origin=predictive method=joback]
+omega       0.8955;      // -   [origin=derived method=lee-kesler]
+Tb          632.22;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      64951.5;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.2426379  2114.9615  -133.049);
+    Trange        (330.0  652.2);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1091.9027 -0.94303255 0.00030087427);
+    Trange        (330.0  632.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  6.0137269  0.00128734  0);
+    Trange        (330.0  632.2);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -12.401865;
+        B     2251.2056;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  330.0;
+        Tmax  632.2;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.483456;
+        D     -0.0012724;
+        E     0;
+        Tmin  330.0;
+        Tmax  632.2;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.049791585;
+    B     0;
+    Tc    972.65;
+    n     1.60278;
+    Tmin  330.0;
+    Tmax  632.2;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-7.024 1.78084 -0.0009911 2.0586e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, expected within the project tolerance at 298.15 K; group-contribution shape
+    coefficients  (-74.206883 2.095909 -0.0012893452 3.1648327e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -548578.0;      // J/mol ideal gas [network, expected within the project tolerance]
+    s_298     920.300;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 106687.0; }
 }
 groups
 {
     unifac ( { group CH3; count 1; } { group CH2; count 16; } { group CH3CO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 16; } { group CH3CO; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group CH2; count 16; } { group CdO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "nonadecan-2-one" "methyl heptadecyl ketone" "heptadecyl methyl ketone" "nonadeca-2-one" );
-standardThermochemistry
-{
-    dHf_298   -548070.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     922.79;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-19820.0
-}

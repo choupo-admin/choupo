@@ -1,0 +1,64 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-Ethylhexyl 2-cyano-3,3-diphenylacrylate  (C24H27NO2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        2Ethylhexyl2Cyano33Diphenylacrylate;
+formula     C24H27NO2;
+reviewStatus interim;
+InChIKey    FMJSMJQBSVNSBF-UHFFFAOYSA-N;
+MW          361.485;      // g/mol [origin=calculated method=formula-sum]
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1331.361 -1.0414081 0.0003177346);
+    Trange        (270.0  550.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  6.1713195  0.00093904  0);
+    Trange        (270.0  550.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -16.170156;
+        B     4038.3247;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  270.0;
+        Tmax  550.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.9407886;
+        D     -4.77e-06;
+        E     0;
+        Tmin  270.0;
+        Tmax  550.0;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.066924393;
+    B     0;
+    Tc    1153.85;
+    n     2.18304;
+    Tmin  270.0;
+    Tmax  550.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-105.03139 2.2666177 -0.0016132451 4.6413377e-07);
+    Trange        (298.15  1000);
+}

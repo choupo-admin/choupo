@@ -1,40 +1,72 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 2-anthracenecarboxylic acid  (C15H10O2, CAS 613-08-1)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 2-anthracenecarboxylic acid  (C15H10O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        2AnthracenecarboxylicAcid;
 formula     C15H10O2;
+reviewStatus interim;
 CAS         613-08-1;
 InChIKey    RZRJYURCNBXIST-UHFFFAOYSA-N;
 MW          222.243;      // g/mol [origin=calculated method=formula-sum]
-Tc          1016.95;      // K   [origin=predictive method=joback]
+Tc          967.97;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          31.633;      // bar [origin=predictive method=joback]
-omega       0.9605;      // -   [origin=predictive method=lee-kesler]
-Tb          762.91;      // K   [origin=predictive method=joback]
-HvapTb      73028.0;      // J/mol [origin=predictive method=joback]
+omega       0.9605;      // -   [origin=derived method=lee-kesler]
+Tb          726.16;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      69732.9;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.0273838  2341.4805  -143.945);
+    Trange        (560.0  746.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.4450235  0.00130753  0);
+    Trange        (560.0  726.2);
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.9394868;
+        D     0.00013644;
+        E     0;
+        Tmin  560.0;
+        Tmax  726.2;
+    }
+}
+surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
+{
+    A     0.054527093;
+    B     0;
+    Tc    1117.17;
+    n     1.17499;
+    Tmin  560.0;
+    Tmax  726.2;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-74.34 1.2743 -0.00103536 3.332e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-74.099275 1.3339847 -0.0010727402 3.4796334e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -157533.5;      // J/mol ideal gas [network, indicative only]
+    s_298     468.752;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 127025.0; }
 }
 groups
 {
     unifac ( { group ACH; count 9; } { group AC; count 5; } { group COOH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 9; } { group AC; count 5; } { group COOH; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group dCH_ring; count 9; } { group dC_ring; count 5; } { group COOH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "anthracene-2-carboxylic acid" "2-anthroic acid" "2-anthracenecarboxylicacid" "2-anthracene carboxylic acid" );
-standardThermochemistry
-{
-    dHf_298   -107470.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     456.87;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=37960.0
-}

@@ -1,0 +1,64 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: bicyclo[2.2.1]heptane-1-carboxylic acid, 4-cyano-  (C9H11NO2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        bicyclo221Heptane1CarboxylicAcid4Cyano;
+formula     C9H11NO2;
+reviewStatus interim;
+InChIKey    QQKHEPKDPRLHBW-UHFFFAOYSA-N;
+MW          165.192;      // g/mol [origin=calculated method=formula-sum]
+Tc          879.83;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          37.045;      // bar [origin=predictive method=joback]
+omega       0.8266;      // -   [origin=derived method=lee-kesler]
+Tb          641.88;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      61973.2;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.143931  2179.5955  -115.178);
+    Trange        (200.0  661.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.1267316  0.00167873  0);
+    Trange        (200.0  641.9);
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.6310204;
+        D     -0.00072168;
+        E     0;
+        Tmin  200.0;
+        Tmax  641.9;
+    }
+}
+surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
+{
+    A     0.065090905;
+    B     0;
+    Tc    987.50;
+    n     1.1286;
+    Tmin  200.0;
+    Tmax  641.9;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-20.443136 0.76149225 -0.00051795706 1.3836618e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -293431.0;      // J/mol ideal gas [network, indicative only]
+    s_298     454.093;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 94448.0; }
+}

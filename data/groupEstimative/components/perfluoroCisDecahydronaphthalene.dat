@@ -1,0 +1,60 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: perfluoro(cis-decahydronaphthalene)  (C10F18)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        perfluoroCisDecahydronaphthalene;
+formula     C10F18;
+reviewStatus interim;
+InChIKey    UWEYRJFJVCLAGH-XIXRPRMCSA-N;
+MW          462.074;      // g/mol [origin=calculated method=formula-sum]
+Tc          545.98;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          16.769;      // bar [origin=predictive method=joback]
+omega       0.6715;      // -   [origin=derived method=lee-kesler]
+Tb          414.33;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      38314.1;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network anchored to measurements
+    // sources: doi:10.1021/je050056e
+    coefficients  (3.8541163  1270.3982  -84.217);
+    Trange        (290.0  434.3);
+}
+liquidDensity
+{
+    model         polynomial;   // measured-fit
+    // sources: doi:10.1021/je050056e
+    coefficients  (2712.3475 -2.9923448 0.0012388686);
+    Trange        (290.0  414.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.7049122  0.00136903  0);
+    Trange        (290.0  414.3);
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -2.1839144;
+        D     -0.00163993;
+        E     0;
+        Tmin  290.0;
+        Tmax  414.3;
+    }
+}
+surfaceTension   // measured-fit
+{
+    // sources: doi:10.1021/je060199g
+    A     0.045499439;
+    B     0;
+    Tc    637.43;
+    n     1.37282;
+    Tmin  290.0;
+    Tmax  414.3;
+}

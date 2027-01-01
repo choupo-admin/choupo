@@ -1,0 +1,11 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: benzimidazole, 1-β-D-glucopyranosyl-  (C13H16N2O5)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        benzimidazole1DGlucopyranosyl;
+formula     C13H16N2O5;
+reviewStatus interim;
+InChIKey    NHKVPYHQEIYTJO-UJPOAAIJSA-N;
+MW          280.280;      // g/mol [origin=calculated method=formula-sum]

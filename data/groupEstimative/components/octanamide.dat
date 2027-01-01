@@ -1,40 +1,90 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: octanamide  (C8H17NO, CAS 629-01-6)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: octanamide  (C8H17NO)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        octanamide;
 formula     C8H17NO;
+reviewStatus interim;
 CAS         629-01-6;
 InChIKey    LTHCSWBWNVGEFE-UHFFFAOYSA-N;
-MW          143.23;      // g/mol [origin=calculated method=formula-sum]
-Tc          696.23;      // K   [origin=predictive method=joback]
+MW          143.230;      // g/mol [origin=calculated method=formula-sum]
+Tc          744.54;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          28.719;      // bar [origin=predictive method=joback]
-omega       0.7100;      // -   [origin=predictive method=lee-kesler]
-Tb          509.04;      // K   [origin=predictive method=joback]
-HvapTb      50789.0;      // J/mol [origin=predictive method=joback]
+omega       0.7100;      // -   [origin=derived method=lee-kesler]
+Tb          544.36;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      61703.7;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.9212152  2221.5113  -92.4211);
+    Trange        (380.0  564.4);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1236.6115 -1.1211271 0.00037512347);
+    Trange        (380.0  544.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.1393279  0.00197053  0);
+    Trange        (380.0  544.4);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -13.187658;
+        B     2649.6018;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  380.0;
+        Tmax  544.4;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.3850106;
+        D     -0.00130027;
+        E     0;
+        Tmin  380.0;
+        Tmax  544.4;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.049297358;
+    B     0;
+    Tc    837.48;
+    n     1.01346;
+    Tmin  380.0;
+    Tmax  544.4;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (9.466 0.79772 -0.0004361 8.596e-08);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-21.646171 0.8909647 -0.00053034434 1.2051839e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -287240.0;      // J/mol ideal-gas [origin=predictive method=joback]
+    s_298     545.91;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-45990.0
 }
 groups
 {
     unifac ( { group CH3; count 1; } { group CH2; count 6; } { group CONH2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 6; } { group CONH2; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2; count 6; } { group CdO; count 1; } { group NH2; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "caprylamide" "n-octanamide" "octanamid" "octanoic acid amide" "mega 8, n-(d-glucityl)-n-methyloctanamide" );
-standardThermochemistry
-{
-    dHf_298   -287240.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     545.91;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-45990.0
-}

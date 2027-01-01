@@ -1,0 +1,65 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: diundecyl 2,2'-oxydiacetate  (C26H50O5)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        diundecyl22Oxydiacetate;
+formula     C26H50O5;
+reviewStatus interim;
+InChIKey    VWZAKKVCMZCXDV-UHFFFAOYSA-N;
+MW          442.681;      // g/mol [origin=calculated method=formula-sum]
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1204.1489 -0.95652609 0.00029411959);
+    Trange        (290.0  550.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  6.4301083  0.00116689  0);
+    Trange        (290.0  550.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.713083;
+        B     2609.4624;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  290.0;
+        Tmax  550.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.6786144;
+        D     -0.00066503;
+        E     0;
+        Tmin  290.0;
+        Tmax  550.0;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.067590178;
+    B     0;
+    Tc    1153.85;
+    n     2.44207;
+    Tmin  290.0;
+    Tmax  550.0;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -1320638.0;      // J/mol ideal gas [network, indicative only]
+    s_298     1304.246;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 127429.0; }
+}

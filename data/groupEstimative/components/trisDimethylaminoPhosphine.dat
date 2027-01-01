@@ -1,0 +1,67 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: tris(dimethylamino)phosphine  (C6H18N3P)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        trisDimethylaminoPhosphine;
+formula     C6H18N3P;
+reviewStatus interim;
+InChIKey    XVDBWWRIXBMVJV-UHFFFAOYSA-N;
+MW          163.205;      // g/mol [origin=calculated method=formula-sum]
+Tb          515.70;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      50195.3;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.4701952  2021.7138  -62.8538);
+    Trange        (200.0  535.7);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1270.9308 -1.2302208 0.00045700923);
+    Trange        (200.0  515.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.2987732  0.00135078  0);
+    Trange        (200.0  515.7);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -12.400373;
+        B     1860.5331;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  515.7;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.5930018;
+        D     -0.00133876;
+        E     0;
+        Tmin  200.0;
+        Tmax  515.7;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.063757512;
+    B     0;
+    Tc    793.38;
+    n     1.60089;
+    Tmin  200.0;
+    Tmax  515.7;
+}

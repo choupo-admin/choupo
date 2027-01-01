@@ -1,0 +1,58 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,3-diazabicyclo[2.2.1]hept-2-ene  (C5H8N2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        23Diazabicyclo221Hept2Ene;
+formula     C5H8N2;
+reviewStatus interim;
+InChIKey    IJDUBDHNOXAHCQ-UHFFFAOYSA-N;
+MW          96.133;      // g/mol [origin=calculated method=formula-sum]
+Tc          778.03;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          52.893;      // bar [origin=predictive method=joback]
+omega       0.3383;      // -   [origin=derived method=lee-kesler]
+Tb          504.01;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      50076.5;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.5910672  2041.9203  -58.696);
+    Trange        (200.0  524.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.873185;
+        B     1763.2163;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  504.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.4650042;
+        D     -0.00116764;
+        E     0;
+        Tmin  200.0;
+        Tmax  504.0;
+    }
+}
+surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
+{
+    A     0.072629908;
+    B     0;
+    Tc    778.03;
+    n     1.1315;
+    Tmin  200.0;
+    Tmax  504.0;
+}

@@ -1,45 +1,85 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 2-ethoxybenzaldehyde  (C9H10O2, CAS 613-69-4)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
-  WARNING: Joback fragmentation INCOMPLETE -- group atoms do not close the
-  formula C9H10O2 (delta C+1H+1O+1; Joback lacks these groups).  The `joback`
-  block AND every property estimate below are therefore UNRELIABLE for this
-  compound.  Identity and UNIFAC groups are still valid.
+  Component: 2-Ethoxybenzaldehyde  (C9H10O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        2Ethoxybenzaldehyde;
 formula     C9H10O2;
+reviewStatus interim;
 CAS         613-69-4;
 InChIKey    DUVJMSPTZMCSTQ-UHFFFAOYSA-N;
-jobackIncomplete   true;   // group atoms do not close the formula
 MW          150.177;      // g/mol [origin=calculated method=formula-sum]
-Tc          642.20;      // K   [origin=predictive method=joback]
-Pc          33.067;      // bar [origin=predictive method=joback]
-omega       0.3656;      // -   [origin=predictive method=lee-kesler]
-Tb          436.02;      // K   [origin=predictive method=joback]
-HvapTb      38603.0;      // J/mol [origin=predictive method=joback]
+// no Joback value: the groups below do not cover the whole molecule
+Tc          724.95;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          34.239;      // bar [origin=predictive method=joback]
+omega       0.5734;      // -   [origin=derived method=lee-kesler]
+Tb          511.56;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      52002.0;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.5346319  1976.1319  -75.2262);
+    Trange        (300.0  531.6);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1364.2545 -1.0337068 0.00030812803);
+    Trange        (300.0  511.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.1322975  0.00141959  0);
+    Trange        (300.0  511.6);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -12.000699;
+        B     1884.9187;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  300.0;
+        Tmax  511.6;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.7184162;
+        D     -0.00058829;
+        E     0;
+        Tmin  300.0;
+        Tmax  511.6;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.055626189;
+    B     0;
+    Tc    787.02;
+    n     0.853189;
+    Tmin  300.0;
+    Tmax  511.6;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-18.899 0.66532 -0.00047196 1.384e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-30.301055 0.86653255 -0.00062352487 1.8215033e-07);
+    Trange        (298.15  1000);
 }
 groups
 {
     unifac ( { group CH3; count 1; } { group ACH; count 4; } { group AC; count 2; } { group CHO; count 1; } { group CH2O; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group ACH; count 4; } { group AC; count 2; } { group CHO; count 1; } { group CH2O; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2; count 1; } { group dCH_ring; count 4; } { group dC_ring; count 2; } { group O; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "benzaldehyde, 2-ethoxy-" "o-ethoxybenzaldehyde" "2-ethoxy benzaldehyde" "benzaldehyde, o-ethoxy-" "2-ethoxy-benzaldehyde" "salicylaldehyde ethyl ether" "integrase inhibitor, r2{2}" "benzaldehyde, o-ethoxy- (8ci)" "p976" );
-standardThermochemistry
-{
-    dHf_298   -59800.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     486.12;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=66640.0
-}

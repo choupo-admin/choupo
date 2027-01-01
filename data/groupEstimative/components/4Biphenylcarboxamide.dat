@@ -14,7 +14,7 @@ MW          197.237;      // g/mol [origin=calculated method=formula-sum]
 Tc          940.78;      // K   [origin=predictive method=joback]
 Pc          34.643;      // bar [origin=predictive method=joback]
 omega       0.7452;      // -   [origin=predictive method=lee-kesler]
-Tb          681.78;      // K   [origin=predictive method=joback]
+Tb          681.78;      // K   [origin=predictive method=joback]  indicative only: Joback runs 40-60 K high here
 HvapTb      67133.0;      // J/mol [origin=predictive method=joback]
 
 vaporPressure
@@ -30,11 +30,13 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group ACH; count 9; } { group AC; count 3; } { group CONH2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 9; } { group AC; count 3; } { group CONH2; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group dCH_ring; count 9; } { group dC_ring; count 3; } { group CdO; count 1; } { group NH2; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "4-phenylbenzamide" "biphenyl-4-carboxamide" "[1,1'-biphenyl]-4-carboxamide" "4-biphenylcarboxamide(6ci,7ci,8ci);4-phenylbenzamide;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   71150.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     521.66;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=211300.0
 }

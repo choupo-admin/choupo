@@ -1,0 +1,67 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Diethyl chlorophosphonate  (C4H10ClO3P)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        diethylChlorophosphonate;
+formula     C4H10ClO3P;
+reviewStatus interim;
+InChIKey    LGTLXDJOAJDFLR-UHFFFAOYSA-N;
+MW          172.545;      // g/mol [origin=calculated method=formula-sum]
+Tb          477.80;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      49569.3;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.7851777  2014.1641  -56.3833);
+    Trange        (200.0  497.8);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1534.5026 -1.3322524 0.00045843643);
+    Trange        (200.0  477.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.3257878  0.0008406  0);
+    Trange        (200.0  477.8);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -11.762963;
+        B     1578.2563;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  477.8;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.610085;
+        D     -0.00146835;
+        E     0;
+        Tmin  200.0;
+        Tmax  477.8;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.060884335;
+    B     0;
+    Tc    735.08;
+    n     1.34833;
+    Tmin  200.0;
+    Tmax  477.8;
+}

@@ -1,0 +1,76 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: propane, 2-butyryloxy-1-dimethylamino-  (C9H19NO2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        propane2Butyryloxy1Dimethylamino;
+formula     C9H19NO2;
+reviewStatus interim;
+InChIKey    UKUNIEPAEIRELD-UHFFFAOYSA-N;
+MW          173.256;      // g/mol [origin=calculated method=formula-sum]
+Tc          627.75;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          23.315;      // bar [origin=predictive method=joback]
+omega       0.6255;      // -   [origin=derived method=lee-kesler]
+Tb          460.68;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      44776.5;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.3488099  1711.5998  -66.586);
+    Trange        (200.0  480.7);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1216.3294 -1.2065399 0.00046467959);
+    Trange        (200.0  460.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.4292266  0.00130732  0);
+    Trange        (200.0  460.7);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.825642;
+        B     1575.2601;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  460.7;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.5055918;
+        D     -0.00172136;
+        E     0;
+        Tmin  200.0;
+        Tmax  460.7;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.061550788;
+    B     0;
+    Tc    708.74;
+    n     1.54299;
+    Tmin  200.0;
+    Tmax  460.7;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-14.499361 1.0368604 -0.00059406224 1.2404575e-07);
+    Trange        (298.15  1000);
+}

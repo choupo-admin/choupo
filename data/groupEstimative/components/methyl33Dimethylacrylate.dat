@@ -1,40 +1,91 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: methyl 3,3-dimethylacrylate  (C6H10O2, CAS 924-50-5)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: methyl 3-methylbut-2-enoate  (C6H10O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        methyl33Dimethylacrylate;
 formula     C6H10O2;
+reviewStatus interim;
 CAS         924-50-5;
 InChIKey    FZIBCCGGICGWBP-UHFFFAOYSA-N;
 MW          114.144;      // g/mol [origin=calculated method=formula-sum]
-Tc          585.46;      // K   [origin=predictive method=joback]
+Tc          601.20;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          33.335;      // bar [origin=predictive method=joback]
-omega       0.3872;      // -   [origin=predictive method=lee-kesler]
-Tb          399.14;      // K   [origin=predictive method=joback]
-HvapTb      36395.0;      // J/mol [origin=predictive method=joback]
+omega       0.3872;      // -   [origin=derived method=lee-kesler]
+Tb          409.87;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      39690.9;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.324079  1511.0926  -59.9484);
+    Trange        (260.0  429.9);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1327.8555 -1.466177 0.00061383179);
+    Trange        (260.0  409.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.9340981  0.00149877  0);
+    Trange        (260.0  409.9);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.397705;
+        B     1273.1937;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  260.0;
+        Tmax  409.9;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.3005496;
+        D     -0.00210857;
+        E     0;
+        Tmin  260.0;
+        Tmax  409.9;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.066395968;
+    B     0;
+    Tc    630.57;
+    n     1.33996;
+    Tmin  260.0;
+    Tmax  409.9;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (8.97 0.53896 -0.0002941 5.23e-08);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-9.171758 0.61314419 -0.00039076009 9.8696833e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -375127.0;      // J/mol ideal gas [network, indicative only]
+    s_298     437.307;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 45323.3; }
 }
 groups
 {
     unifac ( { group CH3; count 3; } { group CH=C; count 1; } { group COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 3; } { group CH=C; count 1; } { group COO; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 3; } { group dCH; count 1; } { group dC; count 1; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "methyl 3-methylbut-2-enoate" "methyl 3-methyl-2-butenoate" "2-butenoic acid, 3-methyl-, methyl ester" "3,3-dimethylacrylic acid methyl ester" "crotonic acid, 3-methyl-, methyl ester" "methyl-3,3dimethyl acrylate" "ghl.pd_mitscher_leg0.193" "3-methyl-but-2-enoic acid methyl ester" "k687" );
-standardThermochemistry
-{
-    dHf_298   -377020.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     430.26;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-239060.0
-}

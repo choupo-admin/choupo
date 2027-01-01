@@ -1,0 +1,67 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: phosphorinane  (C5H11P)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        phosphorinane;
+formula     C5H11P;
+reviewStatus interim;
+InChIKey    VXTFGYMINLXJPW-UHFFFAOYSA-N;
+MW          102.117;      // g/mol [origin=calculated method=formula-sum]
+Tb          402.01;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      37157.0;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.1310021  1417.0461  -58.5042);
+    Trange        (200.0  422.0);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1187.6722 -1.1924468 0.0004723554);
+    Trange        (200.0  402.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.6116621  0.00209839  0);
+    Trange        (200.0  402.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.049339;
+        B     1371.4651;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  402.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.5849104;
+        D     -0.00173518;
+        E     0;
+        Tmin  200.0;
+        Tmax  402.0;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.064072411;
+    B     0;
+    Tc    618.47;
+    n     1.12255;
+    Tmin  200.0;
+    Tmax  402.0;
+}

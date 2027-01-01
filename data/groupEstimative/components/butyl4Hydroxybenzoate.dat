@@ -1,40 +1,93 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: butyl 4-hydroxybenzoate  (C11H14O3, CAS 94-26-8)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: butyl 4-hydroxybenzoate  (C11H14O3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        butyl4Hydroxybenzoate;
 formula     C11H14O3;
+reviewStatus interim;
 CAS         94-26-8;
 InChIKey    QFOHBWFCKVYLES-UHFFFAOYSA-N;
-MW          194.23;      // g/mol [origin=calculated method=formula-sum]
-Tc          834.18;      // K   [origin=predictive method=joback]
+MW          194.230;      // g/mol [origin=calculated method=formula-sum]
+Tc          816.13;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          31.245;      // bar [origin=predictive method=joback]
-omega       0.8365;      // -   [origin=predictive method=lee-kesler]
-Tb          616.80;      // K   [origin=predictive method=joback]
-HvapTb      62777.0;      // J/mol [origin=predictive method=joback]
+omega       0.8365;      // -   [origin=derived method=lee-kesler]
+Tb          603.45;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      67697.5;      // J/mol [origin=derived method=Clapeyron]
+Tm          340.49;      // K   [origin=measured doi=10.1016/j.jct.2011.12.015]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.7481854  2316.1977  -115.06);
+    Trange        (340.5  623.5);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1442.6091 -1.1617747 0.00035257435);
+    Trange        (340.5  603.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // measured-fit
+    // sources: doi:10.1016/j.jct.2011.12.015
+    coefficients  (0  0  5.6247401  0.00095008  0);
+    Trange        (340.5  603.5);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -14.638113;
+        B     3468.9133;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  340.5;
+        Tmax  603.5;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.6820864;
+        D     -0.00049233;
+        E     0;
+        Tmin  340.5;
+        Tmax  603.5;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.055950935;
+    B     0;
+    Tc    928.39;
+    n     1.0302;
+    Tmin  340.5;
+    Tmax  603.5;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-24.527 1.06972 -0.00076756 2.212e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-25.86505 1.0842451 -0.00073013939 1.9570792e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -520911.0;      // J/mol ideal gas [network, indicative only]
+    s_298     527.129;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 117588.5; }
 }
 groups
 {
     unifac ( { group CH3; count 1; } { group CH2; count 3; } { group ACH; count 4; } { group AC; count 1; } { group ACOH; count 1; } { group COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 3; } { group ACH; count 4; } { group AC; count 1; } { group ACOH; count 1; } { group COO; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2; count 3; } { group dCH_ring; count 4; } { group dC_ring; count 2; } { group OH_phenol; count 1; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "butyl 4-oxidanylbenzoate" "butylparaben" "butyl paraben" "butyl p-hydroxybenzoate" "n-butyl p-hydroxybenzoate" "butoben" "nipabutyl" "butyl chemosept" "butyl parasept" "butyl tegosept" "butyl butex" "butyl-parasept" );
-standardThermochemistry
-{
-    dHf_298   -528430.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     555.81;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-310840.0
-}

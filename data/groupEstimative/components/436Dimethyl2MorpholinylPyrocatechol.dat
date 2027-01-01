@@ -11,16 +11,8 @@ formula     C12H17NO3;
 CAS         100370-71-6;
 InChIKey    COYDOKLRNWKQTK-UHFFFAOYSA-N;
 MW          223.272;      // g/mol [origin=calculated method=formula-sum]
-Tc          1004.78;      // K   [origin=predictive method=joback]
-Pc          39.755;      // bar [origin=predictive method=joback]
-omega       1.0233;      // -   [origin=predictive method=lee-kesler]
-Tb          747.79;      // K   [origin=predictive method=joback]
-HvapTb      81689.0;      // J/mol [origin=predictive method=joback]
+// Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
 
-vaporPressure
-{
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
-}
 idealGasHeatCapacity
 {
     model         polynomial;   // J/(mol K), T in K [est: joback_gc]
@@ -35,6 +27,7 @@ groups
 aliases     ( "4-(3,6-dimethylmorpholin-2-yl)benzene-1,2-diol" "pyrocatechol, 4-(3,6-dimethyl-2-morpholinyl)-" "1,2-benzenediol,4-(3,6-dimethyl-2-morpholinyl)-" "pyrocatechol,4-(3,6-dimethyl-2-morpholinyl)- (6ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -489650.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     397.19;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-136050.0
 }

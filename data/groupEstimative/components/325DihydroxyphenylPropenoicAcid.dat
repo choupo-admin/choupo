@@ -1,0 +1,38 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3-(2,5-dihydroxyphenyl) Propenoic acid  (C9H8O4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        325DihydroxyphenylPropenoicAcid;
+formula     C9H8O4;
+reviewStatus interim;
+InChIKey    JXIPYOZBOMUUCA-RJRFIUFISA-N;
+MW          180.159;      // g/mol [origin=calculated method=formula-sum]
+Tc          895.72;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          58.094;      // bar [origin=predictive method=joback]
+omega       1.2881;      // -   [origin=derived method=lee-kesler]
+Tb          670.09;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      79829.6;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.681529  2354.3579  -166.576);
+    Trange        (200.0  690.1);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (2086.4626 -2.4387416 0.0010000632);
+    Trange        (200.0  670.1);
+}
+surfaceTension   // network, screening only
+{
+    A     0.095915617;
+    B     0;
+    Tc    1030.91;
+    n     1.52665;
+    Tmin  200.0;
+    Tmax  670.1;
+}

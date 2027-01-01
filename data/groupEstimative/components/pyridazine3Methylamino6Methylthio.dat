@@ -1,0 +1,57 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyridazine, 3-methylamino-6-methylthio-  (C6H9N3S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        pyridazine3Methylamino6Methylthio;
+formula     C6H9N3S;
+reviewStatus interim;
+InChIKey    UHBDSSDWLNUODA-UHFFFAOYSA-N;
+MW          155.219;      // g/mol [origin=calculated method=formula-sum]
+Tc          894.45;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          39.856;      // bar [origin=predictive method=joback]
+omega       0.5476;      // -   [origin=derived method=lee-kesler]
+Tb          620.77;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      62612.3;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.4115528  2287.2189  -101.636);
+    Trange        (200.0  640.8);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1586.6943 -1.6635716 0.00063770698);
+    Trange        (200.0  620.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.2116617  0.00152615  0);
+    Trange        (200.0  620.8);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -14.929441;
+        B     3282.5857;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  620.8;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.081891267;
+    B     0;
+    Tc    955.03;
+    n     1.60162;
+    Tmin  200.0;
+    Tmax  620.8;
+}

@@ -1,0 +1,57 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: N -salicylidene-m-aminobenzoic acid  (C14H11NO3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        nSalicylideneMAminobenzoicAcid;
+formula     C14H11NO3;
+reviewStatus interim;
+InChIKey    MKFCCDWJBYFGJA-UHFFFAOYSA-N;
+MW          241.246;      // g/mol [origin=calculated method=formula-sum]
+Tc          960.26;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          31.491;      // bar [origin=predictive method=joback]
+omega       1.1935;      // -   [origin=derived method=lee-kesler]
+Tb          738.63;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      67633.1;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.8698969  2305.9862  -141.868);
+    Trange        (470.0  758.6);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1736.5641 -1.6382447 0.00052915082);
+    Trange        (470.0  738.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.6254675  0.00121372  0);
+    Trange        (470.0  738.6);
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.7154844;
+        D     -0.00020498;
+        E     0;
+        Tmin  470.0;
+        Tmax  738.6;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.065010705;
+    B     0;
+    Tc    1136.35;
+    n     1.50523;
+    Tmin  470.0;
+    Tmax  738.6;
+}

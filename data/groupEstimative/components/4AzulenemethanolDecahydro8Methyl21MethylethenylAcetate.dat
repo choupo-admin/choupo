@@ -14,7 +14,7 @@ MW          264.409;      // g/mol [origin=calculated method=formula-sum]
 Tc          868.75;      // K   [origin=predictive method=joback]
 Pc          15.537;      // bar [origin=predictive method=joback]
 omega       0.6313;      // -   [origin=predictive method=lee-kesler]
-Tb          659.89;      // K   [origin=predictive method=joback]
+Tb          659.89;      // K   [origin=predictive method=joback]  indicative only: Joback runs 40-60 K high here
 HvapTb      59840.0;      // J/mol [origin=predictive method=joback]
 
 vaporPressure
@@ -30,11 +30,13 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 2; } { group CH2; count 6; } { group CH; count 5; } { group CH2=C; count 1; } { group CH3COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 1; } { group CH2=C; count 1; } { group CH3COO; count 1; } { group c-CH2; count 5; } { group c-CH; count 5; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 3; } { group CH2; count 1; } { group dCH2; count 1; } { group dC; count 1; } { group CH2_ring; count 5; } { group CH_ring; count 5; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "(8-methyl-2-prop-1-en-2-yl-1,2,3,3a,4,5,6,7,8,8a-decahydroazulen-4-yl)methyl ethanoate" "4-azulenemethanol, decahydro-8-methyl-2-(1-methylethenyl)-, 4-acetate" "decahydro-2-isopropenyl-8-methylazulene-4-methyl acetate" "(9-methylvinyl-6-methylbicyclo(5.3.0)decan-2-yl)methanol acetate (ester)" "(8-methyl-2-prop-1-en-2-yl-1,2,3,3a,4,5,6,7,8,8a-decahydroazulen-4-yl)methyl acetate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -535910.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     632.79;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-88850.0
 }

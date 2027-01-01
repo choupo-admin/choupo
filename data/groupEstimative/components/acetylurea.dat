@@ -1,0 +1,50 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: acetylurea  (C3H6N2O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        acetylurea;
+formula     C3H6N2O2;
+reviewStatus interim;
+InChIKey    GKRZNOGGALENQJ-UHFFFAOYSA-N;
+MW          102.093;      // g/mol [origin=calculated method=formula-sum]
+Tc          873.95;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          58.272;      // bar [origin=predictive method=joback]
+omega       0.7794;      // -   [origin=derived method=lee-kesler]
+Tb          613.65;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      73924.2;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.9458619  2380.03  -131.876);
+    Trange        (500.0  633.6);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1919.8395 -2.1811919 0.00082627799);
+    Trange        (500.0  613.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.6855971  0.00191739  0);
+    Trange        (500.0  613.6);
+}
+surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
+{
+    A     0.07162582;
+    B     0;
+    Tc    944.08;
+    n     0.964962;
+    Tmin  500.0;
+    Tmax  613.6;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (13.806409 0.31032576 -0.00015189849 1.4101554e-08);
+    Trange        (298.15  1000);
+}

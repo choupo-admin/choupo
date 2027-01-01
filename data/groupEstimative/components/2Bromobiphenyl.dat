@@ -1,40 +1,90 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 2-bromobiphenyl  (C12H9Br, CAS 2052-07-5)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 2-Bromobiphenyl  (C12H9Br)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        2Bromobiphenyl;
 formula     C12H9Br;
+reviewStatus interim;
 CAS         2052-07-5;
 InChIKey    KTADSLDAUJLZGL-UHFFFAOYSA-N;
 MW          233.108;      // g/mol [origin=calculated method=formula-sum]
-Tc          864.43;      // K   [origin=predictive method=joback]
-Pc          36.553;      // bar [origin=predictive method=joback]
-omega       0.5002;      // -   [origin=predictive method=lee-kesler]
-Tb          598.66;      // K   [origin=predictive method=joback]
-HvapTb      53955.0;      // J/mol [origin=predictive method=joback]
+Tc          830.26;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          36.554;      // bar [origin=predictive method=joback]
+omega       0.5002;      // -   [origin=derived method=lee-kesler]
+Tb          575.00;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      54030.4;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.2318474  2092.3362  -79.9037);
+    Trange        (280.0  595.0);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1740.9099 -1.2167718 0.00033622994);
+    Trange        (280.0  575.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.194921  0.00131283  0);
+    Trange        (280.0  575.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.650909;
+        B     1953.0789;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  280.0;
+        Tmax  575.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -2.2493552;
+        D     0.00016286;
+        E     0;
+        Tmin  280.0;
+        Tmax  575.0;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.0588488;
+    B     0;
+    Tc    884.61;
+    n     0.873634;
+    Tmin  280.0;
+    Tmax  575.0;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-53.34 0.9647 -0.00069576 1.918e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-63.081576 1.0354324 -0.00085826099 2.8985336e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   196910.0;      // J/mol ideal-gas [origin=predictive method=joback]
+    s_298     455.46;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=279670.0
 }
 groups
 {
     unifac ( { group ACH; count 9; } { group AC; count 3; } { group Br; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 9; } { group AC; count 3; } { group Br; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group dCH_ring; count 9; } { group dC_ring; count 3; } { group Br; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1-bromanyl-2-phenyl-benzene" "1,1'-biphenyl, 2-bromo-" "o-bromobiphenyl" "2-bromo-biphenyl" "biphenyl, 2-bromo-" "2-bromo-diphenyl" "1-bromo-2-phenylbenzene" "1,1'-biphenyl, bromo-" "2-bromodiphenyl" "2-bromo-1-phenylbenzene" "agn-pc-03fdso" "l210" );
-standardThermochemistry
-{
-    dHf_298   196910.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     455.46;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=279670.0
-}

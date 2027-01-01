@@ -1,25 +1,73 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: benzhydryl-diethyl-amine  (C17H21N, CAS 519-72-2)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: N,N-Diethyl-α-phenylbenzenemethanamine  (C17H21N)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        benzhydrylDiethylAmine;
 formula     C17H21N;
+reviewStatus interim;
 CAS         519-72-2;
 InChIKey    JFNHRCHVABSSDJ-UHFFFAOYSA-N;
 MW          239.362;      // g/mol [origin=calculated method=formula-sum]
-Tc          880.71;      // K   [origin=predictive method=joback]
+Tc          795.95;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          21.003;      // bar [origin=predictive method=joback]
-omega       0.6472;      // -   [origin=predictive method=lee-kesler]
-Tb          653.92;      // K   [origin=predictive method=joback]
-HvapTb      59643.0;      // J/mol [origin=predictive method=joback]
+omega       0.6472;      // -   [origin=derived method=lee-kesler]
+Tb          590.99;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      57890.6;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.3262665  2156.1631  -91.9429);
+    Trange        (340.0  611.0);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1280.574 -1.0168984 0.0003061329);
+    Trange        (340.0  591.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.6413086  0.00116871  0);
+    Trange        (340.0  591.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.212676;
+        B     2504.5955;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  340.0;
+        Tmax  591.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.9501528;
+        D     -0.00029746;
+        E     0;
+        Tmin  340.0;
+        Tmax  591.0;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.049428593;
+    B     0;
+    Tc    909.22;
+    n     1.11974;
+    Tmin  340.0;
+    Tmax  591.0;
 }
 idealGasHeatCapacity
 {
@@ -27,14 +75,16 @@ idealGasHeatCapacity
     coefficients  (-92.748 1.59084 -0.0010792 2.79e-07);
     Trange        (200 1000);
 }
-groups
-{
-    unifac ( { group CH3; count 2; } { group CH2; count 1; } { group ACH; count 10; } { group AC; count 1; } { group ACCH; count 1; } { group CH2N; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
-    joback ( { group CH3; count 2; } { group CH2; count 2; } { group CH; count 1; } { group dCH_ring; count 10; } { group dC_ring; count 2; } { group N; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
-}
-aliases     ( "n-(diphenylmethyl)-n-ethyl-ethanamine" "n,n-diethylbenzhydrylamine" "n-benzhydryl-n-ethylethanamine" "n,n-diethylbenzhydrylamine [mi]" "benzenemethanamine, n,n-diethyl-alpha-phenyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   141100.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     611.91;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=425420.0
 }
+groups
+{
+    unifac ( { group CH3; count 2; } { group CH2; count 1; } { group ACH; count 10; } { group AC; count 1; } { group ACCH; count 1; } { group CH2N; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 1; } { group ACH; count 10; } { group AC; count 1; } { group ACCH; count 1; } { group CH2N; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group CH2; count 2; } { group CH; count 1; } { group dCH_ring; count 10; } { group dC_ring; count 2; } { group N; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "n-(diphenylmethyl)-n-ethyl-ethanamine" "n,n-diethylbenzhydrylamine" "n-benzhydryl-n-ethylethanamine" "n,n-diethylbenzhydrylamine [mi]" "benzenemethanamine, n,n-diethyl-alpha-phenyl-" );

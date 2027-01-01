@@ -30,11 +30,13 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 1; } { group CH2; count 5; } { group CCl3; count 1; } { group COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 5; } { group CCl3; count 1; } { group COO; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2; count 5; } { group C; count 1; } { group Cl; count 3; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "hexyl 2,2,2-tris(chloranyl)ethanoate" "hexyl 2,2,2-trichloroacetate" "trichloroacetic acid, hexyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -581700.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     580.3;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-326840.0
 }

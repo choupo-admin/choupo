@@ -30,11 +30,13 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH; count 1; } { group CH2COO; count 1; } { group CCl3; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2COO; count 1; } { group CCl3; count 1; } { group c-CH; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group C; count 1; } { group CH2_ring; count 1; } { group CH_ring; count 1; } { group Cl; count 3; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "(4r)-4-(trichloromethyl)oxetan-2-one" "4-(trichloromethyl)-2-oxetanone" "a-trichloromethyl-" "a-propiolactone" "2-oxetanone, 4-(trichloromethyl)-, (4r)-" "(r)-(-)-3-hydroxy-4,4,4-trichlorobutyric " "a-lactone" "(r)-3-hydroxy-4,4,4-trichlorobutyric acid " "a-lactone" "(r)-3-hydroxy-4,4,4-trichlorobutyric acid beta-lactone" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -420180.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     314.3;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-287670.0
 }

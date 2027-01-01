@@ -1,25 +1,73 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: wurster's reagent  (C10H16N2, CAS 100-22-1)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: N,N,N',N'-Tetramethyl-1,4-benzenediamine  (C10H16N2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        wursterSReagent;
 formula     C10H16N2;
+reviewStatus interim;
 CAS         100-22-1;
 InChIKey    CJAOGUFAAWZWNI-UHFFFAOYSA-N;
 MW          164.252;      // g/mol [origin=calculated method=formula-sum]
-Tc          685.61;      // K   [origin=predictive method=joback]
+Tc          776.00;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          28.719;      // bar [origin=predictive method=joback]
-omega       0.5072;      // -   [origin=predictive method=lee-kesler]
-Tb          484.94;      // K   [origin=predictive method=joback]
-HvapTb      44878.0;      // J/mol [origin=predictive method=joback]
+omega       0.5072;      // -   [origin=derived method=lee-kesler]
+Tb          548.87;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      56688.2;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.5830644  2131.6937  -83.1654);
+    Trange        (330.0  568.9);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1254.2203 -0.94784088 0.00027761853);
+    Trange        (330.0  548.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.2312596  0.0013992  0);
+    Trange        (330.0  548.9);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.160292;
+        B     1998.9685;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  330.0;
+        Tmax  548.9;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.6708532;
+        D     -0.00087884;
+        E     0;
+        Tmin  330.0;
+        Tmax  548.9;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.05353718;
+    B     0;
+    Tc    844.42;
+    n     0.952716;
+    Tmin  330.0;
+    Tmax  548.9;
 }
 idealGasHeatCapacity
 {
@@ -27,14 +75,16 @@ idealGasHeatCapacity
     coefficients  (-47.19 1.06328 -0.00070956 1.832e-07);
     Trange        (200 1000);
 }
-groups
-{
-    unifac ( { group CH3; count 2; } { group ACH; count 4; } { group AC; count 2; } { group CH3N; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
-    joback ( { group CH3; count 4; } { group dCH_ring; count 4; } { group dC_ring; count 2; } { group N; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
-}
-aliases     ( "n1,n1,n4,n4-tetramethylbenzene-1,4-diamine" "wurster's blue" "n,n,n',n'-tetramethyl-p-phenylenediamine" "1,4-benzenediamine, n,n,n',n'-tetramethyl-" "p-phenylenediamine, n,n,n',n'-tetramethyl-" "p-bis(dimethylamino)benzene" "tetramethyl-p-phenylenediamine" "1,4-bis(dimethylamino)benzene" "n,n,n',n'-tetramethyl-1,4-phenylenediamine" "tl 85" "benzene, 1,4-bis(dimethylamino)-" "n,n,n,n-tetramethyl-1,4-benzenediamine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   110390.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     465.09;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=357660.0
 }
+groups
+{
+    unifac ( { group CH3; count 2; } { group ACH; count 4; } { group AC; count 2; } { group CH3N; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group ACH; count 4; } { group AC; count 2; } { group CH3N; count 2; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 4; } { group dCH_ring; count 4; } { group dC_ring; count 2; } { group N; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "n1,n1,n4,n4-tetramethylbenzene-1,4-diamine" "wurster's blue" "n,n,n',n'-tetramethyl-p-phenylenediamine" "1,4-benzenediamine, n,n,n',n'-tetramethyl-" "p-phenylenediamine, n,n,n',n'-tetramethyl-" "p-bis(dimethylamino)benzene" "tetramethyl-p-phenylenediamine" "1,4-bis(dimethylamino)benzene" "n,n,n',n'-tetramethyl-1,4-phenylenediamine" "tl 85" "benzene, 1,4-bis(dimethylamino)-" "n,n,n,n-tetramethyl-1,4-benzenediamine" );

@@ -1,0 +1,50 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Peucedanin  (C15H14O4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        peucedanin;
+formula     C15H14O4;
+reviewStatus interim;
+InChIKey    YQBNJPACAUPNLV-UHFFFAOYSA-N;
+MW          258.273;      // g/mol [origin=calculated method=formula-sum]
+Tc          890.49;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          23.982;      // bar [origin=predictive method=joback]
+omega       0.9476;      // -   [origin=derived method=lee-kesler]
+Tb          680.04;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      66822.7;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.1951257  2325.4468  -124.967);
+    Trange        (380.0  700.0);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1510.3221 -1.0992232 0.0003005106);
+    Trange        (380.0  680.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.7931743  0.00100468  0);
+    Trange        (380.0  680.0);
+}
+surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
+{
+    A     0.059019003;
+    B     0;
+    Tc    1046.22;
+    n     1.26733;
+    Tmin  380.0;
+    Tmax  680.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-42.135594 1.4274098 -0.0010271078 2.945071e-07);
+    Trange        (298.15  1000);
+}

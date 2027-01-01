@@ -1,25 +1,75 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 1,4-dimethylnaphthalene  (C12H12, CAS 571-58-4)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 1,4-dimethylnaphthalene  (C12H12)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        14Dimethylnaphthalene;
 formula     C12H12;
+reviewStatus interim;
 CAS         571-58-4;
 InChIKey    APQSQLNWAIULLK-UHFFFAOYSA-N;
 MW          156.228;      // g/mol [origin=calculated method=formula-sum]
-Tc          761.43;      // K   [origin=predictive method=joback]
-Pc          30.057;      // bar [origin=predictive method=joback]
-omega       0.4415;      // -   [origin=predictive method=lee-kesler]
-Tb          529.78;      // K   [origin=predictive method=joback]
-HvapTb      47546.0;      // J/mol [origin=predictive method=joback]
+Tc          778.00;      // K   [origin=measured doi=10.1016/j.fluid.2013.08.041]
+Pc          27.900;      // bar [origin=measured doi=10.1016/j.fluid.2013.08.041]
+omega       0.3834;      // -   [origin=derived method=lee-kesler]
+Tb          538.30;      // K   [origin=measured doi=10.1016/j.fluid.2013.08.041]
+HvapTb      52071.4;      // J/mol [origin=derived method=Clapeyron]
+Tm          279.15;      // K   [origin=measured doi=10.1021/je700088n]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network anchored to measurements
+    // sources: doi:10.1016/j.fluid.2013.08.041
+    coefficients  (4.340511  2001.8741  -76.4848);
+    Trange        (279.1  558.3);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1285.7913 -0.94520309 0.00027446403);
+    Trange        (279.1  538.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.1360556  0.00138223  0);
+    Trange        (279.1  538.3);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.895166;
+        B     1914.4275;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  279.1;
+        Tmax  538.3;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.9372006;
+        D     -0.00032547;
+        E     0;
+        Tmin  279.1;
+        Tmax  538.3;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.049492697;
+    B     0;
+    Tc    778.00;
+    n     0.698754;
+    Tmin  279.1;
+    Tmax  538.3;
 }
 idealGasHeatCapacity
 {
@@ -27,14 +77,16 @@ idealGasHeatCapacity
     coefficients  (-44.77 0.94224 -0.00066284 1.884e-07);
     Trange        (200 1000);
 }
-groups
-{
-    unifac ( { group ACH; count 6; } { group AC; count 2; } { group ACCH3; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
-    joback ( { group CH3; count 2; } { group dCH_ring; count 6; } { group dC_ring; count 4; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
-}
-aliases     ( "naphthalene, 1,4-dimethyl-" "1,4-dimethylnapthalene" "1,4-dimethyl-naphthalene" "naphthalene,4-dimethyl-" "ambap571-58-4" "1,4-dmn" "naphthalene, 1,4-dimethyl- (8ci)" "naphthalene, 1,4-dimethyl- (8ci)(9ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   113650.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     395.77;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=249960.0
 }
+groups
+{
+    unifac ( { group ACH; count 6; } { group AC; count 2; } { group ACCH3; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 6; } { group AC; count 2; } { group ACCH3; count 2; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group dCH_ring; count 6; } { group dC_ring; count 4; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "naphthalene, 1,4-dimethyl-" "1,4-dimethylnapthalene" "1,4-dimethyl-naphthalene" "naphthalene,4-dimethyl-" "ambap571-58-4" "1,4-dmn" "naphthalene, 1,4-dimethyl- (8ci)" "naphthalene, 1,4-dimethyl- (8ci)(9ci)" );

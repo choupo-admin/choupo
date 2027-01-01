@@ -1,0 +1,75 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: nitromethane  (CH3NO2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        nitromethane_LYGJENNIWJXYERUHFFFAOYSA;
+formula     CH3NO2;
+reviewStatus interim;
+InChIKey    LYGJENNIWJXYER-UHFFFAOYSA-N;
+MW          61.040;      // g/mol [origin=calculated method=formula-sum]
+Tc          600.07;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          58.990;      // bar [origin=predictive method=joback]
+omega       0.3066;      // -   [origin=derived method=lee-kesler]
+Tb          381.91;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      25110.0;      // J/mol [origin=derived method=Clapeyron]
+Tm          243.36;      // K   [origin=measured doi=10.1016/j.jct.2008.05.012]
+
+vaporPressure
+{
+    model         Antoine;   // network anchored to measurements
+    // sources: doi:10.1016/j.fluid.2012.10.015 doi:10.1016/j.jct.2012.06.033
+    coefficients  (3.2046537  1137.9776  -26.1725);
+    Trange        (243.4  401.9);
+}
+liquidDensity
+{
+    model         polynomial;   // measured-fit
+    // sources: doi:10.1021/je0500734
+    coefficients  (1689.2094 -1.9353121 0.00084636363);
+    Trange        (243.4  381.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // measured-fit
+    // sources: doi:10.1016/j.jct.2008.09.002
+    coefficients  (0  0  4.4458145  0.00075943  0);
+    Trange        (243.4  381.9);
+}
+liquidViscosity
+{
+    chemsepEq101   // measured-fit
+    // sources: doi:10.1021/je0500734
+    {
+        A     -10.1401;
+        B     833.5304;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  243.4;
+        Tmax  381.9;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -0.9294428;
+        D     -0.00227246;
+        E     0;
+        Tmin  243.4;
+        Tmax  381.9;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.054551509;
+    B     0;
+    Tc    600.07;
+    n     0.770116;
+    Tmin  243.4;
+    Tmax  381.9;
+}

@@ -1,0 +1,39 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Fluorene-2-azo-(4-hydroxy-2-methylbenzene)  (C20H16N2O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        fluorene2Azo4Hydroxy2Methylbenzene;
+formula     C20H16N2O;
+reviewStatus interim;
+InChIKey    PWAJJXBGYGPJNT-UHFFFAOYSA-N;
+MW          300.361;      // g/mol [origin=calculated method=formula-sum]
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  6.0367754  0.00069097  0);
+    Trange        (200.0  550.0);
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.9599438;
+        D     0.00026304;
+        E     0;
+        Tmin  200.0;
+        Tmax  550.0;
+    }
+}
+surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
+{
+    A     0.091393279;
+    B     0;
+    Tc    1153.85;
+    n     2.46217;
+    Tmin  200.0;
+    Tmax  550.0;
+}

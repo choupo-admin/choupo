@@ -1,0 +1,67 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: triphenyl phosphite  (C18H15O3P)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        triphenylPhosphite;
+formula     C18H15O3P;
+reviewStatus interim;
+InChIKey    HVLLSGMXQDNUAL-UHFFFAOYSA-N;
+MW          310.289;      // g/mol [origin=calculated method=formula-sum]
+Tb          674.46;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      63618.9;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.1150153  2311.6261  -111.93);
+    Trange        (200.0  694.5);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1559.2888 -1.3902707 0.00046332539);
+    Trange        (200.0  674.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.8052136  0.00116691  0);
+    Trange        (200.0  674.5);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.290232;
+        B     2720.001;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  674.5;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -2.1559924;
+        D     0.00037067;
+        E     0;
+        Tmin  200.0;
+        Tmax  674.5;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.068633964;
+    B     0;
+    Tc    1037.64;
+    n     1.57319;
+    Tmin  200.0;
+    Tmax  674.5;
+}

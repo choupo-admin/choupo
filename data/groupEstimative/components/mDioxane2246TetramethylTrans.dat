@@ -35,6 +35,7 @@ groups
 aliases     ( "2,2,4,6-tetramethyl-1,3-dioxane" "1,3-dioxane, 2,2,4,6-tetramethyl-, trans-" "cis-2,2,4,6-tetramethyl-1,3-dioxane" "1,3-dioxane,2,2,4,6-tetramethyl-,cis-" "(4r,6r)-2,2,4,6-tetramethyl-1,3-dioxane" "1,3-dioxane,2,2,4,6-tetramethyl-, (4r,6s)-rel-" "1,3-dioxane,2,2,4,6-tetramethyl-, cis-; m-dioxane, 2,2,4,6-tetramethyl-, cis- (8ci);cis-2,2,4,6-tetramethyl-1,3-dioxane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -443570.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     319.31;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-152220.0
 }

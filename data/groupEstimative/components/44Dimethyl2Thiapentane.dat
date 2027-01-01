@@ -1,40 +1,91 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 4,4-dimethyl-2-thiapentane  (C6H14S, CAS 6079-57-8)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 4,4-dimethyl-2-thiapentane  (C6H14S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        44Dimethyl2Thiapentane;
 formula     C6H14S;
+reviewStatus interim;
 CAS         6079-57-8;
 InChIKey    YUFAJXXIXSYTMS-UHFFFAOYSA-N;
 MW          118.238;      // g/mol [origin=calculated method=formula-sum]
-Tc          604.43;      // K   [origin=predictive method=joback]
+Tc          597.21;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          32.357;      // bar [origin=predictive method=joback]
-omega       0.2769;      // -   [origin=predictive method=lee-kesler]
-Tb          402.43;      // K   [origin=predictive method=joback]
-HvapTb      34471.0;      // J/mol [origin=predictive method=joback]
+omega       0.2769;      // -   [origin=derived method=lee-kesler]
+Tb          397.62;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      35401.7;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.0193645  1377.3225  -54.4578);
+    Trange        (200.0  417.6);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1157.6802 -1.2250054 0.00050703057);
+    Trange        (200.0  397.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.9325147  0.00153708  0);
+    Trange        (200.0  397.6);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -10.95697;
+        B     1094.5939;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  397.6;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.6071948;
+        D     -0.00191806;
+        E     0;
+        Tmin  200.0;
+        Tmax  397.6;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.065935036;
+    B     0;
+    Tc    611.72;
+    n     1.46786;
+    Tmin  200.0;
+    Tmax  397.6;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-7.439 0.69407 -0.0004342 1.045e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-16.01347 0.72640711 -0.00043692308 1.0401535e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -136709.5;      // J/mol ideal gas [network, expected within the project tolerance]
+    s_298     410.272;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 41160.0; }
 }
 groups
 {
     unifac ( { group CH3; count 3; } { group CH2; count 1; } { group C; count 1; } { group CH3S; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 3; } { group CH2; count 1; } { group C; count 1; } { group CH3S; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 4; } { group CH2; count 1; } { group C; count 1; } { group S; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2,2-dimethyl-1-methylsulfanyl-propane" "methyl (2,2-dimethylpropyl) sulfide" "propane, 2,2-dimethyl-1-(methylthio)-" "2,2-dimethyl-1-methylsulfanylpropane" );
-standardThermochemistry
-{
-    dHf_298   -134050.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     412.24;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=35600.0
-}

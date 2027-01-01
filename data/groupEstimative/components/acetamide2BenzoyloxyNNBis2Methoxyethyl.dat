@@ -1,0 +1,67 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Acetamide, 2-(benzoyloxy)-N,N-bis(2-methoxyethyl)-  (C15H21NO5)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        acetamide2BenzoyloxyNNBis2Methoxyethyl;
+formula     C15H21NO5;
+reviewStatus interim;
+InChIKey    LJCFRMUKLSCNKV-UHFFFAOYSA-N;
+MW          295.335;      // g/mol [origin=calculated method=formula-sum]
+Tc          934.63;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          18.986;      // bar [origin=predictive method=joback]
+omega       1.1027;      // -   [origin=derived method=lee-kesler]
+Tb          737.06;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      64625.5;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.7534443  2260.4158  -133.918);
+    Trange        (200.0  757.1);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1525.2394 -1.4099697 0.00047536311);
+    Trange        (200.0  737.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.8903712  0.00128709  0);
+    Trange        (200.0  737.1);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -15.77092;
+        B     3844.3225;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  737.1;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.733032;
+        D     -0.0004173;
+        E     0;
+        Tmin  200.0;
+        Tmax  737.1;
+    }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-12.407617 1.45253 -0.00089563879 2.0458354e-07);
+    Trange        (298.15  1000);
+}

@@ -1,0 +1,38 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: L-Cysteine, S-(2-hydroxyethyl)-  (C5H11NO3S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        lCysteineS2Hydroxyethyl;
+formula     C5H11NO3S;
+reviewStatus interim;
+InChIKey    MWFRVMDVLYIXJF-BYPYZUCNSA-N;
+MW          165.207;      // g/mol [origin=calculated method=formula-sum]
+Tc          850.15;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          48.562;      // bar [origin=predictive method=joback]
+omega       1.4669;      // -   [origin=derived method=lee-kesler]
+Tb          653.26;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      75459.6;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.6897341  2375.4417  -146.122);
+    Trange        (200.0  673.3);
+}
+surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
+{
+    A     0.099539525;
+    B     0;
+    Tc    1005.02;
+    n     1.77884;
+    Tmin  200.0;
+    Tmax  653.3;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (34.534149 0.58860982 -0.000265566 1.7616633e-08);
+    Trange        (298.15  1000);
+}

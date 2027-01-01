@@ -1,0 +1,54 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: N -(3-fluorophenyl) 4-methylbenzenesulfonamide  (C13H12FNO2S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        n3Fluorophenyl4Methylbenzenesulfonamide;
+formula     C13H12FNO2S;
+reviewStatus interim;
+InChIKey    RURQKBCIJLIYIW-UHFFFAOYSA-N;
+MW          265.302;      // g/mol [origin=calculated method=formula-sum]
+Tb          729.18;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      70075.8;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.02338  2344.7574  -145.567);
+    Trange        (390.0  749.2);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1775.5201 -1.7271068 0.00058156644);
+    Trange        (390.0  729.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.6085969  0.00142423  0);
+    Trange        (390.0  729.2);
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.848502;
+        D     -9.88e-05;
+        E     0;
+        Tmin  390.0;
+        Tmax  729.2;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.070132158;
+    B     0;
+    Tc    1121.81;
+    n     1.76641;
+    Tmin  390.0;
+    Tmax  729.2;
+}

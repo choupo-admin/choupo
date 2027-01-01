@@ -1,0 +1,11 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: L-Histidine, amide, glycylglycyl-  (C10H16N6O3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        lHistidineAmideGlycylglycyl;
+formula     C10H16N6O3;
+reviewStatus interim;
+InChIKey    KDFGMGWMNRUAFZ-ZETCQYMHSA-N;
+MW          268.277;      // g/mol [origin=calculated method=formula-sum]

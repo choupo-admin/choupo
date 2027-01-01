@@ -1,0 +1,29 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: L-Asparagine, L-cysteinyl-  (C7H13N3O4S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        lAsparagineLCysteinyl;
+formula     C7H13N3O4S;
+reviewStatus interim;
+InChIKey    AYKQJQVWUYEZNU-IMJSIDKUSA-N;
+MW          235.258;      // g/mol [origin=calculated method=formula-sum]
+Tc          875.77;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          46.403;      // bar [origin=predictive method=joback]
+omega       1.7239;      // -   [origin=derived method=lee-kesler]
+Tb          688.33;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      50989.9;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.2539114  1876.9156  -110.497);
+    Trange        (200.0  708.3);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (45.568193 0.74357048 -0.00032608772 8.2751467e-09);
+    Trange        (298.15  1000);
+}

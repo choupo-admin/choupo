@@ -250,6 +250,72 @@ void Component::readAqueousMapping(const DictPtr& d)
     }
 }
 
+// THE VAN 'T HOFF FACTOR, never assumed.  DERIVED from the record's own ion
+// stoichiometry when it has one -- `dissociatesTo` (sum of the coefficients:
+// 1 + 1 = 2 for NaCl, 1 + 2 = 3 for CaCl2) or, for a mineral, the masters of
+// its dissolution less H, OH and water (the same bridge readAqueousMapping
+// derives) -- and a written `dissociation` that disagrees is refused (two
+// fields, one fact).  Otherwise the written `dissociation` is read.  With
+// neither, the factor is ABSENT and dissociation() refuses by name: a salt
+// read as nu = 1 halves its osmotic pressure in silence.  An explicit
+// `aqueousMapping` is a speciation bridge, not a colligative extent (CO2 maps
+// to HCO3 + H yet is a weak acid), so it does not set the factor.
+void Component::readDissociation(const DictPtr& d)
+{
+    hasNu_ = false;
+    nu_ = 1.0;
+    std::string from;
+    if (d->found("dissociatesTo"))
+    {
+        nu_ = 0.0;
+        auto d2t = d->subDict("dissociatesTo");
+        for (const auto& ion : d2t->keys()) nu_ += d2t->lookupScalar(ion);
+        hasNu_ = true;
+        from = "the sum of its `dissociatesTo` coefficients";
+    }
+    else if (!d->found("aqueousMapping") && d->found("solidPhases")
+             && !aqueousMapping_.empty())
+    {
+        nu_ = 0.0;
+        for (const auto& m : aqueousMapping_)
+        {
+            const std::string& k = m.species.key;
+            if (k == "H2O") continue;
+            nu_ += m.nu;
+        }
+        hasNu_ = nu_ > 0.0;
+        from = "the sum of the ions of its dissolution masters (less H, OH and water)";
+    }
+    if (d->found("dissociation"))
+    {
+        const scalar w = d->lookupScalar("dissociation");
+        if (hasNu_ && std::abs(w - nu_) > 1e-9)
+            throw std::runtime_error("component '" + name_ + "': `dissociation "
+                + std::to_string(w) + "` disagrees with " + from + " ("
+                + std::to_string(nu_) + ").  The factor is derived from the ion"
+                " stoichiometry; delete the written `dissociation` (or correct"
+                " the stoichiometry).");
+        if (!hasNu_) { nu_ = w; hasNu_ = true; }
+    }
+}
+
+void Component::refuseAbsentDissociation_() const
+{
+    throw std::runtime_error("component '" + name_ + "': the van 't Hoff factor"
+        " `dissociation` is not in its record and cannot be derived (no"
+        " `dissociatesTo`, no dissolution masters).  The osmotic pressure needs"
+        " it.  Remedy: write `dissociation 1;` for a molecular (non-ionising)"
+        " solute, or the ion map `dissociatesTo { <ion> <nu>; ... }` for a salt.");
+}
+
+void Component::refuseAbsentOmega_() const
+{
+    throw std::runtime_error("component '" + name_ + "': the acentric factor"
+        " `omega` is missing from its record, and the calculation asked for it"
+        " (cubic equation of state, corresponding-states estimate or Rackett"
+        " volume).  Remedy: add `omega <value>;` from a cited source.");
+}
+
 Component::HansenBlock Component::readHansenBlock(const DictPtr& h,
                                                   const std::string& owner)
 {
@@ -331,7 +397,11 @@ void Component::readFromDict(const DictPtr& d)
     //  `Pc` is in BAR in every record (the catalogue convention, bare); a
     //  declared unit is converted, never read as bar (DEV.md 4c C454).
     Pc_      = d->lookupScalarInOrDefault("Pc", 0.0, Dims::pressure, "bar");
-    omega_   = d->lookupScalarOrDefault("omega",   0.0);
+    //  `omega` ABSENT is ABSENT, never 0 (0 is a valid acentric factor --
+    //  argon -- so a default could not be told from a datum): omega() refuses
+    //  by the component's name when a consumer asks for it.
+    hasOmega_ = d->found("omega");
+    omega_   = hasOmega_ ? d->lookupScalar("omega") : 0.0;
     Tb_      = d->lookupScalarOrDefault("Tb",      0.0);
     Hvap_Tb_ = d->lookupScalarOrDefault("HvapTb",  0.0);
     Vliq_    = d->lookupScalarOrDefault("Vliq",    0.0);
@@ -439,16 +509,8 @@ void Component::readFromDict(const DictPtr& d)
     // (the colligative factor is its only speciation fact; a non-electrolyte
     // defaults to 1).  Two fields must never encode one fact -- when the map
     // exists, it is canonical and nu derives from it.
-    if (d->found("dissociatesTo"))
-    {
-        nu_ = 0.0;
-        auto d2t = d->subDict("dissociatesTo");
-        for (const auto& ion : d2t->keys()) nu_ += d2t->lookupScalar(ion);
-    }
-    else
-        nu_ = d->lookupScalarOrDefault("dissociation", 1.0);
-
     readAqueousMapping(d);
+    readDissociation(d);
 
     // Aqueous-speciation FACT (substance-level, classifier-read; ratified
     // 2026-07-26): `aqueousSpeciation none;` = curated fact that the
@@ -860,16 +922,22 @@ void Component::readFromDict(const DictPtr& d)
     //                                 // referenced to gas because the
     //                                 // compound never vaporises.
     // }
-    // dHf_298 (formation), s_298 (ABSOLUTE third-law entropy), dGf_298 (optional --
+    // dHf_298 (formation), s_298 (ABSOLUTE third-law entropy; a record without one
+    // loads and serves enthalpy, S298() refuses the rest), dGf_298 (optional --
     // formation Gibbs, used for validation; the engine derives G from dHf + s + the
     // elemental standard entropies).  The `referenceState` names the thermodynamic
     // STANDARD STATE the values are on (not merely the physical phase): idealGas
     // (298.15 K, 1 bar -- the default, at 1 bar), pureLiquid, pureSolid.
     if (d->found("standardThermochemistry"))
     {
+        const auto entropyIfStated = [](const DictPtr& b) -> std::optional<scalar>
+        {
+            if (!b->found("s_298")) return std::nullopt;
+            return b->lookupScalar("s_298");
+        };
         auto g = d->subDict("standardThermochemistry");
         Hf298_         = g->lookupScalar("dHf_298");
-        S298_          = g->lookupScalar("s_298");
+        S298_          = entropyIfStated(g);
         const std::string ref = g->lookupWordOrDefault("referenceState", "idealGas");
         refStateWord_ = ref;
         if      (ref == "idealGas")   naturalPhase_ = "gas";
@@ -879,6 +947,15 @@ void Component::readFromDict(const DictPtr& d)
                 "': standardThermochemistry.referenceState must be idealGas / "
                 "pureLiquid / pureSolid, got '" + ref + "'");
         hasGibbsData_  = true;
+        if (g->found("origin"))
+        {
+            const std::string o = g->lookupWord("origin");
+            if (o != "predictive")
+                throw std::runtime_error("Component '" + name_ +
+                    "': standardThermochemistry.origin '" + o + "' is not accepted."
+                    "  Accepted: predictive.  A measured datum carries no `origin`.");
+            predictedFormation_ = true;
+        }
         rungs_[ref] = { Hf298_, S298_ };
 
         //  ---- ADDITIONAL RUNGS (2026-08-07) ---------------------------------
@@ -916,7 +993,7 @@ void Component::readFromDict(const DictPtr& d)
                     " datum.  Put the values at the top level (they are the"
                     " declared rung) or change referenceState.");
             auto rd = g->subDict(r);
-            rungs_[r] = { rd->lookupScalar("dHf_298"), rd->lookupScalar("s_298") };
+            rungs_[r] = { rd->lookupScalar("dHf_298"), entropyIfStated(rd) };
         }
         if (g->found("vaporisation")) readVaporisationDatum_(g->subDict("vaporisation"));
     }
@@ -1300,7 +1377,7 @@ scalar Component::gasLegS_(scalar T) const
     if (!cpGas_)
         throw std::runtime_error("Component '" + name_ +
             "': s_formation gas leg needs idealGasHeatCapacity");
-    return S298_ + cpGas_->S(T, 298.15);
+    return S298() + cpGas_->S(T, 298.15);
 }
 
 scalar Component::h_formation(scalar T, const std::string& targetPhase) const
@@ -1509,13 +1586,13 @@ scalar Component::s_formation(scalar T_K, const std::string& targetPhase) const
     if (naturalPhase_ == targetPhase)
     {
         if (naturalPhase_ == "gas")    return gasLegS_(T_K);
-        if (naturalPhase_ == "liquid") return S298_ + sLiqIntegral(T_K);
-        if (naturalPhase_ == "solid")  return S298_ + sSolidIntegral(T_K);
+        if (naturalPhase_ == "liquid") return S298() + sLiqIntegral(T_K);
+        if (naturalPhase_ == "solid")  return S298() + sSolidIntegral(T_K);
     }
     if (naturalPhase_ == "gas" && targetPhase == "liquid")
-        return S298_ - sVap298() + sLiqIntegral(T_K);
+        return S298() - sVap298() + sLiqIntegral(T_K);
     if (naturalPhase_ == "liquid" && targetPhase == "gas")
-        return S298_ + sVap298() + sGasIntegral(T_K);
+        return S298() + sVap298() + sGasIntegral(T_K);
     //  Solid <-> liquid mirrors h_formation's DISSOLVED default: a solute
     //  goes into solution rather than melting, so no fusion entropy is
     //  released.  A record that opts in to real melting (a solid Cp AND a
@@ -1532,10 +1609,10 @@ scalar Component::s_formation(scalar T_K, const std::string& targetPhase) const
     if (naturalPhase_ == "solid" && targetPhase == "liquid")
     {
         const bool melting = (cpSolid_ != nullptr) && (subHfus_ > 0.0);
-        return S298_ + (melting ? subHfus_ / 298.15 : 0.0) + sLiqIntegral(T_K);
+        return S298() + (melting ? subHfus_ / 298.15 : 0.0) + sLiqIntegral(T_K);
     }
     if (naturalPhase_ == "liquid" && targetPhase == "solid")
-        return S298_ + sLiqIntegral(T_K);
+        return S298() + sLiqIntegral(T_K);
     if (naturalPhase_ == "solid" && targetPhase == "gas")
         throw std::runtime_error("Component '" + name_ +
             "': s_formation solid -> gas (sublimation) is not modelled, as in"
@@ -1548,6 +1625,7 @@ scalar Component::s_formation(scalar T_K, const std::string& targetPhase) const
 
 scalar Component::g_formation(scalar T_K, const std::string& targetPhase) const
 {
+    if (predictedFormation_) throw std::runtime_error(predictedFormationRefusal("its Gibbs energy of formation"));
     return h_formation(T_K, targetPhase) - T_K * s_formation(T_K, targetPhase);
 }
 
@@ -1834,6 +1912,23 @@ const Component::Rung& Component::rung(const std::string& r) const
     return it->second;
 }
 
+//  THE ONE PLACE THAT HANDS OUT s_298, and the one refusal when there is none.
+//  Never 0, never NaN: either would price an equilibrium constant with a
+//  plausible wrong number.
+scalar Component::S298(const std::string& rungWord) const
+{
+    const bool own = (rungWord == refStateWord_);
+    const std::optional<scalar>& s = own ? S298_ : rung(rungWord).S298;
+    if (s) return *s;
+    throw std::runtime_error("Component '" + name_ + "': `s_298` is missing from"
+        " standardThermochemistry" + (own ? std::string() : "." + rungWord)
+        + " (the standard entropy at 298.15 K, " + rungWord + ").  Its enthalpy is"
+          " served; an entropy, a Gibbs energy, an equilibrium constant or an"
+          " exergy is not, and no value is assumed.  Add `s_298 <J/(mol K)>;`,"
+          " with its citation, to that block of the component record (or of the"
+          " case's constant/components/" + name_ + ".dat).");
+}
+
 std::vector<std::string> Component::declaredRungs() const
 {
     std::vector<std::string> out;
@@ -1899,11 +1994,13 @@ scalar Component::s_pure_ig(scalar T) const
 
 scalar Component::g_pure_ig(scalar T) const
 {
+    if (predictedFormation_) throw std::runtime_error(predictedFormationRefusal("its ideal-gas Gibbs energy"));
     return gibbsFromH_ig(T, h_pure_ig(T));
 }
 
 scalar Component::gibbsFromH_ig(scalar T, scalar h) const
 {
+    if (predictedFormation_) throw std::runtime_error(predictedFormationRefusal("its ideal-gas Gibbs energy"));
     return h - T * s_pure_ig(T);
 }
 
@@ -1973,7 +2070,7 @@ void Component::buildVP_(std::size_t idx)
     //  resolved view lists them.)
     if (!vpd->found("Tc"))    vpd->insert("Tc",    Tc_);
     if (!vpd->found("Pc"))    vpd->insert("Pc",    Pc_);
-    if (!vpd->found("omega")) vpd->insert("omega", omega_);
+    if (!vpd->found("omega") && hasOmega_) vpd->insert("omega", omega_);   // absent stays absent
     if (!vpd->found("Tb") && Tb_ > 0.0) vpd->insert("Tb", Tb_);
     if (!vpd->found("owner")) vpd->insert("owner", name_);
     vp_ = VaporPressureModel::New(vpd);
@@ -2612,6 +2709,15 @@ void Component::readAssumedEnthalpyDatum(const DictPtr& d)
         std::cerr << "[sabotage] CHOUPO_ASSUMED_DATUM_SABOTAGE: '" << name_
                   << "' assumed datum set to " << Hf298_ << " J/mol\n";
     }
+}
+
+std::string Component::predictedFormationRefusal(const std::string& what) const
+{
+    return "component '" + name_ + "': " + what + " is REFUSED: its formation datum"
+        " is a PREDICTION (standardThermochemistry.origin predictive), and an"
+        " equilibrium constant is exponential in its error.  Declare the"
+        " equilibrium constant of the reaction, or give the record a measured"
+        " formation datum with its citation.";
 }
 
 std::string Component::assumedDatumRefusal(const std::string& what) const

@@ -1,0 +1,45 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,4,6-Heptatriynoic acid  (C7H2O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        246HeptatriynoicAcid;
+formula     C7H2O2;
+reviewStatus interim;
+InChIKey    LHTLEMZSLRTWAV-UHFFFAOYSA-N;
+MW          118.091;      // g/mol [origin=calculated method=formula-sum]
+Tb          492.17;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      44664.7;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.0884321  1730.6775  -68.2677);
+    Trange        (200.0  512.2);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1551.3822 -1.6836725 0.00068952395);
+    Trange        (200.0  492.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.8211418  0.00178302  0);
+    Trange        (200.0  492.2);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -11.599142;
+        B     1679.7739;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  492.2;
+    }
+}

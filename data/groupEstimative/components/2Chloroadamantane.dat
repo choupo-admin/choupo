@@ -1,25 +1,68 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 2-chloroadamantane  (C10H15Cl, CAS 7346-41-0)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 2-chlorotricyclo[3.3.1.1(3,7)]decane  (C10H15Cl)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        2Chloroadamantane;
 formula     C10H15Cl;
+reviewStatus interim;
 CAS         7346-41-0;
 InChIKey    DPCLLPAHJSYBTE-UHFFFAOYSA-N;
-MW          170.68;      // g/mol [origin=calculated method=formula-sum]
-Tc          700.64;      // K   [origin=predictive method=joback]
+MW          170.680;      // g/mol [origin=calculated method=formula-sum]
+Tc          736.63;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          28.719;      // bar [origin=predictive method=joback]
-omega       0.3592;      // -   [origin=predictive method=lee-kesler]
-Tb          480.98;      // K   [origin=predictive method=joback]
-HvapTb      41532.0;      // J/mol [origin=predictive method=joback]
+omega       0.3592;      // -   [origin=derived method=lee-kesler]
+Tb          505.69;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      44411.0;      // J/mol [origin=derived method=Clapeyron]
+Tm          468.10;      // K   [origin=measured doi=10.1016/j.tca.2016.06.014]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (3.9103453  1680.669  -75.2569);
+    Trange        (468.1  525.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.0817222  0.0014749  0);
+    Trange        (468.1  505.7);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.421528;
+        B     2564.9524;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  468.1;
+        Tmax  505.7;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.9257712;
+        D     -0.00077074;
+        E     0;
+        Tmin  468.1;
+        Tmax  505.7;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.043617855;
+    B     0;
+    Tc    777.98;
+    n     0.7339;
+    Tmin  468.1;
+    Tmax  505.7;
 }
 idealGasHeatCapacity
 {
@@ -30,11 +73,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH2; count 5; } { group CH; count 4; } { group CHCl; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CHCl; count 1; } { group c-CH2; count 5; } { group c-CH; count 4; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2_ring; count 5; } { group CH_ring; count 5; } { group Cl; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-chloranyladamantane" "adamantane, 2-chloro" "ambap7346-41-0" "2-chlorotricyclo(3.3.1.13,7)decane" "adamantane,2-chloro- (6ci,7ci,8ci);2-adamantyl chloride;2-chloradamantane;tricyclo[3.3.1.13,7]decane,2-chloro-;" );
-standardThermochemistry
-{
-    dHf_298   -93910.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     243.35;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=176120.0
-}

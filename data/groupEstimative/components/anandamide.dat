@@ -1,25 +1,67 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: anandamide  (C22H37NO2, CAS 94421-68-8)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: Anandamide  (C22H37NO2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        anandamide;
 formula     C22H37NO2;
+reviewStatus interim;
 CAS         94421-68-8;
 InChIKey    LGEQQWMQCRIYKG-DOFZRALJSA-N;
 MW          347.543;      // g/mol [origin=calculated method=formula-sum]
-Tc          1121.23;      // K   [origin=predictive method=joback]
+Tc          622.45;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          11.460;      // bar [origin=predictive method=joback]
-omega       1.0922;      // -   [origin=predictive method=lee-kesler]
-Tb          915.82;      // K   [origin=predictive method=joback]
-HvapTb      94259.0;      // J/mol [origin=predictive method=joback]
+omega       1.0922;      // -   [origin=derived method=lee-kesler]
+Tb          508.41;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      51983.4;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (3.8227551  1386.9713  -145.048);
+    Trange        (200.0  528.4);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1285.5225 -1.2227436 0.0004489048);
+    Trange        (200.0  508.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  6.2598361  0.001069  0);
+    Trange        (200.0  508.4);
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.246263;
+        D     -0.0014377;
+        E     0;
+        Tmin  200.0;
+        Tmax  508.4;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.078491702;
+    B     0;
+    Tc    782.17;
+    n     1.54592;
+    Tmin  200.0;
+    Tmax  508.4;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -333169.5;      // J/mol ideal gas [network, indicative only]
+    s_298     1046.256;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 173502.0; }
 }
 idealGasHeatCapacity
 {
@@ -30,11 +72,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 1; } { group CH2; count 11; } { group CH=CH; count 4; } { group OH; count 1; } { group CONHCH2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 11; } { group CH=CH; count 4; } { group OH_p; count 1; } { group CONHCH2; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2; count 12; } { group dCH; count 8; } { group OH; count 1; } { group CdO; count 1; } { group NH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "(5z,8z,11z,14z)-n-(2-hydroxyethyl)icosa-5,8,11,14-tetraenamide" "arachidonylethanolamide" "arachidonoyl ethanolamide" "n-arachidonoyl-2-hydroxyethylamide" "5,8,11,14-eicosatetraenoylethanolamide" "anandamide (20.4, n-6)" "arachidonoyl-ea" "arachidonoylethanolamide" "n-(2-hydroxyethyl)anachidonamide" "n-arachidonoyl ethanolamine" "aea" "n-arachidonoylethanolamine" );
-standardThermochemistry
-{
-    dHf_298   -239870.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     1104.87;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=278890.0
-}

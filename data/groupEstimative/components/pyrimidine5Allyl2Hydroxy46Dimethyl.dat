@@ -1,0 +1,63 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyrimidine, 5-allyl-2-hydroxy-4,6-dimethyl-  (C9H12N2O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        pyrimidine5Allyl2Hydroxy46Dimethyl;
+formula     C9H12N2O;
+reviewStatus interim;
+InChIKey    GYWICJQUSKSJKS-UHFFFAOYSA-N;
+MW          164.208;      // g/mol [origin=calculated method=formula-sum]
+Tc          903.40;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          39.655;      // bar [origin=predictive method=joback]
+omega       0.7567;      // -   [origin=derived method=lee-kesler]
+Tb          649.40;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      63709.5;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.1693933  2196.9675  -121.749);
+    Trange        (200.0  669.4);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1473.6264 -1.4334927 0.00051453328);
+    Trange        (200.0  649.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.324107  0.00151733  0);
+    Trange        (200.0  649.4);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -16.633482;
+        B     4013.9019;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  649.4;
+    }
+}
+surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
+{
+    A     0.070787054;
+    B     0;
+    Tc    999.08;
+    n     1.73616;
+    Tmin  200.0;
+    Tmax  649.4;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-32.979792 0.99692487 -0.00066723232 1.7338061e-07);
+    Trange        (298.15  1000);
+}

@@ -14,7 +14,7 @@ MW          234.251;      // g/mol [origin=calculated method=formula-sum]
 Tc          908.61;      // K   [origin=predictive method=joback]
 Pc          26.272;      // bar [origin=predictive method=joback]
 omega       0.8819;      // -   [origin=predictive method=lee-kesler]
-Tb          684.14;      // K   [origin=predictive method=joback]
+Tb          684.14;      // K   [origin=predictive method=joback]  indicative only: Joback runs 40-60 K high here
 HvapTb      66218.0;      // J/mol [origin=predictive method=joback]
 
 vaporPressure
@@ -35,6 +35,7 @@ groups
 aliases     ( "1-(5,8-dimethoxy-2h-chromen-3-yl)ethanone" "5,8-dimethoxy-2h-1-benzopyran-3-yl methyl ketone" "ketone, 5,8-dimethoxy-2h-1-benzopyran-3-yl methyl" "ethanone, 1-(5,8-dimethoxy-2h-1-benzopyran-3-yl)-" "ethanone, 1-(5,8-dimethoxy-2h-1-benzopyran-3-yl)- (9ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -485260.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     463.86;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-206250.0
 }

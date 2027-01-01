@@ -1,0 +1,58 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: octadecane, 1-(bis-2-hydroxybutyl)amino-  (C26H55NO2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        octadecane1Bis2HydroxybutylAmino;
+formula     C26H55NO2;
+reviewStatus interim;
+InChIKey    NBJGZCOYHMHAAP-UHFFFAOYSA-N;
+MW          413.731;      // g/mol [origin=calculated method=formula-sum]
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1193.2498 -1.1150065 0.00039880747);
+    Trange        (200.0  550.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  6.6051689  0.00092904  0);
+    Trange        (200.0  550.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -18.379648;
+        B     4897.5166;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  550.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.3385866;
+        D     -0.00124447;
+        E     0;
+        Tmin  200.0;
+        Tmax  550.0;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.082376644;
+    B     0;
+    Tc    1153.85;
+    n     3.09342;
+    Tmin  200.0;
+    Tmax  550.0;
+}

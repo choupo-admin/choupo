@@ -1,0 +1,39 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 16.alpha.,17-epoxypregn-4-ene-3,20-dione  (C21H28O3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        16Alpha17Epoxypregn4Ene320Dione;
+formula     C21H28O3;
+reviewStatus interim;
+InChIKey    LHNVKVKZPHUYQO-SRWWVFQWSA-N;
+MW          328.452;      // g/mol [origin=calculated method=formula-sum]
+Tc          860.61;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          18.420;      // bar [origin=predictive method=joback]
+omega       0.8798;      // -   [origin=derived method=lee-kesler]
+Tb          664.96;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      37716.1;      // J/mol [origin=derived method=Clapeyron]
+Tm          478.65;      // K   [origin=measured doi=10.1021/je050195w]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (2.6017435  1512.6381  -82.2876);
+    Trange        (478.6  685.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  6.1770022  0.00054206  0);
+    Trange        (478.6  665.0);
+}
+surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
+{
+    A     0.048554992;
+    B     0;
+    Tc    1023.02;
+    n     1.26228;
+    Tmin  478.6;
+    Tmax  665.0;
+}

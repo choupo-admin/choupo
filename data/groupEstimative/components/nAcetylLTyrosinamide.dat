@@ -1,0 +1,45 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: N-Acetyl-L-tyrosinamide  (C11H14N2O3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        nAcetylLTyrosinamide;
+formula     C11H14N2O3;
+reviewStatus interim;
+InChIKey    UECDWMGGNAYEKF-JTQLQIEISA-N;
+MW          222.244;      // g/mol [origin=calculated method=formula-sum]
+Tc          927.04;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          39.555;      // bar [origin=predictive method=joback]
+omega       1.3457;      // -   [origin=derived method=lee-kesler]
+Tb          713.19;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      81066.4;      // J/mol [origin=derived method=Clapeyron]
+Tm          498.00;      // K   [origin=measured doi=10.1016/j.jct.2006.03.015]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.4845512  2409.6426  -175.186);
+    Trange        (498.0  733.2);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1991.1804 -2.37224 0.00090837222);
+    Trange        (498.0  713.2);
+}
+surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
+{
+    A     0.077224054;
+    B     0;
+    Tc    1097.22;
+    n     1.80681;
+    Tmin  498.0;
+    Tmax  713.2;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-15.10224 1.0545854 -0.00067323968 1.5941897e-07);
+    Trange        (298.15  1000);
+}

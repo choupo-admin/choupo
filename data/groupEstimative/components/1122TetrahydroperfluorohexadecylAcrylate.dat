@@ -14,7 +14,7 @@ MW          818.205;      // g/mol [origin=calculated method=formula-sum]
 Tc          764.27;      // K   [origin=predictive method=joback]
 Pc          6.145;      // bar [origin=predictive method=joback]
 omega       0.5047;      // -   [origin=predictive method=lee-kesler]
-Tb          622.83;      // K   [origin=predictive method=joback]
+Tb          622.83;      // K   [origin=predictive method=joback]  indicative only: Joback runs 40-60 K high here
 HvapTb      22788.0;      // J/mol [origin=predictive method=joback]
 
 vaporPressure
@@ -30,11 +30,13 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH2; count 2; } { group CH2=CH; count 1; } { group CF3; count 1; } { group CF2; count 13; } { group COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 2; } { group CH2=CH; count 1; } { group CF3; count 1; } { group CF2; count 13; } { group COO; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2; count 2; } { group C; count 14; } { group dCH2; count 1; } { group dCH; count 1; } { group F; count 29; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "3,3,4,4,5,5,6,6,7,7,8,8,9,9,10,10,11,11,12,12,13,13,14,14,15,15,16,16,16-nonacosakis(fluoranyl)hexadecyl prop-2-enoate" "3,3,4,4,5,5,6,6,7,7,8,8,9,9,10,10,11,11,12,12,13,13,14,14,15,15,16,16,16-nonacosafluorohexadecyl acrylate" "2-propenoic acid, 3,3,4,4,5,5,6,6,7,7,8,8,9,9,10,10,11,11,12,12,13,13,14,14,15,15,16,16,16-nonacosafluorohexadecyl ester" "2-propenoic acid,3,3,4,4,5,5,6,6,7,7,8,8,9,9,10,10,11,11,12,12,13,13,14,14,15,15,16,16,16-nonacosafluorohexadecylester" "3,3,4,4,5,5,6,6,7,7,8,8,9,9,10,10,11,11,12,12,13,13,14,14,15,15,16,16,16-nonacosafluorohexadecyl prop-2-enoate" "acrylicacid, 3,3,4,4,5,5,6,6,7,7,8,8,9,9,10,10,11,11,12,12,13,13,14,14,15,15,16,16,16-nonacosafluorohexadecylester (8ci); 2-(perfluorotetradecyl)ethyl acrylate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -6437030.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1317.85;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-5723160.0
 }

@@ -30,11 +30,13 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 1; } { group C; count 1; } { group Br; count 3; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group C; count 1; } { group Br; count 3; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group C; count 1; } { group Br; count 3; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1,1,1-tris(bromanyl)ethane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -14370.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     348.16;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=11760.0
 }

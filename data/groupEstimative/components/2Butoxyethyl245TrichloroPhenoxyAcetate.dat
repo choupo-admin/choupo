@@ -1,0 +1,67 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-Butoxyethyl (2,4,5-trichloro-phenoxy)acetate  (C14H17Cl3O4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        2Butoxyethyl245TrichloroPhenoxyAcetate;
+formula     C14H17Cl3O4;
+reviewStatus interim;
+InChIKey    GLDWASBMYWLQGG-UHFFFAOYSA-N;
+MW          355.636;      // g/mol [origin=calculated method=formula-sum]
+Tc          854.84;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          17.132;      // bar [origin=predictive method=joback]
+omega       1.0245;      // -   [origin=derived method=lee-kesler]
+Tb          674.06;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      67416.7;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.2890501  2367.2203  -121.398);
+    Trange        (200.0  694.1);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1610.2128 -1.3231558 0.00041370542);
+    Trange        (200.0  674.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.9566317  0.00114044  0);
+    Trange        (200.0  674.1);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -14.923005;
+        B     3391.8447;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  674.1;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.9347214;
+        D     -0.00031098;
+        E     0;
+        Tmin  200.0;
+        Tmax  674.1;
+    }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (15.430999 1.4217752 -0.00093414201 2.3863923e-07);
+    Trange        (298.15  1000);
+}

@@ -1,0 +1,77 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Dihydro-o-xylene  (C8H12)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        dihydroOXylene;
+formula     C8H12;
+reviewStatus interim;
+InChIKey    CJSMAFKHKCZRCX-UHFFFAOYSA-N;
+MW          108.184;      // g/mol [origin=calculated method=formula-sum]
+Tc          601.18;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          32.954;      // bar [origin=predictive method=joback]
+omega       0.2453;      // -   [origin=derived method=lee-kesler]
+Tb          396.25;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      36773.4;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.1886807  1430.2922  -54.3183);
+    Trange        (200.0  416.3);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1186.2118 -1.3341335 0.00058017608);
+    Trange        (200.0  396.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.7398778  0.00187332  0);
+    Trange        (200.0  396.3);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -11.38827;
+        B     1270.0189;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  396.3;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.531672;
+        D     -0.00177625;
+        E     0;
+        Tmin  200.0;
+        Tmax  396.3;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.071477414;
+    B     0;
+    Tc    609.62;
+    n     1.41018;
+    Tmin  200.0;
+    Tmax  396.3;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   51045.5;      // J/mol ideal gas [network, indicative only]
+    s_298     372.606;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 39434.0; }
+}

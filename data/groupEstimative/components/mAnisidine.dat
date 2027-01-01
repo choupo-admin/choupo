@@ -1,40 +1,91 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: m-anisidine  (C7H9NO, CAS 536-90-3)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: aniline, 3-methoxy-  (C7H9NO)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        mAnisidine;
 formula     C7H9NO;
+reviewStatus interim;
 CAS         536-90-3;
 InChIKey    NCBZRJODKRCREW-UHFFFAOYSA-N;
 MW          123.155;      // g/mol [origin=calculated method=formula-sum]
-Tc          712.19;      // K   [origin=predictive method=joback]
+Tc          751.92;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          42.496;      // bar [origin=predictive method=joback]
-omega       0.4907;      // -   [origin=predictive method=lee-kesler]
-Tb          486.37;      // K   [origin=predictive method=joback]
-HvapTb      47165.0;      // J/mol [origin=predictive method=joback]
+omega       0.4907;      // -   [origin=derived method=lee-kesler]
+Tb          513.50;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      53464.4;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.6744595  2058.1292  -72.6726);
+    Trange        (270.0  533.5);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1490.1837 -1.4177535 0.00051031929);
+    Trange        (270.0  513.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.9750128  0.00164503  0);
+    Trange        (270.0  513.5);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.75404;
+        B     2321.0901;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  270.0;
+        Tmax  513.5;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.602715;
+        D     -0.00043425;
+        E     0;
+        Tmin  270.0;
+        Tmax  513.5;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.06620721;
+    B     0;
+    Tc    790.01;
+    n     0.796684;
+    Tmin  270.0;
+    Tmax  513.5;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (8.91 0.52912 -0.00025356 2.89e-08);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-25.771719 0.71782861 -0.00049963246 1.389684e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -69038.5;      // J/mol ideal gas [network, indicative only]
+    s_298     394.690;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 68489.0; }
 }
 groups
 {
     unifac ( { group ACH; count 4; } { group AC; count 1; } { group CH3O; count 1; } { group ACNH2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 4; } { group AC; count 1; } { group CH3O; count 1; } { group ACNH2; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group dCH_ring; count 4; } { group dC_ring; count 2; } { group O; count 1; } { group NH2; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "3-methoxyaniline" "3-aminoanisole" "m-methoxyaniline" "3-methoxybenzenamine" "benzenamine, 3-methoxy-" "m-aminoanisole" "3-anisidine" "m-anisylamine" "1-amino-3-methoxybenzene" "3-methoxyphenylamine" "3-methoxy-phenylamine" "(3-methoxyphenyl)-amine" );
-standardThermochemistry
-{
-    dHf_298   -61180.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     378.95;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=72290.0
-}

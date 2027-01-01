@@ -11,16 +11,8 @@ formula     C16H19ClN2O;
 CAS         5560-77-0;
 InChIKey    OJFSXZCBGQGRNV-INIZCTEOSA-N;
 MW          290.791;      // g/mol [origin=calculated method=formula-sum]
-Tc          986.62;      // K   [origin=predictive method=joback]
-Pc          21.553;      // bar [origin=predictive method=joback]
-omega       0.8358;      // -   [origin=predictive method=lee-kesler]
-Tb          749.57;      // K   [origin=predictive method=joback]
-HvapTb      71084.0;      // J/mol [origin=predictive method=joback]
+// Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
 
-vaporPressure
-{
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
-}
 idealGasHeatCapacity
 {
     model         polynomial;   // J/(mol K), T in K [est: joback_gc]
@@ -30,11 +22,13 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 1; } { group CH2; count 1; } { group ACH; count 4; } { group ACCH; count 1; } { group CH2O; count 1; } { group CH3N; count 1; } { group C5H4N; count 1; } { group ACCl; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 1; } { group ACH; count 7; } { group ACCH; count 1; } { group CH2O; count 1; } { group CH3N; count 1; } { group AC2HN; count 1; } { group ACCl; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group CH2; count 2; } { group CH; count 1; } { group dCH_ring; count 8; } { group dC_ring; count 3; } { group Cl; count 1; } { group O; count 1; } { group N; count 1; } { group Nd_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-[(s)-(4-chlorophenyl)-pyridin-2-yl-methoxy]-n,n-dimethyl-ethanamine" "rotoxaminum" "twiston" "(-)-2-(p-chloro-alpha-(2-(dimethylamino)ethoxy)benzyl)pyridine" "levocarbinoxamine" "(l)-carbinoxamine" "(-)-carbinoxamine" "rotoxamine [usan]" "rotoxamine (usan/inn)" "(s)-(-)-carbinoxamine" "2-[(s)-(4-chlorophenyl)(pyridin-2-yl)methoxy]-n,n-dimethylethanamine" "(-)-2-(4-chlor-alpha-(2-dimethylaminoethoxy)benzyl)pyridin" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   35100.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     624.17;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=367490.0
 }

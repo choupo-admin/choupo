@@ -1,0 +1,57 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: butanedioic acid, 2,2-dimethyl-3-oxo-  (C6H8O5)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        butanedioicAcid22Dimethyl3Oxo;
+formula     C6H8O5;
+reviewStatus interim;
+InChIKey    XDZAKVWAWKCHGM-UHFFFAOYSA-N;
+MW          160.125;      // g/mol [origin=calculated method=formula-sum]
+Tc          749.77;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          42.496;      // bar [origin=predictive method=joback]
+omega       1.1764;      // -   [origin=derived method=lee-kesler]
+Tb          565.03;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      70676.1;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (5.1760527  2311.8657  -117.893);
+    Trange        (200.0  585.0);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1650.5982 -1.2631863 0.00038333592);
+    Trange        (200.0  565.0);
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.4148854;
+        D     -0.00122923;
+        E     0;
+        Tmin  200.0;
+        Tmax  565.0;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.051631328;
+    B     0;
+    Tc    869.28;
+    n     0.630551;
+    Tmin  200.0;
+    Tmax  565.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (31.82224 0.56205019 -0.00030737588 5.0264564e-08);
+    Trange        (298.15  1000);
+}

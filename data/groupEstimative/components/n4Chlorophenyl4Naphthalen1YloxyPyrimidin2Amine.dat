@@ -1,0 +1,33 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: N-(4-chlorophenyl)-4-(naphthalen-1-yloxy)pyrimidin-2-amine  (C20H14ClN3O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        n4Chlorophenyl4Naphthalen1YloxyPyrimidin2Amine;
+formula     C20H14ClN3O;
+reviewStatus interim;
+InChIKey    QJIOPBBUCKKNLU-UHFFFAOYSA-N;
+MW          347.802;      // g/mol [origin=calculated method=formula-sum]
+Tm          431.19;      // K   [origin=measured doi=10.1021/je5003626]
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1700.6219 -1.6790013 0.00059160943);
+    Trange        (431.2  550.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  6.1490439  0.00083071  0);
+    Trange        (431.2  550.0);
+}
+surfaceTension   // network, screening only
+{
+    A     0.096999789;
+    B     0;
+    Tc    1153.85;
+    n     2.78616;
+    Tmin  431.2;
+    Tmax  550.0;
+}

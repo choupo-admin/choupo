@@ -1,0 +1,71 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Dotriacontylbenzene  (C38H70)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        dotriacontylbenzene;
+formula     C38H70;
+reviewStatus interim;
+InChIKey    AQIVNJAXPFUTAY-UHFFFAOYSA-N;
+MW          526.978;      // g/mol [origin=calculated method=formula-sum]
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1108.9451 -0.98639683 0.00033924609);
+    Trange        (200.0  550.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  6.7417267  0.00097219  0);
+    Trange        (200.0  550.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.503172;
+        B     2698.6841;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  550.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.5110024;
+        D     -0.00098393;
+        E     0;
+        Tmin  200.0;
+        Tmax  550.0;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.10305283;
+    B     0;
+    Tc    1153.85;
+    n     3.73051;
+    Tmin  200.0;
+    Tmax  550.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-170.2584 4.0090403 -0.0025418048 6.516015e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -590759.5;      // J/mol ideal gas [network, indicative only]
+    s_298     1529.922;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 188650.0; }
+}

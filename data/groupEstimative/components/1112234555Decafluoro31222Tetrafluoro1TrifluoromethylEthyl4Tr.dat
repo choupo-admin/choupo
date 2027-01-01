@@ -1,0 +1,65 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,1,1,2,2,3,4,5,5,5-decafluoro-3-[1,2,2,2-tetrafluoro-1-(trifluoromethyl)ethyl]-4-(trifluoromethyl)pentane  (C9F20)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        1112234555Decafluoro31222Tetrafluoro1TrifluoromethylEthyl4Tr;
+formula     C9F20;
+reviewStatus interim;
+InChIKey    GEXSLRJJTOFEMA-UHFFFAOYSA-N;
+MW          488.059;      // g/mol [origin=calculated method=formula-sum]
+Tc          511.98;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          12.655;      // bar [origin=predictive method=joback]
+omega       0.6682;      // -   [origin=derived method=lee-kesler]
+Tb          397.67;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      38074.1;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network anchored to measurements
+    // sources: doi:10.1016/j.fluid.2014.02.027
+    coefficients  (3.8487658  1174.3758  -92.0808);
+    Trange        (290.0  417.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.8453488  0.00125721  0);
+    Trange        (290.0  397.7);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -11.445414;
+        B     1443.2449;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  290.0;
+        Tmax  397.7;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -2.2766364;
+        D     -0.00167288;
+        E     0;
+        Tmin  290.0;
+        Tmax  397.7;
+    }
+}
+surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
+{
+    A     0.054542337;
+    B     0;
+    Tc    611.79;
+    n     1.87519;
+    Tmin  290.0;
+    Tmax  397.7;
+}

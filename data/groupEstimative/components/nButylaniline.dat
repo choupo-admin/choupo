@@ -1,40 +1,91 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: n-butylaniline  (C10H15N, CAS 1126-78-9)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: aniline, N-n-butyl-  (C10H15N)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        nButylaniline;
 formula     C10H15N;
+reviewStatus interim;
 CAS         1126-78-9;
 InChIKey    VSHTWPWTCXQLQN-UHFFFAOYSA-N;
 MW          149.237;      // g/mol [origin=calculated method=formula-sum]
-Tc          711.68;      // K   [origin=predictive method=joback]
+Tc          715.59;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          29.730;      // bar [origin=predictive method=joback]
-omega       0.5437;      // -   [origin=predictive method=lee-kesler]
-Tb          505.25;      // K   [origin=predictive method=joback]
-HvapTb      46566.0;      // J/mol [origin=predictive method=joback]
+omega       0.5437;      // -   [origin=derived method=lee-kesler]
+Tb          508.02;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      51722.1;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.4474264  1884.7053  -83.7047);
+    Trange        (260.0  528.0);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1239.1789 -1.1336692 0.00039724649);
+    Trange        (260.0  508.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.2220196  0.00147544  0);
+    Trange        (260.0  508.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.507817;
+        B     2026.094;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  260.0;
+        Tmax  508.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.6839524;
+        D     -0.00083098;
+        E     0;
+        Tmin  260.0;
+        Tmax  508.0;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.053535513;
+    B     0;
+    Tc    781.58;
+    n     0.98426;
+    Tmin  260.0;
+    Tmax  508.0;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-41.317 0.95112 -0.0006 1.438e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-47.575253 0.99117112 -0.00068170375 1.9127851e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   24192.0;      // J/mol ideal gas [network, expected within the project tolerance]
+    s_298     473.873;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 67054.0; }
 }
 groups
 {
     unifac ( { group CH3; count 1; } { group CH2; count 2; } { group ACH; count 5; } { group AC; count 1; } { group CH2NH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 2; } { group ACH; count 5; } { group AC; count 1; } { group CH2NH; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2; count 3; } { group dCH_ring; count 5; } { group dC_ring; count 1; } { group NH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "benzenamine, n-butyl-" "aniline, n-butyl-" "4-(phenylamino)butane" "n-(n-butyl)aniline" "n-butylbenzenamine" "benzamine, n-butyl-" "n-phenyl-n-butylamine" "butylphenylamine" "n-butyl aniline" "butyl-phenyl-amine" "n-phenylbutylamine" "m741" );
-standardThermochemistry
-{
-    dHf_298   40270.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     479.77;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=235120.0
-}

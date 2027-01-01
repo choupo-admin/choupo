@@ -11,16 +11,8 @@ formula     C20H30O3;
 CAS         145-12-0;
 InChIKey    RXXBBHGCAXVBES-XMUHMHRVSA-N;
 MW          318.457;      // g/mol [origin=calculated method=formula-sum]
-Tc          1189.39;      // K   [origin=predictive method=joback]
-Pc          20.680;      // bar [origin=predictive method=joback]
-omega       1.4292;      // -   [origin=predictive method=lee-kesler]
-Tb          958.19;      // K   [origin=predictive method=joback]
-HvapTb      95776.0;      // J/mol [origin=predictive method=joback]
+// Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
 
-vaporPressure
-{
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
-}
 idealGasHeatCapacity
 {
     model         polynomial;   // J/(mol K), T in K [est: joback_gc]
@@ -30,11 +22,13 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 3; } { group CH2; count 7; } { group CH; count 3; } { group C; count 3; } { group OH; count 2; } { group CH2CO; count 1; } { group C=C; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 3; } { group CH2CO; count 1; } { group C=C; count 1; } { group c-CH2; count 7; } { group c-CH; count 3; } { group c-C; count 3; } { group OH_t; count 2; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 3; } { group CH2_ring; count 8; } { group CH_ring; count 3; } { group C_ring; count 3; } { group dC_ring; count 2; } { group OH; count 2; } { group CdO_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "(8r,9s,10r,13s,14s,17s)-10,13,17-trimethyl-4,17-bis(oxidanyl)-2,6,7,8,9,11,12,14,15,16-decahydro-1h-cyclopenta[a]phenanthren-3-one" "anamidol" "oranabol" "aranabol" "theranabol" "4-hydroxy-17-methyltestosterone" "ossimesterone" "oximesterona" "oximesteronum" "oxymesteronum" "oxymestrone" "balnimax" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -598010.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     770.74;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-117400.0
 }

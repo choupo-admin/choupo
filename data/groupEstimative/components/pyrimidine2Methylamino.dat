@@ -1,0 +1,63 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyrimidine, 2-methylamino-  (C5H7N3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        pyrimidine2Methylamino;
+formula     C5H7N3;
+reviewStatus interim;
+InChIKey    BQNXHDSGGRTFNX-UHFFFAOYSA-N;
+MW          109.132;      // g/mol [origin=calculated method=formula-sum]
+Tc          885.85;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          45.043;      // bar [origin=predictive method=joback]
+omega       0.4263;      // -   [origin=derived method=lee-kesler]
+Tb          593.97;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      63562.8;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.6542739  2296.1735  -100.011);
+    Trange        (200.0  614.0);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1578.8331 -1.7410202 0.00069927854);
+    Trange        (200.0  594.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.8459857  0.00162341  0);
+    Trange        (200.0  594.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.894838;
+        B     2798.5835;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  594.0;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.081529039;
+    B     0;
+    Tc    913.79;
+    n     1.40637;
+    Tmin  200.0;
+    Tmax  594.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-14.730959 0.46478671 -0.00030440017 7.3083465e-08);
+    Trange        (298.15  1000);
+}

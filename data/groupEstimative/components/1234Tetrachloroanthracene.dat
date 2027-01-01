@@ -1,0 +1,51 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,2,3,4-Tetrachloroanthracene  (C14H6Cl4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        1234Tetrachloroanthracene;
+formula     C14H6Cl4;
+reviewStatus interim;
+InChIKey    GGOFJXABVRZLJH-UHFFFAOYSA-N;
+MW          316.002;      // g/mol [origin=calculated method=formula-sum]
+Tc          985.22;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          25.925;      // bar [origin=predictive method=joback]
+omega       0.7414;      // -   [origin=derived method=lee-kesler]
+Tb          729.19;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      62286.7;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.781174  2329.569  -112.161);
+    Trange        (430.0  749.2);
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -2.205652;
+        D     5.87e-05;
+        E     0;
+        Tmin  430.0;
+        Tmax  729.2;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.061089351;
+    B     0;
+    Tc    1121.83;
+    n     1.64103;
+    Tmin  430.0;
+    Tmax  729.2;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-51.082451 1.381766 -0.0012295894 4.3531266e-07);
+    Trange        (298.15  1000);
+}

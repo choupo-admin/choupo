@@ -14,7 +14,7 @@ MW          208.301;      // g/mol [origin=calculated method=formula-sum]
 Tc          870.03;      // K   [origin=predictive method=joback]
 Pc          22.419;      // bar [origin=predictive method=joback]
 omega       0.7018;      // -   [origin=predictive method=lee-kesler]
-Tb          647.64;      // K   [origin=predictive method=joback]
+Tb          647.64;      // K   [origin=predictive method=joback]  indicative only: Joback runs 40-60 K high here
 HvapTb      56419.0;      // J/mol [origin=predictive method=joback]
 
 vaporPressure
@@ -30,11 +30,13 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 3; } { group CH2; count 3; } { group C; count 1; } { group CH3CO; count 1; } { group CH2CO; count 1; } { group C=C; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 3; } { group CH2; count 2; } { group CH3CO; count 1; } { group CH2CO; count 1; } { group C=C; count 1; } { group c-CH2; count 1; } { group c-C; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 4; } { group CH2; count 2; } { group CH2_ring; count 2; } { group C_ring; count 1; } { group dC_ring; count 2; } { group CdO; count 1; } { group CdO_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2,4,4-trimethyl-3-(3-oxidanylidenebutyl)cyclohex-2-en-1-one" "2,4,4-trimethyl-3-(3-oxobutyl)-2-cyclohexen-1-one" "2,4,4-trimethyl-3-(3-oxobutyl)cyclohex-2-en-1-one" "2-cyclohexen-1-one, 2,4,4-trimethyl-3-(3-oxobutyl)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -457530.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     599.61;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-163270.0
 }

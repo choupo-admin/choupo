@@ -1,0 +1,42 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Hexachlorobiphenyl  (C12H4Cl6)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        hexachlorobiphenyl;
+formula     C12H4Cl6;
+reviewStatus interim;
+InChIKey    RUEIBQJFGMERJD-UHFFFAOYSA-N;
+MW          360.864;      // g/mol [origin=calculated method=formula-sum]
+Tc          965.47;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          24.507;      // bar [origin=predictive method=joback]
+omega       0.7349;      // -   [origin=derived method=lee-kesler]
+Tb          717.02;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      59204.1;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.6693375  2231.4046  -107.946);
+    Trange        (200.0  737.0);
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -2.1601162;
+        D     -0.00025489;
+        E     0;
+        Tmin  200.0;
+        Tmax  717.0;
+    }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (0.87026473 1.2175271 -0.0011247391 4.0730134e-07);
+    Trange        (298.15  1000);
+}

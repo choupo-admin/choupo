@@ -1,0 +1,29 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Glycophen  (C13H13Cl2N3O3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        glycophen;
+formula     C13H13Cl2N3O3;
+reviewStatus interim;
+InChIKey    ONUFESLQCSAYKA-UHFFFAOYSA-N;
+MW          330.165;      // g/mol [origin=calculated method=formula-sum]
+Tc          771.48;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          26.958;      // bar [origin=predictive method=joback]
+omega       1.2943;      // -   [origin=derived method=lee-kesler]
+Tb          604.79;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      34756.1;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (2.4181946  1172.6218  -118.727);
+    Trange        (200.0  624.8);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1744.6655 -1.7167772 0.00062957346);
+    Trange        (200.0  604.8);
+}

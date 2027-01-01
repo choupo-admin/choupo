@@ -1,0 +1,83 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyrazole, 5-amino-3-methyl-1-pentyl-  (C9H17N3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        pyrazole5Amino3Methyl1Pentyl;
+formula     C9H17N3;
+reviewStatus interim;
+InChIKey    OPUVWTMPLSEWQX-UHFFFAOYSA-N;
+MW          167.256;      // g/mol [origin=calculated method=formula-sum]
+Tc          828.58;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          31.002;      // bar [origin=predictive method=joback]
+omega       0.7526;      // -   [origin=derived method=lee-kesler]
+Tb          606.05;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      63085.1;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.5221099  2273.6139  -102.631);
+    Trange        (200.0  626.0);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1330.46 -1.3171863 0.00048515069);
+    Trange        (200.0  606.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.3941971  0.00160951  0);
+    Trange        (200.0  606.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -15.817659;
+        B     3598.1587;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  606.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.473401;
+        D     -0.0008782;
+        E     0;
+        Tmin  200.0;
+        Tmax  606.0;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.067109855;
+    B     0;
+    Tc    932.38;
+    n     1.57676;
+    Tmin  200.0;
+    Tmax  606.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-33.68789 1.0804043 -0.00065809823 1.4914761e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   29988.0;      // J/mol ideal gas [network, indicative only]
+    s_298     561.694;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 76237.0; }
+}

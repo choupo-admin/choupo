@@ -30,11 +30,13 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 1; } { group CH2; count 5; } { group CH=CH; count 1; } { group I; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 5; } { group CH=CH; count 1; } { group I; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2; count 5; } { group dCH; count 2; } { group I; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "trans-1-iodo-1-octene" "1-octene, 1-iodo-, (e)-" "1-octene, 1-iodo-, (z)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -14360.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     516.66;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=154820.0
 }

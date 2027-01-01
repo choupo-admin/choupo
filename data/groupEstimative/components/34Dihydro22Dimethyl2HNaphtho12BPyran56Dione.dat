@@ -1,0 +1,65 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3,4-dihydro-2,2-dimethyl-2H-naphtho[1,2-b]pyran-5,6-dione  (C15H14O3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        34Dihydro22Dimethyl2HNaphtho12BPyran56Dione;
+formula     C15H14O3;
+reviewStatus interim;
+InChIKey    QZPQTZZNNJUOLS-UHFFFAOYSA-N;
+MW          242.274;      // g/mol [origin=calculated method=formula-sum]
+Tc          888.22;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          28.084;      // bar [origin=predictive method=joback]
+omega       0.8043;      // -   [origin=derived method=lee-kesler]
+Tb          659.06;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      61104.7;      // J/mol [origin=derived method=Clapeyron]
+Tm          428.99;      // K   [origin=measured doi=10.1016/j.fluid.2018.05.005]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.0781085  2256.9703  -104.849);
+    Trange        (429.0  679.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.5454234  0.00131863  0);
+    Trange        (429.0  659.1);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.996681;
+        B     2777.4917;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  429.0;
+        Tmax  659.1;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.9774428;
+        D     8.179e-05;
+        E     0;
+        Tmin  429.0;
+        Tmax  659.1;
+    }
+}
+surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
+{
+    A     0.05392236;
+    B     0;
+    Tc    1013.94;
+    n     1.15045;
+    Tmin  429.0;
+    Tmax  659.1;
+}

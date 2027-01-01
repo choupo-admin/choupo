@@ -1,0 +1,58 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,6-Dichloro-2,5-cyclohexadi-ene-1,4-dione  (C6H2Cl2O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        26Dichloro25CyclohexadiEne14Dione;
+formula     C6H2Cl2O2;
+reviewStatus interim;
+InChIKey    JCARTGJGWCGSSU-UHFFFAOYSA-N;
+MW          176.980;      // g/mol [origin=calculated method=formula-sum]
+Tc          712.99;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          43.397;      // bar [origin=predictive method=joback]
+omega       0.5323;      // -   [origin=derived method=lee-kesler]
+Tb          490.12;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      46572.1;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.2566569  1784.4486  -70.3455);
+    Trange        (400.0  510.1);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -10.152605;
+        B     1268.3389;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  400.0;
+        Tmax  490.1;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.6748908;
+        D     -0.00078811;
+        E     0;
+        Tmin  400.0;
+        Tmax  490.1;
+    }
+}
+surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
+{
+    A     0.055481194;
+    B     0;
+    Tc    754.04;
+    n     0.484264;
+    Tmin  400.0;
+    Tmax  490.1;
+}

@@ -1,0 +1,17 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: triphenylcarbinol, 2,4,6,2',4',2",4"-heptamethoxy-  (C26H30O8)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        triphenylcarbinol2462424Heptamethoxy;
+formula     C26H30O8;
+reviewStatus interim;
+InChIKey    ZIWQSTMBSWRIDW-UHFFFAOYSA-N;
+MW          470.518;      // g/mol [origin=calculated method=formula-sum]
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  6.8032687  9.001e-05  0);
+    Trange        (200.0  550.0);
+}

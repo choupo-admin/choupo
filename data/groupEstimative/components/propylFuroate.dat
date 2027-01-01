@@ -1,0 +1,70 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: propyl furoate  (C8H10O3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        propylFuroate;
+formula     C8H10O3;
+reviewStatus interim;
+InChIKey    HSCVIIISAAEVQT-UHFFFAOYSA-N;
+MW          154.165;      // g/mol [origin=calculated method=formula-sum]
+Tc          687.86;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          33.802;      // bar [origin=predictive method=joback]
+omega       0.5655;      // -   [origin=derived method=lee-kesler]
+Tb          485.21;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      49481.5;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.6400942  1956.3393  -63.071);
+    Trange        (200.0  505.2);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1456.0175 -1.3435957 0.0004847116);
+    Trange        (200.0  485.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.1162844  0.00146049  0);
+    Trange        (200.0  485.2);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -12.12652;
+        B     1835.0272;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  485.2;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.6552884;
+        D     -0.00095253;
+        E     0;
+        Tmin  200.0;
+        Tmax  485.2;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.067022896;
+    B     0;
+    Tc    746.47;
+    n     1.28629;
+    Tmin  200.0;
+    Tmax  485.2;
+}

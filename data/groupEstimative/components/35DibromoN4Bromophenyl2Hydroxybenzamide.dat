@@ -1,0 +1,18 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3,5-dibromo-N -(4-bromophenyl)-2-hydroxybenzamide  (C13H8Br3NO2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        35DibromoN4Bromophenyl2Hydroxybenzamide;
+formula     C13H8Br3NO2;
+reviewStatus interim;
+InChIKey    KVSKGMLNBAPGKH-UHFFFAOYSA-N;
+MW          449.924;      // g/mol [origin=calculated method=formula-sum]
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   7668.0;      // J/mol ideal gas [network, indicative only]
+    s_298     552.864;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 147742.0; }
+}

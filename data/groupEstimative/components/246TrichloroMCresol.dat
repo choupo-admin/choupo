@@ -1,40 +1,91 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 2,4,6-trichloro-m-cresol  (C7H5Cl3O, CAS 551-76-8)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: nol  (C7H5Cl3O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        246TrichloroMCresol;
 formula     C7H5Cl3O;
+reviewStatus interim;
 CAS         551-76-8;
 InChIKey    QTAATZDGGZYBDC-UHFFFAOYSA-N;
 MW          211.466;      // g/mol [origin=calculated method=formula-sum]
-Tc          842.03;      // K   [origin=predictive method=joback]
+Tc          760.76;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          40.777;      // bar [origin=predictive method=joback]
-omega       0.6529;      // -   [origin=predictive method=lee-kesler]
-Tb          594.29;      // K   [origin=predictive method=joback]
-HvapTb      61607.0;      // J/mol [origin=predictive method=joback]
+omega       0.6529;      // -   [origin=derived method=lee-kesler]
+Tb          536.93;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      48994.5;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.1472373  1932.241  -70.3789);
+    Trange        (320.0  556.9);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1756.4307 -0.98259694 0.00022593141);
+    Trange        (320.0  536.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.1610714  0.00107533  0);
+    Trange        (320.0  536.9);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.081262;
+        B     2092.8918;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  320.0;
+        Tmax  536.9;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.9812166;
+        D     -0.00060052;
+        E     0;
+        Tmin  320.0;
+        Tmax  536.9;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.054638058;
+    B     0;
+    Tc    826.05;
+    n     0.816644;
+    Tmin  320.0;
+    Tmax  536.9;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (35.27 0.58642 -0.00050464 1.83e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (9.2583242 0.74868485 -0.00061019661 2.0086921e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -204935.0;      // J/mol ideal gas [network, indicative only]
+    s_298     428.638;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 71241.0; }
 }
 groups
 {
     unifac ( { group ACH; count 1; } { group ACCH3; count 1; } { group ACOH; count 1; } { group ACCl; count 3; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 1; } { group ACCH3; count 1; } { group ACOH; count 1; } { group ACCl; count 3; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group dCH_ring; count 1; } { group dC_ring; count 5; } { group Cl; count 3; } { group OH_phenol; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2,4,6-tris(chloranyl)-3-methyl-phenol" "phenol, 2,4,6-trichloro-3-methyl-" "2,4,6-trichloro-3-methylphenol" "phenol,2,4,6-trichloro-3-methyl-" "m-cresol,2,4,6-trichloro- (7ci,8ci); 2,4,6-trichloro-3-methylphenol;2,4,6-trichloro-m-cresol" );
-standardThermochemistry
-{
-    dHf_298   -210220.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     430.47;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-98830.0
-}

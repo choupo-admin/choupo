@@ -1,0 +1,77 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: propane, 2-ethenyl-2-(1,1-dimethylallyl)amino-  (C10H19N)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        propane2Ethenyl211DimethylallylAmino;
+formula     C10H19N;
+reviewStatus interim;
+InChIKey    PPDIERCWCKAQJY-UHFFFAOYSA-N;
+MW          153.269;      // g/mol [origin=calculated method=formula-sum]
+Tc          619.98;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          23.959;      // bar [origin=predictive method=joback]
+omega       0.4066;      // -   [origin=derived method=lee-kesler]
+Tb          436.91;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      41676.3;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.2155575  1554.0903  -67.7538);
+    Trange        (200.0  456.9);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1090.9292 -1.1300239 0.00045393789);
+    Trange        (200.0  436.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.3383747  0.00168418  0);
+    Trange        (200.0  436.9);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -11.635521;
+        B     1481.8208;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  436.9;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.7896552;
+        D     -0.00133214;
+        E     0;
+        Tmin  200.0;
+        Tmax  436.9;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.05040226;
+    B     0;
+    Tc    672.17;
+    n     1.24824;
+    Tmin  200.0;
+    Tmax  436.9;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   5759.0;      // J/mol ideal gas [network, indicative only]
+    s_298     523.041;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 48786.0; }
+}

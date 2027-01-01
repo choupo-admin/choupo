@@ -1,40 +1,92 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 1-dodecene  (C12H24, CAS 112-41-4)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 1-dodecene  (C12H24)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        1Dodecene;
 formula     C12H24;
+reviewStatus interim;
 CAS         112-41-4;
 InChIKey    CRSBERNSMYQZNG-UHFFFAOYSA-N;
 MW          168.324;      // g/mol [origin=calculated method=formula-sum]
-Tc          634.83;      // K   [origin=predictive method=joback]
+Tc          654.57;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          18.452;      // bar [origin=predictive method=joback]
-omega       0.5677;      // -   [origin=predictive method=lee-kesler]
-Tb          470.84;      // K   [origin=predictive method=joback]
-HvapTb      41636.0;      // J/mol [origin=predictive method=joback]
+omega       0.5677;      // -   [origin=derived method=lee-kesler]
+Tb          485.48;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      46810.0;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network anchored to measurements
+    // sources: doi:10.1016/j.fluid.2011.04.024
+    coefficients  (4.1320865  1641.3125  -87.7189);
+    Trange        (240.0  505.5);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1073.4412 -1.1927679 0.00049285369);
+    Trange        (240.0  485.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.4031382  0.00163391  0);
+    Trange        (240.0  485.5);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.448306;
+        B     1413.4377;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  240.0;
+        Tmax  485.5;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.4522972;
+        D     -0.00188244;
+        E     0;
+        Tmin  240.0;
+        Tmax  485.5;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.057592649;
+    B     0;
+    Tc    746.89;
+    n     1.61084;
+    Tmin  240.0;
+    Tmax  485.5;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-11.011 1.12382 -0.0006519 1.49e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, expected within the project tolerance at 298.15 K; group-contribution shape
+    coefficients  (-56.050479 1.3252873 -0.00084445005 2.2046607e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -165279.5;      // J/mol ideal gas [network, expected within the project tolerance]
+    s_298     618.324;      // J/(mol K) absolute [network, expected within the project tolerance]
+    vaporisation { dH_298 63079.9; }
 }
 groups
 {
     unifac ( { group CH3; count 1; } { group CH2; count 9; } { group CH2=CH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 9; } { group CH2=CH; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2; count 9; } { group dCH2; count 1; } { group dCH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "dodec-1-ene" "adacene 12" "dodecene" ".alpha.-dodecene" "n-dodec-1-ene" "dodecylene" "alpha-dodecene" "alpha-dodecylene" "4-bromocyclopropylbenzene" "dodecene-1" "a-dodecene" ".alpha.-dodecylene" );
-standardThermochemistry
-{
-    dHf_298   -165580.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     618.83;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=138000.0
-}

@@ -1,0 +1,57 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: fluorene, 2-amino-5-hydroxy-  (C13H11NO)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        fluorene2Amino5Hydroxy;
+formula     C13H11NO;
+reviewStatus interim;
+InChIKey    OUPLPICEGKCWTF-UHFFFAOYSA-N;
+MW          197.237;      // g/mol [origin=calculated method=formula-sum]
+Tc          998.71;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          42.719;      // bar [origin=predictive method=joback]
+omega       0.9387;      // -   [origin=derived method=lee-kesler]
+Tb          732.22;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      60478.1;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.6408903  2242.7904  -115.254);
+    Trange        (200.0  752.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.5429884  0.00103327  0);
+    Trange        (200.0  732.2);
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.8141754;
+        D     8.767e-05;
+        E     0;
+        Tmin  200.0;
+        Tmax  732.2;
+    }
+}
+surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
+{
+    A     0.073376778;
+    B     0;
+    Tc    1126.50;
+    n     1.44516;
+    Tmin  200.0;
+    Tmax  732.2;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-72.609459 1.3423055 -0.0010317803 3.1990278e-07);
+    Trange        (298.15  1000);
+}

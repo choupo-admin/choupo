@@ -1,0 +1,57 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: methylene-bis-(N,N'-dimethylurea)  (C7H16N4O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        methyleneBisNNDimethylurea;
+formula     C7H16N4O2;
+reviewStatus interim;
+InChIKey    MBWINONBZSZBFE-UHFFFAOYSA-N;
+MW          188.231;      // g/mol [origin=calculated method=formula-sum]
+Tc          584.45;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          32.954;      // bar [origin=predictive method=joback]
+omega       1.1024;      // -   [origin=derived method=lee-kesler]
+Tb          444.17;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      29773.2;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (2.7900549  983.46208  -90.9531);
+    Trange        (400.0  464.2);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1622.5699 -1.7544092 0.00068679318);
+    Trange        (400.0  444.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.4794795  0.00140546  0);
+    Trange        (400.0  444.2);
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.171473;
+        D     -0.00141945;
+        E     0;
+        Tmin  400.0;
+        Tmax  444.2;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.067940212;
+    B     0;
+    Tc    683.33;
+    n     0.911694;
+    Tmin  400.0;
+    Tmax  444.2;
+}

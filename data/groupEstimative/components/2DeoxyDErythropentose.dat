@@ -1,0 +1,63 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-deoxy-D-erythropentose  (C5H10O4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        2DeoxyDErythropentose;
+formula     C5H10O4;
+reviewStatus interim;
+InChIKey    ASJSAQIRZKANQN-CRCLSJGQSA-N;
+MW          134.131;      // g/mol [origin=calculated method=formula-sum]
+Tc          817.82;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          56.363;      // bar [origin=predictive method=joback]
+omega       2.0186;      // -   [origin=derived method=lee-kesler]
+Tb          649.18;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      64592.0;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.2271162  2225.9433  -121.88);
+    Trange        (370.0  669.2);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1855.0405 -2.0372358 0.00076926147);
+    Trange        (370.0  649.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.3311785  0.00137376  0);
+    Trange        (370.0  649.2);
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -0.9536532;
+        D     -0.00101389;
+        E     0;
+        Tmin  370.0;
+        Tmax  649.2;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.093062395;
+    B     0;
+    Tc    998.74;
+    n     1.43021;
+    Tmin  370.0;
+    Tmax  649.2;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (26.976586 0.58280138 -0.00029093666 3.9260268e-08);
+    Trange        (298.15  1000);
+}

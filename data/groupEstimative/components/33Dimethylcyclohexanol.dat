@@ -1,40 +1,78 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 3,3-dimethylcyclohexanol  (C8H16O, CAS 767-12-4)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 3,3-Dimethylcyclohexanol  (C8H16O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        33Dimethylcyclohexanol;
 formula     C8H16O;
+reviewStatus interim;
 CAS         767-12-4;
 InChIKey    DQBDGNSFXSCBJX-UHFFFAOYSA-N;
 MW          128.215;      // g/mol [origin=calculated method=formula-sum]
-Tc          688.16;      // K   [origin=predictive method=joback]
+Tc          646.92;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          35.558;      // bar [origin=predictive method=joback]
-omega       0.6432;      // -   [origin=predictive method=lee-kesler]
-Tb          489.94;      // K   [origin=predictive method=joback]
-HvapTb      49050.0;      // J/mol [origin=predictive method=joback]
+omega       0.6432;      // -   [origin=derived method=lee-kesler]
+Tb          460.58;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      50397.6;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.6819824  1762.1963  -83.7447);
+    Trange        (290.0  480.6);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1161.4705 -0.96749195 0.00031608389);
+    Trange        (290.0  460.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.9226041  0.00240801  0);
+    Trange        (290.0  460.6);
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.6540556;
+        D     -0.00127232;
+        E     0;
+        Tmin  290.0;
+        Tmax  460.6;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.045375637;
+    B     0;
+    Tc    708.59;
+    n     0.930603;
+    Tmin  290.0;
+    Tmax  460.6;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-108.75 1.18534 -0.001 3.732e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-26.688327 0.85060024 -0.00053333392 1.3506642e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -342290.0;      // J/mol ideal gas [network, indicative only]
+    s_298     420.032;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 65365.0; }
 }
 groups
 {
     unifac ( { group CH3; count 2; } { group CH2; count 4; } { group CH; count 1; } { group C; count 1; } { group OH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group c-CH2; count 4; } { group c-CH; count 1; } { group c-C; count 1; } { group OH_s; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group CH2_ring; count 4; } { group CH_ring; count 1; } { group C_ring; count 1; } { group OH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "3,3-dimethylcyclohexan-1-ol" "cyclohexanol, 3,3-dimethyl-" "agn-pc-0d1l1m" "cyclohexanol,3,3-dimethyl-" );
-standardThermochemistry
-{
-    dHf_298   -311460.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     515.18;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-109090.0
-}

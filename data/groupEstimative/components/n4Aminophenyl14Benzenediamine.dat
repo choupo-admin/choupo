@@ -1,0 +1,32 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: N-(4-Aminophenyl)-1,4-benzenediamine  (C12H13N3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        n4Aminophenyl14Benzenediamine;
+formula     C12H13N3;
+reviewStatus interim;
+InChIKey    QZHXKQKKEBXYRG-UHFFFAOYSA-N;
+MW          199.257;      // g/mol [origin=calculated method=formula-sum]
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1862.4278 -2.2465182 0.00091746621);
+    Trange        (440.0  550.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.6645156  0.00108543  0);
+    Trange        (440.0  550.0);
+}
+surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
+{
+    A     0.10105277;
+    B     0;
+    Tc    1153.85;
+    n     2.00768;
+    Tmin  440.0;
+    Tmax  550.0;
+}

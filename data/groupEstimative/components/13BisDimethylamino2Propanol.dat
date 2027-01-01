@@ -1,25 +1,73 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 1,3-bis(dimethylamino)-2-propanol  (C7H18N2O, CAS 5966-51-8)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 1,3-bis(dimethylamino)propan-2-ol  (C7H18N2O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        13BisDimethylamino2Propanol;
 formula     C7H18N2O;
+reviewStatus interim;
 CAS         5966-51-8;
 InChIKey    JGVZJRHAZOBPMW-UHFFFAOYSA-N;
 MW          146.234;      // g/mol [origin=calculated method=formula-sum]
-Tc          637.63;      // K   [origin=predictive method=joback]
+Tc          615.58;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          31.071;      // bar [origin=predictive method=joback]
-omega       0.9156;      // -   [origin=predictive method=lee-kesler]
-Tb          476.38;      // K   [origin=predictive method=joback]
-HvapTb      51553.0;      // J/mol [origin=predictive method=joback]
+omega       0.9156;      // -   [origin=derived method=lee-kesler]
+Tb          459.91;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      45986.9;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.5320418  1804.062  -61.3381);
+    Trange        (200.0  479.9);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1230.103 -1.3186545 0.0005403815);
+    Trange        (200.0  459.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.2083188  0.0021003  0);
+    Trange        (200.0  459.9);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -15.057407;
+        B     2852.969;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  459.9;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.4964856;
+        D     -0.00133237;
+        E     0;
+        Tmin  200.0;
+        Tmax  459.9;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.061484857;
+    B     0;
+    Tc    707.55;
+    n     1.41904;
+    Tmin  200.0;
+    Tmax  459.9;
 }
 idealGasHeatCapacity
 {
@@ -27,14 +75,16 @@ idealGasHeatCapacity
     coefficients  (-21.248 0.95658 -0.0006158 1.562e-07);
     Trange        (200 1000);
 }
-groups
-{
-    unifac ( { group CH3; count 2; } { group CH2; count 2; } { group CH; count 1; } { group OH; count 1; } { group CH3N; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
-    joback ( { group CH3; count 4; } { group CH2; count 2; } { group CH; count 1; } { group OH; count 1; } { group N; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
-}
-aliases     ( "1,3-bis(dimethylamino)propan-2-ol" "2-propanol, 1,3-bis(dimethylamino)-" "1,3-bis(dimethylamino)-2-hydroxypropane" "2-propanol,1,3-bis(dimethylamino)-" "n,n,n',n'-tetramethyl-1,3-diamino-2-propanol" "n,n,n inverted exclamation marka,n inverted exclamation marka-tetramethyl-1,3-diamino-2-propanol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -210260.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     502.19;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=90360.0
 }
+groups
+{
+    unifac ( { group CH3; count 2; } { group CH2; count 2; } { group CH; count 1; } { group OH; count 1; } { group CH3N; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 2; } { group CH; count 1; } { group CH3N; count 2; } { group OH_s; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 4; } { group CH2; count 2; } { group CH; count 1; } { group OH; count 1; } { group N; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1,3-bis(dimethylamino)propan-2-ol" "2-propanol, 1,3-bis(dimethylamino)-" "1,3-bis(dimethylamino)-2-hydroxypropane" "2-propanol,1,3-bis(dimethylamino)-" "n,n,n',n'-tetramethyl-1,3-diamino-2-propanol" "n,n,n inverted exclamation marka,n inverted exclamation marka-tetramethyl-1,3-diamino-2-propanol" );

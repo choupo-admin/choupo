@@ -1,0 +1,36 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-thiohydantoin  (C3H4N2OS)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        2Thiohydantoin;
+formula     C3H4N2OS;
+reviewStatus interim;
+InChIKey    UGWULZWUXSCWPX-UHFFFAOYSA-N;
+MW          116.138;      // g/mol [origin=calculated method=formula-sum]
+Tc          881.84;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          76.010;      // bar [origin=predictive method=joback]
+omega       0.4883;      // -   [origin=derived method=lee-kesler]
+Tb          575.51;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      60717.1;      // J/mol [origin=derived method=Clapeyron]
+Tm          506.10;      // K   [origin=measured doi=10.1016/j.jct.2012.10.010]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.6271275  2230.4474  -92.8755);
+    Trange        (506.1  595.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.7588993  0.00167873  0);
+    Trange        (506.1  575.5);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (12.089873 0.22915679 -0.00012770304 1.7733052e-08);
+    Trange        (298.15  1000);
+}

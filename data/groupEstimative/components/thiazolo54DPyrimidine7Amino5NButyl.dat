@@ -1,0 +1,61 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: thiazolo[5,4-d]pyrimidine, 7-amino-5-n-butyl-  (C9H12N4S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        thiazolo54DPyrimidine7Amino5NButyl;
+formula     C9H12N4S;
+reviewStatus interim;
+InChIKey    JFRKXOHXINEMCO-UHFFFAOYSA-N;
+MW          208.283;      // g/mol [origin=calculated method=formula-sum]
+Tc          894.94;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          42.002;      // bar [origin=predictive method=joback]
+omega       0.8963;      // -   [origin=derived method=lee-kesler]
+Tb          653.32;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      53241.4;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.7169227  2113.8868  -83.7239);
+    Trange        (200.0  673.3);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1577.9013 -1.6016494 0.00059333688);
+    Trange        (200.0  653.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.4907227  0.00141534  0);
+    Trange        (200.0  653.3);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -15.241795;
+        B     3422.5974;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  653.3;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.68057;
+        D     -0.0004848;
+        E     0;
+        Tmin  200.0;
+        Tmax  653.3;
+    }
+}

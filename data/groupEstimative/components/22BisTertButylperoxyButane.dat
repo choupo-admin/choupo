@@ -1,0 +1,41 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,2-bis(tert-butylperoxy)butane  (C12H26O4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        22BisTertButylperoxyButane;
+formula     C12H26O4;
+reviewStatus interim;
+InChIKey    HQOVXPHOJANJBR-UHFFFAOYSA-N;
+MW          234.336;      // g/mol [origin=calculated method=formula-sum]
+Tc          625.40;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          17.639;      // bar [origin=predictive method=joback]
+omega       0.5931;      // -   [origin=derived method=lee-kesler]
+Tb          467.41;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      44802.7;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.426599  1824.5708  -54.6944);
+    Trange        (200.0  487.4);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1161.0429 -0.99553116 0.00034009247);
+    Trange        (200.0  467.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.8072009  0.00095244  0);
+    Trange        (200.0  467.4);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-5.2114659 1.3116452 -0.00071934994 1.3846963e-07);
+    Trange        (298.15  1000);
+}

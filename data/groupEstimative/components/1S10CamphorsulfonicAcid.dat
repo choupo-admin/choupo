@@ -1,0 +1,21 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: (1S)-(+)-10-camphorsulfonic acid  (C10H16O4S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        1S10CamphorsulfonicAcid;
+formula     C10H16O4S;
+reviewStatus interim;
+InChIKey    MIOPJNTWMNEORI-GMSGAONNSA-N;
+MW          232.294;      // g/mol [origin=calculated method=formula-sum]
+Tb          713.05;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      41757.4;      // J/mol [origin=derived method=Clapeyron]
+Tm          471.15;      // K   [origin=measured doi=10.1016/j.fluid.2015.04.014]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (2.728997  1728.7918  -78.2316);
+    Trange        (471.1  733.1);
+}

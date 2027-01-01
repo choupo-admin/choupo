@@ -1,0 +1,67 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3-Hydroxyphenyl isothiocyanate  (C7H5NOS)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        3HydroxyphenylIsothiocyanate;
+formula     C7H5NOS;
+reviewStatus interim;
+InChIKey    BWZDLMGVEVSNBI-UHFFFAOYSA-N;
+MW          151.183;      // g/mol [origin=calculated method=formula-sum]
+Tb          585.11;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      61124.6;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.4527161  2120.5298  -108.266);
+    Trange        (200.0  605.1);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1681.1216 -1.4617563 0.00048903713);
+    Trange        (200.0  585.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.0218607  0.0017496  0);
+    Trange        (200.0  585.1);
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.7338102;
+        D     -0.00015399;
+        E     0;
+        Tmin  200.0;
+        Tmax  585.1;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.071889918;
+    B     0;
+    Tc    900.17;
+    n     0.894466;
+    Tmin  200.0;
+    Tmax  585.1;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-17.400492 0.69484467 -0.00053044425 1.5716963e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   105427.5;      // J/mol ideal gas [network, indicative only]
+    s_298     391.914;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 79513.0; }
+}

@@ -1,40 +1,91 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 4-bromophenylacetonitrile  (C8H6BrN, CAS 16532-79-9)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 4-Bromobenzeneacetonitrile  (C8H6BrN)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        4Bromophenylacetonitrile;
 formula     C8H6BrN;
+reviewStatus interim;
 CAS         16532-79-9;
 InChIKey    MFHFWRBXPQDZSA-UHFFFAOYSA-N;
 MW          196.047;      // g/mol [origin=calculated method=formula-sum]
-Tc          830.21;      // K   [origin=predictive method=joback]
+Tc          818.94;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          37.823;      // bar [origin=predictive method=joback]
-omega       0.5855;      // -   [origin=predictive method=lee-kesler]
-Tb          582.54;      // K   [origin=predictive method=joback]
-HvapTb      53253.0;      // J/mol [origin=predictive method=joback]
+omega       0.5855;      // -   [origin=derived method=lee-kesler]
+Tb          574.64;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      58602.8;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.5263312  2204.5254  -86.9772);
+    Trange        (330.0  594.6);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1857.1563 -1.5629976 0.00049556896);
+    Trange        (330.0  574.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.0419727  0.00148897  0);
+    Trange        (330.0  574.6);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.952196;
+        B     2014.3092;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  330.0;
+        Tmax  574.6;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.9248682;
+        D     -0.00047424;
+        E     0;
+        Tmin  330.0;
+        Tmax  574.6;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.067617325;
+    B     0;
+    Tc    884.06;
+    n     1.05667;
+    Tmin  330.0;
+    Tmax  574.6;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (1.201 0.5984 -0.00041596 1.124e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-39.785611 0.79285067 -0.00065022719 2.1389961e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   213068.5;      // J/mol ideal gas [network, indicative only]
+    s_298     392.181;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 69905.0; }
 }
 groups
 {
     unifac ( { group ACH; count 4; } { group AC; count 2; } { group CH2CN; count 1; } { group Br; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 4; } { group AC; count 2; } { group CH2CN; count 1; } { group Br; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2; count 1; } { group dCH_ring; count 4; } { group dC_ring; count 2; } { group Br; count 1; } { group CN; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-(4-bromophenyl)ethanenitrile" "4-bromobenzyl cyanide" "benzeneacetonitrile, 4-bromo-" "2-(4-bromophenyl)acetonitrile" "p-bromobenzylcyanide" "4-bromobenzylcyanide" "p-bromobenzyl cyanide" "p-bromophenylacetonitrile" "4-bromobenzeneacetonitrile" "(4-bromophenyl)acetonitrile" "(p-bromophenyl)acetonitrile" ";(p-bromophenyl)-acetonitril;4-bromo-benzeneacetonitril" );
-standardThermochemistry
-{
-    dHf_298   207820.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     412.17;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=266760.0
-}

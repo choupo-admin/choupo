@@ -1,40 +1,90 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: methyl pivalate  (C6H12O2, CAS 598-98-1)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: methyl 2,2-dimethylpropanoate  (C6H12O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        methylPivalate;
 formula     C6H12O2;
+reviewStatus interim;
 CAS         598-98-1;
 InChIKey    CNMFHDIDIMZHKY-UHFFFAOYSA-N;
-MW          116.16;      // g/mol [origin=calculated method=formula-sum]
-Tc          577.18;      // K   [origin=predictive method=joback]
+MW          116.160;      // g/mol [origin=calculated method=formula-sum]
+Tc          549.08;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          31.919;      // bar [origin=predictive method=joback]
-omega       0.3520;      // -   [origin=predictive method=lee-kesler]
-Tb          391.87;      // K   [origin=predictive method=joback]
-HvapTb      35061.0;      // J/mol [origin=predictive method=joback]
+omega       0.3520;      // -   [origin=derived method=lee-kesler]
+Tb          372.80;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      35141.2;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.1047173  1272.1338  -62.4444);
+    Trange        (240.0  392.8);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1274.7628 -1.5224111 0.00069095016);
+    Trange        (240.0  372.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.9191625  0.00155464  0);
+    Trange        (240.0  372.8);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.025143;
+        B     1077.7971;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  240.0;
+        Tmax  372.8;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.449614;
+        D     -0.00221155;
+        E     0;
+        Tmin  240.0;
+        Tmax  372.8;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.07077972;
+    B     0;
+    Tc    573.53;
+    n     1.48991;
+    Tmin  240.0;
+    Tmax  372.8;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-1.63 0.64488 -0.0003798 7.5e-08);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-7.0907629 0.6559331 -0.00039265801 9.07056e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -493200.0;      // J/mol ideal-gas [origin=predictive method=joback]
+    s_298     402.13;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-307890.0
 }
 groups
 {
     unifac ( { group CH3; count 4; } { group C; count 1; } { group COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 4; } { group C; count 1; } { group COO; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 4; } { group C; count 1; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "methyl 2,2-dimethylpropanoate" "methyl trimethylacetate" "pivalic acid, methyl ester" "propanoic acid, 2,2-dimethyl-, methyl ester" "1x1&1&vo1" "pivalic acid methyl ester" "methyl 2,2-dimethylpropionate" "trimethylacetic acid methyl ester" "2,2-dimethylpropionic acid methyl ester" "2,2-dimethyl-propionic acid methyl ester" "pivalicacid, methyl ester (6ci,7ci,8ci);methyl 2,2-dimethylpropanoate;methyl2,2-dimethylpropionate;methyl pivalate;methyl trimethylacetate;" );
-standardThermochemistry
-{
-    dHf_298   -493200.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     402.13;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-307890.0
-}

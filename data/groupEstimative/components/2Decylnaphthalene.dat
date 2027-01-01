@@ -11,16 +11,8 @@ formula     C20H28;
 CAS         14188-79-5;
 InChIKey    MXUSAGLQYAWTMJ-UHFFFAOYSA-N;
 MW          268.444;      // g/mol [origin=calculated method=formula-sum]
-Tc          910.29;      // K   [origin=predictive method=joback]
-Pc          15.058;      // bar [origin=predictive method=joback]
-omega       0.7983;      // -   [origin=predictive method=lee-kesler]
-Tb          707.84;      // K   [origin=predictive method=joback]
-HvapTb      64692.0;      // J/mol [origin=predictive method=joback]
+// Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
 
-vaporPressure
-{
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
-}
 idealGasHeatCapacity
 {
     model         polynomial;   // J/(mol K), T in K [est: joback_gc]
@@ -30,11 +22,13 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 1; } { group CH2; count 8; } { group ACH; count 7; } { group AC; count 2; } { group ACCH2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 8; } { group ACH; count 7; } { group AC; count 2; } { group ACCH2; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2; count 9; } { group dCH_ring; count 7; } { group dC_ring; count 3; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "naphthalene, 2-decyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -40000.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     713.56;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=326950.0
 }

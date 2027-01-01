@@ -1,0 +1,70 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Phenanthrone  (C14H10O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        phenanthrone;
+formula     C14H10O;
+reviewStatus interim;
+InChIKey    NDVAMUMVOJRAJV-UHFFFAOYSA-N;
+MW          194.233;      // g/mol [origin=calculated method=formula-sum]
+Tc          905.33;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          32.393;      // bar [origin=predictive method=joback]
+omega       0.6133;      // -   [origin=derived method=lee-kesler]
+Tb          646.02;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      62462.7;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.208211  2259.0905  -108.46);
+    Trange        (430.0  666.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.3220314  0.00127849  0);
+    Trange        (430.0  646.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.541327;
+        B     2616.8884;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  430.0;
+        Tmax  646.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -2.0908066;
+        D     0.00038798;
+        E     0;
+        Tmin  430.0;
+        Tmax  646.0;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.054268706;
+    B     0;
+    Tc    993.88;
+    n     0.868607;
+    Tmin  430.0;
+    Tmax  646.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-74.803765 1.1873677 -0.00096229439 3.1696607e-07);
+    Trange        (298.15  1000);
+}

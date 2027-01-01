@@ -1,0 +1,26 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4-chlorobenzene sulfonic acid  (C6H5ClO3S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        4ChlorobenzeneSulfonicAcid;
+formula     C6H5ClO3S;
+reviewStatus interim;
+InChIKey    RJWBTWIBUIGANW-UHFFFAOYSA-N;
+MW          192.613;      // g/mol [origin=calculated method=formula-sum]
+Tb          590.62;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      63110.8;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.6044843  2237.9517  -103.982);
+    Trange        (350.0  610.6);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (2065.6441 -1.9987808 0.00069999475);
+    Trange        (350.0  590.6);
+}

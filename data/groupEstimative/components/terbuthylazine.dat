@@ -1,0 +1,70 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Terbuthylazine  (C9H16ClN5)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        terbuthylazine;
+formula     C9H16ClN5;
+reviewStatus interim;
+InChIKey    FZXISNSWEXTPMF-UHFFFAOYSA-N;
+MW          229.712;      // g/mol [origin=calculated method=formula-sum]
+Tc          939.37;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          27.469;      // bar [origin=predictive method=joback]
+omega       0.8556;      // -   [origin=derived method=lee-kesler]
+Tb          702.75;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      56981.7;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.5631638  2099.8861  -112.473);
+    Trange        (450.0  722.8);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1509.4427 -1.4582169 0.00048528684);
+    Trange        (450.0  702.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.7384009  0.00121046  0);
+    Trange        (450.0  702.8);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -18.657923;
+        B     4980.2803;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  450.0;
+        Tmax  702.8;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.5667074;
+        D     -0.00072403;
+        E     0;
+        Tmin  450.0;
+        Tmax  702.8;
+    }
+}
+surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
+{
+    A     0.055429914;
+    B     0;
+    Tc    1081.16;
+    n     1.75575;
+    Tmin  450.0;
+    Tmax  702.8;
+}

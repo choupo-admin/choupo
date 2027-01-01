@@ -1,0 +1,70 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,2,3,4-tetrahydro-6-butyl-7-hexylnaphthalene  (C20H32)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        1234Tetrahydro6Butyl7Hexylnaphthalene;
+formula     C20H32;
+reviewStatus interim;
+InChIKey    QKAUPJCSSOTPHK-UHFFFAOYSA-N;
+MW          272.476;      // g/mol [origin=calculated method=formula-sum]
+Tc          825.13;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          14.091;      // bar [origin=predictive method=joback]
+omega       0.7888;      // -   [origin=derived method=lee-kesler]
+Tb          644.34;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      62366.5;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.2112871  2254.1393  -108.353);
+    Trange        (200.0  664.3);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1164.2191 -0.96972661 0.00030875842);
+    Trange        (200.0  644.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.8876967  0.00123748  0);
+    Trange        (200.0  644.3);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -14.405407;
+        B     3080.0298;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  644.3;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.7195772;
+        D     -0.00074689;
+        E     0;
+        Tmin  200.0;
+        Tmax  644.3;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.056921814;
+    B     0;
+    Tc    991.29;
+    n     1.7135;
+    Tmin  200.0;
+    Tmax  644.3;
+}

@@ -1,0 +1,44 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: trans-1-Acetyl-4-hydroxy-L-proline  (C7H11NO4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        trans1Acetyl4HydroxyLProline;
+formula     C7H11NO4;
+reviewStatus interim;
+InChIKey    BAPRUDZDYCKSOQ-RITPCOANSA-N;
+MW          173.168;      // g/mol [origin=calculated method=formula-sum]
+Tc          899.63;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          42.943;      // bar [origin=predictive method=joback]
+omega       1.4128;      // -   [origin=derived method=lee-kesler]
+Tb          692.89;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      69970.9;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.2035623  2314.7851  -141.465);
+    Trange        (410.0  712.9);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1806.4984 -1.761447 0.00059674135);
+    Trange        (410.0  692.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.4898563  0.00098983  0);
+    Trange        (410.0  692.9);
+}
+surfaceTension   // network, screening only
+{
+    A     0.070815749;
+    B     0;
+    Tc    1065.98;
+    n     1.44722;
+    Tmin  410.0;
+    Tmax  692.9;
+}

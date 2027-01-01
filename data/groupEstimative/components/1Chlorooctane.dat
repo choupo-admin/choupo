@@ -1,40 +1,93 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 1-chlorooctane  (C8H17Cl, CAS 111-85-3)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 1-chlorooctane  (C8H17Cl)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        1Chlorooctane;
 formula     C8H17Cl;
+reviewStatus interim;
 CAS         111-85-3;
 InChIKey    CNDHHGUSRIZDSL-UHFFFAOYSA-N;
 MW          148.674;      // g/mol [origin=calculated method=formula-sum]
-Tc          590.99;      // K   [origin=predictive method=joback]
+Tc          642.45;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          24.435;      // bar [origin=predictive method=joback]
-omega       0.4598;      // -   [origin=predictive method=lee-kesler]
-Tb          420.07;      // K   [origin=predictive method=joback]
-HvapTb      37787.0;      // J/mol [origin=predictive method=joback]
+omega       0.4598;      // -   [origin=derived method=lee-kesler]
+Tb          456.65;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      43655.7;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.2057277  1613.1339  -72.5684);
+    Trange        (220.0  476.6);
+}
+liquidDensity
+{
+    model         polynomial;   // measured-fit
+    // sources: doi:10.1007/s10765-010-0902-x doi:10.1016/j.jct.2007.01.017 doi:10.1021/je700096m doi:10.1021/je700325c
+    //          doi:10.1021/je7003758
+    coefficients  (1078.1249 -0.58338251 -0.00039959725);
+    Trange        (220.0  456.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // measured-fit
+    // sources: doi:10.1021/je049652j
+    coefficients  (0  0  5.1683915  0.00155524  -1.64e-07);
+    Trange        (220.0  456.6);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.295382;
+        B     1362.7792;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  220.0;
+        Tmax  456.6;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.550824;
+        D     -0.0017058;
+        E     0;
+        Tmin  220.0;
+        Tmax  456.6;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.060436892;
+    B     0;
+    Tc    702.53;
+    n     1.42535;
+    Tmin  220.0;
+    Tmax  456.6;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (8.507 0.77062 -0.0004318 9.3e-08);
-    Trange        (200 1000);
+    model         polynomial;   // network, expected within the project tolerance at 298.15 K; group-contribution shape
+    coefficients  (-26.608913 0.91843289 -0.00058037355 1.5075473e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -224190.0;      // J/mol ideal-gas [origin=predictive method=joback]
+    s_298     501.04;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=4550.0
 }
 groups
 {
     unifac ( { group CH3; count 1; } { group CH2; count 6; } { group CH2Cl; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 6; } { group CH2Cl; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2; count 7; } { group Cl; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1-chloranyloctane" "n-octyl chloride" "octane, 1-chloro-" "octyl chloride" "chlorooctane" "capryl chloride" "octane, chloro-" "1-octyl chloride" "1-chloro-octane" );
-standardThermochemistry
-{
-    dHf_298   -224190.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     501.04;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=4550.0
-}

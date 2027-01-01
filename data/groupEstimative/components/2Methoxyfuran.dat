@@ -1,0 +1,77 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-Methoxyfuran  (C5H6O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        2Methoxyfuran;
+formula     C5H6O2;
+reviewStatus interim;
+InChIKey    OXCGHDNCMSOEBZ-UHFFFAOYSA-N;
+MW          98.101;      // g/mol [origin=calculated method=formula-sum]
+Tc          610.00;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          47.301;      // bar [origin=predictive method=joback]
+omega       0.3415;      // -   [origin=derived method=lee-kesler]
+Tb          399.23;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      38214.4;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.3315541  1494.2039  -53.8163);
+    Trange        (200.0  419.2);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1524.4795 -1.7343538 0.0007603747);
+    Trange        (200.0  399.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.7430087  0.00117518  0);
+    Trange        (200.0  399.2);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.125282;
+        B     1221.2935;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  399.2;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.525547;
+        D     -0.0012965;
+        E     0;
+        Tmin  200.0;
+        Tmax  399.2;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.076446669;
+    B     0;
+    Tc    614.20;
+    n     1.27004;
+    Tmin  200.0;
+    Tmax  399.2;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -153444.5;      // J/mol ideal gas [network, indicative only]
+    s_298     333.194;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 44725.0; }
+}

@@ -1,0 +1,57 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: m-Benzoylbenzoic acid  (C14H10O3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        mBenzoylbenzoicAcid;
+formula     C14H10O3;
+reviewStatus interim;
+InChIKey    AXJXRLHTQQONQR-UHFFFAOYSA-N;
+MW          226.231;      // g/mol [origin=calculated method=formula-sum]
+Tc          899.74;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          32.173;      // bar [origin=predictive method=joback]
+omega       1.0262;      // -   [origin=derived method=lee-kesler]
+Tb          679.26;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      73931.6;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.4794348  2391.2721  -144.744);
+    Trange        (440.0  699.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.4641287  0.00141318  0);
+    Trange        (440.0  679.3);
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.8082614;
+        D     -0.00015433;
+        E     0;
+        Tmin  440.0;
+        Tmax  679.3;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.06098459;
+    B     0;
+    Tc    1045.02;
+    n     1.26405;
+    Tmin  440.0;
+    Tmax  679.3;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-52.320748 1.2251024 -0.00095181256 2.9657647e-07);
+    Trange        (298.15  1000);
+}

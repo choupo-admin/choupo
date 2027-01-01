@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: cyclobutenedione, 3,4-dihydroxy-  (C4H2O4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        cyclobutenedione34Dihydroxy;
+formula     C4H2O4;
+reviewStatus interim;
+InChIKey    PWEBUXCTKOWPCW-UHFFFAOYSA-N;
+MW          114.056;      // g/mol [origin=calculated method=formula-sum]
+Tc          948.42;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          98.030;      // bar [origin=predictive method=joback]
+omega       0.9343;      // -   [origin=derived method=lee-kesler]
+Tb          659.09;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      52521.9;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.6093084  2056.2283  -88.486);
+    Trange        (200.0  679.1);
+}

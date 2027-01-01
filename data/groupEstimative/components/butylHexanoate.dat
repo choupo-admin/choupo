@@ -1,40 +1,91 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: butyl hexanoate  (C10H20O2, CAS 626-82-4)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: Butyl hexanoate  (C10H20O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        butylHexanoate;
 formula     C10H20O2;
+reviewStatus interim;
 CAS         626-82-4;
 InChIKey    RPRPDTXKGSIXMD-UHFFFAOYSA-N;
 MW          172.268;      // g/mol [origin=calculated method=formula-sum]
-Tc          656.01;      // K   [origin=predictive method=joback]
+Tc          645.15;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          21.178;      // bar [origin=predictive method=joback]
-omega       0.6453;      // -   [origin=predictive method=lee-kesler]
-Tb          486.62;      // K   [origin=predictive method=joback]
-HvapTb      45261.0;      // J/mol [origin=predictive method=joback]
+omega       0.6453;      // -   [origin=derived method=lee-kesler]
+Tb          478.56;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      47191.6;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.2788646  1696.5054  -81.5454);
+    Trange        (230.0  498.6);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1172.416 -1.1599097 0.00043965362);
+    Trange        (230.0  478.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.4155439  0.00137471  0);
+    Trange        (230.0  478.6);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.495025;
+        B     1464.9998;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  230.0;
+        Tmax  478.6;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.4756504;
+        D     -0.00173403;
+        E     0;
+        Tmin  230.0;
+        Tmax  478.6;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.059142283;
+    B     0;
+    Tc    736.25;
+    n     1.55593;
+    Tmin  230.0;
+    Tmax  478.6;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (19.207 0.89904 -0.0004256 5.07e-08);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-23.776469 1.0820936 -0.00065119039 1.5268932e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -560817.0;      // J/mol ideal gas [network, expected within the project tolerance]
+    s_298     602.987;      // J/(mol K) absolute [network, expected within the project tolerance]
+    vaporisation { dH_298 60168.0; }
 }
 groups
 {
     unifac ( { group CH3; count 2; } { group CH2; count 6; } { group CH2COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 6; } { group CH2COO; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group CH2; count 7; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "butyl caproate" "hexanoic acid, butyl ester" "n-butyl hexanoate" "butyl caproate (natural)" "hexanoic acid butyl ester" "n-caproic acid n-butyl ester" "we(4:0/6:0)" );
-standardThermochemistry
-{
-    dHf_298   -567010.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     596.81;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-277050.0
-}

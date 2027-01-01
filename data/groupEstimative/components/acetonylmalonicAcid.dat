@@ -1,0 +1,63 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Acetonylmalonic acid  (C6H8O5)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        acetonylmalonicAcid;
+formula     C6H8O5;
+reviewStatus interim;
+InChIKey    NEQWAHHMTOUABY-UHFFFAOYSA-N;
+MW          160.125;      // g/mol [origin=calculated method=formula-sum]
+Tc          806.48;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          41.893;      // bar [origin=predictive method=joback]
+omega       1.2612;      // -   [origin=derived method=lee-kesler]
+Tb          613.48;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      75259.1;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.9538607  2344.1057  -139.746);
+    Trange        (430.0  633.5);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1812.8544 -1.7418974 0.00059218839);
+    Trange        (430.0  613.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.0862335  0.0016247  0);
+    Trange        (430.0  613.5);
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.2106196;
+        D     -0.00144382;
+        E     0;
+        Tmin  430.0;
+        Tmax  613.5;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.056793532;
+    B     0;
+    Tc    943.82;
+    n     0.808876;
+    Tmin  430.0;
+    Tmax  613.5;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (31.627349 0.55860799 -0.0003054934 4.9956726e-08);
+    Trange        (298.15  1000);
+}

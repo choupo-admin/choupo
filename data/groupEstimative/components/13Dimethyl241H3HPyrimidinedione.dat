@@ -1,0 +1,64 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,3-dimethyl-2,4-(1H,3H)-pyrimidinedione  (C6H8N2O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        13Dimethyl241H3HPyrimidinedione;
+formula     C6H8N2O2;
+reviewStatus interim;
+InChIKey    JSDBKAHWADVXFU-UHFFFAOYSA-N;
+MW          140.142;      // g/mol [origin=calculated method=formula-sum]
+Tc          868.21;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          44.208;      // bar [origin=predictive method=joback]
+omega       0.6085;      // -   [origin=derived method=lee-kesler]
+Tb          604.44;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      60425.7;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.4043609  2239.6028  -95.2818);
+    Trange        (400.0  624.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.9323211  0.00169019  0);
+    Trange        (400.0  604.4);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.198133;
+        B     2243.9622;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  400.0;
+        Tmax  604.4;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.07027721;
+    B     0;
+    Tc    929.91;
+    n     1.20618;
+    Tmin  400.0;
+    Tmax  604.4;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-1.9021925 0.59593242 -0.00036998656 8.0944314e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -129166.0;      // J/mol ideal gas [network, indicative only]
+    s_298     399.854;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 67221.0; }
+}

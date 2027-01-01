@@ -1,0 +1,51 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,2,3-Triazolo(5',4'-4,5)pyrimidine, 2-methyl-  (C5H5N5)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        123Triazolo5445Pyrimidine2Methyl;
+formula     C5H5N5;
+reviewStatus interim;
+InChIKey    AQCRDOMQPWPHSC-UHFFFAOYSA-N;
+MW          135.130;      // g/mol [origin=calculated method=formula-sum]
+Tc          928.52;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          73.176;      // bar [origin=predictive method=joback]
+omega       0.6779;      // -   [origin=derived method=lee-kesler]
+Tb          631.10;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      58376.0;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.1294634  2221.2536  -92.4523);
+    Trange        (200.0  651.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.1316946  0.00148947  0);
+    Trange        (200.0  631.1);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -15.684216;
+        B     3614.9922;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  631.1;
+    }
+}
+surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
+{
+    A     0.087011999;
+    B     0;
+    Tc    970.93;
+    n     1.73921;
+    Tmin  200.0;
+    Tmax  631.1;
+}

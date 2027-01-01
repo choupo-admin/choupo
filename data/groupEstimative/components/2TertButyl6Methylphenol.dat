@@ -1,40 +1,78 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 2-tert-butyl-6-methylphenol  (C11H16O, CAS 2219-82-1)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: phenol, 2-tert-butyl-6-methyl-  (C11H16O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        2TertButyl6Methylphenol;
 formula     C11H16O;
+reviewStatus interim;
 CAS         2219-82-1;
 InChIKey    BKZXZGWHTRCFPX-UHFFFAOYSA-N;
 MW          164.248;      // g/mol [origin=calculated method=formula-sum]
-Tc          789.99;      // K   [origin=predictive method=joback]
+Tc          708.49;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          31.210;      // bar [origin=predictive method=joback]
-omega       0.5607;      // -   [origin=predictive method=lee-kesler]
-Tb          560.33;      // K   [origin=predictive method=joback]
-HvapTb      54736.0;      // J/mol [origin=predictive method=joback]
+omega       0.5607;      // -   [origin=derived method=lee-kesler]
+Tb          502.52;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      51989.7;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.6635839  2017.5014  -69.3818);
+    Trange        (310.0  522.5);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1214.9894 -0.96856702 0.000300754);
+    Trange        (310.0  502.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.2730196  0.00168103  0);
+    Trange        (310.0  502.5);
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.8510192;
+        D     -0.00064739;
+        E     0;
+        Tmin  310.0;
+        Tmax  502.5;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.043381938;
+    B     0;
+    Tc    773.11;
+    n     0.788783;
+    Tmin  310.0;
+    Tmax  502.5;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-60.11 1.19088 -0.00096692 3.253e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-47.978256 1.1133505 -0.00076682626 2.1716373e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -226415.0;      // J/mol ideal gas [network, indicative only]
+    s_298     489.632;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 65605.8; }
 }
 groups
 {
     unifac ( { group CH3; count 3; } { group C; count 1; } { group ACH; count 3; } { group AC; count 1; } { group ACCH3; count 1; } { group ACOH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 3; } { group C; count 1; } { group ACH; count 3; } { group AC; count 1; } { group ACCH3; count 1; } { group ACOH; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 4; } { group C; count 1; } { group dCH_ring; count 3; } { group dC_ring; count 3; } { group OH_phenol; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-tert-butyl-6-methyl-phenol" "6-tert-butyl-o-cresol" "o-cresol, 6-tert-butyl-" "6-tert-butyl-2-methylphenol" "phenol, 2-(1,1-dimethylethyl)-6-methyl-" "o-tert-butyl-o-cresol" "2-methyl-6-tert-butylphenol" "2-(tert-butyl)-6-methylphenol" "phenol, 2-tert-butyl-6-methyl-" "o-cresol, 6-tert-butyl- (8ci)" "phenol,1-dimethylethyl)-6-methyl-" );
-standardThermochemistry
-{
-    dHf_298   -231370.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     459.48;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-7260.0
-}

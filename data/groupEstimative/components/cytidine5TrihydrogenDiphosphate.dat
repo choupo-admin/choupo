@@ -1,0 +1,11 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Cytidine-5'-(trihydrogen diphosphate)  (C9H15N3O11P2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        cytidine5TrihydrogenDiphosphate;
+formula     C9H15N3O11P2;
+reviewStatus interim;
+InChIKey    ZWIADYZPOWUWEW-XVFCMESISA-N;
+MW          403.177;      // g/mol [origin=calculated method=formula-sum]

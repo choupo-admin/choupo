@@ -30,11 +30,13 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 2; } { group CH2; count 3; } { group CH3N; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 3; } { group CH3N; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 3; } { group CH2; count 3; } { group N; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "n-ethyl-n-methyl-propan-1-amine" "1-propanamine, n-ethyl-n-methyl-" "methylethylpropylamine" "n-ethyl-n-methylpropan-1-amine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -99640.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     405.8;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=110420.0
 }

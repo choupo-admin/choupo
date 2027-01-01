@@ -35,6 +35,7 @@ groups
 aliases     ( "ethyl (e)-3-[(4s)-2,2-dimethyl-1,3-dioxolan-4-yl]prop-2-enoate" "ethyl (s)-(+)-3-(2,2-dimethyl-1,3-dioxolan-4-yl)-2-propenoate,predominantly trans" "ethyl (s)-trans-4,5-o-isopropylidene-4,5-dihydroxy-2-pentenoate" "(s)-3-(2,2-dimethyl-[1,3]dioxolan-4-yl)-acrylic acid ethyl ester" "ethyl (s)-(+)-3-(2,2-dimethyl-1,3-dioxolan-4-yl)-2-propenoate" "ethyl (2e)-3-[(4s)-2,2-dimethyl-1,3-dioxolan-4-yl]prop-2-enoate" "2-propenoic acid,3-[(4s)-2,2-dimethyl-1,3-dioxolan-4-yl]-,ethyl ester,(2e)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -658410.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     464.35;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-345720.0
 }

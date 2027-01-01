@@ -11,16 +11,8 @@ formula     C7H10O6;
 CAS         923-42-2;
 InChIKey    LOGBRYZYTBQBTB-UHFFFAOYSA-N;
 MW          190.151;      // g/mol [origin=calculated method=formula-sum]
-Tc          1011.00;      // K   [origin=predictive method=joback]
-Pc          38.340;      // bar [origin=predictive method=joback]
-omega       1.6041;      // -   [origin=predictive method=lee-kesler]
-Tb          795.85;      // K   [origin=predictive method=joback]
-HvapTb      82280.0;      // J/mol [origin=predictive method=joback]
+// Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
 
-vaporPressure
-{
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
-}
 idealGasHeatCapacity
 {
     model         polynomial;   // J/(mol K), T in K [est: joback_gc]
@@ -30,11 +22,13 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH2; count 3; } { group CH; count 1; } { group COOH; count 3; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 3; } { group CH; count 1; } { group COOH; count 3; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2; count 3; } { group CH; count 1; } { group COOH; count 3; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "butane-1,2,4-tricarboxylic acid" "1,4-butanetricarboxylic acid" "carboxylate, 42" "1,2,4-tricarboxybutane" "3-carboxyhexanedioic acid" "3-carboxy-hexanedioic acid" "1,2,4-butanetricarboxylicacid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1243900.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     578.53;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-1026110.0
 }

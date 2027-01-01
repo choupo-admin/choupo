@@ -30,11 +30,13 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 1; } { group CH2; count 2; } { group CH=CH; count 1; } { group OH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 2; } { group CH=CH; count 1; } { group OH_s; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2; count 2; } { group dCH; count 2; } { group OH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "pent-1-en-1-ol" "1-penten-1-ol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -181540.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     395.07;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-65380.0
 }

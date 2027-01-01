@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(2-methylpropoxy)oxane" "2h-pyran, tetrahydro-2-(2-methylpropoxy)-" "pyran, 2-isobutoxy-tetrahydro-" "2h-pyran, tetrahydro-2-isobutoxy-" "tetrahydropyrane, 2-(2-methylpropyl)" "2-isobutoxy tetrahydropyran" "2h-pyran, tetrahydro-2-isobutoxy- (8ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -444270.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     426.51;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-144210.0
 }

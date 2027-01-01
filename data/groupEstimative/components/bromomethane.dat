@@ -1,25 +1,67 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: bromomethane  (CH3Br, CAS 74-83-9)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: bromomethane  (CH3Br)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        bromomethane;
 formula     CH3Br;
+reviewStatus interim;
 CAS         74-83-9;
 InChIKey    GZUXJHMPEANEGY-UHFFFAOYSA-N;
 MW          94.939;      // g/mol [origin=calculated method=formula-sum]
-Tc          473.42;      // K   [origin=predictive method=joback]
+Tc          451.80;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          64.515;      // bar [origin=predictive method=joback]
-omega       0.1921;      // -   [origin=predictive method=lee-kesler]
-Tb          288.64;      // K   [origin=predictive method=joback]
-HvapTb      24255.0;      // J/mol [origin=predictive method=joback]
+omega       0.1921;      // -   [origin=derived method=lee-kesler]
+Tb          275.46;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      24835.9;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.1789491  1018.6487  -31.3666);
+    Trange        (200.0  295.5);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (2359.7621 -2.9855587 0.0014926847);
+    Trange        (200.0  275.5);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -10.204567;
+        B     642.82733;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  275.5;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.5291928;
+        D     -0.00257426;
+        E     0;
+        Tmin  200.0;
+        Tmax  275.5;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.12562993;
+    B     0;
+    Tc    451.80;
+    n     1.65702;
+    Tmin  200.0;
+    Tmax  275.5;
 }
 idealGasHeatCapacity
 {
@@ -27,14 +69,16 @@ idealGasHeatCapacity
     coefficients  (10.17 0.13702 -0.000102 3.48e-08);
     Trange        (200 1000);
 }
-groups
-{
-    unifac ( { group CH3; count 1; } { group Br; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
-    joback ( { group CH3; count 1; } { group Br; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
-}
-aliases     ( "bromanylmethane" "methyl bromide" "methane, bromo-" "embafume" "terabol" "monobromomethane" "methylbromid" "pestmaster" "celfume" "curafume" "iscobrome" "kayafume" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -37640.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     246.0;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-28140.0
 }
+groups
+{
+    unifac ( { group CH3; count 1; } { group Br; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group Br; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group Br; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "bromanylmethane" "methyl bromide" "methane, bromo-" "embafume" "terabol" "monobromomethane" "methylbromid" "pestmaster" "celfume" "curafume" "iscobrome" "kayafume" );

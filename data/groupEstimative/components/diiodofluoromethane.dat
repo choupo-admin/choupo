@@ -1,0 +1,63 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: diiodofluoromethane  (CHFI2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        diiodofluoromethane;
+formula     CHFI2;
+reviewStatus interim;
+InChIKey    RIHYOLCRHKZJPJ-UHFFFAOYSA-N;
+MW          285.825;      // g/mol [origin=calculated method=formula-sum]
+Tc          631.56;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          51.387;      // bar [origin=predictive method=joback]
+omega       0.1898;      // -   [origin=derived method=lee-kesler]
+Tb          392.81;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      35162.8;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.1561803  1447.2033  -44.1273);
+    Trange        (200.0  412.8);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (4124.0793 -4.2017605 0.0016893042);
+    Trange        (200.0  392.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.5160951  0.00124342  0);
+    Trange        (200.0  392.8);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -10.438447;
+        B     1198.1583;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  392.8;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.16001423;
+    B     0;
+    Tc    631.56;
+    n     2.11364;
+    Tmin  200.0;
+    Tmax  392.8;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (24.67128 0.2138844 -0.00027508999 1.2133368e-07);
+    Trange        (298.15  1000);
+}

@@ -1,0 +1,63 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,3,6-trimethyl-2,4(1H,3H)-pyrimidinedione  (C7H10N2O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        136Trimethyl241H3HPyrimidinedione;
+formula     C7H10N2O2;
+reviewStatus interim;
+InChIKey    GRDXZRWCQWDLPG-UHFFFAOYSA-N;
+MW          154.169;      // g/mol [origin=calculated method=formula-sum]
+Tc          895.06;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          38.340;      // bar [origin=predictive method=joback]
+omega       0.6595;      // -   [origin=derived method=lee-kesler]
+Tb          635.32;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      63831.6;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.3517279  2286.5859  -109.191);
+    Trange        (390.0  655.3);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1556.5386 -1.3566142 0.00042982852);
+    Trange        (390.0  635.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.0822215  0.00161963  0);
+    Trange        (390.0  635.3);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.115383;
+        B     2713.0762;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  390.0;
+        Tmax  635.3;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.068487653;
+    B     0;
+    Tc    977.42;
+    n     1.35716;
+    Tmin  390.0;
+    Tmax  635.3;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-6.4357582 0.72354019 -0.00044752162 9.9382039e-08);
+    Trange        (298.15  1000);
+}

@@ -1,40 +1,90 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: cyclohexane, (1-decylundecyl)-  (C27H54, CAS 6703-99-7)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 11-Cyclohexylheneicosane  (C27H54)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        cyclohexane1Decylundecyl;
 formula     C27H54;
+reviewStatus interim;
 CAS         6703-99-7;
 InChIKey    ZSEPDKTYQJRZIS-UHFFFAOYSA-N;
 MW          378.729;      // g/mol [origin=calculated method=formula-sum]
-Tc          1025.66;      // K   [origin=predictive method=joback]
+Tc          885.63;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          7.729;      // bar [origin=predictive method=joback]
-omega       0.7182;      // -   [origin=predictive method=lee-kesler]
-Tb          836.47;      // K   [origin=predictive method=joback]
-HvapTb      75737.0;      // J/mol [origin=predictive method=joback]
+omega       0.7182;      // -   [origin=derived method=lee-kesler]
+Tb          722.27;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      67390.2;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.749087  2076.7141  -167.498);
+    Trange        (320.0  742.3);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1079.369 -0.90498475 0.00027689248);
+    Trange        (320.0  722.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  6.3417872  0.00114432  0);
+    Trange        (320.0  722.3);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -14.068015;
+        B     3077.542;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  320.0;
+        Tmax  722.3;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.5761096;
+        D     -0.00102017;
+        E     0;
+        Tmin  320.0;
+        Tmax  722.3;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.052146138;
+    B     0;
+    Tc    1111.18;
+    n     2.10932;
+    Tmin  320.0;
+    Tmax  722.3;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-88.942 2.69684 -0.0015292 3.192e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-115.97925 2.8888215 -0.0017920083 4.4714273e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -551570.0;      // J/mol ideal-gas [origin=predictive method=joback]
+    s_298     1167.69;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=198470.0
 }
 groups
 {
     unifac ( { group CH3; count 2; } { group CH2; count 23; } { group CH; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 18; } { group CH; count 1; } { group c-CH2; count 5; } { group c-CH; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group CH2; count 18; } { group CH; count 1; } { group CH2_ring; count 5; } { group CH_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "henicosan-11-ylcyclohexane" "heneicosane, 11-cyclohexyl-" "11-cyclohexylheneicosane" "11-cyclohexylhenicosane" "cyclohexane,(1-decylundecyl)-" );
-standardThermochemistry
-{
-    dHf_298   -551570.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     1167.69;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=198470.0
-}

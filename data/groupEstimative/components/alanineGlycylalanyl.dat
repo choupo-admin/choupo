@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: alanine, glycylalanyl-  (C8H15N3O4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        alanineGlycylalanyl;
+formula     C8H15N3O4;
+reviewStatus interim;
+InChIKey    PYTZFYUXZZHOAD-WHFBIAKZSA-N;
+MW          217.225;      // g/mol [origin=calculated method=formula-sum]
+Tc          728.40;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          35.771;      // bar [origin=predictive method=joback]
+omega       1.5975;      // -   [origin=derived method=lee-kesler]
+Tb          575.32;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      47215.9;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (3.5239314  1661.2129  -103.145);
+    Trange        (200.0  595.3);
+}

@@ -1,0 +1,61 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1-(Piperidinyl)-3,5-bis(dimethylamino)-s-triazine  (C12H22N6)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        1Piperidinyl35BisDimethylaminoSTriazine;
+formula     C12H22N6;
+reviewStatus interim;
+InChIKey    YQJAHJMFUGYJOW-UHFFFAOYSA-N;
+MW          250.350;      // g/mol [origin=calculated method=formula-sum]
+Tc          924.33;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          28.936;      // bar [origin=predictive method=joback]
+omega       0.9147;      // -   [origin=derived method=lee-kesler]
+Tb          693.95;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      57834.5;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.7321465  2213.6251  -99.9152);
+    Trange        (200.0  713.9);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1425.4155 -1.3220481 0.00045192839);
+    Trange        (200.0  693.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.6829979  0.00142719  0);
+    Trange        (200.0  693.9);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -15.708311;
+        B     3628.4319;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  693.9;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.6676298;
+        D     -0.00070256;
+        E     0;
+        Tmin  200.0;
+        Tmax  693.9;
+    }
+}

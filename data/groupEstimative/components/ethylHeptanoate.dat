@@ -1,40 +1,97 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: ethyl heptanoate  (C9H18O2, CAS 106-30-9)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: ethyl heptanoate  (C9H18O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        ethylHeptanoate;
 formula     C9H18O2;
+reviewStatus interim;
 CAS         106-30-9;
 InChIKey    TVQGDYNRXLTQAP-UHFFFAOYSA-N;
 MW          158.241;      // g/mol [origin=calculated method=formula-sum]
-Tc          634.33;      // K   [origin=predictive method=joback]
-Pc          23.181;      // bar [origin=predictive method=joback]
-omega       0.5978;      // -   [origin=predictive method=lee-kesler]
-Tb          463.74;      // K   [origin=predictive method=joback]
-HvapTb      43035.0;      // J/mol [origin=predictive method=joback]
+Tc          635.12;      // K   [origin=measured doi=10.1021/je5002494]
+Pc          23.569;      // bar [origin=measured doi=10.1021/je5002494]
+omega       0.5525;      // -   [origin=derived method=lee-kesler]
+Tb          460.30;      // K   [origin=measured doi=10.1016/j.fluid.2013.07.015]
+HvapTb      45987.1;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network anchored to measurements
+    // sources: doi:10.1016/j.fluid.2013.07.015
+    coefficients  (4.3333447  1651.9448  -78.5794);
+    Trange        (210.0  480.3);
+}
+liquidDensity
+{
+    model         polynomial;   // measured-fit
+    // sources: doi:10.1016/j.fluid.2013.07.015 doi:10.1016/j.jct.2019.02.025 doi:10.1021/acs.jced.7b00386
+    coefficients  (1357.0413 -2.066534 0.001486486);
+    Trange        (210.0  460.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // measured-fit
+    // sources: doi:10.1016/j.jct.2015.09.031
+    coefficients  (0  0  5.3174955  0.001667186  -6.809e-07);
+    Trange        (210.0  460.3);
+}
+liquidViscosity
+{
+    chemsepEq101   // measured-fit
+    // sources: doi:10.1021/acs.jced.7b00386
+    {
+        A     -11.294532;
+        B     1341.6448;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  210.0;
+        Tmax  460.3;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // measured-fit
+    // sources: doi:10.1016/j.fluid.2018.06.004
+    {
+        A     0;
+        B     0;
+        C     -1.6590687;
+        D     -0.000417088;
+        E     -2.2838e-06;
+        Tmin  210.0;
+        Tmax  460.3;
+    }
+}
+surfaceTension   // measured-fit
+{
+    // sources: doi:10.1016/j.jct.2019.02.025
+    A     0.061947107;
+    B     0;
+    Tc    635.12;
+    n     1.34263;
+    Tmin  210.0;
+    Tmax  460.3;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (20.116 0.80404 -0.0003712 3.88e-08);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-19.566437 0.97225134 -0.00058457974 1.3673602e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -545018.5;      // J/mol ideal gas [network, expected within the project tolerance]
+    s_298     562.065;      // J/(mol K) absolute [network, expected within the project tolerance]
+    vaporisation { dH_298 56642.0; }
 }
 groups
 {
     unifac ( { group CH3; count 2; } { group CH2; count 5; } { group CH2COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 5; } { group CH2COO; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group CH2; count 6; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "ethyl heptylate" "aether oenanthicus" "oenanthic ether" "ethyl heptoate" "heptanoic acid, ethyl ester" "cognac oil" "enanthylic ether" "ethyl oenanthate" "grape oil" "wine oil" "ethyl oenanthylate" "ethyl n-heptanoate" );
-standardThermochemistry
-{
-    dHf_298   -546370.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     557.86;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-285470.0
-}

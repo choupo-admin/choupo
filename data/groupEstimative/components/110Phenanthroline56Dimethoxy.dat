@@ -1,0 +1,48 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,10-Phenanthroline, 5,6-dimethoxy-  (C14H12N2O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        110Phenanthroline56Dimethoxy;
+formula     C14H12N2O2;
+reviewStatus interim;
+InChIKey    RXXYDTQRPWZBMT-UHFFFAOYSA-N;
+MW          240.262;      // g/mol [origin=calculated method=formula-sum]
+Tc          942.81;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          30.256;      // bar [origin=predictive method=joback]
+omega       0.8733;      // -   [origin=derived method=lee-kesler]
+Tb          702.02;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      64162.8;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.9747364  2316.5034  -118.374);
+    Trange        (200.0  722.0);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1520.0419 -1.2203822 0.00037209343);
+    Trange        (200.0  702.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.6270955  0.00115856  0);
+    Trange        (200.0  702.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -14.918189;
+        B     3556.1965;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  702.0;
+    }
+}

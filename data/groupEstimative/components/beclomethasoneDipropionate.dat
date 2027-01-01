@@ -1,0 +1,17 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: beclomethasone dipropionate  (C28H37ClO7)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        beclomethasoneDipropionate;
+formula     C28H37ClO7;
+reviewStatus interim;
+InChIKey    KUVIULQEHSCUHY-XYWKZLDCSA-N;
+MW          521.047;      // g/mol [origin=calculated method=formula-sum]
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  7.0737118  -0.00043034  0);
+    Trange        (480.0  550.0);
+}

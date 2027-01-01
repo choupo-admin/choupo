@@ -1,40 +1,91 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 2-vinylanisole  (C9H10O, CAS 612-15-7)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 2-vinylanisole  (C9H10O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        2Vinylanisole;
 formula     C9H10O;
+reviewStatus interim;
 CAS         612-15-7;
 InChIKey    SFBTTWXNCQVIEC-UHFFFAOYSA-N;
 MW          134.178;      // g/mol [origin=calculated method=formula-sum]
-Tc          668.20;      // K   [origin=predictive method=joback]
+Tc          688.35;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          32.992;      // bar [origin=predictive method=joback]
-omega       0.3904;      // -   [origin=predictive method=lee-kesler]
-Tb          456.28;      // K   [origin=predictive method=joback]
-HvapTb      40306.0;      // J/mol [origin=predictive method=joback]
+omega       0.3904;      // -   [origin=derived method=lee-kesler]
+Tb          470.04;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      45801.6;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.3917438  1776.5786  -64.9875);
+    Trange        (310.0  490.0);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1325.6327 -1.1864174 0.00040750007);
+    Trange        (310.0  470.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.0313244  0.00138943  0);
+    Trange        (310.0  470.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.455704;
+        B     1491.403;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  310.0;
+        Tmax  470.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.6445894;
+        D     -0.00105748;
+        E     0;
+        Tmin  310.0;
+        Tmax  470.0;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.056833513;
+    B     0;
+    Tc    723.14;
+    n     0.996649;
+    Tmin  310.0;
+    Tmax  470.0;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-2.39 0.63722 -0.00034186 5.91e-08);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-43.192005 0.87640156 -0.00065261307 2.0023294e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   427.0;      // J/mol ideal gas [network, indicative only]
+    s_298     436.334;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 56745.0; }
 }
 groups
 {
     unifac ( { group CH2=CH; count 1; } { group ACH; count 4; } { group AC; count 2; } { group CH3O; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2=CH; count 1; } { group ACH; count 4; } { group AC; count 2; } { group CH3O; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group dCH2; count 1; } { group dCH; count 1; } { group dCH_ring; count 4; } { group dC_ring; count 2; } { group O; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1-ethenyl-2-methoxy-benzene" "1-methoxy-2-vinylbenzene" "2-methoxystyrene" "1-ethenyl-2-methoxybenzene" "benzene, 1-ethenyl-2-methoxy-" "o-vinylanisole" "methoxystyrene, o-" "anisole, o-vinyl-" "upcmld00wcrh4-146:002" "upcmld00wcrh4-146:003" );
-standardThermochemistry
-{
-    dHf_298   -10820.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     400.65;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=110520.0
-}

@@ -1,25 +1,61 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: methyl isonicotinate  (C7H7NO2, CAS 2459-09-8)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: methyl 4-pyridinecarboxylate  (C7H7NO2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        methylIsonicotinate;
 formula     C7H7NO2;
+reviewStatus interim;
 CAS         2459-09-8;
 InChIKey    OLXYLDUSSBULGU-UHFFFAOYSA-N;
 MW          137.138;      // g/mol [origin=calculated method=formula-sum]
-Tc          728.81;      // K   [origin=predictive method=joback]
+Tc          713.37;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          41.463;      // bar [origin=predictive method=joback]
-omega       0.4873;      // -   [origin=predictive method=lee-kesler]
-Tb          498.36;      // K   [origin=predictive method=joback]
-HvapTb      47069.0;      // J/mol [origin=predictive method=joback]
+omega       0.4873;      // -   [origin=derived method=lee-kesler]
+Tb          487.80;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      47963.4;      // J/mol [origin=derived method=Clapeyron]
+Tm          283.40;      // K   [origin=measured doi=10.1021/je060472e]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.495822  1914.8801  -61.3361);
+    Trange        (283.4  507.8);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1570.3082 -1.4704123 0.00052457344);
+    Trange        (283.4  487.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.9487464  0.00142975  0);
+    Trange        (283.4  487.8);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.940947;
+        B     1826.1255;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  283.4;
+        Tmax  487.8;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.067317666;
+    B     0;
+    Tc    750.47;
+    n     1.01518;
+    Tmin  283.4;
+    Tmax  487.8;
 }
 idealGasHeatCapacity
 {
@@ -27,14 +63,16 @@ idealGasHeatCapacity
     coefficients  (-1.91 0.56888 -0.00030286 4.23e-08);
     Trange        (200 1000);
 }
-groups
-{
-    unifac ( { group CH3; count 1; } { group C5H4N; count 1; } { group COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
-    joback ( { group CH3; count 1; } { group dCH_ring; count 4; } { group dC_ring; count 1; } { group COO; count 1; } { group Nd_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
-}
-aliases     ( "methyl pyridine-4-carboxylate" "4-pyridinecarboxylic acid, methyl ester" "isonicotinic acid methyl ester" "isonicotinic acid, methyl ester" "4-methoxycarbonylpyridine" "methyl 4-pyridinecarboxylate" "methylpyridine-4-carboxylate" "i-nicotinic acid, methyl ester" "4-picolinic acid  methyl ester" "isonicotinic acid, methyl ester (8ci)" "pyridine-4-carboxylic acid methyl ester" "h419" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -235770.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     386.22;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-112850.0
 }
+groups
+{
+    unifac ( { group CH3; count 1; } { group C5H4N; count 1; } { group COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group ACH; count 2; } { group AC; count 1; } { group AC2H2N; count 1; } { group COO; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group dCH_ring; count 4; } { group dC_ring; count 1; } { group COO; count 1; } { group Nd_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "methyl pyridine-4-carboxylate" "4-pyridinecarboxylic acid, methyl ester" "isonicotinic acid methyl ester" "isonicotinic acid, methyl ester" "4-methoxycarbonylpyridine" "methyl 4-pyridinecarboxylate" "methylpyridine-4-carboxylate" "i-nicotinic acid, methyl ester" "4-picolinic acid  methyl ester" "isonicotinic acid, methyl ester (8ci)" "pyridine-4-carboxylic acid methyl ester" "h419" );

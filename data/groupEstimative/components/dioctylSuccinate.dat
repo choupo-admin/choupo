@@ -1,0 +1,77 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Dioctyl succinate  (C20H38O4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        dioctylSuccinate;
+formula     C20H38O4;
+reviewStatus interim;
+InChIKey    KWABLUYIOFEZOY-UHFFFAOYSA-N;
+MW          342.520;      // g/mol [origin=calculated method=formula-sum]
+Tc          803.20;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          10.220;      // bar [origin=predictive method=joback]
+omega       0.9443;      // -   [origin=derived method=lee-kesler]
+Tb          653.57;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      68267.1;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.3189256  2228.5342  -136.89);
+    Trange        (200.0  673.6);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1201.9809 -1.0089412 0.00032245301);
+    Trange        (200.0  653.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  6.1439254  0.00121832  0);
+    Trange        (200.0  653.6);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.637007;
+        B     2405.3533;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  653.6;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.6093672;
+        D     -0.00094519;
+        E     0;
+        Tmin  200.0;
+        Tmax  653.6;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.05911797;
+    B     0;
+    Tc    1005.49;
+    n     1.83137;
+    Tmin  200.0;
+    Tmax  653.6;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -1073481.5;      // J/mol ideal gas [network, indicative only]
+    s_298     1040.696;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 104094.0; }
+}

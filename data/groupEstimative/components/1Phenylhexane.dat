@@ -1,25 +1,76 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 1-phenylhexane  (C12H18, CAS 1077-16-3)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: hexylbenzene  (C12H18)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        1Phenylhexane;
 formula     C12H18;
+reviewStatus interim;
 CAS         1077-16-3;
 InChIKey    LTEQMZWBSYACLV-UHFFFAOYSA-N;
 MW          162.276;      // g/mol [origin=calculated method=formula-sum]
-Tc          700.18;      // K   [origin=predictive method=joback]
+Tc          696.68;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          24.053;      // bar [origin=predictive method=joback]
-omega       0.4867;      // -   [origin=predictive method=lee-kesler]
-Tb          500.84;      // K   [origin=predictive method=joback]
-HvapTb      44582.0;      // J/mol [origin=predictive method=joback]
+omega       0.4867;      // -   [origin=derived method=lee-kesler]
+Tb          498.33;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      48545.2;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.3535606  1851.3639  -72.5219);
+    Trange        (210.0  518.3);
+}
+liquidDensity
+{
+    model         polynomial;   // measured-fit
+    // sources: doi:10.1021/acs.jced.7b00087 doi:10.1021/acs.jced.7b00466 doi:10.1021/acs.jced.8b00387
+    coefficients  (1060.4834 -0.62267179 -0.00022727639);
+    Trange        (210.0  498.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.2684729  0.00147467  0);
+    Trange        (210.0  498.3);
+}
+liquidViscosity
+{
+    chemsepEq101   // measured-fit
+    // sources: doi:10.1021/acs.jced.7b00087 doi:10.1021/acs.jced.7b00466 doi:10.1021/acs.jced.8b00387
+    {
+        A     -11.961588;
+        B     1644.4828;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  210.0;
+        Tmax  498.3;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.6322728;
+        D     -0.00134281;
+        E     0;
+        Tmin  210.0;
+        Tmax  498.3;
+    }
+}
+surfaceTension   // measured-fit
+{
+    // sources: doi:10.1021/acs.jced.7b00087 doi:10.1021/acs.jced.7b00466 doi:10.1021/acs.jced.8b00387
+    A     0.059487751;
+    B     0;
+    Tc    766.67;
+    n     1.43339;
+    Tmin  210.0;
+    Tmax  498.3;
 }
 idealGasHeatCapacity
 {
@@ -27,14 +78,16 @@ idealGasHeatCapacity
     coefficients  (-41.925 1.06492 -0.0006602 1.571e-07);
     Trange        (200 1000);
 }
-groups
-{
-    unifac ( { group CH3; count 1; } { group CH2; count 4; } { group ACH; count 5; } { group ACCH2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
-    joback ( { group CH3; count 1; } { group CH2; count 5; } { group dCH_ring; count 5; } { group dC_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
-}
-aliases     ( "hexylbenzene" "benzene, hexyl-" "n-hexylbenzene" "hexane, 1-phenyl-" "hexane, 1-phenyl- (8ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -54480.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     517.01;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=162570.0
 }
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2; count 4; } { group ACH; count 5; } { group ACCH2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 4; } { group ACH; count 5; } { group ACCH2; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH2; count 5; } { group dCH_ring; count 5; } { group dC_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "hexylbenzene" "benzene, hexyl-" "n-hexylbenzene" "hexane, 1-phenyl-" "hexane, 1-phenyl- (8ci)" );

@@ -1,0 +1,73 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Dibutyl methyl phosphonate  (C9H21O3P)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        dibutylMethylPhosphonate;
+formula     C9H21O3P;
+reviewStatus interim;
+InChIKey    NPNBLTJGRBYCJB-UHFFFAOYSA-N;
+MW          208.238;      // g/mol [origin=calculated method=formula-sum]
+Tb          520.81;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      57030.4;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.8523179  2138.8704  -79.5013);
+    Trange        (200.0  540.8);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1258.4283 -1.0819779 0.00036501887);
+    Trange        (200.0  520.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.611447  0.00126327  0);
+    Trange        (200.0  520.8);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.619028;
+        B     2068.6565;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  520.8;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.565037;
+        D     -0.0013033;
+        E     0;
+        Tmin  200.0;
+        Tmax  520.8;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.056250607;
+    B     0;
+    Tc    801.25;
+    n     1.48409;
+    Tmin  200.0;
+    Tmax  520.8;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (9.8465645 0.92671351 -0.00046015802 6.755437e-08);
+    Trange        (298.15  1000);
+}

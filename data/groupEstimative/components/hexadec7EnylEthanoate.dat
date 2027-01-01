@@ -14,7 +14,7 @@ MW          282.468;      // g/mol [origin=calculated method=formula-sum]
 Tc          843.69;      // K   [origin=predictive method=joback]
 Pc          11.981;      // bar [origin=predictive method=joback]
 omega       0.8791;      // -   [origin=predictive method=lee-kesler]
-Tb          673.82;      // K   [origin=predictive method=joback]
+Tb          673.82;      // K   [origin=predictive method=joback]  indicative only: Joback runs 40-60 K high here
 HvapTb      63027.0;      // J/mol [origin=predictive method=joback]
 
 vaporPressure
@@ -30,11 +30,13 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 1; } { group CH2; count 13; } { group CH=CH; count 1; } { group CH3COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 13; } { group CH=CH; count 1; } { group CH3COO; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group CH2; count 13; } { group dCH; count 2; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "7-hexadecen-1-ol,1-acetate, (7z)-" "7-hexadecen-1-ol,acetate, (7z)- (9ci); 7-hexadecen-1-ol, acetate, (z)- (8ci);(z)-7-hexadecen-1-ol acetate; (z)-7-hexadecen-1-yl acetate; (z)-7-hexadecenylacetate; (z)-hexalure; hexalene; hexalure; cis-1-acetoxy-7-hexadecene;cis-7-hexadecen-1-yl acetate; cis-7-hexadecenyl acetate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -614910.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     901.85;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-129470.0
 }

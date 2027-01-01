@@ -1,0 +1,60 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-amino-4-methylpyridine  (C6H8N2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        2Amino4Methylpyridine;
+formula     C6H8N2;
+reviewStatus interim;
+InChIKey    ORLGLBZRQYOWNA-UHFFFAOYSA-N;
+MW          108.144;      // g/mol [origin=calculated method=formula-sum]
+Tb          588.90;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      68542.2;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.8932619  2313.935  -115.461);
+    Trange        (380.0  608.9);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1560.3238 -1.6360731 0.00060482807);
+    Trange        (380.0  588.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.8470542  0.00172546  0);
+    Trange        (380.0  588.9);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -14.940291;
+        B     3498.7754;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  380.0;
+        Tmax  588.9;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.062077016;
+    B     0;
+    Tc    905.99;
+    n     0.893937;
+    Tmin  380.0;
+    Tmax  588.9;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-23.05203 0.53079484 -0.00036891283 1.0087211e-07);
+    Trange        (298.15  1000);
+}

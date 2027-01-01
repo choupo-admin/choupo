@@ -1,0 +1,70 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: dimethyl iminodiacetate  (C6H11NO4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        dimethylIminodiacetate;
+formula     C6H11NO4;
+reviewStatus interim;
+InChIKey    VNYJDSJLCWDYJK-UHFFFAOYSA-N;
+MW          161.157;      // g/mol [origin=calculated method=formula-sum]
+Tc          704.34;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          31.883;      // bar [origin=predictive method=joback]
+omega       0.7752;      // -   [origin=derived method=lee-kesler]
+Tb          515.75;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      55532.5;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.7141584  2032.9889  -83.9743);
+    Trange        (200.0  535.7);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1591.4018 -1.5415555 0.00057299009);
+    Trange        (200.0  515.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.2513432  0.00143538  0);
+    Trange        (200.0  515.7);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.545584;
+        B     2600.5742;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  515.7;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.4942202;
+        D     -0.00105019;
+        E     0;
+        Tmin  200.0;
+        Tmax  515.7;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.067980646;
+    B     0;
+    Tc    793.46;
+    n     1.15663;
+    Tmin  200.0;
+    Tmax  515.7;
+}

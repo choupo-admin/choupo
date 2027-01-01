@@ -1,0 +1,32 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyrimidine, 4-amino-5-formyl-2-methyl-  (C6H7N3O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        pyrimidine4Amino5Formyl2Methyl;
+formula     C6H7N3O;
+reviewStatus interim;
+InChIKey    NOHYIPRJOCCNMG-UHFFFAOYSA-N;
+MW          137.142;      // g/mol [origin=calculated method=formula-sum]
+Tb          687.89;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      53633.7;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.4974172  2059.3127  -98.1151);
+    Trange        (200.0  707.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.0799934  0.00160911  0);
+    Trange        (200.0  687.9);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-11.258132 0.6028189 -0.00039309958 9.1559131e-08);
+    Trange        (298.15  1000);
+}

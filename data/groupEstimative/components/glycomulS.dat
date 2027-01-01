@@ -11,16 +11,8 @@ formula     C24H46O6;
 CAS         1338-41-6;
 InChIKey    HVUMOYIDDBPOLL-IIZJTUPISA-N;
 MW          430.626;      // g/mol [origin=calculated method=formula-sum]
-Tc          1433.71;      // K   [origin=predictive method=joback]
-Pc          10.220;      // bar [origin=predictive method=joback]
-omega       0.5358;      // -   [origin=predictive method=lee-kesler]
-Tb          1115.93;      // K   [origin=predictive method=joback]
-HvapTb      130223.0;      // J/mol [origin=predictive method=joback]
+// Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
 
-vaporPressure
-{
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
-}
 idealGasHeatCapacity
 {
     model         polynomial;   // J/(mol K), T in K [est: joback_gc]
@@ -35,6 +27,7 @@ groups
 aliases     ( "[2-[(2r,3s,4r)-3,4-bis(oxidanyl)oxolan-2-yl]-2-oxidanyl-ethyl] octadecanoate" "liposorb s" "sorbitan c" "sorbitan stearate" "armotan ms" "sorbitan 0" "hodag sms" "drewsorb 60" "arlacel 60" "crill 3" "montane 60" "liposorb s-20" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1430140.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1098.82;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-637060.0
 }

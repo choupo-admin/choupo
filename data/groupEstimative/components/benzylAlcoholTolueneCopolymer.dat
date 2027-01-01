@@ -14,7 +14,7 @@ MW          200.281;      // g/mol [origin=calculated method=formula-sum]
 Tc          893.09;      // K   [origin=predictive method=joback]
 Pc          27.818;      // bar [origin=predictive method=joback]
 omega       0.8477;      // -   [origin=predictive method=lee-kesler]
-Tb          666.86;      // K   [origin=predictive method=joback]
+Tb          666.86;      // K   [origin=predictive method=joback]  indicative only: Joback runs 40-60 K high here
 HvapTb      68283.0;      // J/mol [origin=predictive method=joback]
 
 vaporPressure
@@ -30,11 +30,13 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group ACH; count 10; } { group ACCH3; count 1; } { group ACCH2; count 1; } { group OH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 10; } { group ACCH3; count 1; } { group ACCH2; count 1; } { group OH_p; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2; count 1; } { group dCH_ring; count 10; } { group dC_ring; count 2; } { group OH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "methylbenzene;phenylmethanol" "phenylmethanol; toluene" "benzenemethanol, polymer with methylbenzene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -123080.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     647.05;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=50240.0
 }

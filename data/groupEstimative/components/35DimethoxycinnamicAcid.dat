@@ -1,40 +1,59 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 3,5-dimethoxycinnamic acid  (C11H12O4, CAS 16909-11-8)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: propenoic acid, 3-(3,5-dimethoxyphenyl)-  (C11H12O4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        35DimethoxycinnamicAcid;
 formula     C11H12O4;
+reviewStatus interim;
 CAS         16909-11-8;
 InChIKey    VLSRUFWCGBMYDJ-ONEGZZNKSA-N;
 MW          208.213;      // g/mol [origin=calculated method=formula-sum]
-Tc          903.70;      // K   [origin=predictive method=joback]
+Tc          849.04;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          28.719;      // bar [origin=predictive method=joback]
-omega       0.9601;      // -   [origin=predictive method=lee-kesler]
-Tb          682.43;      // K   [origin=predictive method=joback]
-HvapTb      65622.0;      // J/mol [origin=predictive method=joback]
+omega       0.9601;      // -   [origin=derived method=lee-kesler]
+Tb          641.16;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      74044.1;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.715863  2358.0859  -140.519);
+    Trange        (200.0  661.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.4916693  0.00144165  0);
+    Trange        (200.0  641.2);
+}
+surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
+{
+    A     0.081158901;
+    B     0;
+    Tc    986.40;
+    n     1.3808;
+    Tmin  200.0;
+    Tmax  641.2;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (29.0 0.79534 -0.00040612 6.12e-08);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-15.293708 1.0839329 -0.00073595879 1.9555884e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -501898.0;      // J/mol ideal gas [network, indicative only]
+    s_298     613.690;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 117943.0; }
 }
 groups
 {
     unifac ( { group CH=CH; count 1; } { group ACH; count 3; } { group AC; count 3; } { group CH3O; count 2; } { group COOH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH=CH; count 1; } { group ACH; count 3; } { group AC; count 3; } { group CH3O; count 2; } { group COOH; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group dCH; count 2; } { group dCH_ring; count 3; } { group dC_ring; count 3; } { group O; count 2; } { group COOH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "(e)-3-(3,5-dimethoxyphenyl)prop-2-enoic acid" "3-(3,5-dimethoxyphenyl)acrylic acid" "(e)-3-(3,5-dimethoxyphenyl)acrylic acid" "3-(3,5-dimethoxyphenyl)prop-2-enoic acid" "(2e)-3-(3,5-dimethoxyphenyl)prop-2-enoic acid" "trans-3,5-dimethoxycinnamic acid" "l452" "3,5-dimethoxycinnamic acid, predominantly trans" "3-(3,5-dimethoxyphenyl)-2-propenoic acid" );
-standardThermochemistry
-{
-    dHf_298   -554270.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     534.81;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-338800.0
-}

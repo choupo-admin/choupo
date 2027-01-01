@@ -1,0 +1,67 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Dimefox  (C4H12FN2OP)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        dimefox;
+formula     C4H12FN2OP;
+reviewStatus interim;
+InChIKey    PGJBQBDNXAZHBP-UHFFFAOYSA-N;
+MW          154.125;      // g/mol [origin=calculated method=formula-sum]
+Tb          471.70;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      49208.0;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.8081497  1996.4691  -55.9764);
+    Trange        (200.0  491.7);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1498.6156 -1.474068 0.0005619961);
+    Trange        (200.0  471.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.1057493  0.00140112  0);
+    Trange        (200.0  471.7);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.278759;
+        B     1800.8838;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  471.7;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.5334336;
+        D     -0.00156352;
+        E     0;
+        Tmin  200.0;
+        Tmax  471.7;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.072621704;
+    B     0;
+    Tc    725.69;
+    n     1.56085;
+    Tmin  200.0;
+    Tmax  471.7;
+}

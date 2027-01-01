@@ -1,0 +1,26 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: .beta.-carotene-4,4'-dione, 3,3'-dihydroxy-  (C40H52O4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        betaCarotene44Dione33Dihydroxy;
+formula     C40H52O4;
+reviewStatus interim;
+InChIKey    MQZIGYBFDRPAKN-QISQUURKSA-N;
+MW          596.852;      // g/mol [origin=calculated method=formula-sum]
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  7.3950053  -0.00092262  0);
+    Trange        (200.0  550.0);
+}
+surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
+{
+    A     0.16801265;
+    B     0;
+    Tc    1153.85;
+    n     4.75187;
+    Tmin  200.0;
+    Tmax  550.0;
+}

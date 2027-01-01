@@ -1,40 +1,77 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 1-methyl-4-piperidinol  (C6H13NO, CAS 106-52-5)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 1-methyl-4-piperidinol  (C6H13NO)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        1Methyl4Piperidinol;
 formula     C6H13NO;
+reviewStatus interim;
 CAS         106-52-5;
 InChIKey    BAUWRHPMUVYFOD-UHFFFAOYSA-N;
 MW          115.176;      // g/mol [origin=calculated method=formula-sum]
-Tc          642.40;      // K   [origin=predictive method=joback]
+Tc          638.04;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          43.056;      // bar [origin=predictive method=joback]
-omega       0.7240;      // -   [origin=predictive method=lee-kesler]
-Tb          456.78;      // K   [origin=predictive method=joback]
-HvapTb      47929.0;      // J/mol [origin=predictive method=joback]
+omega       0.7240;      // -   [origin=derived method=lee-kesler]
+Tb          453.68;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      48308.7;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.6649606  1770.7227  -73.6329);
+    Trange        (310.0  473.7);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1232.2589 -1.0007139 0.0003192763);
+    Trange        (310.0  453.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.8010985  0.00230803  0);
+    Trange        (310.0  453.7);
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.5433598;
+        D     -0.00121226;
+        E     0;
+        Tmin  310.0;
+        Tmax  453.7;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.05063449;
+    B     0;
+    Tc    697.97;
+    n     0.851613;
+    Tmin  310.0;
+    Tmax  453.7;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-68.45 0.86342 -0.000573 1.469e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-13.460723 0.67648719 -0.00040031417 8.9397963e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -191390.0;      // J/mol ideal-gas [origin=predictive method=joback]
+    s_298     406.26;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=10150.0
 }
 groups
 {
     unifac ( { group CH2; count 4; } { group CH; count 1; } { group OH; count 1; } { group CH3N; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3N; count 1; } { group c-CH2; count 4; } { group c-CH; count 1; } { group OH_s; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2_ring; count 4; } { group CH_ring; count 1; } { group OH; count 1; } { group N; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1-methylpiperidin-4-ol" "4-hydroxy-n-methylpiperidine" "4-hydroxy-1-methylpiperidine" "n-methyl-4-piperidinol" "1-methyl-4-hydroxypiperidine" "n-methyl-4-hydroxypiperidine" "4-piperidinol, 1-methyl-" "n-methylpiperidol" "n-methyl-4-hydroxy piperidine" "1-methyl-4-hydroxy piperidine" "4-hydroxy-1-methyl piperidine" "4-hydroxy-1-methyl-piperidine" );
-standardThermochemistry
-{
-    dHf_298   -191390.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     406.26;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=10150.0
-}

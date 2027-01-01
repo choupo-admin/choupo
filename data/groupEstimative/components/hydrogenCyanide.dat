@@ -1,0 +1,64 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: hydrogen cyanide  (CHN)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        hydrogenCyanide;
+formula     CHN;
+reviewStatus interim;
+InChIKey    LELOWRISYMNNSU-UHFFFAOYSA-N;
+MW          27.026;      // g/mol [origin=calculated method=formula-sum]
+Tc          475.25;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          59.629;      // bar [origin=predictive method=joback]
+omega       0.2709;      // -   [origin=derived method=lee-kesler]
+Tb          299.13;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      26873.1;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.2319373  1138.5242  -29.7297);
+    Trange        (260.0  319.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.1763931  0.00015125  0);
+    Trange        (260.0  299.1);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -10.670139;
+        B     642.12622;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  260.0;
+        Tmax  299.1;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -0.8082148;
+        D     -0.00253376;
+        E     0;
+        Tmin  260.0;
+        Tmax  299.1;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.062389912;
+    B     0;
+    Tc    475.25;
+    n     1.08446;
+    Tmin  260.0;
+    Tmax  299.1;
+}

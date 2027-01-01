@@ -1,0 +1,11 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: codeine phosphate  (C18H22NO6P)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        codeinePhosphate;
+formula     C18H22NO6P;
+reviewStatus interim;
+InChIKey    FYPJYESEXLMZSE-XSSYPUMDSA-N;
+MW          379.349;      // g/mol [origin=calculated method=formula-sum]

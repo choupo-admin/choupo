@@ -14,7 +14,7 @@ MW          303.648;      // g/mol [origin=calculated method=formula-sum]
 Tc          831.03;      // K   [origin=predictive method=joback]
 Pc          16.565;      // bar [origin=predictive method=joback]
 omega       0.7993;      // -   [origin=predictive method=lee-kesler]
-Tb          641.44;      // K   [origin=predictive method=joback]
+Tb          641.44;      // K   [origin=predictive method=joback]  indicative only: Joback runs 40-60 K high here
 HvapTb      61572.0;      // J/mol [origin=predictive method=joback]
 
 vaporPressure
@@ -30,11 +30,13 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 1; } { group CH2; count 9; } { group CCl3; count 1; } { group COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 9; } { group CCl3; count 1; } { group COO; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2; count 9; } { group C; count 1; } { group Cl; count 3; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "decyl 2,2,2-tris(chloranyl)ethanoate" "trichloroacetic acid, decyl ester" "decyl 2,2,2-trichloroacetate" "acetic acid, trichloro-, decyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -664260.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     736.1;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-293160.0
 }

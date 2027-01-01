@@ -98,6 +98,7 @@ groups
 {
     unifac ( { group Morpholine; count 1; } );
     joback ( { group rCH2; count 4; } { group rNH; count 1; } { group etherRing; count 1; } );
+    unifacDortmund ( { group c-CH2OCH2; count 1; } { group CH2NH; count 1; } { group c-CH2; count 1; } );   // from column modfac of data/groupEstimative/compounds.csv; the atoms add up to the formula
 }
 
 //  HANSEN solubility-parameter triple (DEV.md 4c C428; read by `hansenMixture`

@@ -1,0 +1,26 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Naphthalene, 1-(amidinomethyl)-  (C12H12N2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        naphthalene1Amidinomethyl;
+formula     C12H12N2;
+reviewStatus interim;
+InChIKey    ISAQFJCVYKEERB-UHFFFAOYSA-N;
+MW          184.242;      // g/mol [origin=calculated method=formula-sum]
+Tb          687.96;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      67214.8;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.1291893  2292.1405  -132.087);
+    Trange        (200.0  708.0);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-63.734023 1.1567093 -0.00085944464 2.5642278e-07);
+    Trange        (298.15  1000);
+}

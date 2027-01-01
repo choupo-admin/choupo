@@ -1,0 +1,70 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4-Mercaptophenol  (C6H6OS)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        4Mercaptophenol;
+formula     C6H6OS;
+reviewStatus interim;
+InChIKey    BXAVKNRWVKUTLY-UHFFFAOYSA-N;
+MW          126.173;      // g/mol [origin=calculated method=formula-sum]
+Tc          788.50;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          64.000;      // bar [origin=predictive method=joback]
+omega       0.4913;      // -   [origin=derived method=lee-kesler]
+Tb          521.65;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      54890.1;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.6518115  2048.7397  -80.6882);
+    Trange        (310.0  541.6);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1571.5487 -1.2246791 0.00037167174);
+    Trange        (310.0  521.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.8118311  0.00189218  0);
+    Trange        (310.0  521.6);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.315857;
+        B     2792.2261;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  310.0;
+        Tmax  521.6;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.817422;
+        D     -7.415e-05;
+        E     0;
+        Tmin  310.0;
+        Tmax  521.6;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.055659849;
+    B     0;
+    Tc    802.53;
+    n     0.469776;
+    Tmin  310.0;
+    Tmax  521.6;
+}

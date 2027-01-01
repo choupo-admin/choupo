@@ -1,40 +1,91 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 2-hydroxypropyl acrylate  (C6H10O3, CAS 999-61-1)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 2-hydroxypropyl acrylate  (C6H10O3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        2HydroxypropylAcrylate;
 formula     C6H10O3;
+reviewStatus interim;
 CAS         999-61-1;
 InChIKey    GWZMWHWAWHPNHN-UHFFFAOYSA-N;
 MW          130.143;      // g/mol [origin=calculated method=formula-sum]
-Tc          658.20;      // K   [origin=predictive method=joback]
+Tc          638.96;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          36.865;      // bar [origin=predictive method=joback]
-omega       0.8759;      // -   [origin=predictive method=lee-kesler]
-Tb          483.52;      // K   [origin=predictive method=joback]
-HvapTb      51978.0;      // J/mol [origin=predictive method=joback]
+omega       0.8759;      // -   [origin=derived method=lee-kesler]
+Tb          469.39;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      50069.5;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.691718  1849.8939  -74.6184);
+    Trange        (250.0  489.4);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1396.3521 -1.2033574 0.00040724879);
+    Trange        (250.0  469.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.9801198  0.00193689  0);
+    Trange        (250.0  469.4);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.793889;
+        B     2530.1899;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  250.0;
+        Tmax  469.4;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.5362572;
+        D     -0.00104579;
+        E     0;
+        Tmin  250.0;
+        Tmax  469.4;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.059118296;
+    B     0;
+    Tc    722.14;
+    n     1.08833;
+    Tmin  250.0;
+    Tmax  469.4;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (23.461 0.53892 -0.0002645 2.98e-08);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (4.0088829 0.63553417 -0.0003799641 8.4362777e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -527776.5;      // J/mol ideal gas [network, indicative only]
+    s_298     470.752;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 62103.0; }
 }
 groups
 {
     unifac ( { group CH3; count 1; } { group CH2; count 1; } { group CH; count 1; } { group CH2=CH; count 1; } { group OH; count 1; } { group COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 1; } { group CH; count 1; } { group CH2=CH; count 1; } { group COO; count 1; } { group OH_s; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2; count 1; } { group CH; count 1; } { group dCH2; count 1; } { group dCH; count 1; } { group OH; count 1; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-oxidanylpropyl prop-2-enoate" "propylene glycol monoacrylate" "2-propenoic acid, 2-hydroxypropyl ester" "2-hydroxypropyl prop-2-enoate" "beta-hydroxypropyl acrylate" "1,2-propanediol, 1-acrylate" "acrylic acid, 2-hydroxypropyl ester" "2-propenoic acid, 2-hydroxypropyl ester, homopolymer" "25584-83-2 (parent)" "2-hydroxypropyl 2-propenoate, homopolymer" "2-propenoic acid, 2-hydroxypropyl ester (9ci)" "hydroxypropyl acrylate [mixture of (1) and (2)]" );
-standardThermochemistry
-{
-    dHf_298   -516530.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     477.76;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-362150.0
-}

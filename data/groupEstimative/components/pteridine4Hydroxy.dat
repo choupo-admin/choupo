@@ -1,0 +1,48 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pteridine, 4-hydroxy-  (C6H4N4O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        pteridine4Hydroxy;
+formula     C6H4N4O;
+reviewStatus interim;
+InChIKey    UWWUXWWWOUNMKW-UHFFFAOYSA-N;
+MW          148.125;      // g/mol [origin=calculated method=formula-sum]
+Tc          939.85;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          88.166;      // bar [origin=predictive method=joback]
+omega       0.8367;      // -   [origin=derived method=lee-kesler]
+Tb          647.89;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      56978.6;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (3.8998423  2138.779  -98.662);
+    Trange        (200.0  667.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.0955578  0.00155747  0);
+    Trange        (200.0  647.9);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -15.000357;
+        B     3538.4653;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  647.9;
+    }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-10.126246 0.56751859 -0.00039341752 9.3829206e-08);
+    Trange        (298.15  1000);
+}

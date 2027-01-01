@@ -1,25 +1,73 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: n-methylvaleramide  (C6H13NO, CAS 6225-10-1)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: N-Methylpentanamide  (C6H13NO)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        nMethylvaleramide;
 formula     C6H13NO;
+reviewStatus interim;
 CAS         6225-10-1;
 InChIKey    XKEKKGKDCHCOSA-UHFFFAOYSA-N;
 MW          115.176;      // g/mol [origin=calculated method=formula-sum]
-Tc          622.91;      // K   [origin=predictive method=joback]
+Tc          728.26;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          33.881;      // bar [origin=predictive method=joback]
-omega       0.5864;      // -   [origin=predictive method=lee-kesler]
-Tb          440.92;      // K   [origin=predictive method=joback]
-HvapTb      42132.0;      // J/mol [origin=predictive method=joback]
+omega       0.5864;      // -   [origin=derived method=lee-kesler]
+Tb          515.49;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      54196.1;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.5483665  1937.0391  -89.0768);
+    Trange        (270.0  535.5);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1219.1804 -1.1004393 0.00037975912);
+    Trange        (270.0  515.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.9091075  0.00200763  0);
+    Trange        (270.0  515.5);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.293018;
+        B     2470.7502;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  270.0;
+        Tmax  515.5;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.3880856;
+        D     -0.00142682;
+        E     0;
+        Tmin  270.0;
+        Tmax  515.5;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.05266604;
+    B     0;
+    Tc    793.06;
+    n     1.15338;
+    Tmin  270.0;
+    Tmax  515.5;
 }
 idealGasHeatCapacity
 {
@@ -27,14 +75,16 @@ idealGasHeatCapacity
     coefficients  (3.583 0.62204 -0.0003325 6.166e-08);
     Trange        (200 1000);
 }
-groups
-{
-    unifac ( { group CH3; count 1; } { group CH2; count 3; } { group CONHCH3; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
-    joback ( { group CH3; count 2; } { group CH2; count 3; } { group CdO; count 1; } { group NH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
-}
-aliases     ( "n-methylpentanamide" "pentanamide, n-methyl" "pentanamide, n-methyl-" "valeramide,n-methyl- (7ci,8ci); n-methyl n-valerylamide; n-methylpentanamide;n-methylvaleramide" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -226280.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     457.07;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-39890.0
 }
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2; count 3; } { group CONHCH3; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 3; } { group CONHCH3; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group CH2; count 3; } { group CdO; count 1; } { group NH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "n-methylpentanamide" "pentanamide, n-methyl" "pentanamide, n-methyl-" "valeramide,n-methyl- (7ci,8ci); n-methyl n-valerylamide; n-methylpentanamide;n-methylvaleramide" );

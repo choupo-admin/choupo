@@ -1,0 +1,63 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyridine, 2-formyl-3-methoxy-  (C7H7NO2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        pyridine2Formyl3Methoxy;
+formula     C7H7NO2;
+reviewStatus interim;
+InChIKey    GHKILJGWQPBQGL-UHFFFAOYSA-N;
+MW          137.138;      // g/mol [origin=calculated method=formula-sum]
+Tc          731.99;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          43.511;      // bar [origin=predictive method=joback]
+omega       0.5755;      // -   [origin=derived method=lee-kesler]
+Tb          507.20;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      50651.3;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.5322676  1992.2806  -67.0669);
+    Trange        (200.0  527.2);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1517.404 -1.2749134 0.00042371973);
+    Trange        (200.0  507.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.0392704  0.00135365  0);
+    Trange        (200.0  507.2);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -12.121505;
+        B     1947.3791;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  507.2;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.070311527;
+    B     0;
+    Tc    780.31;
+    n     0.982898;
+    Tmin  200.0;
+    Tmax  507.2;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-15.608224 0.69008776 -0.00048804728 1.3461401e-07);
+    Trange        (298.15  1000);
+}

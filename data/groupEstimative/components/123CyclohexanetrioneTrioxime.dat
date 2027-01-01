@@ -1,0 +1,35 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,2,3-Cyclohexanetrione trioxime  (C6H9N3O3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        123CyclohexanetrioneTrioxime;
+formula     C6H9N3O3;
+reviewStatus interim;
+InChIKey    GKXJWSZPLIKUPS-UHFFFAOYSA-N;
+MW          171.156;      // g/mol [origin=calculated method=formula-sum]
+Tc          839.50;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          36.115;      // bar [origin=predictive method=joback]
+omega       1.8761;      // -   [origin=derived method=lee-kesler]
+Tb          675.41;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      76781.4;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.5742482  2373.9783  -155.769);
+    Trange        (200.0  695.4);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1804.4234 -2.0063257 0.00079131595);
+    Trange        (200.0  675.4);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (15.255759 0.53625386 -0.00028414403 3.7454909e-08);
+    Trange        (298.15  1000);
+}

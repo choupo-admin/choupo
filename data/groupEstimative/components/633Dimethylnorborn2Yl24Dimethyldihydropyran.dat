@@ -14,7 +14,7 @@ MW          234.383;      // g/mol [origin=calculated method=formula-sum]
 Tc          845.65;      // K   [origin=predictive method=joback]
 Pc          18.805;      // bar [origin=predictive method=joback]
 omega       0.5088;      // -   [origin=predictive method=lee-kesler]
-Tb          620.30;      // K   [origin=predictive method=joback]
+Tb          620.30;      // K   [origin=predictive method=joback]  indicative only: Joback runs 40-60 K high here
 HvapTb      55023.0;      // J/mol [origin=predictive method=joback]
 
 vaporPressure
@@ -35,6 +35,7 @@ groups
 aliases     ( "6-(3,3-dimethyl-2-bicyclo[2.2.1]heptanyl)-2,4-dimethyl-3,6-dihydro-2h-pyran" "2-(3,3-dimethylbicyclo(2.2.1)hept-2-yl)tetrahydro-4,6-dimethyl-2h-pyran, didehydro derivative" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -311280.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     435.73;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=123280.0
 }

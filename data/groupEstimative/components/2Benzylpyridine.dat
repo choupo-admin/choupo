@@ -1,40 +1,78 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 2-benzylpyridine  (C12H11N, CAS 101-82-6)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 2-benzylpyridine  (C12H11N)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        2Benzylpyridine;
 formula     C12H11N;
+reviewStatus interim;
 CAS         101-82-6;
 InChIKey    PCFUWBOSXMKGIP-UHFFFAOYSA-N;
 MW          169.227;      // g/mol [origin=calculated method=formula-sum]
-Tc          839.42;      // K   [origin=predictive method=joback]
+Tc          800.90;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          34.319;      // bar [origin=predictive method=joback]
-omega       0.4730;      // -   [origin=predictive method=lee-kesler]
-Tb          581.22;      // K   [origin=predictive method=joback]
-HvapTb      53068.0;      // J/mol [origin=predictive method=joback]
+omega       0.4730;      // -   [origin=derived method=lee-kesler]
+Tb          554.55;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      54583.7;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network anchored to measurements
+    // sources: doi:10.1021/je900034d
+    coefficients  (4.4503653  2130.7904  -75.1424);
+    Trange        (290.0  574.5);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1403.452 -1.2543767 0.00042302522);
+    Trange        (290.0  554.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.2283071  0.00133078  0);
+    Trange        (290.0  554.5);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -12.419328;
+        B     2108.1689;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  290.0;
+        Tmax  554.5;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.059524075;
+    B     0;
+    Tc    853.15;
+    n     1.03229;
+    Tmin  290.0;
+    Tmax  554.5;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-65.769 1.01976 -0.00070066 1.844e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-64.365798 1.0386222 -0.00080402115 2.5346685e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   214840.0;      // J/mol ideal-gas [origin=predictive method=joback]
+    s_298     423.28;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=352030.0
 }
 groups
 {
     unifac ( { group ACH; count 5; } { group ACCH2; count 1; } { group C5H4N; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 8; } { group ACCH2; count 1; } { group AC2HN; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2; count 1; } { group dCH_ring; count 9; } { group dC_ring; count 2; } { group Nd_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-(phenylmethyl)pyridine" "pyridine, 2-benzyl-" "pyridine, 2-(phenylmethyl)-" "2-benzyl-pyridine" "pyridine, (phenylmethyl)-" "l201" );
-standardThermochemistry
-{
-    dHf_298   214840.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     423.28;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=352030.0
-}

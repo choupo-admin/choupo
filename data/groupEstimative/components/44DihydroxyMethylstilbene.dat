@@ -1,0 +1,44 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4,4′-dihydroxy-α-methylstilbene  (C15H14O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        44DihydroxyMethylstilbene;
+formula     C15H14O2;
+reviewStatus interim;
+InChIKey    PMNXCGMIMVLCRP-UHFFFAOYSA-N;
+MW          226.275;      // g/mol [origin=calculated method=formula-sum]
+Tc          905.03;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          37.135;      // bar [origin=predictive method=joback]
+omega       0.9628;      // -   [origin=derived method=lee-kesler]
+Tb          671.78;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      74486.5;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.5084036  2351.6592  -149.504);
+    Trange        (470.0  691.8);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1722.1801 -1.6482699 0.00054627077);
+    Trange        (470.0  671.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.8513216  0.00071401  0);
+    Trange        (470.0  671.8);
+}
+surfaceTension   // network, screening only
+{
+    A     0.06396773;
+    B     0;
+    Tc    1033.51;
+    n     1.10159;
+    Tmin  470.0;
+    Tmax  671.8;
+}

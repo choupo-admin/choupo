@@ -1,0 +1,64 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-cyanoadamantane  (C11H15N)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        2Cyanoadamantane;
+formula     C11H15N;
+reviewStatus interim;
+InChIKey    KHCMWKSXPURXRL-UHFFFAOYSA-N;
+MW          161.248;      // g/mol [origin=calculated method=formula-sum]
+Tc          775.11;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          26.298;      // bar [origin=predictive method=joback]
+omega       0.5124;      // -   [origin=derived method=lee-kesler]
+Tb          552.80;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      49064.7;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (3.9281866  1834.5634  -85.0916);
+    Trange        (470.0  572.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.1229993  0.0015016  0);
+    Trange        (470.0  552.8);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.654245;
+        B     2767.4646;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  470.0;
+        Tmax  552.8;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.8385054;
+        D     -0.00061968;
+        E     0;
+        Tmin  470.0;
+        Tmax  552.8;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.046037384;
+    B     0;
+    Tc    850.46;
+    n     0.789309;
+    Tmin  470.0;
+    Tmax  552.8;
+}

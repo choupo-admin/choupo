@@ -1,0 +1,70 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: acetyl hypofluorite  (C2H3FO2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        acetylHypofluorite;
+formula     C2H3FO2;
+reviewStatus interim;
+InChIKey    QWLICVXJMVMDDQ-UHFFFAOYSA-N;
+MW          78.042;      // g/mol [origin=calculated method=formula-sum]
+Tc          488.36;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          47.562;      // bar [origin=predictive method=joback]
+omega       0.3129;      // -   [origin=derived method=lee-kesler]
+Tb          317.12;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      30570.2;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.3523563  1189.9003  -43.37);
+    Trange        (200.0  337.1);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1816.7054 -2.8227803 0.0016335292);
+    Trange        (200.0  317.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.5905791  0.00102809  0);
+    Trange        (200.0  317.1);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -10.919545;
+        B     961.93762;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  317.1;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.313859;
+        D     -0.00207695;
+        E     0;
+        Tmin  200.0;
+        Tmax  317.1;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.096814421;
+    B     0;
+    Tc    488.36;
+    n     1.56617;
+    Tmin  200.0;
+    Tmax  317.1;
+}

@@ -1,0 +1,70 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 6-Nitroso-3-(diethylamino) phenol  (C10H14N2O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        6Nitroso3DiethylaminoPhenol;
+formula     C10H14N2O2;
+reviewStatus interim;
+InChIKey    NXYYRSJPSPRDEO-UHFFFAOYSA-N;
+MW          194.234;      // g/mol [origin=calculated method=formula-sum]
+Tc          763.66;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          33.297;      // bar [origin=predictive method=joback]
+omega       0.9298;      // -   [origin=derived method=lee-kesler]
+Tb          568.79;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      59405.9;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.5775246  2179.2189  -92.1261);
+    Trange        (360.0  588.8);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1398.3017 -1.1035616 0.00033085775);
+    Trange        (360.0  568.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.4109035  0.00151079  0);
+    Trange        (360.0  568.8);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.955231;
+        B     2916.5271;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  360.0;
+        Tmax  568.8;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.633806;
+        D     -0.00059385;
+        E     0;
+        Tmin  360.0;
+        Tmax  568.8;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.057206467;
+    B     0;
+    Tc    875.06;
+    n     1.03026;
+    Tmin  360.0;
+    Tmax  568.8;
+}

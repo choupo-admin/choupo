@@ -1,0 +1,51 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyrazole, 3(5)-bromo-4-methyl-  (C4H5BrN2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        pyrazole35Bromo4Methyl;
+formula     C4H5BrN2;
+reviewStatus interim;
+InChIKey    NIKFLRLLYKEJJK-UHFFFAOYSA-N;
+MW          161.002;      // g/mol [origin=calculated method=formula-sum]
+Tc          757.49;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          63.796;      // bar [origin=predictive method=joback]
+omega       0.4749;      // -   [origin=derived method=lee-kesler]
+Tb          499.46;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      51165.4;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.6613886  2023.1922  -64.8938);
+    Trange        (200.0  519.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.8094725  0.001469  0);
+    Trange        (200.0  499.5);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.458643;
+        B     2144.5376;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  499.5;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.076492838;
+    B     0;
+    Tc    768.40;
+    n     1.09462;
+    Tmin  200.0;
+    Tmax  499.5;
+}

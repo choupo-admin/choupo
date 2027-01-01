@@ -1,0 +1,76 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: diisopropyldiazene  (C6H14N2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        diisopropyldiazene;
+formula     C6H14N2;
+reviewStatus interim;
+InChIKey    BXCOOPLIKAAONJ-UHFFFAOYSA-N;
+MW          114.192;      // g/mol [origin=calculated method=formula-sum]
+Tc          511.26;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          24.029;      // bar [origin=predictive method=joback]
+omega       0.3726;      // -   [origin=derived method=lee-kesler]
+Tb          357.69;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      29915.2;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (3.6043666  1060.3811  -63.0337);
+    Trange        (200.0  377.7);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1152.1045 -1.6997485 0.00092870455);
+    Trange        (200.0  357.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.1508806  0.00116512  0);
+    Trange        (200.0  357.7);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -10.795909;
+        B     771.54315;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  357.7;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.3486136;
+        D     -0.00250782;
+        E     0;
+        Tmin  200.0;
+        Tmax  357.7;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.090099846;
+    B     0;
+    Tc    550.30;
+    n     1.95539;
+    Tmin  200.0;
+    Tmax  357.7;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-19.3184 0.69981866 -0.00041004297 8.8840473e-08);
+    Trange        (298.15  1000);
+}

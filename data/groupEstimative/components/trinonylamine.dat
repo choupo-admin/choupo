@@ -1,25 +1,64 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: trinonylamine  (C27H57N, CAS 2044-22-6)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: tri-nonylamine  (C27H57N)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        trinonylamine;
 formula     C27H57N;
+reviewStatus interim;
 CAS         2044-22-6;
 InChIKey    ZQJAONQEOXOVNR-UHFFFAOYSA-N;
-MW          395.76;      // g/mol [origin=calculated method=formula-sum]
-Tc          1017.05;      // K   [origin=predictive method=joback]
+MW          395.760;      // g/mol [origin=calculated method=formula-sum]
+Tc          884.48;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          6.882;      // bar [origin=predictive method=joback]
-omega       0.6174;      // -   [origin=predictive method=lee-kesler]
-Tb          829.80;      // K   [origin=predictive method=joback]
-HvapTb      77739.0;      // J/mol [origin=predictive method=joback]
+omega       0.6174;      // -   [origin=derived method=lee-kesler]
+Tb          721.63;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      65890.7;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.6886471  2052.329  -164.38);
+    Trange        (260.0  741.6);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1088.4624 -0.98665484 0.00032463861);
+    Trange        (260.0  721.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  6.3815155  0.00121816  0);
+    Trange        (260.0  721.6);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.692691;
+        B     2479.3557;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  260.0;
+        Tmax  721.6;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.5535792;
+        D     -0.00108759;
+        E     0;
+        Tmin  260.0;
+        Tmax  721.6;
+    }
 }
 idealGasHeatCapacity
 {
@@ -27,14 +66,16 @@ idealGasHeatCapacity
     coefficients  (-32.346 2.69276 -0.0015576 3.475e-07);
     Trange        (200 1000);
 }
-groups
-{
-    unifac ( { group CH3; count 3; } { group CH2; count 23; } { group CH2N; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
-    joback ( { group CH3; count 3; } { group CH2; count 24; } { group N; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
-}
-aliases     ( "n,n-di(nonyl)nonan-1-amine" "amines, tri-c8-10-alkyl" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -533080.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1223.79;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=287240.0
 }
+groups
+{
+    unifac ( { group CH3; count 3; } { group CH2; count 23; } { group CH2N; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 3; } { group CH2; count 23; } { group CH2N; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 3; } { group CH2; count 24; } { group N; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "n,n-di(nonyl)nonan-1-amine" "amines, tri-c8-10-alkyl" );

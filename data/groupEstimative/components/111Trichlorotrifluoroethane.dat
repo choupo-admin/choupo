@@ -1,25 +1,74 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 1,1,1-trichlorotrifluoroethane  (C2Cl3F3, CAS 354-58-5)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 1,1,1-trichloro-2,2,2-trifluoroethane  (C2Cl3F3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        111Trichlorotrifluoroethane;
 formula     C2Cl3F3;
+reviewStatus interim;
 CAS         354-58-5;
 InChIKey    BOSAWIQFTJIYIS-UHFFFAOYSA-N;
 MW          187.366;      // g/mol [origin=calculated method=formula-sum]
-Tc          534.17;      // K   [origin=predictive method=joback]
+Tc          488.50;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          38.198;      // bar [origin=predictive method=joback]
-omega       0.2632;      // -   [origin=predictive method=lee-kesler]
-Tb          349.00;      // K   [origin=predictive method=joback]
-HvapTb      28158.0;      // J/mol [origin=predictive method=joback]
+omega       0.2632;      // -   [origin=derived method=lee-kesler]
+Tb          319.16;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      28696.0;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network anchored to measurements
+    // sources: doi:10.1021/je400544h
+    coefficients  (4.0504756  1111.7911  -44.2853);
+    Trange        (290.0  339.2);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (2649.7677 -4.2705039 0.0024481536);
+    Trange        (290.0  320.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.7237116  0.00140765  0);
+    Trange        (290.0  320.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -10.695978;
+        B     978.01917;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  290.0;
+        Tmax  320.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.709335;
+        D     -0.00295815;
+        E     0;
+        Tmin  290.0;
+        Tmax  320.0;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.11771548;
+    B     0;
+    Tc    491.01;
+    n     2.07728;
+    Tmin  290.0;
+    Tmax  320.0;
 }
 idealGasHeatCapacity
 {
@@ -27,14 +76,16 @@ idealGasHeatCapacity
     coefficients  (9.07 0.5012 -0.000539 2.002e-07);
     Trange        (200 1000);
 }
-groups
-{
-    unifac ( { group CCl3; count 1; } { group CF3; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
-    joback ( { group C; count 2; } { group F; count 3; } { group Cl; count 3; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
-}
-aliases     ( "1,1,1-tris(chloranyl)-2,2,2-tris(fluoranyl)ethane" "1,1,1-trichloro-2,2,2-trifluoroethane" "freon ft" "ethane, 1,1,1-trichloro-2,2,2-trifluoro-" "trichlorotrifluoroethane" "precision cleaning agent" "cfc 113a" "cfc-113a" "fc 113a" "1,1,1-trifluorotrichloroethane" "f 113a" "t-wd602" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -737660.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     351.52;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-648580.0
 }
+groups
+{
+    unifac ( { group CCl3; count 1; } { group CF3; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CCl3; count 1; } { group CF3; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group C; count 2; } { group F; count 3; } { group Cl; count 3; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1,1,1-tris(chloranyl)-2,2,2-tris(fluoranyl)ethane" "1,1,1-trichloro-2,2,2-trifluoroethane" "freon ft" "ethane, 1,1,1-trichloro-2,2,2-trifluoro-" "trichlorotrifluoroethane" "precision cleaning agent" "cfc 113a" "cfc-113a" "fc 113a" "1,1,1-trifluorotrichloroethane" "f 113a" "t-wd602" );

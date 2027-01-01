@@ -1,0 +1,29 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: N-[(diethylamino)thioxomethyl]-N'-ethyl-benzenecarboximidamide  (C14H21N3S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        nDiethylaminoThioxomethylNEthylBenzenecarboximidamide;
+formula     C14H21N3S;
+reviewStatus interim;
+InChIKey    VSKAFSDTWNSPRV-UHFFFAOYSA-N;
+MW          263.403;      // g/mol [origin=calculated method=formula-sum]
+Tc          913.87;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          17.818;      // bar [origin=predictive method=joback]
+omega       0.7425;      // -   [origin=derived method=lee-kesler]
+Tb          696.50;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      62833.7;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.9345672  2281.5754  -115.78);
+    Trange        (370.0  716.5);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1372.7198 -1.0919587 0.0003194051);
+    Trange        (370.0  696.5);
+}

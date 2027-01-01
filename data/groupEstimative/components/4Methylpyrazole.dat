@@ -1,0 +1,57 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4-methylpyrazole  (C4H6N2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        4Methylpyrazole;
+formula     C4H6N2;
+reviewStatus interim;
+InChIKey    RIKMMFOAQPJVMX-UHFFFAOYSA-N;
+MW          82.106;      // g/mol [origin=calculated method=formula-sum]
+Tc          760.54;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          58.629;      // bar [origin=predictive method=joback]
+omega       0.3462;      // -   [origin=derived method=lee-kesler]
+Tb          489.47;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      50460.6;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.6715246  1978.8109  -65.3615);
+    Trange        (360.0  509.5);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1427.8365 -1.5548865 0.00061090678);
+    Trange        (360.0  489.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.6119726  0.00170881  0);
+    Trange        (360.0  489.5);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.465069;
+        B     2009.0104;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  360.0;
+        Tmax  489.5;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.058550898;
+    B     0;
+    Tc    760.54;
+    n     0.826641;
+    Tmin  360.0;
+    Tmax  489.5;
+}

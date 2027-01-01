@@ -1,40 +1,85 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 2,4-dichloro-1-naphthol  (C10H6Cl2O, CAS 2050-76-2)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 2,4-Dichloro-1-naphthol  (C10H6Cl2O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        24Dichloro1Naphthol;
 formula     C10H6Cl2O;
+reviewStatus interim;
 CAS         2050-76-2;
 InChIKey    HVLJEMXDXOTWLV-UHFFFAOYSA-N;
 MW          213.057;      // g/mol [origin=calculated method=formula-sum]
-Tc          899.21;      // K   [origin=predictive method=joback]
+Tc          852.96;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          41.250;      // bar [origin=predictive method=joback]
-omega       0.7053;      // -   [origin=predictive method=lee-kesler]
-Tb          639.50;      // K   [origin=predictive method=joback]
-HvapTb      64878.0;      // J/mol [origin=predictive method=joback]
+omega       0.7053;      // -   [origin=derived method=lee-kesler]
+Tb          606.61;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      57898.1;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.2552285  2197.2463  -89.5485);
+    Trange        (390.0  626.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.2165111  0.00123717  0);
+    Trange        (390.0  606.6);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.476429;
+        B     2459.4492;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  390.0;
+        Tmax  606.6;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -2.0772928;
+        D     -5.541e-05;
+        E     0;
+        Tmin  390.0;
+        Tmax  606.6;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.056397865;
+    B     0;
+    Tc    933.24;
+    n     0.883474;
+    Tmin  390.0;
+    Tmax  606.6;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-26.09 0.9204 -0.0008512 3.157e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-32.145362 0.97228279 -0.00081400395 2.7429675e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -92123.5;      // J/mol ideal gas [network, indicative only]
+    s_298     431.495;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 83056.0; }
 }
 groups
 {
     unifac ( { group ACH; count 5; } { group AC; count 2; } { group ACOH; count 1; } { group ACCl; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 5; } { group AC; count 2; } { group ACOH; count 1; } { group ACCl; count 2; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group dCH_ring; count 5; } { group dC_ring; count 5; } { group Cl; count 2; } { group OH_phenol; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2,4-bis(chloranyl)naphthalen-1-ol" "2,4-dichloronaphthalen-1-ol" "2,4-dichloronaphthol" "1-naphthalenol, 2,4-dichloro-" "1-naphthol,4-dichloro-" "1-naphthalenol,4-dichloro-" "1-naphthol, 2,4-dichloro-" "1-naphthalenol,2,4-dichloro-" "2,4-dichloro-.alpha.-naphthol" "1-naphthol, 2,4-dichloro- (8ci)" );
-standardThermochemistry
-{
-    dHf_298   -53860.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     411.18;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=54640.0
-}

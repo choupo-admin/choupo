@@ -1,0 +1,57 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: oxazole, 2,4,5-trimethyl-  (C6H9NO)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        oxazole245Trimethyl;
+formula     C6H9NO;
+reviewStatus interim;
+InChIKey    ZRLDBDZSLLGDOX-UHFFFAOYSA-N;
+MW          111.144;      // g/mol [origin=calculated method=formula-sum]
+Tc          637.39;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          40.986;      // bar [origin=predictive method=joback]
+omega       0.4092;      // -   [origin=derived method=lee-kesler]
+Tb          429.07;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      39772.6;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.2577857  1602.2132  -52.2609);
+    Trange        (200.0  449.1);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1367.851 -1.4615524 0.00060340492);
+    Trange        (200.0  429.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.8991594  0.00171635  0);
+    Trange        (200.0  429.1);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.401604;
+        B     1799.7903;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  429.1;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.068858253;
+    B     0;
+    Tc    660.11;
+    n     1.30316;
+    Tmin  200.0;
+    Tmax  429.1;
+}

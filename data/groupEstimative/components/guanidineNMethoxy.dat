@@ -1,0 +1,20 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: guanidine, N-methoxy-  (C2H7N3O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        guanidineNMethoxy;
+formula     C2H7N3O;
+reviewStatus interim;
+InChIKey    DNVXFQJJANXZMH-UHFFFAOYSA-N;
+MW          89.098;      // g/mol [origin=calculated method=formula-sum]
+Tb          540.73;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      62525.5;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (5.0439638  2272.554  -89.6704);
+    Trange        (200.0  560.7);
+}

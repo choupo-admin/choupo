@@ -1,25 +1,79 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 1-chloro-2-methylpropane  (C4H9Cl, CAS 513-36-0)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 1-chloro-2-methylpropane  (C4H9Cl)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        1Chloro2Methylpropane;
 formula     C4H9Cl;
+reviewStatus interim;
 CAS         513-36-0;
 InChIKey    QTBFPMKWQKYFLR-UHFFFAOYSA-N;
 MW          92.566;      // g/mol [origin=calculated method=formula-sum]
-Tc          504.84;      // K   [origin=predictive method=joback]
+Tc          526.28;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          37.592;      // bar [origin=predictive method=joback]
-omega       0.2391;      // -   [origin=predictive method=lee-kesler]
-Tb          328.11;      // K   [origin=predictive method=joback]
-HvapTb      28495.0;      // J/mol [origin=predictive method=joback]
+omega       0.2391;      // -   [origin=derived method=lee-kesler]
+Tb          342.05;      // K   [origin=measured doi=10.1016/j.fluid.2005.02.014]
+HvapTb      31349.5;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network anchored to measurements
+    // sources: doi:10.1016/j.fluid.2005.02.014 doi:10.1016/j.fluid.2011.06.001
+    coefficients  (4.0303031  1157.2873  -54.4957);
+    Trange        (200.0  362.1);
+}
+liquidDensity
+{
+    model         polynomial;   // measured-fit
+    // sources: doi:10.1007/s10765-006-0100-z doi:10.1007/s10765-007-0169-z doi:10.1007/s10765-010-0737-5 doi:10.1016/j.fluid.2005.02.014
+    //          doi:10.1016/j.jct.2012.02.039 doi:10.1016/j.tca.2004.11.034 doi:10.1021/je030167i doi:10.1021/je0600653
+    //          doi:10.1021/je3003805
+    coefficients  (1294.1619 -1.663506 0.00082071379);
+    Trange        (200.0  342.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.6925686  0.0011959  0);
+    Trange        (200.0  342.1);
+}
+liquidViscosity
+{
+    chemsepEq101   // measured-fit
+    // sources: doi:10.1007/s10765-010-0737-5 doi:10.1021/je0600653
+    {
+        A     -11.032889;
+        B     978.95226;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  342.1;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.4700402;
+        D     -0.00242404;
+        E     0;
+        Tmin  200.0;
+        Tmax  342.1;
+    }
+}
+surfaceTension   // measured-fit
+{
+    // sources: doi:10.1007/s10765-007-0169-z doi:10.1016/j.jct.2006.10.003
+    A     0.1322399;
+    B     0;
+    Tc    526.28;
+    n     2.12923;
+    Tmin  200.0;
+    Tmax  342.1;
 }
 idealGasHeatCapacity
 {
@@ -27,14 +81,16 @@ idealGasHeatCapacity
     coefficients  (10.461 0.39654 -0.0002174 4.49e-08);
     Trange        (200 1000);
 }
-groups
-{
-    unifac ( { group CH3; count 2; } { group CH; count 1; } { group CH2Cl; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
-    joback ( { group CH3; count 2; } { group CH2; count 1; } { group CH; count 1; } { group Cl; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
-}
-aliases     ( "1-chloranyl-2-methyl-propane" "isobutyl chloride" "propane, 1-chloro-2-methyl-" "sjphadikup@" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -146910.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     335.71;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-31570.0
 }
+groups
+{
+    unifac ( { group CH3; count 2; } { group CH; count 1; } { group CH2Cl; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH; count 1; } { group CH2Cl; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group CH2; count 1; } { group CH; count 1; } { group Cl; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1-chloranyl-2-methyl-propane" "isobutyl chloride" "propane, 1-chloro-2-methyl-" "sjphadikup@" );

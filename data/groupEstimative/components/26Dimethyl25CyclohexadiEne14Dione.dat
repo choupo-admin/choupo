@@ -1,0 +1,70 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,6-Dimethyl-2,5-cyclohexadi-ene-1,4-dione  (C8H8O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        26Dimethyl25CyclohexadiEne14Dione;
+formula     C8H8O2;
+reviewStatus interim;
+InChIKey    SENUUPBBLQWHMF-UHFFFAOYSA-N;
+MW          136.150;      // g/mol [origin=calculated method=formula-sum]
+Tc          738.17;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          37.362;      // bar [origin=predictive method=joback]
+omega       0.5094;      // -   [origin=derived method=lee-kesler]
+Tb          511.22;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      50762.3;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.4301641  1929.4976  -75.1219);
+    Trange        (350.0  531.2);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1396.9289 -0.93929572 0.00025132468);
+    Trange        (350.0  511.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.0000975  0.00147142  0);
+    Trange        (350.0  511.2);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -10.78713;
+        B     1463.7737;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  350.0;
+        Tmax  511.2;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.5110478;
+        D     -0.00081136;
+        E     0;
+        Tmin  350.0;
+        Tmax  511.2;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.057554329;
+    B     0;
+    Tc    786.49;
+    n     0.647486;
+    Tmin  350.0;
+    Tmax  511.2;
+}

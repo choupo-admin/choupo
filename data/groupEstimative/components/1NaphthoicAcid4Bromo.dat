@@ -1,0 +1,58 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1-Naphthoic acid, 4-bromo-  (C11H7BrO2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        1NaphthoicAcid4Bromo;
+formula     C11H7BrO2;
+reviewStatus interim;
+InChIKey    FIJIPZQZVLCOMB-UHFFFAOYSA-N;
+MW          251.079;      // g/mol [origin=calculated method=formula-sum]
+Tc          931.77;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          40.570;      // bar [origin=predictive method=joback]
+omega       0.9454;      // -   [origin=derived method=lee-kesler]
+Tb          686.08;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      70370.8;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.2969755  2358.18  -136.549);
+    Trange        (200.0  706.1);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1935.0761 -1.5684629 0.00048369886);
+    Trange        (200.0  686.1);
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -2.0124456;
+        D     -5.047e-05;
+        E     0;
+        Tmin  200.0;
+        Tmax  686.1;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.075938507;
+    B     0;
+    Tc    1055.51;
+    n     1.47699;
+    Tmin  200.0;
+    Tmax  686.1;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -202308.0;      // J/mol ideal gas [network, indicative only]
+    s_298     428.492;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 104864.0; }
+}

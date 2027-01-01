@@ -11,16 +11,8 @@ formula     C18H21NO2;
 CAS         16008-36-9;
 InChIKey    CUFWYVOFDYVCPM-GGNLRSJOSA-N;
 MW          283.371;      // g/mol [origin=calculated method=formula-sum]
-Tc          1038.86;      // K   [origin=predictive method=joback]
-Pc          26.407;      // bar [origin=predictive method=joback]
-omega       1.0301;      // -   [origin=predictive method=lee-kesler]
-Tb          795.16;      // K   [origin=predictive method=joback]
-HvapTb      78112.0;      // J/mol [origin=predictive method=joback]
+// Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
 
-vaporPressure
-{
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
-}
 idealGasHeatCapacity
 {
     model         polynomial;   // J/(mol K), T in K [est: joback_gc]
@@ -35,6 +27,7 @@ groups
 aliases     ( "(4r,4ar,7as,12bs)-3,7-dimethyl-2,4,4a,5,7a,13-hexahydro-1h-4,12-methanobenzofuro[3,2-e]isoquinoline-9-ol" "metildesorfina" "methyldesorphinum" "methyldesorphinum [inn-latin]" "mk-57" "3-hydroxy-6,n-dimethyl-4,5-epoxymorphin-6-en" "4,5alpha-epoxy-6,n-dimethyl-6-morphinen-3-ol" "3-hydroxy-6,''n''-dimethyl- 4,5-epoxymorphin-6-en" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -84130.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     374.62;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=333810.0
 }

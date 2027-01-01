@@ -32,6 +32,7 @@ groups
 aliases     ( "heptane" "n-heptyl" "heptanyl" "heptyl" "1-c7h15" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -120990.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     427.36;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=55790.0
 }

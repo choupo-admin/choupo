@@ -1,40 +1,90 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: trans-Crotonaldehyde  (C4H6O, CAS 123-73-9)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: (E)-2-butenal  (C4H6O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        transCrotonaldehyde;
 formula     C4H6O;
+reviewStatus interim;
 CAS         123-73-9;
 InChIKey    MLUCVPSAIODCQM-NSCUHMNNSA-N;
 MW          70.091;      // g/mol [origin=calculated method=formula-sum]
-Tc          526.69;      // K   [origin=predictive method=joback]
+Tc          576.05;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          45.902;      // bar [origin=predictive method=joback]
-omega       0.3227;      // -   [origin=predictive method=lee-kesler]
-Tb          343.94;      // K   [origin=predictive method=joback]
-HvapTb      31176.0;      // J/mol [origin=predictive method=joback]
+omega       0.3227;      // -   [origin=derived method=lee-kesler]
+Tb          376.17;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      35596.2;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.352494  1437.9849  -45.356);
+    Trange        (200.0  396.2);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1243.9091 -1.403464 0.00061614202);
+    Trange        (200.0  376.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.4944811  0.0015781  0);
+    Trange        (200.0  376.2);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -11.196203;
+        B     1057.4963;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  376.2;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.2518728;
+        D     -0.00190141;
+        E     0;
+        Tmin  200.0;
+        Tmax  376.2;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.074168722;
+    B     0;
+    Tc    578.73;
+    n     1.29558;
+    Tmin  200.0;
+    Tmax  376.2;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-3.53 0.37832 -0.0002706 8.17e-08);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-14.273954 0.44197022 -0.00031367454 9.2520924e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -94250.0;      // J/mol ideal-gas [origin=predictive method=joback]
+    s_298     323.88;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-36500.0
 }
 groups
 {
     unifac ( { group CH3; count 1; } { group CH=CH; count 1; } { group CHO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH=CH; count 1; } { group CHO; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group dCH; count 2; } { group OdCH_al; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "(E)-but-2-enal" "(2E)-2-Butenal" "(E)-2-Butenal" "(E)-But-2-en-1-al" "(E)-Crotonaldehyde" "2(E)-Butenal" "2-Butenal, (2E)-" "2-Butenal, (E)-" "Crotonaldehyde, (E)-" "Crotonaldehyde, (E)- (8CI)" "topanel ca" "trans-2-buten-1-al" );
-standardThermochemistry
-{
-    dHf_298   -94250.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     323.88;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-36500.0
-}

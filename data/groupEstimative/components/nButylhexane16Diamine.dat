@@ -30,11 +30,13 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 1; } { group CH2; count 7; } { group CH2NH2; count 1; } { group CH2NH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 7; } { group CH2NH2; count 1; } { group CH2NH; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2; count 9; } { group NH2; count 1; } { group NH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "n'-butylhexane-1,6-diamine" "n-butylhexamethylenediamine" "1,6-hexanediamine, n-butyl-" "n-butyl-1,6-hexanediamine" "monobutyl hexamethylenediamine" "1,6-hexanediamine, n1-butyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -162470.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     637.79;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=189160.0
 }

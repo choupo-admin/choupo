@@ -14,7 +14,7 @@ MW          293.942;      // g/mol [origin=calculated method=formula-sum]
 Tc          858.42;      // K   [origin=predictive method=joback]
 Pc          42.056;      // bar [origin=predictive method=joback]
 omega       0.7073;      // -   [origin=predictive method=lee-kesler]
-Tb          609.82;      // K   [origin=predictive method=joback]
+Tb          609.82;      // K   [origin=predictive method=joback]  indicative only: Joback runs 40-60 K high here
 HvapTb      57279.0;      // J/mol [origin=predictive method=joback]
 
 vaporPressure
@@ -30,11 +30,13 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group ACH; count 3; } { group AC; count 3; } { group CH3COO; count 1; } { group Br; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 3; } { group AC; count 3; } { group CH3COO; count 1; } { group Br; count 2; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group dCH_ring; count 3; } { group dC_ring; count 3; } { group Br; count 2; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "[2,6-bis(bromanyl)phenyl] ethanoate" "2,6-dibromophenyl acetate" "phenol,2,6-dibromo-,acetate" "phenol, 2,6-dibromo-, acetate" "(2,6-dibromophenyl) acetate" "2,6-dibromo-phenol 1-acetate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -259480.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     502.23;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-172100.0
 }

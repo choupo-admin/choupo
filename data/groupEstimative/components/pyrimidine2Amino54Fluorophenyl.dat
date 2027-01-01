@@ -1,0 +1,26 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyrimidine, 2-amino-5-(4-fluorophenyl)-  (C10H8FN3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        pyrimidine2Amino54Fluorophenyl;
+formula     C10H8FN3;
+reviewStatus interim;
+InChIKey    ZBVCVRDYFKWLKM-UHFFFAOYSA-N;
+MW          189.193;      // g/mol [origin=calculated method=formula-sum]
+Tb          746.48;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      68719.9;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.8668976  2314.4579  -147.067);
+    Trange        (200.0  766.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.449886  0.00125647  0);
+    Trange        (200.0  746.5);
+}

@@ -1,40 +1,91 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: n,n-dimethyloctylamine  (C10H23N, CAS 7378-99-6)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: N,N-dimethyl-1-octanamine  (C10H23N)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        nNDimethyloctylamine;
 formula     C10H23N;
+reviewStatus interim;
 CAS         7378-99-6;
 InChIKey    UQKAOOAFEFCDGT-UHFFFAOYSA-N;
 MW          157.301;      // g/mol [origin=calculated method=formula-sum]
-Tc          602.14;      // K   [origin=predictive method=joback]
+Tc          632.43;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          21.042;      // bar [origin=predictive method=joback]
-omega       0.5563;      // -   [origin=predictive method=lee-kesler]
-Tb          440.84;      // K   [origin=predictive method=joback]
-HvapTb      39897.0;      // J/mol [origin=predictive method=joback]
+omega       0.5563;      // -   [origin=derived method=lee-kesler]
+Tb          463.02;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      42639.4;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network anchored to measurements
+    // sources: doi:10.1021/je300568h
+    coefficients  (4.0519822  1575.9449  -73.5356);
+    Trange        (220.0  483.0);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1096.4612 -1.2279814 0.00051725786);
+    Trange        (220.0  463.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.3481095  0.00156387  0);
+    Trange        (220.0  463.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.529517;
+        B     1410.5698;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  220.0;
+        Tmax  463.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.475315;
+        D     -0.00182805;
+        E     0;
+        Tmin  220.0;
+        Tmax  463.0;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.060480147;
+    B     0;
+    Tc    712.33;
+    n     1.59914;
+    Tmin  220.0;
+    Tmax  463.0;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-16.893 1.07776 -0.0006328 1.452e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-40.585034 1.1907627 -0.00071187251 1.6654093e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -182200.0;      // J/mol ideal-gas [origin=predictive method=joback]
+    s_298     561.6;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=144100.0
 }
 groups
 {
     unifac ( { group CH3; count 2; } { group CH2; count 7; } { group CH3N; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 7; } { group CH3N; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 3; } { group CH2; count 7; } { group N; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "n,n-dimethyloctan-1-amine" "n,n-dimethyl-n-octylamine" "dimethyloctylamine" "octyldimethylamine" "n-octyldimethylamine" "dimethyl-n-octylamine" "1-octanamine, n,n-dimethyl-" "dimethyl(octyl)amine" "1-(dimethylamino)octane" "dmoa" "dimethyl-octyl-amine" "octyl dimethyl amine" );
-standardThermochemistry
-{
-    dHf_298   -182200.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     561.6;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=144100.0
-}

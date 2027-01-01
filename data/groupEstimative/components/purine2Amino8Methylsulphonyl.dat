@@ -1,0 +1,11 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: purine, 2-amino-8-methylsulphonyl-  (C6H7N5O2S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        purine2Amino8Methylsulphonyl;
+formula     C6H7N5O2S;
+reviewStatus interim;
+InChIKey    SDASTMWRQNBWNG-UHFFFAOYSA-N;
+MW          213.215;      // g/mol [origin=calculated method=formula-sum]

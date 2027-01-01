@@ -1,0 +1,57 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4-pyridinecarboxylic acid, 2-(4-methylcyclohexylidene)hydrazide  (C13H17N3O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        4PyridinecarboxylicAcid24MethylcyclohexylideneHydrazide;
+formula     C13H17N3O;
+reviewStatus interim;
+InChIKey    SLBNEHOMJBNFJF-QINSGFPZSA-N;
+MW          231.299;      // g/mol [origin=calculated method=formula-sum]
+Tc          971.00;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          25.482;      // bar [origin=predictive method=joback]
+omega       0.8604;      // -   [origin=derived method=lee-kesler]
+Tb          730.82;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      70485.4;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.0494151  2372.0923  -144.208);
+    Trange        (440.0  750.8);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1459.1827 -1.274552 0.00039174908);
+    Trange        (440.0  730.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.6713614  0.00122648  0);
+    Trange        (440.0  730.8);
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.6575762;
+        D     -0.00050889;
+        E     0;
+        Tmin  440.0;
+        Tmax  730.8;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.057962407;
+    B     0;
+    Tc    1124.34;
+    n     1.64426;
+    Tmin  440.0;
+    Tmax  730.8;
+}

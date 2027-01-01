@@ -1,0 +1,76 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: quinazoline, 2-cyano-  (C9H5N3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        quinazoline2Cyano;
+formula     C9H5N3;
+reviewStatus interim;
+InChIKey    VBAIRYVPTYQOSB-UHFFFAOYSA-N;
+MW          155.160;      // g/mol [origin=calculated method=formula-sum]
+Tc          824.98;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          41.947;      // bar [origin=predictive method=joback]
+omega       0.6725;      // -   [origin=derived method=lee-kesler]
+Tb          582.92;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      57836.6;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.3977588  2169.6682  -88.9169);
+    Trange        (200.0  602.9);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1580.9842 -1.3650521 0.00045440184);
+    Trange        (200.0  582.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.04883  0.00134423  0);
+    Trange        (200.0  582.9);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -12.043995;
+        B     2064.7888;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  582.9;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.797121;
+        D     -0.0004017;
+        E     0;
+        Tmin  200.0;
+        Tmax  582.9;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.076932576;
+    B     0;
+    Tc    896.79;
+    n     1.28774;
+    Tmin  200.0;
+    Tmax  582.9;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-52.979808 0.90049105 -0.00071968423 2.2252077e-07);
+    Trange        (298.15  1000);
+}

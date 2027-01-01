@@ -1,0 +1,57 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: cinnoline, 3-hydroxy-  (C8H6N2O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        cinnoline3Hydroxy;
+formula     C8H6N2O;
+reviewStatus interim;
+InChIKey    CXUGAWWYKSOLEL-UHFFFAOYSA-N;
+MW          146.149;      // g/mol [origin=calculated method=formula-sum]
+Tc          899.33;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          63.088;      // bar [origin=predictive method=joback]
+omega       0.6962;      // -   [origin=derived method=lee-kesler]
+Tb          619.57;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      61343.4;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.3010805  2210.3719  -104.977);
+    Trange        (200.0  639.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.0189598  0.00154513  0);
+    Trange        (200.0  619.6);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.135992;
+        B     2662.772;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  619.6;
+    }
+}
+surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
+{
+    A     0.075445054;
+    B     0;
+    Tc    953.19;
+    n     1.29223;
+    Tmin  200.0;
+    Tmax  619.6;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-32.255267 0.75521988 -0.00057265118 1.6912378e-07);
+    Trange        (298.15  1000);
+}

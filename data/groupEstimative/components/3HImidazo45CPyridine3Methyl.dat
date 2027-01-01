@@ -1,0 +1,64 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3H-Imidazo[4,5-c]pyridine, 3-methyl-  (C7H7N3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        3HImidazo45CPyridine3Methyl;
+formula     C7H7N3;
+reviewStatus interim;
+InChIKey    GKVVKWNIYISLDO-UHFFFAOYSA-N;
+MW          133.154;      // g/mol [origin=calculated method=formula-sum]
+Tc          877.14;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          51.020;      // bar [origin=predictive method=joback]
+omega       0.5229;      // -   [origin=derived method=lee-kesler]
+Tb          594.35;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      56704.2;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.2641624  2162.8272  -86.4592);
+    Trange        (200.0  614.4);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1566.7992 -1.5784976 0.00059131872);
+    Trange        (200.0  594.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.0129537  0.00151267  0);
+    Trange        (200.0  594.4);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.733023;
+        B     2777.468;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  594.4;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.07973366;
+    B     0;
+    Tc    914.39;
+    n     1.3762;
+    Tmin  200.0;
+    Tmax  594.4;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   248220.5;      // J/mol ideal gas [network, indicative only]
+    s_298     414.180;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 76357.0; }
+}

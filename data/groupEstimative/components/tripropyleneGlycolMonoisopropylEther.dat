@@ -1,0 +1,76 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Tripropylene glycol monoisopropyl ether  (C12H26O4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        tripropyleneGlycolMonoisopropylEther;
+formula     C12H26O4;
+reviewStatus interim;
+InChIKey    JBDQVFGGGVTGDI-UHFFFAOYSA-N;
+MW          234.336;      // g/mol [origin=calculated method=formula-sum]
+Tc          665.46;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          18.953;      // bar [origin=predictive method=joback]
+omega       1.1138;      // -   [origin=derived method=lee-kesler]
+Tb          525.39;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      56749.9;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.7488946  2095.0285  -83.6984);
+    Trange        (200.0  545.4);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1232.4913 -1.0290299 0.00033859517);
+    Trange        (200.0  525.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.7822625  0.00136811  0);
+    Trange        (200.0  525.4);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -14.239159;
+        B     2815.2524;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  525.4;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.6818494;
+        D     -0.00085978;
+        E     0;
+        Tmin  200.0;
+        Tmax  525.4;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.052369789;
+    B     0;
+    Tc    808.29;
+    n     1.34038;
+    Tmin  200.0;
+    Tmax  525.4;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-5.4761049 1.3782507 -0.00075587864 1.4550114e-07);
+    Trange        (298.15  1000);
+}

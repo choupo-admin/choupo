@@ -30,11 +30,13 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 4; } { group CH2; count 2; } { group CH; count 2; } { group CH2COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 4; } { group CH2; count 2; } { group CH; count 2; } { group CH2COO; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 4; } { group CH2; count 3; } { group CH; count 2; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-methylbutyl 3-methylbutanoate" "isovaleric acid, 2-methylbutyl ester" "butanoic acid, 3-methyl-, 2-methylbutyl ester" "2-methylbutyl-3-methylbutyrate" "2-methylbutyl isopentanoate" "2-methylbutyl isovalerianate" "3-methylbutanoic acid, 2-methylbutyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -577570.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     577.76;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-281930.0
 }

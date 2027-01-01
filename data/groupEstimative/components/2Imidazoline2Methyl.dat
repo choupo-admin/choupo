@@ -1,0 +1,29 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-Imidazoline, Δ, 2-methyl-  (C4H8N2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        2Imidazoline2Methyl;
+formula     C4H8N2;
+reviewStatus interim;
+InChIKey    VWSLLSXLURJCDF-UHFFFAOYSA-N;
+MW          84.122;      // g/mol [origin=calculated method=formula-sum]
+Tc          728.94;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          55.526;      // bar [origin=predictive method=joback]
+omega       0.3467;      // -   [origin=derived method=lee-kesler]
+Tb          471.31;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      47411.6;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.6236462  1912.8123  -57.0952);
+    Trange        (380.0  491.3);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1310.286 -1.1486798 0.00038126686);
+    Trange        (380.0  471.3);
+}

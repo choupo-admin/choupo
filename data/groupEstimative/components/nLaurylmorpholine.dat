@@ -14,7 +14,7 @@ MW          255.446;      // g/mol [origin=calculated method=formula-sum]
 Tc          802.08;      // K   [origin=predictive method=joback]
 Pc          15.355;      // bar [origin=predictive method=joback]
 omega       0.8307;      // -   [origin=predictive method=lee-kesler]
-Tb          625.02;      // K   [origin=predictive method=joback]
+Tb          625.02;      // K   [origin=predictive method=joback]  indicative only: Joback runs 40-60 K high here
 HvapTb      58329.0;      // J/mol [origin=predictive method=joback]
 
 vaporPressure
@@ -30,11 +30,13 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 1; } { group CH2; count 13; } { group FCH2O; count 1; } { group CH2N; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 10; } { group c-CH2OCH2; count 1; } { group CH2N; count 1; } { group c-CH2; count 2; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2; count 11; } { group CH2_ring; count 4; } { group O_ring; count 1; } { group N; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "4-dodecylmorpholine" "morpholine, 4-dodecyl-" "n-dodecylmorpholine" "dodecyl morpholine" "4-dodecyl-morpholine" "4-(n-dodecyl)morpholine;4-dodecylmorpholine; 4-laurylmorpholine; busan 2180; busperse 2180; ddm;n-dodecylmorpholine; n-laurylmorpholine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -357220.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     735.95;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=152760.0
 }

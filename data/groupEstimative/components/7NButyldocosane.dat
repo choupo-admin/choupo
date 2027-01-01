@@ -1,40 +1,82 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 7-n-butyldocosane  (C26H54, CAS 55282-15-0)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 7-butyldocosane  (C26H54)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        7NButyldocosane;
 formula     C26H54;
+reviewStatus interim;
 CAS         55282-15-0;
 InChIKey    MXLQPYBSANDXKT-UHFFFAOYSA-N;
 MW          366.718;      // g/mol [origin=calculated method=formula-sum]
-Tc          972.20;      // K   [origin=predictive method=joback]
+Tc          846.32;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          7.281;      // bar [origin=predictive method=joback]
-omega       0.6787;      // -   [origin=predictive method=lee-kesler]
-Tb          794.04;      // K   [origin=predictive method=joback]
-HvapTb      73082.0;      // J/mol [origin=predictive method=joback]
+omega       0.6787;      // -   [origin=derived method=lee-kesler]
+Tb          691.23;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      67290.0;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.8648664  2024.5295  -166.622);
+    Trange        (200.0  711.2);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1065.7651 -0.97459756 0.00032977929);
+    Trange        (200.0  691.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  6.3116923  0.00125148  0);
+    Trange        (200.0  691.2);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -13.056736;
+        B     2585.9204;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  691.2;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.4896996;
+        D     -0.00126652;
+        E     0;
+        Tmin  200.0;
+        Tmax  691.2;
+    }
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-22.428 2.47976 -0.0013938 2.977e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-111.87731 2.875966 -0.0017618878 4.3214137e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -583709.0;      // J/mol ideal gas [network, expected within the project tolerance]
+    s_298     1160.320;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 124022.0; }
 }
 groups
 {
     unifac ( { group CH3; count 3; } { group CH2; count 22; } { group CH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 3; } { group CH2; count 22; } { group CH; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 3; } { group CH2; count 22; } { group CH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "7-butyldocosane" "docosane, 7-butyl-" );
-standardThermochemistry
-{
-    dHf_298   -585250.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     1159.24;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=165600.0
-}

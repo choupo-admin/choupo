@@ -1,0 +1,11 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 5-(aminosulfonyl)-4-chloro-2-[(2-furanylmethyl)amino]benzoic acid  (C12H11ClN2O5S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        5Aminosulfonyl4Chloro22FuranylmethylAminoBenzoicAcid;
+formula     C12H11ClN2O5S;
+reviewStatus interim;
+InChIKey    ZZUFCTLCJUWOSV-UHFFFAOYSA-N;
+MW          330.739;      // g/mol [origin=calculated method=formula-sum]

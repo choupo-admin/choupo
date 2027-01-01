@@ -14,7 +14,7 @@ MW          258.449;      // g/mol [origin=calculated method=formula-sum]
 Tc          873.96;      // K   [origin=predictive method=joback]
 Pc          14.669;      // bar [origin=predictive method=joback]
 omega       0.7562;      // -   [origin=predictive method=lee-kesler]
-Tb          677.70;      // K   [origin=predictive method=joback]
+Tb          677.70;      // K   [origin=predictive method=joback]  indicative only: Joback runs 40-60 K high here
 HvapTb      61401.0;      // J/mol [origin=predictive method=joback]
 
 vaporPressure
@@ -30,11 +30,13 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 2; } { group CH2; count 7; } { group CH; count 1; } { group ACH; count 3; } { group ACCH2; count 3; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 7; } { group ACH; count 3; } { group AC; count 2; } { group ACCH2; count 1; } { group c-CH2; count 2; } { group c-CH; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group CH2; count 8; } { group CH2_ring; count 2; } { group CH_ring; count 1; } { group dCH_ring; count 3; } { group dC_ring; count 3; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-butyl-5-hexyl-2,3-dihydro-1h-indene" "2-n-butyl-5-n-hexyl-(2,3-dihydroindene)" "2-n-butyl-5-n-hexyl-[2,3-dihydroindene]" "2-n-butyl-5-n-hexylindan" "1h-indene,2-butyl-5-hexyl-2,3-dihydro-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -149100.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     687.07;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=263000.0
 }

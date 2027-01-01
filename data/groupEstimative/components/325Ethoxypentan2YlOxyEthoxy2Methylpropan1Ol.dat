@@ -14,7 +14,7 @@ MW          248.363;      // g/mol [origin=calculated method=formula-sum]
 Tc          820.05;      // K   [origin=predictive method=joback]
 Pc          17.232;      // bar [origin=predictive method=joback]
 omega       1.1819;      // -   [origin=predictive method=lee-kesler]
-Tb          655.60;      // K   [origin=predictive method=joback]
+Tb          655.60;      // K   [origin=predictive method=joback]  indicative only: Joback runs 40-60 K high here
 HvapTb      67665.0;      // J/mol [origin=predictive method=joback]
 
 vaporPressure
@@ -30,11 +30,13 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 3; } { group CH2; count 5; } { group CH; count 2; } { group OH; count 1; } { group CH2O; count 3; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 3; } { group CH2; count 5; } { group CH; count 2; } { group OH_p; count 1; } { group CH2O; count 3; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 3; } { group CH2; count 8; } { group CH; count 2; } { group OH; count 1; } { group O; count 3; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "3-[2-(5-ethoxypentan-2-yloxy)ethoxy]-2-methyl-propan-1-ol" "tripropylene glycol n-butyl ether" "3-[2-(5-ethoxypentan-2-yloxy)ethoxy]-2-methylpropan-1-ol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -871100.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     728.04;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-398120.0
 }

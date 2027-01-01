@@ -1,0 +1,62 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: carbonyl sulfide  (COS)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        carbonylSulfide_JJWKPURADFRFRBUHFFFAOYSA;
+formula     COS;
+reviewStatus interim;
+InChIKey    JJWKPURADFRFRB-UHFFFAOYSA-N;
+MW          60.070;      // g/mol [origin=calculated method=formula-sum]
+Tb          223.38;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      19315.3;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network anchored to measurements
+    // sources: doi:10.1021/je400885z
+    coefficients  (4.308982  915.88879  -10.5468);
+    Trange        (200.0  243.4);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1849.4168 -3.3572053 0.0022855124);
+    Trange        (200.0  230.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -10.324236;
+        B     498.68341;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  230.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.1969756;
+        D     -0.00226197;
+        E     0;
+        Tmin  200.0;
+        Tmax  230.0;
+    }
+}
+surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
+{
+    A     0.065271456;
+    B     0;
+    Tc    343.67;
+    n     1.09097;
+    Tmin  200.0;
+    Tmax  230.0;
+}

@@ -30,11 +30,13 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 5; } { group CH2; count 3; } { group CH; count 4; } { group OH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 5; } { group CH2; count 3; } { group CH; count 4; } { group OH_s; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 5; } { group CH2; count 3; } { group CH; count 4; } { group OH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2,6,8-trimethylnonan-4-ol" "4-nonanol, 2,6,8-trimethyl-" "4-hydroxy-2,6,8-trimethylnonane" "2,6,8-trimethylnonanol-4" "2,4,8-trimethyl-6-nonanol" "2,8-trimethylnonanol-4" "2,8-trimethyl-4-nonanol" "2,8-trimethyl-6-nonanol" "4-nonanol,6,8-trimethyl-" "2,6,8-trimethyl-4-nonanol, erythro + threo" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -464360.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     636.21;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-96420.0
 }

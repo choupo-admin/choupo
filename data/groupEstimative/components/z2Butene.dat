@@ -1,0 +1,75 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: (Z)-2-butene  (C4H8)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        z2Butene;
+formula     C4H8;
+reviewStatus interim;
+InChIKey    IAQRGUVFOMOMEM-ARJAWSKDSA-N;
+MW          56.108;      // g/mol [origin=calculated method=formula-sum]
+Tc          435.75;      // K   [origin=measured doi=10.1016/j.fluid.2004.09.013]
+Pc          42.255;      // bar [origin=measured doi=10.1016/j.fluid.2004.09.013]
+omega       0.1664;      // -   [origin=derived method=lee-kesler]
+Tb          273.96;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      24029.9;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network anchored to measurements
+    // sources: doi:10.1016/j.fluid.2004.09.013 doi:10.1021/je101343m
+    coefficients  (4.0011424  954.51481  -35.0531);
+    Trange        (200.0  294.0);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1102.2048 -2.0742551 0.0014204199);
+    Trange        (200.0  274.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.2915555  0.00175693  0);
+    Trange        (200.0  274.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -11.094281;
+        B     677.7641;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  274.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.1581614;
+        D     -0.00339018;
+        E     0;
+        Tmin  200.0;
+        Tmax  274.0;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.13209019;
+    B     0;
+    Tc    435.75;
+    n     2.11739;
+    Tmin  200.0;
+    Tmax  274.0;
+}
+groups
+{
+    unifacDortmund ( { group CH3; count 2; } { group CH=CH; count 1; } );   // modified UNIFAC (Dortmund) groups
+}

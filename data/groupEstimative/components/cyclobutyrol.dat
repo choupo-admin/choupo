@@ -1,40 +1,78 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: cyclobutyrol  (C10H18O3, CAS 512-16-3)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: α-Ethyl-1-hydroxycyclohexaneacetic acid  (C10H18O3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        cyclobutyrol;
 formula     C10H18O3;
+reviewStatus interim;
 CAS         512-16-3;
 InChIKey    NIVFTEMPSCMWDE-UHFFFAOYSA-N;
 MW          186.251;      // g/mol [origin=calculated method=formula-sum]
-Tc          894.99;      // K   [origin=predictive method=joback]
+Tc          729.79;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          33.067;      // bar [origin=predictive method=joback]
-omega       1.1808;      // -   [origin=predictive method=lee-kesler]
-Tb          685.44;      // K   [origin=predictive method=joback]
-HvapTb      70587.0;      // J/mol [origin=predictive method=joback]
+omega       1.1808;      // -   [origin=derived method=lee-kesler]
+Tb          558.92;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      65877.7;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.8890879  2164.9843  -115.585);
+    Trange        (360.0  578.9);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1346.9452 -0.99786151 0.00028514297);
+    Trange        (360.0  558.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.5041339  0.00144545  0);
+    Trange        (360.0  558.9);
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.479635;
+        D     -0.00114895;
+        E     0;
+        Tmin  360.0;
+        Tmax  558.9;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.047388556;
+    B     0;
+    Tc    859.88;
+    n     0.85475;
+    Tmin  360.0;
+    Tmax  558.9;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-113.589 1.45852 -0.00124 4.527e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-13.198607 1.0078145 -0.00060628811 1.3925417e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -736311.5;      // J/mol ideal gas [network, indicative only]
+    s_298     558.187;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 107400.0; }
 }
 groups
 {
     unifac ( { group CH3; count 1; } { group CH2; count 6; } { group CH; count 1; } { group C; count 1; } { group OH; count 1; } { group COOH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 1; } { group CH; count 1; } { group COOH; count 1; } { group c-CH2; count 5; } { group c-C; count 1; } { group OH_t; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2; count 1; } { group CH; count 1; } { group CH2_ring; count 5; } { group C_ring; count 1; } { group OH; count 1; } { group COOH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-(1-oxidanylcyclohexyl)butanoic acid" "ciclobutirol" "cyclobutyrolum" "cyclobutyral" "hebucol" "1-cyclohexanol-alpha-butyric acid" "alpha-(1-hydroxycyclohexyl)butyric acid" "1-hydroxy-alpha-ethylcyclohexylacetic acid" "alpha-ethyl-1-hydroxycyclohexaneacetic acid" "2-(1-hydroxycyclohexyl)butanoic acid" "cyclobutyrolum [inn-latin]" "(rs)-2-(1-hydroxycyclohexyl)buttersaeure" );
-standardThermochemistry
-{
-    dHf_298   -687950.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     679.05;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-430890.0
-}

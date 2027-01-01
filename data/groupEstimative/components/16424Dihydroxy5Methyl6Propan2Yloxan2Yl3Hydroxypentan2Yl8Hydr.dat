@@ -11,16 +11,8 @@ formula     C35H58O9;
 CAS         88899-55-2;
 InChIKey    XDHNQDDQEHDUTM-UHFFFAOYSA-N;
 MW          622.84;      // g/mol [origin=calculated method=formula-sum]
-Tc          2192.91;      // K   [origin=predictive method=joback]
-Pc          7.332;      // bar [origin=predictive method=joback]
-omega       -0.1137;      // -   [origin=predictive method=lee-kesler]
-Tb          1549.76;      // K   [origin=predictive method=joback]
-HvapTb      177479.0;      // J/mol [origin=predictive method=joback]
+// Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
 
-vaporPressure
-{
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
-}
 idealGasHeatCapacity
 {
     model         polynomial;   // J/(mol K), T in K [est: joback_gc]
@@ -35,6 +27,7 @@ groups
 aliases     ( "3,15-dimethoxy-5,7,9,11-tetramethyl-16-[4-[5-methyl-2,4-bis(oxidanyl)-6-propan-2-yl-oxan-2-yl]-3-oxidanyl-pentan-2-yl]-8-oxidanyl-1-oxacyclohexadeca-3,5,11,13-tetraen-2-one" "bafilomycin a1, from streptomyces griseus" "(3z,5e,7r,8s,9s,11e,13e,15s,16r)-16-[(2s,3r,4s)-4-[(2s,4r,5s,6s)-2,4-dihydroxy-5-methyl-6-propan-2-yloxan-2-yl]-3-hydroxypentan-2-yl]-8-hydroxy-3,15-dimethoxy-5,7,9,11-tetramethyl-1-oxacyclohexadeca-3,5,11,13-tetraen-2-one" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1980560.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1410.68;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-936120.0
 }

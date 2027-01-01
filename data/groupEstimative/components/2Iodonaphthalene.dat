@@ -1,40 +1,90 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 2-iodonaphthalene  (C10H7I, CAS 612-55-5)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 2-Iodonaphthalene  (C10H7I)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        2Iodonaphthalene;
 formula     C10H7I;
+reviewStatus interim;
 CAS         612-55-5;
 InChIKey    FRNLBIWVMVNNAZ-UHFFFAOYSA-N;
-MW          254.066;      // g/mol [origin=calculated method=formula-sum]
-Tc          846.57;      // K   [origin=predictive method=joback]
+MW          254.070;      // g/mol [origin=calculated method=formula-sum]
+Tc          862.25;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          37.226;      // bar [origin=predictive method=joback]
-omega       0.3909;      // -   [origin=predictive method=lee-kesler]
-Tb          572.18;      // K   [origin=predictive method=joback]
-HvapTb      51805.0;      // J/mol [origin=predictive method=joback]
+omega       0.3909;      // -   [origin=derived method=lee-kesler]
+Tb          582.78;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      53697.0;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.151671  2081.3983  -80.7466);
+    Trange        (330.0  602.8);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (2160.1608 -1.6076268 0.00046154752);
+    Trange        (330.0  582.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.9720267  0.00152394  0);
+    Trange        (330.0  582.8);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.199569;
+        B     1762.0288;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  330.0;
+        Tmax  582.8;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -2.2441716;
+        D     -0.00018677;
+        E     0;
+        Tmin  330.0;
+        Tmax  582.8;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.066793943;
+    B     0;
+    Tc    896.58;
+    n     1.03001;
+    Tmin  330.0;
+    Tmax  582.8;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-45.56 0.8507 -0.00070248 2.294e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-56.748399 0.93229041 -0.00079601967 2.7573361e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   243270.0;      // J/mol ideal-gas [origin=predictive method=joback]
+    s_298     379.66;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=300870.0
 }
 groups
 {
     unifac ( { group ACH; count 7; } { group AC; count 3; } { group I; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 7; } { group AC; count 3; } { group I; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group dCH_ring; count 7; } { group dC_ring; count 3; } { group I; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-iodanylnaphthalene" "naphthalene, 2-iodo-" ".beta.-iodonaphthalene" "2-iodo-naphtalene" "2-naphthyl iodide" "2-iodo-naphthalene" "beta-iodonaphthalene" );
-standardThermochemistry
-{
-    dHf_298   243270.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     379.66;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=300870.0
-}

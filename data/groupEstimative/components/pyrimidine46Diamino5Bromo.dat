@@ -1,0 +1,26 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyrimidine, 4,6-diamino-5-bromo-  (C4H5BrN4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        pyrimidine46Diamino5Bromo;
+formula     C4H5BrN4;
+reviewStatus interim;
+InChIKey    WEQDWMONNXSLMK-UHFFFAOYSA-N;
+MW          189.016;      // g/mol [origin=calculated method=formula-sum]
+Tb          699.46;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      67474.7;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.1211445  2351.0638  -128.179);
+    Trange        (200.0  719.5);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (3.4637871 0.40423377 -0.00025561551 5.1330844e-08);
+    Trange        (298.15  1000);
+}

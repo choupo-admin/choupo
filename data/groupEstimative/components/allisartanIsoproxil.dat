@@ -1,0 +1,27 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Allisartan isoproxil  (C27H29ClN6O5)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        allisartanIsoproxil;
+formula     C27H29ClN6O5;
+reviewStatus interim;
+InChIKey    XMHJQQAKXRUCHI-UHFFFAOYSA-N;
+MW          553.016;      // g/mol [origin=calculated method=formula-sum]
+Tm          424.26;      // K   [origin=measured doi=10.1016/j.jct.2016.08.035]
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  6.9178451  0.00031228  0);
+    Trange        (424.3  550.0);
+}
+surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
+{
+    A     0.12674715;
+    B     0;
+    Tc    1153.85;
+    n     4.12283;
+    Tmin  424.3;
+    Tmax  550.0;
+}

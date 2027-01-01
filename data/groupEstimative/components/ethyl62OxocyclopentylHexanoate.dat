@@ -14,7 +14,7 @@ MW          226.316;      // g/mol [origin=calculated method=formula-sum]
 Tc          838.88;      // K   [origin=predictive method=joback]
 Pc          19.824;      // bar [origin=predictive method=joback]
 omega       0.7971;      // -   [origin=predictive method=lee-kesler]
-Tb          638.36;      // K   [origin=predictive method=joback]
+Tb          638.36;      // K   [origin=predictive method=joback]  indicative only: Joback runs 40-60 K high here
 HvapTb      56443.0;      // J/mol [origin=predictive method=joback]
 
 vaporPressure
@@ -30,11 +30,13 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 1; } { group CH2; count 7; } { group CH; count 1; } { group CH2CO; count 1; } { group CH2COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 5; } { group CH2CO; count 1; } { group CH2COO; count 1; } { group c-CH2; count 2; } { group c-CH; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2; count 6; } { group CH2_ring; count 3; } { group CH_ring; count 1; } { group CdO_ring; count 1; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "ethyl 6-(2-oxidanylidenecyclopentyl)hexanoate" "cyclopentanehexanoicacid, 2-oxo-, ethyl ester" "ethyl 6-(2-oxocyclopentyl)hexanoate;ethyl 6-(2-oxocyclopentyl)hexanoate 96%" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -706150.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     584.46;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-337830.0
 }

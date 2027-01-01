@@ -1,0 +1,45 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pteridine, 5-acetyl-8-benzyl-5,6,7,8-tetrahydro-4-methyl-  (C16H18N4O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        pteridine5Acetyl8Benzyl5678Tetrahydro4Methyl;
+formula     C16H18N4O;
+reviewStatus interim;
+InChIKey    IIYZHLMGAJZSRH-UHFFFAOYSA-N;
+MW          282.347;      // g/mol [origin=calculated method=formula-sum]
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1538.7184 -1.5294234 0.00057433545);
+    Trange        (200.0  550.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.9715437  0.00093829  0);
+    Trange        (200.0  550.0);
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.6558672;
+        D     -0.00045664;
+        E     0;
+        Tmin  200.0;
+        Tmax  550.0;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.1017189;
+    B     0;
+    Tc    1153.85;
+    n     2.95582;
+    Tmin  200.0;
+    Tmax  550.0;
+}

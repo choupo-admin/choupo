@@ -1,0 +1,58 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: propenohydroxamic acid, 3,N-diphenyl-  (C15H13NO2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        propenohydroxamicAcid3NDiphenyl;
+formula     C15H13NO2;
+reviewStatus interim;
+InChIKey    TUJGSRKTSYNGAW-UHFFFAOYSA-N;
+MW          239.274;      // g/mol [origin=calculated method=formula-sum]
+Tc          856.91;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          31.175;      // bar [origin=predictive method=joback]
+omega       1.1934;      // -   [origin=derived method=lee-kesler]
+Tb          659.54;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      66161.4;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.2706538  2289.5575  -122.707);
+    Trange        (200.0  679.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.5534745  0.00129448  0);
+    Trange        (200.0  659.5);
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.9729956;
+        D     0.00015433;
+        E     0;
+        Tmin  200.0;
+        Tmax  659.5;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.07034406;
+    B     0;
+    Tc    1014.68;
+    n     1.371;
+    Tmin  200.0;
+    Tmax  659.5;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   21579.5;      // J/mol ideal gas [network, indicative only]
+    s_298     551.760;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 111658.0; }
+}

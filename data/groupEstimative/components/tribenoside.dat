@@ -11,16 +11,8 @@ formula     C29H34O6;
 CAS         10310-32-4;
 InChIKey    ULLNJSBQMBKOJH-NUZMXOBKSA-N;
 MW          478.585;      // g/mol [origin=calculated method=formula-sum]
-Tc          1411.47;      // K   [origin=predictive method=joback]
-Pc          11.850;      // bar [origin=predictive method=joback]
-omega       1.1218;      // -   [origin=predictive method=lee-kesler]
-Tb          1152.80;      // K   [origin=predictive method=joback]
-HvapTb      116747.0;      // J/mol [origin=predictive method=joback]
+// Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
 
-vaporPressure
-{
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
-}
 idealGasHeatCapacity
 {
     model         polynomial;   // J/(mol K), T in K [est: joback_gc]
@@ -35,6 +27,7 @@ groups
 aliases     ( "(3r,4r,5r)-5-[1,2-bis(phenylmethoxy)ethyl]-2-ethoxy-4-phenylmethoxy-oxolan-3-ol" "tribenzoside" "glivenol" "glyvenal" "glyvenol" "tbgf" "tribenosidum [inn-latin]" "ethyl 3,5,6-tri-o-benzyl-d-glucofuranoside" "ethyl-3,5,6-tri-o-benzyl-d-glucofuranoside" "glucofuranoside, ethyl-3,5,6-tri-o-benzyl-, d-" "d-glucofuranoside, ethyl-3,5,6-tris-o-(phenylmethyl)-" "tribenol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -751230.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     824.0;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-101430.0
 }

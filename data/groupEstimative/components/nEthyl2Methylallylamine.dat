@@ -1,25 +1,80 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: n-ethyl-2-methylallylamine  (C6H13N, CAS 18328-90-0)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: N-Ethyl-2-methyl-allylamine e203.  N-Ethyl-N-methyl-aniline  (C6H13N)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        nEthyl2Methylallylamine;
 formula     C6H13N;
+reviewStatus interim;
 CAS         18328-90-0;
 InChIKey    AXTLFVLHXSDZOW-UHFFFAOYSA-N;
 MW          99.177;      // g/mol [origin=calculated method=formula-sum]
-Tc          560.58;      // K   [origin=predictive method=joback]
+Tc          554.38;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          33.258;      // bar [origin=predictive method=joback]
-omega       0.4034;      // -   [origin=predictive method=lee-kesler]
-Tb          383.61;      // K   [origin=predictive method=joback]
-HvapTb      34796.0;      // J/mol [origin=predictive method=joback]
+omega       0.4034;      // -   [origin=derived method=lee-kesler]
+Tb          379.36;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      35698.5;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.0594108  1268.2813  -66.494);
+    Trange        (200.0  399.4);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1147.6075 -1.4757624 0.00071807857);
+    Trange        (200.0  379.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.0355261  0.00137879  0);
+    Trange        (200.0  379.4);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -10.961635;
+        B     965.45593;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  379.4;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.4290938;
+        D     -0.00187021;
+        E     0;
+        Tmin  200.0;
+        Tmax  379.4;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.069182308;
+    B     0;
+    Tc    583.64;
+    n     1.48867;
+    Tmin  200.0;
+    Tmax  379.4;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -4283.0;      // J/mol ideal gas [network, indicative only]
+    s_298     424.342;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 40754.0; }
 }
 idealGasHeatCapacity
 {
@@ -30,11 +85,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 2; } { group CH2; count 1; } { group CH2=C; count 1; } { group CH2NH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 1; } { group CH2=C; count 1; } { group CH2NH; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group CH2; count 2; } { group dCH2; count 1; } { group dC; count 1; } { group NH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "n-ethyl-2-methyl-prop-2-en-1-amine" "n-ethylmethallylamine" "n-ethylmethacrylamine" "2-propen-1-amine, n-ethyl-2-methyl-" "n-ethyl methallylamine" "n-ethylmethylallylamine" "n-ethyl-2-methylprop-2-en-1-amine" "n-ethyl-2-methyl-2-propen-1-amine" "allylamine, n-ethyl-2-methyl-" "allylamine, n-ethyl-2-methyl- (6ci,8ci)" "n-ethyl-2-methyl allylamine" "allylamine,n-ethyl-2-methyl- (6ci,8ci);n-2-methylallyl-n-ethylamine;n-ethyl-2-methylallylamine;" );
-standardThermochemistry
-{
-    dHf_298   1940.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     421.62;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=168320.0
-}

@@ -30,11 +30,13 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH2; count 5; } { group CHNH; count 1; } { group CON_CH2_2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CHNH; count 1; } { group c-CH2; count 5; } { group AM_CH2_2; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2_ring; count 7; } { group CH_ring; count 1; } { group CdO; count 1; } { group NH; count 1; } { group N; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "n-cyclohexylaziridine-1-carboxamide" "cyclohexyl-n-carbamoylaziridine" "n-cyclohexyl-n-carbamoylaziridine" "n-cyclohexyl-1-aziridinecarboxamide" "1-aziridinecarboxamide, n-cyclohexyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -67050.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     491.69;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=201160.0
 }

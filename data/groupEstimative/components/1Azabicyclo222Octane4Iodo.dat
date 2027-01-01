@@ -30,11 +30,13 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH2; count 5; } { group C; count 1; } { group CH2N; count 1; } { group I; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2N; count 1; } { group I; count 1; } { group c-CH2; count 5; } { group c-C; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2_ring; count 6; } { group C_ring; count 1; } { group I; count 1; } { group N; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "4-iodanyl-1-azabicyclo[2.2.2]octane" "4-iodo-1-azabicyclo[2.2.2]octane" "1-azabicyclo(2.2.2)octane, 4-iodo-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   131610.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     451.65;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=288580.0
 }

@@ -1,0 +1,82 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: dibutyl sulfoxide  (C8H18OS)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        dibutylSulfoxide;
+formula     C8H18OS;
+reviewStatus interim;
+InChIKey    LOWMYOWHQMKBTM-UHFFFAOYSA-N;
+MW          162.291;      // g/mol [origin=calculated method=formula-sum]
+Tb          522.59;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      55793.8;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.7699774  2127.0367  -76.1319);
+    Trange        (310.0  542.6);
+}
+liquidDensity
+{
+    model         polynomial;   // measured-fit
+    // sources: doi:10.1016/j.jct.2009.06.021
+    coefficients  (1226.3893 -1.0851461 0.00036430669);
+    Trange        (310.0  522.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.3115899  0.00155679  0);
+    Trange        (310.0  522.6);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -13.011415;
+        B     2261.895;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  310.0;
+        Tmax  522.6;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.5181782;
+        D     -0.00124954;
+        E     0;
+        Tmin  310.0;
+        Tmax  522.6;
+    }
+}
+surfaceTension   // measured-fit
+{
+    // sources: doi:10.1016/j.jct.2009.06.021
+    A     0.051068074;
+    B     0;
+    Tc    803.98;
+    n     1.23773;
+    Tmin  310.0;
+    Tmax  522.6;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-11.913214 0.93305188 -0.00053809926 1.1693826e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -301018.0;      // J/mol ideal gas [network, expected within the project tolerance]
+    s_298     538.032;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 73773.0; }
+}

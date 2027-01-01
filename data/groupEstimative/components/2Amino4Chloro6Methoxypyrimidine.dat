@@ -1,0 +1,42 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-amino-4-chloro-6-methoxypyrimidine  (C5H6ClN3O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        2Amino4Chloro6Methoxypyrimidine;
+formula     C5H6ClN3O;
+reviewStatus interim;
+InChIKey    VFEYBTFCBZMBAU-UHFFFAOYSA-N;
+MW          159.573;      // g/mol [origin=calculated method=formula-sum]
+Tb          670.73;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      68340.6;      // J/mol [origin=derived method=Clapeyron]
+Tm          446.95;      // K   [origin=measured doi=10.1016/j.jct.2016.10.020]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.3254461  2351.6885  -126.324);
+    Trange        (446.9  690.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.1472494  0.00162574  0);
+    Trange        (446.9  670.7);
+}
+surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
+{
+    A     0.074425933;
+    B     0;
+    Tc    1031.89;
+    n     1.56041;
+    Tmin  446.9;
+    Tmax  670.7;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (7.8947031 0.5043099 -0.00031453181 6.5240611e-08);
+    Trange        (298.15  1000);
+}

@@ -35,6 +35,7 @@ groups
 aliases     ( "morpholine, 2,6-dimethyl-4-isopentyl-" "agn-pc-0cjkau" "morpholine, 2,6-dimethyl-4-isopentyl-," "(2s,6r)-2,6-dimethyl-4-(3-methylbutyl)morpholine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -299980.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     446.94;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=92800.0
 }

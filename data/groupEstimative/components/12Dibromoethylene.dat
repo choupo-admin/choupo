@@ -1,40 +1,78 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 1,2-dibromoethylene  (C2H2Br2, CAS 540-49-8)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 1,2-dibromoethene  (C2H2Br2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        12Dibromoethylene;
 formula     C2H2Br2;
+reviewStatus interim;
 CAS         540-49-8;
 InChIKey    UWTUEMKLYAGTNQ-UHFFFAOYSA-N;
 MW          185.846;      // g/mol [origin=calculated method=formula-sum]
-Tc          604.35;      // K   [origin=predictive method=joback]
+Tc          615.75;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          67.186;      // bar [origin=predictive method=joback]
-omega       0.3195;      // -   [origin=predictive method=lee-kesler]
-Tb          381.84;      // K   [origin=predictive method=joback]
-HvapTb      32874.0;      // J/mol [origin=predictive method=joback]
+omega       0.3195;      // -   [origin=derived method=lee-kesler]
+Tb          389.04;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      35547.1;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.2282563  1453.4068  -44.8403);
+    Trange        (200.0  409.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -10.488676;
+        B     1107.0686;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  389.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.7416186;
+        D     -0.00180952;
+        E     0;
+        Tmin  200.0;
+        Tmax  389.0;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.094485761;
+    B     0;
+    Tc    615.75;
+    n     1.3072;
+    Tmin  200.0;
+    Tmax  389.0;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (3.27 0.2902 -0.0003116 1.282e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (10.981282 0.28571627 -0.00028310057 1.1010555e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   85270.0;      // J/mol ideal-gas [origin=predictive method=joback]
+    s_298     329.41;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=74820.0
 }
 groups
 {
     unifac ( { group CH=CH; count 1; } { group Br; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH=CH; count 1; } { group Br; count 2; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group dCH; count 2; } { group Br; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1,2-bis(bromanyl)ethene" "trans-1,2-dibromoethene" "ethene, dibromo-" "1,2-dibromoethene" );
-standardThermochemistry
-{
-    dHf_298   85270.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     329.41;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=74820.0
-}

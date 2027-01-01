@@ -1,0 +1,57 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: benzene, 1-(2-dimethylamino-1-hydroxy)ethyl-4-hydroxy-3-methoxy-  (C11H17NO3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        benzene12Dimethylamino1HydroxyEthyl4Hydroxy3Methoxy;
+formula     C11H17NO3;
+reviewStatus interim;
+InChIKey    GFPLJZMMCLLVHR-UHFFFAOYSA-N;
+MW          211.261;      // g/mol [origin=calculated method=formula-sum]
+Tc          809.94;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          33.490;      // bar [origin=predictive method=joback]
+omega       1.3094;      // -   [origin=derived method=lee-kesler]
+Tb          627.33;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      66720.5;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.5189925  2300.2002  -117.677);
+    Trange        (200.0  647.3);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1505.0168 -1.3914638 0.00048305287);
+    Trange        (200.0  627.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.7480939  0.00103921  0);
+    Trange        (200.0  627.3);
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.6127028;
+        D     -0.00042516;
+        E     0;
+        Tmin  200.0;
+        Tmax  627.3;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.06640551;
+    B     0;
+    Tc    965.12;
+    n     1.37873;
+    Tmin  200.0;
+    Tmax  627.3;
+}

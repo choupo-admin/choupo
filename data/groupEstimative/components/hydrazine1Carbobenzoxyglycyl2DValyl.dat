@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: hydrazine, 1-carbobenzoxyglycyl-2-(D-valyl)-  (C15H22N4O4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        hydrazine1Carbobenzoxyglycyl2DValyl;
+formula     C15H22N4O4;
+reviewStatus interim;
+InChIKey    LOWQTTGBZQUIDP-CYBMUJFWSA-N;
+MW          322.365;      // g/mol [origin=calculated method=formula-sum]
+Tc          436.73;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          23.025;      // bar [origin=predictive method=joback]
+omega       1.5696;      // -   [origin=derived method=lee-kesler]
+Tb          353.07;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      20746.1;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (2.7229985  849.3761  -40.485);
+    Trange        (200.0  373.1);
+}

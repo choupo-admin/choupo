@@ -1,0 +1,48 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Terbufos sulfone  (C9H21O4PS3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        terbufosSulfone;
+formula     C9H21O4PS3;
+reviewStatus interim;
+InChIKey    DWZSTEUTHNUVQD-UHFFFAOYSA-N;
+MW          320.417;      // g/mol [origin=calculated method=formula-sum]
+Tb          575.65;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      47432.5;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (3.688985  1814.4747  -83.0192);
+    Trange        (200.0  595.6);
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.7473836;
+        D     -0.00051262;
+        E     0;
+        Tmin  200.0;
+        Tmax  575.6;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.071063146;
+    B     0;
+    Tc    885.61;
+    n     1.56545;
+    Tmin  200.0;
+    Tmax  575.6;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (69.430081 0.89304091 -0.00033613202 -1.2721325e-08);
+    Trange        (298.15  1000);
+}

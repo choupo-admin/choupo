@@ -1,40 +1,90 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: benzoylacetone  (C10H10O2, CAS 93-91-4)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 1,3-Butanedione, 1-phenyl-  (C10H10O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        benzoylacetone;
 formula     C10H10O2;
+reviewStatus interim;
 CAS         93-91-4;
 InChIKey    CVBUKMMMRLOKQR-UHFFFAOYSA-N;
 MW          162.188;      // g/mol [origin=calculated method=formula-sum]
-Tc          786.55;      // K   [origin=predictive method=joback]
+Tc          764.21;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          33.763;      // bar [origin=predictive method=joback]
-omega       0.6499;      // -   [origin=predictive method=lee-kesler]
-Tb          562.82;      // K   [origin=predictive method=joback]
-HvapTb      53622.0;      // J/mol [origin=predictive method=joback]
+omega       0.6499;      // -   [origin=derived method=lee-kesler]
+Tb          546.84;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      58399.2;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.7242366  2182.5662  -84.2819);
+    Trange        (340.0  566.8);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1419.5818 -1.1952652 0.00038080426);
+    Trange        (340.0  546.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.1425837  0.00159591  0);
+    Trange        (340.0  546.8);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -12.360648;
+        B     2114.1274;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  340.0;
+        Tmax  546.8;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.6943072;
+        D     -0.00064174;
+        E     0;
+        Tmin  340.0;
+        Tmax  546.8;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.0584483;
+    B     0;
+    Tc    841.28;
+    n     0.980848;
+    Tmin  340.0;
+    Tmax  546.8;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-25.389 0.81892 -0.000514 1.1522e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-36.672742 0.9245437 -0.00068312184 2.0503179e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -238360.0;      // J/mol ideal-gas [origin=predictive method=joback]
+    s_298     492.5;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-112110.0
 }
 groups
 {
     unifac ( { group ACH; count 5; } { group AC; count 1; } { group CH3CO; count 1; } { group CH2CO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 5; } { group AC; count 1; } { group CH3CO; count 1; } { group CH2CO; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2; count 1; } { group dCH_ring; count 5; } { group dC_ring; count 1; } { group CdO; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1-phenylbutane-1,3-dione" "1-phenyl-1,3-butanedione" "1-benzoylacetone" "1,3-butanedione, 1-phenyl-" "acetoacetophenone" "acetylbenzoylmethane" "2-acetylacetophenone" "1-benzoyl-2-propanone" "2-propanone, benzoyl-" ".alpha.-acetylacetophenone" "alpha-acetylacetophenone" "benzoyl-aceton [german]" );
-standardThermochemistry
-{
-    dHf_298   -238360.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     492.5;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-112110.0
-}

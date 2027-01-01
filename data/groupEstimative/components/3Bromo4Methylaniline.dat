@@ -1,40 +1,91 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 3-bromo-4-methylaniline  (C7H8BrN, CAS 7745-91-7)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: aniline, 3-bromo-4-methyl-  (C7H8BrN)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        3Bromo4Methylaniline;
 formula     C7H8BrN;
+reviewStatus interim;
 CAS         7745-91-7;
 InChIKey    GRXMMIBZRMKADT-UHFFFAOYSA-N;
 MW          186.052;      // g/mol [origin=calculated method=formula-sum]
-Tc          781.36;      // K   [origin=predictive method=joback]
+Tc          759.03;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          46.721;      // bar [origin=predictive method=joback]
-omega       0.5423;      // -   [origin=predictive method=lee-kesler]
-Tb          535.09;      // K   [origin=predictive method=joback]
-HvapTb      51852.0;      // J/mol [origin=predictive method=joback]
+omega       0.5423;      // -   [origin=derived method=lee-kesler]
+Tb          519.80;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      52334.5;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.5887962  2076.1049  -66.8069);
+    Trange        (300.0  539.8);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1861.6032 -1.4521823 0.00044228353);
+    Trange        (300.0  519.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.0041843  0.00148068  0);
+    Trange        (300.0  519.8);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.331566;
+        B     2179.9663;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  300.0;
+        Tmax  519.8;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.9679496;
+        D     -0.00033677;
+        E     0;
+        Tmin  300.0;
+        Tmax  519.8;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.061142753;
+    B     0;
+    Tc    799.69;
+    n     0.75146;
+    Tmin  300.0;
+    Tmax  519.8;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (5.9 0.57102 -0.00036892 9.29e-08);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-27.992135 0.71806361 -0.00054126333 1.6553316e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   66661.5;      // J/mol ideal gas [network, indicative only]
+    s_298     357.924;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 68643.0; }
 }
 groups
 {
     unifac ( { group ACH; count 3; } { group AC; count 1; } { group ACCH3; count 1; } { group ACNH2; count 1; } { group Br; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 3; } { group AC; count 1; } { group ACCH3; count 1; } { group ACNH2; count 1; } { group Br; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group dCH_ring; count 3; } { group dC_ring; count 3; } { group Br; count 1; } { group NH2; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "3-bromanyl-4-methyl-aniline" "3-bromo-p-toluidine" "p-toluidine, 3-bromo-" "3-bromo-4-methyl-phenylamine" "4-amino-2-bromotoluene" "benzenamine, 3-bromo-4-methyl-" "3-bromo-1,4-toluidine" "3-bromo-4-methylphenylamine" "3-bromo-para-toluidine" "3-bromo-4-methylaniline," "3-bromo-4-methylbenzenamine" "grxmmibzrmkadt-uhfffaoysa-" );
-standardThermochemistry
-{
-    dHf_298   85900.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     412.55;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=181980.0
-}

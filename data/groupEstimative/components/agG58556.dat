@@ -30,11 +30,13 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH=C; count 1; } { group Br; count 1; } { group Cl_C=C_; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH=C; count 1; } { group Br; count 1; } { group Cl_C=C_; count 2; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group dCH; count 1; } { group dC; count 1; } { group Cl; count 2; } { group Br; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "(z)-1-bromanyl-1,2-bis(chloranyl)ethene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   17670.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     341.05;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=28090.0
 }

@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: imidazole, 4-(2-aminoethyl)-2,5-diiodo-  (C5H7I2N3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        imidazole42Aminoethyl25Diiodo;
+formula     C5H7I2N3;
+reviewStatus interim;
+InChIKey    CNXCMMFQJUDXOB-UHFFFAOYSA-N;
+MW          362.940;      // g/mol [origin=calculated method=formula-sum]
+Tc          982.84;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          49.663;      // bar [origin=predictive method=joback]
+omega       0.6866;      // -   [origin=derived method=lee-kesler]
+Tb          687.57;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      58424.8;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.7855  2213.1812  -102.036);
+    Trange        (200.0  707.6);
+}

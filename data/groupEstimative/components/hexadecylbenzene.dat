@@ -1,40 +1,91 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: hexadecylbenzene  (C22H38, CAS 1459-09-2)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: hexadecylbenzene  (C22H38)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        hexadecylbenzene;
 formula     C22H38;
+reviewStatus interim;
 CAS         1459-09-2;
 InChIKey    DEQLTFPCJRGSHW-UHFFFAOYSA-N;
 MW          302.546;      // g/mol [origin=calculated method=formula-sum]
-Tc          912.04;      // K   [origin=predictive method=joback]
+Tc          821.26;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          11.119;      // bar [origin=predictive method=joback]
-omega       0.8359;      // -   [origin=predictive method=lee-kesler]
-Tb          729.64;      // K   [origin=predictive method=joback]
-HvapTb      66842.0;      // J/mol [origin=predictive method=joback]
+omega       0.8359;      // -   [origin=derived method=lee-kesler]
+Tb          657.02;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      66105.4;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.1299038  2126.3878  -141.427);
+    Trange        (300.0  677.0);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1116.1294 -0.96919416 0.0003107288);
+    Trange        (300.0  657.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  6.0748415  0.00115503  0);
+    Trange        (300.0  657.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -12.739744;
+        B     2401.2773;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  300.0;
+        Tmax  657.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.6282024;
+        D     -0.00094528;
+        E     0;
+        Tmin  300.0;
+        Tmax  657.0;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.053265911;
+    B     0;
+    Tc    1010.79;
+    n     1.7081;
+    Tmin  300.0;
+    Tmax  657.0;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-51.015 2.01492 -0.0012042 2.761e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, expected within the project tolerance at 298.15 K; group-contribution shape
+    coefficients  (-103.00975 2.2603395 -0.0014804282 3.9703526e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -264331.0;      // J/mol ideal gas [network, expected within the project tolerance]
+    s_298     907.333;      // J/(mol K) absolute [network, expected within the project tolerance]
+    vaporisation { dH_298 147331.8; }
 }
 groups
 {
     unifac ( { group CH3; count 1; } { group CH2; count 14; } { group ACH; count 5; } { group ACCH2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 14; } { group ACH; count 5; } { group ACCH2; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2; count 15; } { group dCH_ring; count 5; } { group dC_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "benzene, hexadecyl-" "1-phenylhexadecane" "hexadecane, 1-phenyl-" "cetylbenzene" "phenyl hexadecane" "n-hexadecylbenzene" "hexadecane,1-phenyl- (6ci,7ci,8ci); 1-phenylhexadecane; hexadecane, 1(or 16)-phenyl-;hexadecylbenzene; hexadecylbenzol; n-hexadecylbenzene" );
-standardThermochemistry
-{
-    dHf_298   -260880.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     906.53;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=246770.0
-}

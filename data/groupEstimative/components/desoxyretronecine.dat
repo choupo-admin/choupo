@@ -1,0 +1,57 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Desoxyretronecine  (C8H11NO)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        desoxyretronecine;
+formula     C8H11NO;
+reviewStatus interim;
+InChIKey    PWKFUIKIRBWTLB-SSDOTTSWSA-N;
+MW          137.182;      // g/mol [origin=calculated method=formula-sum]
+Tc          745.59;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          42.386;      // bar [origin=predictive method=joback]
+omega       0.8666;      // -   [origin=derived method=lee-kesler]
+Tb          541.81;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      54162.8;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.4953682  2091.5304  -75.9518);
+    Trange        (200.0  561.8);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1394.4213 -1.194652 0.00039959481);
+    Trange        (200.0  541.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.0597824  0.00175504  0);
+    Trange        (200.0  541.8);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -15.933134;
+        B     3604.2288;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  541.8;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.061046809;
+    B     0;
+    Tc    833.55;
+    n     1.01002;
+    Tmin  200.0;
+    Tmax  541.8;
+}

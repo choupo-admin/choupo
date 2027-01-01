@@ -1,0 +1,70 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: butyl nonyl sulfide  (C13H28S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        butylNonylSulfide;
+formula     C13H28S;
+reviewStatus interim;
+InChIKey    FWRIVMHSSSZAFD-UHFFFAOYSA-N;
+MW          216.427;      // g/mol [origin=calculated method=formula-sum]
+Tc          726.81;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          16.673;      // bar [origin=predictive method=joback]
+omega       0.6973;      // -   [origin=derived method=lee-kesler]
+Tb          553.69;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      54944.7;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.2940354  1964.4408  -95.6034);
+    Trange        (250.0  573.7);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1108.0199 -1.008147 0.00034827433);
+    Trange        (250.0  553.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.7047492  0.00126199  0);
+    Trange        (250.0  553.7);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.038806;
+        B     1849.4492;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  250.0;
+        Tmax  553.7;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.5591276;
+        D     -0.00135657;
+        E     0;
+        Tmin  250.0;
+        Tmax  553.7;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.052377506;
+    B     0;
+    Tc    851.84;
+    n     1.51209;
+    Tmin  250.0;
+    Tmax  553.7;
+}

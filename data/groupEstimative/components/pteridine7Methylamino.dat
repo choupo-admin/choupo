@@ -1,0 +1,61 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pteridine, 7-methylamino-  (C7H7N5)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        pteridine7Methylamino;
+formula     C7H7N5;
+reviewStatus interim;
+InChIKey    LBGIGGMVIMAJJX-UHFFFAOYSA-N;
+MW          161.168;      // g/mol [origin=calculated method=formula-sum]
+Tc          905.71;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          58.094;      // bar [origin=predictive method=joback]
+omega       0.7856;      // -   [origin=derived method=lee-kesler]
+Tb          636.69;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      56220.4;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (3.9610101  2159.5514  -90.6955);
+    Trange        (200.0  656.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.2998158  0.00139776  0);
+    Trange        (200.0  636.7);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -15.838184;
+        B     3750.8418;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  636.7;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.5531376;
+        D     -0.00047707;
+        E     0;
+        Tmin  200.0;
+        Tmax  636.7;
+    }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-21.249562 0.71081453 -0.00047213585 1.0911668e-07);
+    Trange        (298.15  1000);
+}

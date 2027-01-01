@@ -1,0 +1,67 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,1,1-trifluoro-N -[2,2,2-trifluoro-1-(trifluoromethyl)ethylidene]methanesulfonimidamide  (C4HF9N2OS)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        111TrifluoroN222Trifluoro1TrifluoromethylEthylideneMethanesu_YWGPVNUXNUQLMXUHFFFAOYSA;
+formula     C4HF9N2OS;
+reviewStatus interim;
+InChIKey    YWGPVNUXNUQLMX-UHFFFAOYSA-N;
+MW          296.107;      // g/mol [origin=calculated method=formula-sum]
+Tb          390.14;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      35479.5;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (3.9733241  1292.8885  -64.2745);
+    Trange        (200.0  410.1);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (2891.2944 -4.1401011 0.0021815737);
+    Trange        (200.0  390.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.171917  0.00157778  0);
+    Trange        (200.0  390.1);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -11.449153;
+        B     1439.8931;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  390.1;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.9095074;
+        D     -0.00240283;
+        E     0;
+        Tmin  200.0;
+        Tmax  390.1;
+    }
+}
+surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
+{
+    A     0.13093947;
+    B     0;
+    Tc    600.21;
+    n     2.70391;
+    Tmin  200.0;
+    Tmax  390.1;
+}

@@ -1,0 +1,70 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Acetamide, 2-(benzoyloxy)-N-ethyl-  (C11H13NO3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        acetamide2BenzoyloxyNEthyl;
+formula     C11H13NO3;
+reviewStatus interim;
+InChIKey    FPWKJKWOCSENMO-UHFFFAOYSA-N;
+MW          207.229;      // g/mol [origin=calculated method=formula-sum]
+Tc          918.60;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          28.843;      // bar [origin=predictive method=joback]
+omega       0.8974;      // -   [origin=derived method=lee-kesler]
+Tb          688.36;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      65936.5;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.030069  2228.1693  -134.689);
+    Trange        (200.0  708.4);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1580.857 -1.5402757 0.00054764047);
+    Trange        (200.0  688.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.5243586  0.00140703  0);
+    Trange        (200.0  688.4);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -16.068142;
+        B     4195.7607;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  688.4;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.5575088;
+        D     -0.00061571;
+        E     0;
+        Tmin  200.0;
+        Tmax  688.4;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.076555292;
+    B     0;
+    Tc    1059.02;
+    n     1.75997;
+    Tmin  200.0;
+    Tmax  688.4;
+}

@@ -11,16 +11,8 @@ formula     C50H26;
 CAS         72382-92-4;
 InChIKey    MRRUILGWVZWLSV-UHFFFAOYSA-N;
 MW          626.758;      // g/mol [origin=calculated method=formula-sum]
-Tc          2018.15;      // K   [origin=predictive method=joback]
-Pc          10.514;      // bar [origin=predictive method=joback]
-omega       0.9368;      // -   [origin=predictive method=lee-kesler]
-Tb          1637.42;      // K   [origin=predictive method=joback]
-HvapTb      154860.0;      // J/mol [origin=predictive method=joback]
+// Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
 
-vaporPressure
-{
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
-}
 idealGasHeatCapacity
 {
     model         polynomial;   // J/(mol K), T in K [est: joback_gc]
@@ -30,10 +22,12 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group ACH; count 26; } { group AC; count 24; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 26; } { group AC; count 24; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group dCH_ring; count 26; } { group dC_ring; count 24; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   1236950.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     617.64;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=1644880.0
 }

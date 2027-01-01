@@ -1,0 +1,67 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1-pentanesulfonyl chloride  (C5H11ClO2S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        1PentanesulfonylChloride;
+formula     C5H11ClO2S;
+reviewStatus interim;
+InChIKey    PWQOZRPSDQKNPW-UHFFFAOYSA-N;
+MW          170.651;      // g/mol [origin=calculated method=formula-sum]
+Tb          505.85;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      50701.0;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.5967712  2036.5587  -62.2544);
+    Trange        (200.0  525.8);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1538.6819 -1.291824 0.00042923614);
+    Trange        (200.0  505.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.0925291  0.00155166  0);
+    Trange        (200.0  505.8);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -12.038441;
+        B     1911.3147;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  505.8;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.6382256;
+        D     -0.00111897;
+        E     0;
+        Tmin  200.0;
+        Tmax  505.8;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.064755864;
+    B     0;
+    Tc    778.23;
+    n     1.23191;
+    Tmin  200.0;
+    Tmax  505.8;
+}

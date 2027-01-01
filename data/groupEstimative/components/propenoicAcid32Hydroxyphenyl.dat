@@ -1,0 +1,57 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: propenoic acid, 3-(2-hydroxyphenyl)-  (C9H8O3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        propenoicAcid32Hydroxyphenyl;
+formula     C9H8O3;
+reviewStatus interim;
+InChIKey    PMOWTIHVNWZYFI-WAYWQWQTSA-N;
+MW          164.160;      // g/mol [origin=calculated method=formula-sum]
+Tc          821.31;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          46.849;      // bar [origin=predictive method=joback]
+omega       0.9682;      // -   [origin=derived method=lee-kesler]
+Tb          600.73;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      71976.4;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.8487423  2251.3983  -135.856);
+    Trange        (200.0  620.7);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1684.6313 -1.5645162 0.00054902506);
+    Trange        (200.0  600.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.1881669  0.00150282  0);
+    Trange        (200.0  600.7);
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.5731154;
+        D     -0.00052973;
+        E     0;
+        Tmin  200.0;
+        Tmax  600.7;
+    }
+}
+surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
+{
+    A     0.06534987;
+    B     0;
+    Tc    924.20;
+    n     0.909212;
+    Tmin  200.0;
+    Tmax  600.7;
+}

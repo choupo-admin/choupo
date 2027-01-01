@@ -1,0 +1,70 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,1-difluoro-3,3,3-triphenylpropane  (C21H18F2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        11Difluoro333Triphenylpropane;
+formula     C21H18F2;
+reviewStatus interim;
+InChIKey    ULECXTQVLLIXRD-UHFFFAOYSA-N;
+MW          308.371;      // g/mol [origin=calculated method=formula-sum]
+Tc          882.89;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          18.838;      // bar [origin=predictive method=joback]
+omega       0.6854;      // -   [origin=derived method=lee-kesler]
+Tb          664.90;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      60849.8;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.9276949  2139.5325  -119.38);
+    Trange        (380.0  684.9);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1417.4196 -1.0510726 0.00029251615);
+    Trange        (380.0  664.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.8869973  0.00104255  0);
+    Trange        (380.0  664.9);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -14.758677;
+        B     3461.3433;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  380.0;
+        Tmax  664.9;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -2.2335694;
+        D     0.00063002;
+        E     0;
+        Tmin  380.0;
+        Tmax  664.9;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.049855333;
+    B     0;
+    Tc    1022.93;
+    n     1.03209;
+    Tmin  380.0;
+    Tmax  664.9;
+}

@@ -1,0 +1,76 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4,5-dimethyl-2-furaldehyde  (C7H8O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        45Dimethyl2Furaldehyde;
+formula     C7H8O2;
+reviewStatus interim;
+InChIKey    JPTPEPVCVXGNJM-UHFFFAOYSA-N;
+MW          124.139;      // g/mol [origin=calculated method=formula-sum]
+Tc          708.60;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          39.805;      // bar [origin=predictive method=joback]
+omega       0.5196;      // -   [origin=derived method=lee-kesler]
+Tb          489.23;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      48558.7;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.4675925  1878.6697  -68.1845);
+    Trange        (310.0  509.2);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1420.5373 -1.1695583 0.00037393136);
+    Trange        (310.0  489.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.9596914  0.00149561  0);
+    Trange        (310.0  489.2);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -11.879098;
+        B     1810.4504;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  310.0;
+        Tmax  489.2;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.5670796;
+        D     -0.00085217;
+        E     0;
+        Tmin  310.0;
+        Tmax  489.2;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.057270856;
+    B     0;
+    Tc    752.67;
+    n     0.824286;
+    Tmin  310.0;
+    Tmax  489.2;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-20.520084 0.73652267 -0.00052519 1.5159419e-07);
+    Trange        (298.15  1000);
+}

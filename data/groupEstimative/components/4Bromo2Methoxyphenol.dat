@@ -1,0 +1,83 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4-Bromo-2-methoxyphenol  (C7H7BrO2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        4Bromo2Methoxyphenol;
+formula     C7H7BrO2;
+reviewStatus interim;
+InChIKey    WHSIIJQOEGXWSN-UHFFFAOYSA-N;
+MW          203.035;      // g/mol [origin=calculated method=formula-sum]
+Tc          771.55;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          53.047;      // bar [origin=predictive method=joback]
+omega       0.6889;      // -   [origin=derived method=lee-kesler]
+Tb          537.42;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      54007.6;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.5231778  2089.3144  -74.9176);
+    Trange        (320.0  557.4);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1963.7192 -1.4268097 0.00040683665);
+    Trange        (320.0  537.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.0830183  0.00139564  0);
+    Trange        (320.0  537.4);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.441566;
+        B     2284.501;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  320.0;
+        Tmax  537.4;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.9906908;
+        D     -0.00024626;
+        E     0;
+        Tmin  320.0;
+        Tmax  537.4;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.061576489;
+    B     0;
+    Tc    826.79;
+    n     0.787201;
+    Tmin  320.0;
+    Tmax  537.4;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-7.4866494 0.70752906 -0.00052629692 1.5734462e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -226236.5;      // J/mol ideal gas [network, indicative only]
+    s_298     423.891;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 69748.0; }
+}

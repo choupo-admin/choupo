@@ -1,0 +1,44 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,4-Benzenediol, 2-amino-  (C6H7NO2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        14Benzenediol2Amino;
+formula     C6H7NO2;
+reviewStatus interim;
+InChIKey    SBXKRBZKPQBLOD-UHFFFAOYSA-N;
+MW          125.127;      // g/mol [origin=calculated method=formula-sum]
+Tc          857.81;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          81.456;      // bar [origin=predictive method=joback]
+omega       0.8990;      // -   [origin=derived method=lee-kesler]
+Tb          599.92;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      71359.3;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.9178277  2329.8285  -125.618);
+    Trange        (200.0  619.9);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1989.5255 -2.3800176 0.0010150044);
+    Trange        (200.0  599.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.1598869  0.0014075  0);
+    Trange        (200.0  599.9);
+}
+surfaceTension   // network, screening only
+{
+    A     0.093791044;
+    B     0;
+    Tc    922.96;
+    n     1.01092;
+    Tmin  200.0;
+    Tmax  599.9;
+}

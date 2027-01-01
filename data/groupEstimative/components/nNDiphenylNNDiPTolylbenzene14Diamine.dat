@@ -1,0 +1,39 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: N ,N ′-diphenyl-N ,N ′-di-p-tolylbenzene-1,4-diamine  (C32H28N2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        nNDiphenylNNDiPTolylbenzene14Diamine;
+formula     C32H28N2;
+reviewStatus interim;
+InChIKey    FQNVFRPAQRVHKO-UHFFFAOYSA-N;
+MW          440.590;      // g/mol [origin=calculated method=formula-sum]
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  6.2547737  0.00079974  0);
+    Trange        (470.0  550.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -14.496974;
+        B     3737.0474;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  470.0;
+        Tmax  550.0;
+    }
+}
+surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
+{
+    A     0.077112304;
+    B     0;
+    Tc    1153.85;
+    n     2.64359;
+    Tmin  470.0;
+    Tmax  550.0;
+}

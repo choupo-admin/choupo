@@ -11,16 +11,8 @@ formula     C19H32O8;
 CAS         5467-28-7;
 InChIKey    SAGNCZZFOBVZCS-UHFFFAOYSA-N;
 MW          388.457;      // g/mol [origin=calculated method=formula-sum]
-Tc          1059.89;      // K   [origin=predictive method=joback]
-Pc          11.352;      // bar [origin=predictive method=joback]
-omega       1.0029;      // -   [origin=predictive method=lee-kesler]
-Tb          859.86;      // K   [origin=predictive method=joback]
-HvapTb      84148.0;      // J/mol [origin=predictive method=joback]
+// Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
 
-vaporPressure
-{
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
-}
 idealGasHeatCapacity
 {
     model         polynomial;   // J/(mol K), T in K [est: joback_gc]
@@ -30,11 +22,13 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 8; } { group CH2; count 2; } { group CH; count 2; } { group C; count 2; } { group CH2COO; count 1; } { group COO; count 3; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 8; } { group CH2; count 2; } { group CH; count 2; } { group C; count 2; } { group CH2COO; count 1; } { group COO; count 3; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 8; } { group CH2; count 3; } { group CH; count 2; } { group C; count 2; } { group COO; count 4; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "o1,o1-ditert-butyl o2,o3-diethyl propane-1,1,2,3-tetracarboxylate" "1-o,1-o-ditert-butyl 2-o,3-o-diethyl propane-1,1,2,3-tetracarboxylate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1732670.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1004.43;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-1131580.0
 }

@@ -1,40 +1,84 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 3,5-dichloro-4-hydroxyacetophenone  (C8H6Cl2O2, CAS 17044-70-1)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: acetophenone, 3,5-dichloro-4-hydroxy-  (C8H6Cl2O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        35Dichloro4Hydroxyacetophenone;
 formula     C8H6Cl2O2;
+reviewStatus interim;
 CAS         17044-70-1;
 InChIKey    FXSIZYWHUQEXPC-UHFFFAOYSA-N;
 MW          205.034;      // g/mol [origin=calculated method=formula-sum]
-Tc          873.60;      // K   [origin=predictive method=joback]
+Tc          779.43;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          41.785;      // bar [origin=predictive method=joback]
-omega       0.7892;      // -   [origin=predictive method=lee-kesler]
-Tb          628.63;      // K   [origin=predictive method=joback]
-HvapTb      65532.0;      // J/mol [origin=predictive method=joback]
+omega       0.7892;      // -   [origin=derived method=lee-kesler]
+Tb          560.87;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      55198.4;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.41292  2119.2144  -80.0182);
+    Trange        (200.0  580.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.1678989  0.00135578  0);
+    Trange        (200.0  560.9);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.221955;
+        B     2289.5229;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  560.9;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.8610696;
+        D     -0.00054017;
+        E     0;
+        Tmin  200.0;
+        Tmax  560.9;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.06608409;
+    B     0;
+    Tc    862.88;
+    n     1.02123;
+    Tmin  200.0;
+    Tmax  560.9;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (14.53 0.70612 -0.00058698 2.0176e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (0.84893609 0.8134661 -0.00063179961 1.9665184e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -316230.0;      // J/mol ideal-gas [origin=predictive method=joback]
+    s_298     468.86;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-197770.0
 }
 groups
 {
     unifac ( { group ACH; count 2; } { group AC; count 1; } { group ACOH; count 1; } { group CH3CO; count 1; } { group ACCl; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 2; } { group AC; count 1; } { group ACOH; count 1; } { group CH3CO; count 1; } { group ACCl; count 2; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group dCH_ring; count 2; } { group dC_ring; count 4; } { group Cl; count 2; } { group OH_phenol; count 1; } { group CdO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1-[3,5-bis(chloranyl)-4-oxidanyl-phenyl]ethanone" "1-(3,5-dichloro-4-hydroxyphenyl)ethanone" "3,5-dichloro-4-hydroxy-acetophenone" "3',5'-dichloro-4'-hydroxyacetophenone" "1-acetyl-3,5-dichloro-4-hydroxybenzene" "ethanone,1-(3,5-dichloro-4-hydroxyphenyl)-" "1-(3,5-dichloro-4-hydroxyphenyl)ethan-1-one" "acetophenone,3',5'-dichloro-4'-hydroxy- (6ci,8ci); 3',5'-dichloro-4'-hydroxyacetophenone;4-acetyl-2,6-dichlorophenol" );
-standardThermochemistry
-{
-    dHf_298   -316230.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     468.86;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-197770.0
-}

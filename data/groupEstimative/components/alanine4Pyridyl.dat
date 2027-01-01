@@ -1,0 +1,55 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: alanine, β-(4-pyridyl)-  (C8H10N2O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        alanine4Pyridyl;
+formula     C8H10N2O2;
+reviewStatus interim;
+InChIKey    FQFVANSXYKWQOT-ZETCQYMHSA-N;
+MW          166.180;      // g/mol [origin=calculated method=formula-sum]
+Tc          863.37;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          44.444;      // bar [origin=predictive method=joback]
+omega       0.9659;      // -   [origin=derived method=lee-kesler]
+Tb          633.50;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      73723.8;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.7533105  2348.9852  -138.725);
+    Trange        (200.0  653.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.3057153  0.0014172  0);
+    Trange        (200.0  633.5);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -16.000589;
+        B     4427.4795;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  633.5;
+    }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-13.302858 0.80620702 -0.00052343969 1.2641997e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -247225.5;      // J/mol ideal gas [network, indicative only]
+    s_298     509.261;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 101715.0; }
+}

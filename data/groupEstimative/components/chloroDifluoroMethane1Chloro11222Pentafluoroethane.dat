@@ -35,6 +35,7 @@ groups
 aliases     ( "chloranyl-bis(fluoranyl)methane;1-chloranyl-1,1,2,2,2-pentakis(fluoranyl)ethane" "1-chloro-1,1,2,2,2-pentafluoroethane - chloro(difluoro)methane (1:1)" "chloro-difluoro-methane; 1-chloro-1,1,2,2,2-pentafluoro-ethane" "chlorodifluoromethane and chloropentafluoroethane mixture of refrigerant gas r 502 with fixed boiling point, with approximately 49% chlorodifluoromethane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1643900.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     582.0;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-1514670.0
 }

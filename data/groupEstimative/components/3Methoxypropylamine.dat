@@ -1,40 +1,92 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 3-methoxypropylamine  (C4H11NO, CAS 5332-73-0)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: .gamma.-methoxypropylamine  (C4H11NO)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        3Methoxypropylamine;
 formula     C4H11NO;
+reviewStatus interim;
 CAS         5332-73-0;
 InChIKey    FAXDZWQIWUSWJH-UHFFFAOYSA-N;
 MW          89.138;      // g/mol [origin=calculated method=formula-sum]
-Tc          568.20;      // K   [origin=predictive method=joback]
+Tc          578.93;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          40.986;      // bar [origin=predictive method=joback]
-omega       0.4520;      // -   [origin=predictive method=lee-kesler]
-Tb          386.07;      // K   [origin=predictive method=joback]
-HvapTb      37549.0;      // J/mol [origin=predictive method=joback]
+omega       0.4520;      // -   [origin=derived method=lee-kesler]
+Tb          393.36;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      38407.0;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network anchored to measurements
+    // sources: doi:10.1021/acs.jced.6b00576
+    coefficients  (4.3470427  1453.6618  -58.5164);
+    Trange        (230.0  413.4);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1245.3004 -1.4730278 0.00066094992);
+    Trange        (230.0  393.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.8681327  0.00157024  0);
+    Trange        (230.0  393.4);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.727158;
+        B     1368.2563;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  230.0;
+        Tmax  393.4;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.2911726;
+        D     -0.00164012;
+        E     0;
+        Tmin  230.0;
+        Tmax  393.4;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.071421727;
+    B     0;
+    Tc    605.17;
+    n     1.27819;
+    Tmin  230.0;
+    Tmax  393.4;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (31.243 0.38252 -0.0001262 -7.4e-09);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-3.7066377 0.5476265 -0.00029717775 5.5688459e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -203162.5;      // J/mol ideal gas [network, expected within the project tolerance]
+    s_298     400.557;      // J/(mol K) absolute [network, expected within the project tolerance]
+    vaporisation { dH_298 43081.2; }
 }
 groups
 {
     unifac ( { group CH2; count 2; } { group CH3O; count 1; } { group CH2NH2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 2; } { group CH3O; count 1; } { group CH2NH2; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2; count 3; } { group O; count 1; } { group NH2; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "3-methoxypropan-1-amine" "1-propanamine, 3-methoxy-" "propylamine, 3-methoxy-" "1-amino-3-methoxypropane" "3-aminopropyl methyl ether" "3-methyoxypropylamine" "3-methoxy-n-propylamine" "3-methoxy-1-propanamine" "propanolamine methyl ether" "3-mpa" "gamma-methoxypropylamine" "3-methoxypropan-1-amin" );
-standardThermochemistry
-{
-    dHf_298   -224320.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     374.68;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-55750.0
-}

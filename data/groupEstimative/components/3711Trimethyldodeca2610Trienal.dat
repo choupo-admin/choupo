@@ -14,7 +14,7 @@ MW          220.356;      // g/mol [origin=calculated method=formula-sum]
 Tc          794.41;      // K   [origin=predictive method=joback]
 Pc          17.175;      // bar [origin=predictive method=joback]
 omega       0.6954;      // -   [origin=predictive method=lee-kesler]
-Tb          603.58;      // K   [origin=predictive method=joback]
+Tb          603.58;      // K   [origin=predictive method=joback]  indicative only: Joback runs 40-60 K high here
 HvapTb      55818.0;      // J/mol [origin=predictive method=joback]
 
 vaporPressure
@@ -30,11 +30,13 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 4; } { group CH2; count 4; } { group CH=C; count 3; } { group CHO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 4; } { group CH2; count 4; } { group CH=C; count 3; } { group CHO; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 4; } { group CH2; count 4; } { group dCH; count 3; } { group dC; count 3; } { group OdCH_al; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2,6,10-dodecatrienal, 3,7,11-trimethyl-, (2e,6e)-" "2,6,10-dodecatrienal, 3,7,11-trimethyl-, (2z,6e)-" "agn-pc-00po48" "2,6,10-dodecatrienal,3,7,11-trimethyl-" "farnesal(6ci); 3,7,11-trimethyl-2,6,10-dodecatrienal; farnesone" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -116220.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     726.71;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=190910.0
 }

@@ -1,0 +1,57 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: glycine, N,N-dimethyl-leucyl-  (C10H20N2O3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        glycineNNDimethylLeucyl;
+formula     C10H20N2O3;
+reviewStatus interim;
+InChIKey    QPOPMEKTSLGJIQ-QMMMGPOBSA-N;
+MW          216.281;      // g/mol [origin=calculated method=formula-sum]
+Tc          762.11;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          25.025;      // bar [origin=predictive method=joback]
+omega       1.1838;      // -   [origin=derived method=lee-kesler]
+Tb          594.40;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      52620.6;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (3.7996988  1850.2962  -106.707);
+    Trange        (200.0  614.4);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1562.1414 -1.5436005 0.00056959827);
+    Trange        (200.0  594.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.8201362  0.0007439  0);
+    Trange        (200.0  594.4);
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.2343106;
+        D     -0.00140987;
+        E     0;
+        Tmin  200.0;
+        Tmax  594.4;
+    }
+}
+surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
+{
+    A     0.067853927;
+    B     0;
+    Tc    914.46;
+    n     1.5084;
+    Tmin  200.0;
+    Tmax  594.4;
+}

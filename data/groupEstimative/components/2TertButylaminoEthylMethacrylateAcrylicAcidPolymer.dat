@@ -11,16 +11,8 @@ formula     C13H23NO4;
 CAS         70788-45-3;
 InChIKey    CQGCWIKFSBDDLW-UHFFFAOYSA-N;
 MW          257.33;      // g/mol [origin=calculated method=formula-sum]
-Tc          945.39;      // K   [origin=predictive method=joback]
-Pc          18.278;      // bar [origin=predictive method=joback]
-omega       1.0293;      // -   [origin=predictive method=lee-kesler]
-Tb          742.35;      // K   [origin=predictive method=joback]
-HvapTb      73277.0;      // J/mol [origin=predictive method=joback]
+// Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
 
-vaporPressure
-{
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
-}
 idealGasHeatCapacity
 {
     model         polynomial;   // J/(mol K), T in K [est: joback_gc]
@@ -30,11 +22,13 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 4; } { group CH2; count 1; } { group C; count 1; } { group CH2=CH; count 1; } { group CH2=C; count 1; } { group CH2NH; count 1; } { group COOH; count 1; } { group COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 4; } { group CH2; count 1; } { group C; count 1; } { group CH2=CH; count 1; } { group CH2=C; count 1; } { group CH2NH; count 1; } { group COOH; count 1; } { group COO; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 4; } { group CH2; count 2; } { group C; count 1; } { group dCH2; count 2; } { group dCH; count 1; } { group dC; count 1; } { group COOH; count 1; } { group COO; count 1; } { group NH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-(tert-butylamino)ethyl 2-methylprop-2-enoate;prop-2-enoic acid" "2-propenoic acid, 2-methyl-, 2-((1,1-dimethylethyl)amino)ethyl ester, polymer with 2-propenoic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -805030.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     862.89;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-441100.0
 }

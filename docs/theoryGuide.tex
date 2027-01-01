@@ -4569,6 +4569,93 @@ flowsheet in which the component is conserved and liquid.  Gate
 \code{check\_assumed\_enthalpy\_datum}: the plant residual and every unit row are
 unchanged when $h_i^\ast$ is moved by $-400$ and $+1000$\,kJ/mol.
 
+\subsubsection{A predicted formation datum}\label{sec:predicted-formation-datum}
+A formation enthalpy estimated from the structure of the molecule is marked in
+the record: \code{standardThermochemistry \{ origin predictive; \dots\ \}}.  A
+measured datum carries no \code{origin}.  The error $\delta$ of the reaction
+enthalpy enters the two uses of the datum differently.  A heat of reaction is
+wrong by $\delta$ itself; an equilibrium constant is wrong by the factor
+\begin{equation}
+  \frac{K_\mathrm{predicted}}{K} = \exp\!\left(-\frac{\delta}{RT}\right),
+\end{equation}
+which for $|\delta| = 14$\,kJ/mol at 298.15\,K is a factor of 280.  The engine
+therefore (i) prices a heat of reaction with a predicted datum and warns,
+naming the species; (ii) uses the heat the case declares (\code{dH\_rxn} or
+\code{heatOfReaction}) in its place whenever there is one; and (iii) refuses,
+by name, every reading of the species' Gibbs energy of formation.  Balances
+written on the formation route itself (steady reactors that are not isothermal,
+the adiabatic gas batch, the dynamic vessel) cannot take a declared heat, so
+there the two together are refused.  A steady isothermal reactor takes its duty
+from the enthalpies of its streams: it warns that a declared heat is not used.
+Gate \code{check\_predicted\_formation}.
+
+\subsubsection{The predicted catalogue}\label{sec:predicted-catalogue}
+A compound absent from \code{data/standards/components/} may have a record in
+\code{data/groupEstimative/components/}, whose constants are estimated from the
+structure of the molecule.  A case reads that catalogue only after declaring it:
+\begin{verbatim}
+speciesTables ( predicted );
+\end{verbatim}
+A name is looked for in this order, and the first record found is the one used:
+the case, \code{data/standards/}, \code{data/local/}, the predicted catalogue.
+A prediction therefore never replaces a curated record or the user's own
+measurements.  The run prints \code{[predicted]} and the name of each component
+read from there; without the declaration the name is refused.
+
+A property the prediction is not trusted for is absent from the record, and a
+calculation that needs it is refused by name.  This is the case of the vapour
+pressure of heavy compounds.  The network is compared below with measured
+boiling points, by the boiling point it predicts:
+\begin{center}
+\begin{tabular}{lrr}
+\hline
+predicted $T_b$ (K) & compounds & median error (K) \\
+\hline
+below 400  & 1124 & 2.2 \\
+400--500   & 1981 & 3.3 \\
+500--600   & 1269 & 6.4 \\
+600--650   & 176  & 11 \\
+650--700   & 66   & 24 \\
+700--750   & 20   & 34 \\
+750--850   & 19   & 79 \\
+above 850  & 10   & 137 \\
+\hline
+\end{tabular}
+\end{center}
+Above 650\,K the error is systematic, towards high values.  A record between
+650 and 750\,K is marked indicative; above 750\,K, with no measurement, it has
+no vapour pressure, $T_b$, $P_c$ or $\omega$.
+
+A liquid property is withheld when the five networks disagree more than they do
+for 95\,\% of the calibration compounds.  The limit is twice that for thermal
+conductivity and 1.5 times that for surface tension, after a check on compounds
+kept out of the training: 26 of 26 and 10 of 10 were within twice the tolerance
+of 30\,\%.  These samples are small: the values serve screening, not design.
+Density failed the same check, with fewer than nine in ten within twice, and keeps the usual limit.
+
+The file \code{data/groupEstimative/validation.csv} gives, by property, method and
+class or range, the number of compounds, the median error and the 90th
+percentile.  They describe the method on a set of compounds: the error of one
+predicted value stays unknown until that compound is measured.
+
+The records that rest on the Joback groups alone are worse for heavy compounds:
+median error 11 to 19\,K up to 600\,K, 43\,K at 600--650\,K, 60\,K at
+650--700\,K, 87\,K at 700--750\,K and 218\,K above 850\,K, again towards high
+values (3548 compounds).  They are marked indicative from 600\,K and have no
+value from 700\,K.  These limits state where the prediction stops being
+reliable; a compound may well boil above them.
+
+Where a scientific article gives a measured critical temperature or pressure, the
+record carries it, marked \code{origin=measured} with the DOI of the article; a law
+fitted to measurements lists the DOI of each source.  Otherwise the critical
+temperature is Joback's ratio $T_b/T_c$ applied to the boiling
+point of the record, and the critical pressure is Joback's group sum, which
+does not contain $T_b$; $\omega$ follows from Lee and Kesler.  Against measured
+values the median error is 1 to 2\,\% for $T_c$ (1127 compounds) and 3 to 7\,\%
+for $P_c$ (1070), up to a predicted $T_b$ of 750\,K.  A molecule that the groups
+do not cover whole has none of the three.
+Gate \code{check\_predicted\_catalogue}.
+
 \subsection{The reference leaf and the liquid branch}\label{sec:liquid-density-reference-leaf}
 
 \paragraph{\code{referenceEquation}, by the fact.}  A Helmholtz record in
@@ -9716,6 +9803,69 @@ exist, and that extrapolation outside the fitted data's temperature range
 should be avoided.  Alcohol/alcohol and alkane/alkane pairs inherit the
 limitations Weidlich and Gmehling list (zero residual part for a single main
 group).  A main-group pair absent from Table~IV makes the whole mixture refuse.
+
+\subsection{The completed tables: UNIFAC2 and UNIFACDortmund2}%
+\label{sec:unifac-completed}
+
+A group-contribution model is only as wide as its interaction table.  Where the
+table of Hansen \emph{et al.} has no $a_{mn}$, \code{UNIFAC} takes
+$\Psi_{mn}=1$ and says so; where the 1993 table has no triple,
+\code{UNIFACDortmund} refuses.  Hayer \emph{et al.}\ \cite{Hayer2025} close the
+gaps with a \emph{matrix-completion} model.  The parameters $a_{mn}$ form a
+square matrix, group against group.  Each group is given a short vector of
+latent features, each $a_{mn}$ is computed from the vectors of $m$ and $n$, and
+the vectors are trained so that $\ln\gamma_i$, through the unchanged UNIFAC
+equations, reproduces the measured activity coefficients.  A pair nobody
+measured gets its value from what its two groups do with all the others.  The
+same authors completed the modified UNIFAC (Dortmund), training on activity
+coefficients and excess enthalpies together \cite{Hayer2025mod}.
+
+\code{model UNIFAC2;} and \code{model UNIFACDortmund2;} are these two tables
+under the equations of Sections~\ref{sec:unifac} and
+\ref{sec:unifac-dortmund}; not one line of the model changes, only the folder
+of \file{data/standards/parameters/} that is read.  Three consequences:
+\begin{itemize}
+\item \emph{Every} value is a prediction, also where the older table holds a
+      fitted one.  The run announces it.
+\item One case uses one table.  Filling the holes of the older table with rows
+      of the newer one would join two sets that were each obtained as a whole.
+\item The decomposition is that of the model completed: \code{unifac} for
+      \code{UNIFAC2}, with the extra group \code{NCO} of the isocyanates;
+      \code{unifacDortmund} for \code{UNIFACDortmund2}, whose 63 main groups
+      include carbonates, epoxides, amides, sulfides and sulfones.  The three
+      pyridine groups differ from those of 1993: \code{AC2H2N}, \code{AC2HN} and
+      \code{AC2N} are the ring nitrogen with its two neighbours, not the ring.
+\end{itemize}
+
+\subsection{COGNAC: one group per atom, parameters predicted by a network}%
+\label{sec:cognac-table}
+
+COGNAC (Hoffmann, Schmitt, Hasse \& Jirasek 2026, arXiv:2610.36440, MIT
+licence) is a graph neural network that gives every \emph{atom} $k$ of a
+molecule its own $R_k$, $Q_k$ and every directed pair of atoms its own
+$a_{mk}$, $b_{mk}$, $c_{mk}$.  With each atom a group that occurs once
+($\nu_k^{(i)} = 1$), the activity coefficients are those of
+Sec.~\ref{sec:unifac-dortmund} \emph{without change}: the $r^{3/4}$
+combinatorial part and
+\begin{equation}
+  \Psi_{mk} = \exp\!\left(-\frac{a_{mk} + b_{mk}T + c_{mk}T^2}{T}\right),
+  \qquad
+  h^E = -RT^2 \sum_i x_i \frac{\partial \ln\gamma_i^R}{\partial T}.
+\end{equation}
+\textbf{As implemented.}  The network runs once, at curation
+(\texttt{bin/curate/cognac\_table.py}), and writes the case's table
+\texttt{constant/parameters/COGNAC/table.dat}; \texttt{model COGNAC;} reads it
+and evaluates it with the same code as the Dortmund model (each atom its own
+main group, so $\Psi_{kk} = 1$ only), with the analytic temperature slope.  At
+load the engine re-evaluates the $\ln\gamma$ and $h^E$ the package stored for
+15 points (5 compositions $\times$ 3 temperatures) and refuses a table it does
+not reproduce to $10^{-8}$; it agrees to $\sim 10^{-15}$ on ethanol + water,
+ethyl acetate + water and acetone + chloroform + methanol
+(\texttt{test/cognac\_table\_check.cpp}).  \textbf{Validity.}  The parameters
+are a PREDICTION, announced on every run with the weights' sha-256; the
+network computes in single precision, so the same pair's $a$ moves by
+$\sim 10^{-4}$\,K between two mixtures and a table belongs to its mixture.
+Worked case: \texttt{tutorials/props/compare/cognac01\_ethylAcetate\_water}.
 
 \section{What a fitted model knows, and where it stops}\label{ch:fitted-model-limits}
 
@@ -57497,6 +57647,17 @@ main-group $a_{mn}$ tables bundled in \file{data/standards/parameters/UNIFAC/}.
 26, 1372--1381 (1987). The $r_i^{3/4}$ combinatorial part (eq 5) and the
 temperature-dependent group interaction (eq 7), with a first six-main-group
 matrix.
+
+\bibitem{Hayer2025} Hayer, N., Wendel, T., Mandt, S., Hasse, H., \& Jirasek, F.,
+``Advancing thermodynamic group-contribution methods by machine learning:
+UNIFAC 2.0'', \emph{Chem. Eng. J.}, 504, 158667 (2025).
+doi:10.1016/j.cej.2024.158667. The table bundled in
+\file{data/standards/parameters/UNIFAC2/}.
+
+\bibitem{Hayer2025mod} Hayer, N., Hasse, H., \& Jirasek, F., ``Modified UNIFAC
+2.0 --- A Group-Contribution Method Completed with Machine Learning'',
+\emph{Ind. Eng. Chem. Res.}, 64, 10304--10313 (2025). doi:10.1021/acs.iecr.5c00077.
+The table bundled in \file{data/standards/parameters/UNIFACDortmund2/}.
 
 \bibitem{VanNess1973} Van Ness, H. C., Byer, S. M., \& Gibbs, R. E.,
 ``Vapor--liquid equilibrium: Part I.  An appraisal of data reduction methods'',

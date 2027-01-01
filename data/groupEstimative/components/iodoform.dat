@@ -1,25 +1,48 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: iodoform  (CHI3, CAS 75-47-8)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: triiodomethane  (CHI3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        iodoform;
 formula     CHI3;
+reviewStatus interim;
 CAS         75-47-8;
 InChIKey    OKJPEAGHQZHRQV-UHFFFAOYSA-N;
-MW          393.719;      // g/mol [origin=calculated method=formula-sum]
-Tc          811.22;      // K   [origin=predictive method=joback]
+MW          393.731;      // g/mol [origin=calculated method=formula-sum]
+Tc          893.97;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          53.124;      // bar [origin=predictive method=joback]
-omega       0.1805;      // -   [origin=predictive method=lee-kesler]
-Tb          501.46;      // K   [origin=predictive method=joback]
-HvapTb      45551.0;      // J/mol [origin=predictive method=joback]
+omega       0.1805;      // -   [origin=derived method=lee-kesler]
+Tb          552.62;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      49152.0;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.1233185  2016.7179  -62.8368);
+    Trange        (400.0  572.6);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -11.087809;
+        B     1852.2517;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  400.0;
+        Tmax  552.6;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.099551372;
+    B     0;
+    Tc    893.97;
+    n     1.49496;
+    Tmin  400.0;
+    Tmax  552.6;
 }
 idealGasHeatCapacity
 {
@@ -27,14 +50,16 @@ idealGasHeatCapacity
     coefficients  (35.37 0.2217 -0.000278 1.199e-07);
     Trange        (200 1000);
 }
-groups
-{
-    unifac ( { group CH; count 1; } { group I; count 3; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
-    joback ( { group CH; count 1; } { group I; count 3; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
-}
-aliases     ( "tris(iodanyl)methane" "triiodomethane" "methane, triiodo-" "carbon triiodide" "jodoform" "dezinfekt v" "trijodmethane" "iodoform (tn)" "iodoform [jan]" "iodoform (jp16/usp)" "k290" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   161360.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     352.28;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=129460.0
 }
+groups
+{
+    unifac ( { group CH; count 1; } { group I; count 3; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH; count 1; } { group I; count 3; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH; count 1; } { group I; count 3; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "tris(iodanyl)methane" "triiodomethane" "methane, triiodo-" "carbon triiodide" "jodoform" "dezinfekt v" "trijodmethane" "iodoform (tn)" "iodoform [jan]" "iodoform (jp16/usp)" "k290" );

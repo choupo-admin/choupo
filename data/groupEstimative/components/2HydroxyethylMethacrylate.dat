@@ -1,40 +1,93 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 2-hydroxyethyl methacrylate  (C6H10O3, CAS 868-77-9)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 2-hydroxyethyl 2-methyl-2-propenoate  (C6H10O3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        2HydroxyethylMethacrylate;
 formula     C6H10O3;
+reviewStatus interim;
 CAS         868-77-9;
 InChIKey    WOBHKFSMXKNTIM-UHFFFAOYSA-N;
 MW          130.143;      // g/mol [origin=calculated method=formula-sum]
-Tc          657.97;      // K   [origin=predictive method=joback]
+Tc          688.11;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          36.731;      // bar [origin=predictive method=joback]
-omega       0.8818;      // -   [origin=predictive method=lee-kesler]
-Tb          483.84;      // K   [origin=predictive method=joback]
-HvapTb      52446.0;      // J/mol [origin=predictive method=joback]
+omega       0.8818;      // -   [origin=derived method=lee-kesler]
+Tb          506.00;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      53659.5;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.7451288  2051.9129  -73.0567);
+    Trange        (260.0  526.0);
+}
+liquidDensity
+{
+    model         polynomial;   // measured-fit
+    // sources: doi:10.1021/je050196o doi:10.1021/je050223a doi:10.1021/je0601255
+    coefficients  (1367.6162 -1.1156558 0.00035683348);
+    Trange        (260.0  506.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.0056616  0.00175925  0);
+    Trange        (260.0  506.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // measured-fit
+    // sources: doi:10.1021/je050196o doi:10.1021/je050223a doi:10.1021/je0601255
+    {
+        A     -14.811665;
+        B     2880.4134;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  260.0;
+        Tmax  506.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.4920252;
+        D     -0.00094139;
+        E     0;
+        Tmin  260.0;
+        Tmax  506.0;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.059606851;
+    B     0;
+    Tc    778.47;
+    n     1.04484;
+    Tmin  260.0;
+    Tmax  506.0;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (25.452 0.53292 -0.0002636 3.21e-08);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (3.9386823 0.62440517 -0.00037331045 8.2885479e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -510546.5;      // J/mol ideal gas [network, indicative only]
+    s_298     483.603;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 66640.0; }
 }
 groups
 {
     unifac ( { group CH3; count 1; } { group CH2; count 2; } { group CH2=C; count 1; } { group OH; count 1; } { group COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 2; } { group CH2=C; count 1; } { group OH_p; count 1; } { group COO; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2; count 2; } { group dCH2; count 1; } { group dC; count 1; } { group OH; count 1; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-hydroxyethyl 2-methylprop-2-enoate" "glycol methacrylate" "hema" "glycol monomethacrylate" "ethylene glycol methacrylate" "hydroxyethyl methacrylate" "2-(methacryloyloxy)ethanol" "mhoromer" "2-hydroxyethylmethacrylate" "methacrylic acid, 2-hydroxyethyl ester" "monomer mg-1" "2-propenoic acid, 2-methyl-, 2-hydroxyethyl ester" );
-standardThermochemistry
-{
-    dHf_298   -521040.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     483.12;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-368260.0
-}

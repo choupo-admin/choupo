@@ -1,0 +1,58 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: acetic acid, 2-(3-chlorophenyl)sulfinyl-  (C8H7ClO3S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        aceticAcid23ChlorophenylSulfinyl;
+formula     C8H7ClO3S;
+reviewStatus interim;
+InChIKey    VKOBMOYRKRRIQE-UHFFFAOYSA-N;
+MW          218.651;      // g/mol [origin=calculated method=formula-sum]
+Tb          667.65;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      74180.1;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.5533695  2379.2022  -144.476);
+    Trange        (200.0  687.6);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (2012.7081 -2.2387962 0.00088529332);
+    Trange        (200.0  667.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.340831  0.00166173  0);
+    Trange        (200.0  667.6);
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.5809054;
+        D     -0.00068903;
+        E     0;
+        Tmin  200.0;
+        Tmax  667.6;
+    }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (19.674965 0.71774287 -0.00049700996 1.3062063e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -465559.5;      // J/mol ideal gas [network, indicative only]
+    s_298     503.447;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 110739.0; }
+}

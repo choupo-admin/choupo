@@ -11,16 +11,8 @@ formula     C6H11NO4S;
 CAS         4033-46-9;
 InChIKey    FBPINGSGHKXIQA-BYPYZUCNSA-N;
 MW          193.217;      // g/mol [origin=calculated method=formula-sum]
-Tc          997.65;      // K   [origin=predictive method=joback]
-Pc          42.496;      // bar [origin=predictive method=joback]
-omega       1.4117;      // -   [origin=predictive method=lee-kesler]
-Tb          768.77;      // K   [origin=predictive method=joback]
-HvapTb      80348.0;      // J/mol [origin=predictive method=joback]
+// Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
 
-vaporPressure
-{
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
-}
 idealGasHeatCapacity
 {
     model         polynomial;   // J/(mol K), T in K [est: joback_gc]
@@ -30,11 +22,13 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH2; count 2; } { group CHNH2; count 1; } { group COOH; count 2; } { group CH2S; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 2; } { group CHNH2; count 1; } { group COOH; count 2; } { group CH2S; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2; count 3; } { group CH; count 1; } { group COOH; count 2; } { group NH2; count 1; } { group S; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "(2r)-2-azanyl-3-(3-hydroxy-3-oxopropylsulfanyl)propanoic acid" "aminocarboxyethylsulfanylpropanoicacid" "(2r)-2-amino-3-[(2-carboxyethyl)sulfanyl]propanoic acid" "alanine,3-[(2-carboxyethyl)thio]-, l- (8ci); 2-amino-4-thiaheptanedioic acid;3-(2-carboxyethylthio)alanine; s-(2-carboxyethyl)cysteine;s-2-carboxyethyl-l-cysteine; s-carboxyethyl-l-cysteine; s-carboxyethylcysteine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -797330.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     599.44;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-591050.0
 }

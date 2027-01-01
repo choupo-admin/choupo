@@ -14,7 +14,7 @@ MW          262.302;      // g/mol [origin=calculated method=formula-sum]
 Tc          858.31;      // K   [origin=predictive method=joback]
 Pc          19.287;      // bar [origin=predictive method=joback]
 omega       1.3126;      // -   [origin=predictive method=lee-kesler]
-Tb          688.38;      // K   [origin=predictive method=joback]
+Tb          688.38;      // K   [origin=predictive method=joback]  indicative only: Joback runs 40-60 K high here
 HvapTb      73032.0;      // J/mol [origin=predictive method=joback]
 
 vaporPressure
@@ -30,11 +30,13 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 1; } { group CH2; count 4; } { group CH2=C; count 1; } { group CH2O; count 2; } { group COO; count 1; } { group C2H5O2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 5; } { group CH2=C; count 1; } { group OH_p; count 1; } { group CH2O; count 3; } { group COO; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2; count 8; } { group dCH2; count 1; } { group dC; count 1; } { group OH; count 1; } { group O; count 3; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-[2-[2-(2-hydroxyethyloxy)ethoxy]ethoxy]ethyl 2-methylprop-2-enoate" "2-[2-[2-(2-hydroxyethoxy)ethoxy]ethoxy]ethyl methacrylate" "2-propenoic acid, 2-methyl-, 2-(2-(2-(2-hydroxyethoxy)ethoxy)ethoxy)ethyl ester" "2-propenoic acid, 2-methyl-, 2-[2-[2-(2-hydroxyethoxy)ethoxy]ethoxy]ethyl ester" "poly(ethylene glycol) ethyl ether methacrylate" "2-[2-[2-(2-hydroxyethoxy)ethoxy]ethoxy]ethyl 2-methylprop-2-enoate" "2-propenoic acid,2-methyl-, 2-[2-[2-(2-hydroxyethoxy)ethoxy]ethoxy]ethyl ester" "methacrylicacid, 2-[2-[2-(2-hydroxyethoxy)ethoxy]ethoxy]ethyl ester (8ci); tetraethyleneglycol monomethacryalte; tetraethylene glycol monomethacrylate; tetraethyleneglycol monomethacryloyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1041540.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     750.66;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-632740.0
 }

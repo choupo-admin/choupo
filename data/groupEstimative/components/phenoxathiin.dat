@@ -1,0 +1,71 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: phenoxathiin  (C12H8OS)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        phenoxathiin;
+formula     C12H8OS;
+reviewStatus interim;
+InChIKey    GJSGGHOYGKMUPT-UHFFFAOYSA-N;
+MW          200.255;      // g/mol [origin=calculated method=formula-sum]
+Tc          859.33;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          38.340;      // bar [origin=predictive method=joback]
+omega       0.5442;      // -   [origin=derived method=lee-kesler]
+Tb          597.84;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      55523.2;      // J/mol [origin=derived method=Clapeyron]
+Tm          329.58;      // K   [origin=measured doi=10.1021/je800333q]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.1709181  2138.0493  -84.528);
+    Trange        (329.6  617.8);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1556.9891 -1.0809595 0.00029258758);
+    Trange        (329.6  597.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.2796883  0.00118495  0);
+    Trange        (329.6  597.8);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.012741;
+        B     2171.6855;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  329.6;
+        Tmax  597.8;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -2.1414126;
+        D     0.00033943;
+        E     0;
+        Tmin  329.6;
+        Tmax  597.8;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.059519431;
+    B     0;
+    Tc    919.75;
+    n     0.899828;
+    Tmin  329.6;
+    Tmax  597.8;
+}

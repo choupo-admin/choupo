@@ -31,6 +31,7 @@ groups
 aliases     ( "tris(fluoranyl)-$l^{1}-oxidanyl-methane" "cf3o" "(trifluoromethyl)oxidanyl" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -852850.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     310.72;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-822500.0
 }

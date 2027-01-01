@@ -1,0 +1,64 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-Piperidinecarboxylic acid, 4-tert-butyl-  (C10H19NO2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        2PiperidinecarboxylicAcid4TertButyl_TYTJHUHYZVFQDKHTQZYQBOSA;
+formula     C10H19NO2;
+reviewStatus interim;
+InChIKey    TYTJHUHYZVFQDK-HTQZYQBOSA-N;
+MW          185.267;      // g/mol [origin=calculated method=formula-sum]
+Tc          783.34;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          28.505;      // bar [origin=predictive method=joback]
+omega       0.7374;      // -   [origin=derived method=lee-kesler]
+Tb          575.31;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      64964.9;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.7893851  2232.0283  -108.718);
+    Trange        (200.0  595.3);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1340.9308 -0.9657916 0.00027822741);
+    Trange        (200.0  575.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.4926153  0.00124087  0);
+    Trange        (200.0  575.3);
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.659142;
+        D     -0.0008596;
+        E     0;
+        Tmin  200.0;
+        Tmax  575.3;
+    }
+}
+surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
+{
+    A     0.048905204;
+    B     0;
+    Tc    885.09;
+    n     0.942442;
+    Tmin  200.0;
+    Tmax  575.3;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -520083.0;      // J/mol ideal gas [network, indicative only]
+    s_298     550.498;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 92422.0; }
+}

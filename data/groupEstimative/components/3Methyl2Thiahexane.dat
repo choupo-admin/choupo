@@ -1,40 +1,91 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 3-methyl-2-thiahexane  (C6H14S, CAS 13286-91-4)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 3-methyl-2-thiahexane  (C6H14S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        3Methyl2Thiahexane;
 formula     C6H14S;
+reviewStatus interim;
 CAS         13286-91-4;
 InChIKey    WGBHWWSSUGCSCP-UHFFFAOYSA-N;
 MW          118.238;      // g/mol [origin=calculated method=formula-sum]
-Tc          598.68;      // K   [origin=predictive method=joback]
+Tc          600.75;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          31.955;      // bar [origin=predictive method=joback]
-omega       0.3392;      // -   [origin=predictive method=lee-kesler]
-Tb          405.22;      // K   [origin=predictive method=joback]
-HvapTb      35379.0;      // J/mol [origin=predictive method=joback]
+omega       0.3392;      // -   [origin=derived method=lee-kesler]
+Tb          406.62;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      37094.6;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.0980035  1429.0594  -57.4124);
+    Trange        (200.0  426.6);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1153.6046 -1.1846731 0.00047722001);
+    Trange        (200.0  406.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.0136077  0.00131118  0);
+    Trange        (200.0  406.6);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -10.895218;
+        B     1052.3157;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  406.6;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.5329978;
+        D     -0.00189311;
+        E     0;
+        Tmin  200.0;
+        Tmax  406.6;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.065016061;
+    B     0;
+    Tc    625.57;
+    n     1.4168;
+    Tmin  200.0;
+    Tmax  406.6;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (15.352 0.57415 -0.0002656 3.21e-08);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-16.323747 0.74048196 -0.0004453889 1.0603075e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -129039.0;      // J/mol ideal gas [network, expected within the project tolerance]
+    s_298     439.665;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 43188.0; }
 }
 groups
 {
     unifac ( { group CH3; count 2; } { group CH2; count 2; } { group CH; count 1; } { group CH3S; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 2; } { group CH; count 1; } { group CH3S; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 3; } { group CH2; count 2; } { group CH; count 1; } { group S; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-methylsulfanylpentane" "methyl (1-methylbutyl) sulfide" "(1-methylbutyl) methyl sulfide" );
-standardThermochemistry
-{
-    dHf_298   -130580.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     441.59;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=30320.0
-}

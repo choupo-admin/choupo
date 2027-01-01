@@ -1,0 +1,20 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: p-Methylaminobenzenesulfonamide  (C7H10N2O2S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        pMethylaminobenzenesulfonamide;
+formula     C7H10N2O2S;
+reviewStatus interim;
+InChIKey    FJVAYUUWTJKKNC-UHFFFAOYSA-N;
+MW          186.229;      // g/mol [origin=calculated method=formula-sum]
+Tb          714.50;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      65558.9;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.8976587  2258.1769  -134.284);
+    Trange        (200.0  734.5);
+}

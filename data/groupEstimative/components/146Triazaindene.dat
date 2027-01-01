@@ -1,0 +1,51 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,4,6-Triazaindene  (C6H5N3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        146Triazaindene;
+formula     C6H5N3;
+reviewStatus interim;
+InChIKey    KDOPAZIWBAHVJB-UHFFFAOYSA-N;
+MW          119.127;      // g/mol [origin=calculated method=formula-sum]
+Tc          938.89;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          63.796;      // bar [origin=predictive method=joback]
+omega       0.5061;      // -   [origin=derived method=lee-kesler]
+Tb          623.28;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      61619.3;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.3178291  2244.2774  -102.819);
+    Trange        (200.0  643.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.9374065  0.00155802  0);
+    Trange        (200.0  623.3);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -14.477711;
+        B     3263.8286;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  623.3;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.085478452;
+    B     0;
+    Tc    958.89;
+    n     1.42572;
+    Tmin  200.0;
+    Tmax  623.3;
+}

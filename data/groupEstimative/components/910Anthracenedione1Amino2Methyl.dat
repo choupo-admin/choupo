@@ -1,0 +1,26 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 9,10-anthracenedione, 1-amino-2-methyl-  (C15H11NO2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        910Anthracenedione1Amino2Methyl;
+formula     C15H11NO2;
+reviewStatus interim;
+InChIKey    ZLCUIOWQYBYEBG-UHFFFAOYSA-N;
+MW          237.258;      // g/mol [origin=calculated method=formula-sum]
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.5963335  0.00115457  0);
+    Trange        (480.0  550.0);
+}
+surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
+{
+    A     0.077641801;
+    B     0;
+    Tc    1153.85;
+    n     1.95977;
+    Tmin  480.0;
+    Tmax  550.0;
+}

@@ -1,0 +1,29 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Dehydrocholic acid  (C24H34O5)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        dehydrocholicAcid;
+formula     C24H34O5;
+reviewStatus interim;
+InChIKey    OHXPGWPVLFPUSM-KLRNGDHRSA-N;
+MW          402.531;      // g/mol [origin=calculated method=formula-sum]
+Tc          602.43;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          13.881;      // bar [origin=predictive method=joback]
+omega       1.1599;      // -   [origin=derived method=lee-kesler]
+Tb          487.99;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      18708.7;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (1.9582216  928.98951  -12.1949);
+    Trange        (200.0  508.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  6.7998586  -0.00051314  0);
+    Trange        (200.0  488.0);
+}

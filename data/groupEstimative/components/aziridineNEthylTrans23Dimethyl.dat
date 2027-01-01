@@ -1,0 +1,70 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: aziridine, N-ethyl-trans-2,3-dimethyl-  (C6H13N)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        aziridineNEthylTrans23Dimethyl;
+formula     C6H13N;
+reviewStatus interim;
+InChIKey    LUNWJKXZDYXTDB-WDSKDSINSA-N;
+MW          99.177;      // g/mol [origin=calculated method=formula-sum]
+Tc          541.45;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          33.645;      // bar [origin=predictive method=joback]
+omega       0.3308;      // -   [origin=derived method=lee-kesler]
+Tb          364.07;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      32702.5;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (3.9032303  1178.755  -61.6366);
+    Trange        (200.0  384.1);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1129.0161 -1.3883356 0.00065576249);
+    Trange        (200.0  364.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.8106223  0.00182608  0);
+    Trange        (200.0  364.1);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.413858;
+        B     1158.9088;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  364.1;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.3719766;
+        D     -0.00231467;
+        E     0;
+        Tmin  200.0;
+        Tmax  364.1;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.076776968;
+    B     0;
+    Tc    560.11;
+    n     1.59839;
+    Tmin  200.0;
+    Tmax  364.1;
+}

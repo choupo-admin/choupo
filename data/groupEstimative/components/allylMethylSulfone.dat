@@ -1,0 +1,67 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: allyl methyl sulfone  (C4H8O2S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        allylMethylSulfone;
+formula     C4H8O2S;
+reviewStatus interim;
+InChIKey    WOPDMJYIAAXDMN-UHFFFAOYSA-N;
+MW          120.166;      // g/mol [origin=calculated method=formula-sum]
+Tb          522.87;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      53041.8;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.6303864  2110.5007  -66.5162);
+    Trange        (310.0  542.9);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1511.7442 -1.3407789 0.0004509289);
+    Trange        (310.0  522.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.845747  0.00179744  0);
+    Trange        (310.0  522.9);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.586066;
+        B     2157.8088;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  310.0;
+        Tmax  522.9;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.4214696;
+        D     -0.00104947;
+        E     0;
+        Tmin  310.0;
+        Tmax  522.9;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.062448134;
+    B     0;
+    Tc    804.42;
+    n     0.971817;
+    Tmin  310.0;
+    Tmax  522.9;
+}

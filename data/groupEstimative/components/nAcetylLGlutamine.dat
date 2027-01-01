@@ -1,0 +1,29 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: N-acetyl-L-glutamine  (C7H12N2O4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        nAcetylLGlutamine;
+formula     C7H12N2O4;
+reviewStatus interim;
+InChIKey    KSMRODHGGIIXDV-YFKPBYRVSA-N;
+MW          188.183;      // g/mol [origin=calculated method=formula-sum]
+Tc          872.95;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          39.209;      // bar [origin=predictive method=joback]
+omega       1.4188;      // -   [origin=derived method=lee-kesler]
+Tb          676.23;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      68293.6;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.1536314  2205.5887  -144.5);
+    Trange        (480.0  696.2);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (2117.4988 -2.7000332 0.0010999909);
+    Trange        (480.0  676.2);
+}

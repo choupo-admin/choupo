@@ -1,0 +1,26 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: benflumetol  (C30H32Cl3NO)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        benflumetol;
+formula     C30H32Cl3NO;
+reviewStatus interim;
+InChIKey    DYLGFOYVTXJFJP-MYYYXRDXSA-N;
+MW          528.942;      // g/mol [origin=calculated method=formula-sum]
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  6.7728579  0.00028368  0);
+    Trange        (380.0  550.0);
+}
+surfaceTension   // network, screening only
+{
+    A     0.08807108;
+    B     0;
+    Tc    1153.85;
+    n     3.28062;
+    Tmin  380.0;
+    Tmax  550.0;
+}

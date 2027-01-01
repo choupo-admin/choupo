@@ -30,11 +30,13 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 2; } { group CH=C; count 1; } { group CH3O; count 1; } { group COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH=C; count 1; } { group CH3O; count 1; } { group COO; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 3; } { group dCH; count 1; } { group dC; count 1; } { group O; count 1; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "methyl 3-methoxybut-2-enoate" "ch3c(och3)=chcooch3" "2-butenoic acid, 3-methoxy-, methyl ester, (z)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -509240.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     441.53;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-344060.0
 }

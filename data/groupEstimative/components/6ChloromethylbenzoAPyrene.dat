@@ -11,16 +11,8 @@ formula     C21H13Cl;
 CAS         123358-53-2;
 InChIKey    FRHNMMRZSKOSOL-UHFFFAOYSA-N;
 MW          300.785;      // g/mol [origin=calculated method=formula-sum]
-Tc          1092.36;      // K   [origin=predictive method=joback]
-Pc          22.547;      // bar [origin=predictive method=joback]
-omega       0.8887;      // -   [origin=predictive method=lee-kesler]
-Tb          832.33;      // K   [origin=predictive method=joback]
-HvapTb      77573.0;      // J/mol [origin=predictive method=joback]
+// Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
 
-vaporPressure
-{
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
-}
 idealGasHeatCapacity
 {
     model         polynomial;   // J/(mol K), T in K [est: joback_gc]
@@ -30,11 +22,13 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group ACH; count 11; } { group AC; count 9; } { group CH2Cl; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 11; } { group AC; count 9; } { group CH2Cl; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2; count 1; } { group dCH_ring; count 11; } { group dC_ring; count 9; } { group Cl; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "6-(chloromethyl)benzo[a]pyrene" "6-(chloromethyl)benzo(a)pyrene" "benzo(a)pyrene, 6-chloromethyl-" "6-(chloromethyl)benzo[pqr]tetraphene" "6-chloromethyl benzo(a)pyrene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   416960.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     438.27;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=608740.0
 }

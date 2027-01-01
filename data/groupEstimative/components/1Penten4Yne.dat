@@ -1,40 +1,91 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 1-penten-4-yne  (C5H6, CAS 871-28-3)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 1-Penten-4-yne  (C5H6)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        1Penten4Yne;
 formula     C5H6;
+reviewStatus interim;
 CAS         871-28-3;
 InChIKey    LKOBTUTURSPCEE-UHFFFAOYSA-N;
 MW          66.103;      // g/mol [origin=calculated method=formula-sum]
-Tc          479.10;      // K   [origin=predictive method=joback]
+Tc          498.74;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          43.974;      // bar [origin=predictive method=joback]
-omega       0.1739;      // -   [origin=predictive method=lee-kesler]
-Tb          300.80;      // K   [origin=predictive method=joback]
-HvapTb      25912.0;      // J/mol [origin=predictive method=joback]
+omega       0.1739;      // -   [origin=derived method=lee-kesler]
+Tb          313.13;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      28527.2;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.0668303  1085.261  -45.8991);
+    Trange        (200.0  333.1);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1237.5526 -2.1576514 0.0013673691);
+    Trange        (200.0  313.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.3843013  0.00192143  0);
+    Trange        (200.0  313.1);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.232995;
+        B     870.37018;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  313.1;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.1745498;
+        D     -0.00293046;
+        E     0;
+        Tmin  200.0;
+        Tmax  313.1;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.12927443;
+    B     0;
+    Tc    498.74;
+    n     2.09911;
+    Tmin  200.0;
+    Tmax  313.1;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (9.131 0.3649 -0.00026703 8.409e-08);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-36.804364 0.57147924 -0.00044915905 1.4824838e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   274643.5;      // J/mol ideal gas [network, indicative only]
+    s_298     316.144;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 28384.0; }
 }
 groups
 {
     unifac ( { group CH2; count 1; } { group CH2=CH; count 1; } { group CH_C; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 1; } { group CH2=CH; count 1; } { group CHtripleC; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2; count 1; } { group dCH2; count 1; } { group dCH; count 1; } { group tCH; count 1; } { group tC; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "pent-1-en-4-yne" "ch2=chch2c.equiv.ch" "allyl acetylene" "1-penten-4-yne(6ci,7ci,8ci,9ci)" "4-penten-1-yne;allylacetylene; vinyl(ethynyl)methane" );
-standardThermochemistry
-{
-    dHf_298   270800.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     315.66;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=302130.0
-}

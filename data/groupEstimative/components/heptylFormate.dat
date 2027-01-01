@@ -1,45 +1,91 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: heptyl formate  (C8H16O2, CAS 112-23-2)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
-  WARNING: Joback fragmentation INCOMPLETE -- group atoms do not close the
-  formula C8H16O2 (delta C+1H+1O+2; Joback lacks these groups).  The `joback`
-  block AND every property estimate below are therefore UNRELIABLE for this
-  compound.  Identity and UNIFAC groups are still valid.
+  Component: heptyl methanoate  (C8H16O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        heptylFormate;
 formula     C8H16O2;
+reviewStatus interim;
 CAS         112-23-2;
 InChIKey    XEAMDSXSXYAICO-UHFFFAOYSA-N;
-jobackIncomplete   true;   // group atoms do not close the formula
 MW          144.214;      // g/mol [origin=calculated method=formula-sum]
-Tc          519.79;      // K   [origin=predictive method=joback]
-Pc          25.663;      // bar [origin=predictive method=joback]
-omega       0.3414;      // -   [origin=predictive method=lee-kesler]
-Tb          359.06;      // K   [origin=predictive method=joback]
-HvapTb      31029.0;      // J/mol [origin=predictive method=joback]
+Tc          625.22;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          26.653;      // bar [origin=predictive method=joback]
+omega       0.5959;      // -   [origin=derived method=lee-kesler]
+Tb          451.80;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      45400.1;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.4536273  1702.9131  -68.9404);
+    Trange        (220.0  471.8);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1216.7712 -1.2511218 0.00049438289);
+    Trange        (220.0  451.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.2053868  0.00147181  0);
+    Trange        (220.0  451.8);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.475014;
+        B     1414.1027;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  220.0;
+        Tmax  451.8;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.4520988;
+        D     -0.00176121;
+        E     0;
+        Tmin  220.0;
+        Tmax  451.8;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.063635852;
+    B     0;
+    Tc    695.07;
+    n     1.48887;
+    Tmin  220.0;
+    Tmax  451.8;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-23.884 0.77192 -0.0005644 1.807e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-15.652652 0.8789634 -0.00052791213 1.2310157e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -485111.0;      // J/mol ideal gas [network, indicative only]
+    s_298     537.182;      // J/(mol K) absolute [network, expected within the project tolerance]
+    vaporisation { dH_298 55162.8; }
 }
 groups
 {
     unifac ( { group CH3; count 1; } { group CH2; count 6; } { group HCOO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 6; } { group HCOO; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2; count 6; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "heptyl methanoate" "heptyl methanote" "n-heptyl formate" "heptanol, formate" "n-heptyl methanoate" "heptyl alcohol formate" "formic acid, heptylester" "heptylalcohol formate (6ci); 1-heptyl formate; heptyl formate; n-heptyl formate" );
-standardThermochemistry
-{
-    dHf_298   -132000.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     651.05;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=60440.0
-}

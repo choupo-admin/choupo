@@ -1,0 +1,83 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: N -(3,4-dichlorophenyl)-2-methyl-2-propenamide  (C10H9Cl2NO)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        n34Dichlorophenyl2Methyl2Propenamide;
+formula     C10H9Cl2NO;
+reviewStatus interim;
+InChIKey    VCBRBUKGTWLJOB-UHFFFAOYSA-N;
+MW          230.088;      // g/mol [origin=calculated method=formula-sum]
+Tc          903.35;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          29.926;      // bar [origin=predictive method=joback]
+omega       0.7498;      // -   [origin=derived method=lee-kesler]
+Tb          662.21;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      71532.0;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.5524319  2426.229  -128.584);
+    Trange        (400.0  682.2);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1695.3667 -1.4040454 0.00042423188);
+    Trange        (400.0  662.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.3841428  0.00143044  0);
+    Trange        (400.0  662.2);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -14.414095;
+        B     3426.0767;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  400.0;
+        Tmax  662.2;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.8201184;
+        D     -0.00048913;
+        E     0;
+        Tmin  400.0;
+        Tmax  662.2;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.060047536;
+    B     0;
+    Tc    1018.78;
+    n     1.35441;
+    Tmin  400.0;
+    Tmax  662.2;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-20.533647 0.99481791 -0.00074700418 2.2455257e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -103496.0;      // J/mol ideal gas [network, indicative only]
+    s_298     507.894;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 100832.0; }
+}

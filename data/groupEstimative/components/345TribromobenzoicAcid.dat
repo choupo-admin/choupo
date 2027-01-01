@@ -1,0 +1,29 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3,4,5-Tribromobenzoic acid  (C7H3Br3O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        345TribromobenzoicAcid;
+formula     C7H3Br3O2;
+reviewStatus interim;
+InChIKey    UDZOUVAHFWHQEL-UHFFFAOYSA-N;
+MW          358.811;      // g/mol [origin=calculated method=formula-sum]
+Tc          918.03;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          58.450;      // bar [origin=predictive method=joback]
+omega       1.0993;      // -   [origin=derived method=lee-kesler]
+Tb          672.70;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      71547.3;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.4922452  2437.3705  -129.437);
+    Trange        (510.0  692.7);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (20.296093 0.64460405 -0.00057749127 1.9810098e-07);
+    Trange        (298.15  1000);
+}

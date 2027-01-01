@@ -1,40 +1,91 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 3-ethoxypropionitrile  (C5H9NO, CAS 2141-62-0)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 3-ethoxypropanenitrile  (C5H9NO)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        3Ethoxypropionitrile;
 formula     C5H9NO;
+reviewStatus interim;
 CAS         2141-62-0;
 InChIKey    DCWQZPJHHVLHSV-UHFFFAOYSA-N;
 MW          99.133;      // g/mol [origin=calculated method=formula-sum]
-Tc          628.61;      // K   [origin=predictive method=joback]
+Tc          637.50;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          33.029;      // bar [origin=predictive method=joback]
-omega       0.4949;      // -   [origin=predictive method=lee-kesler]
-Tb          438.50;      // K   [origin=predictive method=joback]
-HvapTb      39612.0;      // J/mol [origin=predictive method=joback]
+omega       0.4949;      // -   [origin=derived method=lee-kesler]
+Tb          444.70;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      43601.6;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.5691926  1808.3437  -48.4396);
+    Trange        (200.0  464.7);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1261.2092 -1.2899876 0.00051170574);
+    Trange        (200.0  444.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.9223885  0.00137363  0);
+    Trange        (200.0  444.7);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.647124;
+        B     1462.1868;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  444.7;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.3353526;
+        D     -0.00166732;
+        E     0;
+        Tmin  200.0;
+        Tmax  444.7;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.068279168;
+    B     0;
+    Tc    684.16;
+    n     1.30604;
+    Tmin  200.0;
+    Tmax  444.7;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (40.843 0.35042 -0.0001062 -1.28e-08);
-    Trange        (200 1000);
+    model         polynomial;   // network, expected within the project tolerance at 298.15 K; group-contribution shape
+    coefficients  (-12.802253 0.59519947 -0.00037531628 9.1560435e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -120831.5;      // J/mol ideal gas [network, indicative only]
+    s_298     392.827;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 54262.0; }
 }
 groups
 {
     unifac ( { group CH3; count 1; } { group CH2; count 1; } { group CH2O; count 1; } { group CH2CN; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 1; } { group CH2O; count 1; } { group CH2CN; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2; count 3; } { group O; count 1; } { group CN; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "3-ethoxypropanenitrile" "propanenitrile, 3-ethoxy-" "propionitrile, 3-ethoxy-" "3-ethoxy-propionitrile" "3-ethoxypropiononitrile" "beta-ethoxypropionitrile" "alpha-ethoxypropionitrile" "propionitrile, 2-ethoxy-" "beta-aethoxypropionitril [german]" "2-ethoxypropannitril" "3- ethoxypropionitrile" "beta-aethoxypropionitril" );
-standardThermochemistry
-{
-    dHf_298   -113870.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     368.14;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=19400.0
-}

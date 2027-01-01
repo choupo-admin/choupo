@@ -1,0 +1,55 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyrazolo[3,4-d]pyrimidine, 4-ethylamino-1-methyl-  (C8H11N5)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        pyrazolo34DPyrimidine4Ethylamino1Methyl;
+formula     C8H11N5;
+reviewStatus interim;
+InChIKey    USRVGNHEIXGHPP-UHFFFAOYSA-N;
+MW          177.211;      // g/mol [origin=calculated method=formula-sum]
+Tc          924.12;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          44.623;      // bar [origin=predictive method=joback]
+omega       0.8679;      // -   [origin=derived method=lee-kesler]
+Tb          669.31;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      60167.0;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.9597906  2228.6402  -105.682);
+    Trange        (200.0  689.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.4114306  0.00139486  0);
+    Trange        (200.0  669.3);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -16.174854;
+        B     3815.2598;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  669.3;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.5490876;
+        D     -0.00061562;
+        E     0;
+        Tmin  200.0;
+        Tmax  669.3;
+    }
+}

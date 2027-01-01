@@ -1,0 +1,17 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: LASSBio-294  (C13H10N2O3S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        lASSBio294;
+formula     C13H10N2O3S;
+reviewStatus interim;
+InChIKey    YMOJHAPRGAZUPL-VGOFMYFVSA-N;
+MW          274.294;      // g/mol [origin=calculated method=formula-sum]
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.74621  0.00134606  0);
+    Trange        (510.0  550.0);
+}

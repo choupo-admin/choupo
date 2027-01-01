@@ -1,0 +1,58 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 5,8-Diaminoquinoline  (C9H9N3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        58Diaminoquinoline;
+formula     C9H9N3;
+reviewStatus interim;
+InChIKey    JYFRBECAJLHOEK-UHFFFAOYSA-N;
+MW          159.192;      // g/mol [origin=calculated method=formula-sum]
+Tc          1001.92;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          49.524;      // bar [origin=predictive method=joback]
+omega       0.7765;      // -   [origin=derived method=lee-kesler]
+Tb          711.11;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      60608.9;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.7361038  2222.7607  -115.256);
+    Trange        (430.0  731.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.3369339  0.00135624  0);
+    Trange        (430.0  711.1);
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.5543878;
+        D     -0.00016856;
+        E     0;
+        Tmin  430.0;
+        Tmax  711.1;
+    }
+}
+surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
+{
+    A     0.077898446;
+    B     0;
+    Tc    1094.01;
+    n     1.53159;
+    Tmin  430.0;
+    Tmax  711.1;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   206417.0;      // J/mol ideal gas [network, indicative only]
+    s_298     389.586;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 95225.0; }
+}

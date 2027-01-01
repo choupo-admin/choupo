@@ -1,0 +1,44 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: N -acetyl-(l)-prolyl-glycinamide  (C9H15N3O3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        nAcetylLProlylGlycinamide;
+formula     C9H15N3O3;
+reviewStatus interim;
+InChIKey    SGLGZVYILXKDKY-ZETCQYMHSA-N;
+MW          213.237;      // g/mol [origin=calculated method=formula-sum]
+Tc          878.14;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          35.856;      // bar [origin=predictive method=joback]
+omega       1.2521;      // -   [origin=derived method=lee-kesler]
+Tb          673.76;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      46995.9;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.1413865  1818.2811  -93.8902);
+    Trange        (440.0  693.8);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1977.5427 -2.442819 0.00098245593);
+    Trange        (440.0  673.8);
+}
+surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
+{
+    A     0.090739447;
+    B     0;
+    Tc    1036.55;
+    n     2.05105;
+    Tmin  440.0;
+    Tmax  673.8;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (3.2503981 0.802207 -0.00044748767 7.8113858e-08);
+    Trange        (298.15  1000);
+}

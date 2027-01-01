@@ -1,0 +1,45 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4-(4-methylphenyl)-5-(2-pyridinyl)-4H -1,2,4-triazole-3-carboxylic acid, methyl ester  (C16H14N4O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        44Methylphenyl52Pyridinyl4H124Triazole3CarboxylicAcidMethylE;
+formula     C16H14N4O2;
+reviewStatus interim;
+InChIKey    BGTUESNSIZWXOI-UHFFFAOYSA-N;
+MW          294.314;      // g/mol [origin=calculated method=formula-sum]
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1606.1241 -1.554603 0.00053974457);
+    Trange        (430.0  550.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.8864715  0.00107817  0);
+    Trange        (430.0  550.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -16.036854;
+        B     4060.6851;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  430.0;
+        Tmax  550.0;
+    }
+}
+surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
+{
+    A     0.082977095;
+    B     0;
+    Tc    1153.85;
+    n     2.55397;
+    Tmin  430.0;
+    Tmax  550.0;
+}

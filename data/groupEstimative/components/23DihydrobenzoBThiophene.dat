@@ -1,0 +1,70 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,3-dihydrobenzo[b]thiophene  (C8H8S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        23DihydrobenzoBThiophene;
+formula     C8H8S;
+reviewStatus interim;
+InChIKey    YJUFGFXVASPYFQ-UHFFFAOYSA-N;
+MW          136.212;      // g/mol [origin=calculated method=formula-sum]
+Tc          774.56;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          43.684;      // bar [origin=predictive method=joback]
+omega       0.3324;      // -   [origin=derived method=lee-kesler]
+Tb          509.23;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      49737.3;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.5051507  2020.7404  -60.1197);
+    Trange        (270.0  529.2);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1482.2739 -1.2162068 0.00038955077);
+    Trange        (270.0  509.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.8538286  0.00144763  0);
+    Trange        (270.0  509.2);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.581319;
+        B     1726.0663;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  270.0;
+        Tmax  509.2;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.8314616;
+        D     -0.00061812;
+        E     0;
+        Tmin  270.0;
+        Tmax  509.2;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.063439028;
+    B     0;
+    Tc    783.43;
+    n     0.94922;
+    Tmin  270.0;
+    Tmax  509.2;
+}

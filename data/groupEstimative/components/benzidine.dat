@@ -1,25 +1,54 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: benzidine  (C12H12N2, CAS 92-87-5)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: biphenyl, 4,4'-diamino-  (C12H12N2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        benzidine;
 formula     C12H12N2;
+reviewStatus interim;
 CAS         92-87-5;
 InChIKey    HFACYLZERDEVSX-UHFFFAOYSA-N;
 MW          184.242;      // g/mol [origin=calculated method=formula-sum]
-Tc          947.94;      // K   [origin=predictive method=joback]
+Tc          967.15;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          37.916;      // bar [origin=predictive method=joback]
-omega       0.7460;      // -   [origin=predictive method=lee-kesler]
-Tb          682.54;      // K   [origin=predictive method=joback]
-HvapTb      69464.0;      // J/mol [origin=predictive method=joback]
+omega       0.7460;      // -   [origin=derived method=lee-kesler]
+Tb          696.37;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      59933.8;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.7650512  2189.1633  -114.041);
+    Trange        (410.0  716.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.4748156  0.00123611  0);
+    Trange        (410.0  696.4);
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.703936;
+        D     6.205e-05;
+        E     0;
+        Tmin  410.0;
+        Tmax  696.4;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.073735575;
+    B     0;
+    Tc    1071.34;
+    n     1.28779;
+    Tmin  410.0;
+    Tmax  696.4;
 }
 idealGasHeatCapacity
 {
@@ -27,14 +56,16 @@ idealGasHeatCapacity
     coefficients  (-34.25 0.9908 -0.00064412 1.548e-07);
     Trange        (200 1000);
 }
-groups
-{
-    unifac ( { group ACH; count 8; } { group AC; count 2; } { group ACNH2; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
-    joback ( { group dCH_ring; count 8; } { group dC_ring; count 4; } { group NH2; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
-}
-aliases     ( "4-(4-aminophenyl)aniline" "4,4'-diaminobiphenyl" "p-diaminodiphenyl" "biphenyl-4,4'-diamine" "4,4'-bianiline" "p,p'-diaminobiphenyl" "fast corinth base b" "[1,1'-biphenyl]-4,4'-diamine" "4,4'-biphenyldiamine" "4,4'-diaminodiphenyl" "benzidin" "benzidina" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   226690.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     501.44;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=388620.0
 }
+groups
+{
+    unifac ( { group ACH; count 8; } { group AC; count 2; } { group ACNH2; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 8; } { group AC; count 2; } { group ACNH2; count 2; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group dCH_ring; count 8; } { group dC_ring; count 4; } { group NH2; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "4-(4-aminophenyl)aniline" "4,4'-diaminobiphenyl" "p-diaminodiphenyl" "biphenyl-4,4'-diamine" "4,4'-bianiline" "p,p'-diaminobiphenyl" "fast corinth base b" "[1,1'-biphenyl]-4,4'-diamine" "4,4'-biphenyldiamine" "4,4'-diaminodiphenyl" "benzidin" "benzidina" );

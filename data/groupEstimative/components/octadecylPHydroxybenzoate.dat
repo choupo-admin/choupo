@@ -1,0 +1,58 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Octadecyl-p-hydroxybenzoate  (C25H42O3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        octadecylPHydroxybenzoate;
+formula     C25H42O3;
+reviewStatus interim;
+InChIKey    ITYCRFXTOMEQFF-UHFFFAOYSA-N;
+MW          390.608;      // g/mol [origin=calculated method=formula-sum]
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1263.4684 -1.0812017 0.00036051304);
+    Trange        (200.0  550.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  6.4305116  0.00090138  0);
+    Trange        (200.0  550.0);
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.4495538;
+        D     -0.00101106;
+        E     0;
+        Tmin  200.0;
+        Tmax  550.0;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.0855088;
+    B     0;
+    Tc    1153.85;
+    n     2.8664;
+    Tmin  200.0;
+    Tmax  550.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-85.272884 2.6058285 -0.0016482268 4.1426979e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -814121.0;      // J/mol ideal gas [network, indicative only]
+    s_298     1070.928;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 152778.0; }
+}

@@ -1,0 +1,17 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pteridine, 4-amino-2,8-dihydro-2-imino-8-methyl-  (C7H8N6)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        pteridine4Amino28Dihydro2Imino8Methyl;
+formula     C7H8N6;
+reviewStatus interim;
+InChIKey    NXGAVJIPMVVLHS-UHFFFAOYSA-N;
+MW          176.183;      // g/mol [origin=calculated method=formula-sum]
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-15.338388 0.73660201 -0.00045786719 9.088885e-08);
+    Trange        (298.15  1000);
+}

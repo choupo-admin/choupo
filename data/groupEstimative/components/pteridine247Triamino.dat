@@ -1,0 +1,17 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pteridine, 2,4,7-triamino-  (C6H7N7)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        pteridine247Triamino;
+formula     C6H7N7;
+reviewStatus interim;
+InChIKey    FXRCFWSUCFIHLF-UHFFFAOYSA-N;
+MW          177.171;      // g/mol [origin=calculated method=formula-sum]
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-4.7497826 0.58933158 -0.0003409009 5.144289e-08);
+    Trange        (298.15  1000);
+}

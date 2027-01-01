@@ -1,0 +1,48 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: l-Proline, 1-[(benzoyloxy)acetyl]-, methyl ester  (C15H17NO5)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        lProline1BenzoyloxyAcetylMethylEster;
+formula     C15H17NO5;
+reviewStatus interim;
+InChIKey    UQIKOYWGLUXMNE-LBPRGKRZSA-N;
+MW          291.303;      // g/mol [origin=calculated method=formula-sum]
+Tc          960.90;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          22.654;      // bar [origin=predictive method=joback]
+omega       1.0674;      // -   [origin=derived method=lee-kesler]
+Tb          746.09;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      66881.8;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.8195013  2317.5837  -138.403);
+    Trange        (200.0  766.1);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1610.9612 -1.4867935 0.00049947354);
+    Trange        (200.0  746.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.8218219  0.00131324  0);
+    Trange        (200.0  746.1);
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.7535612;
+        D     -0.00029209;
+        E     0;
+        Tmin  200.0;
+        Tmax  746.1;
+    }
+}

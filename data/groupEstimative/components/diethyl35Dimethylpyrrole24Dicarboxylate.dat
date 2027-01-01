@@ -1,0 +1,57 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Diethyl 3,5-dimethylpyrrole-2,4-dicarboxylate  (C12H17NO4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        diethyl35Dimethylpyrrole24Dicarboxylate;
+formula     C12H17NO4;
+reviewStatus interim;
+InChIKey    XSBSXJAYEPDGSF-UHFFFAOYSA-N;
+MW          239.271;      // g/mol [origin=calculated method=formula-sum]
+Tc          873.62;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          22.461;      // bar [origin=predictive method=joback]
+omega       0.9513;      // -   [origin=derived method=lee-kesler]
+Tb          670.56;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      49918.0;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.375275  1958.0112  -89.4727);
+    Trange        (420.0  690.6);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1450.1794 -1.1947869 0.00035742164);
+    Trange        (420.0  670.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.6417051  0.00137102  0);
+    Trange        (420.0  670.6);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -16.328968;
+        B     3994.2158;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  420.0;
+        Tmax  670.6;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.050608862;
+    B     0;
+    Tc    1031.63;
+    n     1.444;
+    Tmin  420.0;
+    Tmax  670.6;
+}

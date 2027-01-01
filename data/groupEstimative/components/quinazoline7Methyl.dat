@@ -1,0 +1,64 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: quinazoline, 7-methyl-  (C9H8N2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        quinazoline7Methyl;
+formula     C9H8N2;
+reviewStatus interim;
+InChIKey    WUQQKWIILPEEKY-UHFFFAOYSA-N;
+MW          144.177;      // g/mol [origin=calculated method=formula-sum]
+Tc          808.22;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          43.340;      // bar [origin=predictive method=joback]
+omega       0.4899;      // -   [origin=derived method=lee-kesler]
+Tb          551.00;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      54709.7;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.4808441  2127.6551  -75.5609);
+    Trange        (200.0  571.0);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1511.1156 -1.432776 0.00051826654);
+    Trange        (200.0  551.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.0280244  0.00139685  0);
+    Trange        (200.0  551.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -12.380767;
+        B     2097.6555;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  551.0;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.070921265;
+    B     0;
+    Tc    847.69;
+    n     1.20893;
+    Tmin  200.0;
+    Tmax  551.0;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   190442.5;      // J/mol ideal gas [network, indicative only]
+    s_298     397.258;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 70606.0; }
+}

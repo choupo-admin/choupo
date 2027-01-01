@@ -1,0 +1,129 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://choupo.org/schemas/records/ionExchange.schema.json",
+  "title": "ion exchange record",
+  "description": "An ion-exchange half reaction: the exchanger species formed from one aqueous cation and exchange sites X.",
+  "x-choupo": {
+    "home": "data/standards/chemistry/<ion>-ion-exchange.dat",
+    "caseHome": "constant/chemistry/<file>.dat",
+    "reader": "src/thermo/electrolyte/SpeciationSolver.cpp (exchange records, ~1504-1575)",
+    "select": "a file in chemistry/ with recordType ionExchangeEquilibrium",
+    "audit": "No unread-key audit runs on records: a key the reader does not ask for is ignored without a message. `additionalProperties: false` here means 'not in the grammar', not 'refused by the engine'."
+  },
+  "type": "object",
+  "required": [
+    "recordType",
+    "species",
+    "masters",
+    "logK25"
+  ],
+  "properties": {
+    "recordType": {
+      "type": "string",
+      "description": "`ionExchangeEquilibrium`.",
+      "x-reader": "src/thermo/electrolyte/SpeciationSolver.cpp:1531",
+      "x-whenMissing": "skip"
+    },
+    "schemaVersion": {
+      "type": "number",
+      "description": "Record format version (1).",
+      "x-whenMissing": "ignore",
+      "x-status": "metadata",
+      "x-readBy": "people and tools: the record format version (no gate asks for it)"
+    },
+    "species": {
+      "type": "string",
+      "description": "The exchanger species (e.g. CaX2).",
+      "x-reader": "src/thermo/electrolyte/SpeciationSolver.cpp:1539",
+      "x-whenMissing": "refuse"
+    },
+    "reference": {
+      "type": "string",
+      "description": "true for the reference exchanger (NaX).",
+      "x-reader": "src/thermo/electrolyte/SpeciationSolver.cpp:1540",
+      "x-whenMissing": "default",
+      "x-default": "false"
+    },
+    "masters": {
+      "type": "array",
+      "description": "One `{ ion; nu; }` leg and one `{ site; nu; }` leg.",
+      "x-reader": "src/thermo/electrolyte/SpeciationSolver.cpp:1545",
+      "x-whenMissing": "refuse",
+      "items": {
+        "type": "object",
+        "description": "One leg.",
+        "x-whenMissing": "ignore",
+        "properties": {
+          "ion": {
+            "type": "string",
+            "description": "The aqueous cation.",
+            "x-reader": "src/thermo/electrolyte/SpeciationSolver.cpp:1553",
+            "x-whenMissing": "ignore"
+          },
+          "site": {
+            "type": "string",
+            "description": "The exchange site (X).",
+            "x-reader": "src/thermo/electrolyte/SpeciationSolver.cpp:1556",
+            "x-whenMissing": "ignore"
+          },
+          "nu": {
+            "type": "number",
+            "description": "Coefficient.",
+            "x-reader": "src/thermo/electrolyte/SpeciationSolver.cpp:1558",
+            "x-whenMissing": "ignore"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "logK25": {
+      "type": "number",
+      "description": "log10 K at 25 C.",
+      "x-reader": "src/thermo/electrolyte/SpeciationSolver.cpp:1569",
+      "x-whenMissing": "refuse"
+    },
+    "dH": {
+      "type": "number",
+      "description": "Reaction enthalpy (van't Hoff).",
+      "unit": "J/mol",
+      "x-reader": "src/thermo/electrolyte/SpeciationSolver.cpp:1570",
+      "x-whenMissing": "ignore"
+    },
+    "source": {
+      "type": "string",
+      "description": "Citation, printed in the run.",
+      "x-reader": "src/thermo/electrolyte/SpeciationSolver.cpp:1572",
+      "x-whenMissing": "default",
+      "x-default": "undeclared"
+    },
+    "overlayOf": {
+      "type": "string",
+      "description": "Case-local record only: a delta over the catalogue record of this name; only the keys written are changed.",
+      "x-reader": "src/thermo/PinCheck.cpp:420",
+      "x-whenMissing": "ignore",
+      "x-caseOnly": true
+    },
+    "variationOf": {
+      "type": "string",
+      "description": "Case-local record only: a full record, read alone, that differs on purpose from the catalogue record of this name.",
+      "x-reader": "src/thermo/PinCheck.cpp:420",
+      "x-whenMissing": "ignore",
+      "x-caseOnly": true
+    },
+    "distinctFrom": {
+      "type": "string",
+      "description": "Case-local record only: a record that shares a name with a catalogue record but is a different substance or pair.",
+      "x-reader": "src/thermo/PinCheck.cpp:420",
+      "x-whenMissing": "ignore",
+      "x-caseOnly": true
+    },
+    "variationReason": {
+      "type": "string",
+      "description": "Why the case-local record differs. Required with overlayOf, variationOf or distinctFrom.",
+      "x-reader": "src/thermo/PinCheck.cpp:429",
+      "x-whenMissing": "ignore",
+      "x-caseOnly": true
+    }
+  },
+  "additionalProperties": false
+}

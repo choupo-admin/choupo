@@ -1,0 +1,70 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,7-difluorofluorene  (C13H8F2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        27Difluorofluorene;
+formula     C13H8F2;
+reviewStatus interim;
+InChIKey    BNDBYDSPAZGULI-UHFFFAOYSA-N;
+MW          202.203;      // g/mol [origin=calculated method=formula-sum]
+Tc          805.42;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          29.505;      // bar [origin=predictive method=joback]
+omega       0.6012;      // -   [origin=derived method=lee-kesler]
+Tb          577.80;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      53525.5;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.1301856  2031.3306  -85.2932);
+    Trange        (360.0  597.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.2238579  0.0012791  0);
+    Trange        (360.0  577.8);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.996659;
+        B     2121.7559;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  360.0;
+        Tmax  577.8;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -2.0756448;
+        D     -4.896e-05;
+        E     0;
+        Tmin  360.0;
+        Tmax  577.8;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.05507573;
+    B     0;
+    Tc    888.92;
+    n     0.904903;
+    Tmin  360.0;
+    Tmax  577.8;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-97.286733 1.4151291 -0.0012224075 4.2469647e-07);
+    Trange        (298.15  1000);
+}

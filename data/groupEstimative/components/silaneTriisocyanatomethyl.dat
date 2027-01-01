@@ -16,20 +16,11 @@ CAS         5587-61-1;
 InChIKey    DFJSZWHUOKADCX-UHFFFAOYSA-N;
 jobackIncomplete   true;   // group atoms do not close the formula
 MW          169.171;      // g/mol [origin=calculated method=formula-sum]
-Tc          703.22;      // K   [origin=predictive method=joback]
-Pc          44.444;      // bar [origin=predictive method=joback]
-omega       0.6454;      // -   [origin=predictive method=lee-kesler]
-Tb          492.53;      // K   [origin=predictive method=joback]
-HvapTb      53388.0;      // J/mol [origin=predictive method=joback]
+// no Joback value: the groups below do not cover the whole molecule
 
-vaporPressure
-{
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
-}
 groups
 {
-    unifac ( { group CH3; count 1; } { group Si; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
-    // UNRESOLVED unifac subgroup(s) not yet in data/standards/unifac/groups.dat: ?109:3
+    unifac ( { group CH3; count 1; } { group Si; count 1; } { group NCO; count 3; } );   // NCO is a group of the UNIFAC2 table only
     joback ( { group CH3; count 1; } { group dCd; count 3; } { group dO_oth; count 3; } { group Nd; count 3; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "triisocyanato(methyl)silane" "silane, triisocyanotomethyl-" "triisocyanato-methyl-silane" "methylsilyltriisocyanate; methyltriisocyanatosilane; monomethyltriisocyanatosilane;triisocyanato(methyl)silane" );

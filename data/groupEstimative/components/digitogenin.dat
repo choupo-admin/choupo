@@ -11,16 +11,8 @@ formula     C27H44O5;
 CAS         511-34-2;
 InChIKey    COVOPPXLDJVUSC-JPYPKGSXSA-N;
 MW          448.644;      // g/mol [origin=calculated method=formula-sum]
-Tc          1451.39;      // K   [origin=predictive method=joback]
-Pc          13.457;      // bar [origin=predictive method=joback]
-omega       1.1945;      // -   [origin=predictive method=lee-kesler]
-Tb          1181.49;      // K   [origin=predictive method=joback]
-HvapTb      129510.0;      // J/mol [origin=predictive method=joback]
+// Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
 
-vaporPressure
-{
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
-}
 idealGasHeatCapacity
 {
     model         polynomial;   // J/(mol K), T in K [est: joback_gc]
@@ -35,6 +27,7 @@ groups
 aliases     ( "(25r)-5alpha-spirostan-2alpha,3beta,15beta-triol" "digitonin aglycon" "digitogenin [mi]" "spirostan-2,3,15-triol, (2alpha,3beta,5alpha,15beta,25r)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1044620.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     725.32;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-204590.0
 }

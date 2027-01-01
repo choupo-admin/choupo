@@ -1,40 +1,77 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 3-hydroxy-4-methylbenzoic acid  (C8H8O3, CAS 586-30-1)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 3-hydroxy-4-methylbenzoic acid  (C8H8O3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        3Hydroxy4MethylbenzoicAcid;
 formula     C8H8O3;
+reviewStatus interim;
 CAS         586-30-1;
 InChIKey    ZQLCWPXBHUALQC-UHFFFAOYSA-N;
 MW          152.149;      // g/mol [origin=calculated method=formula-sum]
-Tc          879.56;      // K   [origin=predictive method=joback]
+Tc          856.46;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          48.766;      // bar [origin=predictive method=joback]
-omega       0.9531;      // -   [origin=predictive method=lee-kesler]
-Tb          640.43;      // K   [origin=predictive method=joback]
-HvapTb      66518.0;      // J/mol [origin=predictive method=joback]
+omega       0.9531;      // -   [origin=derived method=lee-kesler]
+Tb          623.61;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      75842.8;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.8899178  2341.7947  -144.147);
+    Trange        (490.0  643.6);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1684.4846 -1.5028836 0.0004756211);
+    Trange        (490.0  623.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.1829918  0.00135941  0);
+    Trange        (490.0  623.6);
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.4437402;
+        D     -0.00080774;
+        E     0;
+        Tmin  490.0;
+        Tmax  623.6;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.055288867;
+    B     0;
+    Tc    959.40;
+    n     0.7832;
+    Tmin  490.0;
+    Tmax  623.6;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-28.31 0.83082 -0.00070452 2.457e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-13.016753 0.78862385 -0.0005577915 1.564147e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -510970.0;      // J/mol ideal-gas [origin=predictive method=joback]
+    s_298     434.63;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-379270.0
 }
 groups
 {
     unifac ( { group ACH; count 3; } { group AC; count 1; } { group ACCH3; count 1; } { group ACOH; count 1; } { group COOH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 3; } { group AC; count 1; } { group ACCH3; count 1; } { group ACOH; count 1; } { group COOH; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group dCH_ring; count 3; } { group dC_ring; count 3; } { group OH_phenol; count 1; } { group COOH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "4-methyl-3-oxidanyl-benzoic acid" "3-hydroxy-p-toluic acid" "3,4-cresotic acid" "3-hydroxy-4-methylbenzoicacid" "3-hydroxy-4-methyl-benzoic acid" "benzoic acid, 3-hydroxy-4-methyl-" "3,4-cresotic acid; 3-hydroxy-p-toluic acid" );
-standardThermochemistry
-{
-    dHf_298   -510970.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     434.63;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-379270.0
-}

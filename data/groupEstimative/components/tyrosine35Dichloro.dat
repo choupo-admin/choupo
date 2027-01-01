@@ -1,0 +1,36 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: tyrosine, 3,5-dichloro-  (C9H9Cl2NO3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        tyrosine35Dichloro;
+formula     C9H9Cl2NO3;
+reviewStatus interim;
+InChIKey    MPHURJQUHZHALJ-ZETCQYMHSA-N;
+MW          250.075;      // g/mol [origin=calculated method=formula-sum]
+Tc          883.90;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          41.516;      // bar [origin=predictive method=joback]
+omega       1.3308;      // -   [origin=derived method=lee-kesler]
+Tb          677.15;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      77486.2;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.6224406  2414.6862  -154.118);
+    Trange        (200.0  697.1);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (2021.1806 -2.2673676 0.00089978019);
+    Trange        (200.0  677.1);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -530330.5;      // J/mol ideal gas [network, indicative only]
+    s_298     585.978;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 120343.0; }
+}

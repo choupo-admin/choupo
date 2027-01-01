@@ -1,0 +1,17 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: thiazolo[5,4-d]pyrimidine, 5,7-diamino-  (C5H5N5S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        thiazolo54DPyrimidine57Diamino;
+formula     C5H5N5S;
+reviewStatus interim;
+InChIKey    RYLXJQSLYDDFSW-UHFFFAOYSA-N;
+MW          167.190;      // g/mol [origin=calculated method=formula-sum]
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (4.7104617 0.51138527 -0.00030398178 4.8106771e-08);
+    Trange        (298.15  1000);
+}

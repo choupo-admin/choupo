@@ -30,11 +30,13 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 1; } { group CH; count 1; } { group CH2Cl; count 1; } { group CH_C; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH; count 1; } { group CH2Cl; count 1; } { group CHtripleC; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2; count 1; } { group CH; count 1; } { group tCH; count 1; } { group tC; count 1; } { group Cl; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "4-chloranyl-3-methyl-but-1-yne" "1-butyne, 4-chloro-3-methyl-" "chloromethyl butyne" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   124350.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     344.16;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=199920.0
 }

@@ -1,0 +1,70 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,5-Di-2-furanyl-1,4-penta-dien-3-one  (C13H10O3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        15Di2Furanyl14PentaDien3One;
+formula     C13H10O3;
+reviewStatus interim;
+InChIKey    XOOFLVNFEPIPIW-UHFFFAOYSA-N;
+MW          214.220;      // g/mol [origin=calculated method=formula-sum]
+Tc          827.15;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          31.668;      // bar [origin=predictive method=joback]
+omega       0.7451;      // -   [origin=derived method=lee-kesler]
+Tb          603.39;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      56813.2;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (3.9860941  1943.7804  -115.05);
+    Trange        (340.0  623.4);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1530.4043 -1.1610821 0.00033620399);
+    Trange        (340.0  603.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.479149  0.00134811  0);
+    Trange        (340.0  603.4);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.147167;
+        B     2824.9702;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  340.0;
+        Tmax  603.4;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -2.0142644;
+        D     0.00042252;
+        E     0;
+        Tmin  340.0;
+        Tmax  603.4;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.059161641;
+    B     0;
+    Tc    928.29;
+    n     0.794696;
+    Tmin  340.0;
+    Tmax  603.4;
+}

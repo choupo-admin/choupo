@@ -1,0 +1,83 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: trichloroacetyl bromide  (C2BrCl3O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        trichloroacetylBromide;
+formula     C2BrCl3O;
+reviewStatus interim;
+InChIKey    NVYASGXIJVBVPY-UHFFFAOYSA-N;
+MW          226.275;      // g/mol [origin=calculated method=formula-sum]
+Tc          643.24;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          53.279;      // bar [origin=predictive method=joback]
+omega       0.4324;      // -   [origin=derived method=lee-kesler]
+Tb          426.05;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      38547.0;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.1772944  1568.8788  -49.9663);
+    Trange        (200.0  446.1);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (2489.6012 -1.652761 0.0004608866);
+    Trange        (200.0  426.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.8557328  0.00079295  0);
+    Trange        (200.0  426.1);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -10.395495;
+        B     1253.9081;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  426.1;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.8181476;
+        D     -0.00180552;
+        E     0;
+        Tmin  200.0;
+        Tmax  426.1;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.073038909;
+    B     0;
+    Tc    655.47;
+    n     1.22652;
+    Tmin  200.0;
+    Tmax  426.1;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (92.83431 0.10978607 -0.00016577925 7.2543361e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -191946.0;      // J/mol ideal gas [network, indicative only]
+    s_298     375.561;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 51949.0; }
+}

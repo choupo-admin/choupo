@@ -1,0 +1,83 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: thiazole, 4,5-dihydro-2-isopropyl-5-methyl-  (C7H13NS)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        thiazole45Dihydro2Isopropyl5Methyl;
+formula     C7H13NS;
+reviewStatus interim;
+InChIKey    PFEWPDAXEFOJMK-UHFFFAOYSA-N;
+MW          143.248;      // g/mol [origin=calculated method=formula-sum]
+Tc          696.54;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          35.179;      // bar [origin=predictive method=joback]
+omega       0.3622;      // -   [origin=derived method=lee-kesler]
+Tb          469.99;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      45506.9;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.5214267  1894.9831  -50.3495);
+    Trange        (200.0  490.0);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1259.2606 -1.0217311 0.00033335099);
+    Trange        (200.0  470.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.1251505  0.00127068  0);
+    Trange        (200.0  470.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -11.548454;
+        B     1532.1603;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  470.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.5857188;
+        D     -0.00136516;
+        E     0;
+        Tmin  200.0;
+        Tmax  470.0;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.060230522;
+    B     0;
+    Tc    723.06;
+    n     1.18648;
+    Tmin  200.0;
+    Tmax  470.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-17.604698 0.7299398 -0.00045693854 1.1088989e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   38596.5;      // J/mol ideal gas [network, indicative only]
+    s_298     420.108;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 62467.0; }
+}

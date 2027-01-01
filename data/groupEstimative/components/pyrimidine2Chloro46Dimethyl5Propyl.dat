@@ -1,0 +1,70 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyrimidine, 2-chloro-4,6-dimethyl-5-propyl-  (C9H13ClN2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        pyrimidine2Chloro46Dimethyl5Propyl;
+formula     C9H13ClN2;
+reviewStatus interim;
+InChIKey    VMDFZJPYHJYRAM-UHFFFAOYSA-N;
+MW          184.667;      // g/mol [origin=calculated method=formula-sum]
+Tc          790.66;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          29.828;      // bar [origin=predictive method=joback]
+omega       0.5936;      // -   [origin=derived method=lee-kesler]
+Tb          566.01;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      57733.2;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.5404792  2184.6747  -84.2516);
+    Trange        (200.0  586.0);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1423.7488 -1.2558851 0.00042718833);
+    Trange        (200.0  566.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.3576499  0.00139505  0);
+    Trange        (200.0  566.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -14.894376;
+        B     3158.9126;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  566.0;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.065977217;
+    B     0;
+    Tc    870.79;
+    n     1.50843;
+    Tmin  200.0;
+    Tmax  566.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-30.845259 1.0084323 -0.00067870753 1.8042059e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   12702.0;      // J/mol ideal gas [network, indicative only]
+    s_298     504.686;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 67232.0; }
+}

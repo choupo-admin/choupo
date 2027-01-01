@@ -1,0 +1,70 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4H-Pyran-4-one, 3-hydroxy-  (C5H4O3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        4HPyran4One3Hydroxy;
+formula     C5H4O3;
+reviewStatus interim;
+InChIKey    VEYIMQVTPXPUHA-UHFFFAOYSA-N;
+MW          112.084;      // g/mol [origin=calculated method=formula-sum]
+Tc          674.00;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          67.964;      // bar [origin=predictive method=joback]
+omega       0.5839;      // -   [origin=derived method=lee-kesler]
+Tb          452.48;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      46626.7;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.5802606  1759.212  -67.9189);
+    Trange        (400.0  472.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.6950375  0.00160504  0);
+    Trange        (400.0  452.5);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -11.135605;
+        B     1637.74;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  400.0;
+        Tmax  452.5;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.7701602;
+        D     -0.00015064;
+        E     0;
+        Tmin  400.0;
+        Tmax  452.5;
+    }
+}
+surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
+{
+    A     0.054260739;
+    B     0;
+    Tc    696.13;
+    n     0.46562;
+    Tmin  400.0;
+    Tmax  452.5;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (3.9505256 0.37589618 -0.00027093514 7.5664522e-08);
+    Trange        (298.15  1000);
+}

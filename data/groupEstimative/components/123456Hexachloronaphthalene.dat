@@ -1,0 +1,49 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,2,3,4,5,6-hexachloronaphthalene  (C10H2Cl6)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        123456Hexachloronaphthalene;
+formula     C10H2Cl6;
+reviewStatus interim;
+InChIKey    CTLMCQOGOWNFHA-UHFFFAOYSA-N;
+MW          334.826;      // g/mol [origin=calculated method=formula-sum]
+Tc          957.95;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          27.297;      // bar [origin=predictive method=joback]
+omega       0.7052;      // -   [origin=derived method=lee-kesler]
+Tb          702.62;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      58931.3;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.7485611  2246.7169  -102.35);
+    Trange        (200.0  722.6);
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -2.116872;
+        D     -0.00047455;
+        E     0;
+        Tmin  200.0;
+        Tmax  702.6;
+    }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (19.350923 1.0186575 -0.00099633262 3.7397781e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   7469.0;      // J/mol ideal gas [network, indicative only]
+    s_298     492.348;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 94764.0; }
+}

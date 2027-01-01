@@ -1,0 +1,51 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4-Aminobut-2-ynoic-acid  (C4H5NO2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        4Aminobut2YnoicAcid;
+formula     C4H5NO2;
+reviewStatus interim;
+InChIKey    JAGBKMXGOMEWNO-UHFFFAOYSA-N;
+MW          99.089;      // g/mol [origin=calculated method=formula-sum]
+Tb          551.55;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      69698.6;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (5.1327549  2196.5251  -123.135);
+    Trange        (200.0  571.6);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1647.2366 -1.7161256 0.00066827412);
+    Trange        (200.0  551.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.6739838  0.00197407  0);
+    Trange        (200.0  551.6);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.535676;
+        B     2676.1868;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  551.6;
+    }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (3.7388985 0.44635994 -0.00028705714 6.7325924e-08);
+    Trange        (298.15  1000);
+}

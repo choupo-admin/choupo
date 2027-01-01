@@ -1,0 +1,42 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Benodanil  (C13H10INO)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        benodanil;
+formula     C13H10INO;
+reviewStatus interim;
+InChIKey    LJOZMWRYMKECFF-UHFFFAOYSA-N;
+MW          323.133;      // g/mol [origin=calculated method=formula-sum]
+Tc          1004.25;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          32.100;      // bar [origin=predictive method=joback]
+omega       0.7748;      // -   [origin=derived method=lee-kesler]
+Tb          734.94;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      71780.0;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.0804437  2391.9392  -147.924);
+    Trange        (200.0  754.9);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1986.8654 -1.78514 0.00058918433);
+    Trange        (200.0  734.9);
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -2.0774048;
+        D     0.00012449;
+        E     0;
+        Tmin  200.0;
+        Tmax  734.9;
+    }
+}

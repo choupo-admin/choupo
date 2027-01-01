@@ -1,0 +1,63 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: thiazole, 4,5-dimethyl-  (C5H7NS)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        thiazole45Dimethyl;
+formula     C5H7NS;
+reviewStatus interim;
+InChIKey    UWSONZCNXUSTKW-UHFFFAOYSA-N;
+MW          113.178;      // g/mol [origin=calculated method=formula-sum]
+Tc          700.27;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          47.694;      // bar [origin=predictive method=joback]
+omega       0.3239;      // -   [origin=derived method=lee-kesler]
+Tb          455.93;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      45312.1;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.6474034  1892.2749  -48.2608);
+    Trange        (360.0  475.9);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1464.3974 -1.4008041 0.00050247983);
+    Trange        (360.0  455.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.8600741  0.00139027  0);
+    Trange        (360.0  455.9);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.865198;
+        B     1684.8112;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  360.0;
+        Tmax  455.9;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.057567642;
+    B     0;
+    Tc    701.43;
+    n     0.871312;
+    Tmin  360.0;
+    Tmax  455.9;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-12.913509 0.53649774 -0.00036713664 9.858071e-08);
+    Trange        (298.15  1000);
+}

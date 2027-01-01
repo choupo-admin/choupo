@@ -1,0 +1,70 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-piperidone  (C5H9NO)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        2Piperidone;
+formula     C5H9NO;
+reviewStatus interim;
+InChIKey    XUWHAWMETYGRKB-UHFFFAOYSA-N;
+MW          99.133;      // g/mol [origin=calculated method=formula-sum]
+Tc          811.96;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          51.020;      // bar [origin=predictive method=joback]
+omega       0.3760;      // -   [origin=derived method=lee-kesler]
+Tb          532.58;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      58369.4;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.7617931  2104.4392  -90.1088);
+    Trange        (320.0  552.6);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1360.238 -0.96610167 0.00027073608);
+    Trange        (320.0  532.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.6733601  0.00185685  0);
+    Trange        (320.0  532.6);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -11.798251;
+        B     2344.1392;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  320.0;
+        Tmax  532.6;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.5154334;
+        D     -0.00080398;
+        E     0;
+        Tmin  320.0;
+        Tmax  532.6;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.05649025;
+    B     0;
+    Tc    819.36;
+    n     0.561109;
+    Tmin  320.0;
+    Tmax  532.6;
+}

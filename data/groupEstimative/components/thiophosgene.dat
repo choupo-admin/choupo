@@ -1,0 +1,67 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: thiophosgene  (CCl2S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        thiophosgene;
+formula     CCl2S;
+reviewStatus interim;
+InChIKey    ZWZVWGITAAIFPS-UHFFFAOYSA-N;
+MW          114.971;      // g/mol [origin=calculated method=formula-sum]
+Tb          333.57;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      28866.3;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.1142066  1245.6668  -30.3782);
+    Trange        (200.0  353.6);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1960.3099 -1.4442633 0.00045069266);
+    Trange        (200.0  333.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.6201408  4.559e-05  0);
+    Trange        (200.0  333.6);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -9.765645;
+        B     686.92261;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  333.6;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.5084198;
+        D     -0.00198511;
+        E     0;
+        Tmin  200.0;
+        Tmax  333.6;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.070784754;
+    B     0;
+    Tc    513.19;
+    n     0.985857;
+    Tmin  200.0;
+    Tmax  333.6;
+}

@@ -1,0 +1,32 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,4,6-Tribromoresorcinol  (C6H3Br3O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        246Tribromoresorcinol;
+formula     C6H3Br3O2;
+reviewStatus interim;
+InChIKey    YADZSMVDNYXOOB-UHFFFAOYSA-N;
+MW          346.800;      // g/mol [origin=calculated method=formula-sum]
+Tc          925.43;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          102.444;      // bar [origin=predictive method=joback]
+omega       1.2022;      // -   [origin=derived method=lee-kesler]
+Tb          664.13;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      67509.8;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.3640528  2375.8894  -118.99);
+    Trange        (390.0  684.1);
+}
+surfaceTension   // network, screening only
+{
+    A     0.080982812;
+    B     0;
+    Tc    1021.73;
+    n     1.48998;
+    Tmin  390.0;
+    Tmax  664.1;
+}

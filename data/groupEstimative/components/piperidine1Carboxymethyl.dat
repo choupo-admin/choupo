@@ -1,0 +1,76 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: piperidine, 1-carboxymethyl-  (C7H13NO2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        piperidine1Carboxymethyl;
+formula     C7H13NO2;
+reviewStatus interim;
+InChIKey    VRDBIJCCXDEZJN-UHFFFAOYSA-N;
+MW          143.186;      // g/mol [origin=calculated method=formula-sum]
+Tc          730.91;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          39.555;      // bar [origin=predictive method=joback]
+omega       0.7286;      // -   [origin=derived method=lee-kesler]
+Tb          523.29;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      55808.5;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.7166625  2084.7102  -80.7625);
+    Trange        (200.0  543.3);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1335.1764 -0.95328665 0.00027607848);
+    Trange        (200.0  523.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.9903896  0.00190488  0);
+    Trange        (200.0  523.3);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -12.99345;
+        B     2751.1401;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  523.3;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.5490872;
+        D     -0.00115219;
+        E     0;
+        Tmin  200.0;
+        Tmax  523.3;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.056473372;
+    B     0;
+    Tc    805.06;
+    n     0.919656;
+    Tmin  200.0;
+    Tmax  523.3;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-7.322811 0.71089089 -0.00042132023 9.1847552e-08);
+    Trange        (298.15  1000);
+}

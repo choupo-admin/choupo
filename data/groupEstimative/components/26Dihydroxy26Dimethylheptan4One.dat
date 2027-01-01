@@ -14,7 +14,7 @@ MW          174.24;      // g/mol [origin=calculated method=formula-sum]
 Tc          815.78;      // K   [origin=predictive method=joback]
 Pc          30.967;      // bar [origin=predictive method=joback]
 omega       1.3531;      // -   [origin=predictive method=lee-kesler]
-Tb          637.29;      // K   [origin=predictive method=joback]
+Tb          637.29;      // K   [origin=predictive method=joback]  indicative only: Joback runs 40-60 K high here
 HvapTb      73140.0;      // J/mol [origin=predictive method=joback]
 
 vaporPressure
@@ -30,11 +30,13 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 4; } { group CH2; count 1; } { group C; count 2; } { group OH; count 2; } { group CH2CO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 4; } { group CH2; count 1; } { group C; count 2; } { group CH2CO; count 1; } { group OH_t; count 2; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 4; } { group CH2; count 2; } { group C; count 2; } { group OH; count 2; } { group CdO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2,6-dimethyl-2,6-bis(oxidanyl)heptan-4-one" "2,6-dihydroxy-2,6-dimethyl-4-heptanone" "4-heptanone, 2,6-dihydroxy-2,6-dimethyl-" "triacetone alcohol" "triacetonediol" "4-heptanone,2,6-dihydroxy-2,6-dimethyl-" "2,6-dihydroxy-2,6-dimethyl-4-heptanone;triacetone alcohol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -663630.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     557.29;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-371980.0
 }

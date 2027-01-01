@@ -1,0 +1,18 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,4-diaminoanthraquinone  (C14H10N2O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        14Diaminoanthraquinone;
+formula     C14H10N2O2;
+reviewStatus interim;
+InChIKey    FBMQNRKSAWNXBT-UHFFFAOYSA-N;
+MW          238.246;      // g/mol [origin=calculated method=formula-sum]
+Tm          516.27;      // K   [origin=measured doi=10.1021/je8003673]
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.7097881  0.00101612  0);
+    Trange        (516.3  550.0);
+}

@@ -1,0 +1,70 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: benzoic acid, 3-mercapto-  (C7H6O2S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        benzoicAcid3Mercapto;
+formula     C7H6O2S;
+reviewStatus interim;
+InChIKey    RSFDFESMVAIVKO-UHFFFAOYSA-N;
+MW          154.183;      // g/mol [origin=calculated method=formula-sum]
+Tc          854.75;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          49.524;      // bar [origin=predictive method=joback]
+omega       0.7061;      // -   [origin=derived method=lee-kesler]
+Tb          600.00;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      65425.8;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.5881444  2212.0329  -117.277);
+    Trange        (200.0  620.0);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1708.6795 -1.4923318 0.00049904336);
+    Trange        (200.0  600.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.8871601  0.00188939  0);
+    Trange        (200.0  600.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.283533;
+        B     2560.9575;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  600.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.7408014;
+        D     -0.00046133;
+        E     0;
+        Tmin  200.0;
+        Tmax  600.0;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.06814774;
+    B     0;
+    Tc    923.07;
+    n     0.99602;
+    Tmin  200.0;
+    Tmax  600.0;
+}

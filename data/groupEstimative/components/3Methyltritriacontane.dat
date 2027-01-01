@@ -11,16 +11,8 @@ formula     C34H70;
 CAS         14167-69-2;
 InChIKey    GGSUDEKGRQXJSB-UHFFFAOYSA-N;
 MW          478.934;      // g/mol [origin=calculated method=formula-sum]
-Tc          1227.02;      // K   [origin=predictive method=joback]
-Pc          4.996;      // bar [origin=predictive method=joback]
-omega       0.1602;      // -   [origin=predictive method=lee-kesler]
-Tb          977.08;      // K   [origin=predictive method=joback]
-HvapTb      90890.0;      // J/mol [origin=predictive method=joback]
+// Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
 
-vaporPressure
-{
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
-}
 idealGasHeatCapacity
 {
     model         polynomial;   // J/(mol K), T in K [est: joback_gc]
@@ -30,11 +22,13 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 3; } { group CH2; count 30; } { group CH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 3; } { group CH2; count 30; } { group CH; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 3; } { group CH2; count 30; } { group CH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "tritriacontane, 3-methyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -750370.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1470.86;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=232960.0
 }

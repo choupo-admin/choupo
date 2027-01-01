@@ -1,25 +1,73 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: camphor  (C10H16O, CAS 76-22-2)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 1,7,7-trimethylbicyclo[2.2.1]-2-heptanone  (C10H16O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        camphor;
 formula     C10H16O;
+reviewStatus interim;
 CAS         76-22-2;
 InChIKey    DSSYKIVIOFKYAU-UHFFFAOYSA-N;
 MW          152.237;      // g/mol [origin=calculated method=formula-sum]
-Tc          742.75;      // K   [origin=predictive method=joback]
+Tc          716.99;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          30.830;      // bar [origin=predictive method=joback]
-omega       0.3868;      // -   [origin=predictive method=lee-kesler]
-Tb          509.78;      // K   [origin=predictive method=joback]
-HvapTb      39488.0;      // J/mol [origin=predictive method=joback]
+omega       0.3868;      // -   [origin=derived method=lee-kesler]
+Tb          492.10;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      43569.3;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.0294879  1722.8235  -63.9377);
+    Trange        (460.0  512.1);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1183.018 -0.7917253 0.00020714928);
+    Trange        (460.0  492.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.0709956  0.00157483  0);
+    Trange        (460.0  492.1);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -11.607885;
+        B     1752.2859;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  460.0;
+        Tmax  492.1;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.8162792;
+        D     -0.00102144;
+        E     0;
+        Tmin  460.0;
+        Tmax  492.1;
+    }
+}
+surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
+{
+    A     0.039567279;
+    B     0;
+    Tc    757.08;
+    n     0.700096;
+    Tmin  460.0;
+    Tmax  492.1;
 }
 idealGasHeatCapacity
 {
@@ -27,14 +75,16 @@ idealGasHeatCapacity
     coefficients  (-169.42 1.63506 -0.00168 7.313e-07);
     Trange        (200 1000);
 }
-groups
-{
-    unifac ( { group CH3; count 3; } { group CH2; count 2; } { group CH; count 1; } { group C; count 2; } { group CH2CO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
-    joback ( { group CH3; count 3; } { group CH2_ring; count 3; } { group CH_ring; count 1; } { group C_ring; count 2; } { group CdO_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
-}
-aliases     ( "4,7,7-trimethylbicyclo[2.2.1]heptan-3-one" "dl-camphor" "2-bornanone" "2-camphanone" "kampfer" "l-(-)-camphor" "formosa camphor" "laurel camphor" "gum camphor" "root bark oil" "spirit of camphor" "bornan-2-one" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -237850.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     402.83;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=1440.0
 }
+groups
+{
+    unifac ( { group CH3; count 3; } { group CH2; count 2; } { group CH; count 1; } { group C; count 2; } { group CH2CO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 3; } { group CH2CO; count 1; } { group c-CH2; count 2; } { group c-CH; count 1; } { group c-C; count 2; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 3; } { group CH2_ring; count 3; } { group CH_ring; count 1; } { group C_ring; count 2; } { group CdO_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "4,7,7-trimethylbicyclo[2.2.1]heptan-3-one" "dl-camphor" "2-bornanone" "2-camphanone" "kampfer" "l-(-)-camphor" "formosa camphor" "laurel camphor" "gum camphor" "root bark oil" "spirit of camphor" "bornan-2-one" );

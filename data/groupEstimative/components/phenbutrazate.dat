@@ -11,16 +11,8 @@ formula     C23H29NO3;
 CAS         4378-36-3;
 InChIKey    BAQKJENAVQLANS-UHFFFAOYSA-N;
 MW          367.489;      // g/mol [origin=calculated method=formula-sum]
-Tc          1117.27;      // K   [origin=predictive method=joback]
-Pc          14.624;      // bar [origin=predictive method=joback]
-omega       0.9746;      // -   [origin=predictive method=lee-kesler]
-Tb          886.98;      // K   [origin=predictive method=joback]
-HvapTb      84864.0;      // J/mol [origin=predictive method=joback]
+// Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
 
-vaporPressure
-{
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
-}
 idealGasHeatCapacity
 {
     model         polynomial;   // J/(mol K), T in K [est: joback_gc]
@@ -35,6 +27,7 @@ groups
 aliases     ( "2-(3-methyl-2-phenyl-morpholin-4-yl)ethyl 2-phenylbutanoate" "fenbutrazate" "fenbutrazatum" "phenbutrazatum" "nethanol" "fenbutrazatum [inn-latin]" "2-(3-methyl-2-phenylmorpholino)ethyl 2-phenylbutyrate" "2-(3-methyl-2-phenylmorpholin-4-yl)ethyl 2-phenylbutanoate" "alpha-phenylbutyric acid, 2-(3-methyl-2-phenylmorpholino)ethyl ester" "butyric acid, 2-phenyl-, 2-(3-methyl-2-phenylmorpholino)ethyl ester" "fenbutrazato" "fenbutrazate [inn]" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -391880.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     752.81;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=108290.0
 }

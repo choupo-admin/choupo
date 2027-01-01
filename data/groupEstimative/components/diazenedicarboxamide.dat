@@ -1,0 +1,36 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Diazenedicarboxamide  (C2H4N4O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        diazenedicarboxamide;
+formula     C2H4N4O2;
+reviewStatus interim;
+InChIKey    XOZUGNYVDXMRKW-UHFFFAOYSA-N;
+MW          116.080;      // g/mol [origin=calculated method=formula-sum]
+Tc          770.83;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          48.766;      // bar [origin=predictive method=joback]
+omega       0.8952;      // -   [origin=derived method=lee-kesler]
+Tb          557.01;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      66342.5;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (5.0469061  2275.3829  -105.655);
+    Trange        (500.0  577.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.7597457  0.00206253  0);
+    Trange        (500.0  557.0);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -275151.0;      // J/mol ideal gas [network, indicative only]
+    s_298     328.372;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 88331.0; }
+}

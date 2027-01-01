@@ -1,25 +1,73 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 1-nonanethiol  (C9H20S, CAS 1455-21-6)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: nonanethiol  (C9H20S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        1Nonanethiol;
 formula     C9H20S;
+reviewStatus interim;
 CAS         1455-21-6;
 InChIKey    ZVEZMVFBMOOHAT-UHFFFAOYSA-N;
 MW          160.319;      // g/mol [origin=calculated method=formula-sum]
-Tc          652.21;      // K   [origin=predictive method=joback]
+Tc          688.64;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          24.556;      // bar [origin=predictive method=joback]
-omega       0.5190;      // -   [origin=predictive method=lee-kesler]
-Tb          468.38;      // K   [origin=predictive method=joback]
-HvapTb      42365.0;      // J/mol [origin=predictive method=joback]
+omega       0.5190;      // -   [origin=derived method=lee-kesler]
+Tb          494.54;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      48839.1;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.3471743  1807.0183  -78.3196);
+    Trange        (260.0  514.5);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1121.5077 -1.0641177 0.00038525406);
+    Trange        (260.0  494.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.3060851  0.00154266  0);
+    Trange        (260.0  494.5);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.683805;
+        B     1588.2656;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  260.0;
+        Tmax  494.5;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.5517032;
+        D     -0.00152219;
+        E     0;
+        Tmin  260.0;
+        Tmax  494.5;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.053473275;
+    B     0;
+    Tc    760.84;
+    n     1.32236;
+    Tmin  260.0;
+    Tmax  494.5;
 }
 idealGasHeatCapacity
 {
@@ -27,14 +75,16 @@ idealGasHeatCapacity
     coefficients  (9.598 0.88612 -0.0004882 1.015e-07);
     Trange        (200 1000);
 }
-groups
-{
-    unifac ( { group CH3; count 1; } { group CH2; count 7; } { group CH2SH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
-    joback ( { group CH3; count 1; } { group CH2; count 8; } { group SH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
-}
-aliases     ( "nonane-1-thiol" "n-nonyl mercaptan" "nonylthiol" "nonyl mercaptan" "mercaptan c9" "1-nonyl mercaptan" "n-nonylmercaptan" "q791" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -190610.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     569.11;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=54290.0
 }
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2; count 7; } { group CH2SH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 7; } { group CH2SH; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH2; count 8; } { group SH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "nonane-1-thiol" "n-nonyl mercaptan" "nonylthiol" "nonyl mercaptan" "mercaptan c9" "1-nonyl mercaptan" "n-nonylmercaptan" "q791" );

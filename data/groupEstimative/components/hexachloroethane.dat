@@ -1,25 +1,73 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: hexachloroethane  (C2Cl6, CAS 67-72-1)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: hexachloroethane  (C2Cl6)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        hexachloroethane;
 formula     C2Cl6;
+reviewStatus interim;
 CAS         67-72-1;
 InChIKey    VHHHONWQHHHLTI-UHFFFAOYSA-N;
 MW          236.722;      // g/mol [origin=calculated method=formula-sum]
-Tc          710.98;      // K   [origin=predictive method=joback]
+Tc          690.98;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          39.357;      // bar [origin=predictive method=joback]
-omega       0.2650;      // -   [origin=predictive method=lee-kesler]
-Tb          463.48;      // K   [origin=predictive method=joback]
-HvapTb      43764.0;      // J/mol [origin=predictive method=joback]
+omega       0.2650;      // -   [origin=derived method=lee-kesler]
+Tb          450.44;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      41263.8;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.2204485  1672.2524  -53.6804);
+    Trange        (310.0  470.4);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (2026.2605 -1.0468561 0.00022912671);
+    Trange        (310.0  450.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.9962566  0.00095013  0);
+    Trange        (310.0  450.4);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -10.802207;
+        B     1465.3898;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  310.0;
+        Tmax  450.4;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.9377762;
+        D     -0.00148229;
+        E     0;
+        Tmin  310.0;
+        Tmax  450.4;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.054131519;
+    B     0;
+    Tc    692.99;
+    n     0.951901;
+    Tmin  310.0;
+    Tmax  450.4;
 }
 idealGasHeatCapacity
 {
@@ -27,14 +75,16 @@ idealGasHeatCapacity
     coefficients  (29.47 0.4862 -0.000551 2.104e-07);
     Trange        (200 1000);
 }
-groups
-{
-    unifac ( { group CCl3; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
-    joback ( { group C; count 2; } { group Cl; count 6; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
-}
-aliases     ( "1,1,1,2,2,2-hexakis(chloranyl)ethane" "perchloroethane" "avlothane" "ethane, hexachloro-" "carbon hexachloride" "ethylene hexachloride" "distokal" "distopan" "distopin" "falkitol" "mottenhexe" "phenohep" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -196550.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     356.69;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-99940.0
 }
+groups
+{
+    unifac ( { group CCl3; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CCl3; count 2; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group C; count 2; } { group Cl; count 6; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1,1,1,2,2,2-hexakis(chloranyl)ethane" "perchloroethane" "avlothane" "ethane, hexachloro-" "carbon hexachloride" "ethylene hexachloride" "distokal" "distopan" "distopin" "falkitol" "mottenhexe" "phenohep" );

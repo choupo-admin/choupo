@@ -1,25 +1,61 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: di-n-hexadecyl sebacate  (C42H82O4, CAS 26719-48-2)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: Dihexadecyl sebacate  (C42H82O4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        diNHexadecylSebacate;
 formula     C42H82O4;
+reviewStatus interim;
 CAS         26719-48-2;
 InChIKey    QTDJUGJAGNDLKQ-UHFFFAOYSA-N;
 MW          651.114;      // g/mol [origin=calculated method=formula-sum]
-Tc          1858.44;      // K   [origin=predictive method=joback]
-Pc          3.642;      // bar [origin=predictive method=joback]
-omega       -0.4700;      // -   [origin=predictive method=lee-kesler]
-Tb          1277.00;      // K   [origin=predictive method=joback]
-HvapTb      123900.0;      // J/mol [origin=predictive method=joback]
-
-vaporPressure
+liquidDensity
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         polynomial;   // network, screening only
+    coefficients  (1125.3179 -0.94131668 0.00030817878);
+    Trange        (200.0  550.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  6.9402863  0.00100376  0);
+    Trange        (200.0  550.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.226275;
+        B     2634.4312;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  550.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.49961;
+        D     -0.00092145;
+        E     0;
+        Tmin  200.0;
+        Tmax  550.0;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.11313646;
+    B     0;
+    Tc    1153.85;
+    n     3.98308;
+    Tmin  200.0;
+    Tmax  550.0;
 }
 idealGasHeatCapacity
 {
@@ -27,14 +63,16 @@ idealGasHeatCapacity
     coefficients  (15.528 3.88424 -0.0020718 3.744e-07);
     Trange        (200 1000);
 }
-groups
-{
-    unifac ( { group CH3; count 2; } { group CH2; count 36; } { group CH2COO; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
-    joback ( { group CH3; count 2; } { group CH2; count 38; } { group COO; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
-}
-aliases     ( "dihexadecyl decanedioate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1544770.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1894.57;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-317980.0
 }
+groups
+{
+    unifac ( { group CH3; count 2; } { group CH2; count 36; } { group CH2COO; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 36; } { group CH2COO; count 2; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group CH2; count 38; } { group COO; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "dihexadecyl decanedioate" );

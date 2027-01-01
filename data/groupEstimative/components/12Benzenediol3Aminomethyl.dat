@@ -1,0 +1,58 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,2-Benzenediol, 3-aminomethyl-  (C7H9NO2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        12Benzenediol3Aminomethyl;
+formula     C7H9NO2;
+reviewStatus interim;
+InChIKey    OALRPMSYTYFUEP-UHFFFAOYSA-N;
+MW          139.154;      // g/mol [origin=calculated method=formula-sum]
+Tc          822.48;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          68.984;      // bar [origin=predictive method=joback]
+omega       0.9516;      // -   [origin=derived method=lee-kesler]
+Tb          585.57;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      68554.9;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.888429  2282.9184  -118.018);
+    Trange        (200.0  605.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.1833026  0.00150572  0);
+    Trange        (200.0  585.6);
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.4840404;
+        D     -0.00048193;
+        E     0;
+        Tmin  200.0;
+        Tmax  585.6;
+    }
+}
+surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
+{
+    A     0.074481193;
+    B     0;
+    Tc    900.88;
+    n     1.04392;
+    Tmin  200.0;
+    Tmax  585.6;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -245843.5;      // J/mol ideal gas [network, indicative only]
+    s_298     422.011;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 86359.0; }
+}

@@ -1,25 +1,47 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 1,10-cycloicosanedione  (C20H36O2, CAS 14113-56-5)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 1,10-cycloeicosanedione  (C20H36O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        110Cycloicosanedione;
 formula     C20H36O2;
+reviewStatus interim;
 CAS         14113-56-5;
 InChIKey    LDGQUFYTSFGKFE-UHFFFAOYSA-N;
 MW          308.506;      // g/mol [origin=calculated method=formula-sum]
-Tc          1159.17;      // K   [origin=predictive method=joback]
+Tc          904.30;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          16.259;      // bar [origin=predictive method=joback]
-omega       0.6291;      // -   [origin=predictive method=lee-kesler]
-Tb          876.84;      // K   [origin=predictive method=joback]
-HvapTb      71754.0;      // J/mol [origin=predictive method=joback]
+omega       0.6291;      // -   [origin=derived method=lee-kesler]
+Tb          684.05;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      57929.6;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.6831567  2091.2755  -115.369);
+    Trange        (370.0  704.0);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1182.3618 -0.71166932 0.00016747784);
+    Trange        (370.0  684.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  6.0919626  0.00127362  0);
+    Trange        (370.0  684.0);
+}
+surfaceTension   // network, screening only
+{
+    A     0.0557284;
+    B     0;
+    Tc    1052.38;
+    n     1.26016;
+    Tmin  370.0;
+    Tmax  684.0;
 }
 idealGasHeatCapacity
 {
@@ -27,14 +49,16 @@ idealGasHeatCapacity
     coefficients  (-85.67 1.5814 -6.3e-05 -3.8e-07);
     Trange        (200 1000);
 }
-groups
-{
-    unifac ( { group CH2; count 16; } { group CH2CO; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
-    joback ( { group CH2_ring; count 18; } { group CdO_ring; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
-}
-aliases     ( "cycloicosane-1,10-dione" "1,10-cycloeicosanedione" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -743110.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1068.26;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-264900.0
 }
+groups
+{
+    unifac ( { group CH2; count 16; } { group CH2CO; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2CO; count 2; } { group c-CH2; count 16; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2_ring; count 18; } { group CdO_ring; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "cycloicosane-1,10-dione" "1,10-cycloeicosanedione" );

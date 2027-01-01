@@ -1,0 +1,11 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: quinazoline, 2,4-diamino-8-ethyl-  (C10H12N4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        quinazoline24Diamino8Ethyl;
+formula     C10H12N4;
+reviewStatus interim;
+InChIKey    UXGODLMTNRKWLV-UHFFFAOYSA-N;
+MW          188.234;      // g/mol [origin=calculated method=formula-sum]

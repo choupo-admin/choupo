@@ -1,0 +1,11 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Phosphocreatine  (C4H10N3O5P)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        phosphocreatine;
+formula     C4H10N3O5P;
+reviewStatus interim;
+InChIKey    DRBBFCLWYRJSJZ-UHFFFAOYSA-N;
+MW          211.114;      // g/mol [origin=calculated method=formula-sum]

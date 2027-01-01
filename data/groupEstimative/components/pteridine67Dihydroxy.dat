@@ -1,0 +1,17 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pteridine, 6,7-dihydroxy-  (C6H4N4O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        pteridine67Dihydroxy;
+formula     C6H4N4O2;
+reviewStatus interim;
+InChIKey    HNSVDKLARSSFGE-UHFFFAOYSA-N;
+MW          164.124;      // g/mol [origin=calculated method=formula-sum]
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, expected within the project tolerance at 298.15 K; group-contribution shape
+    coefficients  (3.4525064 0.50412277 -0.00032775488 6.6841648e-08);
+    Trange        (298.15  1000);
+}

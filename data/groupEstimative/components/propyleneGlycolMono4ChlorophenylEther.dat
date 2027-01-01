@@ -1,0 +1,83 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: propylene glycol mono(4-chlorophenyl) ether  (C9H11ClO2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        propyleneGlycolMono4ChlorophenylEther;
+formula     C9H11ClO2;
+reviewStatus interim;
+InChIKey    UYVYYJPYMOXMKC-UHFFFAOYSA-N;
+MW          186.635;      // g/mol [origin=calculated method=formula-sum]
+Tc          742.06;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          33.802;      // bar [origin=predictive method=joback]
+omega       0.9264;      // -   [origin=derived method=lee-kesler]
+Tb          551.90;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      58049.6;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.6371323  2154.789  -86.6487);
+    Trange        (200.0  571.9);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1490.3068 -1.1258998 0.00033920289);
+    Trange        (200.0  551.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.3403718  0.00141549  0);
+    Trange        (200.0  551.9);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -14.423048;
+        B     3028.6475;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  551.9;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.8433372;
+        D     -0.00029099;
+        E     0;
+        Tmin  200.0;
+        Tmax  551.9;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.059791223;
+    B     0;
+    Tc    849.08;
+    n     1.01666;
+    Tmin  200.0;
+    Tmax  551.9;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-15.788893 0.91495274 -0.00063702448 1.7918409e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -309994.0;      // J/mol ideal gas [network, indicative only]
+    s_298     509.230;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 85754.0; }
+}

@@ -11,16 +11,8 @@ formula     C19H21NO4;
 CAS         2784-73-8;
 InChIKey    JJGYGPZNTOPXGV-SSTWWWIQSA-N;
 MW          327.38;      // g/mol [origin=calculated method=formula-sum]
-Tc          1106.08;      // K   [origin=predictive method=joback]
-Pc          23.680;      // bar [origin=predictive method=joback]
-omega       1.1941;      // -   [origin=predictive method=lee-kesler]
-Tb          866.61;      // K   [origin=predictive method=joback]
-HvapTb      86774.0;      // J/mol [origin=predictive method=joback]
+// Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
 
-vaporPressure
-{
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
-}
 idealGasHeatCapacity
 {
     model         polynomial;   // J/(mol K), T in K [est: joback_gc]
@@ -35,6 +27,7 @@ groups
 aliases     ( "[(4r,4ar,7s,7ar,12bs)-3-methyl-9-oxidanyl-2,4,4a,7,7a,13-hexahydro-1h-4,12-methanobenzofuro[3,2-e]isoquinoline-7-yl] ethanoate" "6-o-monoacetylmorphine" "monoacetylmorphine" "morphine 6-acetate" "6-o-acetylmorphine" "o(sup 6)-monoacetylmorphine" "6-mam" "6-monoacetylmorphine" "7,8-didehydro-4,5alpha-epoxy-17-methylmorphinan-3,6alpha-diol 6-acetate" "morphinan-3,6-alpha-diol, 7,8-didehydro-4,5-alpha-epoxy-17-methyl-, 6-acetate" "morphinan-3,6-diol, 7,8-didehydro-4,5-epoxy-17-methyl-, (5alpha,6alpha)-, 6-acetate" "morphine 6-acetate hydrochloride" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -430920.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     428.67;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=33780.0
 }

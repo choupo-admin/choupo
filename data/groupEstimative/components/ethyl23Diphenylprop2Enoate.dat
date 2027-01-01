@@ -11,16 +11,8 @@ formula     C17H16O2;
 CAS         24446-63-7;
 InChIKey    LHBZQXYESNTQML-UHFFFAOYSA-N;
 MW          252.313;      // g/mol [origin=calculated method=formula-sum]
-Tc          944.01;      // K   [origin=predictive method=joback]
-Pc          22.125;      // bar [origin=predictive method=joback]
-omega       0.7093;      // -   [origin=predictive method=lee-kesler]
-Tb          704.18;      // K   [origin=predictive method=joback]
-HvapTb      65433.0;      // J/mol [origin=predictive method=joback]
+// Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
 
-vaporPressure
-{
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
-}
 idealGasHeatCapacity
 {
     model         polynomial;   // J/(mol K), T in K [est: joback_gc]
@@ -30,11 +22,13 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 1; } { group CH2; count 1; } { group CH=C; count 1; } { group ACH; count 10; } { group AC; count 2; } { group COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 1; } { group CH=C; count 1; } { group ACH; count 10; } { group AC; count 2; } { group COO; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2; count 1; } { group dCH; count 1; } { group dC; count 1; } { group dCH_ring; count 10; } { group dC_ring; count 2; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "ethyl (2z)-2,3-diphenylprop-2-enoate" "benzeneacetic acid, a-(phenylmethylene)-, ethyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -131000.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     645.9;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=78380.0
 }

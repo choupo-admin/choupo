@@ -1,0 +1,63 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,3-bis(bromomethyl)quinoxaline  (C10H8Br2N2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        23BisBromomethylQuinoxaline;
+formula     C10H8Br2N2;
+reviewStatus interim;
+InChIKey    LHKFFORGJVELPC-UHFFFAOYSA-N;
+MW          315.996;      // g/mol [origin=calculated method=formula-sum]
+Tc          913.06;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          44.922;      // bar [origin=predictive method=joback]
+omega       0.8287;      // -   [origin=derived method=lee-kesler]
+Tb          657.42;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      63981.4;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.2324824  2310.478  -110.792);
+    Trange        (430.0  677.4);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (2130.9007 -1.8811044 0.0005936535);
+    Trange        (430.0  657.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.4445615  0.00142829  0);
+    Trange        (430.0  657.4);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -14.254278;
+        B     3169.752;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  430.0;
+        Tmax  657.4;
+    }
+}
+surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
+{
+    A     0.068077392;
+    B     0;
+    Tc    1011.42;
+    n     1.65291;
+    Tmin  430.0;
+    Tmax  657.4;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-32.762536 0.99317344 -0.00078277862 2.4339157e-07);
+    Trange        (298.15  1000);
+}

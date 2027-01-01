@@ -11,16 +11,8 @@ formula     C16H28O6S;
 CAS         158706-64-0;
 InChIKey    BBWHBDNZYLHMKK-UHFFFAOYSA-N;
 MW          348.454;      // g/mol [origin=calculated method=formula-sum]
-Tc          1100.70;      // K   [origin=predictive method=joback]
-Pc          13.996;      // bar [origin=predictive method=joback]
-omega       1.0967;      // -   [origin=predictive method=lee-kesler]
-Tb          886.41;      // K   [origin=predictive method=joback]
-HvapTb      89333.0;      // J/mol [origin=predictive method=joback]
+// Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
 
-vaporPressure
-{
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
-}
 idealGasHeatCapacity
 {
     model         polynomial;   // J/(mol K), T in K [est: joback_gc]
@@ -30,11 +22,13 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 4; } { group CH2; count 3; } { group CH2=C; count 2; } { group CH2COO; count 1; } { group COOH; count 1; } { group CH2SH; count 1; } { group COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 4; } { group CH2; count 3; } { group CH2=C; count 2; } { group CH2COO; count 1; } { group COOH; count 1; } { group CH2SH; count 1; } { group COO; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 4; } { group CH2; count 5; } { group dCH2; count 2; } { group dC; count 2; } { group COOH; count 1; } { group COO; count 2; } { group SH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-propenoic acid, 2-methyl-, telomer with butyl 2-methyl-2-propenoate and methyl 3-mercaptopropanoate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1311880.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1195.29;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-902360.0
 }

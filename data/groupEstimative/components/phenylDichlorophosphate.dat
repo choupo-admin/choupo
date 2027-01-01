@@ -1,0 +1,67 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: phenyl dichlorophosphate  (C6H5Cl2O2P)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        phenylDichlorophosphate;
+formula     C6H5Cl2O2P;
+reviewStatus interim;
+InChIKey    TXFOLHZMICYNRM-UHFFFAOYSA-N;
+MW          210.978;      // g/mol [origin=calculated method=formula-sum]
+Tb          519.57;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      51606.4;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.5170977  2038.2704  -67.7687);
+    Trange        (200.0  539.6);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1787.4744 -1.3706131 0.00042138527);
+    Trange        (200.0  519.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.2212736  0.0011671  0);
+    Trange        (200.0  519.6);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -11.991827;
+        B     1959.7074;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  519.6;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.9208698;
+        D     -0.00050496;
+        E     0;
+        Tmin  200.0;
+        Tmax  519.6;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.066260895;
+    B     0;
+    Tc    799.35;
+    n     1.04732;
+    Tmin  200.0;
+    Tmax  519.6;
+}

@@ -30,11 +30,13 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH2; count 1; } { group CH3COO; count 1; } { group Br; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 1; } { group CH3COO; count 1; } { group Br; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2; count 1; } { group Br; count 1; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "bromomethyl ethanoate" "brommethylacetat" "bromomethanol acetate" "methanol, bromo-, acetate" "methanol, 1-bromo-, 1-acetate" "acetoxymethyl bromide" "acetyloxymethyl bromide" "1-bromomethanol 1-acetate" "1-bromomethanol 1-acetate;acetyloxymethyl bromide" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -396200.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     375.19;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-321670.0
 }

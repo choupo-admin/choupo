@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: meso-1,2,3,4-butanetetrol  (C4H10O4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        meso1234Butanetetrol;
+formula     C4H10O4;
+reviewStatus interim;
+InChIKey    UNXHWFMMPAWVPI-ZXZARUISSA-N;
+MW          122.120;      // g/mol [origin=calculated method=formula-sum]
+Tc          811.17;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          67.407;      // bar [origin=predictive method=joback]
+omega       2.3717;      // -   [origin=derived method=lee-kesler]
+Tb          651.75;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      67331.1;      // J/mol [origin=derived method=Clapeyron]
+Tm          392.18;      // K   [origin=measured doi=10.1016/j.fluid.2015.06.002,10.1016/j.jct.2017.08.004,10.1016/j.tca.2014.09.022,10.1016/j.tca.2015.12.010]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.3254018  2253.6906  -130.02);
+    Trange        (392.2  671.7);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1946.8275 -2.2360756 0.00086755521);
+    Trange        (392.2  651.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // measured-fit
+    // sources: doi:10.1016/j.jct.2017.08.004
+    coefficients  (0  0  5.8774499  -1.215e-05  0);
+    Trange        (392.2  651.7);
+}
+surfaceTension   // network, screening only
+{
+    A     0.10752513;
+    B     0;
+    Tc    1002.68;
+    n     1.66771;
+    Tmin  392.2;
+    Tmax  651.7;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (32.992074 0.48565497 -0.00020747872 1.0994374e-08);
+    Trange        (298.15  1000);
+}

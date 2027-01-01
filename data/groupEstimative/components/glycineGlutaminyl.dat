@@ -1,0 +1,29 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: glycine, glutaminyl-  (C7H13N3O4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        glycineGlutaminyl;
+formula     C7H13N3O4;
+reviewStatus interim;
+InChIKey    JEFZIKRIDLHOIF-BYPYZUCNSA-N;
+MW          203.198;      // g/mol [origin=calculated method=formula-sum]
+Tc          813.15;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          42.166;      // bar [origin=predictive method=joback]
+omega       1.6498;      // -   [origin=derived method=lee-kesler]
+Tb          638.94;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      43991.5;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (3.0935451  1693.9695  -90.3431);
+    Trange        (200.0  658.9);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (27.783726 0.73400963 -0.00035040555 2.9733732e-08);
+    Trange        (298.15  1000);
+}

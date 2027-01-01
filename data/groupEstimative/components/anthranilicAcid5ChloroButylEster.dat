@@ -14,7 +14,7 @@ MW          227.688;      // g/mol [origin=calculated method=formula-sum]
 Tc          876.52;      // K   [origin=predictive method=joback]
 Pc          26.353;      // bar [origin=predictive method=joback]
 omega       0.8360;      // -   [origin=predictive method=lee-kesler]
-Tb          656.10;      // K   [origin=predictive method=joback]
+Tb          656.10;      // K   [origin=predictive method=joback]  indicative only: Joback runs 40-60 K high here
 HvapTb      66113.0;      // J/mol [origin=predictive method=joback]
 
 vaporPressure
@@ -30,11 +30,13 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 1; } { group CH2; count 3; } { group ACH; count 3; } { group AC; count 1; } { group ACNH2; count 1; } { group ACCl; count 1; } { group COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 3; } { group ACH; count 3; } { group AC; count 1; } { group ACNH2; count 1; } { group ACCl; count 1; } { group COO; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2; count 3; } { group dCH_ring; count 3; } { group dC_ring; count 3; } { group Cl; count 1; } { group COO; count 1; } { group NH2; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "butyl 2-azanyl-5-chloranyl-benzoate" "butyl 2-amino-5-chlorobenzoate" "butyl 2-amino-5-chloro-benzoate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -356010.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     602.02;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-120960.0
 }

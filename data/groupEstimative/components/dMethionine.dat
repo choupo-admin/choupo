@@ -14,7 +14,7 @@ MW          149.208;      // g/mol [origin=calculated method=formula-sum]
 Tc          825.30;      // K   [origin=predictive method=joback]
 Pc          42.887;      // bar [origin=predictive method=joback]
 omega       0.8805;      // -   [origin=predictive method=lee-kesler]
-Tb          600.38;      // K   [origin=predictive method=joback]
+Tb          600.38;      // K   [origin=predictive method=joback]  indicative only: Joback runs 40-60 K high here
 HvapTb      60958.0;      // J/mol [origin=predictive method=joback]
 
 vaporPressure
@@ -30,11 +30,13 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH2; count 2; } { group CHNH2; count 1; } { group COOH; count 1; } { group CH3S; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 2; } { group CHNH2; count 1; } { group COOH; count 1; } { group CH3S; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2; count 2; } { group CH; count 1; } { group COOH; count 1; } { group NH2; count 1; } { group S; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "(2r)-2-azanyl-4-methylsulfanyl-butanoic acid" "(r)-methionine" "h-d-met-oh" "r-methionine" "d-methionin" "d-2-amino-4-(methylthio)butanoic acid" "d-2-amino-4-(methylthio)butyric acid" "(r)-2-amino-4-(methylthio)butanoic acid" "(r)-2-amino-4-(methylmercapto)butyric acid" "(2r)-2-amino-4-(methylsulfanyl)butanoic acid" "methionine" "med" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -426420.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     507.36;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-255560.0
 }

@@ -1,25 +1,73 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: tetrahydrothiopyran-4-one  (C5H8OS, CAS 1072-72-6)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: tetrahydro-4H-thiopyran-4-one  (C5H8OS)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        tetrahydrothiopyran4One;
 formula     C5H8OS;
+reviewStatus interim;
 CAS         1072-72-6;
 InChIKey    OVRJVKCZJCNSOW-UHFFFAOYSA-N;
 MW          116.178;      // g/mol [origin=calculated method=formula-sum]
-Tc          701.61;      // K   [origin=predictive method=joback]
+Tc          747.35;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          48.834;      // bar [origin=predictive method=joback]
-omega       0.3072;      // -   [origin=predictive method=lee-kesler]
-Tb          453.87;      // K   [origin=predictive method=joback]
-HvapTb      37521.0;      // J/mol [origin=predictive method=joback]
+omega       0.3072;      // -   [origin=derived method=lee-kesler]
+Tb          483.46;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      46354.2;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.5159433  1963.7268  -48.0673);
+    Trange        (350.0  503.5);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1390.5256 -0.86611368 0.00021886632);
+    Trange        (350.0  483.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.7588746  0.00152338  0);
+    Trange        (350.0  483.5);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -10.839621;
+        B     1537.1516;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  350.0;
+        Tmax  483.5;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.6449988;
+        D     -0.00088296;
+        E     0;
+        Tmin  350.0;
+        Tmax  483.5;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.054766154;
+    B     0;
+    Tc    747.35;
+    n     0.550193;
+    Tmin  350.0;
+    Tmax  483.5;
 }
 idealGasHeatCapacity
 {
@@ -27,14 +75,16 @@ idealGasHeatCapacity
     coefficients  (-14.95 0.47351 -0.0001593 -1.81e-08);
     Trange        (200 1000);
 }
-groups
-{
-    unifac ( { group CH2; count 2; } { group CH2CO; count 1; } { group CH2S; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
-    joback ( { group CH2_ring; count 4; } { group CdO_ring; count 1; } { group S_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
-}
-aliases     ( "thian-4-one" "tetrahydro-4h-thiopyran-4-one" "4-oxothiane" "4-thiacyclohexanone" "1-thiacyclohexan-4-one" "4h-thiopyran-4-one, tetrahydro-" "penthianone" "tetrahydrothiopyranone" "4-oxotetrahydrothiopyran" "tetrahydro-4-thiopyrone" "tetrahydro-1,4-thiapyrone" "tetrahydro-2h-thiopyran-4-one" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -164310.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     334.0;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-59350.0
 }
+groups
+{
+    unifac ( { group CH2; count 2; } { group CH2CO; count 1; } { group CH2S; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2CO; count 1; } { group c-CH2; count 2; } { group CH2S; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2_ring; count 4; } { group CdO_ring; count 1; } { group S_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "thian-4-one" "tetrahydro-4h-thiopyran-4-one" "4-oxothiane" "4-thiacyclohexanone" "1-thiacyclohexan-4-one" "4h-thiopyran-4-one, tetrahydro-" "penthianone" "tetrahydrothiopyranone" "4-oxotetrahydrothiopyran" "tetrahydro-4-thiopyrone" "tetrahydro-1,4-thiapyrone" "tetrahydro-2h-thiopyran-4-one" );

@@ -1,0 +1,71 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3-bromo-2-pentanone  (C5H9BrO)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        3Bromo2Pentanone;
+formula     C5H9BrO;
+reviewStatus interim;
+InChIKey    VKJQRFXZZVMMGA-UHFFFAOYSA-N;
+MW          165.030;      // g/mol [origin=calculated method=formula-sum]
+Tc          636.39;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          41.197;      // bar [origin=predictive method=joback]
+omega       0.4690;      // -   [origin=derived method=lee-kesler]
+Tb          433.76;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      40891.0;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.3102215  1632.1969  -54.5789);
+    Trange        (200.0  453.8);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.431473;
+        B     1478.5366;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  433.8;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.7730038;
+        D     -0.00133291;
+        E     0;
+        Tmin  200.0;
+        Tmax  433.8;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.061973737;
+    B     0;
+    Tc    667.33;
+    n     1.07836;
+    Tmin  200.0;
+    Tmax  433.8;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-4.8362427 0.58899329 -0.00039297444 1.0714544e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -258236.0;      // J/mol ideal gas [network, indicative only]
+    s_298     419.225;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 49770.0; }
+}

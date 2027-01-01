@@ -1,25 +1,73 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: n-octylcyclopentane  (C13H26, CAS 1795-20-6)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: octylcyclopentane  (C13H26)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        nOctylcyclopentane;
 formula     C13H26;
+reviewStatus interim;
 CAS         1795-20-6;
 InChIKey    HARXDULSBROLME-UHFFFAOYSA-N;
 MW          182.351;      // g/mol [origin=calculated method=formula-sum]
-Tc          695.89;      // K   [origin=predictive method=joback]
+Tc          707.34;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          19.136;      // bar [origin=predictive method=joback]
-omega       0.5405;      // -   [origin=predictive method=lee-kesler]
-Tb          512.32;      // K   [origin=predictive method=joback]
-HvapTb      44789.0;      // J/mol [origin=predictive method=joback]
+omega       0.5405;      // -   [origin=derived method=lee-kesler]
+Tb          520.75;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      48671.6;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.0171822  1716.4921  -92.8554);
+    Trange        (230.0  540.8);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1078.0204 -1.0121705 0.00036358462);
+    Trange        (230.0  520.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.4240001  0.0015589  0);
+    Trange        (230.0  520.8);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.907191;
+        B     1748.6465;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  230.0;
+        Tmax  520.8;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.5860854;
+        D     -0.00152833;
+        E     0;
+        Tmin  230.0;
+        Tmax  520.8;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.054565229;
+    B     0;
+    Tc    801.16;
+    n     1.46537;
+    Tmin  230.0;
+    Tmax  520.8;
 }
 idealGasHeatCapacity
 {
@@ -27,14 +75,16 @@ idealGasHeatCapacity
     coefficients  (-69.413 1.37052 -0.0008108 1.83e-07);
     Trange        (200 1000);
 }
-groups
-{
-    unifac ( { group CH3; count 1; } { group CH2; count 11; } { group CH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
-    joback ( { group CH3; count 1; } { group CH2; count 7; } { group CH2_ring; count 4; } { group CH_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
-}
-aliases     ( "octylcyclopentane" "cyclopentane, octyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -251170.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     611.96;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=95130.0
 }
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2; count 11; } { group CH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 7; } { group c-CH2; count 4; } { group c-CH; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH2; count 7; } { group CH2_ring; count 4; } { group CH_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "octylcyclopentane" "cyclopentane, octyl-" );

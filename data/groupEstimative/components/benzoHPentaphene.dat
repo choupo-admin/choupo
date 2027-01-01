@@ -11,16 +11,8 @@ formula     C26H16;
 CAS         214-91-5;
 InChIKey    FUDUPLHPBBXJRW-UHFFFAOYSA-N;
 MW          328.414;      // g/mol [origin=calculated method=formula-sum]
-Tc          1210.19;      // K   [origin=predictive method=joback]
-Pc          20.327;      // bar [origin=predictive method=joback]
-omega       0.9553;      // -   [origin=predictive method=lee-kesler]
-Tb          935.98;      // K   [origin=predictive method=joback]
-HvapTb      86594.0;      // J/mol [origin=predictive method=joback]
+// Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
 
-vaporPressure
-{
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
-}
 idealGasHeatCapacity
 {
     model         polynomial;   // J/(mol K), T in K [est: joback_gc]
@@ -30,11 +22,13 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group ACH; count 16; } { group AC; count 10; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 16; } { group AC; count 10; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group dCH_ring; count 16; } { group dC_ring; count 10; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "benzo(h)pentaphene" "6,7-benzopentaphene" "benzo(a)naphth(2,3-c)anthracene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   566030.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     493.19;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=775180.0
 }

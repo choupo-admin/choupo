@@ -1,40 +1,84 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 5,12-dihydrotetracene  (C18H14, CAS 959-02-4)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 5,12-dihydro tetracene  (C18H14)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        512Dihydrotetracene;
 formula     C18H14;
+reviewStatus interim;
 CAS         959-02-4;
 InChIKey    WSXODQAKLVVOCS-UHFFFAOYSA-N;
-MW          230.31;      // g/mol [origin=calculated method=formula-sum]
-Tc          966.99;      // K   [origin=predictive method=joback]
+MW          230.310;      // g/mol [origin=calculated method=formula-sum]
+Tc          968.85;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          26.407;      // bar [origin=predictive method=joback]
-omega       0.6556;      // -   [origin=predictive method=lee-kesler]
-Tb          705.86;      // K   [origin=predictive method=joback]
-HvapTb      63890.0;      // J/mol [origin=predictive method=joback]
+omega       0.6556;      // -   [origin=derived method=lee-kesler]
+Tb          707.22;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      63344.6;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.9091362  2303.2632  -117.16);
+    Trange        (200.0  727.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.5097957  0.00115166  0);
+    Trange        (200.0  707.2);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.669883;
+        B     2700.064;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  707.2;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -2.186634;
+        D     0.000486;
+        E     0;
+        Tmin  200.0;
+        Tmax  707.2;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.062111692;
+    B     0;
+    Tc    1088.04;
+    n     1.28838;
+    Tmin  200.0;
+    Tmax  707.2;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-120.89 1.5608 -0.0012754 4.178e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-104.97956 1.507347 -0.0012162106 4.015375e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   314170.0;      // J/mol ideal-gas [origin=predictive method=joback]
+    s_298     449.07;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=483820.0
 }
 groups
 {
     unifac ( { group ACH; count 10; } { group AC; count 4; } { group ACCH2; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 10; } { group AC; count 6; } { group c-CH2; count 2; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2_ring; count 2; } { group dCH_ring; count 10; } { group dC_ring; count 6; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "5,12-dihydronaphthacene" "naphthacene, 5,12-dihydro-" "5,12-dihydro-tetracene" "naphthacene,12-dihydro-" "naphthacene, 5,12-dihydro- (8ci)(9ci)" );
-standardThermochemistry
-{
-    dHf_298   314170.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     449.07;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=483820.0
-}

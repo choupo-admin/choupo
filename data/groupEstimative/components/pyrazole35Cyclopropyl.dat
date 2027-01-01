@@ -1,0 +1,57 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyrazole, 3(5)-cyclopropyl-  (C6H8N2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        pyrazole35Cyclopropyl;
+formula     C6H8N2;
+reviewStatus interim;
+InChIKey    TXWDVWSJMDFNQY-UHFFFAOYSA-N;
+MW          108.144;      // g/mol [origin=calculated method=formula-sum]
+Tc          828.65;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          53.435;      // bar [origin=predictive method=joback]
+omega       0.4070;      // -   [origin=derived method=lee-kesler]
+Tb          545.52;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      54618.5;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.5020142  2108.8356  -76.505);
+    Trange        (200.0  565.5);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1445.3844 -1.3807471 0.00050320096);
+    Trange        (200.0  545.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.7798624  0.0016431  0);
+    Trange        (200.0  545.5);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.298839;
+        B     2472.6912;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  545.5;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.068708683;
+    B     0;
+    Tc    839.26;
+    n     1.11363;
+    Tmin  200.0;
+    Tmax  545.5;
+}

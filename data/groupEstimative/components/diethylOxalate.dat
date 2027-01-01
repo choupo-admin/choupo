@@ -1,40 +1,93 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: diethyl oxalate  (C6H10O4, CAS 95-92-1)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: diethyl ethanedioate  (C6H10O4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        diethylOxalate;
 formula     C6H10O4;
+reviewStatus interim;
 CAS         95-92-1;
 InChIKey    WYACBZDAHNBPPB-UHFFFAOYSA-N;
 MW          146.142;      // g/mol [origin=calculated method=formula-sum]
-Tc          634.71;      // K   [origin=predictive method=joback]
+Tc          641.99;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          31.420;      // bar [origin=predictive method=joback]
-omega       0.6044;      // -   [origin=predictive method=lee-kesler]
-Tb          453.32;      // K   [origin=predictive method=joback]
-HvapTb      43764.0;      // J/mol [origin=predictive method=joback]
+omega       0.6044;      // -   [origin=derived method=lee-kesler]
+Tb          458.52;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      46241.5;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network anchored to measurements
+    // sources: doi:10.1021/je060269j
+    coefficients  (4.622818  1855.5247  -56.6358);
+    Trange        (240.0  478.5);
+}
+liquidDensity
+{
+    model         polynomial;   // measured-fit
+    // sources: doi:10.1016/j.jct.2013.05.024 doi:10.1021/je0301489 doi:10.1021/je049610v doi:10.1021/je100715x
+    coefficients  (1430.4007 -1.222671 7.224736e-05);
+    Trange        (240.0  458.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.1432573  0.00150061  0);
+    Trange        (240.0  458.5);
+}
+liquidViscosity
+{
+    chemsepEq101   // measured-fit
+    // sources: doi:10.1021/je0301489 doi:10.1021/je049610v doi:10.1021/je100715x
+    {
+        A     -12.207709;
+        B     1754.0655;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  240.0;
+        Tmax  458.5;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.4346528;
+        D     -0.00150211;
+        E     0;
+        Tmin  240.0;
+        Tmax  458.5;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.06190857;
+    B     0;
+    Tc    705.41;
+    n     1.25876;
+    Tmin  240.0;
+    Tmax  458.5;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (48.252 0.46424 -0.0001134 -5.4e-08);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (17.378294 0.58662427 -0.0003253562 5.9716695e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -801730.0;      // J/mol ideal-gas [origin=predictive method=joback]
+    s_298     492.28;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-621100.0
 }
 groups
 {
     unifac ( { group CH3; count 2; } { group CH2; count 2; } { group COO; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 2; } { group COO; count 2; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group CH2; count 2; } { group COO; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "diethyl ethanedioate" "ethyl oxalate" "oxalic acid, diethyl ester" "ethanedioic acid, diethyl ester" "oxalic ether" "ethyl oxalate (van)" "oxalic acid diethyl ester" "ethanedioic acid, 1,2-diethyl ester" "diethyl ethane-1,2-dioate" "diethyl oxalate, 99+%" "diethylester kyseliny stavelove" "k733" );
-standardThermochemistry
-{
-    dHf_298   -801730.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     492.28;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-621100.0
-}

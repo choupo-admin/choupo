@@ -1,0 +1,39 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,3,5-Triazine, 2,4,6-tri(2'-pyridyl)-  (C18H12N6)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        135Triazine246Tri2Pyridyl;
+formula     C18H12N6;
+reviewStatus interim;
+InChIKey    KMVWNDHKTPHDMT-UHFFFAOYSA-N;
+MW          312.336;      // g/mol [origin=calculated method=formula-sum]
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1647.8963 -1.708274 0.00061568747);
+    Trange        (490.0  550.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -16.312727;
+        B     4239.2539;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  490.0;
+        Tmax  550.0;
+    }
+}
+surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
+{
+    A     0.089980207;
+    B     0;
+    Tc    1153.85;
+    n     2.86279;
+    Tmin  490.0;
+    Tmax  550.0;
+}

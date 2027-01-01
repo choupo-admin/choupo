@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Sinapic acid  (C11H12O5)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        sinapicAcid;
+formula     C11H12O5;
+reviewStatus interim;
+InChIKey    PCMORTLOPMLEFB-ONEGZZNKSA-N;
+MW          224.212;      // g/mol [origin=calculated method=formula-sum]
+Tc          892.77;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          33.920;      // bar [origin=predictive method=joback]
+omega       1.2425;      // -   [origin=derived method=lee-kesler]
+Tb          686.72;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      78614.2;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.5676053  2389.9789  -162.816);
+    Trange        (470.0  706.7);
+}

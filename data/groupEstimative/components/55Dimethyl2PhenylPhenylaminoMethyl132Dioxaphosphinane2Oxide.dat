@@ -1,0 +1,27 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 5,5-dimethyl-2-(phenyl(phenylamino)methyl)-1,3,2-dioxaphosphinane 2-oxide  (C18H22NO3P)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        55Dimethyl2PhenylPhenylaminoMethyl132Dioxaphosphinane2Oxide;
+formula     C18H22NO3P;
+reviewStatus interim;
+InChIKey    IGFZDWKOBNUVGY-UHFFFAOYSA-N;
+MW          331.352;      // g/mol [origin=calculated method=formula-sum]
+Tm          448.00;      // K   [origin=measured doi=10.1021/acs.jced.7b00585]
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  6.175061  0.00073765  0);
+    Trange        (448.0  550.0);
+}
+surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
+{
+    A     0.071424346;
+    B     0;
+    Tc    1153.85;
+    n     2.08676;
+    Tmin  448.0;
+    Tmax  550.0;
+}

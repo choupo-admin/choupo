@@ -1,0 +1,45 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,2,3-exo-trichloro-6-(E)-chloromethylene-5,5-bis(dichloromethyl)-8,9,10-trinorbornane  (C10H8Cl8)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        223ExoTrichloro6EChloromethylene55BisDichloromethyl8910Trino;
+formula     C10H8Cl8;
+reviewStatus interim;
+InChIKey    HIUJWLIHFYIYJC-AFUMEGATSA-N;
+MW          411.774;      // g/mol [origin=calculated method=formula-sum]
+Tc          893.42;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          21.573;      // bar [origin=predictive method=joback]
+omega       0.6069;      // -   [origin=derived method=lee-kesler]
+Tb          657.95;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      68269.1;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.4366855  2383.4321  -120.042);
+    Trange        (390.0  677.9);
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -2.06178;
+        D     -0.00032065;
+        E     0;
+        Tmin  390.0;
+        Tmax  657.9;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.063421206;
+    B     0;
+    Tc    1012.22;
+    n     1.57753;
+    Tmin  390.0;
+    Tmax  657.9;
+}

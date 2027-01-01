@@ -1,0 +1,76 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Pyrrolidine, 1-[(benzoyloxy)acetyl]-  (C13H15NO3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        pyrrolidine1BenzoyloxyAcetyl;
+formula     C13H15NO3;
+reviewStatus interim;
+InChIKey    GILNGPKTMRSQDW-UHFFFAOYSA-N;
+MW          233.267;      // g/mol [origin=calculated method=formula-sum]
+Tc          907.24;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          28.263;      // bar [origin=predictive method=joback]
+omega       0.8539;      // -   [origin=derived method=lee-kesler]
+Tb          677.18;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      66132.7;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.1685629  2300.5266  -124.55);
+    Trange        (200.0  697.2);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1509.6249 -1.3034601 0.000423358);
+    Trange        (200.0  677.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.538864  0.00148647  0);
+    Trange        (200.0  677.2);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -14.535969;
+        B     3473.7554;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  677.2;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.7339166;
+        D     -0.00041707;
+        E     0;
+        Tmin  200.0;
+        Tmax  677.2;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.075041385;
+    B     0;
+    Tc    1041.82;
+    n     1.69088;
+    Tmin  200.0;
+    Tmax  677.2;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-29.113304 1.0959005 -0.00074554808 1.9876165e-07);
+    Trange        (298.15  1000);
+}

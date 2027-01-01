@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,3-diethyltetrahydroimidazo[4,5-d]imidazole-2,5(1H,3H)-dione  (C8H14N4O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        13Diethyltetrahydroimidazo45DImidazole251H3HDione;
+formula     C8H14N4O2;
+reviewStatus interim;
+InChIKey    UBCFQFJAAWZFGX-UHFFFAOYSA-N;
+MW          198.226;      // g/mol [origin=calculated method=formula-sum]
+Tc          618.21;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          38.579;      // bar [origin=predictive method=joback]
+omega       0.9686;      // -   [origin=derived method=lee-kesler]
+Tb          458.03;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      20573.8;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (2.116713  869.96808  -45.9203);
+    Trange        (310.0  478.0);
+}

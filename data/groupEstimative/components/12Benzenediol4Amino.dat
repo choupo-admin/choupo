@@ -1,0 +1,50 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,2-Benzenediol, 4-amino-  (C6H7NO2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        12Benzenediol4Amino;
+formula     C6H7NO2;
+reviewStatus interim;
+InChIKey    KDHUXRBROABJBC-UHFFFAOYSA-N;
+MW          125.127;      // g/mol [origin=calculated method=formula-sum]
+Tc          862.07;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          81.456;      // bar [origin=predictive method=joback]
+omega       0.8990;      // -   [origin=derived method=lee-kesler]
+Tb          602.90;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      72458.7;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.9215852  2320.8839  -130.781);
+    Trange        (200.0  622.9);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1904.0183 -2.2389451 0.0009416578);
+    Trange        (200.0  602.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.1341203  0.00141713  0);
+    Trange        (200.0  602.9);
+}
+surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
+{
+    A     0.086787444;
+    B     0;
+    Tc    927.54;
+    n     1.03365;
+    Tmin  200.0;
+    Tmax  602.9;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-8.8441447 0.64442289 -0.00043509355 1.1275518e-07);
+    Trange        (298.15  1000);
+}

@@ -1,25 +1,73 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: acrylamide  (C3H5NO, CAS 79-06-1)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: propenamide  (C3H5NO)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        acrylamide;
 formula     C3H5NO;
+reviewStatus interim;
 CAS         79-06-1;
 InChIKey    HRPVXLWXLXDGHG-UHFFFAOYSA-N;
 MW          71.079;      // g/mol [origin=calculated method=formula-sum]
-Tc          592.92;      // K   [origin=predictive method=joback]
+Tc          774.81;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          55.361;      // bar [origin=predictive method=joback]
-omega       0.4301;      // -   [origin=predictive method=lee-kesler]
-Tb          391.32;      // K   [origin=predictive method=joback]
-HvapTb      38989.0;      // J/mol [origin=predictive method=joback]
+omega       0.4301;      // -   [origin=derived method=lee-kesler]
+Tb          511.37;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      56146.9;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.9225854  2155.5929  -72.9596);
+    Trange        (360.0  531.4);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1487.7766 -1.3765357 0.00047412302);
+    Trange        (360.0  511.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.3339293  0.00209897  0);
+    Trange        (360.0  511.4);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -11.476728;
+        B     1887.3983;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  360.0;
+        Tmax  511.4;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.3026736;
+        D     -0.00101427;
+        E     0;
+        Tmin  360.0;
+        Tmax  511.4;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.057136001;
+    B     0;
+    Tc    786.72;
+    n     0.655782;
+    Tmin  360.0;
+    Tmax  511.4;
 }
 idealGasHeatCapacity
 {
@@ -27,14 +75,16 @@ idealGasHeatCapacity
     coefficients  (11.02 0.3027 -0.000187 4.386e-08);
     Trange        (200 1000);
 }
-groups
-{
-    unifac ( { group CH2=CH; count 1; } { group CONH2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
-    joback ( { group dCH2; count 1; } { group dCH; count 1; } { group CdO; count 1; } { group NH2; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
-}
-aliases     ( "prop-2-enamide" "propenamide" "acrylic amide" "ethylenecarboxamide" "acrylic acid amide" "akrylamid" "vinyl amide" "propeneamide" "acrylagel" "optimum" "2-propeneamide" "acrylamide solution" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -58610.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     346.55;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-250.0
 }
+groups
+{
+    unifac ( { group CH2=CH; count 1; } { group CONH2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2=CH; count 1; } { group CONH2; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group dCH2; count 1; } { group dCH; count 1; } { group CdO; count 1; } { group NH2; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "prop-2-enamide" "propenamide" "acrylic amide" "ethylenecarboxamide" "acrylic acid amide" "akrylamid" "vinyl amide" "propeneamide" "acrylagel" "optimum" "2-propeneamide" "acrylamide solution" );

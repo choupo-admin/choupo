@@ -1,0 +1,55 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: N-Chlorosuccinimide  (C4H4ClNO2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        nChlorosuccinimide;
+formula     C4H4ClNO2;
+reviewStatus interim;
+InChIKey    JRNVZBWKYDBUCA-UHFFFAOYSA-N;
+MW          133.531;      // g/mol [origin=calculated method=formula-sum]
+Tc          776.10;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          52.282;      // bar [origin=predictive method=joback]
+omega       0.5038;      // -   [origin=derived method=lee-kesler]
+Tb          522.86;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      51277.2;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.4691737  2033.4456  -67.2797);
+    Trange        (430.0  542.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.879251  0.00130452  0);
+    Trange        (430.0  522.9);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -10.65835;
+        B     1479.4703;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  430.0;
+        Tmax  522.9;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.4554116;
+        D     -0.00101062;
+        E     0;
+        Tmin  430.0;
+        Tmax  522.9;
+    }
+}

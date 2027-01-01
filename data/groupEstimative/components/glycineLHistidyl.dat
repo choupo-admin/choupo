@@ -1,0 +1,29 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: glycine, L-histidyl-  (C8H12N4O3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        glycineLHistidyl;
+formula     C8H12N4O3;
+reviewStatus interim;
+InChIKey    LYCVKHSJGDMDLM-LURJTMIESA-N;
+MW          212.209;      // g/mol [origin=calculated method=formula-sum]
+Tc          792.69;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          46.913;      // bar [origin=predictive method=joback]
+omega       1.5419;      // -   [origin=derived method=lee-kesler]
+Tb          614.09;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      32516.9;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (2.4995801  1380.8785  -60.3837);
+    Trange        (200.0  634.1);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (12.421731 0.84365391 -0.00045840872 6.7627756e-08);
+    Trange        (298.15  1000);
+}

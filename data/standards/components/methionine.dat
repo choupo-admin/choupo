@@ -1,0 +1,77 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+  Component: L-Methionine (2-amino-4-(methylsulfanyl)butanoic acid), crystal (C5H11NO2S).  MW 149.208 g/mol (the engine's atomic weights).
+
+  A NON-VOLATILE crystalline organic solid: never enters the vapour (K = 0), no Antoine block.  Built on the pattern of
+  components/glycine.dat.
+
+  WHAT THIS RECORD CARRIES, AND WHAT IT DELIBERATELY DOES NOT.
+
+    carries   the crystal formation enthalpy dHf = -577.5 +/- 0.7 kJ/mol (Zaitsau et al., J. Chem. Eng. Data 71 (2026)
+              321, doi 10.1021/acs.jced.5c00366, Table 3, p. 327, and Table 7, p. 330 (their ref. 80, Sabbah &
+              Minadakis, Thermochim. Acta 43 (1981) 269; the original was not read); read from page images).  Status
+              in that work: the authors recommend NO value for this compound (nothing bold in Table 3, blank in Table
+              7).  The other value printed there is -588.4 +/- 3.0.  CHOICE: -577.5, because with the calculated gas
+              value of the same table it gives a sublimation enthalpy of 147.7, next to the 147.9 +/- 1.2 that the
+              authors quote from the most recent vapour-pressure study; the authors call the discrepancy not resolved.
+              one crystal heat capacity, 288.9 J/(mol K) at 298.15 K (Pokorny et al., Molecules 28 (2023) 451, doi
+              10.3390/molecules28010451, Supplementary Materials, Table S12; crystal form IV; read from a page image).
+              It is RAISED by a lambda transition at 308 K, ten kelvin above, so it must not be used as a constant
+              away from 298.15 K: Trange is 298 to 299 K and any use elsewhere is announced.
+              the crystal entropy s_298 = 231.5 J/(mol K), same table; the low-temperature part rests on the adiabatic
+              data of Hutchens, Cole & Stout (their ref. 34) from 11 K; the part below is extrapolated; the authors
+              state 1 % at this temperature.
+              the heat of solution of the pair file parameters/solution/methionine-water.dat.
+    does NOT  a density; a critical temperature, a critical pressure, an acentric factor or a boiling point: this
+              solid decomposes on heating before it boils, no measured value was found in a work read for this record,
+              and no estimated value was put in its place.  A melting point: no measured one was found (Do et al., RSC
+              Adv. 10 (2020) 44205, could not measure methionine).  The solubility in water is data of the pair, not
+              of this record.
+
+    The dissociation ladder in water is NOT built for this compound.
+\*---------------------------------------------------------------------------*/
+
+name        methionine;
+formula     C5H11NO2S;
+MW          149.208;            // kg/kmol
+
+reviewStatus interim;          // transcribed; not yet read back by a curator
+
+role        nonvolatile;               // crystalline amino acid; never to the vapour (K = 0)
+dissociation 1;                 // molecular (any ions are species/, see the header)
+
+standardThermochemistry
+{
+    dHf_298   -577500;        // J/mol  crystalline [-577.5 +/- 0.7 kJ/mol, Zaitsau et al. 2026, Table 3]
+    s_298     231.5;           // J/(mol K)  crystalline, third law [Pokorny et al. 2023, Table S12]
+    referenceState     pureSolid;
+}
+
+solidHeatCapacity
+{
+    model         polynomial;
+    coefficients  ( 288.9 );             // J/(mol K) at 298.15 K, one value
+    Trange        ( 298  299 );        // [Pokorny et al. 2023, Table S12]
+    check         { T 298.15 K; value 288.9 J/mol/K; tolerance 0.00017; }   // printed there
+}
+
+provenance
+{
+    dHf_298
+    {
+        origin        literature;
+        method        "enthalpy of formation of the crystal from combustion (-577.5 +/- 0.7 kJ/mol)";
+        citation      "Zaitsau et al., J. Chem. Eng. Data 71 (2026) 321, doi 10.1021/acs.jced.5c00366, Table 3, p. 327, and Table 7, p. 330 (their ref. 80, Sabbah & Minadakis, Thermochim. Acta 43 (1981) 269; the original was not read); read from page images";
+    }
+    s_298
+    {
+        origin        literature;
+        method        "third-law entropy at 298.15 K and 0.1 MPa, integral of the measured heat capacity; low-temperature part: the adiabatic data of Hutchens, Cole & Stout (their ref. 34) from 11 K; the part below is extrapolated";
+        citation      "Pokorny et al., Molecules 28 (2023) 451, doi 10.3390/molecules28010451, Supplementary Materials, Table S12; read from a page image";
+    }
+    solidHeatCapacity
+    {
+        origin        literature;
+        method        "crystal heat capacity at 298.15 K, one value, raised by a nearby phase transition";
+        citation      "Pokorny et al., Molecules 28 (2023) 451, doi 10.3390/molecules28010451, Supplementary Materials, Table S12; read from a page image";
+    }
+}

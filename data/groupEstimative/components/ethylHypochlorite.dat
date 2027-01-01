@@ -1,0 +1,70 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Ethyl hypochlorite  (C2H5ClO)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        ethylHypochlorite;
+formula     C2H5ClO;
+reviewStatus interim;
+InChIKey    NSHIYIMHYBAIEY-UHFFFAOYSA-N;
+MW          80.511;      // g/mol [origin=calculated method=formula-sum]
+Tc          498.46;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          46.657;      // bar [origin=predictive method=joback]
+omega       0.2464;      // -   [origin=derived method=lee-kesler]
+Tb          318.29;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      29544.5;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.2044951  1157.3655  -42.6486);
+    Trange        (200.0  338.3);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1532.6814 -2.1404864 0.0011385741);
+    Trange        (200.0  318.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.5916649  0.00099483  0);
+    Trange        (200.0  318.3);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -10.926737;
+        B     876.70154;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  318.3;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.259762;
+        D     -0.0025629;
+        E     0;
+        Tmin  200.0;
+        Tmax  318.3;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.10673757;
+    B     0;
+    Tc    498.46;
+    n     1.73254;
+    Tmin  200.0;
+    Tmax  318.3;
+}

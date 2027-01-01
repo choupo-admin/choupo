@@ -1,25 +1,73 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 1-nonadecanol  (C19H40O, CAS 1454-84-8)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: nonadecanol  (C19H40O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        1Nonadecanol;
 formula     C19H40O;
+reviewStatus interim;
 CAS         1454-84-8;
 InChIKey    XGFDHKJUZCCPKQ-UHFFFAOYSA-N;
 MW          284.528;      // g/mol [origin=calculated method=formula-sum]
-Tc          892.64;      // K   [origin=predictive method=joback]
+Tc          793.60;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          11.491;      // bar [origin=predictive method=joback]
-omega       1.0512;      // -   [origin=predictive method=lee-kesler]
-Tb          726.50;      // K   [origin=predictive method=joback]
-HvapTb      74567.0;      // J/mol [origin=predictive method=joback]
+omega       1.0512;      // -   [origin=derived method=lee-kesler]
+Tb          645.89;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      64801.6;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.0165833  1982.7261  -151.555);
+    Trange        (340.0  665.9);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1090.5065 -0.92163538 0.00028758216);
+    Trange        (340.0  645.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  6.0075008  0.00162853  0);
+    Trange        (340.0  645.9);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -14.476688;
+        B     3301.0093;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  340.0;
+        Tmax  645.9;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.3297334;
+        D     -0.00141468;
+        E     0;
+        Tmin  340.0;
+        Tmax  645.9;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.052163723;
+    B     0;
+    Tc    993.68;
+    n     1.68527;
+    Tmin  340.0;
+    Tmax  645.9;
 }
 idealGasHeatCapacity
 {
@@ -27,14 +75,16 @@ idealGasHeatCapacity
     coefficients  (-9.092 1.84282 -0.0010402 2.247e-07);
     Trange        (200 1000);
 }
-groups
-{
-    unifac ( { group CH3; count 1; } { group CH2; count 18; } { group OH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
-    joback ( { group CH3; count 1; } { group CH2; count 18; } { group OH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
-}
-aliases     ( "nonadecan-1-ol" "nonadecyl alcohol" "nonadecanol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -587720.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     946.98;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-27720.0
 }
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2; count 18; } { group OH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 18; } { group OH_p; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH2; count 18; } { group OH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "nonadecan-1-ol" "nonadecyl alcohol" "nonadecanol" );

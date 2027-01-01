@@ -1,0 +1,26 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: N-p-Tolyl-p-glucosylamine  (C13H19NO5)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        nPTolylPGlucosylamine;
+formula     C13H19NO5;
+reviewStatus interim;
+InChIKey    SCLFETMCMRCGEO-HENWMNBSSA-N;
+MW          269.297;      // g/mol [origin=calculated method=formula-sum]
+surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
+{
+    A     0.19843746;
+    B     0;
+    Tc    1153.85;
+    n     3.86912;
+    Tmin  200.0;
+    Tmax  550.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-1.2595187 1.3014521 -0.00077845497 1.6711379e-07);
+    Trange        (298.15  1000);
+}

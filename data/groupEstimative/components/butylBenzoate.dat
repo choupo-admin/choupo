@@ -1,40 +1,91 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: butyl benzoate  (C11H14O2, CAS 136-60-7)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: butyl benzoate  (C11H14O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        butylBenzoate;
 formula     C11H14O2;
+reviewStatus interim;
 CAS         136-60-7;
 InChIKey    XSIFPSYPOVKYCO-UHFFFAOYSA-N;
 MW          178.231;      // g/mol [origin=calculated method=formula-sum]
-Tc          742.88;      // K   [origin=predictive method=joback]
-Pc          26.625;      // bar [origin=predictive method=joback]
-omega       0.5881;      // -   [origin=predictive method=lee-kesler]
-Tb          536.18;      // K   [origin=predictive method=joback]
-HvapTb      49763.0;      // J/mol [origin=predictive method=joback]
+Tc          725.00;      // K   [origin=measured doi=10.1021/je700049s]
+Pc          24.000;      // bar [origin=measured doi=10.1021/je700049s]
+omega       0.5255;      // -   [origin=derived method=lee-kesler]
+Tb          522.25;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      52797.8;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.5609862  2052.2081  -71.7385);
+    Trange        (260.0  542.3);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1332.9085 -1.1812344 0.00040202858);
+    Trange        (260.0  522.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.2757842  0.0014582  0);
+    Trange        (260.0  522.3);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -12.096698;
+        B     1856.491;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  260.0;
+        Tmax  522.3;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.7108822;
+        D     -0.00089714;
+        E     0;
+        Tmin  260.0;
+        Tmax  522.3;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.055781418;
+    B     0;
+    Tc    725.00;
+    n     0.995861;
+    Tmin  260.0;
+    Tmax  522.3;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-15.607 0.91512 -0.0005112 8.81e-08);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-37.398693 1.0472182 -0.00072769638 2.0529306e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -344906.5;      // J/mol ideal gas [network, indicative only]
+    s_298     503.263;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 64725.0; }
 }
 groups
 {
     unifac ( { group CH3; count 1; } { group CH2; count 3; } { group ACH; count 5; } { group AC; count 1; } { group COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 3; } { group ACH; count 5; } { group AC; count 1; } { group COO; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2; count 3; } { group dCH_ring; count 5; } { group dC_ring; count 1; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "benzoic acid, butyl ester" "n-butyl benzoate" "benzoic acid butyl ester" "anthrapole az" "dai cari xbn" "benzoic acid n-butyl ester" "agn-pc-00jfse" "butylester kyseliny benzoove" "i989" );
-standardThermochemistry
-{
-    dHf_298   -351120.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     529.34;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-156220.0
-}

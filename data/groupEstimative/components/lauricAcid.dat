@@ -1,40 +1,95 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: lauric acid  (C12H24O2, CAS 143-07-7)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: dodecanoic acid  (C12H24O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        lauricAcid;
 formula     C12H24O2;
+reviewStatus interim;
 CAS         143-07-7;
 InChIKey    POULHZVOKOAJMA-UHFFFAOYSA-N;
 MW          200.322;      // g/mol [origin=calculated method=formula-sum]
-Tc          797.84;      // K   [origin=predictive method=joback]
+Tc          729.41;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          19.220;      // bar [origin=predictive method=joback]
-omega       0.9568;      // -   [origin=predictive method=lee-kesler]
-Tb          619.67;      // K   [origin=predictive method=joback]
-HvapTb      59470.0;      // J/mol [origin=predictive method=joback]
+omega       0.9568;      // -   [origin=derived method=lee-kesler]
+Tb          566.52;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      68183.2;      // J/mol [origin=derived method=Clapeyron]
+Tm          317.59;      // K   [origin=measured doi=10.1016/j.fluid.2007.02.007,10.1016/j.fluid.2014.01.004,10.1016/j.fluid.2014.04.020,10.1016/j.fluid.2015.06.015,10.1016/j.fluid.2017.04.007,10.1016/j.fluid.2019.05.020,10.1016/j.tca.2009.06.018,10.1016/j.tca.2014.12.004,10.1016/j.tca.2017.12.019,10.1016/j.tca.2017.12.024,10.1016/j.tca.2018.04.002,10.1021/acs.jced.5b00371,10.1021/acs.jced.6b00355,10.1021/acs.jced.8b01044,10.1021/je060146z,10.1021/je400260c]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network anchored to measurements
+    // sources: doi:10.1016/j.tca.2012.07.034
+    coefficients  (4.898886  2157.6956  -125.564);
+    Trange        (317.6  586.5);
+}
+liquidDensity
+{
+    model         polynomial;   // measured-fit
+    // sources: doi:10.1021/acs.jced.5b00971
+    coefficients  (1057.5303 -0.45415219 -0.00037888073);
+    Trange        (317.6  566.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.4819312  0.00188343  0);
+    Trange        (317.6  566.5);
+}
+liquidViscosity
+{
+    chemsepEq101   // measured-fit
+    // sources: doi:10.1021/acs.jced.5b00971
+    {
+        A     -12.340843;
+        B     2376.6982;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  317.6;
+        Tmax  566.5;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // measured-fit
+    // sources: doi:10.1016/j.tca.2014.12.004 doi:10.1021/acs.jced.5b00971
+    {
+        A     0;
+        B     0;
+        C     -3.5562292;
+        D     0.008885544;
+        E     -1.22941e-05;
+        Tmin  317.6;
+        Tmax  566.5;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.048379411;
+    B     0;
+    Tc    871.58;
+    n     1.28369;
+    Tmin  317.6;
+    Tmax  566.5;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-3.42 1.19462 -0.0007016 1.596e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-32.11025 1.2981732 -0.00078224035 1.8408546e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -641280.0;      // J/mol ideal-gas [origin=predictive method=joback]
+    s_298     676.56;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-293750.0
 }
 groups
 {
     unifac ( { group CH3; count 1; } { group CH2; count 10; } { group COOH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 10; } { group COOH; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2; count 10; } { group COOH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "dodecanoic acid" "n-dodecanoic acid" "dodecylic acid" "vulvic acid" "laurostearic acid" "dodecoic acid" "duodecylic acid" "1-undecanecarboxylic acid" "aliphat no. 4" "neo-fat 12" "c12 fatty acid" "dodecanoate" );
-standardThermochemistry
-{
-    dHf_298   -641280.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     676.56;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-293750.0
-}

@@ -32,6 +32,7 @@ groups
 aliases     ( "1-$l^{1}-oxidanylbutane" "butoxy" "butyloxy" "n-butyloxy" "s-butoxy" "butyloxidanyl" "n-c4h9o" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -317690.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     371.35;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-215650.0
 }

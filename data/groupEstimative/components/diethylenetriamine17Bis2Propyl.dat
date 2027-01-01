@@ -1,0 +1,77 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: diethylenetriamine, 1,7-bis(2'-propyl)-  (C10H25N3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        diethylenetriamine17Bis2Propyl;
+formula     C10H25N3;
+reviewStatus interim;
+InChIKey    ZMPVYUQJASSVMZ-UHFFFAOYSA-N;
+MW          187.331;      // g/mol [origin=calculated method=formula-sum]
+Tc          689.54;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          22.187;      // bar [origin=predictive method=joback]
+omega       0.9049;      // -   [origin=derived method=lee-kesler]
+Tb          527.00;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      53670.2;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.3448296  1865.2274  -97.1315);
+    Trange        (200.0  547.0);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1208.2693 -1.2755688 0.00050565231);
+    Trange        (200.0  527.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.700581  0.00138074  0);
+    Trange        (200.0  527.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -14.228964;
+        B     2676.5054;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  527.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.6611752;
+        D     -0.00069329;
+        E     0;
+        Tmin  200.0;
+        Tmax  527.0;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.048971423;
+    B     0;
+    Tc    810.76;
+    n     1.09782;
+    Tmin  200.0;
+    Tmax  527.0;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -128181.0;      // J/mol ideal gas [network, indicative only]
+    s_298     648.200;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 67378.0; }
+}

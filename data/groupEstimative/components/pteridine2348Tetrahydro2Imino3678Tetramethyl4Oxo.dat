@@ -1,0 +1,17 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pteridine, 2,3,4,8-tetrahydro-2-imino-3,6,7,8-tetramethyl-4-oxo-  (C10H13N5O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        pteridine2348Tetrahydro2Imino3678Tetramethyl4Oxo;
+formula     C10H13N5O;
+reviewStatus interim;
+InChIKey    AEONXUJKNRNMGB-UHFFFAOYSA-N;
+MW          219.248;      // g/mol [origin=calculated method=formula-sum]
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-22.158023 1.0656616 -0.00066367011 1.4299708e-07);
+    Trange        (298.15  1000);
+}

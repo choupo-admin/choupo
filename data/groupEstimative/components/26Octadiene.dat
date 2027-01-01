@@ -30,11 +30,13 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 2; } { group CH2; count 2; } { group CH=CH; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 2; } { group CH=CH; count 2; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group CH2; count 2; } { group dCH; count 4; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "octa-2,6-diene" "2,6-octadiene, (e,z)-" "2,6-octadiene, (z,z)-" "2,6-octadiene, (2e,6e)-" "1,6-dimethyldiallyl;(2e,6e)-2,6-octadiene;" "2,6-octadiene,(e,e)- (8ci,9ci); (e,e)-2,6-octadiene; trans,trans-2,6-octadiene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   25990.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     454.46;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=176920.0
 }

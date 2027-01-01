@@ -1,0 +1,57 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pteridine, 7-methyl-  (C7H6N4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        pteridine7Methyl;
+formula     C7H6N4;
+reviewStatus interim;
+InChIKey    KOCYTWBTXZOUFS-UHFFFAOYSA-N;
+MW          146.153;      // g/mol [origin=calculated method=formula-sum]
+Tc          800.39;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          56.960;      // bar [origin=predictive method=joback]
+omega       0.6004;      // -   [origin=derived method=lee-kesler]
+Tb          546.02;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      51580.1;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.326326  2065.7365  -67.908);
+    Trange        (200.0  566.0);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1629.8132 -1.7858261 0.00072442056);
+    Trange        (200.0  546.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.1183627  0.0014358  0);
+    Trange        (200.0  546.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -14.048929;
+        B     2808.8359;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  546.0;
+    }
+}
+surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
+{
+    A     0.079795004;
+    B     0;
+    Tc    840.03;
+    n     1.35314;
+    Tmin  200.0;
+    Tmax  546.0;
+}

@@ -30,11 +30,13 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 3; } { group CHCl; count 1; } { group CON_CH2_2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 3; } { group CHCl; count 1; } { group AM_CH2_2; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 3; } { group CH2; count 2; } { group CH; count 1; } { group Cl; count 1; } { group CdO; count 1; } { group N; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-chloranyl-n,n-diethyl-propanamide" "propanamide, 2-chloro-n,n-diethyl-" "2-chloro-n,n-diethylpropanamide" "2-chloro-n,n-diethylpropionamide" "alpha-chloro-n,n-diethylpropionamide" "agn-pc-00m1dk" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -253880.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     495.34;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-24450.0
 }

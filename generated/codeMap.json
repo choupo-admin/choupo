@@ -523,6 +523,9 @@
   "Coefficients": [
    "src/unitOperations/hydraulics/packedBed/ErgunEquation.H"
   ],
+  "CognacTable": [
+   "src/thermo/activityCoefficient/CognacTable.H"
+  ],
   "ColoredODEJacobian": [
    "src/solver/ODE/Jacobian.H"
   ],
@@ -1423,6 +1426,9 @@
   ],
   "Group": [
    "src/postProcessing/layout/TypicalTrain.H"
+  ],
+  "GroupTable": [
+   "src/thermo/activityCoefficient/UNIFACDortmund.H"
   ],
   "HConsistency": [
    "src/propertyOps/HConsistency.H"
@@ -2878,6 +2884,7 @@
    "src/thermo/PredictedTier.H"
   ],
   "Rung": [
+   "src/thermo/Component.H",
    "src/unitOperations/distillation/ColumnWork.H"
   ],
   "Runs": [
@@ -14671,6 +14678,7 @@
    "src/thermo/ThermoPackage.H",
    "src/thermo/VapourAssociation.H",
    "src/thermo/activityCoefficient/ActivityModel.H",
+   "src/thermo/activityCoefficient/CognacTable.H",
    "src/thermo/activityCoefficient/CosmoSac.H",
    "src/thermo/activityCoefficient/ElectrolyteActivity.H",
    "src/thermo/activityCoefficient/HenryMixedSolventActivity.H",
@@ -14696,6 +14704,29 @@
    "src/thermo/transport/FlowCurve.H",
    "src/thermo/transport/LiquidTransportDeclarations.H",
    "src/thermo/transport/WilkeReduction.H"
+  ],
+  "src/thermo/activityCoefficient/CognacTable.cpp": [
+   "src/core/Advisory.H",
+   "src/core/CacheGuard.H",
+   "src/core/Constants.H",
+   "src/core/Dictionary.H",
+   "src/core/Dimensions.H",
+   "src/core/Identifiers.H",
+   "src/core/Interval.H",
+   "src/core/Origin.H",
+   "src/core/ReadLog.H",
+   "src/core/ThermoResolution.H",
+   "src/core/Types.H",
+   "src/thermo/Component.H",
+   "src/thermo/Database.H",
+   "src/thermo/PinCheck.H",
+   "src/thermo/RecordLaws.H",
+   "src/thermo/RecordResolver.H",
+   "src/thermo/activityCoefficient/ActivityModel.H",
+   "src/thermo/activityCoefficient/CognacTable.H",
+   "src/thermo/activityCoefficient/UNIFACDortmund.H",
+   "src/thermo/phase/DissolutionAnchor.H",
+   "src/thermo/phase/FusionLaw.H"
   ],
   "src/thermo/activityCoefficient/CosmoSac.cpp": [
    "src/core/CacheGuard.H",
@@ -25533,6 +25564,7 @@
    "src/thermo/ThermoPackageBuilder.cpp",
    "src/thermo/ThermoPackageRheology.cpp",
    "src/thermo/activityCoefficient/ActivityModel.cpp",
+   "src/thermo/activityCoefficient/CognacTable.cpp",
    "src/thermo/activityCoefficient/ElectrolyteActivity.cpp",
    "src/thermo/activityCoefficient/HenryMixedSolventActivity.cpp",
    "src/thermo/activityCoefficient/NRTL.cpp",
@@ -26165,6 +26197,7 @@
    "src/thermo/ThermoPackageBuilder.cpp",
    "src/thermo/ThermoPackageRheology.cpp",
    "src/thermo/activityCoefficient/ActivityModel.cpp",
+   "src/thermo/activityCoefficient/CognacTable.cpp",
    "src/thermo/activityCoefficient/CosmoSac.cpp",
    "src/thermo/activityCoefficient/ElectrolyteActivity.cpp",
    "src/thermo/activityCoefficient/HenryMixedSolventActivity.cpp",
@@ -26598,6 +26631,7 @@
    "src/thermo/ThermoPackageBuilder.cpp",
    "src/thermo/ThermoPackageRheology.cpp",
    "src/thermo/activityCoefficient/ActivityModel.cpp",
+   "src/thermo/activityCoefficient/CognacTable.cpp",
    "src/thermo/activityCoefficient/CosmoSac.cpp",
    "src/thermo/activityCoefficient/ElectrolyteActivity.cpp",
    "src/thermo/activityCoefficient/HenryMixedSolventActivity.cpp",
@@ -27102,6 +27136,7 @@
    "src/thermo/ThermoPackageBuilder.cpp",
    "src/thermo/ThermoPackageRheology.cpp",
    "src/thermo/activityCoefficient/ActivityModel.cpp",
+   "src/thermo/activityCoefficient/CognacTable.cpp",
    "src/thermo/activityCoefficient/CosmoSac.cpp",
    "src/thermo/activityCoefficient/ElectrolyteActivity.cpp",
    "src/thermo/activityCoefficient/HenryMixedSolventActivity.cpp",
@@ -27627,6 +27662,7 @@
    "src/thermo/ThermoPackageBuilder.cpp",
    "src/thermo/ThermoPackageRheology.cpp",
    "src/thermo/activityCoefficient/ActivityModel.cpp",
+   "src/thermo/activityCoefficient/CognacTable.cpp",
    "src/thermo/activityCoefficient/CosmoSac.cpp",
    "src/thermo/activityCoefficient/ElectrolyteActivity.cpp",
    "src/thermo/activityCoefficient/HenryMixedSolventActivity.cpp",
@@ -28257,6 +28293,7 @@
    "src/thermo/ThermoPackageBuilder.cpp",
    "src/thermo/ThermoPackageRheology.cpp",
    "src/thermo/activityCoefficient/ActivityModel.cpp",
+   "src/thermo/activityCoefficient/CognacTable.cpp",
    "src/thermo/activityCoefficient/CosmoSac.cpp",
    "src/thermo/activityCoefficient/ElectrolyteActivity.cpp",
    "src/thermo/activityCoefficient/HenryMixedSolventActivity.cpp",
@@ -28640,6 +28677,7 @@
    "src/thermo/ThermoPackage.cpp",
    "src/thermo/ThermoPackageBuilder.cpp",
    "src/thermo/activityCoefficient/ActivityModel.cpp",
+   "src/thermo/activityCoefficient/CognacTable.cpp",
    "src/thermo/activityCoefficient/CosmoSac.cpp",
    "src/thermo/activityCoefficient/ElectrolyteActivity.cpp",
    "src/thermo/activityCoefficient/HenryMixedSolventActivity.cpp",
@@ -28891,6 +28929,7 @@
    "src/thermo/ThermoPackageBuilder.cpp",
    "src/thermo/ThermoPackageRheology.cpp",
    "src/thermo/activityCoefficient/ActivityModel.cpp",
+   "src/thermo/activityCoefficient/CognacTable.cpp",
    "src/thermo/activityCoefficient/CosmoSac.cpp",
    "src/thermo/activityCoefficient/ElectrolyteActivity.cpp",
    "src/thermo/activityCoefficient/HenryMixedSolventActivity.cpp",
@@ -29748,6 +29787,7 @@
    "src/thermo/ThermoPackageBuilder.cpp",
    "src/thermo/ThermoPackageRheology.cpp",
    "src/thermo/activityCoefficient/ActivityModel.cpp",
+   "src/thermo/activityCoefficient/CognacTable.cpp",
    "src/thermo/activityCoefficient/ElectrolyteActivity.cpp",
    "src/thermo/activityCoefficient/HenryMixedSolventActivity.cpp",
    "src/thermo/activityCoefficient/NRTL.cpp",
@@ -30260,6 +30300,7 @@
    "src/thermo/ThermoPackage.cpp",
    "src/thermo/ThermoPackageBuilder.cpp",
    "src/thermo/activityCoefficient/ActivityModel.cpp",
+   "src/thermo/activityCoefficient/CognacTable.cpp",
    "src/thermo/activityCoefficient/CosmoSac.cpp",
    "src/thermo/activityCoefficient/ElectrolyteActivity.cpp",
    "src/thermo/activityCoefficient/HenryMixedSolventActivity.cpp",
@@ -30618,6 +30659,7 @@
    "src/thermo/ThermoPackageBuilder.cpp",
    "src/thermo/ThermoPackageRheology.cpp",
    "src/thermo/activityCoefficient/ActivityModel.cpp",
+   "src/thermo/activityCoefficient/CognacTable.cpp",
    "src/thermo/activityCoefficient/CosmoSac.cpp",
    "src/thermo/activityCoefficient/ElectrolyteActivity.cpp",
    "src/thermo/activityCoefficient/HenryMixedSolventActivity.cpp",
@@ -35276,6 +35318,7 @@
    "src/thermo/ThermoPackageBuilder.cpp",
    "src/thermo/ThermoPackageRheology.cpp",
    "src/thermo/activityCoefficient/ActivityModel.cpp",
+   "src/thermo/activityCoefficient/CognacTable.cpp",
    "src/thermo/activityCoefficient/CosmoSac.cpp",
    "src/thermo/activityCoefficient/ElectrolyteActivity.cpp",
    "src/thermo/activityCoefficient/HenryMixedSolventActivity.cpp",
@@ -35688,6 +35731,7 @@
    "src/thermo/ThermoPackageBuilder.cpp",
    "src/thermo/ThermoPackageRheology.cpp",
    "src/thermo/activityCoefficient/ActivityModel.cpp",
+   "src/thermo/activityCoefficient/CognacTable.cpp",
    "src/thermo/activityCoefficient/ElectrolyteActivity.cpp",
    "src/thermo/activityCoefficient/HenryMixedSolventActivity.cpp",
    "src/thermo/activityCoefficient/NRTL.cpp",
@@ -36945,6 +36989,7 @@
    "src/thermo/ThermoPackageBuilder.cpp",
    "src/thermo/ThermoPackageRheology.cpp",
    "src/thermo/activityCoefficient/ActivityModel.cpp",
+   "src/thermo/activityCoefficient/CognacTable.cpp",
    "src/thermo/activityCoefficient/ElectrolyteActivity.cpp",
    "src/thermo/activityCoefficient/HenryMixedSolventActivity.cpp",
    "src/thermo/activityCoefficient/NRTL.cpp",
@@ -37571,6 +37616,7 @@
    "src/thermo/ThermoPackageBuilder.cpp",
    "src/thermo/ThermoPackageRheology.cpp",
    "src/thermo/activityCoefficient/ActivityModel.cpp",
+   "src/thermo/activityCoefficient/CognacTable.cpp",
    "src/thermo/activityCoefficient/CosmoSac.cpp",
    "src/thermo/activityCoefficient/ElectrolyteActivity.cpp",
    "src/thermo/activityCoefficient/HenryMixedSolventActivity.cpp",
@@ -37985,6 +38031,7 @@
    "src/thermo/ThermoPackageBuilder.cpp",
    "src/thermo/ThermoPackageRheology.cpp",
    "src/thermo/activityCoefficient/ActivityModel.cpp",
+   "src/thermo/activityCoefficient/CognacTable.cpp",
    "src/thermo/activityCoefficient/ElectrolyteActivity.cpp",
    "src/thermo/activityCoefficient/HenryMixedSolventActivity.cpp",
    "src/thermo/activityCoefficient/NRTL.cpp",
@@ -39487,6 +39534,7 @@
    "src/thermo/ThermoPackage.cpp",
    "src/thermo/ThermoPackageBuilder.cpp",
    "src/thermo/activityCoefficient/ActivityModel.cpp",
+   "src/thermo/activityCoefficient/CognacTable.cpp",
    "src/thermo/activityCoefficient/CosmoSac.cpp",
    "src/thermo/activityCoefficient/ElectrolyteActivity.cpp",
    "src/thermo/activityCoefficient/HenryMixedSolventActivity.cpp",
@@ -39530,6 +39578,10 @@
    "src/unitOperations/saturation/TwoLiquidBubblePoint.cpp",
    "src/unitOperations/separation/packed/PackedAbsorber.cpp"
   ],
+  "src/thermo/activityCoefficient/CognacTable.H": [
+   "src/thermo/activityCoefficient/ActivityModel.cpp",
+   "src/thermo/activityCoefficient/CognacTable.cpp"
+  ],
   "src/thermo/activityCoefficient/CosmoSac.H": [
    "src/thermo/activityCoefficient/ActivityModel.cpp",
    "src/thermo/activityCoefficient/CosmoSac.cpp"
@@ -39570,6 +39622,7 @@
   ],
   "src/thermo/activityCoefficient/UNIFACDortmund.H": [
    "src/thermo/activityCoefficient/ActivityModel.cpp",
+   "src/thermo/activityCoefficient/CognacTable.cpp",
    "src/thermo/activityCoefficient/UNIFACDortmund.cpp"
   ],
   "src/thermo/activityCoefficient/UNIQUAC.H": [
@@ -41214,6 +41267,7 @@
    "src/thermo/ThermoPackageBuilder.cpp",
    "src/thermo/ThermoPackageRheology.cpp",
    "src/thermo/activityCoefficient/ActivityModel.cpp",
+   "src/thermo/activityCoefficient/CognacTable.cpp",
    "src/thermo/activityCoefficient/CosmoSac.cpp",
    "src/thermo/activityCoefficient/ElectrolyteActivity.cpp",
    "src/thermo/activityCoefficient/HenryMixedSolventActivity.cpp",
@@ -41629,6 +41683,7 @@
    "src/thermo/ThermoPackageBuilder.cpp",
    "src/thermo/ThermoPackageRheology.cpp",
    "src/thermo/activityCoefficient/ActivityModel.cpp",
+   "src/thermo/activityCoefficient/CognacTable.cpp",
    "src/thermo/activityCoefficient/CosmoSac.cpp",
    "src/thermo/activityCoefficient/ElectrolyteActivity.cpp",
    "src/thermo/activityCoefficient/HenryMixedSolventActivity.cpp",

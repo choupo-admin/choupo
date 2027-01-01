@@ -1,0 +1,71 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 17-tetratriacontene  (C34H68)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        17Tetratriacontene;
+formula     C34H68;
+reviewStatus interim;
+InChIKey    KLWODYWGRXYIPE-UHFFFAOYSA-N;
+MW          476.918;      // g/mol [origin=calculated method=formula-sum]
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1079.2633 -0.99108607 0.00033766725);
+    Trange        (340.0  550.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  6.6113257  0.00115413  0);
+    Trange        (340.0  550.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -11.889938;
+        B     2369.5625;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  340.0;
+        Tmax  550.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.4139868;
+        D     -0.00133516;
+        E     0;
+        Tmin  340.0;
+        Tmax  550.0;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.078704643;
+    B     0;
+    Tc    1153.85;
+    n     3.19695;
+    Tmin  340.0;
+    Tmax  550.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-148.42555 3.7304603 -0.0023035419 5.7016999e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -627975.0;      // J/mol ideal gas [network, indicative only]
+    s_298     1471.865;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 170437.0; }
+}

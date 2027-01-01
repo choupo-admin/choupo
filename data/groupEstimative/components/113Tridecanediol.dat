@@ -1,40 +1,92 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 1,13-tridecanediol  (C13H28O2, CAS 13362-52-2)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 1,13-tridecanediol  (C13H28O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        113Tridecanediol;
 formula     C13H28O2;
+reviewStatus interim;
 CAS         13362-52-2;
 InChIKey    HCEPYODGJFPWOI-UHFFFAOYSA-N;
 MW          216.365;      // g/mol [origin=calculated method=formula-sum]
-Tc          842.32;      // K   [origin=predictive method=joback]
+Tc          740.26;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          19.203;      // bar [origin=predictive method=joback]
-omega       1.4228;      // -   [origin=predictive method=lee-kesler]
-Tb          681.40;      // K   [origin=predictive method=joback]
-HvapTb      77890.0;      // J/mol [origin=predictive method=joback]
+omega       1.4228;      // -   [origin=derived method=lee-kesler]
+Tb          598.83;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      69073.5;      // J/mol [origin=derived method=Clapeyron]
+Tm          344.80;      // K   [origin=measured doi=10.1016/j.jct.2013.08.019]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.4107021  1928.5945  -161.014);
+    Trange        (344.8  618.8);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1208.7026 -1.0335532 0.00032875917);
+    Trange        (344.8  598.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.7084863  0.00181191  0);
+    Trange        (344.8  598.8);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -17.767101;
+        B     4881.5347;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  344.8;
+        Tmax  598.8;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.0978764;
+        D     -0.00169303;
+        E     0;
+        Tmin  344.8;
+        Tmax  598.8;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.059367018;
+    B     0;
+    Tc    921.28;
+    n     1.45091;
+    Tmin  344.8;
+    Tmax  598.8;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (1.653 1.3068 -0.0007442 1.631e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-34.372607 1.4556523 -0.00085430395 1.9310181e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -606059.0;      // J/mol ideal gas [network, indicative only]
+    s_298     756.625;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 174524.4; }
 }
 groups
 {
     unifac ( { group CH2; count 13; } { group OH; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 13; } { group OH_p; count 2; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2; count 13; } { group OH; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "tridecane-1,13-diol" "tridecane-1,13-diol;" );
-standardThermochemistry
-{
-    dHf_298   -616110.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     764.15;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-215060.0
-}

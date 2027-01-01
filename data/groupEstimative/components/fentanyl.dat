@@ -1,0 +1,59 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: fentanyl  (C22H28N2O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        fentanyl;
+formula     C22H28N2O;
+reviewStatus interim;
+InChIKey    PJMPHNIQZUBGLI-UHFFFAOYSA-N;
+MW          336.479;      // g/mol [origin=calculated method=formula-sum]
+Tm          358.30;      // K   [origin=measured doi=10.1021/je7005067]
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1337.5173 -1.0403259 0.00030977416);
+    Trange        (358.3  550.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  6.0673407  0.00090914  0);
+    Trange        (358.3  550.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -16.081377;
+        B     4011.6602;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  358.3;
+        Tmax  550.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.9374212;
+        D     -9.429e-05;
+        E     0;
+        Tmin  358.3;
+        Tmax  550.0;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.067437473;
+    B     0;
+    Tc    1153.85;
+    n     2.20819;
+    Tmin  358.3;
+    Tmax  550.0;
+}

@@ -1,0 +1,35 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pteridin-2(1H)-one, 4-methyl-  (C7H6N4O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        pteridin21HOne4Methyl;
+formula     C7H6N4O;
+reviewStatus interim;
+InChIKey    UWQMDXWYFAFGOI-UHFFFAOYSA-N;
+MW          162.152;      // g/mol [origin=calculated method=formula-sum]
+Tc          1016.42;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          58.990;      // bar [origin=predictive method=joback]
+omega       0.7624;      // -   [origin=derived method=lee-kesler]
+Tb          711.19;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      61594.6;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.7854535  2245.9679  -116.979);
+    Trange        (200.0  731.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.2970455  0.00142747  0);
+    Trange        (200.0  711.2);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-14.280345 0.66588815 -0.00045147204 1.0774724e-07);
+    Trange        (298.15  1000);
+}

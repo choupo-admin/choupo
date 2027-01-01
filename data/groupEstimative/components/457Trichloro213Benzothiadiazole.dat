@@ -1,0 +1,63 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4,5,7-Trichloro-2,1,3-benzothiadiazole  (C6HCl3N2S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        457Trichloro213Benzothiadiazole;
+formula     C6HCl3N2S;
+reviewStatus interim;
+InChIKey    SZYWFOPNFNROQB-UHFFFAOYSA-N;
+MW          239.498;      // g/mol [origin=calculated method=formula-sum]
+Tc          886.51;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          48.292;      // bar [origin=predictive method=joback]
+omega       0.6167;      // -   [origin=derived method=lee-kesler]
+Tb          614.02;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      52476.8;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (3.8197133  2000.8008  -89.4225);
+    Trange        (200.0  634.0);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1951.6917 -1.579813 0.00049549101);
+    Trange        (200.0  614.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.231576  0.00112794  0);
+    Trange        (200.0  614.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.638174;
+        B     2411.6794;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  614.0;
+    }
+}
+surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
+{
+    A     0.083819207;
+    B     0;
+    Tc    944.64;
+    n     1.75805;
+    Tmin  200.0;
+    Tmax  614.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (32.046868 0.58268475 -0.0005114805 1.62579e-07);
+    Trange        (298.15  1000);
+}

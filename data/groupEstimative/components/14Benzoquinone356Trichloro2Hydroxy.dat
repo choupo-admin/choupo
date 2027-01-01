@@ -1,0 +1,36 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,4-Benzoquinone, 3,5,6-trichloro-2-hydroxy-  (C6HCl3O3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        14Benzoquinone356Trichloro2Hydroxy;
+formula     C6HCl3O3;
+reviewStatus interim;
+InChIKey    GYRAKEJGIHEOCC-UHFFFAOYSA-N;
+MW          227.421;      // g/mol [origin=calculated method=formula-sum]
+Tc          761.79;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          44.862;      // bar [origin=predictive method=joback]
+omega       1.1336;      // -   [origin=derived method=lee-kesler]
+Tb          569.58;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      55167.2;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.3075376  2083.4536  -85.2615);
+    Trange        (200.0  589.6);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -10.680746;
+        B     1758.1597;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  569.6;
+    }
+}

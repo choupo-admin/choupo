@@ -1,0 +1,20 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4-(Phenylamino)-benzenesulfonic acid  (C12H11NO3S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        4PhenylaminoBenzenesulfonicAcid;
+formula     C12H11NO3S;
+reviewStatus interim;
+InChIKey    HYKDWGUFDOYDGV-UHFFFAOYSA-N;
+MW          249.284;      // g/mol [origin=calculated method=formula-sum]
+Tb          723.84;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      75495.6;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.243331  2385.8922  -160.808);
+    Trange        (480.0  743.8);
+}

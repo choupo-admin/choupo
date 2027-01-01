@@ -1,0 +1,70 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: phenol, 2-(tert-butyliminomethyl)-  (C11H15NO)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        phenol2TertButyliminomethyl;
+formula     C11H15NO;
+reviewStatus interim;
+InChIKey    BISGSYSKVKLMFB-UHFFFAOYSA-N;
+MW          177.247;      // g/mol [origin=calculated method=formula-sum]
+Tc          730.25;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          28.293;      // bar [origin=predictive method=joback]
+omega       0.6106;      // -   [origin=derived method=lee-kesler]
+Tb          526.43;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      51030.0;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.3852863  1994.2026  -71.0883);
+    Trange        (200.0  546.4);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1275.5978 -1.0179823 0.00032280023);
+    Trange        (200.0  526.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.3386756  0.00152752  0);
+    Trange        (200.0  526.4);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.463112;
+        B     2504.4465;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  526.4;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.8247472;
+        D     -0.00053264;
+        E     0;
+        Tmin  200.0;
+        Tmax  526.4;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.051889096;
+    B     0;
+    Tc    809.89;
+    n     0.92563;
+    Tmin  200.0;
+    Tmax  526.4;
+}

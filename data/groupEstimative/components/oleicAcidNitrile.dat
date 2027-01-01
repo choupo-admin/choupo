@@ -1,40 +1,91 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: oleic acid nitrile  (C18H33N, CAS 112-91-4)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: cis-9-Octadecenenitrile  (C18H33N)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        oleicAcidNitrile;
 formula     C18H33N;
+reviewStatus interim;
 CAS         112-91-4;
 InChIKey    UIAMCVSNZQYIQS-KTKRTIGZSA-N;
 MW          263.469;      // g/mol [origin=calculated method=formula-sum]
-Tc          896.74;      // K   [origin=predictive method=joback]
+Tc          782.91;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          11.736;      // bar [origin=predictive method=joback]
-omega       0.8835;      // -   [origin=predictive method=lee-kesler]
-Tb          717.68;      // K   [origin=predictive method=joback]
-HvapTb      66098.0;      // J/mol [origin=predictive method=joback]
+omega       0.8835;      // -   [origin=derived method=lee-kesler]
+Tb          626.58;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      66048.1;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.2574374  2057.1641  -142.735);
+    Trange        (280.0  646.6);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1108.0046 -0.96393207 0.00031322893);
+    Trange        (280.0  626.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.952667  0.00125057  0);
+    Trange        (280.0  626.6);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -12.078405;
+        B     2125.8044;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  280.0;
+        Tmax  626.6;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.4606058;
+        D     -0.00127611;
+        E     0;
+        Tmin  280.0;
+        Tmax  626.6;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.055523383;
+    B     0;
+    Tc    963.97;
+    n     1.63349;
+    Tmin  280.0;
+    Tmax  626.6;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-10.656 1.66862 -0.0010082 2.441e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-82.68734 1.9920836 -0.0012693588 3.2521162e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -136727.0;      // J/mol ideal gas [network, expected within the project tolerance]
+    s_298     863.700;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 105065.0; }
 }
 groups
 {
     unifac ( { group CH3; count 1; } { group CH2; count 13; } { group CH=CH; count 1; } { group CH2CN; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 13; } { group CH=CH; count 1; } { group CH2CN; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2; count 14; } { group dCH; count 2; } { group CN; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "(z)-octadec-9-enenitrile" "oleonitrile" "oleoylnitrile" "oleylonitrile" "oleic nitrile" "oleyl nitrile" "9-octadecenenitrile, (z)-" "9-octadecenenitrile, (9z)-" "olsaeurenitril [german]" "(z)-9-octadecenenitrile" "9-octadecenoic acid (cis), nitrile (cis)" "oleanitrile" );
-standardThermochemistry
-{
-    dHf_298   -132750.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     856.66;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=314080.0
-}

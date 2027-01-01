@@ -1,0 +1,70 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2H,6H-1,5-Methanobenzo[b][1,5]diazocine, 3,4-dihydro-  (C11H14N2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        2H6H15MethanobenzoB15Diazocine34Dihydro;
+formula     C11H14N2;
+reviewStatus interim;
+InChIKey    IAEIDQZKNJWENM-UHFFFAOYSA-N;
+MW          174.247;      // g/mol [origin=calculated method=formula-sum]
+Tc          815.31;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          36.246;      // bar [origin=predictive method=joback]
+omega       0.5777;      // -   [origin=derived method=lee-kesler]
+Tb          573.19;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      54062.5;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.240962  2086.9646  -80.4333);
+    Trange        (200.0  593.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.235827  0.00142353  0);
+    Trange        (200.0  573.2);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.004566;
+        B     2459.1287;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  573.2;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.7646272;
+        D     -0.00059064;
+        E     0;
+        Tmin  200.0;
+        Tmax  573.2;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.06398316;
+    B     0;
+    Tc    881.84;
+    n     1.14679;
+    Tmin  200.0;
+    Tmax  573.2;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-43.625902 0.90286756 -0.00063316139 1.7781844e-07);
+    Trange        (298.15  1000);
+}

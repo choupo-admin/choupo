@@ -1,0 +1,11 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Guanosine-5'-(dihydrogen phosphate)  (C10H14N5O8P)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        guanosine5DihydrogenPhosphate;
+formula     C10H14N5O8P;
+reviewStatus interim;
+InChIKey    RQFCJASXJCIDSX-UUOKFMHZSA-N;
+MW          363.223;      // g/mol [origin=calculated method=formula-sum]

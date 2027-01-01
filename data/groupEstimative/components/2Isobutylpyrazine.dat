@@ -1,0 +1,64 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-isobutylpyrazine  (C8H12N2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        2Isobutylpyrazine;
+formula     C8H12N2;
+reviewStatus interim;
+InChIKey    YAIMUUJMEBJXAA-UHFFFAOYSA-N;
+MW          136.198;      // g/mol [origin=calculated method=formula-sum]
+Tc          710.21;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          36.955;      // bar [origin=predictive method=joback]
+omega       0.4499;      // -   [origin=derived method=lee-kesler]
+Tb          486.47;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      47339.1;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.4906922  1925.1218  -57.23);
+    Trange        (200.0  506.5);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1346.9436 -1.4183286 0.00056824377);
+    Trange        (200.0  486.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.0975026  0.00152804  0);
+    Trange        (200.0  486.5);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.832531;
+        B     2079.5669;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  486.5;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.064165773;
+    B     0;
+    Tc    748.41;
+    n     1.25785;
+    Tmin  200.0;
+    Tmax  486.5;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   88173.0;      // J/mol ideal gas [network, indicative only]
+    s_298     453.699;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 54702.0; }
+}

@@ -11,16 +11,8 @@ formula     C28H54O4;
 CAS         19074-24-9;
 InChIKey    MTPSFISGWJGUGN-UHFFFAOYSA-N;
 MW          454.736;      // g/mol [origin=calculated method=formula-sum]
-Tc          1179.62;      // K   [origin=predictive method=joback]
-Pc          6.643;      // bar [origin=predictive method=joback]
-omega       0.5232;      // -   [origin=predictive method=lee-kesler]
-Tb          955.80;      // K   [origin=predictive method=joback]
-HvapTb      91960.0;      // J/mol [origin=predictive method=joback]
+// Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
 
-vaporPressure
-{
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
-}
 idealGasHeatCapacity
 {
     model         polynomial;   // J/(mol K), T in K [est: joback_gc]
@@ -30,11 +22,13 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 4; } { group CH2; count 18; } { group CH; count 2; } { group CH2COO; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 4; } { group CH2; count 18; } { group CH; count 2; } { group CH2COO; count 2; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 4; } { group CH2; count 20; } { group CH; count 2; } { group COO; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "dodecanedioic acid, bis(2-ethylhexyl) ester" "dodecanedioic acid, bis(2-ethylhexyl)ester" "di(2-ethylhexyl) dodecanedioate" "dodecanedioic acid dioctyl ester" "dodecanedioic acid di(2-ethylhexyl) ester" "dodecanedioic acid,1,12-bis(2-ethylhexyl) ester" "dodecanedioicacid, bis(2-ethylhexyl) ester (6ci,7ci,8ci,9ci); 1,10-decanedicarboxylic aciddi-2-ethylhexyl ester; 1,12-dodecanedioic acid bis(2-ethylhexyl) ester;bis(2-ethylhexyl) 1,12-dodecanedioate; bis(2-ethylhexyl) dodecanedioate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1266370.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1330.18;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-440740.0
 }

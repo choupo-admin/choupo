@@ -1,0 +1,70 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: N -cyclopentylimidazole  (C8H12N2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        nCyclopentylimidazole;
+formula     C8H12N2;
+reviewStatus interim;
+InChIKey    MRXUDQKHRDLLHV-UHFFFAOYSA-N;
+MW          136.198;      // g/mol [origin=calculated method=formula-sum]
+Tc          832.94;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          41.785;      // bar [origin=predictive method=joback]
+omega       0.4098;      // -   [origin=derived method=lee-kesler]
+Tb          559.89;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      52915.3;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.2791738  2071.2305  -75.2137);
+    Trange        (200.0  579.9);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1392.6881 -1.2404564 0.00042592367);
+    Trange        (200.0  559.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.0059278  0.00165593  0);
+    Trange        (200.0  559.9);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.718554;
+        B     2776.8765;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  559.9;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.06665529;
+    B     0;
+    Tc    861.36;
+    n     1.11622;
+    Tmin  200.0;
+    Tmax  559.9;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-30.92925 0.73450296 -0.00049348242 1.3098364e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   89119.5;      // J/mol ideal gas [network, indicative only]
+    s_298     441.745;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 70922.9; }
+}

@@ -30,11 +30,13 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 1; } { group CH2; count 1; } { group CH; count 1; } { group CH2COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2COO; count 1; } { group c-CH2; count 1; } { group c-CH; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2_ring; count 2; } { group CH_ring; count 1; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "(4s)-4-methyloxolan-2-one" "dl-3-methylgamma butyrolactone" "u320" "2(3h)-furanone,dihydro-4-methyl-, (4s)-" "2(3h)-furanone,dihydro-4-methyl-, (s)-; (s)-3-methyl-g-butyrolactone; (s)-4-methyldihydrofuran-2-one;(s)-4-methyldihydrofuran-2-one; (s)-b-methyl-g-butyrolactone" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -391010.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     311.78;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-258400.0
 }

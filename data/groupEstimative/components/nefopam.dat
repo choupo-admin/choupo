@@ -11,16 +11,8 @@ formula     C17H19NO;
 CAS         13669-70-0;
 InChIKey    RGPDEAGGEXEMMM-UHFFFAOYSA-N;
 MW          253.345;      // g/mol [origin=calculated method=formula-sum]
-Tc          952.15;      // K   [origin=predictive method=joback]
-Pc          24.171;      // bar [origin=predictive method=joback]
-omega       0.6718;      // -   [origin=predictive method=lee-kesler]
-Tb          701.57;      // K   [origin=predictive method=joback]
-HvapTb      65460.0;      // J/mol [origin=predictive method=joback]
+// Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
 
-vaporPressure
-{
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
-}
 idealGasHeatCapacity
 {
     model         polynomial;   // J/(mol K), T in K [est: joback_gc]
@@ -35,6 +27,7 @@ groups
 aliases     ( "5-methyl-1-phenyl-1,3,4,6-tetrahydro-2,5-benzoxazocine" "fenazoxine" "5-methyl-1-phenyl-3,4,5,6-tetrahydro-1h-benzo[f][1,4]oxazocine" "sinalgico" "nefopam [inn:ban]" "nefopamum [inn-latin]" "1h-2,5-benzoxazocine, 3,4,5,6-tetrahydro-5-methyl-1-phenyl-" "3,4,5,6-tetrahydro-5-methyl-1-phenyl-1h-2,5-benzoxazocin" "1h-2,5-benzoxazocine, 3,4,5,6-tetrahydro-5-methyl-1-phenyl- (8ci,9ci)" "nefopamum" "nefopam (inn)" "1h-2,5-benzoxazocine,3,4,5,6-tetrahydro-5-methyl-1-phenyl-, (1s)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   63390.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     513.53;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=368660.0
 }

@@ -11,16 +11,8 @@ formula     C14H26O5;
 CAS         17454-48-7;
 InChIKey    GQRWGIWRQMNZNT-UHFFFAOYSA-N;
 MW          274.357;      // g/mol [origin=calculated method=formula-sum]
-Tc          986.95;      // K   [origin=predictive method=joback]
-Pc          24.459;      // bar [origin=predictive method=joback]
-omega       0.6451;      // -   [origin=predictive method=lee-kesler]
-Tb          723.66;      // K   [origin=predictive method=joback]
-HvapTb      71370.0;      // J/mol [origin=predictive method=joback]
+// Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
 
-vaporPressure
-{
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
-}
 idealGasHeatCapacity
 {
     model         polynomial;   // J/(mol K), T in K [est: joback_gc]
@@ -35,6 +27,7 @@ groups
 aliases     ( "2,5,8,11,14-pentaoxabicyclo[13.4.0]nonadecane" "tetradecahydro-1,4,7,10,13-benzopentaoxacyclopentadecine" "cyclohexano-15-crown-5" "monocyclohexyl-15-crown-5" "tetradecahydro-1,4,7,10,13-benzopentaoxacyclopentadecin" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -926770.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     523.24;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-399400.0
 }

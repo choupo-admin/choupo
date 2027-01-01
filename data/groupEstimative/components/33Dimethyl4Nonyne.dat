@@ -30,11 +30,13 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 4; } { group CH2; count 4; } { group C; count 1; } { group C_C; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 4; } { group CH2; count 4; } { group C; count 1; } { group CtripleC; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 4; } { group CH2; count 4; } { group C; count 1; } { group tC; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "3,3-dimethylnon-4-yne" "4-nonyne, 3,3-dimethyl-" "3,3-dimethyl-non-4-yne" "agn-pc-04uy93" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -6820.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     517.35;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=247380.0
 }

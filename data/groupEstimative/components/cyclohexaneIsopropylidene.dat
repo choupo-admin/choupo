@@ -30,11 +30,13 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 2; } { group CH2; count 5; } { group C=C; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group C=C; count 1; } { group c-CH2; count 5; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group dC; count 1; } { group CH2_ring; count 5; } { group dC_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "propan-2-ylidenecyclohexane" "cyclohexane, (1-methylethylidene)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -88190.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     486.13;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=93970.0
 }

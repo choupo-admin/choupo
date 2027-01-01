@@ -1,0 +1,83 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: divinyl sulfide  (C4H6S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        divinylSulfide;
+formula     C4H6S;
+reviewStatus interim;
+InChIKey    UIYCHXAGWOYNNA-UHFFFAOYSA-N;
+MW          86.152;      // g/mol [origin=calculated method=formula-sum]
+Tc          572.48;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          44.385;      // bar [origin=predictive method=joback]
+omega       0.2310;      // -   [origin=derived method=lee-kesler]
+Tb          365.56;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      32802.3;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.1274635  1325.0157  -44.0885);
+    Trange        (300.0  385.6);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1332.441 -1.5907968 0.0007094697);
+    Trange        (300.0  365.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.6464343  0.00126063  0);
+    Trange        (300.0  365.6);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -10.994577;
+        B     940.8894;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  300.0;
+        Tmax  365.6;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.364358;
+        D     -0.002146;
+        E     0;
+        Tmin  300.0;
+        Tmax  365.6;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.070911196;
+    B     0;
+    Tc    572.48;
+    n     1.36025;
+    Tmin  300.0;
+    Tmax  365.6;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-12.883531 0.45755824 -0.00032747096 9.6724892e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   122827.0;      // J/mol ideal gas [network, indicative only]
+    s_298     320.336;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 34935.2; }
+}

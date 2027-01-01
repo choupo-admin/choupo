@@ -14,7 +14,7 @@ MW          252.486;      // g/mol [origin=calculated method=formula-sum]
 Tc          814.10;      // K   [origin=predictive method=joback]
 Pc          13.388;      // bar [origin=predictive method=joback]
 omega       0.6841;      // -   [origin=predictive method=lee-kesler]
-Tb          630.55;      // K   [origin=predictive method=joback]
+Tb          630.55;      // K   [origin=predictive method=joback]  indicative only: Joback runs 40-60 K high here
 HvapTb      55703.0;      // J/mol [origin=predictive method=joback]
 
 vaporPressure
@@ -30,11 +30,13 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 2; } { group CH2; count 14; } { group CH; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 9; } { group CH; count 1; } { group c-CH2; count 5; } { group c-CH; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group CH2; count 9; } { group CH; count 1; } { group CH2_ring; count 5; } { group CH_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "dodecan-2-ylcyclohexane" "dodecane, 2-cyclohexyl-" "2-cyclohexyldodecane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -365810.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     817.12;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=122690.0
 }

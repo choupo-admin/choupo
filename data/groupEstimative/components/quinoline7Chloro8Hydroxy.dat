@@ -1,0 +1,64 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: quinoline, 7-chloro-8-hydroxy-  (C9H6ClNO)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        quinoline7Chloro8Hydroxy;
+formula     C9H6ClNO;
+reviewStatus interim;
+InChIKey    RMJFNYXBFISIET-UHFFFAOYSA-N;
+MW          179.603;      // g/mol [origin=calculated method=formula-sum]
+Tc          839.11;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          50.442;      // bar [origin=predictive method=joback]
+omega       0.6999;      // -   [origin=derived method=lee-kesler]
+Tb          587.65;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      58533.5;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.4103095  2191.2294  -90.1584);
+    Trange        (200.0  607.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.101489  0.00140643  0);
+    Trange        (200.0  587.6);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.622483;
+        B     2419.1702;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  587.6;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.07038167;
+    B     0;
+    Tc    904.07;
+    n     1.14658;
+    Tmin  200.0;
+    Tmax  587.6;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-32.211557 0.85512229 -0.00068367667 2.1748781e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -11735.5;      // J/mol ideal gas [network, indicative only]
+    s_298     420.345;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 78759.0; }
+}

@@ -1,0 +1,70 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 5-methylcaprolactam  (C7H13NO)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        5Methylcaprolactam;
+formula     C7H13NO;
+reviewStatus interim;
+InChIKey    XDAWFENPCDYKEA-UHFFFAOYSA-N;
+MW          127.187;      // g/mol [origin=calculated method=formula-sum]
+Tc          802.29;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          39.062;      // bar [origin=predictive method=joback]
+omega       0.4122;      // -   [origin=derived method=lee-kesler]
+Tb          542.62;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      59630.4;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.7451145  2123.316  -94.6029);
+    Trange        (200.0  562.6);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1286.3598 -0.94273443 0.00027766571);
+    Trange        (200.0  542.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.9504148  0.00178157  0);
+    Trange        (200.0  542.6);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.485432;
+        B     2800.8413;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  542.6;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.5678532;
+        D     -0.00092459;
+        E     0;
+        Tmin  200.0;
+        Tmax  542.6;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.058360717;
+    B     0;
+    Tc    834.79;
+    n     0.942744;
+    Tmin  200.0;
+    Tmax  542.6;
+}

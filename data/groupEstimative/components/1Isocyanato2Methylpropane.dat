@@ -1,31 +1,90 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 1-isocyanato-2-methylpropane  (C5H9NO, CAS 1873-29-6)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: isobutyl isocyanate  (C5H9NO)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        1Isocyanato2Methylpropane;
 formula     C5H9NO;
+reviewStatus interim;
 CAS         1873-29-6;
 InChIKey    NNZVKALEGZPYKL-UHFFFAOYSA-N;
 MW          99.133;      // g/mol [origin=calculated method=formula-sum]
-Tc          563.32;      // K   [origin=predictive method=joback]
+Tc          566.79;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          38.293;      // bar [origin=predictive method=joback]
-omega       0.3957;      // -   [origin=predictive method=lee-kesler]
-Tb          380.23;      // K   [origin=predictive method=joback]
-HvapTb      35868.0;      // J/mol [origin=predictive method=joback]
+omega       0.3957;      // -   [origin=derived method=lee-kesler]
+Tb          382.57;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      37036.4;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.3298078  1414.6213  -55.4246);
+    Trange        (200.0  402.6);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1338.3635 -1.8103348 0.00091537535);
+    Trange        (200.0  382.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.8196923  0.00133924  0);
+    Trange        (200.0  382.6);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.065567;
+        B     1027.9596;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  382.6;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.326893;
+        D     -0.002442;
+        E     0;
+        Tmin  200.0;
+        Tmax  382.6;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.088105508;
+    B     0;
+    Tc    588.57;
+    n     1.83087;
+    Tmin  200.0;
+    Tmax  382.6;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-12.572671 0.58452576 -0.00036858573 8.9918482e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -161235.5;      // J/mol ideal gas [network, indicative only]
+    s_298     397.652;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 36231.0; }
 }
 groups
 {
-    unifac ( { group CH3; count 2; } { group CH2; count 1; } { group CH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
-    // UNRESOLVED unifac subgroup(s) not yet in data/standards/unifac/groups.dat: ?109:1
+    unifac ( { group CH3; count 2; } { group CH2; count 1; } { group CH; count 1; } { group NCO; count 1; } );   // NCO is a group of the UNIFAC2 table only
     joback ( { group CH3; count 2; } { group CH2; count 1; } { group CH; count 1; } { group dCd; count 1; } { group dO_oth; count 1; } { group Nd; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1-isocyanato-2-methyl-propane" "isobutyl isocyanate" "propane, 1-isocyanato-2-methyl-" "isocyanic acid, isobutyl ester" "2-methylpropyl isocyanate" "2-methylpropane isocyanate" "propane,1-isocyanato-2-methyl-" "isocyanicacid, isobutyl ester (6ci,7ci,8ci);isobutyl isocyanate;" );
-// formation datum unavailable (element entropy missing): dHf_298=-157220.0 dGf_298=None

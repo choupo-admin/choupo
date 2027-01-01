@@ -30,11 +30,13 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 1; } { group CH2; count 8; } { group CH2O; count 1; } { group CH2NH2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 8; } { group CH2O; count 1; } { group CH2NH2; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2; count 10; } { group O; count 1; } { group NH2; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "3-octoxypropan-1-amine" "3-(octyloxy)propan-1-amine" "1-propanamine, 3-(octyloxy)-" "3-(octyloxy)propylamine" "3-octoxypropane-1-amine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -368800.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     647.35;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=3190.0
 }

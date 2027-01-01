@@ -1,25 +1,75 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: n-methylbenzylamine  (C8H11N, CAS 103-67-3)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: N-methyl-1-phenylmethanamine  (C8H11N)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        nMethylbenzylamine;
 formula     C8H11N;
+reviewStatus interim;
 CAS         103-67-3;
 InChIKey    RIWRFSMVIUAEBX-UHFFFAOYSA-N;
 MW          121.183;      // g/mol [origin=calculated method=formula-sum]
-Tc          671.97;      // K   [origin=predictive method=joback]
+Tc          665.02;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          37.090;      // bar [origin=predictive method=joback]
-omega       0.4432;      // -   [origin=predictive method=lee-kesler]
-Tb          459.49;      // K   [origin=predictive method=joback]
-HvapTb      42114.0;      // J/mol [origin=predictive method=joback]
+omega       0.4432;      // -   [origin=derived method=lee-kesler]
+Tb          454.74;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      43782.5;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.3381423  1697.2445  -62.9896);
+    Trange        (290.0  474.7);
+}
+liquidDensity
+{
+    model         polynomial;   // measured-fit
+    // sources: doi:10.1021/acs.jced.6b00667
+    coefficients  (1185.1243 -0.77149904 -0.0001705527);
+    Trange        (290.0  454.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.0074063  0.00142096  0);
+    Trange        (290.0  454.7);
+}
+liquidViscosity
+{
+    chemsepEq101   // measured-fit
+    // sources: doi:10.1021/acs.jced.6b00667
+    {
+        A     -12.268825;
+        B     1730.5607;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  290.0;
+        Tmax  454.7;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.6519088;
+        D     -0.00099951;
+        E     0;
+        Tmin  290.0;
+        Tmax  454.7;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.057720842;
+    B     0;
+    Tc    699.61;
+    n     1.02822;
+    Tmin  290.0;
+    Tmax  454.7;
 }
 idealGasHeatCapacity
 {
@@ -27,14 +77,16 @@ idealGasHeatCapacity
     coefficients  (-39.499 0.76112 -0.0004912 1.2e-07);
     Trange        (200 1000);
 }
-groups
-{
-    unifac ( { group ACH; count 5; } { group ACCH2; count 1; } { group CH3NH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
-    joback ( { group CH3; count 1; } { group CH2; count 1; } { group dCH_ring; count 5; } { group dC_ring; count 1; } { group NH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
-}
-aliases     ( "n-methyl-1-phenyl-methanamine" "n-benzylmethylamine" "methylbenzylamine" "benzenemethanamine, n-methyl-" "n-methyl-1-phenylmethanamine" "benzylmethylamine" "benzylamine, n-methyl-" "benzyl(methyl)amine" "n-methy-n-benzylamine" "benzylamine, n-methyl" "benzyl-methyl-amine" "n-benzyl-n-methylamine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   81550.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     401.87;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=218280.0
 }
+groups
+{
+    unifac ( { group ACH; count 5; } { group ACCH2; count 1; } { group CH3NH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 5; } { group ACCH2; count 1; } { group CH3NH; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH2; count 1; } { group dCH_ring; count 5; } { group dC_ring; count 1; } { group NH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "n-methyl-1-phenyl-methanamine" "n-benzylmethylamine" "methylbenzylamine" "benzenemethanamine, n-methyl-" "n-methyl-1-phenylmethanamine" "benzylmethylamine" "benzylamine, n-methyl-" "benzyl(methyl)amine" "n-methy-n-benzylamine" "benzylamine, n-methyl" "benzyl-methyl-amine" "n-benzyl-n-methylamine" );

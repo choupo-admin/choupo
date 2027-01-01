@@ -11,16 +11,8 @@ formula     C11H7BrO2;
 CAS         1013-83-8;
 InChIKey    QPOQPJDDJJNVRY-UHFFFAOYSA-N;
 MW          251.079;      // g/mol [origin=calculated method=formula-sum]
-Tc          975.89;      // K   [origin=predictive method=joback]
-Pc          40.570;      // bar [origin=predictive method=joback]
-omega       0.9454;      // -   [origin=predictive method=lee-kesler]
-Tb          718.57;      // K   [origin=predictive method=joback]
-HvapTb      68919.0;      // J/mol [origin=predictive method=joback]
+// Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
 
-vaporPressure
-{
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
-}
 idealGasHeatCapacity
 {
     model         polynomial;   // J/(mol K), T in K [est: joback_gc]
@@ -30,11 +22,13 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group ACH; count 6; } { group AC; count 4; } { group COOH; count 1; } { group Br; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 6; } { group AC; count 4; } { group COOH; count 1; } { group Br; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group dCH_ring; count 6; } { group dC_ring; count 4; } { group Br; count 1; } { group COOH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "5-bromanylnaphthalene-2-carboxylic acid" "5-bromonaphthalene-2-carboxylic acid" "2-naphthalenecarboxylic acid, 5-bromo-" "2-naphthalenecarboxylicacid, 5-bromo-" "1-bromonaphthalene-6-carboxylic acid" "5-bromo-2-naphthalenecarboxylic acid" "2-naphthoicacid, 5-bromo- (7ci,8ci);5-bromo-2-naphthoic acid;5-bromonaphthalene-2-carboxylic acid;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -189650.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     460.99;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-88050.0
 }

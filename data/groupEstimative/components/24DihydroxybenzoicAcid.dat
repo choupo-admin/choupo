@@ -1,25 +1,50 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 2,4-dihydroxybenzoic acid  (C7H6O4, CAS 89-86-1)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 2,4-dihydroxybenzoic acid  (C7H6O4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        24DihydroxybenzoicAcid;
 formula     C7H6O4;
+reviewStatus interim;
 CAS         89-86-1;
 InChIKey    UIAFKZKHHVMJGS-UHFFFAOYSA-N;
 MW          154.121;      // g/mol [origin=calculated method=formula-sum]
-Tc          944.50;      // K   [origin=predictive method=joback]
+Tc          851.61;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          72.802;      // bar [origin=predictive method=joback]
-omega       1.2293;      // -   [origin=predictive method=lee-kesler]
-Tb          693.19;      // K   [origin=predictive method=joback]
-HvapTb      76644.0;      // J/mol [origin=predictive method=joback]
+omega       1.2293;      // -   [origin=derived method=lee-kesler]
+Tb          625.02;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      77940.4;      // J/mol [origin=derived method=Clapeyron]
+Tm          501.70;      // K   [origin=measured doi=10.1016/j.tca.2011.01.001]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network anchored to measurements
+    // sources: doi:10.1016/j.tca.2011.01.001
+    coefficients  (4.9498913  2345.6181  -150.596);
+    Trange        (501.7  645.0);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1909.1721 -1.8258123 0.00060704754);
+    Trange        (501.7  625.0);
+}
+surfaceTension   // network, screening only
+{
+    A     0.063524852;
+    B     0;
+    Tc    961.56;
+    n     0.735276;
+    Tmin  501.7;
+    Tmax  625.0;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -643042.0;      // J/mol ideal gas [network, indicative only]
+    s_298     410.061;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 106004.0; }
 }
 idealGasHeatCapacity
 {
@@ -30,11 +55,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group ACH; count 3; } { group AC; count 1; } { group ACOH; count 2; } { group COOH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 3; } { group AC; count 1; } { group ACOH; count 2; } { group COOH; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group dCH_ring; count 3; } { group dC_ring; count 3; } { group OH_phenol; count 2; } { group COOH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2,4-bis(oxidanyl)benzoic acid" "beta-resorcylic acid" "benzoic acid, 2,4-dihydroxy-" "beta-resorcinolic acid" "p-hydroxysalicylic acid" "4-hydroxysalicylic acid" "b-resorcylic acid" "4-carboxyresorcinol" ".beta.-resorcylic acid" "2,4-dhba" "resorcylic acid, beta" "2,4-resorcylic acid" );
-standardThermochemistry
-{
-    dHf_298   -656170.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     428.31;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-532680.0
-}

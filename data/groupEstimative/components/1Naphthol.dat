@@ -1,25 +1,76 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 1-naphthol  (C10H8O, CAS 90-15-3)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 1-naphthol  (C10H8O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        1Naphthol;
 formula     C10H8O;
+reviewStatus interim;
 CAS         90-15-3;
 InChIKey    KJCVRFUGPWSIIH-UHFFFAOYSA-N;
 MW          144.173;      // g/mol [origin=calculated method=formula-sum]
-Tc          805.64;      // K   [origin=predictive method=joback]
+Tc          814.33;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          47.366;      // bar [origin=predictive method=joback]
-omega       0.5760;      // -   [origin=predictive method=lee-kesler]
-Tb          554.68;      // K   [origin=predictive method=joback]
-HvapTb      54784.0;      // J/mol [origin=predictive method=joback]
+omega       0.5760;      // -   [origin=derived method=lee-kesler]
+Tb          560.67;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      58939.9;      // J/mol [origin=derived method=Clapeyron]
+Tm          368.37;      // K   [origin=measured doi=10.1016/j.fluid.2014.12.001,10.1016/j.jct.2015.02.008,10.1016/j.jct.2019.05.015,10.1021/acs.jced.6b00781]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network anchored to measurements
+    // sources: doi:10.1016/j.jct.2015.02.008
+    coefficients  (4.4186948  1988.4504  -110.076);
+    Trange        (368.4  580.7);
+}
+liquidDensity
+{
+    model         polynomial;   // measured-fit
+    // sources: doi:10.1016/j.jct.2015.02.008
+    coefficients  (1440.0658 -1.0820726 0.00031203856);
+    Trange        (368.4  560.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.0326011  0.00156243  0);
+    Trange        (368.4  560.7);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.992393;
+        B     2521.5923;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  368.4;
+        Tmax  560.7;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.9672202;
+        D     0.00010616;
+        E     0;
+        Tmin  368.4;
+        Tmax  560.7;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.051287177;
+    B     0;
+    Tc    862.57;
+    n     0.565967;
+    Tmin  368.4;
+    Tmax  560.7;
 }
 idealGasHeatCapacity
 {
@@ -27,14 +78,16 @@ idealGasHeatCapacity
     coefficients  (-80.47 1.0258 -0.00094448 3.475e-07);
     Trange        (200 1000);
 }
-groups
-{
-    unifac ( { group ACH; count 7; } { group AC; count 2; } { group ACOH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
-    joback ( { group dCH_ring; count 7; } { group dC_ring; count 3; } { group OH_phenol; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
-}
-aliases     ( "naphthalen-1-ol" "1-naphthalenol" "alpha-naphthol" "1-hydroxynaphthalene" "fouramine ern" "fourrine ern" "tertral ern" "furro er" "basf ursol ern" "ursol ern" "fourrine 99" "nako trb" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   560.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     356.68;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=97760.0
 }
+groups
+{
+    unifac ( { group ACH; count 7; } { group AC; count 2; } { group ACOH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 7; } { group AC; count 2; } { group ACOH; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group dCH_ring; count 7; } { group dC_ring; count 3; } { group OH_phenol; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "naphthalen-1-ol" "1-naphthalenol" "alpha-naphthol" "1-hydroxynaphthalene" "fouramine ern" "fourrine ern" "tertral ern" "furro er" "basf ursol ern" "ursol ern" "fourrine 99" "nako trb" );

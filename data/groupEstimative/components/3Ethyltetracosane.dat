@@ -1,40 +1,82 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 3-ethyltetracosane  (C26H54, CAS 55282-17-2)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 3-ethyltetracosane  (C26H54)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        3Ethyltetracosane;
 formula     C26H54;
+reviewStatus interim;
 CAS         55282-17-2;
 InChIKey    HCYGJXYCUXDCHD-UHFFFAOYSA-N;
 MW          366.718;      // g/mol [origin=calculated method=formula-sum]
-Tc          972.20;      // K   [origin=predictive method=joback]
+Tc          854.07;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          7.281;      // bar [origin=predictive method=joback]
-omega       0.6787;      // -   [origin=predictive method=lee-kesler]
-Tb          794.04;      // K   [origin=predictive method=joback]
-HvapTb      73082.0;      // J/mol [origin=predictive method=joback]
+omega       0.6787;      // -   [origin=derived method=lee-kesler]
+Tb          697.55;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      67531.2;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.8460154  2034.3609  -167.811);
+    Trange        (200.0  717.6);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1066.4578 -0.96866162 0.00032552459);
+    Trange        (200.0  697.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  6.3182077  0.00123071  0);
+    Trange        (200.0  697.6);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -12.949512;
+        B     2555.6245;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  697.6;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.5003846;
+        D     -0.00122847;
+        E     0;
+        Tmin  200.0;
+        Tmax  697.6;
+    }
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-22.428 2.47976 -0.0013938 2.977e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, expected within the project tolerance at 298.15 K; group-contribution shape
+    coefficients  (-111.87321 2.8758606 -0.0017618233 4.3212554e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -582421.5;      // J/mol ideal gas [network, indicative only]
+    s_298     1160.371;      // J/(mol K) absolute [network, expected within the project tolerance]
+    vaporisation { dH_298 126957.0; }
 }
 groups
 {
     unifac ( { group CH3; count 3; } { group CH2; count 22; } { group CH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 3; } { group CH2; count 22; } { group CH; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 3; } { group CH2; count 22; } { group CH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "tetracosane, 3-ethyl-" );
-standardThermochemistry
-{
-    dHf_298   -585250.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     1159.24;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=165600.0
-}

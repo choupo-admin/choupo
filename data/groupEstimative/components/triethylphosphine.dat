@@ -1,0 +1,67 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: triethylphosphine  (C6H15P)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        triethylphosphine;
+formula     C6H15P;
+reviewStatus interim;
+InChIKey    RXJKFRMDXUJTEX-UHFFFAOYSA-N;
+MW          118.160;      // g/mol [origin=calculated method=formula-sum]
+Tb          390.23;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      35270.9;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.0165016  1329.657  -58.7125);
+    Trange        (200.0  410.2);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1134.2839 -1.3707201 0.00063248353);
+    Trange        (200.0  390.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.0919932  0.00141471  0);
+    Trange        (200.0  390.2);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -10.991507;
+        B     1000.5153;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  390.2;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.4472174;
+        D     -0.00212153;
+        E     0;
+        Tmin  200.0;
+        Tmax  390.2;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.074160759;
+    B     0;
+    Tc    600.36;
+    n     1.7031;
+    Tmin  200.0;
+    Tmax  390.2;
+}

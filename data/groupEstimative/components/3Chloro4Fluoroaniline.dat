@@ -1,40 +1,91 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 3-chloro-4-fluoroaniline  (C6H5ClFN, CAS 367-21-5)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 3-Chloro-4-fluoroaniline  (C6H5ClFN)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        3Chloro4Fluoroaniline;
 formula     C6H5ClFN;
+reviewStatus interim;
 CAS         367-21-5;
 InChIKey    YSEMCVGMNUUNRK-UHFFFAOYSA-N;
 MW          145.561;      // g/mol [origin=calculated method=formula-sum]
-Tc          709.33;      // K   [origin=predictive method=joback]
+Tc          732.84;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          43.397;      // bar [origin=predictive method=joback]
-omega       0.4820;      // -   [origin=predictive method=lee-kesler]
-Tb          482.75;      // K   [origin=predictive method=joback]
-HvapTb      46759.0;      // J/mol [origin=predictive method=joback]
+omega       0.4820;      // -   [origin=derived method=lee-kesler]
+Tb          498.75;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      49274.9;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.5251526  1974.0597  -61.9575);
+    Trange        (320.0  518.8);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1706.0351 -1.4224742 0.00045722058);
+    Trange        (320.0  498.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.930546  0.0014438  0);
+    Trange        (320.0  498.8);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.159584;
+        B     2041.3406;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  320.0;
+        Tmax  498.8;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.7946564;
+        D     -0.00051458;
+        E     0;
+        Tmin  320.0;
+        Tmax  498.8;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.061964219;
+    B     0;
+    Tc    767.31;
+    n     0.799738;
+    Tmin  320.0;
+    Tmax  498.8;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (17.6 0.4564 -0.00027992 6.15e-08);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-24.434635 0.68064153 -0.00055646165 1.8216948e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -132719.5;      // J/mol ideal gas [network, expected within the project tolerance]
+    s_298     349.472;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 62096.0; }
 }
 groups
 {
     unifac ( { group ACH; count 3; } { group ACNH2; count 1; } { group ACCl; count 1; } { group ACF; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 3; } { group ACNH2; count 1; } { group ACCl; count 1; } { group ACF; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group dCH_ring; count 3; } { group dC_ring; count 3; } { group F; count 1; } { group Cl; count 1; } { group NH2; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "3-chloranyl-4-fluoranyl-aniline" "benzenamine, 3-chloro-4-fluoro-" "3-chloro-4-fluorobenzenamine" "3-chloro-4-fluorophenylamine" "3-chloro-4-fluoro-phenylamine" "aniline, 3-chloro-4-fluoro-" "3-chlor-4-fluoranilin" "chlorofluoroaniline" "3-chloro-4-fluoro aniline" "agn-pc-00b8mp" "4-fluoro-3-chloroaniline" "wt174" );
-standardThermochemistry
-{
-    dHf_298   -131640.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     387.67;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-47500.0
-}

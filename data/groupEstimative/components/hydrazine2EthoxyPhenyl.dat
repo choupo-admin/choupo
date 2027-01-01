@@ -1,0 +1,77 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: hydrazine, (2-ethoxy)phenyl-  (C8H12N2O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        hydrazine2EthoxyPhenyl;
+formula     C8H12N2O;
+reviewStatus interim;
+InChIKey    WXAFPZGIZMOIBN-UHFFFAOYSA-N;
+MW          152.197;      // g/mol [origin=calculated method=formula-sum]
+Tc          733.57;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          38.245;      // bar [origin=predictive method=joback]
+omega       0.6075;      // -   [origin=derived method=lee-kesler]
+Tb          516.27;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      53004.4;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.6462851  2073.1637  -69.5219);
+    Trange        (200.0  536.3);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1380.8163 -1.2061373 0.00041264762);
+    Trange        (200.0  516.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.1799411  0.00129967  0);
+    Trange        (200.0  516.3);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.32095;
+        B     1944.3367;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  516.3;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.6648974;
+        D     -0.00082463;
+        E     0;
+        Tmin  200.0;
+        Tmax  516.3;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.066134605;
+    B     0;
+    Tc    794.26;
+    n     1.1886;
+    Tmin  200.0;
+    Tmax  516.3;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   126327.5;      // J/mol ideal gas [network, indicative only]
+    s_298     455.245;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 64274.0; }
+}

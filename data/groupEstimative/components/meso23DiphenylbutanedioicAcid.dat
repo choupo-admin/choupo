@@ -1,0 +1,51 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: meso-2,3-Diphenylbutanedioic acid  (C16H14O4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        meso23DiphenylbutanedioicAcid;
+formula     C16H14O4;
+reviewStatus interim;
+InChIKey    PVXCQHHWNDJIJP-OKILXGFUSA-N;
+MW          270.284;      // g/mol [origin=calculated method=formula-sum]
+Tc          859.50;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          27.759;      // bar [origin=predictive method=joback]
+omega       1.3177;      // -   [origin=derived method=lee-kesler]
+Tb          673.92;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      77361.1;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.6125708  2385.3207  -156.139);
+    Trange        (470.0  693.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.8746546  0.00076692  0);
+    Trange        (470.0  673.9);
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.6092458;
+        D     -0.00052516;
+        E     0;
+        Tmin  470.0;
+        Tmax  673.9;
+    }
+}
+surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
+{
+    A     0.057108474;
+    B     0;
+    Tc    1036.79;
+    n     1.28031;
+    Tmin  470.0;
+    Tmax  673.9;
+}

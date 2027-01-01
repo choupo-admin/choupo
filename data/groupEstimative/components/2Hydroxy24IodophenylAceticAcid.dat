@@ -1,0 +1,59 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-hydroxy-2-(4-iodophenyl)acetic acid  (C8H7IO3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        2Hydroxy24IodophenylAceticAcid;
+formula     C8H7IO3;
+reviewStatus interim;
+InChIKey    HISPMYFNLUMDAN-UHFFFAOYSA-N;
+MW          278.045;      // g/mol [origin=calculated method=formula-sum]
+Tc          861.59;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          44.267;      // bar [origin=predictive method=joback]
+omega       1.2446;      // -   [origin=derived method=lee-kesler]
+Tb          652.16;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      72262.5;      // J/mol [origin=derived method=Clapeyron]
+Tm          415.30;      // K   [origin=measured doi=10.1021/je500845d]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.5913903  2369.4876  -135.447);
+    Trange        (415.3  672.2);
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.8608078;
+        D     -0.00038461;
+        E     0;
+        Tmin  415.3;
+        Tmax  652.2;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.07003922;
+    B     0;
+    Tc    1003.33;
+    n     1.18275;
+    Tmin  415.3;
+    Tmax  652.2;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (0.45314678 0.74162106 -0.0005525273 1.6271675e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -398859.5;      // J/mol ideal gas [network, indicative only]
+    s_298     497.388;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 113373.0; }
+}

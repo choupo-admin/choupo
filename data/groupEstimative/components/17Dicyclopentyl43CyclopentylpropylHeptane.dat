@@ -1,40 +1,81 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 1,7-dicyclopentyl-4-(3-cyclopentylpropyl)heptane  (C25H46, CAS 55429-35-1)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 1,7-dicyclopentyl-4-(3-cyclopentylpropyl)heptane  (C25H46)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        17Dicyclopentyl43CyclopentylpropylHeptane;
 formula     C25H46;
+reviewStatus interim;
 CAS         55429-35-1;
 InChIKey    GGMFQOVCHUDPGX-UHFFFAOYSA-N;
 MW          346.643;      // g/mol [origin=calculated method=formula-sum]
-Tc          1024.61;      // K   [origin=predictive method=joback]
+Tc          908.50;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          10.610;      // bar [origin=predictive method=joback]
-omega       0.7664;      // -   [origin=predictive method=lee-kesler]
-Tb          817.00;      // K   [origin=predictive method=joback]
-HvapTb      71627.0;      // J/mol [origin=predictive method=joback]
+omega       0.7664;      // -   [origin=derived method=lee-kesler]
+Tb          724.41;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      66235.3;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.7356395  2110.2369  -158.653);
+    Trange        (200.0  744.4);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1121.2866 -0.82300579 0.00023252888);
+    Trange        (200.0  724.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  6.1995128  0.00101407  0);
+    Trange        (200.0  724.4);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -15.259285;
+        B     3599.4546;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  724.4;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.788986;
+        D     -0.00054625;
+        E     0;
+        Tmin  200.0;
+        Tmax  724.4;
+    }
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-202.971 2.7798 -0.0017216 4.043e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-101.94776 2.3619694 -0.0015103098 3.9263386e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -383170.0;      // J/mol ideal-gas [origin=predictive method=joback]
+    s_298     969.03;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=266830.0
 }
 groups
 {
     unifac ( { group CH2; count 21; } { group CH; count 4; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 9; } { group CH; count 1; } { group c-CH2; count 12; } { group c-CH; count 3; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2; count 9; } { group CH; count 1; } { group CH2_ring; count 12; } { group CH_ring; count 3; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "[7-cyclopentyl-4-(3-cyclopentylpropyl)heptyl]cyclopentane" "cyclopentane, 1,1'-[4-(3-cyclopentylpropyl)-1,7-heptanediyl]bis-" "cyclopentane,1'-[4-(3-cyclopentylpropyl)-1,7-heptanediyl]bis-" );
-standardThermochemistry
-{
-    dHf_298   -383170.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     969.03;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=266830.0
-}

@@ -35,6 +35,7 @@ groups
 aliases     ( "2-chloranyl-2,2-bis(fluoranyl)ethanamide" "2-chloro-2,2-difluoroacetamide" "difluorochloroacetamide" "acetamide, 2-chloro-2,2-difluoro-" "snylgqdjptadtaetp@" "acetamide,2-difluoro-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -580110.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     370.15;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-495220.0
 }

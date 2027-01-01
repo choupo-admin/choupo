@@ -1,0 +1,29 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyrimidine, 5-amino-2-chloro-4-methyl-6-methylamino-  (C6H9ClN4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        pyrimidine5Amino2Chloro4Methyl6Methylamino;
+formula     C6H9ClN4;
+reviewStatus interim;
+InChIKey    GRKBHWUDUVHOQC-UHFFFAOYSA-N;
+MW          172.616;      // g/mol [origin=calculated method=formula-sum]
+Tc          959.47;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          38.531;      // bar [origin=predictive method=joback]
+omega       0.7294;      // -   [origin=derived method=lee-kesler]
+Tb          688.31;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      69825.6;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.2633103  2354.7108  -135.253);
+    Trange        (200.0  708.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.4565118  0.00132217  0);
+    Trange        (200.0  688.3);
+}

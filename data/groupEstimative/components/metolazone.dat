@@ -1,0 +1,11 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Metolazone  (C16H16ClN3O3S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        metolazone;
+formula     C16H16ClN3O3S;
+reviewStatus interim;
+InChIKey    AQCHWTWZEMGIFD-UHFFFAOYSA-N;
+MW          365.832;      // g/mol [origin=calculated method=formula-sum]

@@ -30,11 +30,13 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH2; count 1; } { group CH3CO; count 1; } { group CH2Cl; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 1; } { group CH3CO; count 1; } { group CH2Cl; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2; count 2; } { group Cl; count 1; } { group CdO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "4-chloranylbutan-2-one" "4-chlorobutan-2-one" "2-butanone, 4-chloro-" "1-chloro-3-butanone" "4-chloro-butan-2-one" "2-chloroethyl methyl ketone" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -254210.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     371.93;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-158050.0
 }

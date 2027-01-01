@@ -1,0 +1,83 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3-difluoromethoxy-1,1,2,2-tetrafluoropropane  (C4H4F6O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        3Difluoromethoxy1122Tetrafluoropropane;
+formula     C4H4F6O;
+reviewStatus interim;
+InChIKey    PCTQNZRJAGLDPD-UHFFFAOYSA-N;
+MW          182.063;      // g/mol [origin=calculated method=formula-sum]
+Tc          496.93;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          29.092;      // bar [origin=predictive method=joback]
+omega       0.4634;      // -   [origin=derived method=lee-kesler]
+Tb          348.21;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      32763.8;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.2113309  1253.1427  -50.2424);
+    Trange        (200.0  368.2);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (2468.8749 -4.2985346 0.0026778648);
+    Trange        (200.0  348.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.0066457  0.00165034  0);
+    Trange        (200.0  348.2);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -11.813551;
+        B     1434.7341;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  348.2;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.743616;
+        D     -0.00246485;
+        E     0;
+        Tmin  200.0;
+        Tmax  348.2;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.14973662;
+    B     0;
+    Tc    535.71;
+    n     2.61726;
+    Tmin  200.0;
+    Tmax  348.2;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-5.0104724 0.71730604 -0.00064570198 2.2632181e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -1493551.0;      // J/mol ideal gas [network, indicative only]
+    s_298     460.550;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 34700.9; }
+}

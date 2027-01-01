@@ -1,0 +1,67 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: dichloromethylsilane  (CH4Cl2Si)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        dichloromethylsilane;
+formula     CH4Cl2Si;
+reviewStatus interim;
+InChIKey    NWKBSEBOBPHMKL-UHFFFAOYSA-N;
+MW          115.028;      // g/mol [origin=calculated method=formula-sum]
+Tb          322.02;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      24052.4;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: boiling point within 25 K for half of the compounds
+    coefficients  (3.5057965  1011.1667  -33.1256);
+    Trange        (200.0  342.0);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1394.9023 -1.0601929 0.00034086569);
+    Trange        (200.0  322.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.0310917  5.583e-05  0);
+    Trange        (200.0  322.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -10.847383;
+        B     1026.9528;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  322.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.5668844;
+        D     -0.00216403;
+        E     0;
+        Tmin  200.0;
+        Tmax  322.0;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.065620992;
+    B     0;
+    Tc    495.42;
+    n     1.31715;
+    Tmin  200.0;
+    Tmax  322.0;
+}

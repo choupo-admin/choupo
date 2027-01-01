@@ -1,0 +1,55 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,2,3-Triazolo(5',4'-4,5)pyrimidine, 3'-methyl-6-methylamino-  (C6H8N6)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        123Triazolo5445Pyrimidine3Methyl6Methylamino;
+formula     C6H8N6;
+reviewStatus interim;
+InChIKey    ILAYXXDCXBWAPE-UHFFFAOYSA-N;
+MW          164.172;      // g/mol [origin=calculated method=formula-sum]
+Tc          980.48;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          58.809;      // bar [origin=predictive method=joback]
+omega       0.8838;      // -   [origin=derived method=lee-kesler]
+Tb          698.70;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      56857.5;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.6585027  2193.2546  -98.264);
+    Trange        (200.0  718.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.3188148  0.00141178  0);
+    Trange        (200.0  698.7);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -15.899966;
+        B     3696.3794;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  698.7;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.5194778;
+        D     -0.00060546;
+        E     0;
+        Tmin  200.0;
+        Tmax  698.7;
+    }
+}

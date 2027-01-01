@@ -30,11 +30,13 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3O; count 1; } { group CH2Cl; count 1; } { group CHCl; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3O; count 1; } { group CH2Cl; count 1; } { group CHCl; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2; count 1; } { group CH; count 1; } { group Cl; count 2; } { group O; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1,2-bis(chloranyl)-1-methoxy-ethane" "ethane, 1,2-dichloro-1-methoxy-" "1,2-dichloroethyl methyl ether" "ethane,1,2-dichloro-1-methoxy-" "ether,1,2-dichloroethyl methyl (6ci); 1,2-dichloro-1-methoxyethane; 1,2-dichloroethylmethyl ether; a,b-dichloroethyl methyl ether" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -274230.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     341.45;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-156920.0
 }

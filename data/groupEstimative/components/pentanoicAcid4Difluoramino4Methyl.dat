@@ -1,0 +1,70 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pentanoic acid, 4-difluoramino-4-methyl-  (C6H11F2NO2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        pentanoicAcid4Difluoramino4Methyl;
+formula     C6H11F2NO2;
+reviewStatus interim;
+InChIKey    HNTRMQULCXEBOY-UHFFFAOYSA-N;
+MW          167.155;      // g/mol [origin=calculated method=formula-sum]
+Tc          687.60;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          31.633;      // bar [origin=predictive method=joback]
+omega       0.7666;      // -   [origin=derived method=lee-kesler]
+Tb          503.17;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      58193.1;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (5.0746949  2140.1413  -80.9626);
+    Trange        (200.0  523.2);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1560.8774 -1.4330987 0.00051224179);
+    Trange        (200.0  503.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.060421  0.00199526  0);
+    Trange        (200.0  503.2);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.67701;
+        B     2726.9214;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  503.2;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.6534034;
+        D     -0.00124043;
+        E     0;
+        Tmin  200.0;
+        Tmax  503.2;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.061574207;
+    B     0;
+    Tc    774.10;
+    n     1.40661;
+    Tmin  200.0;
+    Tmax  503.2;
+}

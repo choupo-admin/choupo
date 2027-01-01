@@ -1,40 +1,90 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 2h-pyran-2-one  (C5H4O2, CAS 504-31-4)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 2H-Pyran-2-one  (C5H4O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        2hPyran2One;
 formula     C5H4O2;
+reviewStatus interim;
 CAS         504-31-4;
 InChIKey    ZPSJGADGUYYRKE-UHFFFAOYSA-N;
 MW          96.085;      // g/mol [origin=calculated method=formula-sum]
-Tc          589.18;      // K   [origin=predictive method=joback]
+Tc          649.06;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          48.698;      // bar [origin=predictive method=joback]
-omega       0.3577;      // -   [origin=predictive method=lee-kesler]
-Tb          386.22;      // K   [origin=predictive method=joback]
-HvapTb      35109.0;      // J/mol [origin=predictive method=joback]
+omega       0.3577;      // -   [origin=derived method=lee-kesler]
+Tb          425.47;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      42652.0;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.621113  1730.8971  -50.4458);
+    Trange        (290.0  445.5);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1587.3612 -1.5577836 0.00058604763);
+    Trange        (290.0  425.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.6217409  0.0013196  0);
+    Trange        (290.0  425.5);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.041109;
+        B     1342.7368;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  290.0;
+        Tmax  425.5;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.6759688;
+        D     -0.00062576;
+        E     0;
+        Tmin  290.0;
+        Tmax  425.5;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.064112754;
+    B     0;
+    Tc    654.57;
+    n     0.86909;
+    Tmin  290.0;
+    Tmax  425.5;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-21.99 0.4798 -0.00035736 9.72e-08);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-7.77229 0.35311894 -0.00027273895 8.4576424e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -261270.0;      // J/mol ideal-gas [origin=predictive method=joback]
+    s_298     299.33;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-202870.0
 }
 groups
 {
     unifac ( { group CH=CH; count 2; } { group COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH=CH; count 2; } { group COO; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group dCH_ring; count 4; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "pyran-2-one" "2-pyranone" "2-pyrone" "alpha-pyrone" ".alpha.-pyrone" "pyrone" "coumalin" "a-pyrone" "2-oxo-2h-pyran" "2h-pyrane-2-one" "1,2-pyrone" "t338" );
-standardThermochemistry
-{
-    dHf_298   -261270.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     299.33;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-202870.0
-}

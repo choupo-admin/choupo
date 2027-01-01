@@ -1,0 +1,54 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Fenthion  (C10H15O3PS2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        fenthion;
+formula     C10H15O3PS2;
+reviewStatus interim;
+InChIKey    PNVJTZOFSHSLTO-UHFFFAOYSA-N;
+MW          278.321;      // g/mol [origin=calculated method=formula-sum]
+Tb          567.86;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      47407.1;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (3.7935574  1868.3938  -74.5967);
+    Trange        (200.0  587.9);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1675.7 -1.6421419 0.00060667782);
+    Trange        (200.0  567.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.6949292  0.00123658  0);
+    Trange        (200.0  567.9);
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.826009;
+        D     -0.0004342;
+        E     0;
+        Tmin  200.0;
+        Tmax  567.9;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.076651331;
+    B     0;
+    Tc    873.63;
+    n     1.55958;
+    Tmin  200.0;
+    Tmax  567.9;
+}

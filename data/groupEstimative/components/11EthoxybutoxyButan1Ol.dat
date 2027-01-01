@@ -1,0 +1,76 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1-(1-ethoxybutoxy)butan-1-ol  (C10H22O3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        11EthoxybutoxyButan1Ol;
+formula     C10H22O3;
+reviewStatus interim;
+InChIKey    PHYWPYZZURANTR-UHFFFAOYSA-N;
+MW          190.283;      // g/mol [origin=calculated method=formula-sum]
+Tc          627.83;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          22.590;      // bar [origin=predictive method=joback]
+omega       1.0430;      // -   [origin=derived method=lee-kesler]
+Tb          486.38;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      53341.3;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.6838611  1858.1455  -89.1797);
+    Trange        (230.0  506.4);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1194.0246 -1.1037322 0.00039541273);
+    Trange        (230.0  486.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.5524228  0.00164997  0);
+    Trange        (230.0  486.4);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.686323;
+        B     2418.3899;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  230.0;
+        Tmax  486.4;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.5432848;
+        D     -0.00129721;
+        E     0;
+        Tmin  230.0;
+        Tmax  486.4;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.052728963;
+    B     0;
+    Tc    748.27;
+    n     1.366;
+    Tmin  230.0;
+    Tmax  486.4;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-9.3656794 1.1137346 -0.00062307228 1.2653948e-07);
+    Trange        (298.15  1000);
+}

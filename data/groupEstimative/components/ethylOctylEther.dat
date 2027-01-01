@@ -1,0 +1,83 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: ethyl octyl ether  (C10H22O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        ethylOctylEther;
+formula     C10H22O;
+reviewStatus interim;
+InChIKey    WJVJBXHEMGVIMM-UHFFFAOYSA-N;
+MW          158.285;      // g/mol [origin=calculated method=formula-sum]
+Tc          627.00;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          20.755;      // bar [origin=predictive method=joback]
+omega       0.5723;      // -   [origin=derived method=lee-kesler]
+Tb          460.75;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      43700.6;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.0931972  1553.8147  -80.6073);
+    Trange        (230.0  480.7);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1111.2233 -1.2253518 0.00050876243);
+    Trange        (230.0  460.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.3635595  0.00150387  0);
+    Trange        (230.0  460.7);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.421734;
+        B     1357.3057;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  230.0;
+        Tmax  460.7;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.4481082;
+        D     -0.00191824;
+        E     0;
+        Tmin  230.0;
+        Tmax  460.7;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.060829591;
+    B     0;
+    Tc    708.84;
+    n     1.65048;
+    Tmin  230.0;
+    Tmax  460.7;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-33.724162 1.1345157 -0.00068293602 1.6299082e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -372973.0;      // J/mol ideal gas [network, expected within the project tolerance]
+    s_298     579.169;      // J/(mol K) absolute [network, expected within the project tolerance]
+    vaporisation { dH_298 54964.0; }
+}

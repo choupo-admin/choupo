@@ -1,0 +1,73 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: (+)-fenchone  (C10H16O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        fenchone;
+formula     C10H16O;
+reviewStatus interim;
+InChIKey    LHXDLQBQYFFVNW-XCBNKYQSSA-N;
+MW          152.237;      // g/mol [origin=calculated method=formula-sum]
+Tc          692.48;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          30.830;      // bar [origin=predictive method=joback]
+omega       0.3868;      // -   [origin=derived method=lee-kesler]
+Tb          475.27;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      41433.8;      // J/mol [origin=derived method=Clapeyron]
+Tm          278.30;      // K   [origin=measured doi=10.1016/j.jct.2013.12.012]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (3.959355  1631.4614  -62.6258);
+    Trange        (278.3  495.3);
+}
+liquidDensity
+{
+    model         polynomial;   // measured-fit
+    // sources: doi:10.1016/j.jct.2013.09.024 doi:10.1016/j.jct.2015.04.034
+    coefficients  (1225.0201 -1.0602815 0.00035693059);
+    Trange        (278.3  475.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // measured-fit
+    // sources: doi:10.1016/j.jct.2013.12.012
+    coefficients  (0  0  5.4201786  -0.000456116  3.5024e-06);
+    Trange        (278.3  475.3);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -11.511946;
+        B     1670.475;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  278.3;
+        Tmax  475.3;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.7985106;
+        D     -0.00113967;
+        E     0;
+        Tmin  278.3;
+        Tmax  475.3;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.049003627;
+    B     0;
+    Tc    731.19;
+    n     0.95663;
+    Tmin  278.3;
+    Tmax  475.3;
+}

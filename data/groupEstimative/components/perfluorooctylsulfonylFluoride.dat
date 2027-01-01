@@ -1,0 +1,67 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Perfluorooctylsulfonyl fluoride  (C8F18O2S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        perfluorooctylsulfonylFluoride;
+formula     C8F18O2S;
+reviewStatus interim;
+InChIKey    BHFJBHMTEDLICO-UHFFFAOYSA-N;
+MW          502.110;      // g/mol [origin=calculated method=formula-sum]
+Tb          434.35;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      42014.1;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (3.9717168  1352.1986  -93.4024);
+    Trange        (200.0  454.4);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (2353.0125 -1.8980814 0.00062226986);
+    Trange        (200.0  434.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.8752889  0.0012864  0);
+    Trange        (200.0  434.4);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.02683;
+        B     1870.076;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  434.4;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -2.2627532;
+        D     -0.00121779;
+        E     0;
+        Tmin  200.0;
+        Tmax  434.4;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.053496831;
+    B     0;
+    Tc    668.23;
+    n     1.60336;
+    Tmin  200.0;
+    Tmax  434.4;
+}

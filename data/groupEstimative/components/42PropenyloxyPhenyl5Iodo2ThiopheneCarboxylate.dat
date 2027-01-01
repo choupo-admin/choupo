@@ -1,0 +1,77 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4-(2-propenyloxy)phenyl 5-iodo-2-thiophene carboxylate  (C14H11IO3S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        42PropenyloxyPhenyl5Iodo2ThiopheneCarboxylate;
+formula     C14H11IO3S;
+reviewStatus interim;
+InChIKey    WISJUAPJVJOXJG-UHFFFAOYSA-N;
+MW          386.203;      // g/mol [origin=calculated method=formula-sum]
+Tc          998.34;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          25.277;      // bar [origin=predictive method=joback]
+omega       0.8223;      // -   [origin=derived method=lee-kesler]
+Tb          748.28;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      68035.0;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.894183  2382.3037  -135.616);
+    Trange        (390.0  768.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.7998081  0.00151089  0);
+    Trange        (390.0  748.3);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -14.53937;
+        B     3525.3394;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  390.0;
+        Tmax  748.3;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -2.0633428;
+        D     8.434e-05;
+        E     0;
+        Tmin  390.0;
+        Tmax  748.3;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.07167279;
+    B     0;
+    Tc    1151.19;
+    n     1.87027;
+    Tmin  390.0;
+    Tmax  748.3;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-23.930492 1.3668303 -0.0010335741 3.0897658e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -127199.5;      // J/mol ideal gas [network, indicative only]
+    s_298     650.083;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 115721.0; }
+}

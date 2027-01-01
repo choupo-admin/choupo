@@ -14,7 +14,7 @@ MW          260.418;      // g/mol [origin=calculated method=formula-sum]
 Tc          773.62;      // K   [origin=predictive method=joback]
 Pc          13.820;      // bar [origin=predictive method=joback]
 omega       0.8151;      // -   [origin=predictive method=lee-kesler]
-Tb          606.83;      // K   [origin=predictive method=joback]
+Tb          606.83;      // K   [origin=predictive method=joback]  indicative only: Joback runs 40-60 K high here
 HvapTb      54918.0;      // J/mol [origin=predictive method=joback]
 
 vaporPressure
@@ -30,11 +30,13 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 4; } { group CH2; count 7; } { group C; count 1; } { group CH2O; count 3; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 4; } { group CH2; count 7; } { group C; count 1; } { group CH2O; count 3; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 4; } { group CH2; count 10; } { group C; count 1; } { group O; count 3; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "tributyl orthopropionate" "butane, 1,1',1''-(propylidynetris(oxy))tris-" "butane, 1,1',1''-[propylidynetris(oxy)]tris-" "tributyl ortho propionate" "1,1',1''-(propylidynetris(oxy))tributane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -758340.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     735.24;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-236740.0
 }

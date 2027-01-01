@@ -11,16 +11,8 @@ formula     C25H33NO4;
 CAS         14521-96-1;
 InChIKey    CAHCBJPUTCKATP-HBDRVVKHSA-N;
 MW          411.542;      // g/mol [origin=calculated method=formula-sum]
-Tc          1303.62;      // K   [origin=predictive method=joback]
-Pc          18.154;      // bar [origin=predictive method=joback]
-omega       1.4453;      // -   [origin=predictive method=lee-kesler]
-Tb          1059.99;      // K   [origin=predictive method=joback]
-HvapTb      107955.0;      // J/mol [origin=predictive method=joback]
+// Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
 
-vaporPressure
-{
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
-}
 idealGasHeatCapacity
 {
     model         polynomial;   // J/(mol K), T in K [est: joback_gc]
@@ -35,6 +27,7 @@ groups
 aliases     ( "7-alpha-etorphine" "etorphinum" "etorphinum [inn-latin]" "etorfina [dcit]" "19-propylorvinol" "etorphine [inn:ban]" "m99 injection" "etorphine (except hydrochloride salt)" "etorphine hcl" "etorphine hydrochloride" "6,14-ethenomorphinan-7-methanol, 4,5-epoxy-3-hydroxy-6-methoxy-alpha,17-dimethyl-alpha-propyl-, (5alpha,7alpha(r))-" "m99" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -421240.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     663.25;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=217560.0
 }

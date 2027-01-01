@@ -30,11 +30,13 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH2; count 8; } { group CH2=C; count 1; } { group CH3N; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2=C; count 1; } { group CH3N; count 1; } { group c-CH2; count 8; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group dCH2; count 1; } { group CH2_ring; count 8; } { group dC_ring; count 1; } { group N; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1-methyl-6-methylidene-azecane" "1-methyl-6-methylideneazecane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -62420.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     646.02;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=201460.0
 }

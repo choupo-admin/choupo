@@ -1,25 +1,75 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: dibenzylamine  (C14H15N, CAS 103-49-1)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: dibenzylamine  (C14H15N)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        dibenzylamine;
 formula     C14H15N;
+reviewStatus interim;
 CAS         103-49-1;
 InChIKey    BWLUMTFWVZZZND-UHFFFAOYSA-N;
 MW          197.281;      // g/mol [origin=calculated method=formula-sum]
-Tc          861.09;      // K   [origin=predictive method=joback]
+Tc          790.13;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          28.084;      // bar [origin=predictive method=joback]
-omega       0.6341;      // -   [origin=predictive method=lee-kesler]
-Tb          623.45;      // K   [origin=predictive method=joback]
-HvapTb      57746.0;      // J/mol [origin=predictive method=joback]
+omega       0.6341;      // -   [origin=derived method=lee-kesler]
+Tb          572.07;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      56420.9;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.3130058  2060.2409  -93.7562);
+    Trange        (250.0  592.1);
+}
+liquidDensity
+{
+    model         polynomial;   // measured-fit
+    // sources: doi:10.1021/acs.jced.6b00667
+    coefficients  (1269.2223 -0.86799977 0.00013423137);
+    Trange        (250.0  572.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.452403  0.00125339  0);
+    Trange        (250.0  572.1);
+}
+liquidViscosity
+{
+    chemsepEq101   // measured-fit
+    // sources: doi:10.1021/acs.jced.6b00667
+    {
+        A     -14.04772;
+        B     2732.9529;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  250.0;
+        Tmax  572.1;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.943738;
+        D     -0.00011065;
+        E     0;
+        Tmin  250.0;
+        Tmax  572.1;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.057712226;
+    B     0;
+    Tc    880.11;
+    n     0.986773;
+    Tmin  250.0;
+    Tmax  572.1;
 }
 idealGasHeatCapacity
 {
@@ -27,14 +77,16 @@ idealGasHeatCapacity
     coefficients  (-78.858 1.2522 -0.0008488 2.169e-07);
     Trange        (200 1000);
 }
-groups
-{
-    unifac ( { group ACH; count 10; } { group AC; count 1; } { group ACCH2; count 1; } { group CH2NH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
-    joback ( { group CH2; count 2; } { group dCH_ring; count 10; } { group dC_ring; count 2; } { group NH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
-}
-aliases     ( "1-phenyl-n-(phenylmethyl)methanamine" "benzenemethanamine, n-(phenylmethyl)-" "dibenzyl-amine" "n-benzyl-1-phenylmethanamine" "n-benzylbenzylamine" "bisbenzylamine" "bibenzylamine" "n,n-dibenylamine" "dibenzyl amine" "dba (van)" "n-benzyl(phenyl)methanamine" "agn-pc-00gtw4" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   194240.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     529.16;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=381210.0
 }
+groups
+{
+    unifac ( { group ACH; count 10; } { group AC; count 1; } { group ACCH2; count 1; } { group CH2NH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 10; } { group AC; count 1; } { group ACCH2; count 1; } { group CH2NH; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2; count 2; } { group dCH_ring; count 10; } { group dC_ring; count 2; } { group NH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1-phenyl-n-(phenylmethyl)methanamine" "benzenemethanamine, n-(phenylmethyl)-" "dibenzyl-amine" "n-benzyl-1-phenylmethanamine" "n-benzylbenzylamine" "bisbenzylamine" "bibenzylamine" "n,n-dibenylamine" "dibenzyl amine" "dba (van)" "n-benzyl(phenyl)methanamine" "agn-pc-00gtw4" );

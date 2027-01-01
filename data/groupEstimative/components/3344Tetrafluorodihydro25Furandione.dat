@@ -1,0 +1,70 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3,3,4,4-Tetrafluorodihydro-2,5-furandione  (C4F4O3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        3344Tetrafluorodihydro25Furandione;
+formula     C4F4O3;
+reviewStatus interim;
+InChIKey    ZLVLNNCBGQYRAB-UHFFFAOYSA-N;
+MW          172.033;      // g/mol [origin=calculated method=formula-sum]
+Tc          509.41;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          41.356;      // bar [origin=predictive method=joback]
+omega       0.5478;      // -   [origin=derived method=lee-kesler]
+Tb          352.54;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      33307.1;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.2662127  1296.7266  -48.1789);
+    Trange        (200.0  372.5);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (2498.1421 -3.5472588 0.001885209);
+    Trange        (200.0  352.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.0678616  0.00091717  0);
+    Trange        (200.0  352.5);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -10.848283;
+        B     1272.7964;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  352.5;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.6519938;
+        D     -0.00182041;
+        E     0;
+        Tmin  200.0;
+        Tmax  352.5;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.10017329;
+    B     0;
+    Tc    542.37;
+    n     1.75776;
+    Tmin  200.0;
+    Tmax  352.5;
+}

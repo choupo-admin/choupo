@@ -1,0 +1,70 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: b-Damascone  (C13H20O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        bDamascone;
+formula     C13H20O;
+reviewStatus interim;
+InChIKey    BGTBFNDXYDYBEY-FNORWQNLSA-N;
+MW          192.302;      // g/mol [origin=calculated method=formula-sum]
+Tc          741.91;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          22.784;      // bar [origin=predictive method=joback]
+omega       0.5551;      // -   [origin=derived method=lee-kesler]
+Tb          539.45;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      52783.6;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.3666394  2007.2557  -79.1633);
+    Trange        (200.0  559.4);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1169.3758 -0.91001538 0.00028175772);
+    Trange        (200.0  539.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.395321  0.00153699  0);
+    Trange        (200.0  539.4);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -12.624252;
+        B     2183.7034;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  539.4;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.6833452;
+        D     -0.00110754;
+        E     0;
+        Tmin  200.0;
+        Tmax  539.4;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.052470139;
+    B     0;
+    Tc    829.92;
+    n     1.25195;
+    Tmin  200.0;
+    Tmax  539.4;
+}

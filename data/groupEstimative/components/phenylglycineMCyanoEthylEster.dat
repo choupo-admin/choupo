@@ -1,0 +1,83 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: phenylglycine, m-cyano- ethyl ester-  (C11H12N2O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        phenylglycineMCyanoEthylEster;
+formula     C11H12N2O2;
+reviewStatus interim;
+InChIKey    QHVWNEPCWNCEJF-UHFFFAOYSA-N;
+MW          204.229;      // g/mol [origin=calculated method=formula-sum]
+Tc          872.06;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          25.899;      // bar [origin=predictive method=joback]
+omega       0.9326;      // -   [origin=derived method=lee-kesler]
+Tb          661.23;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      66081.3;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.2359046  2266.7343  -125.387);
+    Trange        (200.0  681.2);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1536.8123 -1.4020289 0.00047731399);
+    Trange        (200.0  661.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.439604  0.00156108  0);
+    Trange        (200.0  661.2);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -14.308975;
+        B     3267.3203;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  661.2;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.670226;
+        D     -0.0004265;
+        E     0;
+        Tmin  200.0;
+        Tmax  661.2;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.076347135;
+    B     0;
+    Tc    1017.28;
+    n     1.53976;
+    Tmin  200.0;
+    Tmax  661.2;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-32.967584 1.1166368 -0.00076728233 2.0380942e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -129848.5;      // J/mol ideal gas [network, indicative only]
+    s_298     558.799;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 99424.0; }
+}

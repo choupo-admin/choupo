@@ -14,7 +14,7 @@ MW          319.805;      // g/mol [origin=calculated method=formula-sum]
 Tc          937.62;      // K   [origin=predictive method=joback]
 Pc          50.875;      // bar [origin=predictive method=joback]
 omega       0.7663;      // -   [origin=predictive method=lee-kesler]
-Tb          663.19;      // K   [origin=predictive method=joback]
+Tb          663.19;      // K   [origin=predictive method=joback]  indicative only: Joback runs 40-60 K high here
 HvapTb      66155.0;      // J/mol [origin=predictive method=joback]
 
 vaporPressure
@@ -30,11 +30,13 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group ACH; count 1; } { group AC; count 2; } { group ACNH2; count 1; } { group ACCl; count 2; } { group Br; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 1; } { group AC; count 2; } { group ACNH2; count 1; } { group ACCl; count 2; } { group Br; count 2; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group dCH_ring; count 1; } { group dC_ring; count 5; } { group Cl; count 2; } { group Br; count 2; } { group NH2; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "4,6-bis(bromanyl)-2,3-bis(chloranyl)aniline" "4,6-dibromo-2,3-dichlorophenylamine" "4,6-dibromo-2,3-dichloro-phenylamine" "benzenamine,4,6-dibromo-2,3-dichloro-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   78450.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     479.14;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=144760.0
 }

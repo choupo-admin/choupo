@@ -11,16 +11,8 @@ formula     C13H18N2O4;
 CAS         3058-04-6;
 InChIKey    BNAMIPLIODPZLE-UHFFFAOYSA-N;
 MW          266.297;      // g/mol [origin=calculated method=formula-sum]
-Tc          1080.52;      // K   [origin=predictive method=joback]
-Pc          21.533;      // bar [origin=predictive method=joback]
-omega       1.0374;      // -   [origin=predictive method=lee-kesler]
-Tb          839.40;      // K   [origin=predictive method=joback]
-HvapTb      82754.0;      // J/mol [origin=predictive method=joback]
+// Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
 
-vaporPressure
-{
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
-}
 idealGasHeatCapacity
 {
     model         polynomial;   // J/(mol K), T in K [est: joback_gc]
@@ -35,6 +27,7 @@ groups
 aliases     ( "3-[3-(2-cyanoethyl)-2,4,8,10-tetraoxaspiro[5.5]undecan-9-yl]propanenitrile" "3,9-bis(2-cyanoethyl)-2,4,8,10-tetraoxaspiro[5.5]undecane" "2,4,8,10-tetraoxaspiro[5.5]undecane-3,9-dipropanenitrile" "2,4,8,10-tetraoxaspiro(5.5)undecane-3,9-dipropiononitrile" "3-[9-(2-cyanoethyl)-2,4,8,10-tetraoxaspiro[5.5]undecan-3-yl]propanenitrile" "2,4,8,10-tetraoxaspiro[5.5]undecane-3,9-dipropionitrile(6ci,7ci,8ci); 3,9-bis(2-cyanoethyl)-2,4,8,10-tetraoxaspiro[5.5]undecane" "ctu" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -400190.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     415.59;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=28260.0
 }

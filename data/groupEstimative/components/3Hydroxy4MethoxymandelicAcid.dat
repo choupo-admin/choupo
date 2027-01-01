@@ -11,16 +11,8 @@ formula     C9H10O5;
 CAS         3695-24-7;
 InChIKey    PXMUSCHKJYFZFD-UHFFFAOYSA-N;
 MW          198.174;      // g/mol [origin=calculated method=formula-sum]
-Tc          996.10;      // K   [origin=predictive method=joback]
-Pc          47.892;      // bar [origin=predictive method=joback]
-omega       1.6521;      // -   [origin=predictive method=lee-kesler]
-Tb          777.47;      // K   [origin=predictive method=joback]
-HvapTb      87445.0;      // J/mol [origin=predictive method=joback]
+// Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
 
-vaporPressure
-{
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
-}
 idealGasHeatCapacity
 {
     model         polynomial;   // J/(mol K), T in K [est: joback_gc]
@@ -30,11 +22,13 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group ACH; count 3; } { group AC; count 1; } { group ACCH; count 1; } { group OH; count 1; } { group ACOH; count 1; } { group CH3O; count 1; } { group COOH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 3; } { group AC; count 1; } { group ACCH; count 1; } { group ACOH; count 1; } { group CH3O; count 1; } { group COOH; count 1; } { group OH_s; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH; count 1; } { group dCH_ring; count 3; } { group dC_ring; count 3; } { group OH; count 1; } { group OH_phenol; count 1; } { group O; count 1; } { group COOH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-(4-methoxy-3-oxidanyl-phenyl)-2-oxidanyl-ethanoic acid" "hydroxy(3-hydroxy-4-methoxyphenyl)acetic acid" "2-hydroxy-2-(3-hydroxy-4-methoxyphenyl)acetic acid" "3-hydroxy-4-methoxymandelicacid" "dl-3-hydroxy-4-methoxymandelic acid" "hydroxy-(3-hydroxy-4-methoxy-phenyl)-acetic acid" "(2r)-2-hydroxy-2-(3-hydroxy-4-methoxy-phenyl)acetate;2-hydroxy-2-(3-hydroxy-4-methoxyphenyl)acetic acid;2-hydroxy-2-(3-hydroxy-4-methoxy-phenyl)acetic acid;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -821340.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     526.21;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-615110.0
 }

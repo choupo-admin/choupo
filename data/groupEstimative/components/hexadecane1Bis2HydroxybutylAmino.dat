@@ -1,0 +1,61 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: hexadecane, 1-(bis-2-hydroxybutyl)amino-  (C24H51NO2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        hexadecane1Bis2HydroxybutylAmino;
+formula     C24H51NO2;
+reviewStatus interim;
+InChIKey    CXISVQJZXGIVPX-UHFFFAOYSA-N;
+MW          385.677;      // g/mol [origin=calculated method=formula-sum]
+Tc          912.27;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          9.051;      // bar [origin=predictive method=joback]
+omega       0.7057;      // -   [origin=derived method=lee-kesler]
+Tb          732.70;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      53901.4;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.1575479  1894.2013  -131.714);
+    Trange        (200.0  752.7);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1196.6206 -1.1101284 0.00037571791);
+    Trange        (200.0  732.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  6.5071564  0.00102263  0);
+    Trange        (200.0  732.7);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -18.656921;
+        B     4962.4834;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  732.7;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.350254;
+        D     -0.0012288;
+        E     0;
+        Tmin  200.0;
+        Tmax  732.7;
+    }
+}

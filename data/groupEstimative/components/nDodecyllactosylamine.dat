@@ -1,0 +1,18 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: N-dodecyllactosylamine  (C24H47NO10)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        nDodecyllactosylamine;
+formula     C24H47NO10;
+reviewStatus interim;
+InChIKey    OCWUFGSMJWMRQY-UVNVCAEZSA-N;
+MW          509.637;      // g/mol [origin=calculated method=formula-sum]
+Tm          398.65;      // K   [origin=measured doi=10.1021/acs.jced.5b01057]
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (22.894282 2.5814381 -0.0013529604 2.193755e-07);
+    Trange        (298.15  1000);
+}

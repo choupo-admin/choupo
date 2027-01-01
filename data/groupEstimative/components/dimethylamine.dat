@@ -1,25 +1,60 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: dimethylamine  (C2H7N, CAS 124-40-3)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: dimethylamine  (C2H7N)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        dimethylamine;
 formula     C2H7N;
+reviewStatus interim;
 CAS         124-40-3;
 InChIKey    ROSDSFDQCJNGOL-UHFFFAOYSA-N;
 MW          45.085;      // g/mol [origin=calculated method=formula-sum]
-Tc          464.41;      // K   [origin=predictive method=joback]
+Tc          438.87;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          51.240;      // bar [origin=predictive method=joback]
-omega       0.2632;      // -   [origin=predictive method=lee-kesler]
-Tb          295.53;      // K   [origin=predictive method=joback]
-HvapTb      26482.0;      // J/mol [origin=predictive method=joback]
+omega       0.2632;      // -   [origin=derived method=lee-kesler]
+Tb          279.27;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      26726.2;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.2656981  1013.8764  -41.2726);
+    Trange        (200.0  299.3);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1120.5864 -1.8563759 0.0011487275);
+    Trange        (200.0  279.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.3089617  0.00176053  0);
+    Trange        (200.0  279.3);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -11.127427;
+        B     771.24725;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  279.3;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.096127284;
+    B     0;
+    Tc    438.87;
+    n     1.557;
+    Tmin  200.0;
+    Tmax  279.3;
 }
 idealGasHeatCapacity
 {
@@ -27,14 +62,16 @@ idealGasHeatCapacity
     coefficients  (-0.14 0.27004 -0.0001336 2.31e-08);
     Trange        (200 1000);
 }
-groups
-{
-    unifac ( { group CH3; count 1; } { group CH3NH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
-    joback ( { group CH3; count 2; } { group NH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
-}
-aliases     ( "n-methylmethanamine" "methanamine, n-methyl-" "n,n-dimethylamine" "dimethylamine solution" "dimethyl-amine" "dimethylamine (anhydrous)" "dimethylamine anhydrous" "dimethylamin" "dimethylamine aqueous solution" "dimethyl amine" "(ch3)2nh" "dimethylamine, in aqueous solution" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -31140.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     274.57;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=55350.0
 }
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH3NH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH3NH; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group NH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "n-methylmethanamine" "methanamine, n-methyl-" "n,n-dimethylamine" "dimethylamine solution" "dimethyl-amine" "dimethylamine (anhydrous)" "dimethylamine anhydrous" "dimethylamin" "dimethylamine aqueous solution" "dimethyl amine" "(ch3)2nh" "dimethylamine, in aqueous solution" );

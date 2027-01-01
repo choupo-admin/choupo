@@ -11,16 +11,8 @@ formula     C28H38O19;
 CAS         5853-08-7;
 InChIKey    LVXSMDFTFXVSFM-UHFFFAOYSA-N;
 MW          678.593;      // g/mol [origin=calculated method=formula-sum]
-Tc          1852.89;      // K   [origin=predictive method=joback]
-Pc          7.254;      // bar [origin=predictive method=joback]
-omega       0.1437;      // -   [origin=predictive method=lee-kesler]
-Tb          1403.14;      // K   [origin=predictive method=joback]
-HvapTb      148459.0;      // J/mol [origin=predictive method=joback]
+// Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
 
-vaporPressure
-{
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
-}
 idealGasHeatCapacity
 {
     model         polynomial;   // J/(mol K), T in K [est: joback_gc]
@@ -35,6 +27,7 @@ groups
 aliases     ( "[3,4,5-triacetyloxy-6-(1,2,4,5-tetraacetyloxy-6-oxidanylidene-hexan-3-yl)oxy-oxan-2-yl]methyl ethanoate" "octaacetyl-aldehydo-cellobiose" "d-glucose, 2,2',3,3',4,4',6,6'-octaacetate" "[3,4,5-triacetyloxy-6-(1,2,4,5-tetraacetyloxy-6-oxohexan-3-yl)oxyoxan-2-yl]methyl acetate" "d-glucose,3,4,6-tetra-o-acetyl-.beta.-d-glucopyranosyl)-, 2,3,5,6-tetraacetate" "[(2r,3r,4s,5r,6s)-3,4,5-triacetyloxy-6-[(2r,3r,4s,5r)-1,2,4,5-tetraacetyloxy-6-oxohexan-3-yl]oxyoxan-2-yl]methyl acetate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -3557450.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1397.5;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-2604870.0
 }

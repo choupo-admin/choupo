@@ -54,7 +54,7 @@ void stampComponentIdentity(SimulationResult& r, const ThermoPackage& thermo)
         cc.psat        = c.hasVaporPressure();
         cc.vliq        = c.Vliq() > 0.0;
         cc.cpIdealGas  = c.hasCpIdealGas();
-        cc.gibbs       = c.hasGibbsData();
+        cc.gibbs       = c.hasS298();   // a formation enthalpy AND an entropy
         cc.nonvolatile = c.isNonvolatile();
         r.componentCoverage.push_back(cc);
     }

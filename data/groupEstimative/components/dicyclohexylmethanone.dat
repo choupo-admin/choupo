@@ -1,0 +1,70 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Dicyclohexylmethanone  (C13H22O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        dicyclohexylmethanone;
+formula     C13H22O;
+reviewStatus interim;
+InChIKey    TWXWPPKDQOWNSX-UHFFFAOYSA-N;
+MW          194.318;      // g/mol [origin=calculated method=formula-sum]
+Tc          778.37;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          25.176;      // bar [origin=predictive method=joback]
+omega       0.5009;      // -   [origin=derived method=lee-kesler]
+Tb          556.02;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      52228.7;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.2288747  2021.1713  -77.4323);
+    Trange        (340.0  576.0);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1166.5544 -0.75678248 0.00019519324);
+    Trange        (340.0  556.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.3355623  0.00161522  0);
+    Trange        (340.0  556.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -13.160181;
+        B     2550.5415;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  340.0;
+        Tmax  556.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.7993674;
+        D     -0.00085478;
+        E     0;
+        Tmin  340.0;
+        Tmax  556.0;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.048389069;
+    B     0;
+    Tc    855.42;
+    n     0.992151;
+    Tmin  340.0;
+    Tmax  556.0;
+}

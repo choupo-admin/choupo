@@ -1,0 +1,77 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4'-heptyl-4-biphenylcarbonitrile  (C20H23N)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        4Heptyl4Biphenylcarbonitrile;
+formula     C20H23N;
+reviewStatus interim;
+InChIKey    ZGOWXOZNUNZPAV-UHFFFAOYSA-N;
+MW          277.411;      // g/mol [origin=calculated method=formula-sum]
+Tc          915.10;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          15.610;      // bar [origin=predictive method=joback]
+omega       0.8923;      // -   [origin=derived method=lee-kesler]
+Tb          716.95;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      66042.1;      // J/mol [origin=derived method=Clapeyron]
+Tm          310.65;      // K   [origin=measured doi=10.1016/j.jct.2014.08.010]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.9600473  2329.9636  -127.729);
+    Trange        (310.6  736.9);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1295.7386 -1.024242 0.00030039672);
+    Trange        (310.6  716.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.8310035  0.00115432  0);
+    Trange        (310.6  716.9);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.781908;
+        B     2954.5874;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  310.6;
+        Tmax  716.9;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.8800686;
+        D     -0.00023502;
+        E     0;
+        Tmin  310.6;
+        Tmax  716.9;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.05779453;
+    B     0;
+    Tc    1103.00;
+    n     1.64657;
+    Tmin  310.6;
+    Tmax  716.9;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-111.59436 1.9915412 -0.0014504424 4.3236223e-07);
+    Trange        (298.15  1000);
+}

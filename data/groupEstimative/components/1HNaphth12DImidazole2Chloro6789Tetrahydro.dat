@@ -1,0 +1,51 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1H-Naphth[1,2-d]imidazole, 2-chloro-6,7,8,9-tetrahydro-  (C11H11ClN2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        1HNaphth12DImidazole2Chloro6789Tetrahydro;
+formula     C11H11ClN2;
+reviewStatus interim;
+InChIKey    IMFITIKLJMOTIW-UHFFFAOYSA-N;
+MW          206.673;      // g/mol [origin=calculated method=formula-sum]
+Tc          923.20;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          37.777;      // bar [origin=predictive method=joback]
+omega       0.6781;      // -   [origin=derived method=lee-kesler]
+Tb          658.00;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      64516.1;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.2397989  2303.3134  -114.007);
+    Trange        (200.0  678.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.4236988  0.00132644  0);
+    Trange        (200.0  658.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -15.409959;
+        B     3736.4192;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  658.0;
+    }
+}
+surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
+{
+    A     0.074470905;
+    B     0;
+    Tc    1012.31;
+    n     1.69786;
+    Tmin  200.0;
+    Tmax  658.0;
+}

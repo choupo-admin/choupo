@@ -1,0 +1,51 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4,6,10-Trioxa-1-azatricyclo[3.3.1.13,7]decane  (C6H9NO3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        4610Trioxa1Azatricyclo331137Decane;
+formula     C6H9NO3;
+reviewStatus interim;
+InChIKey    KAIOVCWKGLTJGE-UHFFFAOYSA-N;
+MW          143.142;      // g/mol [origin=calculated method=formula-sum]
+Tc          760.41;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          48.698;      // bar [origin=predictive method=joback]
+omega       0.5241;      // -   [origin=derived method=lee-kesler]
+Tb          517.23;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      45741.1;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.0680932  1847.8781  -62.355);
+    Trange        (200.0  537.2);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1562.8029 -1.1586177 0.00034666658);
+    Trange        (200.0  517.2);
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.6394218;
+        D     -0.00074371;
+        E     0;
+        Tmin  200.0;
+        Tmax  517.2;
+    }
+}
+surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
+{
+    A     0.068224114;
+    B     0;
+    Tc    795.74;
+    n     0.952499;
+    Tmin  200.0;
+    Tmax  517.2;
+}

@@ -1,0 +1,30 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4-(hydroxymethyl)-1-oxido-2,6,7-trioxa-1-phosphabicyclo[2.2.2]octane  (C5H9O5P)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        4Hydroxymethyl1Oxido267Trioxa1Phosphabicyclo222Octane;
+formula     C5H9O5P;
+reviewStatus interim;
+InChIKey    YASRHLDAFCMIPB-UHFFFAOYSA-N;
+MW          180.096;      // g/mol [origin=calculated method=formula-sum]
+Tb          706.22;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      62490.7;      // J/mol [origin=derived method=Clapeyron]
+Tm          485.29;      // K   [origin=measured doi=10.1021/je4009816]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.8869004  2301.6577  -113.188);
+    Trange        (485.3  726.2);
+}
+surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
+{
+    A     0.067404013;
+    B     0;
+    Tc    1086.49;
+    n     1.18507;
+    Tmin  485.3;
+    Tmax  706.2;
+}

@@ -1,0 +1,67 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Diethylphosphine  (C4H11P)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        diethylphosphine;
+formula     C4H11P;
+reviewStatus interim;
+InChIKey    VZZJVOCVAZHETD-UHFFFAOYSA-N;
+MW          90.106;      // g/mol [origin=calculated method=formula-sum]
+Tb          349.17;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      31991.3;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.0634068  1201.2772  -53.1179);
+    Trange        (200.0  369.2);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1120.1126 -1.5914584 0.00084733785);
+    Trange        (200.0  349.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.7267243  0.00187611  0);
+    Trange        (200.0  349.2);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -10.981156;
+        B     898.86322;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  349.2;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.3911562;
+        D     -0.00236914;
+        E     0;
+        Tmin  200.0;
+        Tmax  349.2;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.085178674;
+    B     0;
+    Tc    537.18;
+    n     1.76604;
+    Tmin  200.0;
+    Tmax  349.2;
+}

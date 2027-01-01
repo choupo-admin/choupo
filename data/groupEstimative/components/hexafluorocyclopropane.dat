@@ -30,11 +30,13 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CF2; count 3; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CF2; count 3; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group C_ring; count 3; } { group F; count 6; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1,1,2,2,3,3-hexakis(fluoranyl)cyclopropane" "cyclopropane, hexafluoro-" "1,1,2,2,3,3-hexafluorocyclopropane" "perfluorocyclopropane" "cyclopropane, 1,1,2,2,3,3-hexafluoro-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1204070.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     496.66;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-1165620.0
 }

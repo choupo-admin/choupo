@@ -1,0 +1,47 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: quinoline, 4-amino-2,6,8-trimethyl-  (C12H14N2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        quinoline4Amino268Trimethyl;
+formula     C12H14N2;
+reviewStatus interim;
+InChIKey    SLSWQXZTEPDTDH-UHFFFAOYSA-N;
+MW          186.258;      // g/mol [origin=calculated method=formula-sum]
+Tb          680.15;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      67731.9;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.2038658  2304.5256  -131.212);
+    Trange        (200.0  700.2);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1487.4396 -1.4005387 0.00048613874);
+    Trange        (200.0  680.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.5515227  0.00102879  0);
+    Trange        (200.0  680.2);
+}
+surfaceTension   // network, screening only
+{
+    A     0.064553468;
+    B     0;
+    Tc    1046.38;
+    n     1.40998;
+    Tmin  200.0;
+    Tmax  680.2;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-58.014323 1.1355311 -0.00081384378 2.342735e-07);
+    Trange        (298.15  1000);
+}

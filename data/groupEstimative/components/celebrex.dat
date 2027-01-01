@@ -1,0 +1,26 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: celebrex  (C17H14F3N3O2S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        celebrex;
+formula     C17H14F3N3O2S;
+reviewStatus interim;
+InChIKey    RZEKVGVHFLEQIL-UHFFFAOYSA-N;
+MW          381.372;      // g/mol [origin=calculated method=formula-sum]
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1895.4061 -1.9735327 0.0007223572);
+    Trange        (440.0  550.0);
+}
+surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
+{
+    A     0.093013106;
+    B     0;
+    Tc    1153.85;
+    n     2.79239;
+    Tmin  440.0;
+    Tmax  550.0;
+}

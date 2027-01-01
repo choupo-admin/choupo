@@ -1,31 +1,86 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: tetrahydrofurfuryl bromide  (C5H9BrO, CAS 1192-30-9)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 2-(Bromomethyl)-tetrahydrofuran  (C5H9BrO)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        tetrahydrofurfurylBromide;
 formula     C5H9BrO;
+reviewStatus interim;
 CAS         1192-30-9;
 InChIKey    VOHILFSOWRNVJJ-UHFFFAOYSA-N;
-MW          165.03;      // g/mol [origin=calculated method=formula-sum]
-Tc          641.77;      // K   [origin=predictive method=joback]
+MW          165.030;      // g/mol [origin=calculated method=formula-sum]
+Tc          683.63;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          47.042;      // bar [origin=predictive method=joback]
-omega       0.3622;      // -   [origin=predictive method=lee-kesler]
-Tb          422.39;      // K   [origin=predictive method=joback]
-HvapTb      37926.0;      // J/mol [origin=predictive method=joback]
+omega       0.3622;      // -   [origin=derived method=lee-kesler]
+Tb          449.94;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      43244.3;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.4102999  1738.7723  -55.1772);
+    Trange        (200.0  469.9);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1746.5453 -1.3086026 0.00040176996);
+    Trange        (200.0  449.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.9501888  0.00113371  0);
+    Trange        (200.0  449.9);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.593845;
+        B     1621.4963;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  449.9;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.7674558;
+        D     -0.00126891;
+        E     0;
+        Tmin  200.0;
+        Tmax  449.9;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.068368317;
+    B     0;
+    Tc    692.22;
+    n     1.06585;
+    Tmin  200.0;
+    Tmax  449.9;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-36.629 0.6457 -0.0004331 1.132e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-4.007052 0.48800833 -0.0003255976 8.8774983e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -204516.5;      // J/mol ideal gas [network, indicative only]
+    s_298     381.121;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 47536.0; }
 }
 groups
 {
@@ -33,8 +88,3 @@ groups
     joback ( { group CH2; count 1; } { group CH2_ring; count 3; } { group CH_ring; count 1; } { group Br; count 1; } { group O_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-(bromomethyl)oxolane" "2-(bromomethyl)tetrahydrofuran" "furan, 2-(bromomethyl)tetrahydro-" "furan, tetrahydro-2-(bromomethyl)-" "2-(bromomethyl)-tetrahydrofuran" "2-bromomethyl-tetrahydrofuran" "vohilfsowrnvjj-uhfffaoysa-" "2-(bromomethyl)-tetrahydro-furan" "2-bromomethyltetrahydrofuran" "2-(bromomethyl)furan;2-furylmethyl bromide; furfuryl bromide" );
-standardThermochemistry
-{
-    dHf_298   -191720.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     300.08;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-44030.0
-}

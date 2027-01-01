@@ -1,25 +1,77 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: dibromomethane  (CH2Br2, CAS 74-95-3)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: dibromomethane  (CH2Br2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        dibromomethane;
 formula     CH2Br2;
+reviewStatus interim;
 CAS         74-95-3;
 InChIKey    FJBFPHVGVWTDIP-UHFFFAOYSA-N;
 MW          173.835;      // g/mol [origin=calculated method=formula-sum]
-Tc          566.92;      // K   [origin=predictive method=joback]
+Tc          593.05;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          72.308;      // bar [origin=predictive method=joback]
-omega       0.3073;      // -   [origin=predictive method=lee-kesler]
-Tb          354.80;      // K   [origin=predictive method=joback]
-HvapTb      30690.0;      // J/mol [origin=predictive method=joback]
+omega       0.3073;      // -   [origin=derived method=lee-kesler]
+Tb          371.15;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      33711.7;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network anchored to measurements
+    // sources: doi:10.1016/j.fluid.2015.03.023 doi:10.1021/je034259j
+    coefficients  (4.1789009  1362.4308  -44.6821);
+    Trange        (230.0  391.2);
+}
+liquidDensity
+{
+    model         polynomial;   // measured-fit
+    // sources: doi:10.1007/s10765-005-5570-x doi:10.1016/j.fluid.2015.03.023 doi:10.1016/j.jct.2004.07.012 doi:10.1021/je034259j
+    //          doi:10.1021/je300775u
+    coefficients  (3359.3687 -3.349145 0.0013200505);
+    Trange        (230.0  371.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.4646113  0.00061615  0);
+    Trange        (230.0  371.2);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -10.054317;
+        B     955.51093;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  230.0;
+        Tmax  371.2;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.660736;
+        D     -0.00195675;
+        E     0;
+        Tmin  230.0;
+        Tmax  371.2;
+    }
+}
+surfaceTension   // measured-fit
+{
+    // sources: doi:10.1016/j.jct.2018.12.042
+    A     0.08479389;
+    B     0;
+    Tc    593.05;
+    n     1.14031;
+    Tmin  230.0;
+    Tmax  371.2;
 }
 idealGasHeatCapacity
 {
@@ -27,14 +79,16 @@ idealGasHeatCapacity
     coefficients  (18.361 0.1752 -0.0001734 6.89e-08);
     Trange        (200 1000);
 }
-groups
-{
-    unifac ( { group CH2; count 1; } { group Br; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
-    joback ( { group CH2; count 1; } { group Br; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
-}
-aliases     ( "bis(bromanyl)methane" "methane, dibromo-" "methylene bromide" "methylene dibromide" "dibromomethylene" "2bm" "dibrommethan" "methylenbromid" "dibromo-methane" "methyl dibromide" "refrigerant-30b2" "dibromomethane solution" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -11310.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     297.04;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-13820.0
 }
+groups
+{
+    unifac ( { group CH2; count 1; } { group Br; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 1; } { group Br; count 2; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2; count 1; } { group Br; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "bis(bromanyl)methane" "methane, dibromo-" "methylene bromide" "methylene dibromide" "dibromomethylene" "2bm" "dibrommethan" "methylenbromid" "dibromo-methane" "methyl dibromide" "refrigerant-30b2" "dibromomethane solution" );

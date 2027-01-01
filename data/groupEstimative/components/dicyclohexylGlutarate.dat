@@ -1,0 +1,70 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Dicyclohexyl glutarate  (C17H28O4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        dicyclohexylGlutarate;
+formula     C17H28O4;
+reviewStatus interim;
+InChIKey    QMHOJBZGLTYRED-UHFFFAOYSA-N;
+MW          296.407;      // g/mol [origin=calculated method=formula-sum]
+Tc          825.74;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          16.935;      // bar [origin=predictive method=joback]
+omega       0.8463;      // -   [origin=derived method=lee-kesler]
+Tb          639.70;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      64053.2;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.234554  2187.3  -122.469);
+    Trange        (200.0  659.7);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1293.2295 -0.91047048 0.00025362795);
+    Trange        (200.0  639.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.8445426  0.00139198  0);
+    Trange        (200.0  639.7);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -14.062038;
+        B     3125.1943;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  639.7;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.8131306;
+        D     -0.00046047;
+        E     0;
+        Tmin  200.0;
+        Tmax  639.7;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.061820405;
+    B     0;
+    Tc    984.16;
+    n     1.53319;
+    Tmin  200.0;
+    Tmax  639.7;
+}

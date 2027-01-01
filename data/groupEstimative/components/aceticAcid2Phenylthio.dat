@@ -1,0 +1,83 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: acetic acid, 2-phenylthio-  (C8H8O2S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        aceticAcid2Phenylthio;
+formula     C8H8O2S;
+reviewStatus interim;
+InChIKey    MOTOSAGBNXXRRE-UHFFFAOYSA-N;
+MW          168.210;      // g/mol [origin=calculated method=formula-sum]
+Tc          842.22;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          41.677;      // bar [origin=predictive method=joback]
+omega       0.7553;      // -   [origin=derived method=lee-kesler]
+Tb          603.14;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      68442.4;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.7551245  2295.2856  -119.859);
+    Trange        (200.0  623.1);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1665.9768 -1.5947815 0.00057268708);
+    Trange        (200.0  603.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.1124131  0.00175554  0);
+    Trange        (200.0  603.1);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.820005;
+        B     3114.239;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  603.1;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.6969046;
+        D     -0.00046357;
+        E     0;
+        Tmin  200.0;
+        Tmax  603.1;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.071646092;
+    B     0;
+    Tc    927.90;
+    n     1.24239;
+    Tmin  200.0;
+    Tmax  603.1;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-9.7427166 0.70733354 -0.00050288994 1.4110664e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -256395.5;      // J/mol ideal gas [network, indicative only]
+    s_298     466.415;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 96160.0; }
+}

@@ -1,0 +1,38 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 17,21-Dihydroxypregn-4-ene-3,20-dione  (C21H30O4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        1721Dihydroxypregn4Ene320Dione;
+formula     C21H30O4;
+reviewStatus interim;
+InChIKey    WHBHBVVOGNECLV-OBQKJFGGSA-N;
+MW          346.467;      // g/mol [origin=calculated method=formula-sum]
+Tc          725.82;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          20.346;      // bar [origin=predictive method=joback]
+omega       1.5269;      // -   [origin=derived method=lee-kesler]
+Tb          589.39;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      24140.2;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (2.0482122  1149.3168  -26.6894);
+    Trange        (490.0  609.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  6.6953717  -0.00040212  0);
+    Trange        (490.0  589.4);
+}
+surfaceTension   // network, screening only
+{
+    A     0.054820845;
+    B     0;
+    Tc    906.76;
+    n     1.29357;
+    Tmin  490.0;
+    Tmax  589.4;
+}

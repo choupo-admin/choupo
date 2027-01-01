@@ -11,16 +11,8 @@ formula     C35H74N2O2;
 CAS         71119-46-5;
 InChIKey    PAIAZUJMLRGLCS-UHFFFAOYSA-N;
 MW          554.989;      // g/mol [origin=calculated method=formula-sum]
-Tc          1531.19;      // K   [origin=predictive method=joback]
-Pc          4.755;      // bar [origin=predictive method=joback]
-omega       -0.1571;      // -   [origin=predictive method=lee-kesler]
-Tb          1145.58;      // K   [origin=predictive method=joback]
-HvapTb      111196.0;      // J/mol [origin=predictive method=joback]
+// Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
 
-vaporPressure
-{
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
-}
 idealGasHeatCapacity
 {
     model         polynomial;   // J/(mol K), T in K [est: joback_gc]
@@ -30,11 +22,13 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 2; } { group CH2; count 29; } { group CH2O; count 2; } { group CH2NH; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 29; } { group CH2O; count 2; } { group CH2NH; count 2; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group CH2; count 33; } { group O; count 2; } { group NH; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "amines, n-c14-18-alkyltrimethylenedi-, ethoxylated" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -923230.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1623.21;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=212600.0
 }

@@ -1,0 +1,63 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: isoquinoline, 1-methylthio-  (C10H9NS)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        isoquinoline1Methylthio;
+formula     C10H9NS;
+reviewStatus interim;
+InChIKey    JXBLZDYHEXHSLA-UHFFFAOYSA-N;
+MW          175.249;      // g/mol [origin=calculated method=formula-sum]
+Tc          871.34;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          39.111;      // bar [origin=predictive method=joback]
+omega       0.5103;      // -   [origin=derived method=lee-kesler]
+Tb          601.35;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      56263.6;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.1744024  2138.3146  -88.4007);
+    Trange        (200.0  621.3);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1538.8658 -1.2582205 0.0003990906);
+    Trange        (200.0  601.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.1943001  0.00132112  0);
+    Trange        (200.0  601.3);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.790277;
+        B     2386.2346;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  601.3;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.068597247;
+    B     0;
+    Tc    925.15;
+    n     1.19549;
+    Tmin  200.0;
+    Tmax  601.3;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-44.012372 0.92030239 -0.00070087917 2.1407533e-07);
+    Trange        (298.15  1000);
+}

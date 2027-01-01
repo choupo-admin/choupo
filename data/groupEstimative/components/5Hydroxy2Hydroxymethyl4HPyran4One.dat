@@ -1,0 +1,44 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 5-Hydroxy-2-(hydroxymethyl)-4H-pyran-4-one  (C6H6O4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        5Hydroxy2Hydroxymethyl4HPyran4One;
+formula     C6H6O4;
+reviewStatus interim;
+InChIKey    BEJNERDRQOWKJM-UHFFFAOYSA-N;
+MW          142.110;      // g/mol [origin=calculated method=formula-sum]
+Tc          821.85;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          65.884;      // bar [origin=predictive method=joback]
+omega       1.2160;      // -   [origin=derived method=lee-kesler]
+Tb          605.80;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      61294.4;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.439547  2253.4237  -97.5641);
+    Trange        (430.0  625.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.0853163  0.00166259  0);
+    Trange        (430.0  605.8);
+}
+surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
+{
+    A     0.067141085;
+    B     0;
+    Tc    932.00;
+    n     0.752939;
+    Tmin  430.0;
+    Tmax  605.8;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, expected within the project tolerance at 298.15 K; group-contribution shape
+    coefficients  (13.619574 0.50367029 -0.00032634044 7.7712017e-08);
+    Trange        (298.15  1000);
+}

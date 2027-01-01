@@ -1,0 +1,27 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: (hydroxymethyl)(phenyl)phosphinic acid  (C7H9O3P)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        hydroxymethylPhenylPhosphinicAcid;
+formula     C7H9O3P;
+reviewStatus interim;
+InChIKey    SYBJZXZBVFWDAO-UHFFFAOYSA-N;
+MW          172.120;      // g/mol [origin=calculated method=formula-sum]
+Tb          647.82;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      72145.7;      // J/mol [origin=derived method=Clapeyron]
+Tm          412.52;      // K   [origin=measured doi=10.1021/je050377q,10.1021/je100341q]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.575919  2326.0223  -138.862);
+    Trange        (412.5  667.8);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1750.6539 -1.6998752 0.00057998189);
+    Trange        (412.5  647.8);
+}

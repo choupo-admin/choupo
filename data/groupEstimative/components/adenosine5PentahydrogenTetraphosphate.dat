@@ -1,0 +1,11 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Adenosine-5'-(pentahydrogen tetraphosphate)  (C10H17N5O16P4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        adenosine5PentahydrogenTetraphosphate;
+formula     C10H17N5O16P4;
+reviewStatus interim;
+InChIKey    WWMWAMFHUSTZTA-KQYNXXCUSA-N;
+MW          587.161;      // g/mol [origin=calculated method=formula-sum]

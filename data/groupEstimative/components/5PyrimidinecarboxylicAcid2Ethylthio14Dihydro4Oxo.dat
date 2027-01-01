@@ -1,0 +1,48 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 5-Pyrimidinecarboxylic acid, 2-ethylthio-1,4-dihydro-4-oxo-  (C7H8N2O3S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        5PyrimidinecarboxylicAcid2Ethylthio14Dihydro4Oxo;
+formula     C7H8N2O3S;
+reviewStatus interim;
+InChIKey    GMADIUFCPFVHRX-UHFFFAOYSA-N;
+MW          200.212;      // g/mol [origin=calculated method=formula-sum]
+Tc          942.15;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          57.654;      // bar [origin=predictive method=joback]
+omega       1.2537;      // -   [origin=derived method=lee-kesler]
+Tb          702.69;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      60421.3;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.7505267  2194.0532  -116.799);
+    Trange        (200.0  722.7);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1843.8557 -1.9396209 0.00072802322);
+    Trange        (200.0  702.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.2996241  0.00163557  0);
+    Trange        (200.0  702.7);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -14.653418;
+        B     3625.6685;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  702.7;
+    }
+}

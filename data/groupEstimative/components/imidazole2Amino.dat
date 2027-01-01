@@ -1,0 +1,35 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: imidazole, 2-amino-  (C3H5N3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        imidazole2Amino;
+formula     C3H5N3;
+reviewStatus interim;
+InChIKey    DEPDDPLQZYCHOH-UHFFFAOYSA-N;
+MW          83.094;      // g/mol [origin=calculated method=formula-sum]
+Tb          653.44;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      76087.6;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.7550442  2423.3467  -143.193);
+    Trange        (200.0  673.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.6219696  0.00171643  0);
+    Trange        (200.0  653.4);
+}
+surfaceTension   // network, screening only
+{
+    A     0.1070106;
+    B     0;
+    Tc    1005.30;
+    n     1.60067;
+    Tmin  200.0;
+    Tmax  653.4;
+}

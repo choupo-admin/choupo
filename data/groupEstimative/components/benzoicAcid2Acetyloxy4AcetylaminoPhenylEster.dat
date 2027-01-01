@@ -1,0 +1,32 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Benzoic acid, 2-(acetyloxy)-, 4-(acetylamino)phenyl ester  (C17H15NO5)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        benzoicAcid2Acetyloxy4AcetylaminoPhenylEster;
+formula     C17H15NO5;
+reviewStatus interim;
+InChIKey    FEJKLNWAOXSSNR-UHFFFAOYSA-N;
+MW          313.309;      // g/mol [origin=calculated method=formula-sum]
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  6.1033508  0.00081759  0);
+    Trange        (200.0  550.0);
+}
+surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
+{
+    A     0.11608284;
+    B     0;
+    Tc    1153.85;
+    n     2.81507;
+    Tmin  200.0;
+    Tmax  550.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-33.69847 1.5085186 -0.0010631027 2.9088491e-07);
+    Trange        (298.15  1000);
+}

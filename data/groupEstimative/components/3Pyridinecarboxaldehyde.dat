@@ -1,45 +1,66 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 3-pyridinecarboxaldehyde  (C6H5NO, CAS 500-22-1)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
-  WARNING: Joback fragmentation INCOMPLETE -- group atoms do not close the
-  formula C6H5NO (delta C+1H+1O+1; Joback lacks these groups).  The `joback`
-  block AND every property estimate below are therefore UNRELIABLE for this
-  compound.  Identity and UNIFAC groups are still valid.
+  Component: pyridine, 3-formyl-  (C6H5NO)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        3Pyridinecarboxaldehyde;
 formula     C6H5NO;
+reviewStatus interim;
 CAS         500-22-1;
 InChIKey    QJZUKDFHGGYHMC-UHFFFAOYSA-N;
-jobackIncomplete   true;   // group atoms do not close the formula
 MW          107.112;      // g/mol [origin=calculated method=formula-sum]
-Tc          620.40;      // K   [origin=predictive method=joback]
-Pc          49.733;      // bar [origin=predictive method=joback]
-omega       0.2445;      // -   [origin=predictive method=lee-kesler]
-Tb          393.68;      // K   [origin=predictive method=joback]
-HvapTb      35063.0;      // J/mol [origin=predictive method=joback]
+// no Joback value: the groups below do not cover the whole molecule
+Tc          731.29;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          51.906;      // bar [origin=predictive method=joback]
+omega       0.4440;      // -   [origin=derived method=lee-kesler]
+Tb          486.66;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      48288.5;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.4768729  1877.1785  -66.8227);
+    Trange        (200.0  506.7);
 }
-idealGasHeatCapacity
+liquidDensity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-45.91 0.53676 -0.00049606 1.842e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only
+    coefficients  (1518.5651 -1.3552254 0.00047568757);
+    Trange        (200.0  486.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.7279613  0.00149037  0);
+    Trange        (200.0  486.7);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -11.249936;
+        B     1616.6489;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  486.7;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.07081249;
+    B     0;
+    Tc    748.71;
+    n     0.825066;
+    Tmin  200.0;
+    Tmax  486.7;
 }
 groups
 {
     unifac ( { group CHO; count 1; } { group C5H4N; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 2; } { group AC; count 1; } { group CHO; count 1; } { group AC2H2N; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group dCH_ring; count 4; } { group dC_ring; count 1; } { group Nd_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "pyridine-3-carbaldehyde" "nicotinaldehyde" "3-pyridinaldehyde" "3-pyridylaldehyde" "pyridine-3-aldehyde" "3-pyridylcarboxaldehyde" "3-formylpyridine" "rowalind" "nicotinealdehyde" "nicotinic aldehyde" "3-pyridinealdehyde" "3-pyridenecarboxaldehyde" );
-standardThermochemistry
-{
-    dHf_298   178600.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     376.85;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=233060.0
-}

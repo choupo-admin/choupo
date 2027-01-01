@@ -1,0 +1,57 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: N-acetyl-L-tyrosine, ethyl ester  (C13H17NO4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        nAcetylLTyrosineEthylEster;
+formula     C13H17NO4;
+reviewStatus interim;
+InChIKey    SKAWDTAMLOJQNK-LBPRGKRZSA-N;
+MW          251.282;      // g/mol [origin=calculated method=formula-sum]
+Tc          920.39;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          27.789;      // bar [origin=predictive method=joback]
+omega       1.2185;      // -   [origin=derived method=lee-kesler]
+Tb          715.30;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      75555.4;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.2796407  2368.1686  -161.202);
+    Trange        (360.0  735.3);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1732.5395 -1.7569576 0.00061628661);
+    Trange        (360.0  715.3);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -19.116287;
+        B     5962.3071;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  360.0;
+        Tmax  715.3;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.071739627;
+    B     0;
+    Tc    1100.46;
+    n     1.72029;
+    Tmin  360.0;
+    Tmax  715.3;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-16.577252 1.2244598 -0.00078180793 1.8907453e-07);
+    Trange        (298.15  1000);
+}

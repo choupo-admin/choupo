@@ -30,11 +30,13 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 3; } { group CH2; count 2; } { group CH; count 1; } { group CH2S; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 3; } { group CH2; count 2; } { group CH; count 1; } { group CH2S; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 3; } { group CH2; count 3; } { group CH; count 1; } { group S; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-methyl-1-propylsulfanyl-propane" "sulfide, isobutyl propyl" "propane, 2-methyl-1-(propylthio)-" "propyl 2-methylpropylsulfide" "2-methyl-1-propylsulfanylpropane" "propane,2-methyl-1-(propylthio)-" "2-methyl-1-(propylsulfanyl)propane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -151220.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     480.54;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=38740.0
 }

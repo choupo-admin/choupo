@@ -1,0 +1,53 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,3-diphenylguanidine  (C13H13N3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        13Diphenylguanidine;
+formula     C13H13N3;
+reviewStatus interim;
+InChIKey    OWRCNXZUPFZXOS-UHFFFAOYSA-N;
+MW          211.268;      // g/mol [origin=calculated method=formula-sum]
+Tm          421.15;      // K   [origin=measured doi=10.1016/j.jct.2016.03.011]
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.6455672  0.0010602  0);
+    Trange        (421.1  550.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -16.437155;
+        B     4755.2964;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  421.1;
+        Tmax  550.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.6349504;
+        D     -0.00014488;
+        E     0;
+        Tmin  421.1;
+        Tmax  550.0;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.089930782;
+    B     0;
+    Tc    1153.85;
+    n     2.03007;
+    Tmin  421.1;
+    Tmax  550.0;
+}

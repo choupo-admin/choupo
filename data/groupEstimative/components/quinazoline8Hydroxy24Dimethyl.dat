@@ -1,0 +1,51 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: quinazoline, 8-hydroxy-2,4-dimethyl-  (C10H10N2O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        quinazoline8Hydroxy24Dimethyl;
+formula     C10H10N2O;
+reviewStatus interim;
+InChIKey    ZYDQRZNJOOTARG-UHFFFAOYSA-N;
+MW          174.203;      // g/mol [origin=calculated method=formula-sum]
+Tc          816.54;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          45.592;      // bar [origin=predictive method=joback]
+omega       0.7987;      // -   [origin=derived method=lee-kesler]
+Tb          584.80;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      58022.6;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.3664383  2145.774  -92.7315);
+    Trange        (200.0  604.8);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1476.8288 -1.299278 0.00043878687);
+    Trange        (200.0  584.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.3384828  0.00144631  0);
+    Trange        (200.0  584.8);
+}
+surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
+{
+    A     0.065617237;
+    B     0;
+    Tc    899.69;
+    n     1.2244;
+    Tmin  200.0;
+    Tmax  584.8;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -10383.0;      // J/mol ideal gas [network, indicative only]
+    s_298     478.370;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 85270.0; }
+}

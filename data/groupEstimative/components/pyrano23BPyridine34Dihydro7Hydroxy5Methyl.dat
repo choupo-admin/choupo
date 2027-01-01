@@ -1,0 +1,57 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyrano[2,3-b]pyridine, 3,4-dihydro-7-hydroxy-5-methyl-  (C9H11NO2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        pyrano23BPyridine34Dihydro7Hydroxy5Methyl;
+formula     C9H11NO2;
+reviewStatus interim;
+InChIKey    KJXZKCSUPWDUPB-UHFFFAOYSA-N;
+MW          165.192;      // g/mol [origin=calculated method=formula-sum]
+Tc          832.11;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          47.431;      // bar [origin=predictive method=joback]
+omega       0.7357;      // -   [origin=derived method=lee-kesler]
+Tb          588.67;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      61924.8;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.5805216  2242.2132  -98.5495);
+    Trange        (200.0  608.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.186087  0.00155151  0);
+    Trange        (200.0  588.7);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -14.02018;
+        B     3026.731;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  588.7;
+    }
+}
+surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
+{
+    A     0.069379351;
+    B     0;
+    Tc    905.65;
+    n     1.28234;
+    Tmin  200.0;
+    Tmax  588.7;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-23.367817 0.87043451 -0.00059205816 1.5816143e-07);
+    Trange        (298.15  1000);
+}

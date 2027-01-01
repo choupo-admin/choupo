@@ -1,0 +1,11 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Uridine-5'-(dihydrogen phosphate)  (C9H13N2O9P)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        uridine5DihydrogenPhosphate;
+formula     C9H13N2O9P;
+reviewStatus interim;
+InChIKey    DJJCXFVJDGTHFX-XVFCMESISA-N;
+MW          324.182;      // g/mol [origin=calculated method=formula-sum]

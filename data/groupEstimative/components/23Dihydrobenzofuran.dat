@@ -1,31 +1,86 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 2,3-dihydrobenzofuran  (C8H8O, CAS 496-16-2)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 2,3-dihydrobenzofuran  (C8H8O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        23Dihydrobenzofuran;
 formula     C8H8O;
+reviewStatus interim;
 CAS         496-16-2;
 InChIKey    HBEDSQVIWPRPAY-UHFFFAOYSA-N;
 MW          120.151;      // g/mol [origin=calculated method=formula-sum]
-Tc          682.03;      // K   [origin=predictive method=joback]
+Tc          704.65;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          43.511;      // bar [origin=predictive method=joback]
-omega       0.3696;      // -   [origin=predictive method=lee-kesler]
-Tb          452.66;      // K   [origin=predictive method=joback]
-HvapTb      41072.0;      // J/mol [origin=predictive method=joback]
+omega       0.3696;      // -   [origin=derived method=lee-kesler]
+Tb          467.67;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      45191.3;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.4633815  1841.1556  -54.6396);
+    Trange        (260.0  487.7);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1411.3175 -1.224834 0.00041600258);
+    Trange        (260.0  467.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.8210562  0.00138999  0);
+    Trange        (260.0  467.7);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.169691;
+        B     1444.0303;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  260.0;
+        Tmax  467.7;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.7173542;
+        D     -0.00078659;
+        E     0;
+        Tmin  260.0;
+        Tmax  467.7;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.064013776;
+    B     0;
+    Tc    719.49;
+    n     0.966719;
+    Tmin  260.0;
+    Tmax  467.7;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-62.85 0.7998 -0.00063726 2.034e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-40.691663 0.79811193 -0.00061152943 1.9271114e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -68388.5;      // J/mol ideal gas [network, indicative only]
+    s_298     401.745;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 52841.5; }
 }
 groups
 {
@@ -33,8 +88,3 @@ groups
     joback ( { group CH2_ring; count 2; } { group dCH_ring; count 4; } { group dC_ring; count 2; } { group O_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2,3-dihydro-1-benzofuran" "coumaran" "2,3-dihydrobenzo[b]furan" "benzofuran, 2,3-dihydro-" "cumaran" "benzoxolane" "dihydrobenzfuran" "2,3-dihydrobenzo(b)furan" "2,3-dihydro-benzofuran" "benzofuran,1,2-dihydro- (3ci);2,3-dihydro-1-benzofuran;2,3-dihydrobenzo[b]furan;benzofuran,2,3-dihydro-;benzodihydrofuran;coumaran;dihydrobenzofuran;kumaran;" );
-standardThermochemistry
-{
-    dHf_298   -22250.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     255.82;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=101600.0
-}

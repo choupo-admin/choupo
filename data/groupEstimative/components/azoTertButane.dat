@@ -1,0 +1,70 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: azo-tert-butane  (C8H18N2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        azoTertButane;
+formula     C8H18N2;
+reviewStatus interim;
+InChIKey    GKCPCPKXFGQXGS-UHFFFAOYSA-N;
+MW          142.246;      // g/mol [origin=calculated method=formula-sum]
+Tc          538.08;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          20.475;      // bar [origin=predictive method=joback]
+omega       0.3423;      // -   [origin=derived method=lee-kesler]
+Tb          379.66;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      30435.1;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (3.334136  1004.4858  -77.8704);
+    Trange        (260.0  399.7);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1132.3837 -1.6098749 0.00082891545);
+    Trange        (260.0  379.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.2589345  0.00146856  0);
+    Trange        (260.0  379.7);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -10.661901;
+        B     800.23041;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  260.0;
+        Tmax  379.7;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.5236362;
+        D     -0.00231854;
+        E     0;
+        Tmin  260.0;
+        Tmax  379.7;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.07231817;
+    B     0;
+    Tc    584.09;
+    n     1.85529;
+    Tmin  260.0;
+    Tmax  379.7;
+}

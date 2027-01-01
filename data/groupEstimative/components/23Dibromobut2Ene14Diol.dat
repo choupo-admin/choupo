@@ -14,7 +14,7 @@ MW          245.898;      // g/mol [origin=calculated method=formula-sum]
 Tc          809.11;      // K   [origin=predictive method=joback]
 Pc          67.407;      // bar [origin=predictive method=joback]
 omega       1.4879;      // -   [origin=predictive method=lee-kesler]
-Tb          611.72;      // K   [origin=predictive method=joback]
+Tb          611.72;      // K   [origin=predictive method=joback]  indicative only: Joback runs 40-60 K high here
 HvapTb      70844.0;      // J/mol [origin=predictive method=joback]
 
 vaporPressure
@@ -30,11 +30,13 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH2; count 2; } { group OH; count 2; } { group Br; count 2; } { group C=C; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 2; } { group OH_p; count 2; } { group Br; count 2; } { group C=C; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2; count 2; } { group dC; count 2; } { group Br; count 2; } { group OH; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2,3-bis(bromanyl)but-2-ene-1,4-diol" "2-butene-1,4-diol, 2,3-dibromo-" "(2e)-2,3-dibromo-2-butene-1,4-diol" "agn-pc-00ltu5" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -280050.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     500.77;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-199080.0
 }

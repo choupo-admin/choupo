@@ -1,0 +1,51 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1(2H)-phthalazinone  (C8H6N2O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        12HPhthalazinone;
+formula     C8H6N2O;
+reviewStatus interim;
+InChIKey    IJAPPYDYQCXOEF-UHFFFAOYSA-N;
+MW          146.149;      // g/mol [origin=calculated method=formula-sum]
+Tc          925.19;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          63.088;      // bar [origin=predictive method=joback]
+omega       0.6962;      // -   [origin=derived method=lee-kesler]
+Tb          637.39;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      60823.2;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.1489011  2195.108  -107.575);
+    Trange        (430.0  657.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.0110278  0.00156198  0);
+    Trange        (430.0  637.4);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.310106;
+        B     2767.1387;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  430.0;
+        Tmax  637.4;
+    }
+}
+surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
+{
+    A     0.06338119;
+    B     0;
+    Tc    980.60;
+    n     1.11929;
+    Tmin  430.0;
+    Tmax  637.4;
+}

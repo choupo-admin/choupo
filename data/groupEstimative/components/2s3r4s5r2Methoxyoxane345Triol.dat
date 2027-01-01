@@ -1,31 +1,53 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: (2s,3r,4s,5r)-2-methoxyoxane-3,4,5-triol  (C6H12O5, CAS 91-09-8)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: methyl .alpha.-D-xylopyranoside  (C6H12O5)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        2s3r4s5r2Methoxyoxane345Triol;
 formula     C6H12O5;
+reviewStatus interim;
 CAS         91-09-8;
 InChIKey    ZBDGHWFPLXXWRD-MOJAZDJTSA-N;
 MW          164.157;      // g/mol [origin=calculated method=formula-sum]
-Tc          844.94;      // K   [origin=predictive method=joback]
+Tc          840.68;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          48.360;      // bar [origin=predictive method=joback]
-omega       1.8463;      // -   [origin=predictive method=lee-kesler]
-Tb          668.33;      // K   [origin=predictive method=joback]
-HvapTb      85409.0;      // J/mol [origin=predictive method=joback]
+omega       1.8463;      // -   [origin=derived method=lee-kesler]
+Tb          664.96;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      61646.2;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.0249191  2218.2893  -113.04);
+    Trange        (430.0  685.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.5361788  0.00110066  0);
+    Trange        (430.0  665.0);
+}
+surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
+{
+    A     0.070404201;
+    B     0;
+    Tc    1023.02;
+    n     1.08856;
+    Tmin  430.0;
+    Tmax  665.0;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (8.34 0.65222 -0.0001837 -4.89e-08);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (34.98668 0.64546588 -0.00030578094 3.2017608e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -894780.0;      // J/mol ideal-gas [origin=predictive method=joback]
+    s_298     344.75;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-600620.0
 }
 groups
 {
@@ -33,8 +55,3 @@ groups
     joback ( { group CH3; count 1; } { group CH2_ring; count 1; } { group CH_ring; count 4; } { group OH; count 3; } { group O; count 1; } { group O_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "beta-methyl-d-xyloside" "methyl alpha-d-xylopyranoside" "alpha methyl-d-xyloside" "methyl a-d-xylopyranoside" "a-d-xylopyranoside, methyl" "alpha-d-xylopyranoside, methyl" );
-standardThermochemistry
-{
-    dHf_298   -894780.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     344.75;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-600620.0
-}

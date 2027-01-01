@@ -1,0 +1,70 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: N -(trifluoromethyl)thioaniline  (C7H6F3NS)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        nTrifluoromethylThioaniline;
+formula     C7H6F3NS;
+reviewStatus interim;
+InChIKey    GYSYFBPOQKDJLU-UHFFFAOYSA-N;
+MW          193.186;      // g/mol [origin=calculated method=formula-sum]
+Tc          682.29;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          36.955;      // bar [origin=predictive method=joback]
+omega       0.5403;      // -   [origin=derived method=lee-kesler]
+Tb          475.71;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      43340.8;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.1152363  1688.1991  -64.9103);
+    Trange        (200.0  495.7);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1864.6463 -1.9165705 0.00075584399);
+    Trange        (200.0  475.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.074809  0.00143421  0);
+    Trange        (200.0  475.7);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.791118;
+        B     1656.2927;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  475.7;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.9308456;
+        D     -0.00096662;
+        E     0;
+        Tmin  200.0;
+        Tmax  475.7;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.074639855;
+    B     0;
+    Tc    731.87;
+    n     1.55873;
+    Tmin  200.0;
+    Tmax  475.7;
+}

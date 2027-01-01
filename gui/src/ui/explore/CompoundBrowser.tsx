@@ -37,10 +37,11 @@ License
 \*---------------------------------------------------------------------------*/
 
 import type { ReactNode } from "react";
-import { useCallback, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Badge, Box, Button, Chip, CloseButton, Group, ScrollArea, Stack, Text, TextInput, Tooltip, UnstyledButton } from "@mantine/core";
 import { IconArrowRight, IconFlask } from "@tabler/icons-react";
 
+import { predictedIndex, searchPredicted, type PredictedIndex } from "../../case/predictedCatalogue.js";
 import { CATALOGUE, DATA_LOCAL_CATALOGUE, type ComponentMeta, formulaIfDistinct, searchCatalogue } from "../../case/catalogue.js";
 import { FIRST_PATH } from "../../cases/tutorials.js";
 import { familyOf, familyRank, type Family } from "../../case/family.js";
@@ -202,7 +203,7 @@ export function groupOf(m: ComponentMeta): GroupKey {
 }
 
 export function CompoundBrowser({
-  selected, onAdd, onRemove, vleContext = false, caseComponents, onEstimate, onInspect, unlockLine,
+  selected, onAdd, onRemove, vleContext = false, caseComponents, onEstimate, onInspect, onPredicted, unlockLine,
   setFirst = false,
 }: {
   selected: string[];
@@ -242,6 +243,8 @@ export function CompoundBrowser({
    *  stays "use it in the current task"; the two never compete, because one
    *  changes the SET and the other changes nothing. */
   onInspect?: (name: string) => void;
+  /** fetch the record of a compound of the predicted catalogue, before it joins the SET */
+  onPredicted?: (name: string) => Promise<void>;
   /** "what unlocks next" — a structural fact shown under the SET chips
    *  (EXPLORER-ux-redesign §4); null when nothing further unlocks. */
   unlockLine?: ReactNode;
@@ -336,7 +339,27 @@ export function CompoundBrowser({
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [q, filter, localNames, noUnifacOnly],
   );
-  const nothing = caseResults.length === 0 && stdResults.length === 0 && dataLocalResults.length === 0;
+  //  The predicted catalogue: tens of thousands of compounds, so it is searched
+  //  and never listed.  The index is read the first time a search needs it.
+  const [predicted, setPredicted] = useState<PredictedIndex | null>(null);
+  const [predictedError, setPredictedError] = useState("");
+  const wantPredicted = !!onPredicted && q.trim().length >= 3;
+  useEffect(() => {
+    if (!wantPredicted || predicted) return;
+    let live = true;
+    predictedIndex().then((i) => { if (live) { setPredicted(i); setPredictedError(""); } },
+      (e: unknown) => { if (live) setPredictedError(e instanceof Error ? e.message : String(e)); });
+    return () => { live = false; };
+  }, [wantPredicted, predicted]);
+  const predictedHits = useMemo(() => wantPredicted && predicted
+    ? searchPredicted(predicted.rows, q, new Set([...stdNames, ...localNames, ...DATA_LOCAL_CATALOGUE.map((m) => m.name)]))
+    : { hits: [], total: 0 }, [wantPredicted, predicted, q, stdNames, localNames]);
+  const addPredicted = (name: string) => {
+    onPredicted?.(name).then(() => { setPredictedError(""); onAdd(name); },
+      (e: unknown) => setPredictedError(e instanceof Error ? e.message : String(e)));
+  };
+  const nothing = caseResults.length === 0 && stdResults.length === 0 && dataLocalResults.length === 0
+    && predictedHits.total === 0;
 
   const sel = new Set(selected);
 
@@ -407,6 +430,12 @@ export function CompoundBrowser({
               <Tooltip withArrow multiline w={250}
                 label="The PRIVATE working tier (data/local/, gitignored) — UNVERIFIED, not part of the curated catalogue. The solver announces it '[local] … UNVERIFIED'; the curated data/standards/ entry WINS where one exists (local fills gaps). Review its gaps (esp. Cp / formation), then promote it to data/standards/.">
                 <Badge size="xs" variant="light" color="orange">local</Badge>
+              </Tooltip>
+            )}
+            {m.origin === "predicted" && (
+              <Tooltip withArrow multiline w={250}
+                label="From the predicted catalogue: each block of the record says whether it is measured or predicted. For screening, not for a final design.">
+                <Badge size="xs" variant="light" color="orange">predicted</Badge>
               </Tooltip>
             )}
             {(m.origin === "caseLocal" || m.origin === "caseShadow") && (
@@ -593,6 +622,28 @@ export function CompoundBrowser({
             </Tooltip>
           )}
           {(q.trim().length > 0 || showDataLocal) && dataLocalResults.map((m) => renderRow(m, "dataLocal-"))}
+          {predictedHits.total > 0 && (
+            <Box mt={8} data-section="predicted">
+              <Text size="xs" fw={700} c="orange.6">
+                predicted catalogue: for screening ({predictedHits.total > predictedHits.hits.length
+                  ? `first ${predictedHits.hits.length} of ${predictedHits.total}` : predictedHits.total})
+              </Text>
+              {predictedHits.hits.map(([name, formula, , title, reviewed]) => (
+                <UnstyledButton key={`predicted-${name}`} onClick={() => (reviewed ? add(reviewed) : addPredicted(name))}
+                  title={reviewed ? `${title || name}: reviewed record ${reviewed}` : title || name} className="choupo-compound-row"
+                  style={{ display: "block", width: "100%", padding: "3px 6px", borderRadius: 4 }}>
+                  <Group justify="space-between" gap={6} wrap="nowrap">
+                    <Text size="xs" truncate>{title || name}<Text span c="dimmed" size="xs">{" "}{formula}</Text></Text>
+                    {reviewed ? <Badge size="xs" variant="light" color="teal">= {reviewed}</Badge>
+                      : <Badge size="xs" variant="light" color="orange">predicted</Badge>}
+                  </Group>
+                </UnstyledButton>
+              ))}
+            </Box>
+          )}
+          {wantPredicted && predictedError && (
+            <Text size="xs" c="red.6" mt={6}>predicted catalogue not read: {predictedError}</Text>
+          )}
           {nothing && (
             <Stack gap={6} align="center" mt="sm">
               <Text size="xs" c="dimmed" ta="center">no match</Text>

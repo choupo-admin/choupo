@@ -1,25 +1,73 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 2-amino-5-diethylaminopentane  (C9H22N2, CAS 140-80-7)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: pentane, 2-amino-5-diethylamino-  (C9H22N2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        2Amino5Diethylaminopentane;
 formula     C9H22N2;
+reviewStatus interim;
 CAS         140-80-7;
 InChIKey    CAPCBAYULRXQAN-UHFFFAOYSA-N;
 MW          158.289;      // g/mol [origin=calculated method=formula-sum]
-Tc          667.82;      // K   [origin=predictive method=joback]
+Tc          646.00;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          24.532;      // bar [origin=predictive method=joback]
-omega       0.6519;      // -   [origin=predictive method=lee-kesler]
-Tb          490.05;      // K   [origin=predictive method=joback]
-HvapTb      47924.0;      // J/mol [origin=predictive method=joback]
+omega       0.6519;      // -   [origin=derived method=lee-kesler]
+Tb          474.04;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      44785.0;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.1533396  1652.5033  -75.6164);
+    Trange        (200.0  494.0);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1140.7694 -1.2124323 0.00049125732);
+    Trange        (200.0  474.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.451762  0.00155741  0);
+    Trange        (200.0  474.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.64827;
+        B     1884.2175;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  474.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.5428538;
+        D     -0.00129486;
+        E     0;
+        Tmin  200.0;
+        Tmax  474.0;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.056095049;
+    B     0;
+    Tc    729.29;
+    n     1.39487;
+    Tmin  200.0;
+    Tmax  474.0;
 }
 idealGasHeatCapacity
 {
@@ -27,14 +75,16 @@ idealGasHeatCapacity
     coefficients  (-11.175 1.05056 -0.000625 1.438e-07);
     Trange        (200 1000);
 }
-groups
-{
-    unifac ( { group CH3; count 3; } { group CH2; count 4; } { group CHNH2; count 1; } { group CH2N; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
-    joback ( { group CH3; count 3; } { group CH2; count 5; } { group CH; count 1; } { group NH2; count 1; } { group N; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
-}
-aliases     ( "n1,n1-diethylpentane-1,4-diamine" "novoldiamine" "4-amino-1-diethylaminopentane" "1-diethylamino-4-aminopentane" "1,4-pentanediamine, n1,n1-diethyl-" "n1,n1-diethyl-1,4-pentanediamine" "1-methyl-4-dietylaminobutylamine" "4-diethylamino-1'-methylbutylamine" "4-aminopentyldiethylamine" "d-diethylaminoisopentylamine" "(4-aminopentyl)diethylamine" "n,n-diethyl-4-methyltetramethylenediamine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -133050.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     564.72;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=199690.0
 }
+groups
+{
+    unifac ( { group CH3; count 3; } { group CH2; count 4; } { group CHNH2; count 1; } { group CH2N; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 3; } { group CH2; count 4; } { group CHNH2; count 1; } { group CH2N; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 3; } { group CH2; count 5; } { group CH; count 1; } { group NH2; count 1; } { group N; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "n1,n1-diethylpentane-1,4-diamine" "novoldiamine" "4-amino-1-diethylaminopentane" "1-diethylamino-4-aminopentane" "1,4-pentanediamine, n1,n1-diethyl-" "n1,n1-diethyl-1,4-pentanediamine" "1-methyl-4-dietylaminobutylamine" "4-diethylamino-1'-methylbutylamine" "4-aminopentyldiethylamine" "d-diethylaminoisopentylamine" "(4-aminopentyl)diethylamine" "n,n-diethyl-4-methyltetramethylenediamine" );

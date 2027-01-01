@@ -1,0 +1,17 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: benzenesulfonic acid, 4-hydroxy-3-(2-hydroxynaphth-1-ylazo)-  (C16H12N2O5S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        benzenesulfonicAcid4Hydroxy32Hydroxynaphth1Ylazo;
+formula     C16H12N2O5S;
+reviewStatus interim;
+InChIKey    IGLJWNJJOFKOTF-UHFFFAOYSA-N;
+MW          344.341;      // g/mol [origin=calculated method=formula-sum]
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (2060.4327 -2.3120185 0.00095405971);
+    Trange        (200.0  550.0);
+}

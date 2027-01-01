@@ -1,25 +1,80 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 2-(butylamino)ethanol  (C6H15NO, CAS 111-75-1)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 2-(butylamino)ethanol  (C6H15NO)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        2ButylaminoEthanol;
 formula     C6H15NO;
+reviewStatus interim;
 CAS         111-75-1;
 InChIKey    LJDSTRZHPWMDPG-UHFFFAOYSA-N;
 MW          117.192;      // g/mol [origin=calculated method=formula-sum]
-Tc          644.35;      // K   [origin=predictive method=joback]
+Tc          623.37;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          35.054;      // bar [origin=predictive method=joback]
-omega       0.9469;      // -   [origin=predictive method=lee-kesler]
-Tb          479.23;      // K   [origin=predictive method=joback]
-HvapTb      52065.0;      // J/mol [origin=predictive method=joback]
+omega       0.9469;      // -   [origin=derived method=lee-kesler]
+Tb          463.63;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      51492.7;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.6220484  1703.0937  -94.7005);
+    Trange        (270.0  483.6);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1222.1718 -1.2170966 0.00046065658);
+    Trange        (270.0  463.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.9420487  0.00240928  0);
+    Trange        (270.0  463.6);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -16.061308;
+        B     3474.0417;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  270.0;
+        Tmax  463.6;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.4298252;
+        D     -0.00109714;
+        E     0;
+        Tmin  270.0;
+        Tmax  463.6;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.054318371;
+    B     0;
+    Tc    713.27;
+    n     1.0428;
+    Tmin  270.0;
+    Tmax  463.6;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -267539.0;      // J/mol ideal gas [network, indicative only]
+    s_298     482.387;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 67945.0; }
 }
 idealGasHeatCapacity
 {
@@ -30,11 +85,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 1; } { group CH2; count 4; } { group OH; count 1; } { group CH2NH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 4; } { group OH_p; count 1; } { group CH2NH; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2; count 5; } { group OH; count 1; } { group NH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "n-butylaminoethanol" "n-butylethanolamine" "ethanol, 2-(butylamino)-" "2-butylaminoethanol" "butylmonoethanolamine" "n-butyl monoethanolamine" "butylethanalamine" "2-n-butylaminoethanol" "2-(n-butylamino)ethanol" "butyl(2-hydroxyethyl)amine" "n-butyl-2-hydroxyethylamine" "2-(n-monobutylamino)ethanol" );
-standardThermochemistry
-{
-    dHf_298   -265930.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     481.26;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-47790.0
-}

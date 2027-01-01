@@ -1,0 +1,41 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyridazine, 3-amino-6-methylthio-  (C5H7N3S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        pyridazine3Amino6Methylthio;
+formula     C5H7N3S;
+reviewStatus interim;
+InChIKey    ZDISBPCSJYBKFJ-UHFFFAOYSA-N;
+MW          141.192;      // g/mol [origin=calculated method=formula-sum]
+Tb          646.88;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      65922.8;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.3746252  2319.5422  -115.956);
+    Trange        (200.0  666.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.1476468  0.00160173  0);
+    Trange        (200.0  646.9);
+}
+surfaceTension   // network, screening only
+{
+    A     0.094458109;
+    B     0;
+    Tc    995.19;
+    n     1.67154;
+    Tmin  200.0;
+    Tmax  646.9;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-2.7458936 0.50968756 -0.00031365747 6.4317108e-08);
+    Trange        (298.15  1000);
+}

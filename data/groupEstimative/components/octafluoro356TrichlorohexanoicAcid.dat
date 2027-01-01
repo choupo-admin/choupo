@@ -1,0 +1,64 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: octafluoro-3,5,6-trichlorohexanoic acid  (C6HCl3F8O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        octafluoro356TrichlorohexanoicAcid;
+formula     C6HCl3F8O2;
+reviewStatus interim;
+InChIKey    ANRGSWRBGXZQLY-UHFFFAOYSA-N;
+MW          363.406;      // g/mol [origin=calculated method=formula-sum]
+Tc          661.68;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          23.092;      // bar [origin=predictive method=joback]
+omega       0.8216;      // -   [origin=derived method=lee-kesler]
+Tb          499.24;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      52684.8;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.5823161  1897.0363  -84.7359);
+    Trange        (200.0  519.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.5251556  0.00165319  0);
+    Trange        (200.0  499.2);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -14.106318;
+        B     3116.5547;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  499.2;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -2.0649564;
+        D     -0.00094733;
+        E     0;
+        Tmin  200.0;
+        Tmax  499.2;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.052256107;
+    B     0;
+    Tc    768.07;
+    n     1.20716;
+    Tmin  200.0;
+    Tmax  499.2;
+}

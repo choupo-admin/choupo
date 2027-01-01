@@ -1,0 +1,26 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: tetrazole, 5-amino-1-phenyl-  (C7H7N5)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        tetrazole5Amino1Phenyl;
+formula     C7H7N5;
+reviewStatus interim;
+InChIKey    ULIDRMKBVYYVIQ-UHFFFAOYSA-N;
+MW          161.168;      // g/mol [origin=calculated method=formula-sum]
+Tb          742.28;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      63279.8;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.6852149  2256.8096  -128.931);
+    Trange        (200.0  762.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.243539  0.0014448  0);
+    Trange        (200.0  742.3);
+}

@@ -1,0 +1,48 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Ipatryne  (C11H21N5S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        ipatryne;
+formula     C11H21N5S;
+reviewStatus interim;
+InChIKey    FBDMYJPSVPJKGZ-UHFFFAOYSA-N;
+MW          255.384;      // g/mol [origin=calculated method=formula-sum]
+Tc          980.00;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          23.293;      // bar [origin=predictive method=joback]
+omega       0.9285;      // -   [origin=derived method=lee-kesler]
+Tb          748.35;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      52684.8;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.1774126  2047.2086  -102.892);
+    Trange        (200.0  768.4);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1468.623 -1.4581195 0.00051742193);
+    Trange        (200.0  748.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.804943  0.0012403  0);
+    Trange        (200.0  748.4);
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.6266846;
+        D     -0.00069272;
+        E     0;
+        Tmin  200.0;
+        Tmax  748.4;
+    }
+}

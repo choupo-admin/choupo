@@ -1,0 +1,44 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: benzimidazole, 2-hydroxymethyl-1-methyl-  (C9H10N2O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        benzimidazole2Hydroxymethyl1Methyl;
+formula     C9H10N2O;
+reviewStatus interim;
+InChIKey    SQRSIOZFPSFABI-UHFFFAOYSA-N;
+MW          162.192;      // g/mol [origin=calculated method=formula-sum]
+Tc          817.70;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          43.511;      // bar [origin=predictive method=joback]
+omega       1.0428;      // -   [origin=derived method=lee-kesler]
+Tb          606.38;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      60563.1;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.2702838  2113.8574  -110.697);
+    Trange        (200.0  626.4);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1489.6245 -1.2841184 0.00042427377);
+    Trange        (200.0  606.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.2868393  0.00143846  0);
+    Trange        (200.0  606.4);
+}
+surfaceTension   // network, screening only
+{
+    A     0.072368758;
+    B     0;
+    Tc    932.89;
+    n     1.37386;
+    Tmin  200.0;
+    Tmax  606.4;
+}

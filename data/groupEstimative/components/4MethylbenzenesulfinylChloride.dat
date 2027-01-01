@@ -1,0 +1,67 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4-Methylbenzenesulfinyl chloride  (C7H7ClOS)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        4MethylbenzenesulfinylChloride;
+formula     C7H7ClOS;
+reviewStatus interim;
+InChIKey    DYYLCPSSSFWEEA-UHFFFAOYSA-N;
+MW          174.642;      // g/mol [origin=calculated method=formula-sum]
+Tb          515.04;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      52025.9;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.6351659  2092.0627  -63.1392);
+    Trange        (340.0  535.0);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1711.3562 -1.4942595 0.00049376881);
+    Trange        (340.0  515.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.9956923  0.00142423  0);
+    Trange        (340.0  515.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -11.773792;
+        B     1802.3184;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  340.0;
+        Tmax  515.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.7884934;
+        D     -0.00079178;
+        E     0;
+        Tmin  340.0;
+        Tmax  515.0;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.062748341;
+    B     0;
+    Tc    792.37;
+    n     0.996021;
+    Tmin  340.0;
+    Tmax  515.0;
+}

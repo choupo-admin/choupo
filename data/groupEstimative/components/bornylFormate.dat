@@ -1,45 +1,79 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: bornyl formate  (C11H18O2, CAS 7492-41-3)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
-  WARNING: Joback fragmentation INCOMPLETE -- group atoms do not close the
-  formula C11H18O2 (delta C+1H+1O+2; Joback lacks these groups).  The `joback`
-  block AND every property estimate below are therefore UNRELIABLE for this
-  compound.  Identity and UNIFAC groups are still valid.
+  Component: isobornyl formate  (C11H18O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        bornylFormate;
 formula     C11H18O2;
+reviewStatus interim;
 CAS         7492-41-3;
 InChIKey    RDWUNORUTVEHJF-UHFFFAOYSA-N;
-jobackIncomplete   true;   // group atoms do not close the formula
 MW          182.263;      // g/mol [origin=calculated method=formula-sum]
-Tc          647.40;      // K   [origin=predictive method=joback]
-Pc          26.218;      // bar [origin=predictive method=joback]
-omega       0.2494;      // -   [origin=predictive method=lee-kesler]
-Tb          436.59;      // K   [origin=predictive method=joback]
-HvapTb      34785.0;      // J/mol [origin=predictive method=joback]
+// no Joback value: the groups below do not cover the whole molecule
+Tc          702.87;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          27.240;      // bar [origin=predictive method=joback]
+omega       0.4913;      // -   [origin=derived method=lee-kesler]
+Tb          497.89;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      45581.8;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.1043325  1749.0481  -71.15);
+    Trange        (200.0  517.9);
 }
-idealGasHeatCapacity
+liquidDensity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-220.32 1.87996 -0.002076 9.247e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1250.9693 -0.92661854 0.00027838807);
+    Trange        (200.0  497.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.2749428  0.00146953  0);
+    Trange        (200.0  497.9);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.416842;
+        B     2083.2593;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  497.9;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.805985;
+        D     -0.00101705;
+        E     0;
+        Tmin  200.0;
+        Tmax  497.9;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.054487541;
+    B     0;
+    Tc    765.99;
+    n     1.17033;
+    Tmin  200.0;
+    Tmax  497.9;
 }
 groups
 {
     unifac ( { group CH3; count 3; } { group CH2; count 3; } { group CH; count 2; } { group C; count 2; } { group HCOO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 3; } { group HCOO; count 1; } { group c-CH2; count 3; } { group c-CH; count 2; } { group c-C; count 2; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 3; } { group CH2_ring; count 3; } { group CH_ring; count 2; } { group C_ring; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "(4,7,7-trimethyl-3-bicyclo[2.2.1]heptanyl) methanoate" "isobornyl formate" "borneol, formate" "bicyclo[2.2.1]heptan-2-ol, 1,7,7-trimethyl-, formate, endo-" "agn-pc-00mjio" "bicyclo[2.2.1]heptan-2-ol, 1,7,7-trimethyl-, 2-formate, (1r,2r,4r)-rel-" "(4,7,7-trimethyl-3-bicyclo[2.2.1]heptanyl) formate" "[(1r,3s,4r)-4,7,7-trimethyl-3-bicyclo[2.2.1]heptanyl] formate" );
-standardThermochemistry
-{
-    dHf_298   -64680.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     661.64;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=168700.0
-}

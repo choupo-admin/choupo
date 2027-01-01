@@ -1,40 +1,91 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 1,8-nonadiyne  (C9H12, CAS 2396-65-8)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 1,8-nonadiyne  (C9H12)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        18Nonadiyne;
 formula     C9H12;
+reviewStatus interim;
 CAS         2396-65-8;
 InChIKey    DMOVPHYFYSASTC-UHFFFAOYSA-N;
 MW          120.195;      // g/mol [origin=calculated method=formula-sum]
-Tc          572.80;      // K   [origin=predictive method=joback]
+Tc          638.45;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          31.350;      // bar [origin=predictive method=joback]
-omega       0.3110;      // -   [origin=predictive method=lee-kesler]
-Tb          385.76;      // K   [origin=predictive method=joback]
-HvapTb      35344.0;      // J/mol [origin=predictive method=joback]
+omega       0.3110;      // -   [origin=derived method=lee-kesler]
+Tb          429.97;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      42443.0;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.3818636  1597.0223  -65.0353);
+    Trange        (250.0  450.0);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1194.5002 -1.5005531 0.00069230488);
+    Trange        (250.0  430.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.9896603  0.00179439  0);
+    Trange        (250.0  430.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.506639;
+        B     1318.1364;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  250.0;
+        Tmax  430.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.3840636;
+        D     -0.00205167;
+        E     0;
+        Tmin  250.0;
+        Tmax  430.0;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.070916439;
+    B     0;
+    Tc    661.50;
+    n     1.60366;
+    Tmin  250.0;
+    Tmax  430.0;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (22.265 0.671 -0.00045766 1.3268e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-57.936173 1.0137227 -0.00074313146 2.2767648e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   356563.0;      // J/mol ideal gas [network, indicative only]
+    s_298     456.778;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 48913.0; }
 }
 groups
 {
     unifac ( { group CH2; count 5; } { group CH_C; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 5; } { group CHtripleC; count 2; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2; count 5; } { group tCH; count 2; } { group tC; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "nona-1,8-diyne" );
-standardThermochemistry
-{
-    dHf_298   354710.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     445.57;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=471040.0
-}

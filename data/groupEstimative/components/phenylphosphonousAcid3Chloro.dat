@@ -1,0 +1,54 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: phenylphosphonous acid, 3-chloro-  (C6H6ClO2P)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        phenylphosphonousAcid3Chloro;
+formula     C6H6ClO2P;
+reviewStatus interim;
+InChIKey    BTWKBVKSQVLWSG-UHFFFAOYSA-N;
+MW          176.536;      // g/mol [origin=calculated method=formula-sum]
+Tb          591.51;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      64915.4;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.6768972  2251.5234  -109.505);
+    Trange        (200.0  611.5);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1812.4396 -1.6167656 0.00055103008);
+    Trange        (200.0  591.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.1324537  0.00162684  0);
+    Trange        (200.0  591.5);
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.8012726;
+        D     -0.00024137;
+        E     0;
+        Tmin  200.0;
+        Tmax  591.5;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.074074274;
+    B     0;
+    Tc    910.01;
+    n     1.2196;
+    Tmin  200.0;
+    Tmax  591.5;
+}

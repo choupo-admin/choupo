@@ -1,25 +1,73 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: piperidine, 1-(2-methyl-1-propenyl)-  (C9H17N, CAS 673-33-6)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: piperidine, 1-(2-methylprop-1-enyl)-  (C9H17N)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        piperidine12Methyl1Propenyl;
 formula     C9H17N;
+reviewStatus interim;
 CAS         673-33-6;
 InChIKey    ZQZUJFQBFGFJMM-UHFFFAOYSA-N;
 MW          139.242;      // g/mol [origin=calculated method=formula-sum]
-Tc          645.01;      // K   [origin=predictive method=joback]
+Tc          691.22;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          30.390;      // bar [origin=predictive method=joback]
-omega       0.3733;      // -   [origin=predictive method=lee-kesler]
-Tb          441.95;      // K   [origin=predictive method=joback]
-HvapTb      38275.0;      // J/mol [origin=predictive method=joback]
+omega       0.3733;      // -   [origin=derived method=lee-kesler]
+Tb          473.61;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      44643.3;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.1691175  1667.3578  -73.1287);
+    Trange        (200.0  493.6);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1143.7942 -0.9790471 0.00033341266);
+    Trange        (200.0  473.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.1095213  0.00165754  0);
+    Trange        (200.0  473.6);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.000502;
+        B     1793.0172;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  473.6;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.4945482;
+        D     -0.00157184;
+        E     0;
+        Tmin  200.0;
+        Tmax  473.6;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.056953684;
+    B     0;
+    Tc    728.63;
+    n     1.12696;
+    Tmin  200.0;
+    Tmax  473.6;
 }
 idealGasHeatCapacity
 {
@@ -27,14 +75,16 @@ idealGasHeatCapacity
     coefficients  (-96.28 1.16084 -0.0008473 2.502e-07);
     Trange        (200 1000);
 }
-groups
-{
-    unifac ( { group CH3; count 2; } { group CH2; count 4; } { group CH=C; count 1; } { group CH2N; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
-    joback ( { group CH3; count 2; } { group dCH; count 1; } { group dC; count 1; } { group CH2_ring; count 5; } { group N; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
-}
-aliases     ( "1-(2-methylprop-1-enyl)piperidine" "piperidine, 1-(2-methylpropenyl)-" "1-(2-methyl-1-propenyl)piperidine" "1-piperidinoisobutene" "1-piperidin-1-yl-2-methyl-1-propene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   26690.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     503.85;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=251610.0
 }
+groups
+{
+    unifac ( { group CH3; count 2; } { group CH2; count 4; } { group CH=C; count 1; } { group CH2N; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH=C; count 1; } { group CH2N; count 1; } { group c-CH2; count 4; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group dCH; count 1; } { group dC; count 1; } { group CH2_ring; count 5; } { group N; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1-(2-methylprop-1-enyl)piperidine" "piperidine, 1-(2-methylpropenyl)-" "1-(2-methyl-1-propenyl)piperidine" "1-piperidinoisobutene" "1-piperidin-1-yl-2-methyl-1-propene" );

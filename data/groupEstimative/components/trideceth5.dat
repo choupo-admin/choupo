@@ -14,7 +14,7 @@ MW          244.419;      // g/mol [origin=calculated method=formula-sum]
 Tc          817.60;      // K   [origin=predictive method=joback]
 Pc          14.988;      // bar [origin=predictive method=joback]
 omega       1.1356;      // -   [origin=predictive method=lee-kesler]
-Tb          657.40;      // K   [origin=predictive method=joback]
+Tb          657.40;      // K   [origin=predictive method=joback]  indicative only: Joback runs 40-60 K high here
 HvapTb      68073.0;      // J/mol [origin=predictive method=joback]
 
 vaporPressure
@@ -30,11 +30,13 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 1; } { group CH2; count 12; } { group C2H5O2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 13; } { group OH_p; count 1; } { group CH2O; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2; count 14; } { group OH; count 1; } { group O; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-tridecoxyethanol" "trideceth-6" "trideceth-8" "trideceth-9" "trideceth-10" "trideceth-11" "trideceth-12" "trideceth-15" "trideceth-20" "trideceth-50" "peg-5 tridecyl ether" "peg-6 tridecyl ether" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -637380.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     802.45;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-166400.0
 }

@@ -1,0 +1,11 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 6-Oxa-3,9-diazaundecane-2,10-diphosphonic acid, 2,10-dimethyl-  (C10H26N2O7P2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        6Oxa39Diazaundecane210DiphosphonicAcid210Dimethyl;
+formula     C10H26N2O7P2;
+reviewStatus interim;
+InChIKey    JKWUIQZBFSYWAC-UHFFFAOYSA-N;
+MW          348.273;      // g/mol [origin=calculated method=formula-sum]

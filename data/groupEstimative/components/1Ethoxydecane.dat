@@ -1,40 +1,91 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 1-ethoxydecane  (C12H26O, CAS 16979-29-6)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: Ethyl decyl ether  (C12H26O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        1Ethoxydecane;
 formula     C12H26O;
+reviewStatus interim;
 CAS         16979-29-6;
 InChIKey    LOLANUHFGPZTLQ-UHFFFAOYSA-N;
 MW          186.339;      // g/mol [origin=calculated method=formula-sum]
-Tc          657.67;      // K   [origin=predictive method=joback]
+Tc          664.16;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          17.551;      // bar [origin=predictive method=joback]
-omega       0.6620;      // -   [origin=predictive method=lee-kesler]
-Tb          496.58;      // K   [origin=predictive method=joback]
-HvapTb      44716.0;      // J/mol [origin=predictive method=joback]
+omega       0.6620;      // -   [origin=derived method=lee-kesler]
+Tb          501.48;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      48519.9;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.1638816  1715.6678  -88.8735);
+    Trange        (200.0  521.5);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1089.782 -1.1024026 0.00042589847);
+    Trange        (200.0  501.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.5636991  0.00137946  0);
+    Trange        (200.0  501.5);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.609064;
+        B     1532.4001;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  501.5;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.4790838;
+        D     -0.00171121;
+        E     0;
+        Tmin  200.0;
+        Tmax  501.5;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.057988817;
+    B     0;
+    Tc    771.50;
+    n     1.64986;
+    Tmin  200.0;
+    Tmax  501.5;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (17.48 1.08064 -0.000518 7.68e-08);
-    Trange        (200 1000);
+    model         polynomial;   // network, expected within the project tolerance at 298.15 K; group-contribution shape
+    coefficients  (-42.037978 1.351481 -0.00081450472 1.9450291e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -413074.5;      // J/mol ideal gas [network, expected within the project tolerance]
+    s_298     657.082;      // J/(mol K) absolute [network, expected within the project tolerance]
+    vaporisation { dH_298 66667.2; }
 }
 groups
 {
     unifac ( { group CH3; count 2; } { group CH2; count 9; } { group CH2O; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 9; } { group CH2O; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group CH2; count 10; } { group O; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "alcohols, c10-12, ethoxylated propoxylated" "decyl ethyl ether" "ethyl decyl ether" "alcohols, c1o-12, ethoxylated propoxylated" "(c10-c12) alkyl alcohol, ethoxylate, propoxylate" );
-standardThermochemistry
-{
-    dHf_298   -423230.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     634.7;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-54840.0
-}

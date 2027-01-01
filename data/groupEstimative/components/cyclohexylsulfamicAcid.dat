@@ -1,0 +1,20 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Cyclohexylsulfamic acid  (C6H13NO3S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        cyclohexylsulfamicAcid;
+formula     C6H13NO3S;
+reviewStatus interim;
+InChIKey    HCAJEUSONLESMK-UHFFFAOYSA-N;
+MW          179.234;      // g/mol [origin=calculated method=formula-sum]
+Tb          615.57;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      72073.1;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.8104701  2323.693  -131.95);
+    Trange        (450.0  635.6);
+}

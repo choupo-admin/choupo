@@ -1,0 +1,73 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: methanedithioic acid, butoxy-  (C5H10OS2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        methanedithioicAcidButoxy;
+formula     C5H10OS2;
+reviewStatus interim;
+InChIKey    TUZCOAQWCRRVIP-UHFFFAOYSA-N;
+MW          150.254;      // g/mol [origin=calculated method=formula-sum]
+Tb          461.53;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      44146.0;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.4199113  1799.9808  -53.7625);
+    Trange        (200.0  481.5);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1450.0368 -1.2385687 0.00042248683);
+    Trange        (200.0  461.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.0507269  0.0012514  0);
+    Trange        (200.0  461.5);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -11.221503;
+        B     1360.9856;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  461.5;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.6268068;
+        D     -0.00133231;
+        E     0;
+        Tmin  200.0;
+        Tmax  461.5;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.06467096;
+    B     0;
+    Tc    710.05;
+    n     1.22885;
+    Tmin  200.0;
+    Tmax  461.5;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (15.978732 0.58429559 -0.00032472116 6.0901762e-08);
+    Trange        (298.15  1000);
+}

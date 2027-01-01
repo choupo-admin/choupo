@@ -1,40 +1,91 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: methyl cyclohexanecarboxylate  (C8H14O2, CAS 4630-82-4)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: methyl cyclohexanecarboxylate  (C8H14O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        methylCyclohexanecarboxylate;
 formula     C8H14O2;
+reviewStatus interim;
 CAS         4630-82-4;
 InChIKey    ZQWPRMPSCMSAJU-UHFFFAOYSA-N;
 MW          142.198;      // g/mol [origin=calculated method=formula-sum]
-Tc          668.65;      // K   [origin=predictive method=joback]
+Tc          660.75;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          31.704;      // bar [origin=predictive method=joback]
-omega       0.4132;      // -   [origin=predictive method=lee-kesler]
-Tb          460.41;      // K   [origin=predictive method=joback]
-HvapTb      41238.0;      // J/mol [origin=predictive method=joback]
+omega       0.4132;      // -   [origin=derived method=lee-kesler]
+Tb          454.97;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      42654.2;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.2221905  1651.7992  -63.2234);
+    Trange        (200.0  475.0);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1272.7924 -1.1214568 0.00039310041);
+    Trange        (200.0  455.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.0272484  0.00154944  0);
+    Trange        (200.0  455.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.606842;
+        B     1569.8208;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  455.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.5576706;
+        D     -0.00162592;
+        E     0;
+        Tmin  200.0;
+        Tmax  455.0;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.066714414;
+    B     0;
+    Tc    699.96;
+    n     1.34602;
+    Tmin  200.0;
+    Tmax  455.0;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-44.58 0.83112 -0.0003978 3.65e-08);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-16.121562 0.758848 -0.00047733062 1.1894942e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -486791.0;      // J/mol ideal gas [network, indicative only]
+    s_298     451.366;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 52542.0; }
 }
 groups
 {
     unifac ( { group CH3; count 1; } { group CH2; count 5; } { group CH; count 1; } { group COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group COO; count 1; } { group c-CH2; count 5; } { group c-CH; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2_ring; count 5; } { group CH_ring; count 1; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "cyclohexanecarboxylic acid, methyl ester" "hexahydrobenzoic acid methyl ester" "methyl cyclohexanoate" "methyl cyclohexylformate" "methyl hexahydrobenzoate" "methyl cyclohexylcarboxylate" "cyclohexanecarboxylic acid methyl ester" "methyl cyclohexane carboxylate" "h418" "hexahydrobenzoicacid methyl ester;methyl cyclohexylcarboxylate;methyl hexahydrobenzoate;" );
-standardThermochemistry
-{
-    dHf_298   -471410.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     488.41;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-269440.0
-}

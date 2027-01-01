@@ -11,16 +11,8 @@ formula     C21H44O3;
 CAS         544-62-7;
 InChIKey    OGBUMNBNEWYMNJ-UHFFFAOYSA-N;
 MW          344.58;      // g/mol [origin=calculated method=formula-sum]
-Tc          1092.18;      // K   [origin=predictive method=joback]
-Pc          10.687;      // bar [origin=predictive method=joback]
-omega       0.9547;      // -   [origin=predictive method=lee-kesler]
-Tb          886.42;      // K   [origin=predictive method=joback]
-HvapTb      97720.0;      // J/mol [origin=predictive method=joback]
+// Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
 
-vaporPressure
-{
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
-}
 idealGasHeatCapacity
 {
     model         polynomial;   // J/(mol K), T in K [est: joback_gc]
@@ -30,11 +22,13 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 1; } { group CH2; count 18; } { group OH; count 1; } { group C2H4O2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 18; } { group CH; count 1; } { group OH_p; count 1; } { group CH2O; count 1; } { group OH_s; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2; count 19; } { group CH; count 1; } { group OH; count 2; } { group O; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "3-octadecoxypropane-1,2-diol" "batilol" "1-o-octadecylglycerol" "stearyl monoglyceride" "glycerol 1-octadecyl ether" "batilolum" "3-(octadecyloxy)-1,2-propanediol" "glyceryl-1-octadecyl ether" "glycerol monooctadecyl ether" "c18:0 glyceryl 1-ether" "glycerine 1-monostearyl ether" "monooctadecyl ether of glycerol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -918730.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1077.52;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-255140.0
 }

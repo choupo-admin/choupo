@@ -1,40 +1,91 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 4-(heptyloxy)benzoic acid  (C14H20O3, CAS 15872-42-1)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 4-heptyloxybenzoic acid  (C14H20O3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        4HeptyloxyBenzoicAcid;
 formula     C14H20O3;
+reviewStatus interim;
 CAS         15872-42-1;
 InChIKey    ZRVIYEJYXIDATJ-UHFFFAOYSA-N;
 MW          236.311;      // g/mol [origin=calculated method=formula-sum]
-Tc          925.15;      // K   [origin=predictive method=joback]
+Tc          817.79;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          21.158;      // bar [origin=predictive method=joback]
-omega       1.0365;      // -   [origin=predictive method=lee-kesler]
-Tb          719.51;      // K   [origin=predictive method=joback]
-HvapTb      69270.0;      // J/mol [origin=predictive method=joback]
+omega       1.0365;      // -   [origin=derived method=lee-kesler]
+Tb          636.01;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      72851.0;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.7417556  2384.3573  -132.559);
+    Trange        (430.0  656.0);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1367.4468 -1.1339204 0.00034278937);
+    Trange        (430.0  636.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.6380793  0.00142171  0);
+    Trange        (430.0  636.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -14.391221;
+        B     3319.2832;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  430.0;
+        Tmax  636.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.6579438;
+        D     -0.00068801;
+        E     0;
+        Tmin  430.0;
+        Tmax  636.0;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.049599801;
+    B     0;
+    Tc    978.48;
+    n     1.19329;
+    Tmin  430.0;
+    Tmax  636.0;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (0.656 1.18302 -0.00066356 1.292e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-38.903136 1.414237 -0.00092853823 2.4273438e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -575085.0;      // J/mol ideal gas [network, expected within the project tolerance]
+    s_298     669.714;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 114792.0; }
 }
 groups
 {
     unifac ( { group CH3; count 1; } { group CH2; count 5; } { group ACH; count 4; } { group AC; count 2; } { group CH2O; count 1; } { group COOH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 5; } { group ACH; count 4; } { group AC; count 2; } { group CH2O; count 1; } { group COOH; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2; count 6; } { group dCH_ring; count 4; } { group dC_ring; count 2; } { group O; count 1; } { group COOH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "4-heptoxybenzoic acid" "4-heptyloxybenzoic acid" "4-n-heptyloxybenzoic acid" "4-heptyloxybenzoicacid" "p-heptyloxybenzoic acid" "p-(heptyloxy)benzoic acid" "benzoic acid, 4-(heptyloxy)-" "4-(heptyloxy)benzoic acid acid" "p-heptoxybenzoic acid" "4-(heptyloxy)benzoate" "4-heptyloxy-benzoic acid" "4-n-heptyl-oxybenzoic acid" );
-standardThermochemistry
-{
-    dHf_298   -589720.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     653.15;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-279130.0
-}

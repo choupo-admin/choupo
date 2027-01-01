@@ -1,0 +1,44 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: (S)-2-acetamido-N-methylpropanamide  (C6H12N2O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        s2AcetamidoNMethylpropanamide;
+formula     C6H12N2O2;
+reviewStatus interim;
+InChIKey    VHCVPWSUVMHJLL-BYPYZUCNSA-N;
+MW          144.174;      // g/mol [origin=calculated method=formula-sum]
+Tc          843.45;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          37.454;      // bar [origin=predictive method=joback]
+omega       0.8717;      // -   [origin=derived method=lee-kesler]
+Tb          618.59;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      59159.2;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.003068  1978.6936  -123.589);
+    Trange        (460.0  638.6);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1595.4327 -1.5814134 0.00054593176);
+    Trange        (460.0  618.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.2830376  0.00128595  0);
+    Trange        (460.0  618.6);
+}
+surfaceTension   // network, screening only
+{
+    A     0.057056568;
+    B     0;
+    Tc    951.68;
+    n     1.16178;
+    Tmin  460.0;
+    Tmax  618.6;
+}

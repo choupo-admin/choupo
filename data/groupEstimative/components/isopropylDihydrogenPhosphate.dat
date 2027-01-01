@@ -1,0 +1,39 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Isopropyl dihydrogen phosphate  (C3H9O4P)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        isopropylDihydrogenPhosphate;
+formula     C3H9O4P;
+reviewStatus interim;
+InChIKey    QPPQHRDVPBTVEV-UHFFFAOYSA-N;
+MW          140.075;      // g/mol [origin=calculated method=formula-sum]
+Tb          537.04;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      60955.0;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.8217075  2100.9636  -100.788);
+    Trange        (200.0  557.0);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1660.465 -1.4786913 0.0005108586);
+    Trange        (200.0  537.0);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (43.394232 0.26412203 -4.2408085e-05 -4.0229823e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -594363.5;      // J/mol ideal gas [network, indicative only]
+    s_298     347.125;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 72435.0; }
+}

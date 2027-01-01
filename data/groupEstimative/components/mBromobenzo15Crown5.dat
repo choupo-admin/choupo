@@ -11,16 +11,8 @@ formula     C14H19BrO5;
 CAS         60835-72-5;
 InChIKey    GPKJNSIFVWMEEI-UHFFFAOYSA-N;
 MW          347.205;      // g/mol [origin=calculated method=formula-sum]
-Tc          1093.12;      // K   [origin=predictive method=joback]
-Pc          30.057;      // bar [origin=predictive method=joback]
-omega       0.8467;      // -   [origin=predictive method=lee-kesler]
-Tb          811.58;      // K   [origin=predictive method=joback]
-HvapTb      81285.0;      // J/mol [origin=predictive method=joback]
+// Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
 
-vaporPressure
-{
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
-}
 idealGasHeatCapacity
 {
     model         polynomial;   // J/(mol K), T in K [est: joback_gc]
@@ -35,6 +27,7 @@ groups
 aliases     ( "17-bromanyl-2,5,8,11,14-pentaoxabicyclo[13.4.0]nonadeca-1(15),16,18-triene" "1,4,7,10,13-benzopentaoxacyclopentadecin, 2,3,5,6,8,9,11,12-octahydro-15-bromo-" "2,3,5,6,8,9,11,12-octahydro-15-bromo-1,4,7,10,13-benzopentaoxacyclopentadecin" "4'-bromobenzo-15-crown 5-ether" "4 inverted exclamation marka-bromobenzo-15-crown-5" "(benzo-15-crown-5)-4 inverted exclamation marka-yl bromide" "2,3-(4-bromobenzo)-1,4,7,10,13-pentaoxacyclopentadec-2-ene" "15-bromo-1,2,3,4,5,6,7,8,9,10,11,12,13-tridecahydrobenzo[a][15]annulene" "15-bromo-2,3,5,6,8,9,11,12-octahydro-1,4,7,10,13-benzopentaoxacyclopentadecine" "17-bromo-2,5,8,11,14-pentaoxabicyclo[13.4.0]nonadeca-1(15),16,18-triene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -720830.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     528.38;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-308670.0
 }

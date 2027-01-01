@@ -14,7 +14,7 @@ MW          266.005;      // g/mol [origin=calculated method=formula-sum]
 Tc          886.32;      // K   [origin=predictive method=joback]
 Pc          40.725;      // bar [origin=predictive method=joback]
 omega       0.7401;      // -   [origin=predictive method=lee-kesler]
-Tb          634.32;      // K   [origin=predictive method=joback]
+Tb          634.32;      // K   [origin=predictive method=joback]  indicative only: Joback runs 40-60 K high here
 HvapTb      60496.0;      // J/mol [origin=predictive method=joback]
 
 vaporPressure
@@ -30,11 +30,13 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group ACH; count 3; } { group AC; count 2; } { group COOH; count 1; } { group I; count 1; } { group ACF; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 3; } { group AC; count 2; } { group COOH; count 1; } { group I; count 1; } { group ACF; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group dCH_ring; count 3; } { group dC_ring; count 3; } { group F; count 1; } { group I; count 1; } { group COOH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-fluoranyl-6-iodanyl-benzoic acid" "6-fluoro-2-iodobenzoic acid" "2-fluoro-6-iodobenzoicacid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -443730.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     450.35;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-379390.0
 }

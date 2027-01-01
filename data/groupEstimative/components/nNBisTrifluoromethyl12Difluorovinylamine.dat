@@ -1,0 +1,61 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: N,N-bis(trifluoromethyl)-1,2-difluorovinylamine  (C4HF8N)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        nNBisTrifluoromethyl12Difluorovinylamine;
+formula     C4HF8N;
+reviewStatus interim;
+InChIKey    IINBAYGJPAACHY-UHFFFAOYSA-N;
+MW          215.043;      // g/mol [origin=calculated method=formula-sum]
+Tc          449.76;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          28.627;      // bar [origin=predictive method=joback]
+omega       0.4659;      // -   [origin=derived method=lee-kesler]
+Tb          315.74;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      28344.7;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (3.8998836  1021.1153  -53.5262);
+    Trange        (200.0  335.7);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (3016.4909 -6.8721841 0.0053184327);
+    Trange        (200.0  315.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.9569521  0.00185383  0);
+    Trange        (200.0  315.7);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -11.209968;
+        B     1000.8035;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  315.7;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.5826576;
+        D     -0.00374592;
+        E     0;
+        Tmin  200.0;
+        Tmax  315.7;
+    }
+}

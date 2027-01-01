@@ -1,0 +1,57 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Thiofanox  (C9H18N2O2S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        thiofanox;
+formula     C9H18N2O2S;
+reviewStatus interim;
+InChIKey    FZSVSABTBYGOQH-UHFFFAOYSA-N;
+MW          218.315;      // g/mol [origin=calculated method=formula-sum]
+Tc          849.35;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          22.083;      // bar [origin=predictive method=joback]
+omega       0.7420;      // -   [origin=derived method=lee-kesler]
+Tb          636.47;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      56956.0;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (3.9024637  2067.6154  -105.869);
+    Trange        (200.0  656.5);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1426.7914 -1.3006238 0.00044545759);
+    Trange        (200.0  636.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.6066175  0.00145151  0);
+    Trange        (200.0  636.5);
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.5379262;
+        D     -0.00089359;
+        E     0;
+        Tmin  200.0;
+        Tmax  636.5;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.066325532;
+    B     0;
+    Tc    979.18;
+    n     1.7186;
+    Tmin  200.0;
+    Tmax  636.5;
+}

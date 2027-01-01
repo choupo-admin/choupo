@@ -1,0 +1,63 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 5-methoxybenzofurazan  (C7H6N2O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        5Methoxybenzofurazan;
+formula     C7H6N2O2;
+reviewStatus interim;
+InChIKey    VQKJLIJNBRMZJE-UHFFFAOYSA-N;
+MW          150.137;      // g/mol [origin=calculated method=formula-sum]
+Tc          822.27;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          50.015;      // bar [origin=predictive method=joback]
+omega       0.6033;      // -   [origin=derived method=lee-kesler]
+Tb          566.66;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      58558.5;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.5983056  2214.2182  -84.5317);
+    Trange        (200.0  586.7);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1605.1221 -1.4549097 0.00050561139);
+    Trange        (200.0  566.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.0859557  0.00133426  0);
+    Trange        (200.0  566.7);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.899104;
+        B     2373.6631;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  566.7;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.076845262;
+    B     0;
+    Tc    871.78;
+    n     1.31735;
+    Tmin  200.0;
+    Tmax  566.7;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-11.704141 0.68456929 -0.00047993344 1.2578423e-07);
+    Trange        (298.15  1000);
+}

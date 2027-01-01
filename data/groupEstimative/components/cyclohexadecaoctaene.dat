@@ -14,7 +14,7 @@ MW          208.304;      // g/mol [origin=calculated method=formula-sum]
 Tc          902.63;      // K   [origin=predictive method=joback]
 Pc          25.559;      // bar [origin=predictive method=joback]
 omega       0.3569;      // -   [origin=predictive method=lee-kesler]
-Tb          625.88;      // K   [origin=predictive method=joback]
+Tb          625.88;      // K   [origin=predictive method=joback]  indicative only: Joback runs 40-60 K high here
 HvapTb      56004.0;      // J/mol [origin=predictive method=joback]
 
 vaporPressure
@@ -30,11 +30,13 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH=CH; count 8; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH=CH; count 8; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group dCH_ring; count 16; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "[16]annulene" "(16)annulene" "1,3,5,7,9,11,13,15-cyclohexadecaoctaene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   101730.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     691.36;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=234680.0
 }

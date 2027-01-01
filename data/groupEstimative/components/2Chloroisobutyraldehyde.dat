@@ -1,41 +1,91 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 2-chloroisobutyraldehyde  (C4H7ClO, CAS 917-93-1)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 2-Chloro-2-methylpropanal  (C4H7ClO)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        2Chloroisobutyraldehyde;
 formula     C4H7ClO;
+reviewStatus interim;
 CAS         917-93-1;
 InChIKey    UJZCIPIWDBMTLY-UHFFFAOYSA-N;
 MW          106.549;      // g/mol [origin=calculated method=formula-sum]
-Tc          568.84;      // K   [origin=predictive method=joback]
+Tc          569.56;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          41.839;      // bar [origin=predictive method=joback]
-omega       0.3177;      // -   [origin=predictive method=lee-kesler]
-Tb          373.98;      // K   [origin=predictive method=joback]
-HvapTb      34307.0;      // J/mol [origin=predictive method=joback]
+omega       0.3177;      // -   [origin=derived method=lee-kesler]
+Tb          374.45;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      34970.7;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.2335004  1372.0434  -49.9237);
+    Trange        (200.0  394.5);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1369.1968 -1.2743375 0.00047854158);
+    Trange        (200.0  374.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.7252649  0.00149184  0);
+    Trange        (200.0  374.5);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.063475;
+        B     1225.6196;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  374.5;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.6293608;
+        D     -0.00160186;
+        E     0;
+        Tmin  200.0;
+        Tmax  374.5;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.063307724;
+    B     0;
+    Tc    576.08;
+    n     1.16644;
+    Tmin  200.0;
+    Tmax  374.5;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-0.93 0.49094 -0.000379 1.152e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (0.9622582 0.46213423 -0.0003070647 8.3854889e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -213276.0;      // J/mol ideal gas [network, indicative only]
+    s_298     370.855;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 35277.0; }
 }
 groups
 {
-    unifac ( { group CH3; count 2; } { group CHO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
-    // UNRESOLVED unifac subgroup(s) not yet in data/standards/unifac/groups.dat: ?46:1
+    unifac ( { group CH3; count 2; } { group CHO; count 1; } { group CCl; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CHO; count 1; } { group CCl; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group C; count 1; } { group Cl; count 1; } { group OdCH_al; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-chloranyl-2-methyl-propanal" "propanal, 2-chloro-2-methyl-" "2-chloro-2-methylpropanal" "2-chloro-2-methylpropionaldehyde" "2-chloro-2-methyl-propionaldehyde" );
-standardThermochemistry
-{
-    dHf_298   -235960.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     325.01;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-125810.0
-}

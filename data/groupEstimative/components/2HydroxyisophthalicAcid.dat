@@ -1,0 +1,39 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-Hydroxyisophthalic acid  (C8H6O5)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        2HydroxyisophthalicAcid;
+formula     C8H6O5;
+reviewStatus interim;
+InChIKey    WVDGHGISNBRCAO-UHFFFAOYSA-N;
+MW          182.131;      // g/mol [origin=calculated method=formula-sum]
+Tc          858.62;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          55.443;      // bar [origin=predictive method=joback]
+omega       1.4648;      // -   [origin=derived method=lee-kesler]
+Tb          654.79;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      79876.1;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.8058597  2367.8253  -161.511);
+    Trange        (520.0  674.8);
+}
+surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
+{
+    A     0.06109576;
+    B     0;
+    Tc    1007.37;
+    n     1.0375;
+    Tmin  520.0;
+    Tmax  654.8;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -831567.0;      // J/mol ideal gas [network, indicative only]
+    s_298     444.209;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 117440.0; }
+}

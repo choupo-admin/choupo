@@ -1,25 +1,80 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 4-cumylphenol  (C15H16O, CAS 599-64-4)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 4-(1-Methyl-1-phenylethyl)-phenol  (C15H16O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        4Cumylphenol;
 formula     C15H16O;
+reviewStatus interim;
 CAS         599-64-4;
 InChIKey    QBDSZLJBMIMQRS-UHFFFAOYSA-N;
 MW          212.292;      // g/mol [origin=calculated method=formula-sum]
-Tc          932.10;      // K   [origin=predictive method=joback]
+Tc          828.55;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          29.926;      // bar [origin=predictive method=joback]
-omega       0.6533;      // -   [origin=predictive method=lee-kesler]
-Tb          673.55;      // K   [origin=predictive method=joback]
-HvapTb      65254.0;      // J/mol [origin=predictive method=joback]
+omega       0.6533;      // -   [origin=derived method=lee-kesler]
+Tb          598.73;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      64792.3;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.6033221  2238.9573  -111.742);
+    Trange        (350.0  618.7);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1357.4245 -0.97743248 0.00027122524);
+    Trange        (350.0  598.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.660419  0.00102707  0);
+    Trange        (350.0  598.7);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -16.462433;
+        B     4254.8237;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  350.0;
+        Tmax  598.7;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.9311326;
+        D     5.513e-05;
+        E     0;
+        Tmin  350.0;
+        Tmax  598.7;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.047426444;
+    B     0;
+    Tc    921.12;
+    n     0.667152;
+    Tmin  350.0;
+    Tmax  598.7;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -58493.0;      // J/mol ideal gas [network, indicative only]
+    s_298     536.566;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 91371.0; }
 }
 idealGasHeatCapacity
 {
@@ -30,11 +85,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 2; } { group C; count 1; } { group ACH; count 9; } { group AC; count 2; } { group ACOH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group C; count 1; } { group ACH; count 9; } { group AC; count 2; } { group ACOH; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group C; count 1; } { group dCH_ring; count 9; } { group dC_ring; count 3; } { group OH_phenol; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "4-(2-phenylpropan-2-yl)phenol" "p-cumylphenol" "phenol, 4-(1-methyl-1-phenylethyl)-" "p-cumyl phenol" "4-(1-methyl-1-phenylethyl)phenol" "4-alpha-cumylphenol" "2-phenyl-2-(4-hydroxyphenyl)propane" "4-(dimethylphenylmethyl)phenol" "4-hydroxydiphenyldimethylmethane" "p-(alpha-cumenyl)phenol" "2-phenyl-2-(p-hydroxyphenyl)propane" "4-(1-methyl-1-phenethyl)phenol" );
-standardThermochemistry
-{
-    dHf_298   -65930.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     515.04;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=148460.0
-}

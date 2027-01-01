@@ -11,16 +11,8 @@ formula     C21H34O9;
 CAS         43127-25-9;
 InChIKey    WMTZBGBHVDWXRZ-UHFFFAOYSA-N;
 MW          430.494;      // g/mol [origin=calculated method=formula-sum]
-Tc          1333.35;      // K   [origin=predictive method=joback]
-Pc          10.214;      // bar [origin=predictive method=joback]
-omega       0.9259;      // -   [origin=predictive method=lee-kesler]
-Tb          1083.23;      // K   [origin=predictive method=joback]
-HvapTb      116686.0;      // J/mol [origin=predictive method=joback]
+// Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
 
-vaporPressure
-{
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
-}
 idealGasHeatCapacity
 {
     model         polynomial;   // J/(mol K), T in K [est: joback_gc]
@@ -30,11 +22,13 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 3; } { group CH2; count 6; } { group CH2=CH; count 3; } { group CH2=C; count 1; } { group OH; count 1; } { group COOH; count 1; } { group COO; count 3; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 3; } { group CH2; count 6; } { group CH2=CH; count 3; } { group CH2=C; count 1; } { group OH_p; count 1; } { group COOH; count 1; } { group COO; count 3; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 3; } { group CH2; count 6; } { group dCH2; count 4; } { group dCH; count 3; } { group dC; count 1; } { group OH; count 1; } { group COOH; count 1; } { group COO; count 3; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "butyl prop-2-enoate; ethyl prop-2-enoate; 2-hydroxyethyl 2-methylprop-2-enoate; prop-2-enoic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1774040.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1532.31;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-1257370.0
 }

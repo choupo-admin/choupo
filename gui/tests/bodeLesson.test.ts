@@ -300,9 +300,9 @@ describe("every file:line this page cites into the engine resolves", () => {
     // "one point of a Bode plot" — the engine's own words for what it measures
     ["src/control/signal/Signal.H", 42, "one point of a Bode plot"],
     // the tank whose lag the page derives
-    ["src/unitOperations/dynamic/DynamicCSTR.cpp", 1086, "dydt[i] = F_in_ * z_in_[i] - F_out * x_i"],
-    ["src/unitOperations/dynamic/DynamicCSTR.cpp", 1076, "F_out = heldVolumeOutflow_(packed)"],
-    ["src/unitOperations/dynamic/DynamicCSTR.cpp", 701, "nTot / F_in_"],
+    ["src/unitOperations/dynamic/DynamicCSTR.cpp", 1098, "dydt[i] = F_in_ * z_in_[i] - F_out * x_i"],
+    ["src/unitOperations/dynamic/DynamicCSTR.cpp", 1088, "F_out = heldVolumeOutflow_(packed)"],
+    ["src/unitOperations/dynamic/DynamicCSTR.cpp", 713, "nTot / F_in_"],
     // the controller, and the form conversion the page uses
     ["src/control/PIDController.cpp", 75, "Kp = Kc; Ki = Kc/tauI; Kd = Kc*tauD"],
     ["src/control/PIDController.cpp", 123, "u_unclamped"],

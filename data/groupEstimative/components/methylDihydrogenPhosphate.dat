@@ -1,0 +1,26 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Methyl dihydrogen phosphate  (CH5O4P)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        methylDihydrogenPhosphate;
+formula     CH5O4P;
+reviewStatus interim;
+InChIKey    CAAULPUQFIIOTL-UHFFFAOYSA-N;
+MW          112.021;      // g/mol [origin=calculated method=formula-sum]
+Tb          530.32;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      59283.7;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.7947817  2083.0248  -95.3672);
+    Trange        (200.0  550.3);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (46.985336 0.061402299 7.1312336e-05 -6.3524522e-08);
+    Trange        (298.15  1000);
+}

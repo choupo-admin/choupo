@@ -1,40 +1,91 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: hexane, 3-ethyl-3,4-dimethyl-  (C10H22, CAS 52897-06-0)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 3,4-dimethyl-3-ethylhexane  (C10H22)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        hexane3Ethyl34Dimethyl;
 formula     C10H22;
+reviewStatus interim;
 CAS         52897-06-0;
 InChIKey    ZGJCTUKRTSBTIQ-UHFFFAOYSA-N;
 MW          142.286;      // g/mol [origin=calculated method=formula-sum]
-Tc          601.22;      // K   [origin=predictive method=joback]
+Tc          609.43;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          21.613;      // bar [origin=predictive method=joback]
-omega       0.3725;      // -   [origin=predictive method=lee-kesler]
-Tb          424.73;      // K   [origin=predictive method=joback]
-HvapTb      36170.0;      // J/mol [origin=predictive method=joback]
+omega       0.3725;      // -   [origin=derived method=lee-kesler]
+Tb          430.53;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      38751.5;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (3.8698413  1367.3137  -76.6805);
+    Trange        (200.0  450.5);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1018.5071 -0.97669982 0.00036943768);
+    Trange        (200.0  430.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.2206364  0.00162397  0);
+    Trange        (200.0  430.5);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -10.974727;
+        B     1189.7791;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  430.5;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.7530748;
+        D     -0.00154231;
+        E     0;
+        Tmin  200.0;
+        Tmax  430.5;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.051031169;
+    B     0;
+    Tc    662.35;
+    n     1.29745;
+    Tmin  200.0;
+    Tmax  430.5;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-32.357 1.0856 -0.0006952 1.792e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-44.884674 1.1313543 -0.00070348169 1.7840137e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -258881.0;      // J/mol ideal gas [network, expected within the project tolerance]
+    s_298     505.418;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 47441.7; }
 }
 groups
 {
     unifac ( { group CH3; count 5; } { group CH2; count 3; } { group CH; count 1; } { group C; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 5; } { group CH2; count 3; } { group CH; count 1; } { group C; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 5; } { group CH2; count 3; } { group CH; count 1; } { group C; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "3-ethyl-3,4-dimethyl-hexane" "3-ethyl-3,4-dimethylhexane" );
-standardThermochemistry
-{
-    dHf_298   -263760.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     497.13;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=33720.0
-}

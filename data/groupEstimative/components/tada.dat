@@ -14,7 +14,7 @@ MW          145.114;      // g/mol [origin=calculated method=formula-sum]
 Tc          891.61;      // K   [origin=predictive method=joback]
 Pc          53.047;      // bar [origin=predictive method=joback]
 omega       1.1352;      // -   [origin=predictive method=lee-kesler]
-Tb          659.91;      // K   [origin=predictive method=joback]
+Tb          659.91;      // K   [origin=predictive method=joback]  indicative only: Joback runs 40-60 K high here
 HvapTb      67586.0;      // J/mol [origin=predictive method=joback]
 
 vaporPressure
@@ -30,11 +30,13 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH2; count 1; } { group CH; count 1; } { group CHNH; count 1; } { group COOH; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CHNH; count 1; } { group COOH; count 2; } { group c-CH2; count 1; } { group c-CH; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2_ring; count 1; } { group CH_ring; count 2; } { group COOH; count 2; } { group NH_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "(2r,4r)-azetidine-2,4-dicarboxylic acid" "azetidine-2,4-dicarboxylic acid" "ad-2,4-dc" "2,4-azetidinedicarboxylicacid, (2r,4r)-" "trans-(+-)-2,4-azetidinedicarboxylic acid" "2,4-azetidinedicarboxylicacid, (2r-trans)-" "2,4-azetidinedicarboxylic acid, trans-(+-)-" "(2r,4r)-(+)-azetidine-2,4-dicarboxylic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -762960.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     338.09;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-567950.0
 }

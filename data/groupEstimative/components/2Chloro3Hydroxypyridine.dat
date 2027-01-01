@@ -1,0 +1,65 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-chloro-3-hydroxypyridine  (C5H4ClNO)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        2Chloro3Hydroxypyridine;
+formula     C5H4ClNO;
+reviewStatus interim;
+InChIKey    RSOPTYAZDFSMTN-UHFFFAOYSA-N;
+MW          129.543;      // g/mol [origin=calculated method=formula-sum]
+Tc          713.02;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          63.592;      // bar [origin=predictive method=joback]
+omega       0.5317;      // -   [origin=derived method=lee-kesler]
+Tb          476.00;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      46099.2;      // J/mol [origin=derived method=Clapeyron]
+Tm          443.14;      // K   [origin=measured doi=10.1016/j.jct.2013.03.001]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.4725521  1877.4491  -55.6903);
+    Trange        (443.1  496.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.792225  0.00159953  0);
+    Trange        (443.1  476.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.371662;
+        B     2100.9072;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  443.1;
+        Tmax  476.0;
+    }
+}
+surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
+{
+    A     0.054577102;
+    B     0;
+    Tc    732.31;
+    n     0.590445;
+    Tmin  443.1;
+    Tmax  476.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-4.6382469 0.50233862 -0.00038557688 1.164083e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -72694.5;      // J/mol ideal gas [network, indicative only]
+    s_298     343.454;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 67494.0; }
+}

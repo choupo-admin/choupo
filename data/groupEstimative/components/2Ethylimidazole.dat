@@ -1,0 +1,57 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-ethylimidazole  (C5H8N2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        2Ethylimidazole;
+formula     C5H8N2;
+reviewStatus interim;
+InChIKey    PQAMFDRRWURCFQ-UHFFFAOYSA-N;
+MW          96.133;      // g/mol [origin=calculated method=formula-sum]
+Tc          777.87;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          50.875;      // bar [origin=predictive method=joback]
+omega       0.3942;      // -   [origin=derived method=lee-kesler]
+Tb          512.58;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      54229.3;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.7593563  2096.0159  -71.6528);
+    Trange        (360.0  532.6);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1403.8916 -1.4766315 0.00056133495);
+    Trange        (360.0  512.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.753675  0.00172267  0);
+    Trange        (360.0  512.6);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -13.204668;
+        B     2321.4119;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  360.0;
+        Tmax  512.6;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.057534216;
+    B     0;
+    Tc    788.59;
+    n     0.934794;
+    Tmin  360.0;
+    Tmax  512.6;
+}

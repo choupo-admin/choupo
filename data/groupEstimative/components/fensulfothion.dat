@@ -1,0 +1,54 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Fensulfothion  (C11H17O4PS2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        fensulfothion;
+formula     C11H17O4PS2;
+reviewStatus interim;
+InChIKey    XDNBJTQLKCIJBV-UHFFFAOYSA-N;
+MW          308.347;      // g/mol [origin=calculated method=formula-sum]
+Tb          602.49;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      49164.0;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (3.6497638  1877.0417  -87.3942);
+    Trange        (200.0  622.5);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1720.8751 -1.8107048 0.00069977598);
+    Trange        (200.0  602.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.8510665  0.0012594  0);
+    Trange        (200.0  602.5);
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.7779658;
+        D     -0.00040566;
+        E     0;
+        Tmin  200.0;
+        Tmax  602.5;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.081243022;
+    B     0;
+    Tc    926.91;
+    n     1.78176;
+    Tmin  200.0;
+    Tmax  602.5;
+}

@@ -11,16 +11,8 @@ formula     C7H14O5S;
 CAS         155-30-6;
 InChIKey    LZFNFLTVAMOOPJ-UHFFFAOYSA-N;
 MW          210.244;      // g/mol [origin=calculated method=formula-sum]
-Tc          1016.30;      // K   [origin=predictive method=joback]
-Pc          48.158;      // bar [origin=predictive method=joback]
-omega       2.2804;      // -   [origin=predictive method=lee-kesler]
-Tb          825.08;      // K   [origin=predictive method=joback]
-HvapTb      108412.0;      // J/mol [origin=predictive method=joback]
+// Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
 
-vaporPressure
-{
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
-}
 idealGasHeatCapacity
 {
     model         polynomial;   // J/(mol K), T in K [est: joback_gc]
@@ -35,6 +27,7 @@ groups
 aliases     ( "2-(hydroxymethyl)-6-methylsulfanyl-oxane-3,4,5-triol" "agn-pc-03vide" "methyl-beta-d-thiogalactopyranoside" ".beta.-d-galactopyranoside, methyl 1-thio-" "2-(hydroxymethyl)-6-methylsulfanyloxane-3,4,5-triol" "(2r,3r,4s,5r)-2-(hydroxymethyl)-6-methylsulfanyloxane-3,4,5-triol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -913900.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     442.35;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-598610.0
 }

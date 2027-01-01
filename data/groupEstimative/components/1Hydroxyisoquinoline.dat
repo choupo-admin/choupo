@@ -1,0 +1,58 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1-hydroxyisoquinoline  (C9H7NO)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        1Hydroxyisoquinoline;
+formula     C9H7NO;
+reviewStatus interim;
+InChIKey    VDBNYAPERZTOOF-UHFFFAOYSA-N;
+MW          145.161;      // g/mol [origin=calculated method=formula-sum]
+Tc          842.21;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          54.385;      // bar [origin=predictive method=joback]
+omega       0.6340;      // -   [origin=derived method=lee-kesler]
+Tb          580.04;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      58197.3;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.3619091  2100.3022  -97.9012);
+    Trange        (430.0  600.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.9508948  0.00157867  0);
+    Trange        (430.0  580.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.551626;
+        B     2380.7463;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  430.0;
+        Tmax  580.0;
+    }
+}
+surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
+{
+    A     0.057990138;
+    B     0;
+    Tc    892.37;
+    n     0.824115;
+    Tmin  430.0;
+    Tmax  580.0;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -1379.5;      // J/mol ideal gas [network, indicative only]
+    s_298     370.483;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 72407.0; }
+}

@@ -1,0 +1,38 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-endo,3-exo,5-endo,6-exo,8,9,10-heptachlorobornane  (C10H11Cl7)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        2Endo3Exo5Endo6Exo8910Heptachlorobornane;
+formula     C10H11Cl7;
+reviewStatus interim;
+InChIKey    LQZCWWYZXXZBKE-CXVBPKENSA-N;
+MW          379.348;      // g/mol [origin=calculated method=formula-sum]
+Tc          942.19;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          20.163;      // bar [origin=predictive method=joback]
+omega       0.5735;      // -   [origin=derived method=lee-kesler]
+Tb          694.18;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      63627.2;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.924026  2226.1193  -126.047);
+    Trange        (410.0  714.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.8812191  0.00106003  0);
+    Trange        (410.0  694.2);
+}
+surfaceTension   // network, screening only
+{
+    A     0.063114638;
+    B     0;
+    Tc    1067.97;
+    n     1.66174;
+    Tmin  410.0;
+    Tmax  694.2;
+}

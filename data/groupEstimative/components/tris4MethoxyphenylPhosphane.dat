@@ -1,0 +1,59 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: tris(4-methoxyphenyl)phosphane  (C21H21O3P)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        tris4MethoxyphenylPhosphane;
+formula     C21H21O3P;
+reviewStatus interim;
+InChIKey    UYUUAUOYLFIRJG-UHFFFAOYSA-N;
+MW          352.370;      // g/mol [origin=calculated method=formula-sum]
+Tm          403.74;      // K   [origin=measured doi=10.1021/je050377q,10.1021/je100341q]
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1524.7377 -1.2976621 0.00041055345);
+    Trange        (403.7  550.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  6.0456089  0.00106283  0);
+    Trange        (403.7  550.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -15.166754;
+        B     3775.9297;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  403.7;
+        Tmax  550.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -2.1161868;
+        D     0.00048519;
+        E     0;
+        Tmin  403.7;
+        Tmax  550.0;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.07264922;
+    B     0;
+    Tc    1153.85;
+    n     1.99134;
+    Tmin  403.7;
+    Tmax  550.0;
+}

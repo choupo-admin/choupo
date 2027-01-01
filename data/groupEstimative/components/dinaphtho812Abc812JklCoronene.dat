@@ -11,16 +11,8 @@ formula     C36H16;
 CAS         190-47-6;
 InChIKey    OPFDXHGXFJIUOF-UHFFFAOYSA-N;
 MW          448.524;      // g/mol [origin=calculated method=formula-sum]
-Tc          1533.56;      // K   [origin=predictive method=joback]
-Pc          16.551;      // bar [origin=predictive method=joback]
-omega       1.3539;      // -   [origin=predictive method=lee-kesler]
-Tb          1246.08;      // K   [origin=predictive method=joback]
-HvapTb      117184.0;      // J/mol [origin=predictive method=joback]
+// Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
 
-vaporPressure
-{
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
-}
 idealGasHeatCapacity
 {
     model         polynomial;   // J/(mol K), T in K [est: joback_gc]
@@ -30,11 +22,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group ACH; count 16; } { group AC; count 20; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 16; } { group AC; count 20; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group dCH_ring; count 16; } { group dC_ring; count 20; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "dinaphtho(8,1,2-abc:8',1',2'-jkl)coronene" "dinaphtho[8,1,2-abc:8a'a inverted exclamation marka'a ,1a'a inverted exclamation marka'a ,2a'a inverted exclamation marka'a -jkl]coronene" );
-standardThermochemistry
-{
-    dHf_298   1030330.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     295.01;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=1315680.0
-}

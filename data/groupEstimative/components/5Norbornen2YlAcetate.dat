@@ -30,11 +30,13 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH2; count 2; } { group CH; count 3; } { group CH=CH; count 1; } { group CH3COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH=CH; count 1; } { group CH3COO; count 1; } { group c-CH2; count 2; } { group c-CH; count 3; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2_ring; count 2; } { group CH_ring; count 3; } { group dCH_ring; count 2; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "5-bicyclo[2.2.1]hept-2-enyl ethanoate" "5-norbornene-2-yl acetate" "2-acetoxy-5-norbornene" "bicyclo[2.2.1]hept-5-en-2-yl acetate" "bicyclo[2.2.1]hept-5-en-2-ol, acetate" "bicyclo(2.2.1)hept-5-en-2-ol, acetate" "5-norbornene-2-yl" "5-norbornen-2-yl acetate, mixture of endo and exo" "5-norbonen-2-yl acetate" "agn-pc-00hrd8" "5-norbornen-2-ol, acetate" "norborn-5-en-2-yl acetate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -369490.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     317.52;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-153820.0
 }

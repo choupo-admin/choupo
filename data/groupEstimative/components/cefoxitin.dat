@@ -1,0 +1,11 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Cefoxitin  (C16H17N3O7S2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        cefoxitin;
+formula     C16H17N3O7S2;
+reviewStatus interim;
+InChIKey    WZOZEZRFJCJXNZ-ZBFHGGJFSA-N;
+MW          427.446;      // g/mol [origin=calculated method=formula-sum]

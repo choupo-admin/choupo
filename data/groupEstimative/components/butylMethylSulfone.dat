@@ -1,0 +1,73 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: butyl methyl sulfone  (C5H12O2S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        butylMethylSulfone;
+formula     C5H12O2S;
+reviewStatus interim;
+InChIKey    QRXUXNUNFHPWLQ-UHFFFAOYSA-N;
+MW          136.209;      // g/mol [origin=calculated method=formula-sum]
+Tb          538.13;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      54583.0;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.5956846  2139.8947  -71.9224);
+    Trange        (320.0  558.1);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1395.3021 -1.2004805 0.00039170866);
+    Trange        (320.0  538.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.0038546  0.00181058  0);
+    Trange        (320.0  538.1);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.111767;
+        B     2409.5886;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  320.0;
+        Tmax  538.1;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.475214;
+        D     -0.001081;
+        E     0;
+        Tmin  320.0;
+        Tmax  538.1;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.05739075;
+    B     0;
+    Tc    827.90;
+    n     1.08594;
+    Tmin  320.0;
+    Tmax  538.1;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (14.824869 0.59672633 -0.00030725646 4.9097316e-08);
+    Trange        (298.15  1000);
+}

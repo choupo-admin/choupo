@@ -1,25 +1,75 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: tetrahydrothiophene  (C4H8S, CAS 110-01-0)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: tetrahydrothiophene  (C4H8S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        tetrahydrothiophene;
 formula     C4H8S;
+reviewStatus interim;
 CAS         110-01-0;
 InChIKey    RAOIDOHSFRTOEL-UHFFFAOYSA-N;
 MW          88.168;      // g/mol [origin=calculated method=formula-sum]
-Tc          576.38;      // K   [origin=predictive method=joback]
-Pc          51.387;      // bar [origin=predictive method=joback]
-omega       0.1932;      // -   [origin=predictive method=lee-kesler]
-Tb          358.90;      // K   [origin=predictive method=joback]
-HvapTb      30876.0;      // J/mol [origin=predictive method=joback]
+Tc          634.60;      // K   [origin=measured doi=10.1021/acs.jced.8b00298]
+Pc          54.300;      // bar [origin=measured doi=10.1021/acs.jced.8b00298]
+omega       0.2006;      // -   [origin=derived method=lee-kesler]
+Tb          394.10;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      35781.0;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network anchored to measurements
+    // sources: doi:10.1016/j.fluid.2009.11.017 doi:10.1016/j.fluid.2010.03.027 doi:10.1021/je800896m
+    coefficients  (4.1449121  1423.7901  -50.1245);
+    Trange        (200.0  414.1);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1282.9613 -1.0746086 0.00036760107);
+    Trange        (200.0  394.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.4482384  0.00151512  0);
+    Trange        (200.0  394.1);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -10.191773;
+        B     981.5752;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  394.1;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // measured-fit
+    // sources: doi:10.1021/je0498661
+    {
+        A     0;
+        B     0;
+        C     -1.7250726;
+        D     -0.00145132;
+        E     0;
+        Tmin  200.0;
+        Tmax  394.1;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.067573416;
+    B     0;
+    Tc    634.60;
+    n     1.07544;
+    Tmin  200.0;
+    Tmax  394.1;
 }
 idealGasHeatCapacity
 {
@@ -27,14 +77,16 @@ idealGasHeatCapacity
     coefficients  (-45.35 0.55641 -0.0003953 1.129e-07);
     Trange        (200 1000);
 }
-groups
-{
-    unifac ( { group CH2; count 3; } { group CH2S; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
-    joback ( { group CH2_ring; count 4; } { group S_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
-}
-aliases     ( "thiolane" "thiophane" "tetramethylene sulfide" "thiophene, tetrahydro-" "thiacyclopentane" "thilane" "tetrahydrothiophen" "tetramethylenesulfide" "thiofan" "thiolan" "tetrahydrothiofen" "tetrahydro-thiophene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   190.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     353.92;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=66920.0
 }
+groups
+{
+    unifac ( { group CH2; count 3; } { group CH2S; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group c-CH2; count 3; } { group CH2S; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2_ring; count 4; } { group S_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "thiolane" "thiophane" "tetramethylene sulfide" "thiophene, tetrahydro-" "thiacyclopentane" "thilane" "tetrahydrothiophen" "tetramethylenesulfide" "thiofan" "thiolan" "tetrahydrothiofen" "tetrahydro-thiophene" );

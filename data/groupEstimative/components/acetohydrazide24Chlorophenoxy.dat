@@ -1,0 +1,48 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: acetohydrazide, 2-(4-chlorophenoxy)-  (C8H9ClN2O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        acetohydrazide24Chlorophenoxy;
+formula     C8H9ClN2O2;
+reviewStatus interim;
+InChIKey    KFEHAYRYAXSMBJ-UHFFFAOYSA-N;
+MW          200.622;      // g/mol [origin=calculated method=formula-sum]
+Tc          952.58;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          39.506;      // bar [origin=predictive method=joback]
+omega       0.9348;      // -   [origin=derived method=lee-kesler]
+Tb          701.73;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      48830.5;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.1454945  1903.2599  -95.5545);
+    Trange        (200.0  721.7);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1888.6205 -2.2417177 0.00092096968);
+    Trange        (200.0  701.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.6488451  0.00111171  0);
+    Trange        (200.0  701.7);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-0.29898504 0.80803531 -0.00053300128 1.303811e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -144487.0;      // J/mol ideal gas [network, indicative only]
+    s_298     499.383;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 101474.0; }
+}

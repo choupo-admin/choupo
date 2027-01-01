@@ -1,0 +1,29 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3-methylaminophthalimide  (C9H8N2O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        3Methylaminophthalimide;
+formula     C9H8N2O2;
+reviewStatus interim;
+InChIKey    NHDLTFGXURCZMY-UHFFFAOYSA-N;
+MW          176.175;      // g/mol [origin=calculated method=formula-sum]
+Tc          973.37;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          43.858;      // bar [origin=predictive method=joback]
+omega       0.8752;      // -   [origin=derived method=lee-kesler]
+Tb          706.51;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      58650.1;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.5774304  2078.6229  -124.546);
+    Trange        (200.0  726.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.2931181  0.00144557  0);
+    Trange        (200.0  706.5);
+}

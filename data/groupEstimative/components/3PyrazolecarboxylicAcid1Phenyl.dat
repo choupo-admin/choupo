@@ -1,0 +1,51 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3-Pyrazolecarboxylic acid, 1-phenyl-  (C10H8N2O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        3PyrazolecarboxylicAcid1Phenyl;
+formula     C10H8N2O2;
+reviewStatus interim;
+InChIKey    LAWUBNJMRGMNQD-UHFFFAOYSA-N;
+MW          188.186;      // g/mol [origin=calculated method=formula-sum]
+Tc          905.31;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          43.626;      // bar [origin=predictive method=joback]
+omega       0.9322;      // -   [origin=derived method=lee-kesler]
+Tb          662.27;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      64421.9;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.1491096  2237.682  -122.209);
+    Trange        (200.0  682.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.1962938  0.00159379  0);
+    Trange        (200.0  662.3);
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.8232796;
+        D     -0.00020917;
+        E     0;
+        Tmin  200.0;
+        Tmax  662.3;
+    }
+}
+surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
+{
+    A     0.07697107;
+    B     0;
+    Tc    1018.88;
+    n     1.47087;
+    Tmin  200.0;
+    Tmax  662.3;
+}

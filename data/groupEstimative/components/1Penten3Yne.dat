@@ -1,40 +1,88 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 1-penten-3-yne  (C5H6, CAS 646-05-9)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 1-Penten-3-yne  (C5H6)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        1Penten3Yne;
 formula     C5H6;
+reviewStatus interim;
 CAS         646-05-9;
 InChIKey    FILUFGAZMJGNEN-UHFFFAOYSA-N;
 MW          66.103;      // g/mol [origin=calculated method=formula-sum]
-Tc          513.11;      // K   [origin=predictive method=joback]
-Pc          44.682;      // bar [origin=predictive method=joback]
-omega       0.1553;      // -   [origin=predictive method=lee-kesler]
-Tb          319.68;      // K   [origin=predictive method=joback]
-HvapTb      28206.0;      // J/mol [origin=predictive method=joback]
+Tb          327.76;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      31121.8;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.1966778  1160.7025  -50.805);
+    Trange        (200.0  347.8);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1216.4377 -1.9996727 0.0012031956);
+    Trange        (200.0  327.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.4023827  0.00180506  0);
+    Trange        (200.0  327.8);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.110054;
+        B     863.7279;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  327.8;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.1908342;
+        D     -0.00292514;
+        E     0;
+        Tmin  200.0;
+        Tmax  327.8;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.1133549;
+    B     0;
+    Tc    504.24;
+    n     1.93184;
+    Tmin  200.0;
+    Tmax  327.8;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (12.91 0.30902 -0.00017896 4.468e-08);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-33.957969 0.5272819 -0.00041442176 1.3678307e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   262092.0;      // J/mol ideal gas [network, indicative only]
+    s_298     319.935;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 29318.0; }
 }
 groups
 {
     unifac ( { group CH3; count 1; } { group CH2=CH; count 1; } { group C_C; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2=CH; count 1; } { group CtripleC; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group dCH2; count 1; } { group dCH; count 1; } { group tC; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "pent-1-en-3-yne" "methyl vinylacetylene" "1-pentene-3-yne" "1-penten-3-yne(6ci,7ci,8ci,9ci)" "1-methyl-2-vinylacetylene;methylvinylacetylene; pyrylen; pyrylene; vinylmethylacetylene" );
-standardThermochemistry
-{
-    dHf_298   251200.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     317.91;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=281860.0
-}

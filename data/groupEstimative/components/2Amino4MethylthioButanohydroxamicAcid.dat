@@ -1,0 +1,51 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-amino-4-methylthio- Butanohydroxamic acid  (C5H12N2O2S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        2Amino4MethylthioButanohydroxamicAcid;
+formula     C5H12N2O2S;
+reviewStatus interim;
+InChIKey    HUPYBBFSQOFVSZ-UHFFFAOYSA-N;
+MW          164.223;      // g/mol [origin=calculated method=formula-sum]
+Tc          831.94;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          47.694;      // bar [origin=predictive method=joback]
+omega       1.3456;      // -   [origin=derived method=lee-kesler]
+Tb          633.04;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      71098.0;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.671079  2348.6705  -129.61);
+    Trange        (200.0  653.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.4333444  0.00138588  0);
+    Trange        (200.0  633.0);
+}
+surfaceTension   // network, screening only
+{
+    A     0.088201527;
+    B     0;
+    Tc    973.90;
+    n     1.66402;
+    Tmin  200.0;
+    Tmax  633.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (23.840638 0.59215753 -0.00027103566 1.9766503e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -319782.5;      // J/mol ideal gas [network, indicative only]
+    s_298     483.826;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 96938.0; }
+}

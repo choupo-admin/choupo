@@ -1,40 +1,90 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: bicine  (C6H13NO4, CAS 150-25-4)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: N,N-bis(2-hydroxyethyl)glycine  (C6H13NO4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        bicine;
 formula     C6H13NO4;
+reviewStatus interim;
 CAS         150-25-4;
 InChIKey    FSVCELGFZIQNCK-UHFFFAOYSA-N;
 MW          163.173;      // g/mol [origin=calculated method=formula-sum]
-Tc          853.12;      // K   [origin=predictive method=joback]
+Tc          834.81;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          43.112;      // bar [origin=predictive method=joback]
-omega       1.8553;      // -   [origin=predictive method=lee-kesler]
-Tb          679.19;      // K   [origin=predictive method=joback]
-HvapTb      81515.0;      // J/mol [origin=predictive method=joback]
+omega       1.8553;      // -   [origin=derived method=lee-kesler]
+Tb          664.62;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      66650.8;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.1552097  2184.6425  -138.135);
+    Trange        (370.0  684.6);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1692.3625 -1.6502428 0.00056794762);
+    Trange        (370.0  664.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.5531663  0.00114832  0);
+    Trange        (370.0  664.6);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -18.800735;
+        B     5596.3896;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  370.0;
+        Tmax  664.6;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.1404028;
+        D     -0.00105886;
+        E     0;
+        Tmin  370.0;
+        Tmax  664.6;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.080296696;
+    B     0;
+    Tc    1022.49;
+    n     1.66103;
+    Tmin  370.0;
+    Tmax  664.6;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (1.925 0.8165 -0.0005486 1.452e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (25.898897 0.68252171 -0.00032594779 3.4745167e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -754370.0;      // J/mol ideal-gas [origin=predictive method=joback]
+    s_298     560.69;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-507130.0
 }
 groups
 {
     unifac ( { group CH2; count 4; } { group OH; count 2; } { group CH2N; count 1; } { group COOH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 4; } { group OH_p; count 2; } { group CH2N; count 1; } { group COOH; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2; count 5; } { group OH; count 2; } { group COOH; count 1; } { group N; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-[bis(2-hydroxyethyl)amino]ethanoic acid" "n,n-bis(2-hydroxyethyl)glycine" "diethylolglycine" "dihydroxyethylglycine" "diethanol glycine" "bicene" "n,n-dihydroxyethylglycine" "n,n-di(2-hydroxyethyl)glycine" "n,n-dihydroxyethyl glycine" "fe-3-specific" "bis(2-hydroxyethyl)glycine" "dheg" );
-standardThermochemistry
-{
-    dHf_298   -754370.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     560.69;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-507130.0
-}

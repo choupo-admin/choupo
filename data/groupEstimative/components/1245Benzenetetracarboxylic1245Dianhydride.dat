@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,2,4,5-benzenetetracarboxylic 1,2:4,5-dianhydride  (C10H2O6)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        1245Benzenetetracarboxylic1245Dianhydride;
+formula     C10H2O6;
+reviewStatus interim;
+InChIKey    ANSXAPJVJOKRDJ-UHFFFAOYSA-N;
+MW          218.120;      // g/mol [origin=calculated method=formula-sum]
+Tc          899.79;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          39.755;      // bar [origin=predictive method=joback]
+omega       1.1081;      // -   [origin=derived method=lee-kesler]
+Tb          676.03;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      71859.7;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.4079538  2359.6313  -140.023);
+    Trange        (560.0  696.0);
+}

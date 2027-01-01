@@ -1,40 +1,91 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 1-bromo-3-chloro-2-methylpropane  (C4H8BrCl, CAS 6974-77-2)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 1-Bromo-3-chloro-2-methylpropane  (C4H8BrCl)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        1Bromo3Chloro2Methylpropane;
 formula     C4H8BrCl;
+reviewStatus interim;
 CAS         6974-77-2;
 InChIKey    ZKDOQFPDSUOLGF-UHFFFAOYSA-N;
 MW          171.462;      // g/mol [origin=calculated method=formula-sum]
-Tc          593.43;      // K   [origin=predictive method=joback]
+Tc          642.26;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          40.986;      // bar [origin=predictive method=joback]
-omega       0.3528;      // -   [origin=predictive method=lee-kesler]
-Tb          394.27;      // K   [origin=predictive method=joback]
-HvapTb      34930.0;      // J/mol [origin=predictive method=joback]
+omega       0.3528;      // -   [origin=derived method=lee-kesler]
+Tb          426.71;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      40234.4;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.2944466  1593.5934  -55.1338);
+    Trange        (200.0  446.7);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1811.3318 -1.3159155 0.00039603536);
+    Trange        (200.0  426.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.957551  0.00089627  0);
+    Trange        (200.0  426.7);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.296259;
+        B     1425.1858;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  426.7;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.8360786;
+        D     -0.00141737;
+        E     0;
+        Tmin  200.0;
+        Tmax  426.7;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.064554862;
+    B     0;
+    Tc    656.48;
+    n     1.10189;
+    Tmin  200.0;
+    Tmax  426.7;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (18.652 0.43472 -0.0002888 7.9e-08);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (1.5110463 0.50889212 -0.0003512617 1.0223611e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -132119.0;      // J/mol ideal gas [network, indicative only]
+    s_298     400.389;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 45676.0; }
 }
 groups
 {
     unifac ( { group CH3; count 1; } { group CH2; count 1; } { group CH; count 1; } { group CH2Cl; count 1; } { group Br; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 1; } { group CH; count 1; } { group CH2Cl; count 1; } { group Br; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2; count 2; } { group CH; count 1; } { group Cl; count 1; } { group Br; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1-bromanyl-3-chloranyl-2-methyl-propane" "propane, 1-bromo-3-chloro-2-methyl-" "p693" );
-standardThermochemistry
-{
-    dHf_298   -120580.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     386.75;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-17250.0
-}

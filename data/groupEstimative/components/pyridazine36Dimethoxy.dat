@@ -1,0 +1,57 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyridazine, 3,6-dimethoxy-  (C6H8N2O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        pyridazine36Dimethoxy;
+formula     C6H8N2O2;
+reviewStatus interim;
+InChIKey    HKQOBAGKDBSVEQ-UHFFFAOYSA-N;
+MW          140.142;      // g/mol [origin=calculated method=formula-sum]
+Tc          758.88;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          43.858;      // bar [origin=predictive method=joback]
+omega       0.5420;      // -   [origin=derived method=lee-kesler]
+Tb          522.22;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      55044.8;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.6998692  2090.0337  -76.977);
+    Trange        (200.0  542.2);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1506.8165 -1.3396125 0.00046409476);
+    Trange        (200.0  522.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.1207989  0.00126725  0);
+    Trange        (200.0  522.2);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -12.785759;
+        B     2182.1938;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  522.2;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.071025651;
+    B     0;
+    Tc    803.41;
+    n     1.19086;
+    Tmin  200.0;
+    Tmax  522.2;
+}

@@ -1,0 +1,76 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: benzene, 1-hydroxy-4-(2-isopropylamino)ethyl-  (C11H17NO)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        benzene1Hydroxy42IsopropylaminoEthyl;
+formula     C11H17NO;
+reviewStatus interim;
+InChIKey    LUVHMKBYLSDWQF-UHFFFAOYSA-N;
+MW          179.263;      // g/mol [origin=calculated method=formula-sum]
+Tc          770.09;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          31.811;      // bar [origin=predictive method=joback]
+omega       0.8061;      // -   [origin=derived method=lee-kesler]
+Tb          566.37;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      63967.1;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.8100884  2216.0029  -105.125);
+    Trange        (200.0  586.4);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1349.491 -1.2287687 0.00042859722);
+    Trange        (200.0  566.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.4746537  0.0014798  0);
+    Trange        (200.0  566.4);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -17.025082;
+        B     4246.0537;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  566.4;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.6036202;
+        D     -0.00069234;
+        E     0;
+        Tmin  200.0;
+        Tmax  566.4;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.055858025;
+    B     0;
+    Tc    871.34;
+    n     1.04936;
+    Tmin  200.0;
+    Tmax  566.4;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-41.66406 1.1296786 -0.00074629835 1.9712037e-07);
+    Trange        (298.15  1000);
+}

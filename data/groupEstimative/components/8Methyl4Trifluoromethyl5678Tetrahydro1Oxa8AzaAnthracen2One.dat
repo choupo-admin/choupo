@@ -14,7 +14,7 @@ MW          283.249;      // g/mol [origin=calculated method=formula-sum]
 Tc          854.01;      // K   [origin=predictive method=joback]
 Pc          23.406;      // bar [origin=predictive method=joback]
 omega       0.8956;      // -   [origin=predictive method=lee-kesler]
-Tb          649.47;      // K   [origin=predictive method=joback]
+Tb          649.47;      // K   [origin=predictive method=joback]  indicative only: Joback runs 40-60 K high here
 HvapTb      57949.0;      // J/mol [origin=predictive method=joback]
 
 vaporPressure
@@ -30,11 +30,13 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH2; count 2; } { group CH=C; count 1; } { group ACH; count 2; } { group AC; count 3; } { group ACCH2; count 1; } { group CH3N; count 1; } { group CF3; count 1; } { group COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH=C; count 1; } { group ACH; count 2; } { group AC; count 4; } { group CH3N; count 1; } { group CF3; count 1; } { group COO; count 1; } { group c-CH2; count 3; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group C; count 1; } { group CH2_ring; count 3; } { group dCH_ring; count 3; } { group dC_ring; count 5; } { group F; count 3; } { group COO; count 1; } { group N; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "9-methyl-4-(trifluoromethyl)-7,8-dihydro-6h-pyrano[3,2-g]quinolin-2-one" "6,7,8,9-tetrahydro-9-methyl-4-(trifluoromethyl)-2h-pyrano(3,2-q)quinolin-2-one" "2h-pyrano(3,2-g)quinolin-2-one, 6,7,8,9-tetrahydro-9-methyl-4-(trifluoromethyl)-" "2h-pyrano[3,2-g]quinolin-2-one, 6,7,8,9-tetrahydro-9-methyl-4-(trifluoromethyl)-" "6,7,8,9-tetrahydro-9-methyl-4-(trifluoromethyl)-2h-pyrano(3,2-g)quinolin-2-one" "9-methyl-4-(trifluoromethyl)-6,7,8,9-tetrahydro-2h-pyrano[3,2-g]quinolin-2-one" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -738250.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     540.72;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-461310.0
 }

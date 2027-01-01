@@ -1,40 +1,91 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: bis(2-chloroethyl) ether  (C4H8Cl2O, CAS 111-44-4)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: bis(2-chloroethyl) ether  (C4H8Cl2O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        bis2ChloroethylEther;
 formula     C4H8Cl2O;
+reviewStatus interim;
 CAS         111-44-4;
 InChIKey    ZNSMNVMLTJELDZ-UHFFFAOYSA-N;
 MW          143.007;      // g/mol [origin=calculated method=formula-sum]
-Tc          570.70;      // K   [origin=predictive method=joback]
+Tc          667.98;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          34.889;      // bar [origin=predictive method=joback]
-omega       0.3971;      // -   [origin=predictive method=lee-kesler]
-Tb          388.40;      // K   [origin=predictive method=joback]
-HvapTb      35678.0;      // J/mol [origin=predictive method=joback]
+omega       0.3971;      // -   [origin=derived method=lee-kesler]
+Tb          454.61;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      44656.5;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.5601098  1837.7928  -51.0851);
+    Trange        (230.0  474.6);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1481.7379 -1.0247916 0.00029182566);
+    Trange        (230.0  454.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.1236327  0.00089898  0);
+    Trange        (230.0  454.6);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -11.674842;
+        B     1616.0214;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  230.0;
+        Tmax  454.6;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.6478836;
+        D     -0.00114047;
+        E     0;
+        Tmin  230.0;
+        Tmax  454.6;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.057352384;
+    B     0;
+    Tc    699.39;
+    n     0.882103;
+    Tmin  230.0;
+    Tmax  454.6;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (50.534 0.3342 -0.0001236 -4e-10);
-    Trange        (200 1000);
+    model         polynomial;   // network, expected within the project tolerance at 298.15 K; group-contribution shape
+    coefficients  (17.436426 0.4790021 -0.00029662557 7.3581029e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -303585.5;      // J/mol ideal gas [network, indicative only]
+    s_298     419.256;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 53121.0; }
 }
 groups
 {
     unifac ( { group CH2; count 1; } { group CH2O; count 1; } { group CH2Cl; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 1; } { group CH2O; count 1; } { group CH2Cl; count 2; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2; count 4; } { group Cl; count 2; } { group O; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1-chloro-2-(2-chloroethoxy)ethane" "1,1′-oxybis[2-chloroethane]" "1,5-dichloro-3-oxapentane" "1-Chloro-2-(β-chloroethoxy)ethane" "2,2′-dichlorethyl ether" "2,2′-dichlorodiethyl ether" "2,2′-dichloroethyl ether" "2-(2-Chloroethoxy)ethyl chloride" "2-chloroethyl ether" "bcee" "Bis(β-chloroethyl) ether" "chlorex" );
-standardThermochemistry
-{
-    dHf_298   -289590.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     389.93;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-146060.0
-}

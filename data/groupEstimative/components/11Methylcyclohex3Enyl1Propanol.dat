@@ -1,0 +1,70 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1-(1-methylcyclohex-3-enyl)-1-propanol  (C10H18O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        11Methylcyclohex3Enyl1Propanol;
+formula     C10H18O;
+reviewStatus interim;
+InChIKey    AIQHEZBFQNAGSB-UHFFFAOYSA-N;
+MW          154.253;      // g/mol [origin=calculated method=formula-sum]
+Tc          662.45;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          31.140;      // bar [origin=predictive method=joback]
+omega       0.7431;      // -   [origin=derived method=lee-kesler]
+Tb          483.71;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      51342.9;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.5601602  1809.7528  -86.3551);
+    Trange        (200.0  503.7);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1188.1647 -1.0310849 0.00035408299);
+    Trange        (200.0  483.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.2143956  0.00205856  0);
+    Trange        (200.0  483.7);
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.6694876;
+        D     -0.00103037;
+        E     0;
+        Tmin  200.0;
+        Tmax  483.7;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.049600661;
+    B     0;
+    Tc    744.18;
+    n     1.00997;
+    Tmin  200.0;
+    Tmax  483.7;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-38.067244 1.0555851 -0.00068167042 1.7909159e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -273570.5;      // J/mol ideal gas [network, indicative only]
+    s_298     487.148;      // J/(mol K) absolute [network, expected within the project tolerance]
+    vaporisation { dH_298 73158.0; }
+}

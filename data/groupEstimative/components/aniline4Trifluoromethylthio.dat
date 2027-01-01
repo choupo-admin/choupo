@@ -1,0 +1,77 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: aniline, 4-trifluoromethylthio-  (C7H6F3NS)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        aniline4Trifluoromethylthio;
+formula     C7H6F3NS;
+reviewStatus interim;
+InChIKey    OHHHTUXVBNGOGI-UHFFFAOYSA-N;
+MW          193.186;      // g/mol [origin=calculated method=formula-sum]
+Tc          695.86;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          38.293;      // bar [origin=predictive method=joback]
+omega       0.5604;      // -   [origin=derived method=lee-kesler]
+Tb          485.60;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      45318.9;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.2855927  1824.7281  -59.2537);
+    Trange        (200.0  505.6);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1822.904 -1.8092499 0.00069182857);
+    Trange        (200.0  485.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.13764  0.00151971  0);
+    Trange        (200.0  485.6);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -12.19096;
+        B     1898.0581;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  485.6;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.9026802;
+        D     -0.00069939;
+        E     0;
+        Tmin  200.0;
+        Tmax  485.6;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.072144328;
+    B     0;
+    Tc    747.08;
+    n     1.34764;
+    Tmin  200.0;
+    Tmax  485.6;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -511036.5;      // J/mol ideal gas [network, indicative only]
+    s_298     424.852;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 67557.0; }
+}

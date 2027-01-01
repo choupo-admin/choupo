@@ -1,0 +1,76 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pteridine, 2-dimethylamino-  (C8H9N5)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        pteridine2Dimethylamino;
+formula     C8H9N5;
+reviewStatus interim;
+InChIKey    JXKUCNDDDQEMSS-UHFFFAOYSA-N;
+MW          175.195;      // g/mol [origin=calculated method=formula-sum]
+Tc          798.98;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          49.384;      // bar [origin=predictive method=joback]
+omega       0.7227;      // -   [origin=derived method=lee-kesler]
+Tb          562.46;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      54063.4;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.3487686  2113.1026  -75.9125);
+    Trange        (200.0  582.5);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1605.7674 -1.6763864 0.00065170191);
+    Trange        (200.0  562.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.274861  0.00137052  0);
+    Trange        (200.0  562.5);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -14.060979;
+        B     2801.7705;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  562.5;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.677536;
+        D     -0.0005351;
+        E     0;
+        Tmin  200.0;
+        Tmax  562.5;
+    }
+}
+surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
+{
+    A     0.08020554;
+    B     0;
+    Tc    865.32;
+    n     1.51159;
+    Tmin  200.0;
+    Tmax  562.5;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-25.914041 0.83408825 -0.00054734804 1.2708733e-07);
+    Trange        (298.15  1000);
+}

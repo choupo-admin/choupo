@@ -1,0 +1,48 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Methyl hydroperoxide  (CH4O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        methylHydroperoxide;
+formula     CH4O2;
+reviewStatus interim;
+InChIKey    MEUKEBNAABNAEX-UHFFFAOYSA-N;
+MW          48.041;      // g/mol [origin=calculated method=formula-sum]
+Tc          487.84;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          65.141;      // bar [origin=predictive method=joback]
+omega       0.5907;      // -   [origin=derived method=lee-kesler]
+Tb          328.95;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      36893.6;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.5846018  1177.2606  -71.8415);
+    Trange        (200.0  348.9);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1422.1251 -1.5968216 0.00071002385);
+    Trange        (200.0  328.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.1558131  0.00183512  0);
+    Trange        (200.0  328.9);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (14.775102 0.13198986 -5.3777708e-05 2.249015e-09);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -141936.0;      // J/mol ideal gas [network, indicative only]
+    s_298     249.554;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 39119.2; }
+}

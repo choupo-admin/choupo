@@ -1,0 +1,26 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1-(4ʹ-Formyl-1-piperizinyl)-3,5-bis(dimethylamino)-s-triazine  (C12H21N7O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        14Formyl1Piperizinyl35BisDimethylaminoSTriazine;
+formula     C12H21N7O;
+reviewStatus interim;
+InChIKey    WPYASGHGHZTSER-UHFFFAOYSA-N;
+MW          279.348;      // g/mol [origin=calculated method=formula-sum]
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.9309028  0.00116546  0);
+    Trange        (200.0  550.0);
+}
+surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
+{
+    A     0.10542004;
+    B     0;
+    Tc    1153.85;
+    n     2.9576;
+    Tmin  200.0;
+    Tmax  550.0;
+}

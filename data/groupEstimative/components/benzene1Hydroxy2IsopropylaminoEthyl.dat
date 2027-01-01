@@ -1,0 +1,77 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: benzene, (1-hydroxy-2-isopropylamino)ethyl-  (C10H15NO)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        benzene1Hydroxy2IsopropylaminoEthyl;
+formula     C10H15NO;
+reviewStatus interim;
+InChIKey    XAFJIMVZKZUFPE-UHFFFAOYSA-N;
+MW          165.236;      // g/mol [origin=calculated method=formula-sum]
+Tc          716.23;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          33.258;      // bar [origin=predictive method=joback]
+omega       1.0066;      // -   [origin=derived method=lee-kesler]
+Tb          538.34;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      60328.8;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.7405309  2061.7528  -102.89);
+    Trange        (200.0  558.3);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1381.0072 -1.3356604 0.00049257363);
+    Trange        (200.0  538.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.4014313  0.00154971  0);
+    Trange        (200.0  538.3);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -17.30526;
+        B     4120.8755;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  538.3;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.6722902;
+        D     -0.00044979;
+        E     0;
+        Tmin  200.0;
+        Tmax  538.3;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.058277712;
+    B     0;
+    Tc    828.21;
+    n     1.02142;
+    Tmin  200.0;
+    Tmax  538.3;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -153296.5;      // J/mol ideal gas [network, indicative only]
+    s_298     503.894;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 79702.0; }
+}

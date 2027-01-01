@@ -11,16 +11,8 @@ formula     C27H42O4;
 CAS         467-55-0;
 InChIKey    QOLRLLFJMZLYQJ-UHFFFAOYSA-N;
 MW          430.629;      // g/mol [origin=calculated method=formula-sum]
-Tc          1326.04;      // K   [origin=predictive method=joback]
-Pc          12.674;      // bar [origin=predictive method=joback]
-omega       1.0826;      // -   [origin=predictive method=lee-kesler]
-Tb          1074.29;      // K   [origin=predictive method=joback]
-HvapTb      101017.0;      // J/mol [origin=predictive method=joback]
+// Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
 
-vaporPressure
-{
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
-}
 idealGasHeatCapacity
 {
     model         polynomial;   // J/(mol K), T in K [est: joback_gc]
@@ -35,6 +27,7 @@ groups
 aliases     ( "3-hydroxyspirostan-12-one" "hocogenin" "agn-pc-00jquf" "5.alpha.-spirostan-12-one, (25r)-" "(3beta,5alpha,25r)-3-hydroxyspirostan-12-one" "spirostan-12-one, 3-hydroxy-, (3.beta.,5.alpha.,25r)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -837180.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     629.48;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-38120.0
 }

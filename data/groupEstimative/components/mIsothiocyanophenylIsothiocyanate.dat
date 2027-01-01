@@ -1,0 +1,67 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: m-Isothiocyanophenyl isothiocyanate  (C8H4N2S2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        mIsothiocyanophenylIsothiocyanate;
+formula     C8H4N2S2;
+reviewStatus interim;
+InChIKey    BOLANQNHTGVOMY-UHFFFAOYSA-N;
+MW          192.254;      // g/mol [origin=calculated method=formula-sum]
+Tb          616.14;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      56149.0;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (3.9895928  2054.3473  -100.472);
+    Trange        (200.0  636.1);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1746.8965 -1.6522591 0.00058566022);
+    Trange        (200.0  616.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.2012941  0.0013602  0);
+    Trange        (200.0  616.1);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -11.936726;
+        B     2038.0321;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  616.1;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.7927912;
+        D     -0.00048744;
+        E     0;
+        Tmin  200.0;
+        Tmax  616.1;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.08310909;
+    B     0;
+    Tc    947.90;
+    n     1.44932;
+    Tmin  200.0;
+    Tmax  616.1;
+}

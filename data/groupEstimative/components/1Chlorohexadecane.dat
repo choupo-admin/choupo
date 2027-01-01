@@ -1,40 +1,91 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 1-chlorohexadecane  (C16H33Cl, CAS 4860-03-1)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 1-chlorohexadecane  (C16H33Cl)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        1Chlorohexadecane;
 formula     C16H33Cl;
+reviewStatus interim;
 CAS         4860-03-1;
 InChIKey    CLWAXFZCVYJLLM-UHFFFAOYSA-N;
-MW          260.89;      // g/mol [origin=calculated method=formula-sum]
-Tc          766.93;      // K   [origin=predictive method=joback]
-Pc          12.838;      // bar [origin=predictive method=joback]
-omega       0.7841;      // -   [origin=predictive method=lee-kesler]
-Tb          603.11;      // K   [origin=predictive method=joback]
-HvapTb      55595.0;      // J/mol [origin=predictive method=joback]
+MW          260.890;      // g/mol [origin=calculated method=formula-sum]
+Tc          764.22;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          12.837;      // bar [origin=predictive method=joback]
+omega       0.7841;      // -   [origin=derived method=lee-kesler]
+Tb          600.97;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      60750.2;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.2315148  2032.4918  -120);
+    Trange        (300.0  621.0);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1107.8526 -0.93089235 0.00029490512);
+    Trange        (300.0  601.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.8915858  0.00126399  0);
+    Trange        (300.0  601.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -12.175635;
+        B     2079.9875;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  300.0;
+        Tmax  601.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.5693336;
+        D     -0.00119092;
+        E     0;
+        Tmin  300.0;
+        Tmax  601.0;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.050284558;
+    B     0;
+    Tc    924.57;
+    n     1.47745;
+    Tmin  300.0;
+    Tmax  601.0;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (1.235 1.53062 -0.000867 1.882e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, expected within the project tolerance at 298.15 K; group-contribution shape
+    coefficients  (-60.235716 1.7942274 -0.0011114491 2.7793721e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -396569.0;      // J/mol ideal gas [network, expected within the project tolerance]
+    s_298     823.387;      // J/(mol K) absolute [network, expected within the project tolerance]
+    vaporisation { dH_298 108987.8; }
 }
 groups
 {
     unifac ( { group CH3; count 1; } { group CH2; count 14; } { group CH2Cl; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 14; } { group CH2Cl; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2; count 15; } { group Cl; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1-chloranylhexadecane" "cetyl chloride" "hexadecane, 1-chloro-" "hexadecyl chloride" "n-hexadecyl chloride" "chlorohexadecane" "1-chloro-hexadecane" );
-standardThermochemistry
-{
-    dHf_298   -389310.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     812.66;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=71910.0
-}

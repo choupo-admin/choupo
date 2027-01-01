@@ -1,0 +1,30 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Solution thermo: L-LYSINE dissolved in liquid WATER (arity-2, the aqueous-solution tier; the molecular-solute sibling of
+  parameters/solution/citricAcid-water.dat).
+
+  PAIR data: a heat of solution is defined as `crystal -> species dissolved in WATER`, so it lives HERE, keyed by the (solute,
+  solvent) pair, never inside lysine.dat.  h_aq(T) = Hf_crystal + dHsoln + INT_298^T cp_aq dT'.
+
+  The dissolved species is the neutral (zwitterion) acid at infinite dilution: dHf(cr) + dHsoln = -707.8 kJ/mol.  NOT
+  carried: the aqueous heat capacity (Amend & Helgeson 1997, Table 2, tabulate one, not yet entered), so the cp_aq
+  rung refuses by name; and the solubility, because the engine reads none in a pair file.
+
+  TWO VALUES DIFFER: Zaitsau et al., J. Chem. Eng. Data 71 (2026) 321, Table 4, quote -15.84 kJ/mol from Palecz, J.
+  Am. Chem. Soc. 127 (2005) 17768.  CHOICE: -29.1, because the article was read, the sample was dried at 110 C, the 11
+  runs agree within 0.4 kJ/mol, and dissolution of the same sample in KOH gives the same enthalpy of the dissolved
+  acid (a check of the calorimetry, not of the sample, stated as 98.5 % pure).  The article behind -15.84 was not read
+  and the form of its sample is not known here.  Commercial lysine can be a hemihydrate as received (Pokorny et al.,
+  Molecules 28 (2023) 451), and a sample that already holds water would dissolve with less heat, which could explain
+  -15.84; that is an inference, not a statement of the article.  Take 13 kJ/mol as the open question.
+\*---------------------------------------------------------------------------*/
+
+solute      lysine;
+solvent     water;
+
+// Standard enthalpy of solution, crystal -> aqueous (infinite dilution), 298.15 K: -29.1 +/- 0.3 kJ/mol, exothermic.
+dHsoln      -29100 J/mol;
+dHsoln_provenance
+{
+    origin   literature;
+    method   "Lutkin, Chernikov, Krutova & Skvortsov, J. Therm. Anal. Calorim. 130 (2017) 457, doi 10.1007/s10973-017-6134-6: difference of the two values of Table 3, dHf(aq, infinite dilution, not ionised) -708.7 and dHf(cr) -679.57 kJ/mol; the measured heats of Table 1 (11 runs, 0.0017 to 0.046 mol/kg) are -28.89 to -29.25 kJ/mol; read from the text of the article.";
+}

@@ -1,40 +1,79 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 2-aminophenol  (C6H7NO, CAS 95-55-6)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 2-hydroxybenzenamine  (C6H7NO)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        2Aminophenol;
 formula     C6H7NO;
+reviewStatus interim;
 CAS         95-55-6;
 InChIKey    CDAWCLOXVUBKRW-UHFFFAOYSA-N;
 MW          109.128;      // g/mol [origin=calculated method=formula-sum]
-Tc          762.30;      // K   [origin=predictive method=joback]
+Tc          761.00;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          63.289;      // bar [origin=predictive method=joback]
-omega       0.6071;      // -   [origin=predictive method=lee-kesler]
-Tb          516.71;      // K   [origin=predictive method=joback]
-HvapTb      54881.0;      // J/mol [origin=predictive method=joback]
+omega       0.6071;      // -   [origin=derived method=lee-kesler]
+Tb          515.82;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      56489.1;      // J/mol [origin=derived method=Clapeyron]
+Tm          447.60;      // K   [origin=measured doi=10.1016/j.jct.2011.02.003,10.1016/j.jct.2018.09.011,10.1021/je049878m]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.8439447  2110.8765  -79.5337);
+    Trange        (447.6  535.8);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1578.1432 -1.5405835 0.00054064156);
+    Trange        (447.6  515.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.8369778  0.00191407  0);
+    Trange        (447.6  515.8);
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.5977722;
+        D     -0.00017669;
+        E     0;
+        Tmin  447.6;
+        Tmax  515.8;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.05706722;
+    B     0;
+    Tc    793.58;
+    n     0.470788;
+    Tmin  447.6;
+    Tmax  515.8;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-38.9 0.7114 -0.00063356 2.298e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-21.439666 0.60532068 -0.00043191024 1.2289982e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -98490.0;      // J/mol ideal gas [network, indicative only]
+    s_298     336.050;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 66052.0; }
 }
 groups
 {
     unifac ( { group ACH; count 4; } { group ACOH; count 1; } { group ACNH2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 4; } { group ACOH; count 1; } { group ACNH2; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group dCH_ring; count 4; } { group dC_ring; count 2; } { group OH_phenol; count 1; } { group NH2; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-azanylphenol" "o-aminophenol" "o-hydroxyaniline" "2-hydroxyaniline" "phenol, 2-amino-" "2-amino-1-hydroxybenzene" "phenol, o-amino-" "fouramine op" "benzofur gg" "pelagol grey gg" "pelagol 3ga" "nako yellow 3ga" );
-standardThermochemistry
-{
-    dHf_298   -74160.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     361.36;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=23880.0
-}

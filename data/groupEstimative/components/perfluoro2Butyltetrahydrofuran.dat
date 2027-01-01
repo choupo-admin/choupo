@@ -1,0 +1,64 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: perfluoro-2-butyltetrahydrofuran  (C8F16O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        perfluoro2Butyltetrahydrofuran;
+formula     C8F16O;
+reviewStatus interim;
+InChIKey    FYJQJMIEZVMYSD-UHFFFAOYSA-N;
+MW          416.055;      // g/mol [origin=calculated method=formula-sum]
+Tc          495.24;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          17.684;      // bar [origin=predictive method=joback]
+omega       0.6521;      // -   [origin=derived method=lee-kesler]
+Tb          373.19;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      36094.3;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.0313298  1197.1056  -75.8166);
+    Trange        (200.0  393.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.6207268  0.00142212  0);
+    Trange        (200.0  373.2);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -11.813616;
+        B     1660.4639;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  373.2;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -2.1507504;
+        D     -0.00190448;
+        E     0;
+        Tmin  200.0;
+        Tmax  373.2;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.085208995;
+    B     0;
+    Tc    574.14;
+    n     2.11601;
+    Tmin  200.0;
+    Tmax  373.2;
+}

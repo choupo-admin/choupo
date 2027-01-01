@@ -1,0 +1,12 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,3,2-dioxaphosphorinane,2,2'-[[2,2-bis[[(5,5-dimethyl-2-oxido-1,3,2-dioxaphosphorinan-2-yl)oxy]methyl]-1,3-propanediyl]bis(oxy)]bis[5,5-dimethyl-,2,2'-dioxide  (C25H48O16P4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        132Dioxaphosphorinane2222Bis55Dimethyl2Oxido132Dioxaphosphor;
+formula     C25H48O16P4;
+reviewStatus interim;
+InChIKey    NNTLNJZTNZYEJT-UHFFFAOYSA-N;
+MW          728.539;      // g/mol [origin=calculated method=formula-sum]
+Tm          466.09;      // K   [origin=measured doi=10.1016/j.fluid.2014.01.043]

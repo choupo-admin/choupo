@@ -11,16 +11,8 @@ formula     C40H77NO5;
 CAS         2512-14-3;
 InChIKey    OHGIKYNYMQWJRT-UHFFFAOYSA-N;
 MW          652.058;      // g/mol [origin=calculated method=formula-sum]
-Tc          1875.50;      // K   [origin=predictive method=joback]
-Pc          4.021;      // bar [origin=predictive method=joback]
-omega       -0.4200;      // -   [origin=predictive method=lee-kesler]
-Tb          1297.55;      // K   [origin=predictive method=joback]
-HvapTb      128237.0;      // J/mol [origin=predictive method=joback]
+// Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
 
-vaporPressure
-{
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
-}
 idealGasHeatCapacity
 {
     model         polynomial;   // J/(mol K), T in K [est: joback_gc]
@@ -30,11 +22,13 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 3; } { group CH2; count 30; } { group CH2COO; count 2; } { group CON_CH2_2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 3; } { group CH2; count 30; } { group CH2COO; count 2; } { group AM_CH2_2; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 3; } { group CH2; count 34; } { group CdO; count 1; } { group COO; count 2; } { group N; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-[dodecanoyl(2-dodecanoyloxyethyl)amino]ethyl dodecanoate" "dodecanoic acid, [(1-oxododecyl)imino]di-2,1-ethanediyl ester" "dodecanoic acid, 1,1'-(((1-oxododecyl)imino)di-2,1-ethanediyl) ester" "dodecanoic acid, 1,1'-[[(1-oxododecyl)imino]di-2,1-ethanediyl] ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1548540.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1859.44;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-352960.0
 }

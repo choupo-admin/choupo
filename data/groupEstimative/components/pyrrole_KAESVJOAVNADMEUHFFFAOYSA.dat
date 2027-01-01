@@ -1,0 +1,61 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyrrole  (C4H5N)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        pyrrole_KAESVJOAVNADMEUHFFFAOYSA;
+formula     C4H5N;
+reviewStatus interim;
+InChIKey    KAESVJOAVNADME-UHFFFAOYSA-N;
+MW          67.091;      // g/mol [origin=calculated method=formula-sum]
+Tc          638.50;      // K   [origin=measured doi=10.1016/j.jct.2017.09.005]
+Pc          59.907;      // bar [origin=predictive method=joback]
+omega       0.2831;      // -   [origin=derived method=lee-kesler]
+Tb          403.14;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      39292.0;      // J/mol [origin=derived method=Clapeyron]
+Tm          249.65;      // K   [origin=measured doi=10.1021/je100526j]
+
+vaporPressure
+{
+    model         Antoine;   // network anchored to measurements
+    // sources: doi:10.1016/j.fluid.2013.10.029 doi:10.1021/je3004194
+    coefficients  (4.4236636  1545.622  -53.2916);
+    Trange        (249.6  423.1);
+}
+liquidDensity
+{
+    model         polynomial;   // measured-fit
+    // sources: doi:10.1016/j.fluid.2013.10.029 doi:10.1016/j.jct.2017.09.005 doi:10.1021/je100526j doi:10.1021/je3004194
+    //          doi:10.1021/je700233p doi:10.1021/je8006265
+    coefficients  (1120.9345 -0.21021409 -0.0010406326);
+    Trange        (249.6  403.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.3171936  0.00176035  0);
+    Trange        (249.6  403.1);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -11.552671;
+        B     1422.5559;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  249.6;
+        Tmax  403.1;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.069182664;
+    B     0;
+    Tc    638.50;
+    n     0.966659;
+    Tmin  249.6;
+    Tmax  403.1;
+}

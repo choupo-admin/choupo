@@ -1,25 +1,73 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: rimantadine  (C12H21N, CAS 13392-28-4)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 1-(adamantan-1-yl)ethan-1-amine  (C12H21N)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        rimantadine;
 formula     C12H21N;
+reviewStatus interim;
 CAS         13392-28-4;
 InChIKey    UBCHPRBFMUDMNC-UHFFFAOYSA-N;
 MW          179.307;      // g/mol [origin=calculated method=formula-sum]
-Tc          797.68;      // K   [origin=predictive method=joback]
+Tc          765.41;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          28.354;      // bar [origin=predictive method=joback]
-omega       0.5219;      // -   [origin=predictive method=lee-kesler]
-Tb          566.31;      // K   [origin=predictive method=joback]
-HvapTb      51010.0;      // J/mol [origin=predictive method=joback]
+omega       0.5219;      // -   [origin=derived method=lee-kesler]
+Tb          543.39;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      49310.3;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.0059743  1834.4989  -84.7986);
+    Trange        (440.0  563.4);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1232.0776 -0.84836183 0.00022564089);
+    Trange        (440.0  543.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.3223991  0.0014276  0);
+    Trange        (440.0  543.4);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -15.455088;
+        B     3439.4819;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  440.0;
+        Tmax  543.4;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.8976094;
+        D     -0.00061448;
+        E     0;
+        Tmin  440.0;
+        Tmax  543.4;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.042058973;
+    B     0;
+    Tc    835.99;
+    n     0.788695;
+    Tmin  440.0;
+    Tmax  543.4;
 }
 idealGasHeatCapacity
 {
@@ -27,14 +75,16 @@ idealGasHeatCapacity
     coefficients  (-203.11 1.92012 -0.001767 6.799e-07);
     Trange        (200 1000);
 }
-groups
-{
-    unifac ( { group CH3; count 1; } { group CH2; count 6; } { group CH; count 3; } { group C; count 1; } { group CHNH2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
-    joback ( { group CH3; count 1; } { group CH; count 1; } { group CH2_ring; count 6; } { group CH_ring; count 3; } { group C_ring; count 1; } { group NH2; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
-}
-aliases     ( "1-(1-adamantyl)ethanamine" "flumadine" "remantadine" "riamantadine" "rimantadina" "rimantadinum" "rimant" "rimantadinum [inn-latin]" "1-(1-adamantyl)ethylamin" "1-(1-adamantyl)ethylamine" "1-adamantan-1-ylethylamine" "alpha-methyl-1-adamantanemethylamine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -55360.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     441.8;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=271120.0
 }
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2; count 6; } { group CH; count 3; } { group C; count 1; } { group CHNH2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CHNH2; count 1; } { group c-CH2; count 6; } { group c-CH; count 3; } { group c-C; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH; count 1; } { group CH2_ring; count 6; } { group CH_ring; count 3; } { group C_ring; count 1; } { group NH2; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1-(1-adamantyl)ethanamine" "flumadine" "remantadine" "riamantadine" "rimantadina" "rimantadinum" "rimant" "rimantadinum [inn-latin]" "1-(1-adamantyl)ethylamin" "1-(1-adamantyl)ethylamine" "1-adamantan-1-ylethylamine" "alpha-methyl-1-adamantanemethylamine" );

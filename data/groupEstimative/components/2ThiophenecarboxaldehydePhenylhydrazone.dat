@@ -1,0 +1,70 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-thiophenecarboxaldehyde phenylhydrazone  (C11H10N2S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        2ThiophenecarboxaldehydePhenylhydrazone;
+formula     C11H10N2S;
+reviewStatus interim;
+InChIKey    ROJRSTYMUAGWKC-UHFFFAOYSA-N;
+MW          202.275;      // g/mol [origin=calculated method=formula-sum]
+Tc          1039.08;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          31.883;      // bar [origin=predictive method=joback]
+omega       0.6210;      // -   [origin=derived method=lee-kesler]
+Tb          743.32;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      61112.1;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.5982413  2233.9434  -121.487);
+    Trange        (420.0  763.3);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1559.4794 -1.3589444 0.0004174887);
+    Trange        (420.0  743.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.4050679  0.0014166  0);
+    Trange        (420.0  743.3);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.876435;
+        B     3133.3079;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  420.0;
+        Tmax  743.3;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.8917784;
+        D     0.00010027;
+        E     0;
+        Tmin  420.0;
+        Tmax  743.3;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.064683191;
+    B     0;
+    Tc    1143.57;
+    n     1.39733;
+    Tmin  420.0;
+    Tmax  743.3;
+}

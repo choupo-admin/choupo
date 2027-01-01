@@ -1,0 +1,63 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: thiazole, 4-ethyl-  (C5H7NS)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        thiazole4Ethyl;
+formula     C5H7NS;
+reviewStatus interim;
+InChIKey    CGOVTZGCKPMLMN-UHFFFAOYSA-N;
+MW          113.178;      // g/mol [origin=calculated method=formula-sum]
+Tc          664.40;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          48.698;      // bar [origin=predictive method=joback]
+omega       0.3245;      // -   [origin=derived method=lee-kesler]
+Tb          431.87;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      41187.2;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.4568806  1717.6533  -45.9789);
+    Trange        (200.0  451.9);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1498.0282 -1.6207131 0.00067517724);
+    Trange        (200.0  431.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.8479129  0.00134288  0);
+    Trange        (200.0  431.9);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.465956;
+        B     1430.4625;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  431.9;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.074594751;
+    B     0;
+    Tc    664.41;
+    n     1.18816;
+    Tmin  200.0;
+    Tmax  431.9;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, expected within the project tolerance at 298.15 K; group-contribution shape
+    coefficients  (-12.568435 0.52216148 -0.00035732604 9.5946443e-08);
+    Trange        (298.15  1000);
+}

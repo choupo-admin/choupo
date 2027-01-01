@@ -11,16 +11,8 @@ formula     C14H20O3;
 CAS         4693-19-0;
 InChIKey    UVAFQENBAUNGJG-UHFFFAOYSA-N;
 MW          236.311;      // g/mol [origin=calculated method=formula-sum]
-Tc          981.33;      // K   [origin=predictive method=joback]
-Pc          28.597;      // bar [origin=predictive method=joback]
-omega       1.2249;      // -   [origin=predictive method=lee-kesler]
-Tb          761.71;      // K   [origin=predictive method=joback]
-HvapTb      81808.0;      // J/mol [origin=predictive method=joback]
+// Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
 
-vaporPressure
-{
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
-}
 idealGasHeatCapacity
 {
     model         polynomial;   // J/(mol K), T in K [est: joback_gc]
@@ -30,11 +22,13 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 1; } { group CH2; count 5; } { group ACH; count 3; } { group AC; count 1; } { group ACOH; count 2; } { group CH2CO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 5; } { group ACH; count 3; } { group AC; count 1; } { group ACOH; count 2; } { group CH2CO; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2; count 6; } { group dCH_ring; count 3; } { group dC_ring; count 3; } { group OH_phenol; count 2; } { group CdO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1-[2,5-bis(oxidanyl)phenyl]octan-1-one" "1-(2,5-dihydroxyphenyl)octan-1-one" "1-octanone, 1-(2,5-dihydroxyphenyl)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -562960.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     674.54;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-258750.0
 }

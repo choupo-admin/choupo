@@ -1,0 +1,49 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,1,2,2-tetrafluoroethane  (C2H2F4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        1122Tetrafluoroethane;
+formula     C2H2F4;
+reviewStatus interim;
+InChIKey    WXGNWUVNYMJENI-UHFFFAOYSA-N;
+MW          102.030;      // g/mol [origin=calculated method=formula-sum]
+Tc          387.54;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          40.364;      // bar [origin=predictive method=joback]
+omega       0.2771;      // -   [origin=derived method=lee-kesler]
+Tb          252.89;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      22660.3;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network anchored to measurements
+    // sources: doi:10.1016/j.fluid.2011.11.013 doi:10.1016/j.jct.2012.12.026 doi:10.1021/je100143k
+    coefficients  (4.2302167  964.23702  -24.6371);
+    Trange        (200.0  272.9);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (2555.8956 -5.9815386 0.004886819);
+    Trange        (200.0  252.9);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -11.391888;
+        B     1039.3375;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  252.9;
+    }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-13.35312 0.44784957 -0.00044414065 1.6978663e-07);
+    Trange        (298.15  1000);
+}

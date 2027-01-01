@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Benzoic acid, 2-(acetyloxy)-, 2-(ethylamino)-2-oxoethyl ester  (C13H15NO5)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        benzoicAcid2Acetyloxy2Ethylamino2OxoethylEster;
+formula     C13H15NO5;
+reviewStatus interim;
+InChIKey    QZTDIROWVCZJJV-UHFFFAOYSA-N;
+MW          265.265;      // g/mol [origin=calculated method=formula-sum]
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1770.5976 -1.9656663 0.00080448009);
+    Trange        (200.0  550.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.9960244  0.00079998  0);
+    Trange        (200.0  550.0);
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.3864854;
+        D     -0.00083643;
+        E     0;
+        Tmin  200.0;
+        Tmax  550.0;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.1091888;
+    B     0;
+    Tc    1153.85;
+    n     2.87314;
+    Tmin  200.0;
+    Tmax  550.0;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -830888.0;      // J/mol ideal gas [network, indicative only]
+    s_298     660.975;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 122802.0; }
+}

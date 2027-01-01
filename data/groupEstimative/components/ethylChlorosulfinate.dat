@@ -1,0 +1,67 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Ethyl chlorosulfinate  (C2H5ClO2S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        ethylChlorosulfinate;
+formula     C2H5ClO2S;
+reviewStatus interim;
+InChIKey    DNTYXOAEBUZAJC-UHFFFAOYSA-N;
+MW          128.570;      // g/mol [origin=calculated method=formula-sum]
+Tb          396.23;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      37631.1;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.3983047  1541.1614  -45.3792);
+    Trange        (200.0  416.2);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1677.0472 -1.4497984 0.00050884019);
+    Trange        (200.0  396.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.936837  0.00082261  0);
+    Trange        (200.0  396.2);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -11.06136;
+        B     1236.176;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  396.2;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.5286436;
+        D     -0.00138752;
+        E     0;
+        Tmin  200.0;
+        Tmax  396.2;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.06552829;
+    B     0;
+    Tc    609.59;
+    n     0.983399;
+    Tmin  200.0;
+    Tmax  396.2;
+}

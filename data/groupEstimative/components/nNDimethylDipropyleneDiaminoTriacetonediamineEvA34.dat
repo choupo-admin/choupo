@@ -1,0 +1,74 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: N,N-dimethyl-dipropylene-diamino-triacetonediamine [EvA34]  (C17H38N4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        nNDimethylDipropyleneDiaminoTriacetonediamineEvA34;
+formula     C17H38N4;
+reviewStatus interim;
+InChIKey    YCCWCOKAIDIFBP-UHFFFAOYSA-N;
+MW          298.519;      // g/mol [origin=calculated method=formula-sum]
+Tc          809.33;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          15.117;      // bar [origin=predictive method=joback]
+omega       0.9857;      // -   [origin=derived method=lee-kesler]
+Tb          641.62;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      51183.6;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network anchored to measurements
+    // sources: doi:10.1021/acs.jced.8b01174
+    coefficients  (3.6316195  2024.4425  -83.2909);
+    Trange        (430.0  661.6);
+}
+liquidDensity
+{
+    model         polynomial;   // measured-fit
+    // sources: doi:10.1021/acs.jced.8b01174
+    coefficients  (1138.4254 -0.83287191 0.00015272338);
+    Trange        (430.0  641.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // measured-fit
+    // sources: doi:10.1021/acs.jced.8b01174
+    coefficients  (0  0  5.9049253  0.00171685  0);
+    Trange        (430.0  641.6);
+}
+liquidViscosity
+{
+    chemsepEq101   // measured-fit
+    // sources: doi:10.1021/acs.jced.8b01174
+    {
+        A     -17.82283;
+        B     4366.5088;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  430.0;
+        Tmax  641.6;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.72154;
+        D     -0.00057255;
+        E     0;
+        Tmin  430.0;
+        Tmax  641.6;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.041918996;
+    B     0;
+    Tc    987.11;
+    n     1.25649;
+    Tmin  430.0;
+    Tmax  641.6;
+}

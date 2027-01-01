@@ -1,40 +1,91 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: monolaurin  (C15H30O4, CAS 142-18-7)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 2,3-dihydroxypropyl dodecanoate  (C15H30O4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        monolaurin;
 formula     C15H30O4;
+reviewStatus interim;
 CAS         142-18-7;
 InChIKey    ARIWANIATODDMH-UHFFFAOYSA-N;
 MW          274.401;      // g/mol [origin=calculated method=formula-sum]
-Tc          961.97;      // K   [origin=predictive method=joback]
+Tc          790.65;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          16.511;      // bar [origin=predictive method=joback]
-omega       1.4102;      // -   [origin=predictive method=lee-kesler]
-Tb          784.94;      // K   [origin=predictive method=joback]
-HvapTb      89361.0;      // J/mol [origin=predictive method=joback]
+omega       1.4102;      // -   [origin=derived method=lee-kesler]
+Tb          645.15;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      68344.7;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.3872588  2238.2831  -134.302);
+    Trange        (320.0  665.1);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1276.2705 -1.067669 0.00033202334);
+    Trange        (320.0  645.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.9733863  0.0014532  0);
+    Trange        (320.0  645.1);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -16.200502;
+        B     4128.0791;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  320.0;
+        Tmax  645.1;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.3772518;
+        D     -0.00108971;
+        E     0;
+        Tmin  320.0;
+        Tmax  645.1;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.058761363;
+    B     0;
+    Tc    992.53;
+    n     1.56553;
+    Tmin  320.0;
+    Tmax  645.1;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (23.562 1.44792 -0.0007616 1.293e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-20.488958 1.637989 -0.00093966462 1.9893725e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -982988.5;      // J/mol ideal gas [network, indicative only]
+    s_298     878.211;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 132318.0; }
 }
 groups
 {
     unifac ( { group CH3; count 1; } { group CH2; count 11; } { group CH; count 1; } { group OH; count 2; } { group CH2COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 11; } { group CH; count 1; } { group OH_p; count 1; } { group CH2COO; count 1; } { group OH_s; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2; count 12; } { group CH; count 1; } { group OH; count 2; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2,3-bis(oxidanyl)propyl dodecanoate" "1-monolaurin" "lauricidin" "2,3-dihydroxypropyl dodecanoate" "glyceryl monolaurate" "laurin, 1-mono-" "1-monolauroyl-rac-glycerol" "dodecanoic acid, 2,3-dihydroxypropyl ester" "1-glyceryl laurate" "glycerol 1-laurate" "glycerol monolaurate" "2,3-dihydroxypropyl laurate" );
-standardThermochemistry
-{
-    dHf_298   -979950.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     883.81;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-511030.0
-}

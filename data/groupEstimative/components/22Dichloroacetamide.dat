@@ -1,40 +1,91 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 2,2-dichloroacetamide  (C2H3Cl2NO, CAS 683-72-7)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 2,2-Dichloroacetamide  (C2H3Cl2NO)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        22Dichloroacetamide;
 formula     C2H3Cl2NO;
+reviewStatus interim;
 CAS         683-72-7;
 InChIKey    WCGGWVOVFQNRRS-UHFFFAOYSA-N;
 MW          127.952;      // g/mol [origin=calculated method=formula-sum]
-Tc          665.67;      // K   [origin=predictive method=joback]
+Tc          797.15;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          54.385;      // bar [origin=predictive method=joback]
-omega       0.4940;      // -   [origin=predictive method=lee-kesler]
-Tb          446.18;      // K   [origin=predictive method=joback]
-HvapTb      45815.0;      // J/mol [origin=predictive method=joback]
+omega       0.4940;      // -   [origin=derived method=lee-kesler]
+Tb          534.31;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      58362.2;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.8829395  2227.6334  -77.564);
+    Trange        (380.0  554.3);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1967.2817 -1.5251449 0.00045241794);
+    Trange        (380.0  534.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.6623617  0.00168956  0);
+    Trange        (380.0  534.3);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -11.409781;
+        B     2189.8586;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  380.0;
+        Tmax  534.3;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.584443;
+        D     -0.00073035;
+        E     0;
+        Tmin  380.0;
+        Tmax  534.3;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.061899048;
+    B     0;
+    Tc    822.01;
+    n     0.534178;
+    Tmin  380.0;
+    Tmax  534.3;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (39.02 0.2472 -0.0001537 3.206e-08);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (34.099408 0.21768861 -0.00013208899 2.6546455e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -255324.5;      // J/mol ideal gas [network, indicative only]
+    s_298     334.961;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 70136.0; }
 }
 groups
 {
     unifac ( { group CHCl2; count 1; } { group CONH2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CHCl2; count 1; } { group CONH2; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH; count 1; } { group Cl; count 2; } { group CdO; count 1; } { group NH2; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2,2-bis(chloranyl)ethanamide" "dichloroacetamide" "acetamide, 2,2-dichloro-" "2,2-dichloro-acetamide" "2,2'-dichloroacetamide" "acetamide,2,2-dichloro-" "i441" );
-standardThermochemistry
-{
-    dHf_298   -200160.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     369.52;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-122810.0
-}

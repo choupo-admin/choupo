@@ -1,40 +1,85 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 1,2,3,4-tetrachloro-5,6-dimethylbenzene  (C8H6Cl4, CAS 877-08-7)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 3,4,5,6-tetrachloro-1,2-dimethylbenzene  (C8H6Cl4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        1234Tetrachloro56Dimethylbenzene;
 formula     C8H6Cl4;
+reviewStatus interim;
 CAS         877-08-7;
 InChIKey    SCOSFGXUBLANNC-UHFFFAOYSA-N;
 MW          243.936;      // g/mol [origin=calculated method=formula-sum]
-Tc          822.21;      // K   [origin=predictive method=joback]
+Tc          819.69;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          28.354;      // bar [origin=predictive method=joback]
-omega       0.5239;      // -   [origin=predictive method=lee-kesler]
-Tb          583.94;      // K   [origin=predictive method=joback]
-HvapTb      56528.0;      // J/mol [origin=predictive method=joback]
+omega       0.5239;      // -   [origin=derived method=lee-kesler]
+Tb          582.15;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      55135.1;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.2956905  2165.718  -77.3182);
+    Trange        (440.0  602.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.3251964  0.00099996  0);
+    Trange        (440.0  582.2);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.740281;
+        B     2473.4705;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  440.0;
+        Tmax  582.2;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -2.021959;
+        D     -0.0005168;
+        E     0;
+        Tmin  440.0;
+        Tmax  582.2;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.050319867;
+    B     0;
+    Tc    895.62;
+    n     0.885585;
+    Tmin  440.0;
+    Tmax  582.2;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (84.77 0.41464 -0.000189 2.1e-08);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (2.0690649 0.88835563 -0.00073894183 2.5063685e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -76748.5;      // J/mol ideal gas [network, indicative only]
+    s_298     444.212;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 71553.0; }
 }
 groups
 {
     unifac ( { group ACCH3; count 2; } { group ACCl; count 4; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACCH3; count 2; } { group ACCl; count 4; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group dC_ring; count 6; } { group Cl; count 4; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1,2,3,4-tetrakis(chloranyl)-5,6-dimethyl-benzene" "benzene, 1,2,3,4-tetrachloro-5,6-dimethyl-" "tetrachloro-o-xylene" "benzene, tetrachlorodimethyl-" "tetrachloro-o-xylene, [solid]" );
-standardThermochemistry
-{
-    dHf_298   -92230.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     464.03;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=33020.0
-}

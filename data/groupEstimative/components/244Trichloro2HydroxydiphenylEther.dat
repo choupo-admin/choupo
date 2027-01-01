@@ -1,0 +1,64 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,4,4'-trichloro-2'-hydroxydiphenyl ether  (C12H7Cl3O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        244Trichloro2HydroxydiphenylEther;
+formula     C12H7Cl3O2;
+reviewStatus interim;
+InChIKey    XEFQLINVKFYRCS-UHFFFAOYSA-N;
+MW          289.536;      // g/mol [origin=calculated method=formula-sum]
+Tc          845.99;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          33.335;      // bar [origin=predictive method=joback]
+omega       0.8897;      // -   [origin=derived method=lee-kesler]
+Tb          626.94;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      62464.2;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.4047322  2331.2224  -96.9998);
+    Trange        (340.0  646.9);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1833.0881 -1.3665613 0.0003882088);
+    Trange        (340.0  626.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.5323812  0.00115956  0);
+    Trange        (340.0  626.9);
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -2.1009846;
+        D     -3.72e-06;
+        E     0;
+        Tmin  340.0;
+        Tmax  626.9;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.064363512;
+    B     0;
+    Tc    964.53;
+    n     1.22904;
+    Tmin  340.0;
+    Tmax  626.9;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -199605.5;      // J/mol ideal gas [network, indicative only]
+    s_298     554.036;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 96820.0; }
+}

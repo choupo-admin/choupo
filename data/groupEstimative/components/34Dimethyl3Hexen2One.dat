@@ -30,11 +30,13 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 3; } { group CH2; count 1; } { group CH3CO; count 1; } { group C=C; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 3; } { group CH2; count 1; } { group CH3CO; count 1; } { group C=C; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 4; } { group CH2; count 1; } { group dC; count 2; } { group CdO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "3,4-dimethylhex-3-en-2-one" "3-hexen-2-one,3,4-dimethyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -223390.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     479.42;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-49320.0
 }

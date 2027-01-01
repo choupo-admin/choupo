@@ -1,0 +1,29 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: glycyl-L-prolylglycine  (C9H15N3O4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        glycylLProlylglycine;
+formula     C9H15N3O4;
+reviewStatus interim;
+InChIKey    NSVOVKWEKGEOQB-LURJTMIESA-N;
+MW          229.236;      // g/mol [origin=calculated method=formula-sum]
+Tc          662.83;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          37.000;      // bar [origin=predictive method=joback]
+omega       1.5510;      // -   [origin=derived method=lee-kesler]
+Tb          520.71;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      30829.4;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (2.7648554  1281.7867  -56.1449);
+    Trange        (470.0  540.7);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (2135.295 -2.8619108 0.0012626654);
+    Trange        (470.0  520.7);
+}

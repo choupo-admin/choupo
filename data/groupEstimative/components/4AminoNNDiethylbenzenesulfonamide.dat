@@ -1,0 +1,55 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4-amino-N,N-diethylbenzenesulfonamide  (C10H16N2O2S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        4AminoNNDiethylbenzenesulfonamide;
+formula     C10H16N2O2S;
+reviewStatus interim;
+InChIKey    LTFVELCIFWEGGA-UHFFFAOYSA-N;
+MW          228.310;      // g/mol [origin=calculated method=formula-sum]
+Tb          671.28;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      62360.1;      // J/mol [origin=derived method=Clapeyron]
+Tm          378.80;      // K   [origin=measured doi=10.1021/je500918t]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.0252588  2235.1402  -115.212);
+    Trange        (378.8  691.3);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1633.3942 -1.5902113 0.00054466105);
+    Trange        (378.8  671.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.5254593  0.00147874  0);
+    Trange        (378.8  671.3);
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.6515732;
+        D     -0.00055409;
+        E     0;
+        Tmin  378.8;
+        Tmax  671.3;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.067210935;
+    B     0;
+    Tc    1032.74;
+    n     1.63751;
+    Tmin  378.8;
+    Tmax  671.3;
+}

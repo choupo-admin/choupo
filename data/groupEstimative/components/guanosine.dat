@@ -1,0 +1,11 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Guanosine  (C10H13N5O5)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        guanosine;
+formula     C10H13N5O5;
+reviewStatus interim;
+InChIKey    NYHBQMYGNKIUIF-UUOKFMHZSA-N;
+MW          283.244;      // g/mol [origin=calculated method=formula-sum]

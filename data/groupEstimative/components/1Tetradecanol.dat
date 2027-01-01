@@ -1,25 +1,75 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 1-tetradecanol  (C14H30O, CAS 112-72-1)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 1-tetradecanol  (C14H30O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        1Tetradecanol;
 formula     C14H30O;
+reviewStatus interim;
 CAS         112-72-1;
 InChIKey    HLZKNKRTKFSKGZ-UHFFFAOYSA-N;
 MW          214.393;      // g/mol [origin=calculated method=formula-sum]
-Tc          770.20;      // K   [origin=predictive method=joback]
+Tc          712.29;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          16.391;      // bar [origin=predictive method=joback]
-omega       1.0746;      // -   [origin=predictive method=lee-kesler]
-Tb          612.10;      // K   [origin=predictive method=joback]
-HvapTb      63437.0;      // J/mol [origin=predictive method=joback]
+omega       1.0746;      // -   [origin=derived method=lee-kesler]
+Tb          566.07;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      62148.4;      // J/mol [origin=derived method=Clapeyron]
+Tm          310.96;      // K   [origin=measured doi=10.1016/j.fluid.2014.01.004,10.1016/j.fluid.2014.07.021,10.1016/j.fluid.2015.06.015,10.1016/j.fluid.2016.04.008,10.1016/j.fluid.2019.05.020,10.1016/j.tca.2014.05.022,10.1016/j.tca.2017.07.006,10.1016/j.tca.2017.10.003,10.1021/acs.jced.5b00330,10.1021/acs.jced.8b01006]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network anchored to measurements
+    // sources: doi:10.1016/j.fluid.2010.06.019
+    coefficients  (4.4215616  1924.8254  -130.182);
+    Trange        (311.0  586.1);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1085.0366 -0.93288853 0.00030275348);
+    Trange        (311.0  566.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.6360675  0.00195475  0);
+    Trange        (311.0  566.1);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -14.841346;
+        B     3252.4998;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  311.0;
+        Tmax  566.1;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.3651258;
+        D     -0.00143076;
+        E     0;
+        Tmin  311.0;
+        Tmax  566.1;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.048948979;
+    B     0;
+    Tc    870.88;
+    n     1.34254;
+    Tmin  311.0;
+    Tmax  566.1;
 }
 idealGasHeatCapacity
 {
@@ -27,14 +77,16 @@ idealGasHeatCapacity
     coefficients  (-4.547 1.36782 -0.0007682 1.652e-07);
     Trange        (200 1000);
 }
-groups
-{
-    unifac ( { group CH3; count 1; } { group CH2; count 13; } { group OH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
-    joback ( { group CH3; count 1; } { group CH2; count 13; } { group OH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
-}
-aliases     ( "tetradecan-1-ol" "myristyl alcohol" "tetradecanol" "tetradecyl alcohol" "n-tetradecanol" "myristic alcohol" "lanette k" "loxanol v" "lanette wax ks" "n-tetradecan-1-ol" "n-tetradecyl alcohol" "alfol 14" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -484520.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     752.22;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-69820.0
 }
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2; count 13; } { group OH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 13; } { group OH_p; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH2; count 13; } { group OH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "tetradecan-1-ol" "myristyl alcohol" "tetradecanol" "tetradecyl alcohol" "n-tetradecanol" "myristic alcohol" "lanette k" "loxanol v" "lanette wax ks" "n-tetradecan-1-ol" "n-tetradecyl alcohol" "alfol 14" );

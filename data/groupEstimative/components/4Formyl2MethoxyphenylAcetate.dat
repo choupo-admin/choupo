@@ -1,45 +1,85 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 4-formyl-2-methoxyphenyl acetate  (C10H10O4, CAS 881-68-5)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
-  WARNING: Joback fragmentation INCOMPLETE -- group atoms do not close the
-  formula C10H10O4 (delta C+1H+1O+1; Joback lacks these groups).  The `joback`
-  block AND every property estimate below are therefore UNRELIABLE for this
-  compound.  Identity and UNIFAC groups are still valid.
+  Component: 4-(Acetyloxy)-3-methoxybenz-aldehyde  (C10H10O4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        4Formyl2MethoxyphenylAcetate;
 formula     C10H10O4;
+reviewStatus interim;
 CAS         881-68-5;
 InChIKey    PZSJOBKRSVRODF-UHFFFAOYSA-N;
-jobackIncomplete   true;   // group atoms do not close the formula
 MW          194.186;      // g/mol [origin=calculated method=formula-sum]
-Tc          732.07;      // K   [origin=predictive method=joback]
-Pc          29.377;      // bar [origin=predictive method=joback]
-omega       0.5643;      // -   [origin=predictive method=lee-kesler]
-Tb          522.10;      // K   [origin=predictive method=joback]
-HvapTb      48898.0;      // J/mol [origin=predictive method=joback]
+// no Joback value: the groups below do not cover the whole molecule
+Tc          786.33;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          30.356;      // bar [origin=predictive method=joback]
+omega       0.7878;      // -   [origin=derived method=lee-kesler]
+Tb          578.86;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      65778.6;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.9057209  2341.556  -100.991);
+    Trange        (360.0  598.9);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1564.3325 -1.2428409 0.00037370894);
+    Trange        (360.0  578.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.3200378  0.00157772  0);
+    Trange        (360.0  578.9);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.20706;
+        B     2823.5645;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  360.0;
+        Tmax  578.9;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.7364278;
+        D     -0.00025396;
+        E     0;
+        Tmin  360.0;
+        Tmax  578.9;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.063021758;
+    B     0;
+    Tc    890.55;
+    n     0.888094;
+    Tmin  360.0;
+    Tmax  578.9;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (19.9 0.64604 -0.00036472 6.83e-08);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-10.333638 0.95975306 -0.00066123165 1.7780271e-07);
+    Trange        (298.15  1000);
 }
 groups
 {
     unifac ( { group ACH; count 3; } { group AC; count 3; } { group CHO; count 1; } { group CH3COO; count 1; } { group CH3O; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 3; } { group AC; count 3; } { group CHO; count 1; } { group CH3COO; count 1; } { group CH3O; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group dCH_ring; count 3; } { group dC_ring; count 3; } { group O; count 1; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "(4-methanoyl-2-methoxy-phenyl) ethanoate" "vanillin, acetate" "4-acetoxy-3-methoxybenzaldehyde" "benzaldehyde, 4-(acetyloxy)-3-methoxy-" "acetovanillin" "acetylvanillin" "o-acetylvanillin" "4-o-acetylvanillin" "4-formyl-2-methoxyphenol acetate" "acetyl vanillin" "4-acetoxy-m-anisaldehyde" "vanillin, acetate (8ci)" );
-standardThermochemistry
-{
-    dHf_298   -409190.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     570.18;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-244940.0
-}

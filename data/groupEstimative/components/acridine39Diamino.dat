@@ -1,0 +1,32 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: acridine, 3,9-diamino-  (C13H11N3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        acridine39Diamino;
+formula     C13H11N3;
+reviewStatus interim;
+InChIKey    AMOPBNMABDFREG-UHFFFAOYSA-N;
+MW          209.252;      // g/mol [origin=calculated method=formula-sum]
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.7893578  0.00070451  0);
+    Trange        (200.0  550.0);
+}
+surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
+{
+    A     0.13673771;
+    B     0;
+    Tc    1153.85;
+    n     2.98624;
+    Tmin  200.0;
+    Tmax  550.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-64.518658 1.1708009 -0.00088215445 2.6253414e-07);
+    Trange        (298.15  1000);
+}

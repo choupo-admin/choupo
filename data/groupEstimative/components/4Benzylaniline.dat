@@ -1,25 +1,80 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 4-benzylaniline  (C13H13N, CAS 1135-12-2)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 4-Benzylaniline  (C13H13N)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        4Benzylaniline;
 formula     C13H13N;
+reviewStatus interim;
 CAS         1135-12-2;
 InChIKey    WDTRNCFZFQIWLM-UHFFFAOYSA-N;
 MW          183.254;      // g/mol [origin=calculated method=formula-sum]
-Tc          880.99;      // K   [origin=predictive method=joback]
+Tc          830.94;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          32.210;      // bar [origin=predictive method=joback]
-omega       0.6036;      // -   [origin=predictive method=lee-kesler]
-Tb          627.91;      // K   [origin=predictive method=joback]
-HvapTb      60387.0;      // J/mol [origin=predictive method=joback]
+omega       0.6036;      // -   [origin=derived method=lee-kesler]
+Tb          592.24;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      59029.5;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.3718245  2168.5473  -95.5654);
+    Trange        (310.0  612.2);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1428.5914 -1.2782296 0.00042525633);
+    Trange        (310.0  592.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.3604377  0.00139931  0);
+    Trange        (310.0  592.2);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -13.413131;
+        B     2739.5637;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  310.0;
+        Tmax  592.2;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.8948272;
+        D     -1.54e-06;
+        E     0;
+        Tmin  310.0;
+        Tmax  592.2;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.059915921;
+    B     0;
+    Tc    911.14;
+    n     0.918355;
+    Tmin  310.0;
+    Tmax  592.2;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   152638.5;      // J/mol ideal gas [network, indicative only]
+    s_298     467.477;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 87576.0; }
 }
 idealGasHeatCapacity
 {
@@ -30,11 +85,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group ACH; count 9; } { group AC; count 1; } { group ACCH2; count 1; } { group ACNH2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 9; } { group AC; count 1; } { group ACCH2; count 1; } { group ACNH2; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2; count 1; } { group dCH_ring; count 9; } { group dC_ring; count 3; } { group NH2; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "4-(phenylmethyl)aniline" "4-aminodiphenylmethane" "4-benzyl-phenylamine" "benzenamine, 4-(phenylmethyl)-" "4-benzylphenylamine" "4-benzylbenzenamine" "4-benzylaniline 1135-12-2" "p-aminodiphenyl methane; 4-aminodiphenylmethane" "p-toluidine,a-phenyl- (6ci,7ci,8ci);4-(phenylmethyl)aniline;4-aminodiphenylmethane;4-benzylaniline;4-benzylbenzenamine;4-benzylphenylamine;p-aminodiphenylmethane;p-benzylaniline;" );
-standardThermochemistry
-{
-    dHf_298   183730.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     494.97;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=340220.0
-}

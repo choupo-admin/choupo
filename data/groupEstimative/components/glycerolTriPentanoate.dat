@@ -1,0 +1,77 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Glycerol tri(pentanoate)  (C18H32O6)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        glycerolTriPentanoate;
+formula     C18H32O6;
+reviewStatus interim;
+InChIKey    PZJLFHDNXGAZHU-UHFFFAOYSA-N;
+MW          344.448;      // g/mol [origin=calculated method=formula-sum]
+Tc          770.97;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          11.704;      // bar [origin=predictive method=joback]
+omega       1.0355;      // -   [origin=derived method=lee-kesler]
+Tb          625.78;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      68544.2;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.5643997  2272.9943  -127.17);
+    Trange        (200.0  645.8);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1336.8729 -1.1890745 0.00040063147);
+    Trange        (200.0  625.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  6.0750021  0.00130069  0);
+    Trange        (200.0  625.8);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.736361;
+        B     2800.9443;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  625.8;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.6655162;
+        D     -0.00083164;
+        E     0;
+        Tmin  200.0;
+        Tmax  625.8;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.059324078;
+    B     0;
+    Tc    962.74;
+    n     1.71283;
+    Tmin  200.0;
+    Tmax  625.8;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -1344432.0;      // J/mol ideal gas [network, indicative only]
+    s_298     1001.333;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 132320.9; }
+}

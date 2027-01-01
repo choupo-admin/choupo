@@ -1,0 +1,35 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,4-Benzoquinone-imine  (C6H5NO2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        14BenzoquinoneImine;
+formula     C6H5NO2;
+reviewStatus interim;
+InChIKey    KJFSPOVZVRDQAX-UHFFFAOYSA-N;
+MW          123.111;      // g/mol [origin=calculated method=formula-sum]
+Tb          656.83;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      62543.2;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.160399  2279.5765  -108.156);
+    Trange        (200.0  676.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.8075695  0.00180523  0);
+    Trange        (200.0  656.8);
+}
+surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
+{
+    A     0.088759011;
+    B     0;
+    Tc    1010.51;
+    n     1.10966;
+    Tmin  200.0;
+    Tmax  656.8;
+}

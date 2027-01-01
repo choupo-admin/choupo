@@ -1,40 +1,78 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 2-(2-chlorophenoxy)propanoic acid  (C9H9ClO3, CAS 25140-86-7)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: (dl)-2-(o-chlorophenoxy)propanoic acid  (C9H9ClO3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        22ChlorophenoxyPropanoicAcid;
 formula     C9H9ClO3;
+reviewStatus interim;
 CAS         25140-86-7;
 InChIKey    ZGWNXHRVUJVMCP-UHFFFAOYSA-N;
 MW          200.618;      // g/mol [origin=calculated method=formula-sum]
-Tc          872.38;      // K   [origin=predictive method=joback]
+Tc          765.71;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          33.684;      // bar [origin=predictive method=joback]
-omega       0.8425;      // -   [origin=predictive method=lee-kesler]
-Tb          642.10;      // K   [origin=predictive method=joback]
-HvapTb      62137.0;      // J/mol [origin=predictive method=joback]
+omega       0.8425;      // -   [origin=derived method=lee-kesler]
+Tb          563.59;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      64914.2;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.9321164  2273.4951  -102.096);
+    Trange        (380.0  583.6);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1621.6543 -1.3024107 0.00039462722);
+    Trange        (380.0  563.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.3037469  0.00149962  0);
+    Trange        (380.0  563.6);
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.8204756;
+        D     -0.00037002;
+        E     0;
+        Tmin  380.0;
+        Tmax  563.6;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.05379684;
+    B     0;
+    Tc    867.06;
+    n     0.858347;
+    Tmin  380.0;
+    Tmax  563.6;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (16.41 0.72072 -0.00041516 7.82e-08);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-3.6015716 0.85743133 -0.00060504293 1.6917554e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -491038.0;      // J/mol ideal gas [network, indicative only]
+    s_298     525.010;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 96416.0; }
 }
 groups
 {
     unifac ( { group CH3; count 1; } { group ACH; count 4; } { group AC; count 1; } { group CH-O; count 1; } { group COOH; count 1; } { group ACCl; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group ACH; count 4; } { group AC; count 1; } { group CH-O; count 1; } { group COOH; count 1; } { group ACCl; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH; count 1; } { group dCH_ring; count 4; } { group dC_ring; count 2; } { group Cl; count 1; } { group O; count 1; } { group COOH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-(2-chloranylphenoxy)propanoic acid" "2-(2-chlorophenoxy)propionic acid" "propanoic acid, 2-(2-chlorophenoxy)-" "propionic acid, 2-(o-chlorophenoxy)-" "2-(o-chlorophenoxy)propionic acid" "2-(2-chlorophenoxy)propionicacid" "acide (o-chlorophenoxy)-2 propionique [french]" "zgwnxhrvujvmcp-uhfffaoysa-" "phd-s02-01" "propanoic acid,2-(2-chlorophenoxy)-" "acide (o-chlorophenoxy)-2 propionique" "q589" );
-standardThermochemistry
-{
-    dHf_298   -507540.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     482.28;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-335600.0
-}

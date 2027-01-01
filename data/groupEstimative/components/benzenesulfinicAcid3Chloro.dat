@@ -1,0 +1,26 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: benzenesulfinic acid, 3-chloro-  (C6H5ClO2S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        benzenesulfinicAcid3Chloro;
+formula     C6H5ClO2S;
+reviewStatus interim;
+InChIKey    YIMNROYUOVFUDO-UHFFFAOYSA-N;
+MW          176.614;      // g/mol [origin=calculated method=formula-sum]
+Tb          557.81;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      59828.3;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.7100782  2203.5406  -89.4087);
+    Trange        (200.0  577.8);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1978.5229 -1.7774864 0.00061486512);
+    Trange        (200.0  557.8);
+}

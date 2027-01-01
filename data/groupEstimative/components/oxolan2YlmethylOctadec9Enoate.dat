@@ -11,16 +11,8 @@ formula     C23H42O3;
 CAS         5420-17-7;
 InChIKey    GIPDEPRRXIBGNF-UHFFFAOYSA-N;
 MW          366.586;      // g/mol [origin=calculated method=formula-sum]
-Tc          1021.06;      // K   [origin=predictive method=joback]
-Pc          9.778;      // bar [origin=predictive method=joback]
-omega       0.8998;      // -   [origin=predictive method=lee-kesler]
-Tb          830.45;      // K   [origin=predictive method=joback]
-HvapTb      78924.0;      // J/mol [origin=predictive method=joback]
+// Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
 
-vaporPressure
-{
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
-}
 idealGasHeatCapacity
 {
     model         polynomial;   // J/(mol K), T in K [est: joback_gc]
@@ -35,6 +27,7 @@ groups
 aliases     ( "9-octadecenoic acid(9z)-, (tetrahydro-3-furanyl)methyl ester" "9-octadecenoicacid (z)-, (tetrahydro-3-furanyl)methyl ester; oleic acid,(tetrahydro-3-furyl)methyl ester (8ci); 3-furanmethanol, tetrahydro-, oleate(8ci); thfo" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -789630.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     994.88;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-136940.0
 }

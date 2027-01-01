@@ -1,0 +1,35 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: asparagine, α-hydroxy-  (C4H8N2O4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        asparagineHydroxy;
+formula     C4H8N2O4;
+reviewStatus interim;
+InChIKey    FRIKVISYRMWLOW-SCSAIBSYSA-N;
+MW          148.118;      // g/mol [origin=calculated method=formula-sum]
+Tc          874.34;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          66.639;      // bar [origin=predictive method=joback]
+omega       1.6955;      // -   [origin=derived method=lee-kesler]
+Tb          672.95;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      81160.7;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.7642273  2418.896  -164.624);
+    Trange        (200.0  693.0);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (2346.8744 -3.1745687 0.0014483304);
+    Trange        (200.0  673.0);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (39.328984 0.42905444 -0.00016585488 -1.0721494e-08);
+    Trange        (298.15  1000);
+}

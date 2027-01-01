@@ -1,0 +1,42 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: purin-2(1H)-one, 8-trifluoromethyl-  (C6H3F3N4O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        purin21HOne8Trifluoromethyl;
+formula     C6H3F3N4O;
+reviewStatus interim;
+InChIKey    NPVULJBGDZGUKK-UHFFFAOYSA-N;
+MW          204.111;      // g/mol [origin=calculated method=formula-sum]
+Tc          902.08;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          65.777;      // bar [origin=predictive method=joback]
+omega       0.9911;      // -   [origin=derived method=lee-kesler]
+Tb          647.54;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      64764.5;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.2209853  2202.4195  -125.057);
+    Trange        (200.0  667.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.4164767  0.0015059  0);
+    Trange        (200.0  647.5);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -16.908751;
+        B     4441.7485;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  647.5;
+    }
+}

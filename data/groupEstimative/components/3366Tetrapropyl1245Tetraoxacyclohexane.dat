@@ -1,0 +1,41 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3,3,6,6-tetrapropyl-1,2,4,5-tetraoxacyclohexane  (C14H28O4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        3366Tetrapropyl1245Tetraoxacyclohexane;
+formula     C14H28O4;
+reviewStatus interim;
+InChIKey    RNUOEHJMGLWQPM-UHFFFAOYSA-N;
+MW          260.374;      // g/mol [origin=calculated method=formula-sum]
+Tc          723.27;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          18.325;      // bar [origin=predictive method=joback]
+omega       0.7921;      // -   [origin=derived method=lee-kesler]
+Tb          553.40;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      54921.9;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.2673766  1938.843  -98.4515);
+    Trange        (200.0  573.4);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1263.4209 -1.1188375 0.00038308007);
+    Trange        (200.0  553.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.7860468  0.0012113  0);
+    Trange        (200.0  553.4);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-15.051766 1.4229402 -0.00081281828 1.7029191e-07);
+    Trange        (298.15  1000);
+}

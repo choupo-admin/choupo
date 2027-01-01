@@ -1,0 +1,32 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Propyl hydrogen methylphosphonate  (C4H11O3P)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        propylHydrogenMethylphosphonate;
+formula     C4H11O3P;
+reviewStatus interim;
+InChIKey    WPEAFCGWTBGVNU-UHFFFAOYSA-N;
+MW          138.103;      // g/mol [origin=calculated method=formula-sum]
+Tb          510.69;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      57634.6;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.9462636  2114.6384  -82.6758);
+    Trange        (200.0  530.7);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1445.5579 -1.2750765 0.00044036144);
+    Trange        (200.0  510.7);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (28.098218 0.38372796 -0.00013667557 -7.4938134e-09);
+    Trange        (298.15  1000);
+}

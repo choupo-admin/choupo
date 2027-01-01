@@ -1,0 +1,76 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-ethyl-2-((pivaloyloxy)methyl)propane-1,3-diyl bis(2,2-dimethylpropanoate)  (C21H38O6)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        2Ethyl2PivaloyloxyMethylPropane13DiylBis22Dimethylpropanoate;
+formula     C21H38O6;
+reviewStatus interim;
+InChIKey    SMZWZKDDBXOZOE-UHFFFAOYSA-N;
+MW          386.529;      // g/mol [origin=calculated method=formula-sum]
+Tc          755.05;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          10.123;      // bar [origin=predictive method=joback]
+omega       0.8571;      // -   [origin=derived method=lee-kesler]
+Tb          609.94;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      65168.9;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.5150734  2222.3663  -117.108);
+    Trange        (340.0  629.9);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1260.8006 -0.96411186 0.00028050261);
+    Trange        (340.0  609.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  6.1978604  0.00112061  0);
+    Trange        (340.0  609.9);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -14.916342;
+        B     3341.7852;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  340.0;
+        Tmax  609.9;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.929817;
+        D     -0.0003343;
+        E     0;
+        Tmin  340.0;
+        Tmax  609.9;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.043336244;
+    B     0;
+    Tc    938.37;
+    n     1.28513;
+    Tmin  340.0;
+    Tmax  609.9;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-25.050324 2.1954597 -0.0012773602 2.7384724e-07);
+    Trange        (298.15  1000);
+}

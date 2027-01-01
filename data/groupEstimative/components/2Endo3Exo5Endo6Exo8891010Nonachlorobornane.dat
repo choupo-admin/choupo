@@ -1,0 +1,32 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-endo,3-exo,5-endo,6-exo,8,8,9,10,10-nonachlorobornane  (C10H9Cl9)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        2Endo3Exo5Endo6Exo8891010Nonachlorobornane;
+formula     C10H9Cl9;
+reviewStatus interim;
+InChIKey    ICTWAJXDCVGTJO-DVEWFSKLSA-N;
+MW          448.232;      // g/mol [origin=calculated method=formula-sum]
+Tc          961.78;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          19.153;      // bar [origin=predictive method=joback]
+omega       0.6237;      // -   [origin=derived method=lee-kesler]
+Tb          717.08;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      66874.2;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.9510578  2291.3472  -136.303);
+    Trange        (390.0  737.1);
+}
+surfaceTension   // network, screening only
+{
+    A     0.070408322;
+    B     0;
+    Tc    1103.19;
+    n     2.02985;
+    Tmin  390.0;
+    Tmax  717.1;
+}

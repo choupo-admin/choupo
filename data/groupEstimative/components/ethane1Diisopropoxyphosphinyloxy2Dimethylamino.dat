@@ -1,0 +1,60 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: ethane, 1-diisopropoxyphosphinyloxy-2-dimethylamino-  (C10H24NO4P)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        ethane1Diisopropoxyphosphinyloxy2Dimethylamino;
+formula     C10H24NO4P;
+reviewStatus interim;
+InChIKey    IZOXUCWDGCFVHU-UHFFFAOYSA-N;
+MW          253.279;      // g/mol [origin=calculated method=formula-sum]
+Tb          555.08;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      57491.3;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.6173798  2182.0745  -81.913);
+    Trange        (200.0  575.1);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1327.6166 -1.2017594 0.00041853228);
+    Trange        (200.0  555.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.8128324  0.00096145  0);
+    Trange        (200.0  555.1);
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.6870674;
+        D     -0.00115833;
+        E     0;
+        Tmin  200.0;
+        Tmax  555.1;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.055294078;
+    B     0;
+    Tc    853.97;
+    n     1.6042;
+    Tmin  200.0;
+    Tmax  555.1;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (24.200042 1.0894681 -0.00050171719 5.0006235e-08);
+    Trange        (298.15  1000);
+}

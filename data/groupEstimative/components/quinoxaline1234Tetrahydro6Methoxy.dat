@@ -1,0 +1,70 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: quinoxaline, 1,2,3,4-tetrahydro-6-methoxy-  (C9H12N2O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        quinoxaline1234Tetrahydro6Methoxy;
+formula     C9H12N2O;
+reviewStatus interim;
+InChIKey    SXRFQDARJDXESM-UHFFFAOYSA-N;
+MW          164.208;      // g/mol [origin=calculated method=formula-sum]
+Tc          882.61;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          41.091;      // bar [origin=predictive method=joback]
+omega       0.6286;      // -   [origin=derived method=lee-kesler]
+Tb          620.03;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      60034.4;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.245212  2203.4355  -100.288);
+    Trange        (200.0  640.0);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1570.0982 -1.5308237 0.00055497735);
+    Trange        (200.0  620.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.2735654  0.00146186  0);
+    Trange        (200.0  620.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -14.387644;
+        B     3382.2222;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  620.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.663838;
+        D     -0.0002734;
+        E     0;
+        Tmin  200.0;
+        Tmax  620.0;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.075319461;
+    B     0;
+    Tc    953.89;
+    n     1.20491;
+    Tmin  200.0;
+    Tmax  620.0;
+}

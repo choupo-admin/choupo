@@ -11,16 +11,8 @@ formula     C13H18N2O3;
 CAS         102128-78-9;
 InChIKey    ZTWTVQAXEPWJMT-UHFFFAOYSA-N;
 MW          250.298;      // g/mol [origin=calculated method=formula-sum]
-Tc          968.59;      // K   [origin=predictive method=joback]
-Pc          27.014;      // bar [origin=predictive method=joback]
-omega       1.1300;      // -   [origin=predictive method=lee-kesler]
-Tb          747.82;      // K   [origin=predictive method=joback]
-HvapTb      76193.0;      // J/mol [origin=predictive method=joback]
+// Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
 
-vaporPressure
-{
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
-}
 idealGasHeatCapacity
 {
     model         polynomial;   // J/(mol K), T in K [est: joback_gc]
@@ -35,6 +27,7 @@ groups
 aliases     ( "3-(2,3-dihydro-1,4-benzodioxin-3-ylmethylamino)-n-methyl-propanamide" "3-(((1,4-benzodioxan-2-yl)methyl)amino)-n-methylpropionamide" "n-(2-methyl-1,4-benzodioxan)-n'-methyl-beta-alaninamide" "propionamide, 3-(((1,4-benzodioxan-2-yl)methyl)amino)-n-methyl-" "propanamide,3-[[(2,3-dihydro-1,4-benzodioxin-2-yl)methyl]amino]-n-methyl-" "1205 i.s." "3-(2,3-dihydro-1,4-benzodioxin-3-ylmethylamino)-n-methylpropanamide" "propionamide,3-[(1,4-benzodioxan-2-ylmethyl)amino]-n-methyl- (6ci); 1,4-benzodioxin,propanamide deriv." );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -289590.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     484.85;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=87630.0
 }

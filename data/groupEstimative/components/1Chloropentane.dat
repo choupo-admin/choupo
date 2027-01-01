@@ -1,25 +1,78 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 1-chloropentane  (C5H11Cl, CAS 543-59-9)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 1-chloropentane  (C5H11Cl)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        1Chloropentane;
 formula     C5H11Cl;
+reviewStatus interim;
 CAS         543-59-9;
 InChIKey    SQCZQTSHSZLZIQ-UHFFFAOYSA-N;
 MW          106.593;      // g/mol [origin=calculated method=formula-sum]
-Tc          524.01;      // K   [origin=predictive method=joback]
+Tc          567.20;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          33.220;      // bar [origin=predictive method=joback]
-omega       0.3153;      // -   [origin=predictive method=lee-kesler]
-Tb          351.43;      // K   [origin=predictive method=joback]
-HvapTb      31109.0;      // J/mol [origin=predictive method=joback]
+omega       0.3153;      // -   [origin=derived method=lee-kesler]
+Tb          380.39;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      34856.2;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network anchored to measurements
+    // sources: doi:10.1016/j.fluid.2006.10.024 doi:10.1016/j.fluid.2012.10.015
+    coefficients  (4.0330791  1289.0575  -60.3166);
+    Trange        (200.0  400.4);
+}
+liquidDensity
+{
+    model         polynomial;   // measured-fit
+    // sources: doi:10.1007/s10765-010-0902-x doi:10.1016/j.fluid.2006.10.024 doi:10.1016/j.fluid.2012.10.015 doi:10.1016/j.jct.2014.04.004
+    //          doi:10.1016/j.tca.2008.11.009 doi:10.1021/je3013342 doi:10.1021/je700325c
+    coefficients  (1041.5073 -0.12385915 -0.0014297889);
+    Trange        (200.0  380.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // measured-fit
+    // sources: doi:10.1021/je049652j
+    coefficients  (0  0  4.9077791  0.000801494  1.0214e-06);
+    Trange        (200.0  380.4);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -10.828482;
+        B     995.91248;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  380.4;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.4784868;
+        D     -0.00209691;
+        E     0;
+        Tmin  200.0;
+        Tmax  380.4;
+    }
+}
+surfaceTension   // measured-fit
+{
+    // sources: doi:10.1016/j.jct.2008.10.016
+    A     0.058083644;
+    B     0;
+    Tc    585.22;
+    n     1.18248;
+    Tmin  200.0;
+    Tmax  380.4;
 }
 idealGasHeatCapacity
 {
@@ -27,14 +80,16 @@ idealGasHeatCapacity
     coefficients  (11.234 0.48562 -0.0002686 5.73e-08);
     Trange        (200 1000);
 }
-groups
-{
-    unifac ( { group CH3; count 1; } { group CH2; count 3; } { group CH2Cl; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
-    joback ( { group CH3; count 1; } { group CH2; count 4; } { group Cl; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
-}
-aliases     ( "1-chloranylpentane" "pentane, 1-chloro-" "n-amyl chloride" "amyl chloride" "pentyl chloride" "n-pentyl chloride" "chloropentane" "pentane, chloro-" "1-chloro-pentane" "n-butylcarbonyl chloride" "7cl" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -162270.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     384.19;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-20710.0
 }
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2; count 3; } { group CH2Cl; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 3; } { group CH2Cl; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH2; count 4; } { group Cl; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1-chloranylpentane" "pentane, 1-chloro-" "n-amyl chloride" "amyl chloride" "pentyl chloride" "n-pentyl chloride" "chloropentane" "pentane, chloro-" "1-chloro-pentane" "n-butylcarbonyl chloride" "7cl" );

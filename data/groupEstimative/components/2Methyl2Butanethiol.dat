@@ -1,0 +1,70 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-Methyl-2-butanethiol  (C5H12S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        2Methyl2Butanethiol;
+formula     C5H12S;
+reviewStatus interim;
+InChIKey    IQIBYAHJXQVQGB-UHFFFAOYSA-N;
+MW          104.211;      // g/mol [origin=calculated method=formula-sum]
+Tc          569.68;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          38.340;      // bar [origin=predictive method=joback]
+omega       0.2322;      // -   [origin=derived method=lee-kesler]
+Tb          368.85;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      33966.4;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.0734416  1268.8516  -56.9216);
+    Trange        (200.0  388.9);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1132.4815 -1.2106525 0.00051013273);
+    Trange        (200.0  368.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.7876156  0.00170444  0);
+    Trange        (200.0  368.9);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -10.882006;
+        B     1043.9719;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  368.9;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.6968934;
+        D     -0.00180198;
+        E     0;
+        Tmin  200.0;
+        Tmax  368.9;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.063361077;
+    B     0;
+    Tc    569.68;
+    n     1.34268;
+    Tmin  200.0;
+    Tmax  368.9;
+}

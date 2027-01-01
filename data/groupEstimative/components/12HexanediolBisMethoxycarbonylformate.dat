@@ -1,0 +1,57 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,2-hexanediol bis-(methoxycarbonylformate)  (C12H18O8)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        12HexanediolBisMethoxycarbonylformate;
+formula     C12H18O8;
+reviewStatus interim;
+InChIKey    SLNZTZNFNBGEDW-UHFFFAOYSA-N;
+MW          290.268;      // g/mol [origin=calculated method=formula-sum]
+Tc          800.47;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          18.232;      // bar [origin=predictive method=joback]
+omega       1.1264;      // -   [origin=derived method=lee-kesler]
+Tb          634.40;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      40177.4;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (2.9655815  1680.1199  -66.7677);
+    Trange        (320.0  654.4);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1625.6712 -1.5312812 0.00052319747);
+    Trange        (320.0  634.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.8352848  0.00144878  0);
+    Trange        (320.0  634.4);
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.65364;
+        D     -0.00060425;
+        E     0;
+        Tmin  320.0;
+        Tmax  634.4;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.062960358;
+    B     0;
+    Tc    976.00;
+    n     1.43192;
+    Tmin  320.0;
+    Tmax  634.4;
+}

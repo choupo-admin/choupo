@@ -1,40 +1,91 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 3-Chloro-1-propanol  (C3H7ClO, CAS 627-30-5)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 3-chloro-1-propanol  (C3H7ClO)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        3Chloro1Propanol;
 formula     C3H7ClO;
+reviewStatus interim;
 CAS         627-30-5;
 InChIKey    LAMUXTNQCICZQX-UHFFFAOYSA-N;
 MW          94.538;      // g/mol [origin=calculated method=formula-sum]
-Tc          568.04;      // K   [origin=predictive method=joback]
+Tc          609.35;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          47.497;      // bar [origin=predictive method=joback]
-omega       0.6743;      // -   [origin=predictive method=lee-kesler]
-Tb          397.85;      // K   [origin=predictive method=joback]
-HvapTb      43336.0;      // J/mol [origin=predictive method=joback]
+omega       0.6743;      // -   [origin=derived method=lee-kesler]
+Tb          426.78;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      45466.9;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.6847158  1679.0687  -67.9279);
+    Trange        (250.0  446.8);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1308.8004 -0.77797281 0.00019522303);
+    Trange        (250.0  426.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.6244616  0.00190795  0);
+    Trange        (250.0  426.8);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.608351;
+        B     2135.9172;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  250.0;
+        Tmax  426.8;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.6007254;
+        D     -0.00061833;
+        E     0;
+        Tmin  250.0;
+        Tmax  426.8;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.052679676;
+    B     0;
+    Tc    656.58;
+    n     0.590986;
+    Tmin  250.0;
+    Tmax  426.8;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (18.343 0.3296 -0.0001902 4.33e-08);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (7.5336905 0.36716853 -0.00022267775 5.4166279e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -282324.5;      // J/mol ideal gas [network, indicative only]
+    s_298     361.718;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 56687.0; }
 }
 groups
 {
     unifac ( { group CH2; count 2; } { group OH; count 1; } { group CH2Cl; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 2; } { group OH_p; count 1; } { group CH2Cl; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2; count 3; } { group Cl; count 1; } { group OH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "3-chloropropan-1-ol" "1-chloro-3-hydroxypropane" "1-chloro-3-propanol" "1-propanol, 3-chloro-" "3-chloro-1-hydroxypropane" "3-chloropropanol" "3-chloropropyl alcohol" "trimethylene chlorohydrin" "3-chloro-propan-1-ol" "3-chloro-l-propanol" "3-chlorpropan-1-ol" "3-chloropropanol-1" );
-standardThermochemistry
-{
-    dHf_298   -273220.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     357.17;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-174370.0
-}

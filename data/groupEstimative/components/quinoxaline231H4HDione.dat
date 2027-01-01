@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Quinoxaline-2,3(1H,4H)-dione  (C8H6N2O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        quinoxaline231H4HDione;
+formula     C8H6N2O2;
+reviewStatus interim;
+InChIKey    ABJFBJGGLJVMAQ-UHFFFAOYSA-N;
+MW          162.148;      // g/mol [origin=calculated method=formula-sum]
+Tc          970.75;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          53.907;      // bar [origin=predictive method=joback]
+omega       0.7470;      // -   [origin=derived method=lee-kesler]
+Tb          681.81;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      72620.6;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.3769474  2341.68  -146.11);
+    Trange        (540.0  701.8);
+}

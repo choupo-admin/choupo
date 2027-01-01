@@ -1,0 +1,70 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: bis(4-chlorophenyl)methanone  (C13H8Cl2O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        bis4ChlorophenylMethanone;
+formula     C13H8Cl2O;
+reviewStatus interim;
+InChIKey    OKISUZLXOYGIFP-UHFFFAOYSA-N;
+MW          251.106;      // g/mol [origin=calculated method=formula-sum]
+Tc          860.01;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          29.377;      // bar [origin=predictive method=joback]
+omega       0.6778;      // -   [origin=derived method=lee-kesler]
+Tb          624.70;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      63472.0;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.4662614  2341.9934  -99.6527);
+    Trange        (420.0  644.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.3300867  0.00141571  0);
+    Trange        (420.0  624.7);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -12.31953;
+        B     2375.6135;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  420.0;
+        Tmax  624.7;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -2.0496578;
+        D     -0.00017426;
+        E     0;
+        Tmin  420.0;
+        Tmax  624.7;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.060250775;
+    B     0;
+    Tc    961.08;
+    n     1.25381;
+    Tmin  420.0;
+    Tmax  624.7;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-50.358176 1.1953308 -0.00099176423 3.3178976e-07);
+    Trange        (298.15  1000);
+}

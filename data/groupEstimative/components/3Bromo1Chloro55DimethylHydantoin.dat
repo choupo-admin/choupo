@@ -1,0 +1,48 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3-Bromo-1-chloro-5,5-dimethyl-hydantoin  (C5H6BrClN2O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        3Bromo1Chloro55DimethylHydantoin;
+formula     C5H6BrClN2O2;
+reviewStatus interim;
+InChIKey    PQRDTUFVDILINV-UHFFFAOYSA-N;
+MW          241.469;      // g/mol [origin=calculated method=formula-sum]
+Tc          783.61;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          49.246;      // bar [origin=predictive method=joback]
+omega       0.7227;      // -   [origin=derived method=lee-kesler]
+Tb          551.75;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      38941.9;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (2.9744442  1319.0499  -107.437);
+    Trange        (440.0  571.8);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1848.1861 -1.3853739 0.00039349362);
+    Trange        (440.0  551.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.2668248  0.00151555  0);
+    Trange        (440.0  551.8);
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.6303254;
+        D     -0.00104748;
+        E     0;
+        Tmin  440.0;
+        Tmax  551.8;
+    }
+}

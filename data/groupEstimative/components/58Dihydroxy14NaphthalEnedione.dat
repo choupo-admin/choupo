@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 5,8-Dihydroxy-1,4-naphthal-enedione  (C10H6O4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        58Dihydroxy14NaphthalEnedione;
+formula     C10H6O4;
+reviewStatus interim;
+InChIKey    RQNVIKXOOKXAJQ-UHFFFAOYSA-N;
+MW          190.154;      // g/mol [origin=calculated method=formula-sum]
+Tc          913.21;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          62.000;      // bar [origin=predictive method=joback]
+omega       1.1456;      // -   [origin=derived method=lee-kesler]
+Tb          670.33;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      66188.4;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.1778916  2262.3808  -128.072);
+    Trange        (520.0  690.3);
+}

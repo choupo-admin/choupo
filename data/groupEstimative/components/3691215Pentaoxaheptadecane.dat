@@ -30,11 +30,13 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 2; } { group CH2; count 5; } { group CH2O; count 5; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 5; } { group CH2O; count 5; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group CH2; count 10; } { group O; count 5; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1-ethoxy-2-[2-[2-(2-ethoxyethoxy)ethoxy]ethoxy]ethane" "diethoxytetraethylene glycol" "tetraethylene glycol diethyl ether" "glycol, diethoxytetraethylene" "ether, bis(2-(2-ethoxyethoxy)ethyl)" "p3g" "diethylether tetraethylenglykolu" "bis(2-(2-ethoxyethoxy)ethyl) ether" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -952110.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     679.8;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-474840.0
 }

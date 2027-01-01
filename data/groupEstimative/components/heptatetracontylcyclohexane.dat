@@ -1,0 +1,43 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Heptatetracontylcyclohexane  (C53H106)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        heptatetracontylcyclohexane;
+formula     C53H106;
+reviewStatus interim;
+InChIKey    MFNVIUZFJNHENR-UHFFFAOYSA-N;
+MW          743.431;      // g/mol [origin=calculated method=formula-sum]
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  7.1830259  0.00092599  0);
+    Trange        (200.0  550.0);
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.2142132;
+        D     -0.00151389;
+        E     0;
+        Tmin  200.0;
+        Tmax  550.0;
+    }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-225.30924 5.7350645 -0.0035187905 8.6105661e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -1086154.5;      // J/mol ideal gas [network, indicative only]
+    s_298     2148.023;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 263896.0; }
+}

@@ -1,0 +1,67 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: phospholane  (C4H9P)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        phospholane;
+formula     C4H9P;
+reviewStatus interim;
+InChIKey    GWLJTAJEHRYMCA-UHFFFAOYSA-N;
+MW          88.090;      // g/mol [origin=calculated method=formula-sum]
+Tb          375.84;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      34690.5;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.140762  1332.8998  -53.4942);
+    Trange        (200.0  395.8);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1197.9649 -1.3057646 0.00055759907);
+    Trange        (200.0  375.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.4776949  0.00203804  0);
+    Trange        (200.0  375.8);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -10.74527;
+        B     1136.7969;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  375.8;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.5371552;
+        D     -0.00187109;
+        E     0;
+        Tmin  200.0;
+        Tmax  375.8;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.068501112;
+    B     0;
+    Tc    578.21;
+    n     1.1876;
+    Tmin  200.0;
+    Tmax  375.8;
+}

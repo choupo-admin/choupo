@@ -1,0 +1,11 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,2,4-Triazin-5(4H)-one, 3-amino-4,6-dimethyl-  (C5H8N4O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        124Triazin54HOne3Amino46Dimethyl;
+formula     C5H8N4O;
+reviewStatus interim;
+InChIKey    FSNDXEOVNHJKNS-UHFFFAOYSA-N;
+MW          140.146;      // g/mol [origin=calculated method=formula-sum]

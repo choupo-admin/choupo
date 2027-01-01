@@ -1,40 +1,91 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 1,2-diphenylethanol  (C14H14O, CAS 614-29-9)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: α-Phenylbenzeneethanol  (C14H14O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        12Diphenylethanol;
 formula     C14H14O;
+reviewStatus interim;
 CAS         614-29-9;
 InChIKey    GBGXVCNOKWAMIP-UHFFFAOYSA-N;
 MW          198.265;      // g/mol [origin=calculated method=formula-sum]
-Tc          889.18;      // K   [origin=predictive method=joback]
+Tc          786.22;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          30.864;      // bar [origin=predictive method=joback]
-omega       0.9205;      // -   [origin=predictive method=lee-kesler]
-Tb          665.02;      // K   [origin=predictive method=joback]
-HvapTb      67601.0;      // J/mol [origin=predictive method=joback]
+omega       0.9205;      // -   [origin=derived method=lee-kesler]
+Tb          588.01;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      60788.0;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.4133673  2115.5318  -108.045);
+    Trange        (200.0  608.0);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1402.2754 -1.1864943 0.00038811918);
+    Trange        (200.0  588.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.5169758  0.00127017  0);
+    Trange        (200.0  588.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -15.433356;
+        B     3548.207;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  588.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.9402154;
+        D     0.00010617;
+        E     0;
+        Tmin  200.0;
+        Tmax  588.0;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.057528206;
+    B     0;
+    Tc    904.63;
+    n     0.949039;
+    Tmin  200.0;
+    Tmax  588.0;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-74.039 1.2159 -0.0008338 2.157e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-66.975792 1.2195168 -0.00092224946 2.863678e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -44302.0;      // J/mol ideal gas [network, indicative only]
+    s_298     507.992;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 90548.0; }
 }
 groups
 {
     unifac ( { group ACH; count 10; } { group ACCH2; count 1; } { group ACCH; count 1; } { group OH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 10; } { group ACCH2; count 1; } { group ACCH; count 1; } { group OH_s; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2; count 1; } { group CH; count 1; } { group dCH_ring; count 10; } { group dC_ring; count 2; } { group OH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1,2-diphenyl-ethanol" "benzeneethanol, .alpha.-phenyl-" "benzylphenylcarbinol" "1,2-diphenylethan-1-ol" "ethanol, 1,2-diphenyl-" "1,2-diphenyl-1-hydroxyethane" "ethanol,2-diphenyl-" ".alpha.-hydroxydibenzyl" "(1s)-1,2-diphenylethanol" "alpha-hydroxydibenzyl" "benzeneethanol, alpha-phenyl-" "ethanol, 1,2-diphenyl- (8ci)" );
-standardThermochemistry
-{
-    dHf_298   -16740.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     529.86;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=152560.0
-}

@@ -1,25 +1,51 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: acetylenedicarboxylic acid  (C4H2O4, CAS 142-45-0)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: Butynedioic acid  (C4H2O4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        acetylenedicarboxylicAcid;
 formula     C4H2O4;
+reviewStatus interim;
 CAS         142-45-0;
 InChIKey    YTIVTFGABIZHHX-UHFFFAOYSA-N;
 MW          114.056;      // g/mol [origin=calculated method=formula-sum]
-Tc          827.68;      // K   [origin=predictive method=joback]
-Pc          62.590;      // bar [origin=predictive method=joback]
-omega       0.9293;      // -   [origin=predictive method=lee-kesler]
-Tb          591.14;      // K   [origin=predictive method=joback]
-HvapTb      60978.0;      // J/mol [origin=predictive method=joback]
+Tb          552.15;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      69196.2;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.8977768  2018.6733  -139.508);
+    Trange        (460.0  572.2);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1912.2988 -1.9819643 0.00071902721);
+    Trange        (460.0  552.2);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -10.840582;
+        B     2369.585;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  460.0;
+        Tmax  552.2;
+    }
+}
+surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
+{
+    A     0.053167136;
+    B     0;
+    Tc    849.46;
+    n     0.51613;
+    Tmin  460.0;
+    Tmax  552.2;
 }
 idealGasHeatCapacity
 {
@@ -27,14 +53,16 @@ idealGasHeatCapacity
     coefficients  (26.01 0.3356 -0.00024686 7.138e-08);
     Trange        (200 1000);
 }
-groups
-{
-    unifac ( { group COOH; count 2; } { group C_C; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
-    joback ( { group tC; count 2; } { group COOH; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
-}
-aliases     ( "but-2-ynedioic acid" "2-butynedioic acid" "butynedioic acid" "acetylenedicarboxylate" "acetylenedicarboxylic acid (8ci)" "928-04-1 (potassium salt)" "acetylenedicarboxylate;but-2-ynedioate;but-2-ynedioic acid;butynedioic acid;acetylenedicarboxylicacid;2-butynedioic acid;acetylenedicarboxylic acid;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -554130.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     389.81;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-502220.0
 }
+groups
+{
+    unifac ( { group COOH; count 2; } { group C_C; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group COOH; count 2; } { group CtripleC; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group tC; count 2; } { group COOH; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "but-2-ynedioic acid" "2-butynedioic acid" "butynedioic acid" "acetylenedicarboxylate" "acetylenedicarboxylic acid (8ci)" "928-04-1 (potassium salt)" "acetylenedicarboxylate;but-2-ynedioate;but-2-ynedioic acid;butynedioic acid;acetylenedicarboxylicacid;2-butynedioic acid;acetylenedicarboxylic acid;" );

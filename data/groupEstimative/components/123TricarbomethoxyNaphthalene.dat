@@ -1,0 +1,57 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,2,3-tricarbomethoxy naphthalene  (C16H14O6)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        123TricarbomethoxyNaphthalene;
+formula     C16H14O6;
+reviewStatus interim;
+InChIKey    UTQFTYFEODSBMV-UHFFFAOYSA-N;
+MW          302.282;      // g/mol [origin=calculated method=formula-sum]
+Tc          889.81;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          20.512;      // bar [origin=predictive method=joback]
+omega       1.0858;      // -   [origin=derived method=lee-kesler]
+Tb          696.88;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      71620.5;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.3049996  2399.4789  -138.766);
+    Trange        (370.0  716.9);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1629.9302 -1.4069279 0.00043811874);
+    Trange        (370.0  696.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.8761879  0.00115871  0);
+    Trange        (370.0  696.9);
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.8669854;
+        D     -4.388e-05;
+        E     0;
+        Tmin  370.0;
+        Tmax  696.9;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.064275642;
+    B     0;
+    Tc    1072.12;
+    n     1.60418;
+    Tmin  370.0;
+    Tmax  696.9;
+}

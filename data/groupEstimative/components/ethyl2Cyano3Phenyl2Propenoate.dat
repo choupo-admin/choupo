@@ -1,0 +1,76 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Ethyl 2-cyano-3-phenyl-2-propenoate  (C12H11NO2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        ethyl2Cyano3Phenyl2Propenoate;
+formula     C12H11NO2;
+reviewStatus interim;
+InChIKey    KCDAMWRCUXGACP-UHFFFAOYSA-N;
+MW          201.225;      // g/mol [origin=calculated method=formula-sum]
+Tc          796.53;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          24.950;      // bar [origin=predictive method=joback]
+omega       0.7471;      // -   [origin=derived method=lee-kesler]
+Tb          591.73;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      62669.0;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.5353785  2194.6694  -107.215);
+    Trange        (330.0  611.7);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1415.1291 -1.1221282 0.00033810967);
+    Trange        (330.0  591.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.392986  0.00148397  0);
+    Trange        (330.0  591.7);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.987538;
+        B     2485.1714;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  330.0;
+        Tmax  591.7;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.7562642;
+        D     -0.00048754;
+        E     0;
+        Tmin  330.0;
+        Tmax  591.7;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.058107111;
+    B     0;
+    Tc    910.35;
+    n     1.08858;
+    Tmin  330.0;
+    Tmax  591.7;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-45.39452 1.1275459 -0.00083037996 2.4389299e-07);
+    Trange        (298.15  1000);
+}

@@ -1,0 +1,61 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Acetamide, 2-(benzoyloxy)-N,N-bis(2-methylpropyl)-  (C17H25NO3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        acetamide2BenzoyloxyNNBis2Methylpropyl;
+formula     C17H25NO3;
+reviewStatus interim;
+InChIKey    KXYFWLVSYHRZJL-UHFFFAOYSA-N;
+MW          291.391;      // g/mol [origin=calculated method=formula-sum]
+Tc          890.39;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          16.838;      // bar [origin=predictive method=joback]
+omega       0.9665;      // -   [origin=derived method=lee-kesler]
+Tb          698.97;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      68286.4;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.0970107  2292.7195  -138.578);
+    Trange        (200.0  719.0);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1362.5098 -1.1326272 0.00035515997);
+    Trange        (200.0  699.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.9113105  0.00114081  0);
+    Trange        (200.0  699.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -16.212061;
+        B     3963.7129;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  699.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.7517884;
+        D     -0.00049573;
+        E     0;
+        Tmin  200.0;
+        Tmax  699.0;
+    }
+}

@@ -1,0 +1,17 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,7-Naphthalenedisulfonic acid, 3,6-dichloro-4,5-dihydroxy-  (C10H6Cl2O8S2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        27NaphthalenedisulfonicAcid36Dichloro45Dihydroxy;
+formula     C10H6Cl2O8S2;
+reviewStatus interim;
+InChIKey    MUVMOZAAOKBDPR-UHFFFAOYSA-N;
+MW          389.170;      // g/mol [origin=calculated method=formula-sum]
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (3421.4356 -5.740457 0.0031982918);
+    Trange        (200.0  550.0);
+}

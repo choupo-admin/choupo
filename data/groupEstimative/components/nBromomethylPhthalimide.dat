@@ -1,0 +1,70 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: N-(Bromomethyl)phthalimide  (C9H6BrNO2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        nBromomethylPhthalimide;
+formula     C9H6BrNO2;
+reviewStatus interim;
+InChIKey    UUSLLECLCKTJQF-UHFFFAOYSA-N;
+MW          240.056;      // g/mol [origin=calculated method=formula-sum]
+Tc          889.77;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          44.983;      // bar [origin=predictive method=joback]
+omega       0.8044;      // -   [origin=derived method=lee-kesler]
+Tb          638.37;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      63010.4;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.304045  2287.6008  -106.162);
+    Trange        (430.0  658.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.201351  0.0015548  0);
+    Trange        (430.0  638.4);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -11.872822;
+        B     2236.217;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  430.0;
+        Tmax  638.4;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.8972008;
+        D     -0.00037031;
+        E     0;
+        Tmin  430.0;
+        Tmax  638.4;
+    }
+}
+surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
+{
+    A     0.069835664;
+    B     0;
+    Tc    982.11;
+    n     1.29594;
+    Tmin  430.0;
+    Tmax  638.4;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-15.520957 0.71357145 -0.00055869139 1.7113239e-07);
+    Trange        (298.15  1000);
+}

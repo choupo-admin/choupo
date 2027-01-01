@@ -1,0 +1,11 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3-Phorbinepropanoic acid, 9-ethenyl-14-ethyl-21-(methoxycarbonyl)-4,8,13,18-tetramethyl-20-oxo-, methyl ester, (3S,4S,21R)-  (C36H38N4O5)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        3PhorbinepropanoicAcid9Ethenyl14Ethyl21Methoxycarbonyl481318;
+formula     C36H38N4O5;
+reviewStatus interim;
+InChIKey    IWKYEJKHXKRZIJ-FQCHGZAQSA-N;
+MW          606.723;      // g/mol [origin=calculated method=formula-sum]

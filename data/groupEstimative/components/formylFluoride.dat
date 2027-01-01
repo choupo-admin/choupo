@@ -1,0 +1,70 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: formyl fluoride  (CHFO)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        formylFluoride;
+formula     CHFO;
+reviewStatus interim;
+InChIKey    NHGVZTMBVDFPHJ-UHFFFAOYSA-N;
+MW          48.016;      // g/mol [origin=calculated method=formula-sum]
+Tc          360.56;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          60.561;      // bar [origin=predictive method=joback]
+omega       0.2726;      // -   [origin=derived method=lee-kesler]
+Tb          226.75;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      20626.8;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.3802589  913.22682  -17.9911);
+    Trange        (200.0  246.8);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1916.9528 -3.8095605 0.002782837);
+    Trange        (200.0  230.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.361667  0.00033865  0);
+    Trange        (200.0  230.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -10.796175;
+        B     674.61755;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  230.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.173382;
+        D     -0.00227135;
+        E     0;
+        Tmin  200.0;
+        Tmax  230.0;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.12261209;
+    B     0;
+    Tc    360.56;
+    n     1.54514;
+    Tmin  200.0;
+    Tmax  230.0;
+}

@@ -1,0 +1,73 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Diethyl trichloromethyl phosphonate  (C5H10Cl3O3P)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        diethylTrichloromethylPhosphonate;
+formula     C5H10Cl3O3P;
+reviewStatus interim;
+InChIKey    RVAQSYWDOSHWGP-UHFFFAOYSA-N;
+MW          255.456;      // g/mol [origin=calculated method=formula-sum]
+Tb          520.08;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      54332.5;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.7258982  2123.5028  -70.2055);
+    Trange        (200.0  540.1);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1605.6392 -1.1123814 0.00031443809);
+    Trange        (200.0  520.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.5910523  0.00080113  0);
+    Trange        (200.0  520.1);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.339256;
+        B     1978.0189;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  520.1;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.8351462;
+        D     -0.00104169;
+        E     0;
+        Tmin  200.0;
+        Tmax  520.1;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.053827473;
+    B     0;
+    Tc    800.13;
+    n     1.20505;
+    Tmin  200.0;
+    Tmax  520.1;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (72.991051 0.46212371 -0.00017390968 -5.6808156e-09);
+    Trange        (298.15  1000);
+}

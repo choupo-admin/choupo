@@ -16,30 +16,12 @@ CAS         4466-76-6;
 InChIKey    WIZKHVAHCCDUKT-UHFFFAOYSA-N;
 jobackIncomplete   true;   // group atoms do not close the formula
 MW          256.304;      // g/mol [origin=calculated method=formula-sum]
-Tc          969.75;      // K   [origin=predictive method=joback]
-Pc          25.585;      // bar [origin=predictive method=joback]
-omega       0.6524;      // -   [origin=predictive method=lee-kesler]
-Tb          709.30;      // K   [origin=predictive method=joback]
-HvapTb      64697.0;      // J/mol [origin=predictive method=joback]
+// no Joback value: the groups below do not cover the whole molecule
 
-vaporPressure
-{
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
-}
-idealGasHeatCapacity
-{
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-119.22 1.5484 -0.00140304 5.057e-07);
-    Trange        (200 1000);
-}
 groups
 {
     unifac ( { group ACH; count 11; } { group AC; count 7; } { group CHO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 11; } { group AC; count 7; } { group CHO; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group dCH_ring; count 11; } { group dC_ring; count 7; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "benzo[c]phenanthrene-5-carbaldehyde" "benzo(c)phenanthrene-8-carboxaldehyde" );
-standardThermochemistry
-{
-    dHf_298   416290.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     525.34;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=556530.0
-}

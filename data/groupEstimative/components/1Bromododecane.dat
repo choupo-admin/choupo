@@ -1,40 +1,92 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 1-bromododecane  (C12H25Br, CAS 143-15-7)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 1-bromododecane  (C12H25Br)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        1Bromododecane;
 formula     C12H25Br;
+reviewStatus interim;
 CAS         143-15-7;
 InChIKey    PBLNBZIONSLZBU-UHFFFAOYSA-N;
 MW          249.236;      // g/mol [origin=calculated method=formula-sum]
-Tc          714.99;      // K   [origin=predictive method=joback]
+Tc          731.52;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          18.887;      // bar [origin=predictive method=joback]
-omega       0.7127;      // -   [origin=predictive method=lee-kesler]
-Tb          540.32;      // K   [origin=predictive method=joback]
-HvapTb      48741.0;      // J/mol [origin=predictive method=joback]
+omega       0.7127;      // -   [origin=derived method=lee-kesler]
+Tb          552.81;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      54860.0;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.2684042  1937.8241  -98.2093);
+    Trange        (270.0  572.8);
+}
+liquidDensity
+{
+    model         polynomial;   // measured-fit
+    // sources: doi:10.1021/je700015t doi:10.1021/je900227j
+    coefficients  (1269.3984 -0.70862441 -0.00025316282);
+    Trange        (270.0  552.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // measured-fit
+    // sources: doi:10.1007/s10765-016-2064-y
+    coefficients  (0  0  5.4418938  0.00213699  -1.004e-06);
+    Trange        (270.0  552.8);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.865896;
+        B     1843.625;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  270.0;
+        Tmax  552.8;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.7720268;
+        D     -0.00108811;
+        E     0;
+        Tmin  270.0;
+        Tmax  552.8;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.051700302;
+    B     0;
+    Tc    850.48;
+    n     1.33945;
+    Tmin  270.0;
+    Tmax  552.8;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (0.171 1.18202 -0.0007004 1.657e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, expected within the project tolerance at 298.15 K; group-contribution shape
+    coefficients  (-44.579541 1.3699044 -0.00086246213 2.2086623e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -264680.0;      // J/mol ideal-gas [origin=predictive method=joback]
+    s_298     674.47;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=64480.0
 }
 groups
 {
     unifac ( { group CH3; count 1; } { group CH2; count 11; } { group Br; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 11; } { group Br; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2; count 11; } { group Br; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1-bromanyldodecane" "dodecyl bromide" "lauryl bromide" "n-dodecyl bromide" "dodecane, 1-bromo-" "bromododecane" "1-bromo-dodecane" "1-bromo-n-dodecane" "dodecane, 1-bromo-;lauryl bromide;1-bromo-dodecane;" );
-standardThermochemistry
-{
-    dHf_298   -264680.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     674.47;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=64480.0
-}

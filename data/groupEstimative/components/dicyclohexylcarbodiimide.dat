@@ -1,0 +1,70 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Dicyclohexylcarbodiimide  (C13H22N2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        dicyclohexylcarbodiimide;
+formula     C13H22N2;
+reviewStatus interim;
+InChIKey    QOSSAOTZNIDXMA-UHFFFAOYSA-N;
+MW          206.333;      // g/mol [origin=calculated method=formula-sum]
+Tc          792.72;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          20.181;      // bar [origin=predictive method=joback]
+omega       0.4695;      // -   [origin=derived method=lee-kesler]
+Tb          574.00;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      56280.4;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.2983979  2065.2278  -92.8918);
+    Trange        (310.0  594.0);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1206.1351 -0.87522064 0.00024777541);
+    Trange        (310.0  574.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.4686631  0.0014191  0);
+    Trange        (310.0  574.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.918531;
+        B     2418.1514;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  310.0;
+        Tmax  574.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.7347406;
+        D     -0.00087797;
+        E     0;
+        Tmin  310.0;
+        Tmax  574.0;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.054515171;
+    B     0;
+    Tc    883.07;
+    n     1.23034;
+    Tmin  310.0;
+    Tmax  574.0;
+}

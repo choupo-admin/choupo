@@ -1,40 +1,90 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 2-acetyl-5-bromothiophene  (C6H5BrOS, CAS 5370-25-2)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 1-(5-Bromo-2-thienyl)-ethanone  (C6H5BrOS)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        2Acetyl5Bromothiophene;
 formula     C6H5BrOS;
+reviewStatus interim;
 CAS         5370-25-2;
 InChIKey    IGBZCOWXSCWSHO-UHFFFAOYSA-N;
 MW          205.069;      // g/mol [origin=calculated method=formula-sum]
-Tc          784.06;      // K   [origin=predictive method=joback]
+Tc          771.34;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          50.086;      // bar [origin=predictive method=joback]
-omega       0.5317;      // -   [origin=predictive method=lee-kesler]
-Tb          532.97;      // K   [origin=predictive method=joback]
-HvapTb      50417.0;      // J/mol [origin=predictive method=joback]
+omega       0.5317;      // -   [origin=derived method=lee-kesler]
+Tb          524.32;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      52414.6;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.59629  2116.0628  -63.3644);
+    Trange        (370.0  544.3);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (2059.3861 -1.6105818 0.00048327502);
+    Trange        (370.0  524.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.9739302  0.0013786  0);
+    Trange        (370.0  524.3);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.629496;
+        B     1863.0393;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  370.0;
+        Tmax  524.3;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.8836354;
+        D     -0.00070388;
+        E     0;
+        Tmin  370.0;
+        Tmax  524.3;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.063789747;
+    B     0;
+    Tc    806.65;
+    n     0.894507;
+    Tmin  370.0;
+    Tmax  524.3;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (12.54 0.52563 -0.00039728 1.2036e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (0.019785156 0.57941246 -0.0004534392 1.407415e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -34720.0;      // J/mol ideal-gas [origin=predictive method=joback]
+    s_298     422.47;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=9820.0
 }
 groups
 {
     unifac ( { group CH3CO; count 1; } { group Br; count 1; } { group C4H2S; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 2; } { group CH3CO; count 1; } { group Br; count 1; } { group AC2S; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group dCH_ring; count 2; } { group dC_ring; count 2; } { group Br; count 1; } { group CdO; count 1; } { group S_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1-(5-bromanylthiophen-2-yl)ethanone" "1-(5-bromothiophen-2-yl)ethanone" "5-bromo-2-thienyl methyl ketone" "2-acetyl-5-bromo thiophene" "2-acetyl-5-bromo-thiophene" "1-(5-bromo-2-thienyl)ethan-1-one" "ethanone, 1-(5-bromo-2-thienyl)-" "1-(5-bromo-thiophen-2-yl)-ethanone" "1-(5-bromothiophen-2-yl)ethan-1-one" "5-bromo-2-acetylthiophene" "igbzcowxscwsho-uhfffaoysa-" "ketone, 5-bromo-2-thienyl methyl" );
-standardThermochemistry
-{
-    dHf_298   -34720.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     422.47;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=9820.0
-}

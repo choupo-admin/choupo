@@ -1,40 +1,92 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: ibuprofen  (C13H18O2, CAS 15687-27-1)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: ibuprofen  (C13H18O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        ibuprofen;
 formula     C13H18O2;
+reviewStatus interim;
 CAS         15687-27-1;
 InChIKey    HEFNNWSXXWATRW-UHFFFAOYSA-N;
 MW          206.285;      // g/mol [origin=calculated method=formula-sum]
-Tc          891.47;      // K   [origin=predictive method=joback]
+Tc          757.36;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          23.912;      // bar [origin=predictive method=joback]
-omega       0.8512;      // -   [origin=predictive method=lee-kesler]
-Tb          673.33;      // K   [origin=predictive method=joback]
-HvapTb      63858.0;      // J/mol [origin=predictive method=joback]
+omega       0.8512;      // -   [origin=derived method=lee-kesler]
+Tb          572.04;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      66662.6;      // J/mol [origin=derived method=Clapeyron]
+Tm          347.70;      // K   [origin=measured doi=10.1016/j.fluid.2014.10.033,10.1016/j.tca.2010.05.009,10.1021/je034228o,10.1021/je049551l,10.1021/je900342a]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.9331162  2281.6685  -108.98);
+    Trange        (347.7  592.0);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1306.8301 -1.0199267 0.00030368675);
+    Trange        (347.7  572.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.5101484  0.00137875  0);
+    Trange        (347.7  572.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -14.859755;
+        B     3370.4395;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  347.7;
+        Tmax  572.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.7254272;
+        D     -0.00071164;
+        E     0;
+        Tmin  347.7;
+        Tmax  572.0;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.044735849;
+    B     0;
+    Tc    880.06;
+    n     0.900659;
+    Tmin  347.7;
+    Tmax  572.0;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-27.299 1.16306 -0.00072656 1.711e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-46.151922 1.2752635 -0.00086596224 2.3840034e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -426443.0;      // J/mol ideal gas [network, indicative only]
+    s_298     599.362;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 97457.0; }
 }
 groups
 {
     unifac ( { group CH3; count 3; } { group CH; count 1; } { group ACH; count 4; } { group ACCH2; count 1; } { group ACCH; count 1; } { group COOH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 3; } { group CH; count 1; } { group ACH; count 4; } { group ACCH2; count 1; } { group ACCH; count 1; } { group COOH; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 3; } { group CH2; count 1; } { group CH; count 2; } { group dCH_ring; count 4; } { group dC_ring; count 2; } { group COOH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-[4-(2-methylpropyl)phenyl]propanoic acid" "brufen" "motrin" "dolgit" "liptan" "nuprin" "butylenin" "ibuprocin" "anflagen" "buburone" "ibumetin" "lamidon" );
-standardThermochemistry
-{
-    dHf_298   -447420.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     583.87;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-187430.0
-}

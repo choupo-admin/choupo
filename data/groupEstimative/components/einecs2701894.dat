@@ -11,16 +11,8 @@ formula     C16H29N3O4;
 CAS         68412-44-2;
 InChIKey    RQLFGXJYPQMHRV-UHFFFAOYSA-N;
 MW          327.425;      // g/mol [origin=calculated method=formula-sum]
-Tc          1190.07;      // K   [origin=predictive method=joback]
-Pc          18.108;      // bar [origin=predictive method=joback]
-omega       1.1928;      // -   [origin=predictive method=lee-kesler]
-Tb          949.10;      // K   [origin=predictive method=joback]
-HvapTb      99860.0;      // J/mol [origin=predictive method=joback]
+// Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
 
-vaporPressure
-{
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
-}
 idealGasHeatCapacity
 {
     model         polynomial;   // J/(mol K), T in K [est: joback_gc]
@@ -35,6 +27,7 @@ groups
 aliases     ( "3-[3-(3-azanylpropyl)-2,4,8,10-tetraoxaspiro[5.5]undecan-9-yl]propan-1-amine;prop-2-enenitrile" "3,9-bis(3-aminopropyl)-2,4,8,10-tetraoxaspiro(5,5)undecane, acrylonitrile addition product" "2-propenenitrile, reaction products with 2,4,8,10-tetraoxaspiro(5.5)undecane-3,9-dipropanamine" "3-[9-(3-aminopropyl)-2,4,8,10-tetraoxaspiro[5.5]undecan-3-yl]propan-1-amine; prop-2-enenitrile" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -545600.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     732.61;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=36320.0
 }

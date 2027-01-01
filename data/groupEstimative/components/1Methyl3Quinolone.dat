@@ -1,0 +1,70 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1-Methyl-3-quinolone  (C10H11NO)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        1Methyl3Quinolone;
+formula     C10H11NO;
+reviewStatus interim;
+InChIKey    PIJQKHPEUKEMRD-UHFFFAOYSA-N;
+MW          161.204;      // g/mol [origin=calculated method=formula-sum]
+Tc          814.64;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          36.029;      // bar [origin=predictive method=joback]
+omega       0.5513;      // -   [origin=derived method=lee-kesler]
+Tb          570.29;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      57187.1;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.4968626  2196.0936  -81.3028);
+    Trange        (200.0  590.3);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1380.5497 -0.97483548 0.00027663617);
+    Trange        (200.0  570.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.1524226  0.00142694  0);
+    Trange        (200.0  570.3);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.012811;
+        B     2052.2983;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  570.3;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.7226168;
+        D     -0.00051741;
+        E     0;
+        Tmin  200.0;
+        Tmax  570.3;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.065203729;
+    B     0;
+    Tc    877.36;
+    n     1.02536;
+    Tmin  200.0;
+    Tmax  570.3;
+}

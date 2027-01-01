@@ -1,0 +1,51 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: imidazole, 2-(2-pyridyl)-  (C8H7N3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        imidazole22Pyridyl;
+formula     C8H7N3;
+reviewStatus interim;
+InChIKey    SZXUTTGMFUSMCE-UHFFFAOYSA-N;
+MW          145.165;      // g/mol [origin=calculated method=formula-sum]
+Tc          966.95;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          54.225;      // bar [origin=predictive method=joback]
+omega       0.5373;      // -   [origin=derived method=lee-kesler]
+Tb          654.05;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      64698.0;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.2303339  2259.2292  -119.276);
+    Trange        (200.0  674.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.1497787  0.0014563  0);
+    Trange        (200.0  654.1);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -15.216444;
+        B     3571.8767;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  654.1;
+    }
+}
+surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
+{
+    A     0.085698958;
+    B     0;
+    Tc    1006.24;
+    n     1.67436;
+    Tmin  200.0;
+    Tmax  654.1;
+}

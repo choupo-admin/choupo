@@ -1,0 +1,12 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: quercetin  (C15H10O7)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        quercetin;
+formula     C15H10O7;
+reviewStatus interim;
+InChIKey    REFJWTPEDVJJIY-UHFFFAOYSA-N;
+MW          302.238;      // g/mol [origin=calculated method=formula-sum]
+Tm          595.15;      // K   [origin=measured doi=10.1021/je7001094]

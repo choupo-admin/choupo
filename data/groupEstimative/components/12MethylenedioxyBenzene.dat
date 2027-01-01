@@ -1,0 +1,77 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,2-Methylenedioxy-benzene  (C7H6O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        12MethylenedioxyBenzene;
+formula     C7H6O2;
+reviewStatus interim;
+InChIKey    FTNJQNQLEGKTGD-UHFFFAOYSA-N;
+MW          122.123;      // g/mol [origin=calculated method=formula-sum]
+Tc          669.16;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          48.971;      // bar [origin=predictive method=joback]
+omega       0.4104;      // -   [origin=derived method=lee-kesler]
+Tb          444.01;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      41070.4;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.261419  1664.3876  -52.9171);
+    Trange        (200.0  464.0);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1554.1413 -1.324715 0.00045331799);
+    Trange        (200.0  444.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.8913817  0.00101559  0);
+    Trange        (200.0  444.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -10.79133;
+        B     1289.1606;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  444.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.7410352;
+        D     -0.00050014;
+        E     0;
+        Tmin  200.0;
+        Tmax  444.0;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.067097057;
+    B     0;
+    Tc    683.10;
+    n     0.886358;
+    Tmin  200.0;
+    Tmax  444.0;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -188892.0;      // J/mol ideal gas [network, indicative only]
+    s_298     384.922;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 56905.0; }
+}

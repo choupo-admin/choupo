@@ -1,0 +1,29 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,2-Cyclopropanedicarboxylic acid, 2-chloro-1-methyl-  (C6H7ClO4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        12CyclopropanedicarboxylicAcid2Chloro1Methyl;
+formula     C6H7ClO4;
+reviewStatus interim;
+InChIKey    UGYGQUBJCWDMND-NTSWFWBYSA-N;
+MW          178.568;      // g/mol [origin=calculated method=formula-sum]
+Tc          835.49;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          46.530;      // bar [origin=predictive method=joback]
+omega       1.0346;      // -   [origin=derived method=lee-kesler]
+Tb          616.32;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      75936.4;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.9749557  2364.7757  -140.436);
+    Trange        (200.0  636.3);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1811.2318 -1.4878772 0.00047189996);
+    Trange        (200.0  616.3);
+}

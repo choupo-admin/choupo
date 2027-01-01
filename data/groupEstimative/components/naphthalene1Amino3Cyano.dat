@@ -1,0 +1,64 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: naphthalene, 1-amino-3-cyano-  (C11H8N2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        naphthalene1Amino3Cyano;
+formula     C11H8N2;
+reviewStatus interim;
+InChIKey    XCJZOOWUCHTLMX-UHFFFAOYSA-N;
+MW          168.199;      // g/mol [origin=calculated method=formula-sum]
+Tc          965.07;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          34.765;      // bar [origin=predictive method=joback]
+omega       0.7545;      // -   [origin=derived method=lee-kesler]
+Tb          700.14;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      53708.5;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.4448876  2066.7389  -99.2001);
+    Trange        (200.0  720.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.1955369  0.00150233  0);
+    Trange        (200.0  700.1);
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.8571908;
+        D     0.00011159;
+        E     0;
+        Tmin  200.0;
+        Tmax  700.1;
+    }
+}
+surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
+{
+    A     0.076582509;
+    B     0;
+    Tc    1077.14;
+    n     1.26867;
+    Tmin  200.0;
+    Tmax  700.1;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-68.511797 1.1059643 -0.00087491827 2.7581241e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   297390.0;      // J/mol ideal gas [network, indicative only]
+    s_298     398.265;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 94039.0; }
+}

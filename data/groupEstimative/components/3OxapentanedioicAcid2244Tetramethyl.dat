@@ -1,0 +1,44 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3-Oxapentanedioic acid, 2,2,4,4-tetramethyl-  (C8H14O5)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        3OxapentanedioicAcid2244Tetramethyl;
+formula     C8H14O5;
+reviewStatus interim;
+InChIKey    RJYYBURLNQJOMQ-UHFFFAOYSA-N;
+MW          190.195;      // g/mol [origin=calculated method=formula-sum]
+Tc          775.33;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          31.315;      // bar [origin=predictive method=joback]
+omega       1.0748;      // -   [origin=derived method=lee-kesler]
+Tb          589.48;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      78690.4;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (5.2782995  2350.2792  -143.729);
+    Trange        (200.0  609.5);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1565.9477 -1.3306246 0.00043657545);
+    Trange        (200.0  589.5);
+}
+surfaceTension   // network, screening only
+{
+    A     0.056256444;
+    B     0;
+    Tc    906.90;
+    n     1.08427;
+    Tmin  200.0;
+    Tmax  589.5;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (22.403203 0.81546161 -0.00043752863 7.4002618e-08);
+    Trange        (298.15  1000);
+}

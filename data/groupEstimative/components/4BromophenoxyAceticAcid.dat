@@ -14,7 +14,7 @@ MW          231.045;      // g/mol [origin=calculated method=formula-sum]
 Tc          887.04;      // K   [origin=predictive method=joback]
 Pc          42.775;      // bar [origin=predictive method=joback]
 omega       0.9157;      // -   [origin=predictive method=lee-kesler]
-Tb          648.39;      // K   [origin=predictive method=joback]
+Tb          648.39;      // K   [origin=predictive method=joback]  indicative only: Joback runs 40-60 K high here
 HvapTb      62349.0;      // J/mol [origin=predictive method=joback]
 
 vaporPressure
@@ -30,11 +30,13 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group ACH; count 4; } { group AC; count 2; } { group CH2O; count 1; } { group COOH; count 1; } { group Br; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 4; } { group AC; count 2; } { group CH2O; count 1; } { group COOH; count 1; } { group Br; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2; count 1; } { group dCH_ring; count 4; } { group dC_ring; count 2; } { group Br; count 1; } { group O; count 1; } { group COOH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-(4-bromanylphenoxy)ethanoic acid" "p-bromophenoxyacetic acid" "4-bromophenoxyacetic acid" "2-(4-bromophenoxy)acetic acid" "p-bromophenoxyacetate" "acetic acid, (4-bromophenoxy)-" "p-bromophenoxyacetic acvid" "acetic acid, 2-(4-bromophenoxy)-" "acetic acid, (p-bromophenoxy)-" "szebgaqwwsuoht-uhfffaoysa-" "aceticacid, 2-(4-bromophenoxy)-" "acetic acid, (p-bromophenoxy)- (8ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -439550.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     470.47;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-315330.0
 }

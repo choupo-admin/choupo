@@ -1,0 +1,20 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: guanidine, N,N'-diacetyl-  (C5H9N3O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        guanidineNNDiacetyl;
+formula     C5H9N3O2;
+reviewStatus interim;
+InChIKey    JNLYJTIJWMFCCQ-UHFFFAOYSA-N;
+MW          143.146;      // g/mol [origin=calculated method=formula-sum]
+Tb          726.99;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      75161.4;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.1992189  2367.3621  -162.458);
+    Trange        (200.0  747.0);
+}

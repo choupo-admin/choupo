@@ -1,40 +1,78 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: flurbiprofen  (C15H13FO2, CAS 5104-49-4)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 2-(2-fluoro-4-biphenylyl)propanoic acid  (C15H13FO2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        flurbiprofen;
 formula     C15H13FO2;
+reviewStatus interim;
 CAS         5104-49-4;
 InChIKey    SYTBZMRGLBWNTM-UHFFFAOYSA-N;
 MW          244.265;      // g/mol [origin=calculated method=formula-sum]
-Tc          987.86;      // K   [origin=predictive method=joback]
+Tc          831.56;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          25.663;      // bar [origin=predictive method=joback]
-omega       0.9436;      // -   [origin=predictive method=lee-kesler]
-Tb          750.46;      // K   [origin=predictive method=joback]
-HvapTb      70819.0;      // J/mol [origin=predictive method=joback]
+omega       0.9436;      // -   [origin=derived method=lee-kesler]
+Tb          631.73;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      69754.0;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.6012848  2313.2115  -128.368);
+    Trange        (390.0  651.7);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1542.2784 -1.2197598 0.00035881658);
+    Trange        (390.0  631.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.66277  0.00107697  0);
+    Trange        (390.0  631.7);
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.9400304;
+        D     8.697e-05;
+        E     0;
+        Tmin  390.0;
+        Tmax  631.7;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.052732434;
+    B     0;
+    Tc    971.88;
+    n     0.928987;
+    Tmin  390.0;
+    Tmax  631.7;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-40.95 1.22052 -0.00081272 2.016e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-66.600426 1.4058213 -0.0010860605 3.4000808e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -396145.5;      // J/mol ideal gas [network, indicative only]
+    s_298     581.162;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 116317.0; }
 }
 groups
 {
     unifac ( { group CH3; count 1; } { group ACH; count 8; } { group AC; count 2; } { group ACCH; count 1; } { group COOH; count 1; } { group ACF; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group ACH; count 8; } { group AC; count 2; } { group ACCH; count 1; } { group COOH; count 1; } { group ACF; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH; count 1; } { group dCH_ring; count 8; } { group dC_ring; count 4; } { group F; count 1; } { group COOH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-(3-fluoranyl-4-phenyl-phenyl)propanoic acid" "ansaid" "froben" "cebutid" "ocufen" "flugalin" "flurofen" "adofeed" "anside" "antadys" "ocuflur" "froben sr" );
-standardThermochemistry
-{
-    dHf_298   -454470.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     590.41;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-260180.0
-}

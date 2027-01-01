@@ -1,25 +1,35 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: n-[n-(trifluoroacetyl)glycylglycine  (C6H7F3N2O4, CAS 400-58-8)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: N -[N -(trifluoroacetyl)glycyl]glycine  (C6H7F3N2O4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        nNTrifluoroacetylGlycylglycine;
 formula     C6H7F3N2O4;
+reviewStatus interim;
 CAS         400-58-8;
 InChIKey    UWXMXPPHLZYYPM-UHFFFAOYSA-N;
 MW          228.126;      // g/mol [origin=calculated method=formula-sum]
-Tc          877.73;      // K   [origin=predictive method=joback]
+Tc          636.25;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          35.899;      // bar [origin=predictive method=joback]
-omega       1.4471;      // -   [origin=predictive method=lee-kesler]
-Tb          685.05;      // K   [origin=predictive method=joback]
-HvapTb      68731.0;      // J/mol [origin=predictive method=joback]
+omega       1.4471;      // -   [origin=derived method=lee-kesler]
+Tb          496.58;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      34940.6;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (3.1516541  1337.1883  -71.5243);
+    Trange        (200.0  516.6);
+}
+surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
+{
+    A     0.10698984;
+    B     0;
+    Tc    763.96;
+    n     1.47656;
+    Tmin  200.0;
+    Tmax  496.6;
 }
 idealGasHeatCapacity
 {
@@ -27,14 +37,16 @@ idealGasHeatCapacity
     coefficients  (8.132 0.8822 -0.000656 1.7982e-07);
     Trange        (200 1000);
 }
-groups
-{
-    unifac ( { group COOH; count 1; } { group CF3; count 1; } { group CONHCH2; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
-    joback ( { group CH2; count 2; } { group C; count 1; } { group F; count 3; } { group CdO; count 2; } { group COOH; count 1; } { group NH; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
-}
-aliases     ( "2-[2-[2,2,2-tris(fluoranyl)ethanoylamino]ethanoylamino]ethanoic acid" "n-(n-(trifluoroacetyl)glycylglycine" "2-[[2-[(2,2,2-trifluoroacetyl)amino]acetyl]amino]acetic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1232740.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     633.79;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-1004920.0
 }
+groups
+{
+    unifac ( { group COOH; count 1; } { group CF3; count 1; } { group CONHCH2; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group COOH; count 1; } { group CF3; count 1; } { group CONHCH2; count 2; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2; count 2; } { group C; count 1; } { group F; count 3; } { group CdO; count 2; } { group COOH; count 1; } { group NH; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2-[2-[2,2,2-tris(fluoranyl)ethanoylamino]ethanoylamino]ethanoic acid" "n-(n-(trifluoroacetyl)glycylglycine" "2-[[2-[(2,2,2-trifluoroacetyl)amino]acetyl]amino]acetic acid" );

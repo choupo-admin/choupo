@@ -1,25 +1,73 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: perfluorohexyl iodide  (C6F13I, CAS 355-43-1)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: perfluorohexyl iodide  (C6F13I)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        perfluorohexylIodide;
 formula     C6F13I;
+reviewStatus interim;
 CAS         355-43-1;
 InChIKey    BULLJMKUVKYZDJ-UHFFFAOYSA-N;
-MW          445.94;      // g/mol [origin=calculated method=formula-sum]
-Tc          548.01;      // K   [origin=predictive method=joback]
+MW          445.944;      // g/mol [origin=calculated method=formula-sum]
+Tc          531.05;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          19.119;      // bar [origin=predictive method=joback]
-omega       0.5051;      // -   [origin=predictive method=lee-kesler]
-Tb          401.15;      // K   [origin=predictive method=joback]
-HvapTb      19926.0;      // J/mol [origin=predictive method=joback]
+omega       0.5051;      // -   [origin=derived method=lee-kesler]
+Tb          388.73;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      35959.2;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (3.94642  1249.3798  -71.69);
+    Trange        (200.0  408.7);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (3020.939 -3.9761847 0.0019634284);
+    Trange        (200.0  388.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.4591067  0.00165727  0);
+    Trange        (200.0  388.7);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -11.498534;
+        B     1455.4182;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  388.7;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -2.1129704;
+        D     -0.00234948;
+        E     0;
+        Tmin  200.0;
+        Tmax  388.7;
+    }
+}
+surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
+{
+    A     0.11803907;
+    B     0;
+    Tc    598.05;
+    n     2.70321;
+    Tmin  200.0;
+    Tmax  388.7;
 }
 idealGasHeatCapacity
 {
@@ -27,14 +75,16 @@ idealGasHeatCapacity
     coefficients  (-58.53 1.521 -0.001628 6.043e-07);
     Trange        (200 1000);
 }
-groups
-{
-    unifac ( { group I; count 1; } { group CF3; count 1; } { group CF2; count 5; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
-    joback ( { group C; count 6; } { group F; count 13; } { group I; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
-}
-aliases     ( "1,1,1,2,2,3,3,4,4,5,5,6,6-tridecakis(fluoranyl)-6-iodanyl-hexane" "tridecafluorohexyl iodide" "perfluoro-n-hexyl iodide" "tridecafluoro-1-iodohexane" "1-iodoperfluorohexane" "perfluoro-1-iodohexane" "1,1,1,2,2,3,3,4,4,5,5,6,6-tridecafluoro-6-iodohexane" "1,1,2,2-tetrahydroperfluorohexyliodide" "1-iodotridecafluorohexane" "hexane, 1,1,1,2,2,3,3,4,4,5,5,6,6-tridecafluoro-6-iodo-" "perfluorohexyliodide" "perfluoro-n-hexyliodide" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -2692230.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     624.19;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-2457730.0
 }
+groups
+{
+    unifac ( { group I; count 1; } { group CF3; count 1; } { group CF2; count 5; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group I; count 1; } { group CF3; count 1; } { group CF2; count 5; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group C; count 6; } { group F; count 13; } { group I; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1,1,1,2,2,3,3,4,4,5,5,6,6-tridecakis(fluoranyl)-6-iodanyl-hexane" "tridecafluorohexyl iodide" "perfluoro-n-hexyl iodide" "tridecafluoro-1-iodohexane" "1-iodoperfluorohexane" "perfluoro-1-iodohexane" "1,1,1,2,2,3,3,4,4,5,5,6,6-tridecafluoro-6-iodohexane" "1,1,2,2-tetrahydroperfluorohexyliodide" "1-iodotridecafluorohexane" "hexane, 1,1,1,2,2,3,3,4,4,5,5,6,6-tridecafluoro-6-iodo-" "perfluorohexyliodide" "perfluoro-n-hexyliodide" );

@@ -85,6 +85,7 @@ groups
 {
     unifac ( { group C=C; count 1; } { group Cl_C=C_; count 4; } );
     joback ( { group eC; count 2; } { group Cl; count 4; } );
+    unifacDortmund ( { group Cl_C=C_; count 4; } { group C=C; count 1; } );   // from column modfac of data/groupEstimative/compounds.csv; the atoms add up to the formula
 }
 
 provenance

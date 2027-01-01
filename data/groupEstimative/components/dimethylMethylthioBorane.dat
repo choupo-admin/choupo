@@ -1,0 +1,61 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Dimethyl(methylthio)borane  (C3H9BS)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        dimethylMethylthioBorane;
+formula     C3H9BS;
+reviewStatus interim;
+InChIKey    IRBDKNYDCMQWNI-UHFFFAOYSA-N;
+MW          87.975;      // g/mol [origin=calculated method=formula-sum]
+Tb          370.46;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      30861.0;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: boiling point within 25 K for half of the compounds
+    coefficients  (3.9084917  1296.7972  -38.1854);
+    Trange        (200.0  390.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.87669  0.00077887  0);
+    Trange        (200.0  370.5);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -11.185139;
+        B     1101.694;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  370.5;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.3449764;
+        D     -0.00217898;
+        E     0;
+        Tmin  200.0;
+        Tmax  370.5;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.068025193;
+    B     0;
+    Tc    569.94;
+    n     1.37128;
+    Tmin  200.0;
+    Tmax  370.5;
+}

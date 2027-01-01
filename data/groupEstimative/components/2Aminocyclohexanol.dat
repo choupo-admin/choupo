@@ -1,40 +1,78 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 2-aminocyclohexanol  (C6H13NO, CAS 6850-38-0)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: cyclohexane, 1-amino-2-hydroxy-  (C6H13NO)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        2Aminocyclohexanol;
 formula     C6H13NO;
+reviewStatus interim;
 CAS         6850-38-0;
 InChIKey    PQMCFTMVQORYJC-UHFFFAOYSA-N;
 MW          115.176;      // g/mol [origin=calculated method=formula-sum]
-Tc          722.74;      // K   [origin=predictive method=joback]
+Tc          677.23;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          46.089;      // bar [origin=predictive method=joback]
-omega       0.7887;      // -   [origin=predictive method=lee-kesler]
-Tb          516.47;      // K   [origin=predictive method=joback]
-HvapTb      56390.0;      // J/mol [origin=predictive method=joback]
+omega       0.7887;      // -   [origin=derived method=lee-kesler]
+Tb          483.95;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      54308.2;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.8547399  1941.2747  -83.6027);
+    Trange        (200.0  503.9);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1361.7289 -1.2795416 0.00046854661);
+    Trange        (200.0  483.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.9228813  0.00222104  0);
+    Trange        (200.0  483.9);
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.446532;
+        D     -0.0010042;
+        E     0;
+        Tmin  200.0;
+        Tmax  483.9;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.061292718;
+    B     0;
+    Tc    744.53;
+    n     0.915211;
+    Tmin  200.0;
+    Tmax  483.9;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-50.45 0.7653 -0.000402 6.24e-08);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-13.303902 0.66860593 -0.00039565041 8.8356454e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -270763.0;      // J/mol ideal gas [network, indicative only]
+    s_298     397.446;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 74876.0; }
 }
 groups
 {
     unifac ( { group CH2; count 4; } { group CH; count 1; } { group OH; count 1; } { group CHNH2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CHNH2; count 1; } { group c-CH2; count 4; } { group c-CH; count 1; } { group OH_s; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2_ring; count 4; } { group CH_ring; count 2; } { group OH; count 1; } { group NH2; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-azanylcyclohexan-1-ol" "2-aminocyclohexan-1-ol" "1-amino-2-hydroxycyclohexane" "cyclohexanol, 2-amino-, cis-" "cis-2-aminocyclohexanol" "cyclohexanol,2-amino-,trans-" "(1s, 2s)-2-aminocyclohexanol" "2-amino-1-cyclohexanol" "trans-2-aminocyclohexanol" "cis-2-amino-cyclohexanol" "(r)-2-aminocyclohenanol" "trans-2-amino-cyclohexanol" );
-standardThermochemistry
-{
-    dHf_298   -251630.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     419.34;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-53990.0
-}

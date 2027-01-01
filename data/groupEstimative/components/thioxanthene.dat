@@ -1,0 +1,64 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Thioxanthene  (C13H10S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        thioxanthene;
+formula     C13H10S;
+reviewStatus interim;
+InChIKey    PQJUJGAVDBINPI-UHFFFAOYSA-N;
+MW          198.283;      // g/mol [origin=calculated method=formula-sum]
+Tc          899.78;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          34.521;      // bar [origin=predictive method=joback]
+omega       0.5008;      // -   [origin=derived method=lee-kesler]
+Tb          626.11;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      58887.9;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.1848485  2225.8273  -93.5005);
+    Trange        (410.0  646.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.2560092  0.00126989  0);
+    Trange        (410.0  626.1);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -12.153736;
+        B     2218.1765;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  410.0;
+        Tmax  626.1;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -2.1140294;
+        D     0.00014392;
+        E     0;
+        Tmin  410.0;
+        Tmax  626.1;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.054085052;
+    B     0;
+    Tc    963.24;
+    n     0.925271;
+    Tmin  410.0;
+    Tmax  626.1;
+}

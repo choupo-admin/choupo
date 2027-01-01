@@ -1,40 +1,84 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: benz[a]anthracene  (C18H12, CAS 56-55-3)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: benz[a]anthracene  (C18H12)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        benzAAnthracene;
 formula     C18H12;
+reviewStatus interim;
 CAS         56-55-3;
 InChIKey    DXBHBZVCASKNBY-UHFFFAOYSA-N;
 MW          228.294;      // g/mol [origin=calculated method=formula-sum]
-Tc          968.67;      // K   [origin=predictive method=joback]
+Tc          1022.98;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          27.412;      // bar [origin=predictive method=joback]
-omega       0.6556;      // -   [origin=predictive method=lee-kesler]
-Tb          705.02;      // K   [origin=predictive method=joback]
-HvapTb      64182.0;      // J/mol [origin=predictive method=joback]
+omega       0.6556;      // -   [origin=derived method=lee-kesler]
+Tb          744.55;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      58843.3;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.4786557  2175.3518  -118.173);
+    Trange        (440.0  764.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.4925022  0.00111804  0);
+    Trange        (440.0  744.5);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.205249;
+        B     2621.5244;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  440.0;
+        Tmax  744.5;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -2.2906802;
+        D     0.00080511;
+        E     0;
+        Tmin  440.0;
+        Tmax  744.5;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.053512338;
+    B     0;
+    Tc    1145.45;
+    n     1.02092;
+    Tmin  440.0;
+    Tmax  744.5;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-113.11 1.5048 -0.00126268 4.22e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-112.6975 1.5383564 -0.0012761208 4.3055683e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   371950.0;      // J/mol ideal-gas [origin=predictive method=joback]
+    s_298     411.7;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=513780.0
 }
 groups
 {
     unifac ( { group ACH; count 12; } { group AC; count 6; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 12; } { group AC; count 6; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group dCH_ring; count 12; } { group dC_ring; count 6; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "benzo[a]anthracene" "1,2-benzanthracene" "tetraphene" "benzanthracene" "benzanthrene" "naphthanthracene" "benz(a)anthracene" "benzoanthracene" "2,3-benzphenanthrene" "benzo(a)anthracene" "1,2-benzanthrene" "1,2-benzanthrazen" );
-standardThermochemistry
-{
-    dHf_298   371950.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     411.7;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=513780.0
-}

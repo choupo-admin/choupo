@@ -1,0 +1,36 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: N-(2-chloro-3-pyridinyl)benzenesulfonamide  (C11H9ClN2O2S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        n2Chloro3PyridinylBenzenesulfonamide;
+formula     C11H9ClN2O2S;
+reviewStatus interim;
+InChIKey    YWIHZYXECGNFTQ-UHFFFAOYSA-N;
+MW          268.715;      // g/mol [origin=calculated method=formula-sum]
+Tb          746.03;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      64784.9;      // J/mol [origin=derived method=Clapeyron]
+Tm          426.20;      // K   [origin=measured doi=10.1021/je500918t]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.7191745  2268.0132  -135.275);
+    Trange        (426.2  766.0);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1896.8329 -1.9231553 0.00065997969);
+    Trange        (426.2  746.0);
+}
+surfaceTension   // network, screening only
+{
+    A     0.076035519;
+    B     0;
+    Tc    1147.74;
+    n     2.09516;
+    Tmin  426.2;
+    Tmax  746.0;
+}

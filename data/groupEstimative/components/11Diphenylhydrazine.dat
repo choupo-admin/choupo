@@ -1,0 +1,70 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,1-Diphenylhydrazine  (C12H12N2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        11Diphenylhydrazine;
+formula     C12H12N2;
+reviewStatus interim;
+InChIKey    YHYKLKNNBYLTQY-UHFFFAOYSA-N;
+MW          184.242;      // g/mol [origin=calculated method=formula-sum]
+Tc          838.17;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          36.598;      // bar [origin=predictive method=joback]
+omega       0.6182;      // -   [origin=derived method=lee-kesler]
+Tb          592.96;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      58390.5;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.3152528  2141.0022  -96.1528);
+    Trange        (320.0  613.0);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1453.766 -1.1933908 0.00037024514);
+    Trange        (320.0  593.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.2885286  0.00136801  0);
+    Trange        (320.0  593.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.007601;
+        B     2595.5444;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  320.0;
+        Tmax  593.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.9913684;
+        D     0.00013317;
+        E     0;
+        Tmin  320.0;
+        Tmax  593.0;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.061161776;
+    B     0;
+    Tc    912.24;
+    n     0.935489;
+    Tmin  320.0;
+    Tmax  593.0;
+}

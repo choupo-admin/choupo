@@ -1,0 +1,51 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyridazine, 4-hydroxy-  (C4H4N2O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        pyridazine4Hydroxy;
+formula     C4H4N2O;
+reviewStatus interim;
+InChIKey    VHVUTJZQFZBIRR-UHFFFAOYSA-N;
+MW          96.089;      // g/mol [origin=calculated method=formula-sum]
+Tc          872.76;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          81.898;      // bar [origin=predictive method=joback]
+omega       0.5279;      // -   [origin=derived method=lee-kesler]
+Tb          571.41;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      62483.6;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.7391572  2241.4926  -97.8687);
+    Trange        (200.0  591.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.7028806  0.0018857  0);
+    Trange        (200.0  571.4);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -14.464993;
+        B     3460.48;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  571.4;
+    }
+}
+surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
+{
+    A     0.082051569;
+    B     0;
+    Tc    879.10;
+    n     1.00341;
+    Tmin  200.0;
+    Tmax  571.4;
+}

@@ -1,0 +1,51 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,2,6,6,9,9,13,13,17,17,20,20-dodecamethyl-1,3,12,14-tetraoxacyclodocosane  (C30H60O4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        226699131317172020Dodecamethyl131214Tetraoxacyclodocosane;
+formula     C30H60O4;
+reviewStatus interim;
+InChIKey    LRCCKFSJLYBCLV-UHFFFAOYSA-N;
+MW          484.806;      // g/mol [origin=calculated method=formula-sum]
+Tc          890.77;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          8.530;      // bar [origin=predictive method=joback]
+omega       0.6236;      // -   [origin=derived method=lee-kesler]
+Tb          712.79;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      64202.0;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.7713741  2148.3271  -142.28);
+    Trange        (410.0  732.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  6.6852989  0.00047413  0);
+    Trange        (410.0  712.8);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -19.423595;
+        B     5379.7651;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  410.0;
+        Tmax  712.8;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.042331373;
+    B     0;
+    Tc    1096.59;
+    n     1.77069;
+    Tmin  410.0;
+    Tmax  712.8;
+}

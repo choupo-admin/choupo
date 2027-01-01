@@ -1,0 +1,29 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyrimidine, 1,4,5,6-tetrahydro-5-hydroxy-2-methyl-  (C5H10N2O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        pyrimidine1456Tetrahydro5Hydroxy2Methyl;
+formula     C5H10N2O;
+reviewStatus interim;
+InChIKey    UAHMIEUNZGLOKN-UHFFFAOYSA-N;
+MW          114.148;      // g/mol [origin=calculated method=formula-sum]
+Tc          816.12;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          54.546;      // bar [origin=predictive method=joback]
+omega       0.8266;      // -   [origin=derived method=lee-kesler]
+Tb          579.72;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      64977.5;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.673974  2157.8812  -117.471);
+    Trange        (200.0  599.7);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1531.0722 -1.4749977 0.00053585403);
+    Trange        (200.0  579.7);
+}

@@ -1,0 +1,54 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: acetic acid, 2-phenylsulfonyl-  (C8H8O4S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        aceticAcid2Phenylsulfonyl;
+formula     C8H8O4S;
+reviewStatus interim;
+InChIKey    YTEFAALYDTWTLB-UHFFFAOYSA-N;
+MW          200.208;      // g/mol [origin=calculated method=formula-sum]
+Tb          676.26;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      67019.0;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.1741579  2270.0161  -131.69);
+    Trange        (200.0  696.3);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1933.9615 -2.0937813 0.00080921225);
+    Trange        (200.0  676.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.2446755  0.00181535  0);
+    Trange        (200.0  676.3);
+}
+surfaceTension   // network, screening only
+{
+    A     0.087774167;
+    B     0;
+    Tc    1040.40;
+    n     1.61595;
+    Tmin  200.0;
+    Tmax  676.3;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (19.153859 0.69666217 -0.00044668862 1.033066e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -594200.0;      // J/mol ideal gas [network, indicative only]
+    s_298     484.899;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 121851.0; }
+}

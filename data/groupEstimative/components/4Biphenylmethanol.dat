@@ -1,40 +1,91 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 4-biphenylmethanol  (C13H12O, CAS 3597-91-9)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 4-biphenylmethanol  (C13H12O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        4Biphenylmethanol;
 formula     C13H12O;
+reviewStatus interim;
 CAS         3597-91-9;
 InChIKey    AXCHZLOJGKSWLV-UHFFFAOYSA-N;
 MW          184.238;      // g/mol [origin=calculated method=formula-sum]
-Tc          872.27;      // K   [origin=predictive method=joback]
+Tc          812.45;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          33.529;      // bar [origin=predictive method=joback]
-omega       0.9070;      // -   [origin=predictive method=lee-kesler]
-Tb          647.56;      // K   [origin=predictive method=joback]
-HvapTb      66425.0;      // J/mol [origin=predictive method=joback]
+omega       0.9070;      // -   [origin=derived method=lee-kesler]
+Tb          603.15;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      60689.1;      // J/mol [origin=derived method=Clapeyron]
+Tm          373.70;      // K   [origin=measured doi=10.1016/j.jct.2007.03.002]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.2995726  2115.8361  -110.389);
+    Trange        (373.7  623.1);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1424.5213 -1.0853299 0.00031310281);
+    Trange        (373.7  603.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.3883041  0.0013127  0);
+    Trange        (373.7  603.1);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -14.428108;
+        B     3277.7014;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  373.7;
+        Tmax  603.1;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.9579788;
+        D     0.00023594;
+        E     0;
+        Tmin  373.7;
+        Tmax  603.1;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.054611208;
+    B     0;
+    Tc    927.92;
+    n     0.817103;
+    Tmin  373.7;
+    Tmax  603.1;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-57.149 1.0555 -0.00070916 1.794e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-63.690364 1.1261947 -0.00086833892 2.74417e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -2290.0;      // J/mol ideal-gas [origin=predictive method=joback]
+    s_298     494.26;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=136950.0
 }
 groups
 {
     unifac ( { group ACH; count 9; } { group AC; count 2; } { group ACCH2; count 1; } { group OH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 9; } { group AC; count 2; } { group ACCH2; count 1; } { group OH_p; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2; count 1; } { group dCH_ring; count 9; } { group dC_ring; count 3; } { group OH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "(4-phenylphenyl)methanol" "biphenyl-4-ylmethanol" "4-phenylbenzyl alcohol" "4-hydroxymethylbiphenyl" "p-phenylbenzyl alcohol" "4-(hydroxymethyl)biphenyl" "biphenyl-4-methanol" "(1,1'-biphenyl)-4-methanol" "[1,1'-biphenyl]-4-methanol" "4-hydroxymethyl-biphenyl" "(4-phenylphenyl)methan-1-ol" "biphenyl-4-yl-methanol" );
-standardThermochemistry
-{
-    dHf_298   -2290.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     494.26;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=136950.0
-}

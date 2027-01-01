@@ -30,11 +30,13 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 2; } { group CH2; count 7; } { group CH2O; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 7; } { group CH2O; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group CH2; count 8; } { group O; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "heptyl propyl ether" "n-propyl heptyl ether" "alcohols, c7-17, propoxylated" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -381950.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     556.8;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-71680.0
 }

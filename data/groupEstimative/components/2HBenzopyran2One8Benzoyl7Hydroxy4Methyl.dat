@@ -1,0 +1,45 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2H-Benzopyran-2-one, 8-benzoyl-7-hydroxy-4-methyl-  (C17H12O4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        2HBenzopyran2One8Benzoyl7Hydroxy4Methyl;
+formula     C17H12O4;
+reviewStatus interim;
+InChIKey    RKARRKKWKBCKLN-UHFFFAOYSA-N;
+MW          280.279;      // g/mol [origin=calculated method=formula-sum]
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.8869965  0.00090509  0);
+    Trange        (200.0  550.0);
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.8703654;
+        D     0.00016212;
+        E     0;
+        Tmin  200.0;
+        Tmax  550.0;
+    }
+}
+surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
+{
+    A     0.093763817;
+    B     0;
+    Tc    1153.85;
+    n     2.34911;
+    Tmin  200.0;
+    Tmax  550.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-57.723933 1.4843234 -0.001139338 3.4891735e-07);
+    Trange        (298.15  1000);
+}

@@ -1,25 +1,42 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: androstenedione  (C19H26O2, CAS 63-05-8)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: androst-4-ene-3,17-dione  (C19H26O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        androstenedione;
 formula     C19H26O2;
+reviewStatus interim;
 CAS         63-05-8;
 InChIKey    AEMFNILZOJDQLW-QAGGRKNESA-N;
 MW          286.415;      // g/mol [origin=calculated method=formula-sum]
-Tc          1084.73;      // K   [origin=predictive method=joback]
+Tc          936.97;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          19.771;      // bar [origin=predictive method=joback]
-omega       0.7263;      // -   [origin=predictive method=lee-kesler]
-Tb          818.22;      // K   [origin=predictive method=joback]
-HvapTb      65237.0;      // J/mol [origin=predictive method=joback]
+omega       0.7263;      // -   [origin=derived method=lee-kesler]
+Tb          706.76;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      39393.6;      // J/mol [origin=derived method=Clapeyron]
+Tm          444.54;      // K   [origin=measured doi=10.1016/j.fluid.2013.11.008]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (2.6070588  1642.742  -75.267);
+    Trange        (444.5  726.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.9733869  0.00077043  0);
+    Trange        (444.5  706.8);
+}
+surfaceTension   // network, screening only
+{
+    A     0.049879541;
+    B     0;
+    Tc    1087.33;
+    n     1.2941;
+    Tmin  444.5;
+    Tmax  706.8;
 }
 idealGasHeatCapacity
 {
@@ -27,14 +44,16 @@ idealGasHeatCapacity
     coefficients  (-240.06 2.46964 -0.00210064 7.837e-07);
     Trange        (200 1000);
 }
-groups
-{
-    unifac ( { group CH3; count 2; } { group CH2; count 6; } { group CH; count 3; } { group C; count 2; } { group CH=C; count 1; } { group CH2CO; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
-    joback ( { group CH3; count 2; } { group CH2_ring; count 8; } { group CH_ring; count 3; } { group C_ring; count 2; } { group dCH_ring; count 1; } { group dC_ring; count 1; } { group CdO_ring; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
-}
-aliases     ( "(8r,9s,10r,13s,14s)-10,13-dimethyl-2,6,7,8,9,11,12,14,15,16-decahydro-1h-cyclopenta[a]phenanthrene-3,17-dione" "androst-4-ene-3,17-dione" "4-androstene-3,17-dione" "4-androstenedione" "androtex" "3,17-dioxoandrost-4-ene" "fecundin" "delta-4-androstenedione" "17-ketotestosterone" "androstendione" "delta-4-androsten-3,17-dione" "d4-androstenedione" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -394040.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     530.23;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=48060.0
 }
+groups
+{
+    unifac ( { group CH3; count 2; } { group CH2; count 6; } { group CH; count 3; } { group C; count 2; } { group CH=C; count 1; } { group CH2CO; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH=C; count 1; } { group CH2CO; count 2; } { group c-CH2; count 6; } { group c-CH; count 3; } { group c-C; count 2; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group CH2_ring; count 8; } { group CH_ring; count 3; } { group C_ring; count 2; } { group dCH_ring; count 1; } { group dC_ring; count 1; } { group CdO_ring; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "(8r,9s,10r,13s,14s)-10,13-dimethyl-2,6,7,8,9,11,12,14,15,16-decahydro-1h-cyclopenta[a]phenanthrene-3,17-dione" "androst-4-ene-3,17-dione" "4-androstene-3,17-dione" "4-androstenedione" "androtex" "3,17-dioxoandrost-4-ene" "fecundin" "delta-4-androstenedione" "17-ketotestosterone" "androstendione" "delta-4-androsten-3,17-dione" "d4-androstenedione" );

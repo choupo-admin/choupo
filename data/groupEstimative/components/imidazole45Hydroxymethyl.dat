@@ -1,0 +1,44 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: imidazole, 4(5)-hydroxymethyl-  (C4H6N2O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        imidazole45Hydroxymethyl;
+formula     C4H6N2O;
+reviewStatus interim;
+InChIKey    QDYTUZCWBJRHKK-UHFFFAOYSA-N;
+MW          98.105;      // g/mol [origin=calculated method=formula-sum]
+Tc          893.54;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          67.852;      // bar [origin=predictive method=joback]
+omega       0.8548;      // -   [origin=derived method=lee-kesler]
+Tb          628.19;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      67892.6;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.5589203  2306.9801  -121.518);
+    Trange        (200.0  648.2);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1776.142 -2.1842486 0.00094248291);
+    Trange        (200.0  628.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.8723195  0.00171308  0);
+    Trange        (200.0  628.2);
+}
+surfaceTension   // network, screening only
+{
+    A     0.097754039;
+    B     0;
+    Tc    966.45;
+    n     1.53605;
+    Tmin  200.0;
+    Tmax  628.2;
+}

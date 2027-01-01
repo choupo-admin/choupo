@@ -1,0 +1,65 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: N-[2-(4-hydroxyphenyl)ethyl]tetradecanamide  (C22H37NO2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        n24HydroxyphenylEthylTetradecanamide;
+formula     C22H37NO2;
+reviewStatus interim;
+InChIKey    NYSVWRDQFBYCQI-UHFFFAOYSA-N;
+MW          347.543;      // g/mol [origin=calculated method=formula-sum]
+Tm          371.20;      // K   [origin=measured doi=10.1016/j.tca.2014.03.030]
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1385.4214 -1.3668127 0.00048842721);
+    Trange        (371.2  550.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  6.4481291  0.00063185  0);
+    Trange        (371.2  550.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -18.233816;
+        B     5431.3027;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  371.2;
+        Tmax  550.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.1124882;
+        D     -0.00161714;
+        E     0;
+        Tmin  371.2;
+        Tmax  550.0;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.0874364;
+    B     0;
+    Tc    1153.85;
+    n     2.88129;
+    Tmin  371.2;
+    Tmax  550.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-76.791695 2.2469347 -0.0014230193 3.5622287e-07);
+    Trange        (298.15  1000);
+}

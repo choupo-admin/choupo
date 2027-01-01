@@ -1,40 +1,90 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: dimethyl malonate  (C5H8O4, CAS 108-59-8)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: dimethyl 1,3-propanedioate  (C5H8O4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        dimethylMalonate;
 formula     C5H8O4;
+reviewStatus interim;
 CAS         108-59-8;
 InChIKey    BEPAFCGSDWSTEL-UHFFFAOYSA-N;
 MW          132.115;      // g/mol [origin=calculated method=formula-sum]
-Tc          613.38;      // K   [origin=predictive method=joback]
-Pc          35.096;      // bar [origin=predictive method=joback]
-omega       0.5533;      // -   [origin=predictive method=lee-kesler]
-Tb          430.44;      // K   [origin=predictive method=joback]
-HvapTb      41538.0;      // J/mol [origin=predictive method=joback]
+Tc          649.00;      // K   [origin=measured doi=10.1021/je0602418]
+Pc          35.300;      // bar [origin=measured doi=10.1021/je0602418]
+omega       0.5599;      // -   [origin=derived method=lee-kesler]
+Tb          455.77;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      47297.7;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.7095457  1860.3886  -60.2644);
+    Trange        (220.0  475.8);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1576.5568 -1.5630875 0.00059924337);
+    Trange        (220.0  455.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.0919129  0.00122433  0);
+    Trange        (220.0  455.8);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -12.04838;
+        B     1769.6425;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  220.0;
+        Tmax  455.8;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.4301034;
+        D     -0.00134903;
+        E     0;
+        Tmin  220.0;
+        Tmax  455.8;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.061692642;
+    B     0;
+    Tc    649.00;
+    n     0.868318;
+    Tmin  220.0;
+    Tmax  455.8;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (49.161 0.36924 -5.9e-05 -6.59e-08);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (22.34814 0.47810094 -0.00025893065 4.3439312e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -781090.0;      // J/mol ideal-gas [origin=predictive method=joback]
+    s_298     453.33;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-629520.0
 }
 groups
 {
     unifac ( { group CH3; count 2; } { group CH2COO; count 1; } { group COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2COO; count 1; } { group COO; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group CH2; count 1; } { group COO; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "dimethyl propanedioate" "dimethyl 1,3-propanedioate" "malonic acid, dimethyl ester" "methyl malonate" "propanedioic acid, 1,3-dimethyl ester" "propanedioic acid, dimethyl ester" "malonic acid dimethyl ester" "1,3-dimethyl propanedioate" "CCRIS 8981" "methyl malonate [MI]" "dimethyl ester of malonic acid" "EC 203-597-8" );
-standardThermochemistry
-{
-    dHf_298   -781090.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     453.33;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-629520.0
-}

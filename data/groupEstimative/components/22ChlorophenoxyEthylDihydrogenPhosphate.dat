@@ -1,0 +1,39 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-(2-Chlorophenoxy)ethyl dihydrogen phosphate  (C8H10ClO5P)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        22ChlorophenoxyEthylDihydrogenPhosphate;
+formula     C8H10ClO5P;
+reviewStatus interim;
+InChIKey    RMXANCMGCRWLQV-UHFFFAOYSA-N;
+MW          252.587;      // g/mol [origin=calculated method=formula-sum]
+Tb          703.10;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      73614.5;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.2902731  2360.1208  -152.258);
+    Trange        (200.0  723.1);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1913.425 -2.0277922 0.0007652904);
+    Trange        (200.0  703.1);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (47.069322 0.6252887 -0.00032004147 4.1696265e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -594575.5;      // J/mol ideal gas [network, indicative only]
+    s_298     506.370;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 116343.0; }
+}

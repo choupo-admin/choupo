@@ -1,40 +1,78 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: aminolevulinic acid  (C5H9NO3, CAS 106-60-5)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: pentanoic acid, 5-amino-4-oxo-  (C5H9NO3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        aminolevulinicAcid;
 formula     C5H9NO3;
+reviewStatus interim;
 CAS         106-60-5;
 InChIKey    ZGXJTSGNIOSYLO-UHFFFAOYSA-N;
 MW          131.131;      // g/mol [origin=calculated method=formula-sum]
-Tc          796.16;      // K   [origin=predictive method=joback]
+Tc          799.71;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          45.104;      // bar [origin=predictive method=joback]
-omega       0.9979;      // -   [origin=predictive method=lee-kesler]
-Tb          585.91;      // K   [origin=predictive method=joback]
-HvapTb      61275.0;      // J/mol [origin=predictive method=joback]
+omega       0.9979;      // -   [origin=derived method=lee-kesler]
+Tb          588.53;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      68565.4;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.9047185  2321.0932  -114.738);
+    Trange        (200.0  608.5);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1655.0244 -1.6993297 0.00064711734);
+    Trange        (200.0  588.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.9685169  0.00189823  0);
+    Trange        (200.0  588.5);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -12.901513;
+        B     2964.5779;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  588.5;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.076220125;
+    B     0;
+    Tc    905.43;
+    n     1.18069;
+    Tmin  200.0;
+    Tmax  588.5;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (16.793 0.5635 -0.0003455 7.826e-08);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (15.443149 0.57058209 -0.00030724512 5.0026117e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -559774.5;      // J/mol ideal gas [network, indicative only]
+    s_298     477.550;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 92006.0; }
 }
 groups
 {
     unifac ( { group CH2; count 1; } { group CH2CO; count 1; } { group CH2NH2; count 1; } { group COOH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 1; } { group CH2CO; count 1; } { group CH2NH2; count 1; } { group COOH; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2; count 3; } { group CdO; count 1; } { group COOH; count 1; } { group NH2; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "5-azanyl-4-oxidanylidene-pentanoic acid" "5-aminolevulinic acid" "5-amino-4-oxopentanoic acid" "5-aminolevulinate" "delta-aminolevulinic acid" "aminolevulinate" "kerastick" "aladerm" "pentanoic acid, 5-amino-4-oxo-" "5-amino-4-oxovaleric acid" "5-amino-levulinate" "aminolevulinic" );
-standardThermochemistry
-{
-    dHf_298   -575590.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     482.19;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-415160.0
-}

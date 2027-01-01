@@ -1,0 +1,57 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Tropine  (C8H15NO)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        tropine_CYHOMWAPJJPNMWJIGDXULJSA;
+formula     C8H15NO;
+reviewStatus interim;
+InChIKey    CYHOMWAPJJPNMW-JIGDXULJSA-N;
+MW          141.214;      // g/mol [origin=calculated method=formula-sum]
+Tc          692.46;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          37.000;      // bar [origin=predictive method=joback]
+omega       0.7941;      // -   [origin=derived method=lee-kesler]
+Tb          502.95;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      51070.6;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.4810647  1899.2665  -78.568);
+    Trange        (340.0  523.0);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1304.2647 -1.0165838 0.00030782569);
+    Trange        (340.0  503.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.0872916  0.00180178  0);
+    Trange        (340.0  503.0);
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.6599658;
+        D     -0.00088816;
+        E     0;
+        Tmin  340.0;
+        Tmax  503.0;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.049744935;
+    B     0;
+    Tc    773.77;
+    n     0.889502;
+    Tmin  340.0;
+    Tmax  503.0;
+}

@@ -93,7 +93,9 @@ uniquac
     q   7.0960;
 }
 
-groups { unifac ( { group CH3; count 2; } { group CH2; count 10; } ); joback ( { group CH3; count 2; } { group CH2; count 10; } ); }
+groups { unifac ( { group CH3; count 2; } { group CH2; count 10; } ); joback ( { group CH3; count 2; } { group CH2; count 10; } );
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 10; } );   // from column modfac of data/groupEstimative/compounds.csv; the atoms add up to the formula
+}
 
 liquidThermalConductivity
 {

@@ -1,0 +1,41 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: benzoxazole, 2-amino-  (C7H6N2O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        benzoxazole2Amino;
+formula     C7H6N2O;
+reviewStatus interim;
+InChIKey    JPBLHOJFMBOCAF-UHFFFAOYSA-N;
+MW          134.138;      // g/mol [origin=calculated method=formula-sum]
+Tb          664.74;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      68989.2;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.362752  2327.8577  -130.466);
+    Trange        (410.0  684.7);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1739.3468 -1.7742374 0.0006258612);
+    Trange        (410.0  664.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.0210186  0.00155996  0);
+    Trange        (410.0  664.7);
+}
+surfaceTension   // network, screening only
+{
+    A     0.070378947;
+    B     0;
+    Tc    1022.68;
+    n     1.18685;
+    Tmin  410.0;
+    Tmax  664.7;
+}

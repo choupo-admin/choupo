@@ -11,16 +11,8 @@ formula     C19H40O3;
 CAS         53584-29-5;
 InChIKey    OOWQBDFWEXAXPB-UHFFFAOYSA-N;
 MW          316.526;      // g/mol [origin=calculated method=formula-sum]
-Tc          1030.69;      // K   [origin=predictive method=joback]
-Pc          12.166;      // bar [origin=predictive method=joback]
-omega       1.1287;      // -   [origin=predictive method=lee-kesler]
-Tb          840.66;      // K   [origin=predictive method=joback]
-HvapTb      93268.0;      // J/mol [origin=predictive method=joback]
+// Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
 
-vaporPressure
-{
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
-}
 idealGasHeatCapacity
 {
     model         polynomial;   // J/(mol K), T in K [est: joback_gc]
@@ -30,11 +22,13 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 1; } { group CH2; count 16; } { group OH; count 1; } { group C2H4O2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 16; } { group CH; count 1; } { group OH_p; count 1; } { group CH2O; count 1; } { group OH_s; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2; count 17; } { group CH; count 1; } { group OH; count 2; } { group O; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "3-hexadecoxypropane-1,2-diol" "1-o-hexadecylglycerol" "1-hexadecylglycerol" "testriol" "3-hexadecyloxy-1,2-propanediol" "3-(hexadecyloxy)-1,2-propanediol" "rac-1-hexadecyl-glycerol" "1,2-propanediol, 3-(hexadecyloxy)-" "1-o-palmityl-rac-glycerol" "glyceryl-1-hexadecyl ether" "rac-glycerol-1-hexadecyl ether" "(1)-3-(hexadecyloxy)propane-1,2-diol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -877450.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     999.61;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-271980.0
 }

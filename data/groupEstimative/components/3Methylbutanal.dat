@@ -1,40 +1,91 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 3-methylbutanal  (C5H10O, CAS 590-86-3)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 3-methylbutanal  (C5H10O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        3Methylbutanal;
 formula     C5H10O;
+reviewStatus interim;
 CAS         590-86-3;
 InChIKey    YGHRJJRRZDOVPD-UHFFFAOYSA-N;
 MW          86.134;      // g/mol [origin=calculated method=formula-sum]
-Tc          539.36;      // K   [origin=predictive method=joback]
+Tc          554.66;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          38.293;      // bar [origin=predictive method=joback]
-omega       0.3735;      // -   [origin=predictive method=lee-kesler]
-Tb          362.22;      // K   [origin=predictive method=joback]
-HvapTb      33056.0;      // J/mol [origin=predictive method=joback]
+omega       0.3735;      // -   [origin=derived method=lee-kesler]
+Tb          372.49;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      35275.0;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.2374312  1348.5028  -53.8272);
+    Trange        (230.0  392.5);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1171.5391 -1.3812238 0.00062264187);
+    Trange        (230.0  372.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.6469215  0.00187752  0);
+    Trange        (230.0  372.5);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.34745;
+        B     1163.006;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  230.0;
+        Tmax  372.5;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.3689612;
+        D     -0.00210394;
+        E     0;
+        Tmin  230.0;
+        Tmax  372.5;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.067840004;
+    B     0;
+    Tc    573.07;
+    n     1.40326;
+    Tmin  230.0;
+    Tmax  372.5;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (8.061 0.45924 -0.0002444 4.57e-08);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-15.852812 0.58130204 -0.00037149014 9.6916696e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -239213.5;      // J/mol ideal gas [network, indicative only]
+    s_298     374.176;      // J/(mol K) absolute [network, expected within the project tolerance]
+    vaporisation { dH_298 35192.0; }
 }
 groups
 {
     unifac ( { group CH3; count 2; } { group CH2; count 1; } { group CH; count 1; } { group CHO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 1; } { group CH; count 1; } { group CHO; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group CH2; count 1; } { group CH; count 1; } { group OdCH_al; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "isovaleraldehyde" "3-methylbutyraldehyde" "isopentaldehyde" "isoamylaldehyde" "isovaleral" "isovalerylaldehyde" "butanal, 3-methyl-" "isopentanal" "beta-methylbutanal" "isovaleric aldehyde" "isoamyl aldehyde" "2-methylbutanal-4" );
-standardThermochemistry
-{
-    dHf_298   -237390.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     359.88;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-110740.0
-}

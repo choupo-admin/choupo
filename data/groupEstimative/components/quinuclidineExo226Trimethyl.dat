@@ -1,0 +1,70 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: quinuclidine, exo-2,2,6-trimethyl-  (C10H19N)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        quinuclidineExo226Trimethyl;
+formula     C10H19N;
+reviewStatus interim;
+InChIKey    PCWUQBLPEJBFQP-UHFFFAOYSA-N;
+MW          153.269;      // g/mol [origin=calculated method=formula-sum]
+Tc          664.86;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          28.203;      // bar [origin=predictive method=joback]
+omega       0.3818;      // -   [origin=derived method=lee-kesler]
+Tb          459.42;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      40684.7;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (3.8967276  1503.6755  -72.9666);
+    Trange        (200.0  479.4);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1159.6795 -1.0373344 0.00036764503);
+    Trange        (200.0  459.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.1028815  0.00170619  0);
+    Trange        (200.0  459.4);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.072132;
+        B     1768.4504;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  459.4;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.7032956;
+        D     -0.00150222;
+        E     0;
+        Tmin  200.0;
+        Tmax  459.4;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.057831449;
+    B     0;
+    Tc    706.79;
+    n     1.31142;
+    Tmin  200.0;
+    Tmax  459.4;
+}

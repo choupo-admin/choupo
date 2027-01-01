@@ -1,0 +1,11 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: sucralose  (C12H19Cl3O8)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        sucralose;
+formula     C12H19Cl3O8;
+reviewStatus interim;
+InChIKey    BAQAVOSOZGMPRM-QBMZZYIRSA-N;
+MW          397.626;      // g/mol [origin=calculated method=formula-sum]

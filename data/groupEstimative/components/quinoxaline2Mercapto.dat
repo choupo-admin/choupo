@@ -1,0 +1,39 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: quinoxaline, 2-mercapto-  (C8H6N2S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        quinoxaline2Mercapto;
+formula     C8H6N2S;
+reviewStatus interim;
+InChIKey    INQXGZFDGDSRIF-UHFFFAOYSA-N;
+MW          162.210;      // g/mol [origin=calculated method=formula-sum]
+Tb          664.71;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      66280.1;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.2388652  2286.9354  -124.462);
+    Trange        (200.0  684.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.1904269  0.00150603  0);
+    Trange        (200.0  664.7);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -14.927533;
+        B     3661.4214;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  664.7;
+    }
+}

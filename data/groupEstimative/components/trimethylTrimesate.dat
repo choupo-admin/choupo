@@ -1,25 +1,60 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: trimethyl trimesate  (C12H12O6, CAS 2672-58-4)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 1,3,5-benzenetricarboxylic acid, trimethyl ester  (C12H12O6)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        trimethylTrimesate;
 formula     C12H12O6;
+reviewStatus interim;
 CAS         2672-58-4;
 InChIKey    RGCHNYAILFZUPL-UHFFFAOYSA-N;
 MW          252.222;      // g/mol [origin=calculated method=formula-sum]
-Tc          896.45;      // K   [origin=predictive method=joback]
+Tc          819.45;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          23.703;      // bar [origin=predictive method=joback]
-omega       0.9514;      // -   [origin=predictive method=lee-kesler]
-Tb          685.46;      // K   [origin=predictive method=joback]
-HvapTb      68127.0;      // J/mol [origin=predictive method=joback]
+omega       0.9514;      // -   [origin=derived method=lee-kesler]
+Tb          626.59;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      66101.0;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.481512  2277.957  -117.637);
+    Trange        (420.0  646.6);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1708.9404 -1.6422256 0.00055785655);
+    Trange        (420.0  626.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.5791304  0.0015341  0);
+    Trange        (420.0  626.6);
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.6826194;
+        D     -0.00052388;
+        E     0;
+        Tmin  420.0;
+        Tmax  626.6;
+    }
+}
+surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
+{
+    A     0.063697149;
+    B     0;
+    Tc    963.98;
+    n     1.33509;
+    Tmin  420.0;
+    Tmax  626.6;
 }
 idealGasHeatCapacity
 {
@@ -27,14 +62,16 @@ idealGasHeatCapacity
     coefficients  (62.9 0.78156 -0.00024232 -6.4e-08);
     Trange        (200 1000);
 }
-groups
-{
-    unifac ( { group CH3; count 3; } { group ACH; count 3; } { group AC; count 3; } { group COO; count 3; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
-    joback ( { group CH3; count 3; } { group dCH_ring; count 3; } { group dC_ring; count 3; } { group COO; count 3; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
-}
-aliases     ( "trimethyl benzene-1,3,5-tricarboxylate" "trimethyl 1,3,5-benzenetricarboxylate" "trimesic acid trimethyl ester" "1,3,5-benzenetricarboxylic acid, trimethyl ester" "methyl 3,5-bis(methoxycarbonyl)benzoate" "trimethyl 1,5-benzenetricarboxylate" "1,5-benzenetricarboxylic acid trimethyl ester" "1,5-benzenetricarboxylic acid, trimethyl ester" "benzene-1,3,5-tricarboxylic acid trimethyl ester" "1,3,5-benzenetricarboxylic acid,trimethyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1029260.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     658.52;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-787800.0
 }
+groups
+{
+    unifac ( { group CH3; count 3; } { group ACH; count 3; } { group AC; count 3; } { group COO; count 3; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 3; } { group ACH; count 3; } { group AC; count 3; } { group COO; count 3; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 3; } { group dCH_ring; count 3; } { group dC_ring; count 3; } { group COO; count 3; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "trimethyl benzene-1,3,5-tricarboxylate" "trimethyl 1,3,5-benzenetricarboxylate" "trimesic acid trimethyl ester" "1,3,5-benzenetricarboxylic acid, trimethyl ester" "methyl 3,5-bis(methoxycarbonyl)benzoate" "trimethyl 1,5-benzenetricarboxylate" "1,5-benzenetricarboxylic acid trimethyl ester" "1,5-benzenetricarboxylic acid, trimethyl ester" "benzene-1,3,5-tricarboxylic acid trimethyl ester" "1,3,5-benzenetricarboxylic acid,trimethyl ester" );

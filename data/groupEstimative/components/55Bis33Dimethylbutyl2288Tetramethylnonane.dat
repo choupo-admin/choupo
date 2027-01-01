@@ -1,0 +1,48 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 5,5-bis(3,3 -dimethylbutyl)-2,2,8,8-tetramethylnonane  (C25H52)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        55Bis33Dimethylbutyl2288Tetramethylnonane;
+formula     C25H52;
+reviewStatus interim;
+InChIKey    DRLWCOCRWBVOMV-UHFFFAOYSA-N;
+MW          352.691;      // g/mol [origin=calculated method=formula-sum]
+Tc          779.07;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          8.057;      // bar [origin=predictive method=joback]
+omega       0.5783;      // -   [origin=derived method=lee-kesler]
+Tb          623.46;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      62015.6;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.1796518  2090.5562  -122.603);
+    Trange        (480.0  643.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  6.3514156  0.00089157  0);
+    Trange        (480.0  623.5);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -15.72266;
+        B     3714.3633;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  480.0;
+        Tmax  623.5;
+    }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-108.62419 2.7908907 -0.0017104384 4.1990003e-07);
+    Trange        (298.15  1000);
+}

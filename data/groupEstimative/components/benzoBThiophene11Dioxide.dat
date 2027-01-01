@@ -1,0 +1,68 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: benzo[b]thiophene 1,1-dioxide  (C8H6O2S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        benzoBThiophene11Dioxide;
+formula     C8H6O2S;
+reviewStatus interim;
+InChIKey    FRJNKYGTHPUSJR-UHFFFAOYSA-N;
+MW          166.194;      // g/mol [origin=calculated method=formula-sum]
+Tb          576.14;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      52815.9;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.0719806  1989.4296  -86.8853);
+    Trange        (420.0  596.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.9164765  0.00177065  0);
+    Trange        (420.0  576.1);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -11.603703;
+        B     2034.6494;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  420.0;
+        Tmax  576.1;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.8653872;
+        D     -8.879e-05;
+        E     0;
+        Tmin  420.0;
+        Tmax  576.1;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.067484951;
+    B     0;
+    Tc    886.37;
+    n     0.846238;
+    Tmin  420.0;
+    Tmax  576.1;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -106393.0;      // J/mol ideal gas [network, indicative only]
+    s_298     350.788;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 92682.0; }
+}

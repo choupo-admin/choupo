@@ -1,0 +1,77 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: N ,N -diphenylacetamide  (C14H13NO)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        nNDiphenylacetamide;
+formula     C14H13NO;
+reviewStatus interim;
+InChIKey    DKLYDESVXZKCFI-UHFFFAOYSA-N;
+MW          211.264;      // g/mol [origin=calculated method=formula-sum]
+Tc          822.76;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          29.569;      // bar [origin=predictive method=joback]
+omega       0.6691;      // -   [origin=derived method=lee-kesler]
+Tb          596.55;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      57271.5;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.2682939  2161.4368  -89.4725);
+    Trange        (380.0  616.5);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1382.4821 -0.93107486 0.00024353399);
+    Trange        (380.0  596.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.3587655  0.00129514  0);
+    Trange        (380.0  596.5);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -11.805033;
+        B     2061.0547;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  380.0;
+        Tmax  596.5;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -2.0619286;
+        D     0.00010303;
+        E     0;
+        Tmin  380.0;
+        Tmax  596.5;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.053314768;
+    B     0;
+    Tc    917.76;
+    n     0.816849;
+    Tmin  380.0;
+    Tmax  596.5;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   9137.0;      // J/mol ideal gas [network, indicative only]
+    s_298     509.329;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 89041.0; }
+}

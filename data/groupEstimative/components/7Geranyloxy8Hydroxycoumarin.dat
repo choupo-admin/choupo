@@ -1,0 +1,58 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 7-geranyloxy-8-hydroxycoumarin  (C19H22O4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        7Geranyloxy8Hydroxycoumarin;
+formula     C19H22O4;
+reviewStatus interim;
+InChIKey    DXTRQPVAXDUKQA-SDNWHVSQSA-N;
+MW          314.381;      // g/mol [origin=calculated method=formula-sum]
+Tc          911.21;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          18.643;      // bar [origin=predictive method=joback]
+omega       1.1453;      // -   [origin=derived method=lee-kesler]
+Tb          722.28;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      77824.7;      // J/mol [origin=derived method=Clapeyron]
+Tm          370.35;      // K   [origin=measured doi=10.1021/acs.jced.9b00234]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.3689555  2443.2091  -162.326);
+    Trange        (370.4  742.3);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1484.4192 -1.3084307 0.00041154554);
+    Trange        (370.4  722.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  6.1174207  0.00085288  0);
+    Trange        (370.4  722.3);
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.708208;
+        D     -0.00030255;
+        E     0;
+        Tmin  370.4;
+        Tmax  722.3;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.061673741;
+    B     0;
+    Tc    1111.20;
+    n     1.78684;
+    Tmin  370.4;
+    Tmax  722.3;
+}

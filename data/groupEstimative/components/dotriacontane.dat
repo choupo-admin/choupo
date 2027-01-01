@@ -1,40 +1,85 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: dotriacontane  (C32H66, CAS 544-85-4)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: dotriacontane  (C32H66)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        dotriacontane;
 formula     C32H66;
+reviewStatus interim;
 CAS         544-85-4;
 InChIKey    QHMGJGNTMQDRQA-UHFFFAOYSA-N;
-MW          450.88;      // g/mol [origin=calculated method=formula-sum]
-Tc          1158.75;      // K   [origin=predictive method=joback]
+MW          450.880;      // g/mol [origin=calculated method=formula-sum]
+Tc          987.04;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          5.434;      // bar [origin=predictive method=joback]
-omega       0.2924;      // -   [origin=predictive method=lee-kesler]
-Tb          931.76;      // K   [origin=predictive method=joback]
-HvapTb      86826.0;      // J/mol [origin=predictive method=joback]
+omega       0.2924;      // -   [origin=derived method=lee-kesler]
+Tb          793.68;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      67926.2;      // J/mol [origin=derived method=Clapeyron]
+Tm          340.05;      // K   [origin=measured doi=10.1016/j.fluid.2018.08.016]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network anchored to measurements
+    // sources: doi:10.1021/je030236t
+    coefficients  (3.4575247  2115.4446  -180.833);
+    Trange        (340.1  813.7);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1061.3757 -0.93366559 0.00029028293);
+    Trange        (340.1  793.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  6.5494155  0.00120897  0);
+    Trange        (340.1  793.7);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.089465;
+        B     2426.0452;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  340.1;
+        Tmax  793.7;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // measured-fit
+    // sources: doi:10.1016/j.fluid.2018.08.016
+    {
+        A     0;
+        B     0;
+        C     -1.4333996;
+        D     -0.00129447;
+        E     0;
+        Tmin  340.1;
+        Tmax  793.7;
+    }
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-26.2 3.04384 -0.001717 3.696e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, expected within the project tolerance at 298.15 K; group-contribution shape
+    coefficients  (-137.14131 3.5340729 -0.0021610577 5.2778923e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -701190.5;      // J/mol ideal gas [network, indicative only]
+    s_298     1401.870;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 261577.7; }
 }
 groups
 {
     unifac ( { group CH3; count 2; } { group CH2; count 30; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 30; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group CH2; count 30; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "bicetyl" "n-dotriacontane" "BRN 1783260" "ai3-52367" "4-01-00-00595 (Beilstein Handbook Reference)" "CH3-(CH2)30-CH3" "CH3-[CH2]30-ch3" "dicetyl" "dotriacontane; bicetyl; nsc 6361; n-dotriacontane" "lacceran" "dotriacontane, n-" "dotriacontane, 97%" );
-standardThermochemistry
-{
-    dHf_298   -703810.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     1402.48;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=218560.0
-}

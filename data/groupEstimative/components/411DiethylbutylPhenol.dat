@@ -1,0 +1,77 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4-(1,1-diethylbutyl)phenol  (C14H22O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        411DiethylbutylPhenol;
+formula     C14H22O;
+reviewStatus interim;
+InChIKey    BBZVAIHGLMZGLL-UHFFFAOYSA-N;
+MW          206.329;      // g/mol [origin=calculated method=formula-sum]
+Tc          759.92;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          23.496;      // bar [origin=predictive method=joback]
+omega       0.7104;      // -   [origin=derived method=lee-kesler]
+Tb          564.28;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      59976.2;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.6377299  2180.7275  -93.4861);
+    Trange        (200.0  584.3);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1220.5679 -0.9513889 0.00029310852);
+    Trange        (200.0  564.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.6371615  0.00137966  0);
+    Trange        (200.0  564.3);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -17.25016;
+        B     4217.1304;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  564.3;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.7431382;
+        D     -0.00061924;
+        E     0;
+        Tmin  200.0;
+        Tmax  564.3;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.048266595;
+    B     0;
+    Tc    868.12;
+    n     1.05584;
+    Tmin  200.0;
+    Tmax  564.3;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -275430.5;      // J/mol ideal gas [network, indicative only]
+    s_298     611.626;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 86419.0; }
+}

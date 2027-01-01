@@ -16,30 +16,12 @@ CAS         41498-71-9;
 InChIKey    SGXIEZNAOCVSKO-UHFFFAOYSA-N;
 jobackIncomplete   true;   // group atoms do not close the formula
 MW          140.182;      // g/mol [origin=calculated method=formula-sum]
-Tc          570.72;      // K   [origin=predictive method=joback]
-Pc          33.724;      // bar [origin=predictive method=joback]
-omega       0.2146;      // -   [origin=predictive method=lee-kesler]
-Tb          372.14;      // K   [origin=predictive method=joback]
-HvapTb      30718.0;      // J/mol [origin=predictive method=joback]
+// no Joback value: the groups below do not cover the whole molecule
 
-vaporPressure
-{
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
-}
-idealGasHeatCapacity
-{
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-123.55 1.0376 -0.000903 3.212e-07);
-    Trange        (200 1000);
-}
 groups
 {
     unifac ( { group CH2; count 4; } { group CH; count 3; } { group HCOO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group HCOO; count 1; } { group c-CH2; count 4; } { group c-CH; count 3; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2_ring; count 4; } { group CH_ring; count 3; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "3-bicyclo[2.2.1]heptanyl methanoate" "exo-2-norbornyl formate" "norbornan-2-yl formate" "2-norbornanol, formate" "agn-pc-00hn7v" "3-bicyclo[2.2.1]heptanyl formate" );
-standardThermochemistry
-{
-    dHf_298   -12900.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     448.09;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=162130.0
-}

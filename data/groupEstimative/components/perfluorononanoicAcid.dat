@@ -1,25 +1,68 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: perfluorononanoic acid  (C9HF17O2, CAS 375-95-1)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: perfluorononanoic acid  (C9HF17O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        perfluorononanoicAcid;
 formula     C9HF17O2;
+reviewStatus interim;
 CAS         375-95-1;
 InChIKey    UZUFPBIDKMEQEQ-UHFFFAOYSA-N;
 MW          464.071;      // g/mol [origin=calculated method=formula-sum]
-Tc          648.39;      // K   [origin=predictive method=joback]
+Tc          602.85;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          14.725;      // bar [origin=predictive method=joback]
-omega       0.9407;      // -   [origin=predictive method=lee-kesler]
-Tb          512.78;      // K   [origin=predictive method=joback]
-HvapTb      28535.0;      // J/mol [origin=predictive method=joback]
+omega       0.9407;      // -   [origin=derived method=lee-kesler]
+Tb          476.77;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      51148.5;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network anchored to measurements
+    // sources: doi:10.1021/je050070r
+    coefficients  (4.2976765  1567.2555  -111.606);
+    Trange        (340.0  496.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.8785843  0.00145795  0);
+    Trange        (340.0  476.8);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -13.372725;
+        B     2662.9819;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  340.0;
+        Tmax  476.8;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -2.2272492;
+        D     -0.00081749;
+        E     0;
+        Tmin  340.0;
+        Tmax  476.8;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.037393824;
+    B     0;
+    Tc    733.49;
+    n     1.04707;
+    Tmin  340.0;
+    Tmax  476.8;
 }
 idealGasHeatCapacity
 {
@@ -27,14 +70,16 @@ idealGasHeatCapacity
     coefficients  (-92.93 2.1166 -0.0021916 7.943e-07);
     Trange        (200 1000);
 }
-groups
-{
-    unifac ( { group COOH; count 1; } { group CF3; count 1; } { group CF2; count 7; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
-    joback ( { group C; count 8; } { group F; count 17; } { group COOH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
-}
-aliases     ( "2,2,3,3,4,4,5,5,6,6,7,7,8,8,9,9,9-heptadecakis(fluoranyl)nonanoic acid" "heptadecafluorononanoic acid" "nonanoic acid, heptadecafluoro-" "perfluoro-n-nonanoic acid" "perfluorononan-1-oic acid" "heptadecafluoropelargonic acid" "2,2,3,3,4,4,5,5,6,6,7,7,8,8,9,9,9-heptadecafluorononanoic acid" "nonanoic acid, 2,2,3,3,4,4,5,5,6,6,7,7,8,8,9,9,9-heptadecafluoro-" "perfluornonansaeure" "heptadecafluornonansaeure" "heptadekafluornonansaeure" "perfluoropelargonic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -3983230.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     787.61;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-3608060.0
 }
+groups
+{
+    unifac ( { group COOH; count 1; } { group CF3; count 1; } { group CF2; count 7; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group COOH; count 1; } { group CF3; count 1; } { group CF2; count 7; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group C; count 8; } { group F; count 17; } { group COOH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2,2,3,3,4,4,5,5,6,6,7,7,8,8,9,9,9-heptadecakis(fluoranyl)nonanoic acid" "heptadecafluorononanoic acid" "nonanoic acid, heptadecafluoro-" "perfluoro-n-nonanoic acid" "perfluorononan-1-oic acid" "heptadecafluoropelargonic acid" "2,2,3,3,4,4,5,5,6,6,7,7,8,8,9,9,9-heptadecafluorononanoic acid" "nonanoic acid, 2,2,3,3,4,4,5,5,6,6,7,7,8,8,9,9,9-heptadecafluoro-" "perfluornonansaeure" "heptadecafluornonansaeure" "heptadekafluornonansaeure" "perfluoropelargonic acid" );

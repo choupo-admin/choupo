@@ -35,6 +35,7 @@ groups
 aliases     ( "2-propan-2-ylideneoxolane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -172750.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     336.99;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=3110.0
 }

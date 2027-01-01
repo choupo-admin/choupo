@@ -13,22 +13,10 @@ CAS         2348-49-4;
 InChIKey    HSMPSHPWCOOUJH-UHFFFAOYSA-N;
 role        gasOnly;
 MW          92.121;      // g/mol [origin=calculated method=formula-sum]
-Tb          445.94;      // K   [origin=predictive method=joback]
-HvapTb      43248.0;      // J/mol [origin=predictive method=joback]
+// no Joback value: the groups below do not cover the whole molecule
 
-idealGasHeatCapacity
-{
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-51.19 0.59388 -0.0004132 1.055e-07);
-    Trange        (200 1000);
-}
 groups
 {
     joback ( { group dCH_ring; count 5; } { group dC_ring; count 1; } { group dNH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "$l^{2}-azanylbenzene" "phenylamino" "anilino" "anilinyl" "benzenaminyl" );
-standardThermochemistry
-{
-    dHf_298   218870.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     303.53;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=284090.0
-}

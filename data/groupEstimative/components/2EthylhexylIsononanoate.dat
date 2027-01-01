@@ -14,7 +14,7 @@ MW          270.457;      // g/mol [origin=calculated method=formula-sum]
 Tc          815.11;      // K   [origin=predictive method=joback]
 Pc          12.495;      // bar [origin=predictive method=joback]
 omega       0.8346;      // -   [origin=predictive method=lee-kesler]
-Tb          645.90;      // K   [origin=predictive method=joback]
+Tb          645.90;      // K   [origin=predictive method=joback]  indicative only: Joback runs 40-60 K high here
 HvapTb      60067.0;      // J/mol [origin=predictive method=joback]
 
 vaporPressure
@@ -30,11 +30,13 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 4; } { group CH2; count 9; } { group CH; count 2; } { group CH2COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 4; } { group CH2; count 9; } { group CH; count 2; } { group CH2COO; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 4; } { group CH2; count 10; } { group CH; count 2; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-ethylhexyl 7-methyloctanoate" "octyl isononanoate" "isononanoic acid, 2-ethylhexyl ester" "isononanoic acid,2-ethylhexyl ester" "2-ethylhexylisononanoate;2-ethylhexyl isononate;2-ethylhexyl isopelargonate;dragoxat 89;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -722050.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     850.42;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-222990.0
 }

@@ -1,0 +1,76 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: decane, 1-(N-2-hydroxyethyl-N-2-hydroxypropyl)amino-  (C15H33NO2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        decane1N2HydroxyethylN2HydroxypropylAmino;
+formula     C15H33NO2;
+reviewStatus interim;
+InChIKey    ZBUSVQFNYVKBPR-UHFFFAOYSA-N;
+MW          259.434;      // g/mol [origin=calculated method=formula-sum]
+Tc          749.88;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          16.418;      // bar [origin=predictive method=joback]
+omega       1.3830;      // -   [origin=derived method=lee-kesler]
+Tb          610.92;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      64182.4;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.3285939  2080.4194  -129.664);
+    Trange        (200.0  630.9);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1226.5443 -1.1405331 0.00039951255);
+    Trange        (200.0  610.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.9453325  0.00155243  0);
+    Trange        (200.0  610.9);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -18.294592;
+        B     4708.2397;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  610.9;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.4099226;
+        D     -0.00109822;
+        E     0;
+        Tmin  200.0;
+        Tmax  610.9;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.062268424;
+    B     0;
+    Tc    939.88;
+    n     1.745;
+    Tmin  200.0;
+    Tmax  610.9;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-37.928811 1.7372155 -0.0009954452 2.1206748e-07);
+    Trange        (298.15  1000);
+}

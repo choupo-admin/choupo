@@ -14,7 +14,7 @@ MW          171.24;      // g/mol [origin=calculated method=formula-sum]
 Tc          871.41;      // K   [origin=predictive method=joback]
 Pc          33.684;      // bar [origin=predictive method=joback]
 omega       0.8577;      // -   [origin=predictive method=lee-kesler]
-Tb          642.67;      // K   [origin=predictive method=joback]
+Tb          642.67;      // K   [origin=predictive method=joback]  indicative only: Joback runs 40-60 K high here
 HvapTb      63474.0;      // J/mol [origin=predictive method=joback]
 
 vaporPressure
@@ -30,11 +30,13 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH2; count 6; } { group CH; count 1; } { group CHNH2; count 1; } { group COOH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 1; } { group CHNH2; count 1; } { group COOH; count 1; } { group c-CH2; count 5; } { group c-CH; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2; count 1; } { group CH; count 1; } { group CH2_ring; count 5; } { group CH_ring; count 1; } { group COOH; count 1; } { group NH2; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "3-azanyl-3-cyclohexyl-propanoic acid" "3-amino-3-cyclohexylpropionic acid" "aminocyclohexylpropanoicacid" "aa021" "3-amino-3-cyclohexyl-propionic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -496530.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     571.28;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-230550.0
 }

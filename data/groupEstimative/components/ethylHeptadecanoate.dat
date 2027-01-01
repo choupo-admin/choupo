@@ -14,7 +14,7 @@ MW          298.511;      // g/mol [origin=calculated method=formula-sum]
 Tc          859.20;      // K   [origin=predictive method=joback]
 Pc          10.842;      // bar [origin=predictive method=joback]
 omega       0.8920;      // -   [origin=predictive method=lee-kesler]
-Tb          692.54;      // K   [origin=predictive method=joback]
+Tb          692.54;      // K   [origin=predictive method=joback]  indicative only: Joback runs 40-60 K high here
 HvapTb      65295.0;      // J/mol [origin=predictive method=joback]
 
 vaporPressure
@@ -30,11 +30,13 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 2; } { group CH2; count 15; } { group CH2COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 15; } { group CH2COO; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group CH2; count 16; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "ethyl margarate" "heptadecanoic acid, ethyl ester" "heptadecanoic acid ethyl ester" "ethyl n-heptadecanoate" "margaric acid ethyl ester" "heptadecanoic acid,ethyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -752770.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     947.38;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-201270.0
 }

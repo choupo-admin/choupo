@@ -1,25 +1,73 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: n,n-dimethyl-3-(trifluoromethyl)aniline  (C9H10F3N, CAS 329-00-0)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: aniline, N,N-dimethyl-3-trifluoromethyl-  (C9H10F3N)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        nNDimethyl3TrifluoromethylAniline;
 formula     C9H10F3N;
+reviewStatus interim;
 CAS         329-00-0;
 InChIKey    UYKRFRIIVXQIHO-UHFFFAOYSA-N;
-MW          189.18;      // g/mol [origin=calculated method=formula-sum]
-Tc          631.05;      // K   [origin=predictive method=joback]
+MW          189.180;      // g/mol [origin=calculated method=formula-sum]
+Tc          669.74;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          28.173;      // bar [origin=predictive method=joback]
-omega       0.4728;      // -   [origin=predictive method=lee-kesler]
-Tb          444.20;      // K   [origin=predictive method=joback]
-HvapTb      36862.0;      // J/mol [origin=predictive method=joback]
+omega       0.4728;      // -   [origin=derived method=lee-kesler]
+Tb          471.44;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      48097.0;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.5392502  1818.2699  -70.3686);
+    Trange        (200.0  491.4);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1547.7466 -1.5153871 0.00057566434);
+    Trange        (200.0  471.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.1951395  0.00140551  0);
+    Trange        (200.0  471.4);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.563951;
+        B     1539.3762;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  471.4;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.8163342;
+        D     -0.00121849;
+        E     0;
+        Tmin  200.0;
+        Tmax  471.4;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.068937444;
+    B     0;
+    Tc    725.29;
+    n     1.51686;
+    Tmin  200.0;
+    Tmax  471.4;
 }
 idealGasHeatCapacity
 {
@@ -27,14 +75,16 @@ idealGasHeatCapacity
     coefficients  (-41.79 1.00554 -0.00076356 2.226e-07);
     Trange        (200 1000);
 }
-groups
-{
-    unifac ( { group CH3; count 1; } { group ACH; count 4; } { group AC; count 2; } { group CH3N; count 1; } { group CF3; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
-    joback ( { group CH3; count 2; } { group C; count 1; } { group dCH_ring; count 4; } { group dC_ring; count 2; } { group F; count 3; } { group N; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
-}
-aliases     ( "3-cf3c6h4n(ch3)2" "dimethyl-[3-(trifluoromethyl)phenyl]-amine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -533580.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     466.29;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-343130.0
 }
+groups
+{
+    unifac ( { group CH3; count 1; } { group ACH; count 4; } { group AC; count 2; } { group CH3N; count 1; } { group CF3; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group ACH; count 4; } { group AC; count 2; } { group CH3N; count 1; } { group CF3; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group C; count 1; } { group dCH_ring; count 4; } { group dC_ring; count 2; } { group F; count 3; } { group N; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "3-cf3c6h4n(ch3)2" "dimethyl-[3-(trifluoromethyl)phenyl]-amine" );

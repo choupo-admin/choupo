@@ -1,0 +1,61 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Methylphosphonic difluoride  (CH3F2OP)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        methylphosphonicDifluoride;
+formula     CH3F2OP;
+reviewStatus interim;
+InChIKey    PQIOSYKVBBWRRI-UHFFFAOYSA-N;
+MW          100.004;      // g/mol [origin=calculated method=formula-sum]
+Tb          373.78;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      36243.9;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.415164  1434.8894  -48.3688);
+    Trange        (200.0  393.8);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (2345.1443 -3.8344365 0.0022518689);
+    Trange        (200.0  373.8);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -11.180094;
+        B     1179.2761;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  373.8;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.5643756;
+        D     -0.00230227;
+        E     0;
+        Tmin  200.0;
+        Tmax  373.8;
+    }
+}
+surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
+{
+    A     0.14610429;
+    B     0;
+    Tc    575.05;
+    n     2.64479;
+    Tmin  200.0;
+    Tmax  373.8;
+}

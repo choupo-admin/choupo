@@ -30,11 +30,13 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 2; } { group C; count 1; } { group OH; count 1; } { group CH3CO; count 1; } { group COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group C; count 1; } { group CH3CO; count 1; } { group COO; count 1; } { group OH_t; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 3; } { group C; count 1; } { group OH; count 1; } { group CdO; count 1; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "methyl 2-methyl-2-oxidanyl-3-oxidanylidene-butanoate" "methyl a-acetolactate" "methyl 2-hydroxy-2-methyl-3-oxobutanoate" "butanoic acid,2-hydroxy-2-methyl-3-oxo-, methyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -758010.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     479.71;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-573630.0
 }

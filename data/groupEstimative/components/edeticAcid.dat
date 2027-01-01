@@ -1,25 +1,26 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: edetic acid  (C10H16N2O8, CAS 60-00-4)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 3,6-Diazaoctanedioic acid, 3,6-bis(carboxylmethyl)-  (C10H16N2O8)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        edeticAcid;
 formula     C10H16N2O8;
+reviewStatus interim;
 CAS         60-00-4;
 InChIKey    KCXVZYZYPLLWCC-UHFFFAOYSA-N;
 MW          292.244;      // g/mol [origin=calculated method=formula-sum]
-Tc          1268.08;      // K   [origin=predictive method=joback]
+Tc          909.21;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          29.992;      // bar [origin=predictive method=joback]
-omega       1.9605;      // -   [origin=predictive method=lee-kesler]
-Tb          1035.32;      // K   [origin=predictive method=joback]
-HvapTb      110596.0;      // J/mol [origin=predictive method=joback]
+omega       1.9605;      // -   [origin=derived method=lee-kesler]
+Tb          742.33;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      92391.1;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.682791  2497.8057  -208.274);
+    Trange        (200.0  762.3);
 }
 idealGasHeatCapacity
 {
@@ -27,14 +28,16 @@ idealGasHeatCapacity
     coefficients  (-9.184 1.4048 -0.0010358 2.946e-07);
     Trange        (200 1000);
 }
-groups
-{
-    unifac ( { group CH2; count 4; } { group CH2N; count 2; } { group COOH; count 4; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
-    joback ( { group CH2; count 6; } { group COOH; count 4; } { group N; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
-}
-aliases     ( "2-[2-[bis(2-hydroxy-2-oxoethyl)amino]ethyl-(2-hydroxy-2-oxoethyl)amino]ethanoic acid" "edta" "ethylenediaminetetraacetic acid" "edathamil" "endrate" "havidote" "titriplex" "versenate" "versene" "edta acid" "cheelox" "sequestrol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1515750.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     790.2;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-1120760.0
 }
+groups
+{
+    unifac ( { group CH2; count 4; } { group CH2N; count 2; } { group COOH; count 4; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 4; } { group CH2N; count 2; } { group COOH; count 4; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2; count 6; } { group COOH; count 4; } { group N; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2-[2-[bis(2-hydroxy-2-oxoethyl)amino]ethyl-(2-hydroxy-2-oxoethyl)amino]ethanoic acid" "edta" "ethylenediaminetetraacetic acid" "edathamil" "endrate" "havidote" "titriplex" "versenate" "versene" "edta acid" "cheelox" "sequestrol" );

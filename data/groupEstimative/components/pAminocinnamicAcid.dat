@@ -1,0 +1,44 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: p-Aminocinnamic acid  (C9H9NO2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        pAminocinnamicAcid;
+formula     C9H9NO2;
+reviewStatus interim;
+InChIKey    JOLPMPPNHIACPD-UHFFFAOYSA-N;
+MW          163.176;      // g/mol [origin=calculated method=formula-sum]
+Tc          873.68;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          40.673;      // bar [origin=predictive method=joback]
+omega       0.8962;      // -   [origin=derived method=lee-kesler]
+Tb          639.19;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      70803.1;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.5470249  2278.333  -137.497);
+    Trange        (450.0  659.2);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1776.291 -1.8128737 0.00063791831);
+    Trange        (450.0  639.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.2205827  0.00149662  0);
+    Trange        (450.0  639.2);
+}
+surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
+{
+    A     0.067419221;
+    B     0;
+    Tc    983.37;
+    n     0.985356;
+    Tmin  450.0;
+    Tmax  639.2;
+}

@@ -1,40 +1,91 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 2,5-dioxanonane  (C7H16O2, CAS 13343-98-1)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 1-butoxy-2-methoxyethane  (C7H16O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        25Dioxanonane;
 formula     C7H16O2;
+reviewStatus interim;
 CAS         13343-98-1;
 InChIKey    XDFQEFFBRPGSMC-UHFFFAOYSA-N;
 MW          132.203;      // g/mol [origin=calculated method=formula-sum]
-Tc          569.54;      // K   [origin=predictive method=joback]
+Tc          593.64;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          27.014;      // bar [origin=predictive method=joback]
-omega       0.5031;      // -   [origin=predictive method=lee-kesler]
-Tb          404.60;      // K   [origin=predictive method=joback]
-HvapTb      35996.0;      // J/mol [origin=predictive method=joback]
+omega       0.5031;      // -   [origin=derived method=lee-kesler]
+Tb          421.72;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      39803.3;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.1893439  1497.2298  -63.843);
+    Trange        (200.0  441.7);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1203.8624 -1.3614863 0.00058952767);
+    Trange        (200.0  421.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.1989901  0.00138731  0);
+    Trange        (200.0  421.7);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.474658;
+        B     1298.4946;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  421.7;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.3780076;
+        D     -0.00207597;
+        E     0;
+        Tmin  200.0;
+        Tmax  421.7;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.070919243;
+    B     0;
+    Tc    648.80;
+    n     1.66432;
+    Tmin  200.0;
+    Tmax  421.7;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (47.525 0.54244 -0.000135 -3.75e-08);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-9.3928722 0.81761156 -0.00046672218 1.0000605e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -423555.0;      // J/mol ideal gas [network, indicative only]
+    s_298     500.420;      // J/(mol K) absolute [network, expected within the project tolerance]
+    vaporisation { dH_298 46412.8; }
 }
 groups
 {
     unifac ( { group CH3; count 1; } { group CH2; count 4; } { group CH3O; count 1; } { group CH2O; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 4; } { group CH3O; count 1; } { group CH2O; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group CH2; count 5; } { group O; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1-(2-methoxyethoxy)butane" "butyl 2-methoxyethyl ether" "ethane, 1-butoxy-2-methoxy-" "butane, 1-(2-methoxyethoxy)-" "butane,1-(2-methoxyethoxy)-" "ethane,1-butoxy-2-methoxy- (6ci,7ci,8ci); 1-(2-methoxyethoxy)butane;1-butoxy-2-methoxyethane; 2,5-dioxanonane; 2-butoxyethyl methyl ether; ethyleneglycol methyl butyl ether" );
-standardThermochemistry
-{
-    dHf_298   -452250.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     451.22;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-201940.0
-}

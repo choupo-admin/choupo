@@ -1,0 +1,65 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1H-benzimidazole, 2-(1-methylethyl)-  (C10H12N2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        1HBenzimidazole21Methylethyl;
+formula     C10H12N2;
+reviewStatus interim;
+InChIKey    RITUGMAIQCZEOG-UHFFFAOYSA-N;
+MW          160.220;      // g/mol [origin=calculated method=formula-sum]
+Tc          809.42;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          37.000;      // bar [origin=predictive method=joback]
+omega       0.5683;      // -   [origin=derived method=lee-kesler]
+Tb          567.18;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      60778.8;      // J/mol [origin=derived method=Clapeyron]
+Tm          410.40;      // K   [origin=measured doi=10.1016/j.jct.2004.03.005]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.6544364  2189.8262  -96.1219);
+    Trange        (410.4  587.2);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1386.2395 -1.2120044 0.00038937578);
+    Trange        (410.4  567.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.2306802  0.00143462  0);
+    Trange        (410.4  567.2);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -14.410286;
+        B     2994.854;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  410.4;
+        Tmax  567.2;
+    }
+}
+surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
+{
+    A     0.051011792;
+    B     0;
+    Tc    872.59;
+    n     0.959526;
+    Tmin  410.4;
+    Tmax  567.2;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   103640.5;      // J/mol ideal gas [network, indicative only]
+    s_298     459.118;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 88296.0; }
+}

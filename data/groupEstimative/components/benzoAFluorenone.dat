@@ -1,0 +1,51 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Benzo[a]fluorenone  (C17H10O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        benzoAFluorenone;
+formula     C17H10O;
+reviewStatus interim;
+InChIKey    WVXMLBXFHITUIT-UHFFFAOYSA-N;
+MW          230.266;      // g/mol [origin=calculated method=formula-sum]
+Tc          1010.00;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          29.537;      // bar [origin=predictive method=joback]
+omega       0.7602;      // -   [origin=derived method=lee-kesler]
+Tb          742.18;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      61970.1;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.6414488  2249.4431  -123.48);
+    Trange        (410.0  762.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.4926003  0.00117698  0);
+    Trange        (410.0  742.2);
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -2.1683354;
+        D     0.00066837;
+        E     0;
+        Tmin  410.0;
+        Tmax  742.2;
+    }
+}
+surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
+{
+    A     0.06083627;
+    B     0;
+    Tc    1141.82;
+    n     1.24649;
+    Tmin  410.0;
+    Tmax  742.2;
+}

@@ -1,0 +1,11 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4-Thiazolidinecarboxylic acid, 2-(2-hydroxy-3-methoxyphenyl)-  (C11H13NO4S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        4ThiazolidinecarboxylicAcid22Hydroxy3Methoxyphenyl;
+formula     C11H13NO4S;
+reviewStatus interim;
+InChIKey    UONSFKQBHNZYMD-UHFFFAOYSA-N;
+MW          255.288;      // g/mol [origin=calculated method=formula-sum]

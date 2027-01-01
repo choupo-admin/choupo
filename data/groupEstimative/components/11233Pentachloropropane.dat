@@ -30,11 +30,13 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CHCl; count 1; } { group CHCl2; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CHCl; count 1; } { group CHCl2; count 2; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH; count 3; } { group Cl; count 5; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1,1,2,3,3-pentakis(chloranyl)propane" "propane, 1,1,2,3,3-pentachloro-" "panvcebtpstuel-uhfffaoysa-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -199790.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     411.39;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-92590.0
 }

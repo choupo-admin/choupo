@@ -1,0 +1,58 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pimelamide  (C7H14N2O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        pimelamide;
+formula     C7H14N2O2;
+reviewStatus interim;
+InChIKey    QMYWABFEOZMOIL-UHFFFAOYSA-N;
+MW          158.201;      // g/mol [origin=calculated method=formula-sum]
+Tc          881.21;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          36.731;      // bar [origin=predictive method=joback]
+omega       1.0154;      // -   [origin=derived method=lee-kesler]
+Tb          658.64;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      79092.6;      // J/mol [origin=derived method=Clapeyron]
+Tm          446.82;      // K   [origin=measured doi=10.1016/j.jct.2006.04.004]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.8004023  2413.9733  -155.173);
+    Trange        (446.8  678.6);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1749.6392 -2.0465241 0.00079291652);
+    Trange        (446.8  658.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.3808137  0.00143002  0);
+    Trange        (446.8  658.6);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -14.719521;
+        B     4412.5332;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  446.8;
+        Tmax  658.6;
+    }
+}
+surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
+{
+    A     0.079247626;
+    B     0;
+    Tc    1013.29;
+    n     1.57748;
+    Tmin  446.8;
+    Tmax  658.6;
+}

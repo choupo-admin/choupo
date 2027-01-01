@@ -1,0 +1,57 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1-methyl-3,5-diphenylpyrazole  (C16H14N2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        1Methyl35Diphenylpyrazole;
+formula     C16H14N2;
+reviewStatus interim;
+InChIKey    SVDTUJAQNAQGGW-UHFFFAOYSA-N;
+MW          234.302;      // g/mol [origin=calculated method=formula-sum]
+Tc          958.81;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          28.812;      // bar [origin=predictive method=joback]
+omega       0.6958;      // -   [origin=derived method=lee-kesler]
+Tb          699.38;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      57346.1;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.6389577  2155.5562  -106.091);
+    Trange        (340.0  719.4);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1418.2783 -1.0544309 0.00029422094);
+    Trange        (340.0  699.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.5566974  0.00117466  0);
+    Trange        (340.0  699.4);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.229548;
+        B     2797.2554;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  340.0;
+        Tmax  699.4;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.059244644;
+    B     0;
+    Tc    1075.97;
+    n     1.32205;
+    Tmin  340.0;
+    Tmax  699.4;
+}

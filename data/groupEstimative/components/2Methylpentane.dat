@@ -1,0 +1,79 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-methylpentane  (C6H14)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        2Methylpentane;
+formula     C6H14;
+reviewStatus interim;
+InChIKey    AFABGHUZZDYHJO-UHFFFAOYSA-N;
+MW          86.178;      // g/mol [origin=calculated method=formula-sum]
+Tc          498.93;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          31.350;      // bar [origin=predictive method=joback]
+omega       0.2772;      // -   [origin=derived method=lee-kesler]
+Tb          333.19;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      29981.2;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network anchored to measurements
+    // sources: doi:10.1016/j.fluid.2009.11.004 doi:10.1021/je0499519 doi:10.1021/je050062a
+    coefficients  (3.8628226  1054.6612  -59.7586);
+    Trange        (200.0  353.2);
+}
+liquidDensity
+{
+    model         polynomial;   // measured-fit
+    // sources: doi:10.1016/j.fluid.2005.09.025 doi:10.1016/j.fluid.2008.02.008 doi:10.1016/j.fluid.2012.11.013 doi:10.1016/j.jct.2003.09.004
+    //          doi:10.1016/j.jct.2004.05.006 doi:10.1016/j.jct.2017.07.026 doi:10.1021/je050062a
+    coefficients  (1006.6123 -1.4275006 0.00076387436);
+    Trange        (200.0  333.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.6278036  0.00209695  0);
+    Trange        (200.0  333.2);
+}
+liquidViscosity
+{
+    chemsepEq101   // measured-fit
+    // sources: doi:10.1021/acs.jced.6b01024
+    {
+        A     -11.048996;
+        B     852.71468;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  333.2;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // measured-fit
+    // sources: doi:10.1021/je020125e
+    {
+        A     0;
+        B     0;
+        C     -1.3584822;
+        D     -0.003118506;
+        E     3.509e-07;
+        Tmin  200.0;
+        Tmax  333.2;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.094424442;
+    B     0;
+    Tc    512.60;
+    n     1.99286;
+    Tmin  200.0;
+    Tmax  333.2;
+}
+groups
+{
+    unifacDortmund ( { group CH3; count 3; } { group CH2; count 2; } { group CH; count 1; } );   // modified UNIFAC (Dortmund) groups
+}

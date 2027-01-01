@@ -1,0 +1,64 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Propoxur  (C11H15NO3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        propoxur;
+formula     C11H15NO3;
+reviewStatus interim;
+InChIKey    ISRUGXGCCGIOQO-UHFFFAOYSA-N;
+MW          209.245;      // g/mol [origin=calculated method=formula-sum]
+Tc          799.31;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          26.325;      // bar [origin=predictive method=joback]
+omega       0.7985;      // -   [origin=derived method=lee-kesler]
+Tb          595.47;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      54216.4;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (3.9333143  1931.5243  -103.692);
+    Trange        (200.0  615.5);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1462.8724 -1.2673283 0.00042159094);
+    Trange        (200.0  595.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.5809699  0.00129693  0);
+    Trange        (200.0  595.5);
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.668502;
+        D     -0.00048015;
+        E     0;
+        Tmin  200.0;
+        Tmax  595.5;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.065146449;
+    B     0;
+    Tc    916.12;
+    n     1.38476;
+    Tmin  200.0;
+    Tmax  595.5;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -380479.5;      // J/mol ideal gas [network, indicative only]
+    s_298     572.115;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 105804.0; }
+}

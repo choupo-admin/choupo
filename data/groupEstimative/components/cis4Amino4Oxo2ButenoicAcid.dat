@@ -1,0 +1,44 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: cis-4-Amino-4-oxo-2-butenoic acid  (C4H5NO3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        cis4Amino4Oxo2ButenoicAcid;
+formula     C4H5NO3;
+reviewStatus interim;
+InChIKey    FSQQTNAZHBEJLS-UPHRSURJSA-N;
+MW          115.088;      // g/mol [origin=calculated method=formula-sum]
+Tc          884.60;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          55.609;      // bar [origin=predictive method=joback]
+omega       0.9057;      // -   [origin=derived method=lee-kesler]
+Tb          634.60;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      75741.7;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.8399461  2378.8856  -142.511);
+    Trange        (450.0  654.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.7365196  0.00181051  0);
+    Trange        (450.0  634.6);
+}
+surfaceTension   // network, screening only
+{
+    A     0.070661162;
+    B     0;
+    Tc    976.31;
+    n     0.956885;
+    Tmin  450.0;
+    Tmax  634.6;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (17.643092 0.38117173 -0.00021979517 3.8934404e-08);
+    Trange        (298.15  1000);
+}

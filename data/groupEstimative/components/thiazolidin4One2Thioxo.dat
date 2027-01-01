@@ -1,0 +1,51 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: thiazolidin-4-one, 2-thioxo-  (C3H3NOS2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        thiazolidin4One2Thioxo;
+formula     C3H3NOS2;
+reviewStatus interim;
+InChIKey    KIWUVOGUEXMXSV-UHFFFAOYSA-N;
+MW          133.183;      // g/mol [origin=calculated method=formula-sum]
+Tb          647.35;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      63613.3;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.2748326  2298.5854  -108.932);
+    Trange        (450.0  667.4);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (2075.0655 -2.0976779 0.00073147654);
+    Trange        (450.0  647.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.7093754  0.00198282  0);
+    Trange        (450.0  647.4);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -11.380363;
+        B     2328.7432;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  450.0;
+        Tmax  647.4;
+    }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (20.97774 0.18992809 -0.00010918191 1.5309446e-08);
+    Trange        (298.15  1000);
+}

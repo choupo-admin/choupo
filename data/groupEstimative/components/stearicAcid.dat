@@ -1,40 +1,92 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: stearic acid  (C18H36O2, CAS 57-11-4)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: octadecanoic acid  (C18H36O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        stearicAcid;
 formula     C18H36O2;
+reviewStatus interim;
 CAS         57-11-4;
 InChIKey    QIQXTHQIDYTFRH-UHFFFAOYSA-N;
 MW          284.484;      // g/mol [origin=calculated method=formula-sum]
-Tc          935.37;      // K   [origin=predictive method=joback]
+Tc          795.99;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          12.251;      // bar [origin=predictive method=joback]
-omega       1.0403;      // -   [origin=predictive method=lee-kesler]
-Tb          756.95;      // K   [origin=predictive method=joback]
-HvapTb      72826.0;      // J/mol [origin=predictive method=joback]
+omega       1.0403;      // -   [origin=derived method=lee-kesler]
+Tb          644.16;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      73708.4;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network anchored to measurements
+    // sources: doi:10.1016/j.tca.2012.07.034 doi:10.1021/je300902c
+    coefficients  (4.5396098  2215.4693  -155.516);
+    Trange        (350.0  664.2);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1155.6413 -1.0057079 0.00032041981);
+    Trange        (350.0  644.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // measured-fit
+    // sources: doi:10.1016/j.tca.2014.12.020
+    coefficients  (0  0  5.9618547  0.001517  0);
+    Trange        (350.0  644.2);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.139392;
+        B     2879.4883;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  350.0;
+        Tmax  644.2;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.3363736;
+        D     -0.00148432;
+        E     0;
+        Tmin  350.0;
+        Tmax  644.2;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.050731865;
+    B     0;
+    Tc    991.02;
+    n     1.57681;
+    Tmin  350.0;
+    Tmax  644.2;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-8.874 1.76462 -0.001028 2.31e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-57.288286 1.9543019 -0.0011801391 2.7938803e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -765120.0;      // J/mol ideal-gas [origin=predictive method=joback]
+    s_298     910.27;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-243230.0
 }
 groups
 {
     unifac ( { group CH3; count 1; } { group CH2; count 16; } { group COOH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 16; } { group COOH; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2; count 16; } { group COOH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "octadecanoic acid" "stearophanic acid" "n-octadecanoic acid" "pearl stearic" "stearex beads" "cetylacetic acid" "octadecansaeure" "stearinsaeure" "vanicol" "industrene r" "glycon dp" "glycon tp" );
-standardThermochemistry
-{
-    dHf_298   -765120.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     910.27;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-243230.0
-}

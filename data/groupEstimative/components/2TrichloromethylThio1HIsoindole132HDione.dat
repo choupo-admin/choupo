@@ -1,0 +1,51 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-[(trichloromethyl)thio]-1H -isoindole-1,3(2H )-dione  (C9H4Cl3NO2S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        2TrichloromethylThio1HIsoindole132HDione;
+formula     C9H4Cl3NO2S;
+reviewStatus interim;
+InChIKey    HKIOYBQGHSTUDB-UHFFFAOYSA-N;
+MW          296.546;      // g/mol [origin=calculated method=formula-sum]
+Tc          875.94;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          37.408;      // bar [origin=predictive method=joback]
+omega       0.8203;      // -   [origin=derived method=lee-kesler]
+Tb          638.05;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      62026.6;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.237954  2250.7488  -106.244);
+    Trange        (460.0  658.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.4424051  0.0012881  0);
+    Trange        (460.0  638.1);
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.9743062;
+        D     -0.00045629;
+        E     0;
+        Tmin  460.0;
+        Tmax  638.1;
+    }
+}
+surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
+{
+    A     0.060120654;
+    B     0;
+    Tc    981.62;
+    n     1.31919;
+    Tmin  460.0;
+    Tmax  638.1;
+}

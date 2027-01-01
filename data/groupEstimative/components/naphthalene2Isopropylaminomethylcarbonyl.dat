@@ -1,0 +1,70 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Naphthalene, 2-(isopropylaminomethylcarbonyl)-  (C15H17NO)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        naphthalene2Isopropylaminomethylcarbonyl;
+formula     C15H17NO;
+reviewStatus interim;
+InChIKey    SOJQTEOLYHAVMM-UHFFFAOYSA-N;
+MW          227.307;      // g/mol [origin=calculated method=formula-sum]
+Tc          860.41;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          24.678;      // bar [origin=predictive method=joback]
+omega       0.8528;      // -   [origin=derived method=lee-kesler]
+Tb          648.50;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      66529.7;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.3737314  2308.9694  -119.889);
+    Trange        (200.0  668.5);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1395.2687 -1.1372239 0.00035554623);
+    Trange        (200.0  648.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.5974192  0.0012041  0);
+    Trange        (200.0  648.5);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -14.695623;
+        B     3378.6399;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  648.5;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.890941;
+        D     -0.00013495;
+        E     0;
+        Tmin  200.0;
+        Tmax  648.5;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.060834113;
+    B     0;
+    Tc    997.69;
+    n     1.29222;
+    Tmin  200.0;
+    Tmax  648.5;
+}

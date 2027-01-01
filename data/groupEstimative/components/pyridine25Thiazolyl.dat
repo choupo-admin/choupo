@@ -1,0 +1,57 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyridine, 2-(5-thiazolyl)-  (C8H6N2S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        pyridine25Thiazolyl;
+formula     C8H6N2S;
+reviewStatus interim;
+InChIKey    RGXHFNJJWXTYFT-UHFFFAOYSA-N;
+MW          162.210;      // g/mol [origin=calculated method=formula-sum]
+Tc          843.44;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          51.832;      // bar [origin=predictive method=joback]
+omega       0.4604;      // -   [origin=derived method=lee-kesler]
+Tb          563.39;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      54350.3;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.3643746  2124.0843  -76.0645);
+    Trange        (200.0  583.4);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1674.6382 -1.6307755 0.00060027896);
+    Trange        (200.0  563.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.0879943  0.00141951  0);
+    Trange        (200.0  563.4);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.716867;
+        B     2334.3901;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  563.4;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.077957664;
+    B     0;
+    Tc    866.75;
+    n     1.22217;
+    Tmin  200.0;
+    Tmax  563.4;
+}

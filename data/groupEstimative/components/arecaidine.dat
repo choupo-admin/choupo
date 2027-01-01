@@ -1,40 +1,90 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: arecaidine  (C7H11NO2, CAS 499-04-7)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: Arecaidine  (C7H11NO2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        arecaidine;
 formula     C7H11NO2;
+reviewStatus interim;
 CAS         499-04-7;
 InChIKey    DNJFTXKSFAMXQF-UHFFFAOYSA-N;
-MW          141.17;      // g/mol [origin=calculated method=formula-sum]
-Tc          758.32;      // K   [origin=predictive method=joback]
+MW          141.170;      // g/mol [origin=calculated method=formula-sum]
+Tc          738.68;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          40.621;      // bar [origin=predictive method=joback]
-omega       0.7278;      // -   [origin=predictive method=lee-kesler]
-Tb          541.80;      // K   [origin=predictive method=joback]
-HvapTb      51903.0;      // J/mol [origin=predictive method=joback]
+omega       0.7278;      // -   [origin=derived method=lee-kesler]
+Tb          527.77;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      59765.5;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.9582028  2188.4158  -85.8846);
+    Trange        (500.0  547.8);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1392.1331 -1.0611103 0.00030295755);
+    Trange        (500.0  530.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.9213216  0.0019132  0);
+    Trange        (500.0  530.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.623513;
+        B     2444.0645;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  500.0;
+        Tmax  530.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.525881;
+        D     -0.00112215;
+        E     0;
+        Tmin  500.0;
+        Tmax  530.0;
+    }
+}
+surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
+{
+    A     0.046214449;
+    B     0;
+    Tc    811.95;
+    n     0.705993;
+    Tmin  500.0;
+    Tmax  530.0;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-53.91 0.88622 -0.00064524 1.845e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-9.9118843 0.71566442 -0.00044777314 1.0604704e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -343420.0;      // J/mol ideal-gas [origin=predictive method=joback]
+    s_298     446.28;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-160480.0
 }
 groups
 {
     unifac ( { group CH2; count 3; } { group CH=C; count 1; } { group CH3N; count 1; } { group COOH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH=C; count 1; } { group CH3N; count 1; } { group COOH; count 1; } { group c-CH2; count 3; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2_ring; count 3; } { group dCH_ring; count 1; } { group dC_ring; count 1; } { group COOH; count 1; } { group N; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1-methyl-3,6-dihydro-2h-pyridine-5-carboxylic acid" "methylguvacine" "arecaine" "n-methylguvacine" "1,2,5,6-tetrahydro-1-methylnicotinic acid" "1,2,5,6-tetrahydro-1-methyl-3-pyridinecarboxylic acid" "1-methyl-1,2,5,6-tetrahydropyridine-3-carboxylic acid" "nicotinic acid, 1,2,5,6-tetrahydro-1-methyl-" "hydroquinone o-" "a-d-glucopyranoside" "4-hydroxyphenyl-" "a-d-glucopyranoside" "nicotinic acid,2,5,6-tetrahydro-1-methyl-" "3-pyridinecarboxylic acid,2,5,6-tetrahydro-1-methyl-" );
-standardThermochemistry
-{
-    dHf_298   -343420.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     446.28;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-160480.0
-}

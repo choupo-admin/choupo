@@ -265,6 +265,7 @@ int GibbsReactor::solve(const DictPtr& dict,
         if (!thermo.comp(compIdx[i]).hasGibbsData())
             throw std::runtime_error("GibbsReactor: species '" + sname
                 + "' is missing a standardThermochemistry block in its.dat file");
+        (void)thermo.comp(compIdx[i]).S298();   // refuses by name before any solve
         // A species can condense if it carries a vapour-pressure model; the
         // method's supersaturation check decides whether it actually does.
         condensable[i] = thermo.comp(compIdx[i]).hasVaporPressure();

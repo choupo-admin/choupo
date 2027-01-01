@@ -1,0 +1,70 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1-(1-(1-propoxyethoxy)ethoxy)ethan-1-ol  (C9H20O4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        111PropoxyethoxyEthoxyEthan1Ol;
+formula     C9H20O4;
+reviewStatus interim;
+InChIKey    FHVPPMYFIFCLJN-UHFFFAOYSA-N;
+MW          192.255;      // g/mol [origin=calculated method=formula-sum]
+Tc          631.05;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          24.580;      // bar [origin=predictive method=joback]
+omega       1.0498;      // -   [origin=derived method=lee-kesler]
+Tb          486.38;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      52147.4;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.7574797  1961.0071  -73.69);
+    Trange        (240.0  506.4);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1268.743 -1.1210729 0.00038633382);
+    Trange        (240.0  486.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.5572709  0.00147432  0);
+    Trange        (240.0  486.4);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.694372;
+        B     2452.5889;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  240.0;
+        Tmax  486.4;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.637401;
+        D     -0.0011038;
+        E     0;
+        Tmin  240.0;
+        Tmax  486.4;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.051846735;
+    B     0;
+    Tc    748.28;
+    n     1.27992;
+    Tmin  240.0;
+    Tmax  486.4;
+}

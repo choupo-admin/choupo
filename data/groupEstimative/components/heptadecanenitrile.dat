@@ -1,40 +1,91 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: heptadecanenitrile  (C17H33N, CAS 5399-02-0)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: heptadecanenitrile  (C17H33N)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        heptadecanenitrile;
 formula     C17H33N;
+reviewStatus interim;
 CAS         5399-02-0;
 InChIKey    ZXPWFWWSCFIFII-UHFFFAOYSA-N;
 MW          251.458;      // g/mol [origin=calculated method=formula-sum]
-Tc          864.92;      // K   [origin=predictive method=joback]
+Tc          780.27;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          12.098;      // bar [origin=predictive method=joback]
-omega       0.8848;      // -   [origin=predictive method=lee-kesler]
-Tb          690.64;      // K   [origin=predictive method=joback]
-HvapTb      63914.0;      // J/mol [origin=predictive method=joback]
+omega       0.8848;      // -   [origin=derived method=lee-kesler]
+Tb          623.05;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      64173.0;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.2558062  2091.8879  -130.851);
+    Trange        (310.0  643.0);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1090.5796 -0.93367792 0.0002978589);
+    Trange        (310.0  623.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.8858623  0.00135107  0);
+    Trange        (310.0  623.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -12.201368;
+        B     2175.8196;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  310.0;
+        Tmax  623.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.4806974;
+        D     -0.00124853;
+        E     0;
+        Tmin  310.0;
+        Tmax  623.0;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.052699943;
+    B     0;
+    Tc    958.54;
+    n     1.58108;
+    Tmin  310.0;
+    Tmax  623.0;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (4.435 1.55362 -0.00087 1.848e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, expected within the project tolerance at 298.15 K; group-contribution shape
+    coefficients  (-75.258528 1.899822 -0.001188876 2.9731257e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -235462.0;      // J/mol ideal gas [network, indicative only]
+    s_298     833.821;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 127195.1; }
 }
 groups
 {
     unifac ( { group CH3; count 1; } { group CH2; count 14; } { group CH2CN; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 14; } { group CH2CN; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2; count 15; } { group CN; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "hexadecyl cyanide" "heptadecanonitrile" "nitriles, c16-18" "cetyl cyanide" "1-cyanohexadecane" "(c16-c18)alkylnitrile" "(c16-c18) alkylnitrile" "heptadecannitril" );
-standardThermochemistry
-{
-    dHf_298   -229330.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     824.29;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=225440.0
-}

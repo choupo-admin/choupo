@@ -1,0 +1,57 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3-Acetylamino-4-hydroxytoluene  (C9H11NO2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        3Acetylamino4Hydroxytoluene;
+formula     C9H11NO2;
+reviewStatus interim;
+InChIKey    DSEQJUPGRWESKP-UHFFFAOYSA-N;
+MW          165.192;      // g/mol [origin=calculated method=formula-sum]
+Tc          814.89;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          42.111;      // bar [origin=predictive method=joback]
+omega       0.8934;      // -   [origin=derived method=lee-kesler]
+Tb          594.55;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      70211.3;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.8522649  2264.0174  -127.406);
+    Trange        (440.0  614.5);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1535.7855 -1.3750003 0.00044402434);
+    Trange        (440.0  594.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.3494202  0.0013848  0);
+    Trange        (440.0  594.5);
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.4924886;
+        D     -0.00069027;
+        E     0;
+        Tmin  440.0;
+        Tmax  594.5;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.053734224;
+    B     0;
+    Tc    914.69;
+    n     0.807219;
+    Tmin  440.0;
+    Tmax  594.5;
+}

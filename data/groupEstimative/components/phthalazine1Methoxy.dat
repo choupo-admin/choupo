@@ -1,0 +1,63 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: phthalazine, 1-methoxy-  (C9H8N2O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        phthalazine1Methoxy;
+formula     C9H8N2O;
+reviewStatus interim;
+InChIKey    GESPRUVYTLDFDD-UHFFFAOYSA-N;
+MW          160.176;      // g/mol [origin=calculated method=formula-sum]
+Tc          854.01;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          42.386;      // bar [origin=predictive method=joback]
+omega       0.5718;      // -   [origin=derived method=lee-kesler]
+Tb          592.52;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      60136.3;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.4500452  2207.684  -95.7817);
+    Trange        (200.0  612.5);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1525.5511 -1.305497 0.00043040553);
+    Trange        (200.0  592.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.1565315  0.00136437  0);
+    Trange        (200.0  592.5);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.053901;
+        B     2478.6694;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  592.5;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.072464739;
+    B     0;
+    Tc    911.57;
+    n     1.30254;
+    Tmin  200.0;
+    Tmax  592.5;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-36.100623 0.85745224 -0.00063190263 1.8254998e-07);
+    Trange        (298.15  1000);
+}

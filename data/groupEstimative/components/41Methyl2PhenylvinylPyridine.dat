@@ -14,7 +14,7 @@ MW          195.265;      // g/mol [origin=calculated method=formula-sum]
 Tc          893.82;      // K   [origin=predictive method=joback]
 Pc          29.473;      // bar [origin=predictive method=joback]
 omega       0.5087;      // -   [origin=predictive method=lee-kesler]
-Tb          631.02;      // K   [origin=predictive method=joback]
+Tb          631.02;      // K   [origin=predictive method=joback]  indicative only: Joback runs 40-60 K high here
 HvapTb      57558.0;      // J/mol [origin=predictive method=joback]
 
 vaporPressure
@@ -30,11 +30,13 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 1; } { group CH=C; count 1; } { group ACH; count 5; } { group AC; count 1; } { group C5H4N; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH=C; count 1; } { group ACH; count 7; } { group AC; count 2; } { group AC2H2N; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group dCH; count 1; } { group dC; count 1; } { group dCH_ring; count 9; } { group dC_ring; count 2; } { group Nd_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "4-(1-phenylprop-1-en-2-yl)pyridine" "4-[(z)-1-phenylprop-1-en-2-yl]pyridine" "pyridine,4-(a-methylstyryl)-, (e)- (8ci)" "pyridine,4-(1-methyl-2-phenylethenyl)-, (e)- (9ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   280990.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     490.45;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=440540.0
 }

@@ -1,0 +1,79 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: dibutyl carbonate  (C9H18O3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        dibutylCarbonate_QLVWOKQMDLQXNNUHFFFAOYSA;
+formula     C9H18O3;
+reviewStatus interim;
+InChIKey    QLVWOKQMDLQXNN-UHFFFAOYSA-N;
+MW          174.240;      // g/mol [origin=calculated method=formula-sum]
+Tc          646.39;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          22.806;      // bar [origin=predictive method=joback]
+omega       0.6755;      // -   [origin=derived method=lee-kesler]
+Tb          478.74;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      43485.0;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network anchored to measurements
+    // sources: doi:10.1021/acs.jced.6b00517
+    coefficients  (4.0584089  1657.2555  -69.8085);
+    Trange        (200.0  498.7);
+}
+liquidDensity
+{
+    model         polynomial;   // measured-fit
+    // sources: doi:10.1021/acs.jced.6b00517
+    coefficients  (1231.2796 -1.1520297 0.0004210502);
+    Trange        (200.0  478.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.3954862  0.00135186  0);
+    Trange        (200.0  478.7);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -11.894136;
+        B     1669.5547;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  478.7;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.494097;
+        D     -0.00164425;
+        E     0;
+        Tmin  200.0;
+        Tmax  478.7;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.060992871;
+    B     0;
+    Tc    736.52;
+    n     1.52268;
+    Tmin  200.0;
+    Tmax  478.7;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -714811.5;      // J/mol ideal gas [network, indicative only]
+    s_298     550.996;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 54092.8; }
+}

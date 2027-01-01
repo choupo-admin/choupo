@@ -14,7 +14,7 @@ MW          358.134;      // g/mol [origin=calculated method=formula-sum]
 Tc          802.63;      // K   [origin=predictive method=joback]
 Pc          18.016;      // bar [origin=predictive method=joback]
 omega       1.0480;      // -   [origin=predictive method=lee-kesler]
-Tb          632.04;      // K   [origin=predictive method=joback]
+Tb          632.04;      // K   [origin=predictive method=joback]  indicative only: Joback runs 40-60 K high here
 HvapTb      51426.0;      // J/mol [origin=predictive method=joback]
 
 vaporPressure
@@ -30,11 +30,13 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group AC; count 4; } { group ACF; count 10; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group AC; count 4; } { group ACF; count 10; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group dC_ring; count 14; } { group F; count 10; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1,2,3,4,5,6,7,8,9,10-decakis(fluoranyl)anthracene" "decafluoroanthracene" "1,2,3,4,5,6,7,8,9,10-decafluoroanthracene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1800890.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     626.24;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-1661320.0
 }

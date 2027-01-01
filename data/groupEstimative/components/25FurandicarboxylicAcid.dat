@@ -1,0 +1,30 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,5-furandicarboxylic acid  (C6H4O5)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        25FurandicarboxylicAcid;
+formula     C6H4O5;
+reviewStatus interim;
+InChIKey    CHTHALBTIRVDBM-UHFFFAOYSA-N;
+MW          156.093;      // g/mol [origin=calculated method=formula-sum]
+Tc          911.94;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          53.279;      // bar [origin=predictive method=joback]
+omega       1.1877;      // -   [origin=derived method=lee-kesler]
+Tb          678.64;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      79570.1;      // J/mol [origin=derived method=Clapeyron]
+Tm          614.45;      // K   [origin=measured doi=10.1021/acs.jced.7b01112]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.5879442  2326.6748  -170.882);
+    Trange        (614.5  698.6);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (2079.5004 -2.2509651 0.00079055522);
+    Trange        (614.5  678.6);
+}

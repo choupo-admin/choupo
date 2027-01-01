@@ -14,7 +14,7 @@ MW          256.342;      // g/mol [origin=calculated method=formula-sum]
 Tc          868.98;      // K   [origin=predictive method=joback]
 Pc          17.033;      // bar [origin=predictive method=joback]
 omega       1.0237;      // -   [origin=predictive method=lee-kesler]
-Tb          685.44;      // K   [origin=predictive method=joback]
+Tb          685.44;      // K   [origin=predictive method=joback]  indicative only: Joback runs 40-60 K high here
 HvapTb      67269.0;      // J/mol [origin=predictive method=joback]
 
 vaporPressure
@@ -30,11 +30,13 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 2; } { group CH2; count 6; } { group CH; count 1; } { group CH3CO; count 1; } { group CH2CO; count 1; } { group COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 6; } { group CH; count 1; } { group CH3CO; count 1; } { group CH2CO; count 1; } { group COO; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 3; } { group CH2; count 7; } { group CH; count 1; } { group CdO; count 2; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "ethyl 2-ethanoyl-3-oxidanylidene-decanoate" "decanoic acid, 2-acetyl-3-oxo-, ethyl ester" "ethyl alpha-acetyl-3-oxodecanoate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -880010.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     796.48;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-503650.0
 }

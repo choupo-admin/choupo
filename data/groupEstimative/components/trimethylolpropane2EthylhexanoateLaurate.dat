@@ -11,16 +11,8 @@ formula     C23H48O7;
 CAS         71077-02-6;
 InChIKey    YRDUUJLNRKMQSN-UHFFFAOYSA-N;
 MW          436.63;      // g/mol [origin=calculated method=formula-sum]
-Tc          1748.29;      // K   [origin=predictive method=joback]
-Pc          10.194;      // bar [origin=predictive method=joback]
-omega       0.2331;      // -   [origin=predictive method=lee-kesler]
-Tb          1295.32;      // K   [origin=predictive method=joback]
-HvapTb      150969.0;      // J/mol [origin=predictive method=joback]
+// Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
 
-vaporPressure
-{
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
-}
 idealGasHeatCapacity
 {
     model         polynomial;   // J/(mol K), T in K [est: joback_gc]
@@ -35,6 +27,7 @@ groups
 aliases     ( "dodecanoic acid;2-ethylhexanoic acid;propane-1,2,3-triol" "dodecanoic acid, mixed esters with 2-ethylhexanoic acid and trimethylolpropane" "trimethylolpropane, triesters with 2-ethylhexanoic acid and dodecanoic acid" "dodecanoic acid; 2-ethylhexanoic acid; glycerol" "dodecanoic acid; 2-ethylhexanoic acid; propane-1,2,3-triol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1909080.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1507.11;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-1169900.0
 }

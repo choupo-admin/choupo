@@ -1,0 +1,24 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: (S)-2-acetamidosuccinamide  (C6H11N3O3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        s2Acetamidosuccinamide;
+formula     C6H11N3O3;
+reviewStatus interim;
+InChIKey    OANWRLMVAWRMEK-BYPYZUCNSA-N;
+MW          173.172;      // g/mol [origin=calculated method=formula-sum]
+Tc          976.35;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          46.277;      // bar [origin=predictive method=joback]
+omega       1.2962;      // -   [origin=derived method=lee-kesler]
+Tb          740.78;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      74915.5;      // J/mol [origin=derived method=Clapeyron]
+Tm          517.00;      // K   [origin=measured doi=10.1016/j.jct.2006.03.015]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.1049305  2356.4341  -165.927);
+    Trange        (517.0  760.8);
+}

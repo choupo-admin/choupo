@@ -1,0 +1,70 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2 Benzoylacetaldehydeoxime  (C9H9NO2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        2Benzoylacetaldehydeoxime;
+formula     C9H9NO2;
+reviewStatus interim;
+InChIKey    VTUNWGJEGRRTQR-UHFFFAOYSA-N;
+MW          163.176;      // g/mol [origin=calculated method=formula-sum]
+Tc          795.25;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          34.561;      // bar [origin=predictive method=joback]
+omega       1.0142;      // -   [origin=derived method=lee-kesler]
+Tb          596.71;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      71775.4;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.9120147  2286.1974  -130.741);
+    Trange        (370.0  616.7);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1548.085 -1.4277313 0.00047895052);
+    Trange        (370.0  596.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.2131999  0.00165771  0);
+    Trange        (370.0  596.7);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -14.631242;
+        B     3501.5471;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  370.0;
+        Tmax  596.7;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.5939832;
+        D     -0.00045869;
+        E     0;
+        Tmin  370.0;
+        Tmax  596.7;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.064489078;
+    B     0;
+    Tc    918.02;
+    n     1.0934;
+    Tmin  370.0;
+    Tmax  596.7;
+}

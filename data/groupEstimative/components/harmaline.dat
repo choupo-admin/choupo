@@ -1,0 +1,44 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Harmaline  (C13H14N2O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        harmaline;
+formula     C13H14N2O;
+reviewStatus interim;
+InChIKey    RERZNCLIYCABFS-UHFFFAOYSA-N;
+MW          214.268;      // g/mol [origin=calculated method=formula-sum]
+Tc          972.47;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          31.633;      // bar [origin=predictive method=joback]
+omega       0.8008;      // -   [origin=derived method=lee-kesler]
+Tb          715.00;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      64962.7;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.9236525  2312.6478  -124.726);
+    Trange        (510.0  735.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.5746745  0.00117664  0);
+    Trange        (510.0  715.0);
+}
+surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
+{
+    A     0.054814224;
+    B     0;
+    Tc    1100.00;
+    n     1.3601;
+    Tmin  510.0;
+    Tmax  715.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-58.655619 1.3307961 -0.00094938617 2.6901866e-07);
+    Trange        (298.15  1000);
+}

@@ -1,0 +1,29 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: N-o-Tolylbiguanide  (C9H13N5)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        nOTolylbiguanide;
+formula     C9H13N5;
+reviewStatus interim;
+InChIKey    SQZCAOHYQSOZCE-UHFFFAOYSA-N;
+MW          191.238;      // g/mol [origin=calculated method=formula-sum]
+Tb          706.95;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      81421.1;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.5195102  2394.2939  -176.514);
+    Trange        (420.0  727.0);
+}
+surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
+{
+    A     0.1011317;
+    B     0;
+    Tc    1087.62;
+    n     2.17631;
+    Tmin  420.0;
+    Tmax  707.0;
+}

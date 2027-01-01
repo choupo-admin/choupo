@@ -1,0 +1,51 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: N,N-difluoromethylamine  (CH3F2N)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        nNDifluoromethylamine;
+formula     CH3F2N;
+reviewStatus interim;
+InChIKey    KTNJOGGUCNTDHY-UHFFFAOYSA-N;
+MW          67.038;      // g/mol [origin=calculated method=formula-sum]
+Tc          376.65;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          50.586;      // bar [origin=predictive method=joback]
+omega       0.2388;      // -   [origin=derived method=lee-kesler]
+Tb          238.24;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      21584.7;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.3138049  934.30378  -21.3642);
+    Trange        (200.0  258.2);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (2246.9505 -5.4620086 0.004629717);
+    Trange        (200.0  238.2);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -11.21284;
+        B     771.79291;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  238.2;
+    }
+}
+surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
+{
+    A     0.34664397;
+    B     0;
+    Tc    376.65;
+    n     2.47261;
+    Tmin  200.0;
+    Tmax  238.2;
+}

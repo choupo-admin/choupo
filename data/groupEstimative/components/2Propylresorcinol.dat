@@ -1,0 +1,58 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-propylresorcinol  (C9H12O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        2Propylresorcinol;
+formula     C9H12O2;
+reviewStatus interim;
+InChIKey    XDCMHOFEBFTMNL-UHFFFAOYSA-N;
+MW          152.193;      // g/mol [origin=calculated method=formula-sum]
+Tc          758.02;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          47.366;      // bar [origin=predictive method=joback]
+omega       0.8298;      // -   [origin=derived method=lee-kesler]
+Tb          543.89;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      62895.4;      // J/mol [origin=derived method=Clapeyron]
+Tm          377.90;      // K   [origin=measured doi=10.1016/j.jct.2019.03.008]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.8612904  2122.937  -106.675);
+    Trange        (377.9  563.9);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1374.9264 -1.1657863 0.00037046756);
+    Trange        (377.9  543.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.2452428  0.00169757  0);
+    Trange        (377.9  543.9);
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.6071354;
+        D     -0.00065323;
+        E     0;
+        Tmin  377.9;
+        Tmax  543.9;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.047323155;
+    B     0;
+    Tc    836.76;
+    n     0.684997;
+    Tmin  377.9;
+    Tmax  543.9;
+}

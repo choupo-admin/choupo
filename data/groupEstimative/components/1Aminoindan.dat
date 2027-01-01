@@ -1,25 +1,80 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 1-aminoindan  (C9H11N, CAS 34698-41-4)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: indan, 1-amino-  (C9H11N)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        1Aminoindan;
 formula     C9H11N;
+reviewStatus interim;
 CAS         34698-41-4;
 InChIKey    XJEVHMGJSYVQBQ-UHFFFAOYSA-N;
 MW          133.194;      // g/mol [origin=calculated method=formula-sum]
-Tc          755.18;      // K   [origin=predictive method=joback]
+Tc          733.50;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          40.108;      // bar [origin=predictive method=joback]
-omega       0.4747;      // -   [origin=predictive method=lee-kesler]
-Tb          516.45;      // K   [origin=predictive method=joback]
-HvapTb      49120.0;      // J/mol [origin=predictive method=joback]
+omega       0.4747;      // -   [origin=derived method=lee-kesler]
+Tb          501.62;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      50493.5;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.5783532  1994.7708  -65.3768);
+    Trange        (200.0  521.6);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1371.6492 -1.2077718 0.00041758633);
+    Trange        (200.0  501.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.9994356  0.00157714  0);
+    Trange        (200.0  501.6);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.022305;
+        B     2307.3679;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  501.6;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.7631448;
+        D     -0.00054111;
+        E     0;
+        Tmin  200.0;
+        Tmax  501.6;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.061496592;
+    B     0;
+    Tc    771.72;
+    n     0.921355;
+    Tmin  200.0;
+    Tmax  501.6;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   128125.5;      // J/mol ideal gas [network, indicative only]
+    s_298     376.899;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 64853.0; }
 }
 idealGasHeatCapacity
 {
@@ -30,11 +85,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH2; count 1; } { group ACH; count 4; } { group AC; count 1; } { group ACCH2; count 1; } { group CHNH2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 4; } { group AC; count 2; } { group CHNH2; count 1; } { group c-CH2; count 2; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2_ring; count 2; } { group CH_ring; count 1; } { group dCH_ring; count 4; } { group dC_ring; count 2; } { group NH2; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2,3-dihydro-1h-inden-1-amine" "1-aminoindane" "1-indanamine" "indan-1-ylamine" "2,3-dihydro-1h-inden-1-ylamine" "indanylamine" "(r)-2,3-dihydro-1h-inden-1-amine" "1-indanylamine" "1-aminohydrindene" "indan-1-amine" "(+/-)-1-aminoindan" "(+/-)-1-aminoindane" );
-standardThermochemistry
-{
-    dHf_298   102560.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     355.32;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=254880.0
-}

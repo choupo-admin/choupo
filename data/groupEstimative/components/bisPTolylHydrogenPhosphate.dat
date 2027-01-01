@@ -1,0 +1,26 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Bis(p-tolyl) hydrogen phosphate  (C14H15O4P)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        bisPTolylHydrogenPhosphate;
+formula     C14H15O4P;
+reviewStatus interim;
+InChIKey    PLUDEAUQZKPAIN-UHFFFAOYSA-N;
+MW          278.244;      // g/mol [origin=calculated method=formula-sum]
+Tb          689.71;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      68743.5;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.2345661  2369.1629  -129.471);
+    Trange        (200.0  709.7);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1622.0385 -1.5217496 0.00052539393);
+    Trange        (200.0  689.7);
+}

@@ -1,0 +1,27 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,3,6,7,10,11-hexabutoxytriphenylene  (C42H60O6)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        23671011Hexabutoxytriphenylene;
+formula     C42H60O6;
+reviewStatus interim;
+InChIKey    KNEJSELDOYMNMV-UHFFFAOYSA-N;
+MW          660.936;      // g/mol [origin=calculated method=formula-sum]
+Tm          389.15;      // K   [origin=measured doi=10.1016/j.tca.2016.03.009]
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  7.1749051  9.498e-05  0);
+    Trange        (389.1  550.0);
+}
+surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
+{
+    A     0.097135767;
+    B     0;
+    Tc    1153.85;
+    n     3.91571;
+    Tmin  389.1;
+    Tmax  550.0;
+}

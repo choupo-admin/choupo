@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Ethyl 1,7-dihydro-7-oxo-6-pteridinecarboxylate  (C9H8N4O3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        ethyl17Dihydro7Oxo6Pteridinecarboxylate;
+formula     C9H8N4O3;
+reviewStatus interim;
+InChIKey    BKCIUNXQYXUSJY-UHFFFAOYSA-N;
+MW          220.188;      // g/mol [origin=calculated method=formula-sum]
+Tc          911.86;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          45.104;      // bar [origin=predictive method=joback]
+omega       1.0569;      // -   [origin=derived method=lee-kesler]
+Tb          675.76;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      50627.3;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.3673091  1951.3534  -95.2717);
+    Trange        (200.0  695.8);
+}

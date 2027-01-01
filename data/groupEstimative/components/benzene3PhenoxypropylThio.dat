@@ -14,7 +14,7 @@ MW          244.352;      // g/mol [origin=calculated method=formula-sum]
 Tc          935.53;      // K   [origin=predictive method=joback]
 Pc          25.100;      // bar [origin=predictive method=joback]
 omega       0.6725;      // -   [origin=predictive method=lee-kesler]
-Tb          687.36;      // K   [origin=predictive method=joback]
+Tb          687.36;      // K   [origin=predictive method=joback]  indicative only: Joback runs 40-60 K high here
 HvapTb      62763.0;      // J/mol [origin=predictive method=joback]
 
 vaporPressure
@@ -30,11 +30,13 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH2; count 1; } { group ACH; count 10; } { group AC; count 2; } { group CH2O; count 1; } { group CH2S; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 1; } { group ACH; count 10; } { group AC; count 2; } { group CH2O; count 1; } { group CH2S; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2; count 3; } { group dCH_ring; count 10; } { group dC_ring; count 2; } { group O; count 1; } { group S; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "3-phenoxypropylsulfanylbenzene" "benzene,[(3-phenoxypropyl)thio]-" "[(3-phenoxypropyl)sulfanyl]benzene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   29780.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     600.12;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=228360.0
 }

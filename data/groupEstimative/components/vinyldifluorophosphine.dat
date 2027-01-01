@@ -1,0 +1,55 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: vinyldifluorophosphine  (C2H3F2P)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        vinyldifluorophosphine;
+formula     C2H3F2P;
+reviewStatus interim;
+InChIKey    LHFPAMRQHKMKGN-UHFFFAOYSA-N;
+MW          96.016;      // g/mol [origin=calculated method=formula-sum]
+Tb          285.88;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      26220.8;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.2726333  1086.4111  -31.2656);
+    Trange        (200.0  305.9);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -11.148713;
+        B     859.86011;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  285.9;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.3324624;
+        D     -0.00342098;
+        E     0;
+        Tmin  200.0;
+        Tmax  285.9;
+    }
+}
+surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
+{
+    A     0.2697094;
+    B     0;
+    Tc    439.81;
+    n     2.70094;
+    Tmin  200.0;
+    Tmax  285.9;
+}

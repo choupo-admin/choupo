@@ -1,0 +1,11 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: baicalin  (C21H18O11)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        baicalin;
+formula     C21H18O11;
+reviewStatus interim;
+InChIKey    IKIIZLYTISPENI-ZFORQUDYSA-N;
+MW          446.364;      // g/mol [origin=calculated method=formula-sum]

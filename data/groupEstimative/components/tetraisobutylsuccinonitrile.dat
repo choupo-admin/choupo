@@ -1,0 +1,76 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Tetraisobutylsuccinonitrile  (C20H36N2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        tetraisobutylsuccinonitrile;
+formula     C20H36N2;
+reviewStatus interim;
+InChIKey    KSZZCMITDIGDPJ-UHFFFAOYSA-N;
+MW          304.522;      // g/mol [origin=calculated method=formula-sum]
+Tc          798.60;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          10.286;      // bar [origin=predictive method=joback]
+omega       0.8140;      // -   [origin=derived method=lee-kesler]
+Tb          641.57;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      61356.4;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.0244193  2074.214  -125.433);
+    Trange        (370.0  661.6);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1107.3062 -0.82348735 0.00023131342);
+    Trange        (370.0  641.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  6.0645909  0.00110191  0);
+    Trange        (370.0  641.6);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -14.751009;
+        B     3237.5559;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  370.0;
+        Tmax  641.6;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.789558;
+        D     -0.00063465;
+        E     0;
+        Tmin  370.0;
+        Tmax  641.6;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.040958685;
+    B     0;
+    Tc    987.04;
+    n     1.32003;
+    Tmin  370.0;
+    Tmax  641.6;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-90.795046 2.2794687 -0.0014404075 3.6044939e-07);
+    Trange        (298.15  1000);
+}

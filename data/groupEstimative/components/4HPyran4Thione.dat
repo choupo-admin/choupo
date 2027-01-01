@@ -1,0 +1,67 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4H-Pyran-4-thione  (C5H4OS)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        4HPyran4Thione;
+formula     C5H4OS;
+reviewStatus interim;
+InChIKey    WWANKXYUVUCOMI-UHFFFAOYSA-N;
+MW          112.146;      // g/mol [origin=calculated method=formula-sum]
+Tb          466.33;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      44243.2;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.421932  1835.2174  -50.7652);
+    Trange        (330.0  486.3);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1699.4185 -1.5696312 0.00055047513);
+    Trange        (330.0  466.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.6271563  0.00136775  0);
+    Trange        (330.0  466.3);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -10.942854;
+        B     1370.2781;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  330.0;
+        Tmax  466.3;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.7503292;
+        D     -0.00060339;
+        E     0;
+        Tmin  330.0;
+        Tmax  466.3;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.064746065;
+    B     0;
+    Tc    717.43;
+    n     0.836447;
+    Tmin  330.0;
+    Tmax  466.3;
+}

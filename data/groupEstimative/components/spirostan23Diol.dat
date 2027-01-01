@@ -11,16 +11,8 @@ formula     C27H44O4;
 CAS         511-96-6;
 InChIKey    FWCXELAAYFYCSR-UHFFFAOYSA-N;
 MW          432.645;      // g/mol [origin=calculated method=formula-sum]
-Tc          1340.26;      // K   [origin=predictive method=joback]
-Pc          12.893;      // bar [origin=predictive method=joback]
-omega       1.1907;      // -   [origin=predictive method=lee-kesler]
-Tb          1093.98;      // K   [origin=predictive method=joback]
-HvapTb      113140.0;      // J/mol [origin=predictive method=joback]
+// Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
 
-vaporPressure
-{
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
-}
 idealGasHeatCapacity
 {
     model         polynomial;   // J/(mol K), T in K [est: joback_gc]
@@ -35,6 +27,7 @@ groups
 aliases     ( "digin" "gitogenin" "(25r)-5.alpha.-spirostan-2.alpha.,3.beta.-diol" "agn-pc-02lrui" "5.alpha.-spirostan-2.alpha., (25r)-" "spirostan-2, (2.alpha.,3.beta.,5.alpha.,25r)-" "5.beta.-spirostan-2.beta.,3.alpha.-diol, (25r)-" "spirostan-2,3-diol, (2.beta.,3.alpha.,5.beta.,25r)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -872050.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     716.79;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-60060.0
 }

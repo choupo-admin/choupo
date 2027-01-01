@@ -11,16 +11,8 @@ formula     C27H54O9;
 CAS         72175-39-4;
 InChIKey    XYTHHAXRVHHXKO-JIUYZRCGSA-N;
 MW          522.72;      // g/mol [origin=calculated method=formula-sum]
-Tc          2101.71;      // K   [origin=predictive method=joback]
-Pc          8.595;      // bar [origin=predictive method=joback]
-omega       -0.1882;      // -   [origin=predictive method=lee-kesler]
-Tb          1405.65;      // K   [origin=predictive method=joback]
-HvapTb      168393.0;      // J/mol [origin=predictive method=joback]
+// Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
 
-vaporPressure
-{
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
-}
 idealGasHeatCapacity
 {
     model         polynomial;   // J/(mol K), T in K [est: joback_gc]
@@ -35,6 +27,7 @@ groups
 aliases     ( "ethanol;18-[(2r,3s,4r,5r)-2-(hydroxymethyl)-6-methoxy-4,5-bis(oxidanyl)oxan-3-yl]oxyoctadecanoic acid" "poly(oxy-1,2-ethanediyl), alpha-hydro-omega-hydroxy-, ether with methyl d-glucopyranoside (4:1), octadecanoate (2:3)" "poly(oxy-1,2-ethanediyl), alpha-hydro-omega-hydroxy-, ether with methyl d-glucopyranoside, octadecanoate (8:2:3)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -2094900.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1343.35;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-1122000.0
 }

@@ -1,40 +1,72 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: dl-norvaline  (C5H11NO2, CAS 760-78-1)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: DL-2-aminopentanoic acid  (C5H11NO2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        dlNorvaline;
 formula     C5H11NO2;
+reviewStatus interim;
 CAS         760-78-1;
 InChIKey    SNDPXSYFESPGGJ-UHFFFAOYSA-N;
 MW          117.148;      // g/mol [origin=calculated method=formula-sum]
-Tc          738.12;      // K   [origin=predictive method=joback]
+Tc          704.84;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          41.947;      // bar [origin=predictive method=joback]
-omega       0.7971;      // -   [origin=predictive method=lee-kesler]
-Tb          531.60;      // K   [origin=predictive method=joback]
-HvapTb      54141.0;      // J/mol [origin=predictive method=joback]
+omega       0.7971;      // -   [origin=derived method=lee-kesler]
+Tb          507.63;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      59980.0;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (5.1370839  2165.736  -85.5724);
+    Trange        (360.0  527.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.867353  0.00201124  0);
+    Trange        (360.0  507.6);
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.4688998;
+        D     -0.00114286;
+        E     0;
+        Tmin  360.0;
+        Tmax  507.6;
+    }
+}
+surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
+{
+    A     0.049120051;
+    B     0;
+    Tc    780.97;
+    n     0.803777;
+    Tmin  360.0;
+    Tmax  507.6;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (7.752 0.59742 -0.0003674 8.68e-08);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (2.923773 0.59621936 -0.00032613968 5.9505092e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -463666.0;      // J/mol ideal gas [network, indicative only]
+    s_298     456.022;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 71580.0; }
 }
 groups
 {
     unifac ( { group CH3; count 1; } { group CH2; count 2; } { group CHNH2; count 1; } { group COOH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 2; } { group CHNH2; count 1; } { group COOH; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2; count 2; } { group CH; count 1; } { group COOH; count 1; } { group NH2; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-azanylpentanoic acid" "2-aminopentanoic acid" "2-aminovaleric acid" "dl-2-aminopentanoic acid" "alpha-dl-aminopentanoic acid" "d-(-)-norvaline" ".alpha.-dl-aminopentanoic acid" "dl-2-aminovaleric acid" "dl-alpha-aminovaleric acid" "(+/-)-2-aminopentanoic acid" "valeric acid, 2-amino-, dl-" "nva" );
-standardThermochemistry
-{
-    dHf_298   -468290.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     445.97;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-288680.0
-}

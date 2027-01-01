@@ -1,0 +1,44 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4-Aminobenzoic acid, 3-bromo-  (C7H6BrNO2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        4AminobenzoicAcid3Bromo;
+formula     C7H6BrNO2;
+reviewStatus interim;
+InChIKey    BFIVZIVVJNFTIQ-UHFFFAOYSA-N;
+MW          216.034;      // g/mol [origin=calculated method=formula-sum]
+Tc          900.76;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          52.970;      // bar [origin=predictive method=joback]
+omega       0.9921;      // -   [origin=derived method=lee-kesler]
+Tb          655.59;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      74104.9;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.6390202  2383.7194  -141.12);
+    Trange        (200.0  675.6);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (2241.189 -2.3202619 0.00087203757);
+    Trange        (200.0  655.6);
+}
+surfaceTension   // network, screening only
+{
+    A     0.093056611;
+    B     0;
+    Tc    1008.61;
+    n     1.51618;
+    Tmin  200.0;
+    Tmax  655.6;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-3.1088809 0.6939069 -0.00051240724 1.4662818e-07);
+    Trange        (298.15  1000);
+}

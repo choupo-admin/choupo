@@ -1,0 +1,38 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: β-(4-chlorophenoxy)-α-(1,1-dimethylethyl)-1H -1,2,4-triazole-1-ethanol  (C14H18ClN3O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        4Chlorophenoxy11Dimethylethyl1H124Triazole1Ethanol;
+formula     C14H18ClN3O2;
+reviewStatus interim;
+InChIKey    BAZVSMNPJJMILC-UHFFFAOYSA-N;
+MW          295.767;      // g/mol [origin=calculated method=formula-sum]
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1624.848 -1.6220053 0.00058358954);
+    Trange        (380.0  550.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  6.1424595  0.00071591  0);
+    Trange        (380.0  550.0);
+}
+surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
+{
+    A     0.079390878;
+    B     0;
+    Tc    1153.85;
+    n     2.36406;
+    Tmin  380.0;
+    Tmax  550.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-26.941588 1.4514758 -0.00094241363 2.3074116e-07);
+    Trange        (298.15  1000);
+}

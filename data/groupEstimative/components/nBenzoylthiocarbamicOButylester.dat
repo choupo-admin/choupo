@@ -1,0 +1,73 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: N-benzoylthiocarbamic-o-butylester  (C12H15NO2S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        nBenzoylthiocarbamicOButylester;
+formula     C12H15NO2S;
+reviewStatus interim;
+InChIKey    CZARCWHPQGJOBF-UHFFFAOYSA-N;
+MW          237.317;      // g/mol [origin=calculated method=formula-sum]
+Tb          659.52;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      73934.4;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.6179639  2395.9694  -140.038);
+    Trange        (360.0  679.5);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1503.8493 -1.2983917 0.00040877354);
+    Trange        (360.0  659.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.5608941  0.00146347  0);
+    Trange        (360.0  659.5);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -14.74128;
+        B     3556.0063;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  360.0;
+        Tmax  659.5;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.728389;
+        D     -0.00049535;
+        E     0;
+        Tmin  360.0;
+        Tmax  659.5;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.058527607;
+    B     0;
+    Tc    1014.64;
+    n     1.37939;
+    Tmin  360.0;
+    Tmax  659.5;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-23.177405 1.1169696 -0.00074240481 1.9106172e-07);
+    Trange        (298.15  1000);
+}

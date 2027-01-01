@@ -1,0 +1,73 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1-Methyl-4-(3-butenylsulfonyl)benzene  (C11H14O2S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        1Methyl43ButenylsulfonylBenzene;
+formula     C11H14O2S;
+reviewStatus interim;
+InChIKey    KFKSUCUTIOURTG-UHFFFAOYSA-N;
+MW          210.291;      // g/mol [origin=calculated method=formula-sum]
+Tb          630.74;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      62364.4;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.2678044  2218.5179  -110.219);
+    Trange        (350.0  650.7);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1498.4653 -1.3531843 0.00044499108);
+    Trange        (350.0  630.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.411085  0.00151505  0);
+    Trange        (350.0  630.7);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.79249;
+        B     2875.594;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  350.0;
+        Tmax  630.7;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.7249644;
+        D     -0.00056518;
+        E     0;
+        Tmin  350.0;
+        Tmax  630.7;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.060764423;
+    B     0;
+    Tc    970.37;
+    n     1.35478;
+    Tmin  350.0;
+    Tmax  630.7;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-24.200242 1.094988 -0.00073976433 1.9834116e-07);
+    Trange        (298.15  1000);
+}

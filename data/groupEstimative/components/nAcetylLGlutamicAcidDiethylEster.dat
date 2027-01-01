@@ -1,0 +1,70 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: N -acetyl-(l)-glutamic acid, diethyl ester  (C11H19NO5)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        nAcetylLGlutamicAcidDiethylEster;
+formula     C11H19NO5;
+reviewStatus interim;
+InChIKey    FBAOQDIATMHNAD-VIFPVBQESA-N;
+MW          245.275;      // g/mol [origin=calculated method=formula-sum]
+Tc          781.02;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          21.042;      // bar [origin=predictive method=joback]
+omega       1.0988;      // -   [origin=derived method=lee-kesler]
+Tb          611.36;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      68560.8;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.6628999  2263.6472  -125.301);
+    Trange        (200.0  631.4);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1512.8155 -1.4071522 0.00049296244);
+    Trange        (200.0  611.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.680688  0.00155409  0);
+    Trange        (200.0  611.4);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -15.998971;
+        B     3964.0256;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  611.4;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.5419798;
+        D     -0.00081241;
+        E     0;
+        Tmin  200.0;
+        Tmax  611.4;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.067043531;
+    B     0;
+    Tc    940.55;
+    n     1.51486;
+    Tmin  200.0;
+    Tmax  611.4;
+}

@@ -1,0 +1,57 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: quinazoline, 5,6,7,8-tetrahydro-  (C8H10N2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        quinazoline5678Tetrahydro;
+formula     C8H10N2;
+reviewStatus interim;
+InChIKey    SMSHIXOEBWOYJS-UHFFFAOYSA-N;
+MW          134.182;      // g/mol [origin=calculated method=formula-sum]
+Tc          787.07;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          45.654;      // bar [origin=predictive method=joback]
+omega       0.4416;      // -   [origin=derived method=lee-kesler]
+Tb          528.93;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      51733.5;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.4770149  2069.8619  -66.0079);
+    Trange        (200.0  548.9);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1417.8852 -1.2944229 0.00045720351);
+    Trange        (200.0  528.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.9819812  0.00154823  0);
+    Trange        (200.0  528.9);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.849493;
+        B     2339.7031;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  528.9;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.069565537;
+    B     0;
+    Tc    813.74;
+    n     1.17069;
+    Tmin  200.0;
+    Tmax  528.9;
+}

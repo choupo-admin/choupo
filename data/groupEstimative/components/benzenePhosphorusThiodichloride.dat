@@ -1,0 +1,70 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: benzene phosphorus thiodichloride  (C6H5Cl2PS)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        benzenePhosphorusThiodichloride;
+formula     C6H5Cl2PS;
+reviewStatus interim;
+InChIKey    SXIWNIQDOJKDGB-UHFFFAOYSA-N;
+MW          211.040;      // g/mol [origin=calculated method=formula-sum]
+Tb          541.11;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      51752.5;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network anchored to measurements
+    // sources: doi:10.1021/je600566v
+    coefficients  (4.4149812  2105.8019  -63.5217);
+    Trange        (200.0  561.1);
+}
+liquidDensity
+{
+    model         polynomial;   // measured-fit
+    // sources: doi:10.1021/je600566v
+    coefficients  (1383.148 0.99215519 -0.0032991303);
+    Trange        (200.0  541.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.0556822  0.00133991  0);
+    Trange        (200.0  541.1);
+}
+liquidViscosity
+{
+    chemsepEq101   // measured-fit
+    // sources: doi:10.1021/je600566v
+    {
+        A     -11.252921;
+        B     1696.587;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  541.1;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.9844596;
+        D     -0.00059522;
+        E     0;
+        Tmin  200.0;
+        Tmax  541.1;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.068467704;
+    B     0;
+    Tc    832.47;
+    n     1.14422;
+    Tmin  200.0;
+    Tmax  541.1;
+}

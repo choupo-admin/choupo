@@ -1,0 +1,77 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: benzoic acid, 4-(1-propenyl)-  (C10H10O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        benzoicAcid41Propenyl;
+formula     C10H10O2;
+reviewStatus interim;
+InChIKey    YSJQODKIOLHJOC-UHFFFAOYSA-N;
+MW          162.188;      // g/mol [origin=calculated method=formula-sum]
+Tc          801.26;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          33.763;      // bar [origin=predictive method=joback]
+omega       0.7403;      // -   [origin=derived method=lee-kesler]
+Tb          581.35;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      67216.1;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.7945102  2207.5159  -120.375);
+    Trange        (200.0  601.4);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1475.8436 -1.2263339 0.00039607442);
+    Trange        (200.0  581.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.0793019  0.00173855  0);
+    Trange        (200.0  581.4);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.516537;
+        B     2542.4126;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  581.4;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.6926452;
+        D     -0.00058809;
+        E     0;
+        Tmin  200.0;
+        Tmax  581.4;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.060352122;
+    B     0;
+    Tc    894.38;
+    n     0.95083;
+    Tmin  200.0;
+    Tmax  581.4;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -255722.5;      // J/mol ideal gas [network, indicative only]
+    s_298     454.221;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 91041.0; }
+}

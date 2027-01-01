@@ -1,0 +1,83 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4-Nonylphenol monoethoxylate  (C17H28O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        4NonylphenolMonoethoxylate;
+formula     C17H28O2;
+reviewStatus interim;
+InChIKey    KUXGUCNZFCVULO-UHFFFAOYSA-N;
+MW          264.409;      // g/mol [origin=calculated method=formula-sum]
+Tc          814.09;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          16.538;      // bar [origin=predictive method=joback]
+omega       1.1663;      // -   [origin=derived method=lee-kesler]
+Tb          651.80;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      66803.3;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.32551  2271.9874  -125.851);
+    Trange        (200.0  671.8);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1234.5715 -1.0066337 0.00031455432);
+    Trange        (200.0  651.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.9004119  0.0013125  0);
+    Trange        (200.0  651.8);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -15.045952;
+        B     3449.8447;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  651.8;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.6227732;
+        D     -0.00067359;
+        E     0;
+        Tmin  200.0;
+        Tmax  651.8;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.061662418;
+    B     0;
+    Tc    1002.77;
+    n     1.66723;
+    Tmin  200.0;
+    Tmax  651.8;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-61.05612 1.764347 -0.0011374682 2.946207e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -442421.0;      // J/mol ideal gas [network, indicative only]
+    s_298     801.091;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 117528.0; }
+}

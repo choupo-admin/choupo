@@ -11,16 +11,8 @@ formula     C42H30N6O12;
 CAS         6556-11-2;
 InChIKey    MFZCIDXOLLEMOO-UHFFFAOYSA-N;
 MW          810.732;      // g/mol [origin=calculated method=formula-sum]
-Tc          2577.33;      // K   [origin=predictive method=joback]
-Pc          9.839;      // bar [origin=predictive method=joback]
-omega       0.4468;      // -   [origin=predictive method=lee-kesler]
-Tb          1988.36;      // K   [origin=predictive method=joback]
-HvapTb      203328.0;      // J/mol [origin=predictive method=joback]
+// Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
 
-vaporPressure
-{
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
-}
 idealGasHeatCapacity
 {
     model         polynomial;   // J/(mol K), T in K [est: joback_gc]
@@ -30,11 +22,13 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH; count 6; } { group C5H4N; count 6; } { group COO; count 6; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 12; } { group AC; count 6; } { group AC2H2N; count 6; } { group COO; count 6; } { group c-CH; count 6; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH_ring; count 6; } { group dCH_ring; count 24; } { group dC_ring; count 6; } { group COO; count 6; } { group Nd_ring; count 6; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "[2,3,4,5,6-pentakis(pyridin-3-ylcarbonyloxy)cyclohexyl] pyridine-3-carboxylate" "dilexpal" "mesotal" "inositol nicotinate" "inositol hexanicotinate" "inositoli nicotinas" "myo-inositol hexanicotinate" "hexanicotinoyl inositol" "hamovannad" "hexanicotol" "esantene" "hexanicit" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1245350.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1295.03;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-436800.0
 }

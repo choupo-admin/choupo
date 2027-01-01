@@ -1,40 +1,91 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 5-aminovaleric acid  (C5H11NO2, CAS 660-88-8)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 5-aminovaleric acid  (C5H11NO2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        5AminovalericAcid;
 formula     C5H11NO2;
+reviewStatus interim;
 CAS         660-88-8;
 InChIKey    JJMDCOVWQOJGCB-UHFFFAOYSA-N;
 MW          117.148;      // g/mol [origin=calculated method=formula-sum]
-Tc          734.16;      // K   [origin=predictive method=joback]
+Tc          727.17;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          41.516;      // bar [origin=predictive method=joback]
-omega       0.8360;      // -   [origin=predictive method=lee-kesler]
-Tb          532.04;      // K   [origin=predictive method=joback]
-HvapTb      54529.0;      // J/mol [origin=predictive method=joback]
+omega       0.8360;      // -   [origin=derived method=lee-kesler]
+Tb          526.98;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      64181.1;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (5.1626547  2202.9723  -99.7905);
+    Trange        (440.0  547.0);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1401.7588 -1.2771797 0.0004247454);
+    Trange        (440.0  527.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.871995  0.00205079  0);
+    Trange        (440.0  527.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.768809;
+        B     2665.7983;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  440.0;
+        Tmax  527.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.352905;
+        D     -0.00120475;
+        E     0;
+        Tmin  440.0;
+        Tmax  527.0;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.050633377;
+    B     0;
+    Tc    810.73;
+    n     0.760888;
+    Tmin  440.0;
+    Tmax  527.0;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (9.434 0.5915 -0.0003642 8.73e-08);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (2.9238494 0.59623492 -0.0003261482 5.9506645e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -454330.0;      // J/mol ideal gas [network, indicative only]
+    s_298     457.175;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 85179.0; }
 }
 groups
 {
     unifac ( { group CH2; count 3; } { group CH2NH2; count 1; } { group COOH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 3; } { group CH2NH2; count 1; } { group COOH; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2; count 4; } { group COOH; count 1; } { group NH2; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "5-azanylpentanoic acid" "5-aminopentanoic acid" "homopiperidinic acid" "delta-aminovaleric acid" "valeric acid, 5-amino-" "delta-amino-n-valeric acid" "5-amino-pentanoic acid" "5-aminopentanoate" "5-aminovalerate" "5-amino-n-valeric acid" "valeric acid, 5-amino- (8ci)" "pentanoic acid, 5-amino- (9ci)" );
-standardThermochemistry
-{
-    dHf_298   -463010.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     455.49;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-286240.0
-}

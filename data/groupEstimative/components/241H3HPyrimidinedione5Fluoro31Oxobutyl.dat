@@ -1,0 +1,54 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,4(1H,3H)-Pyrimidinedione, 5-fluoro-3-(1-oxobutyl)-  (C8H9FN2O3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        241H3HPyrimidinedione5Fluoro31Oxobutyl;
+formula     C8H9FN2O3;
+reviewStatus interim;
+InChIKey    SHSQCPXGYRPQDR-UHFFFAOYSA-N;
+MW          200.169;      // g/mol [origin=calculated method=formula-sum]
+Tc          908.45;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          43.569;      // bar [origin=predictive method=joback]
+omega       1.0910;      // -   [origin=derived method=lee-kesler]
+Tb          677.32;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      68442.8;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.2386863  2299.292  -134.129);
+    Trange        (200.0  697.3);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1734.4033 -1.7821202 0.00066185259);
+    Trange        (200.0  677.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.3644275  0.00158441  0);
+    Trange        (200.0  677.3);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -15.040765;
+        B     3679.3176;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  677.3;
+    }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (1.4899675 0.84877005 -0.00055592558 1.3176975e-07);
+    Trange        (298.15  1000);
+}

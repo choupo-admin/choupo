@@ -14,7 +14,7 @@ MW          147.174;      // g/mol [origin=calculated method=formula-sum]
 Tc          794.39;      // K   [origin=predictive method=joback]
 Pc          42.496;      // bar [origin=predictive method=joback]
 omega       1.6792;      // -   [origin=predictive method=lee-kesler]
-Tb          625.28;      // K   [origin=predictive method=joback]
+Tb          625.28;      // K   [origin=predictive method=joback]  indicative only: Joback runs 40-60 K high here
 HvapTb      75490.0;      // J/mol [origin=predictive method=joback]
 
 vaporPressure
@@ -30,11 +30,13 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH2; count 4; } { group OH; count 2; } { group CONHCH2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 4; } { group OH_p; count 2; } { group CONHCH2; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2; count 5; } { group OH; count 2; } { group CdO; count 1; } { group NH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "n-(2-hydroxyethyl)-4-oxidanyl-butanamide" "butanamide, 4-hydroxy-n-(2-hydroxyethyl)-" "etoxybamide" "etoxybamide [inn]" "butyramide, 4-hydroxy-n-(2-hydroxyethyl)-" "4-hydroxy-n-(2-hydroxyethyl)butyramide" "n-(2-hydroxyethyl)-4-hydroxybutyramide" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -530740.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     558.84;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-313530.0
 }

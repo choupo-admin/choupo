@@ -1,0 +1,67 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4,4-difluoro-3-(difluoromethylene)-2-(trifluoromethyl)-1,2-oxazetidine  (C4F7NO)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        44Difluoro3Difluoromethylene2Trifluoromethyl12Oxazetidine;
+formula     C4F7NO;
+reviewStatus interim;
+InChIKey    KVIITGCCTZSKBX-UHFFFAOYSA-N;
+MW          211.036;      // g/mol [origin=calculated method=formula-sum]
+Tc          434.01;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          34.602;      // bar [origin=predictive method=joback]
+omega       0.5364;      // -   [origin=derived method=lee-kesler]
+Tb          303.98;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      28119.6;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (3.9294204  968.52123  -57.1368);
+    Trange        (200.0  324.0);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (2992.27 -6.937175 0.0054724323);
+    Trange        (200.0  304.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.0548887  0.00153269  0);
+    Trange        (200.0  304.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -11.032499;
+        B     964.9798;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  304.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.5274816;
+        D     -0.00366897;
+        E     0;
+        Tmin  200.0;
+        Tmax  304.0;
+    }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-1.8653043 0.75268131 -0.00077764924 2.8853743e-07);
+    Trange        (298.15  1000);
+}

@@ -1,0 +1,59 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3,6-di-tert-butyl-o-benzoquinone  (C14H20O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        36DiTertButylOBenzoquinone;
+formula     C14H20O2;
+reviewStatus interim;
+InChIKey    YYBNZCMLHZKAKV-UHFFFAOYSA-N;
+MW          220.312;      // g/mol [origin=calculated method=formula-sum]
+Tc          785.09;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          21.158;      // bar [origin=predictive method=joback]
+omega       0.6005;      // -   [origin=derived method=lee-kesler]
+Tb          578.52;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      57872.5;      // J/mol [origin=derived method=Clapeyron]
+Tm          475.30;      // K   [origin=measured doi=10.1016/j.jct.2015.09.003]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.435922  2173.023  -88.0197);
+    Trange        (475.3  598.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.50358  0.00142952  0);
+    Trange        (475.3  578.5);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.557285;
+        B     2341.0117;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  475.3;
+        Tmax  578.5;
+    }
+}
+surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
+{
+    A     0.039683087;
+    B     0;
+    Tc    890.03;
+    n     0.745128;
+    Tmin  475.3;
+    Tmax  578.5;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -311576.5;      // J/mol ideal gas [network, indicative only]
+    s_298     616.379;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 72235.0; }
+}

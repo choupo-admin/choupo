@@ -1,0 +1,57 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: isoxazole, 4,5-dimethyl-  (C5H7NO)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        isoxazole45Dimethyl;
+formula     C5H7NO;
+reviewStatus interim;
+InChIKey    BSWGZCMLNFBDEZ-UHFFFAOYSA-N;
+MW          97.117;      // g/mol [origin=calculated method=formula-sum]
+Tc          685.11;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          47.497;      // bar [origin=predictive method=joback]
+omega       0.3610;      // -   [origin=derived method=lee-kesler]
+Tb          450.42;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      45528.1;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.7050708  1884.0161  -49.5119);
+    Trange        (200.0  470.4);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1414.95 -1.480269 0.00059678368);
+    Trange        (200.0  450.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.741869  0.00149011  0);
+    Trange        (200.0  450.4);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -11.844982;
+        B     1616.1974;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  450.4;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.072102719;
+    B     0;
+    Tc    692.96;
+    n     1.23881;
+    Tmin  200.0;
+    Tmax  450.4;
+}

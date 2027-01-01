@@ -1,0 +1,64 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: acridine, 9-dimethylamino-  (C15H14N2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        acridine9Dimethylamino;
+formula     C15H14N2;
+reviewStatus interim;
+InChIKey    JIBRFXMUEQDPGO-UHFFFAOYSA-N;
+MW          222.291;      // g/mol [origin=calculated method=formula-sum]
+Tc          890.50;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          28.658;      // bar [origin=predictive method=joback]
+omega       0.7138;      // -   [origin=derived method=lee-kesler]
+Tb          651.54;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      58976.9;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.0104176  2210.019  -99.6881);
+    Trange        (200.0  671.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.4844267  0.00118427  0);
+    Trange        (200.0  651.5);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.107437;
+        B     2659.6489;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  651.5;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -2.0473984;
+        D     0.00013057;
+        E     0;
+        Tmin  200.0;
+        Tmax  651.5;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.062636364;
+    B     0;
+    Tc    1002.38;
+    n     1.316;
+    Tmin  200.0;
+    Tmax  651.5;
+}

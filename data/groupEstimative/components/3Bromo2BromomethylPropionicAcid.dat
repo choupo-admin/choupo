@@ -30,11 +30,13 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH2; count 2; } { group CH; count 1; } { group COOH; count 1; } { group Br; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 2; } { group CH; count 1; } { group COOH; count 1; } { group Br; count 2; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2; count 2; } { group CH; count 1; } { group Br; count 2; } { group COOH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "3-bromanyl-2-(bromomethyl)propanoic acid" "3-bromo-2-(bromomethyl)propanoic acid" ".beta.,.beta.-dibromoisobutyric acid" "propanoic acid, 3-bromo-2-(bromomethyl)-" "beta,beta'-dibromoisobutyric acid" "3-bromo-2-(bromomethyl)propionicacid" "bis(bromomethyl)acetic acid" "3-bromo-2-bromomethyl-propionic acid" "3-bromo-2-(bromomethyl)-propionic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -428780.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     457.5;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-334910.0
 }

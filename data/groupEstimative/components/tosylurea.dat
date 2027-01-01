@@ -1,0 +1,20 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Tosylurea  (C8H10N2O3S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        tosylurea;
+formula     C8H10N2O3S;
+reviewStatus interim;
+InChIKey    RUTYWCZSEBLPAK-UHFFFAOYSA-N;
+MW          214.239;      // g/mol [origin=calculated method=formula-sum]
+surfaceTension   // network, screening only
+{
+    A     0.14037547;
+    B     0;
+    Tc    1153.85;
+    n     2.94594;
+    Tmin  200.0;
+    Tmax  550.0;
+}

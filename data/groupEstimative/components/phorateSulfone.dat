@@ -1,0 +1,54 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Phorate sulfone  (C7H17O4PS3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        phorateSulfone;
+formula     C7H17O4PS3;
+reviewStatus interim;
+InChIKey    YVPSNUIHHFTTRL-UHFFFAOYSA-N;
+MW          292.363;      // g/mol [origin=calculated method=formula-sum]
+Tb          569.01;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      45357.7;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (3.6302527  1795.3522  -73.6808);
+    Trange        (200.0  589.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.7755063  0.00138738  0);
+    Trange        (200.0  569.0);
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.6893396;
+        D     -0.00058982;
+        E     0;
+        Tmin  200.0;
+        Tmax  569.0;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.079493134;
+    B     0;
+    Tc    875.41;
+    n     1.61497;
+    Tmin  200.0;
+    Tmax  569.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (77.730134 0.65852349 -0.00019530036 -4.5822905e-08);
+    Trange        (298.15  1000);
+}

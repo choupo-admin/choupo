@@ -1,0 +1,70 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,3-difluoro-2-(trifluoromethyl)-2H -azirine  (C3F5N)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        23Difluoro2Trifluoromethyl2HAzirine;
+formula     C3F5N;
+reviewStatus interim;
+InChIKey    GDWLOIPDHPKSST-UHFFFAOYSA-N;
+MW          145.030;      // g/mol [origin=calculated method=formula-sum]
+Tc          371.59;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          43.569;      // bar [origin=predictive method=joback]
+omega       0.3602;      // -   [origin=derived method=lee-kesler]
+Tb          246.04;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      21372.6;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (3.9931075  862.15189  -29.8213);
+    Trange        (200.0  266.0);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (3071.7465 -8.3220774 0.0076100667);
+    Trange        (200.0  246.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.6976567  0.00151183  0);
+    Trange        (200.0  246.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -10.870707;
+        B     742.47492;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  246.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.3808524;
+        D     -0.00414098;
+        E     0;
+        Tmin  200.0;
+        Tmax  246.0;
+    }
+}
+surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
+{
+    A     0.48023658;
+    B     0;
+    Tc    378.52;
+    n     2.98602;
+    Tmin  200.0;
+    Tmax  246.0;
+}

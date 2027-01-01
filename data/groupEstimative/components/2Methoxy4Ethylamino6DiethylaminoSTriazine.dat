@@ -1,0 +1,61 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-Methoxy-4-ethylamino-6-diethylamino-s-triazine  (C10H19N5O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        2Methoxy4Ethylamino6DiethylaminoSTriazine;
+formula     C10H19N5O;
+reviewStatus interim;
+InChIKey    MVILCVSEDHFDSS-UHFFFAOYSA-N;
+MW          225.296;      // g/mol [origin=calculated method=formula-sum]
+Tc          945.01;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          24.556;      // bar [origin=predictive method=joback]
+omega       0.9255;      // -   [origin=derived method=lee-kesler]
+Tb          718.68;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      61834.6;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.7249089  2212.0001  -123.926);
+    Trange        (200.0  738.7);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1487.104 -1.5185892 0.00055489622);
+    Trange        (200.0  718.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.6509668  0.00135515  0);
+    Trange        (200.0  718.7);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -16.384834;
+        B     3873.8364;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  718.7;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.550961;
+        D     -0.00082385;
+        E     0;
+        Tmin  200.0;
+        Tmax  718.7;
+    }
+}

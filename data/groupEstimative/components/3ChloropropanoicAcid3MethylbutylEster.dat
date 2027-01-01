@@ -1,40 +1,90 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 3-chloropropanoic acid 3-methylbutyl ester  (C8H15ClO2, CAS 62108-70-7)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 3-Methylbutyl 3-chloropropanoate  (C8H15ClO2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        3ChloropropanoicAcid3MethylbutylEster;
 formula     C8H15ClO2;
+reviewStatus interim;
 CAS         62108-70-7;
 InChIKey    ZFNWFRKLGAIOME-UHFFFAOYSA-N;
 MW          178.656;      // g/mol [origin=calculated method=formula-sum]
-Tc          659.49;      // K   [origin=predictive method=joback]
+Tc          671.11;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          24.752;      // bar [origin=predictive method=joback]
-omega       0.5756;      // -   [origin=predictive method=lee-kesler]
-Tb          477.85;      // K   [origin=predictive method=joback]
-HvapTb      44806.0;      // J/mol [origin=predictive method=joback]
+omega       0.5756;      // -   [origin=derived method=lee-kesler]
+Tb          486.26;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      49588.1;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.5939014  1921.7611  -67.4147);
+    Trange        (230.0  506.3);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1316.4644 -1.0889039 0.00035664276);
+    Trange        (230.0  486.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.3748649  0.0011949  0);
+    Trange        (230.0  486.3);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.993639;
+        B     1748.0044;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  230.0;
+        Tmax  486.3;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.5960804;
+        D     -0.00141833;
+        E     0;
+        Tmin  230.0;
+        Tmax  486.3;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.056691252;
+    B     0;
+    Tc    748.10;
+    n     1.27177;
+    Tmin  230.0;
+    Tmax  486.3;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (32.234 0.72174 -0.0003404 3.54e-08);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-3.6757671 0.87264247 -0.00052936213 1.247465e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -546750.0;      // J/mol ideal-gas [origin=predictive method=joback]
+    s_298     542.8;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-308260.0
 }
 groups
 {
     unifac ( { group CH3; count 2; } { group CH2; count 2; } { group CH; count 1; } { group CH2COO; count 1; } { group CH2Cl; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 2; } { group CH; count 1; } { group CH2COO; count 1; } { group CH2Cl; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group CH2; count 4; } { group CH; count 1; } { group Cl; count 1; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "3-methylbutyl 3-chloranylpropanoate" "3-methylbutyl 3-chloropropanoate" "propanoic acid, 3-chloro-, 3-methylbutyl ester" "3-methylbutyl 3-chloropropionate" );
-standardThermochemistry
-{
-    dHf_298   -546750.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     542.8;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-308260.0
-}

@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: N -[N -(N -[trifluoroacetyl]glycyl)glycyl]glycine methyl ester  (C9H12F3N3O5)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        nNNTrifluoroacetylGlycylGlycylGlycineMethylEster;
+formula     C9H12F3N3O5;
+reviewStatus interim;
+InChIKey    JRPDARCFVAMKNG-UHFFFAOYSA-N;
+MW          299.205;      // g/mol [origin=calculated method=formula-sum]
+Tc          566.95;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          25.899;      // bar [origin=predictive method=joback]
+omega       1.5564;      // -   [origin=derived method=lee-kesler]
+Tb          454.78;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      25303.3;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (2.5992976  1052.6149  -48.9229);
+    Trange        (200.0  474.8);
+}

@@ -14,7 +14,7 @@ MW          218.296;      // g/mol [origin=calculated method=formula-sum]
 Tc          892.79;      // K   [origin=predictive method=joback]
 Pc          29.409;      // bar [origin=predictive method=joback]
 omega       0.5165;      // -   [origin=predictive method=lee-kesler]
-Tb          631.30;      // K   [origin=predictive method=joback]
+Tb          631.30;      // K   [origin=predictive method=joback]  indicative only: Joback runs 40-60 K high here
 HvapTb      57417.0;      // J/mol [origin=predictive method=joback]
 
 vaporPressure
@@ -35,6 +35,7 @@ groups
 aliases     ( "3-phenyl-1,4-dioxaspiro[4.5]decane" "2-phenyl-1,4-dioxaspiro[4.5]decane" "1,4-dioxaspiro(4.5)decane, 2-phenyl-" "1,4-dioxaspiro[4.5]decane, 2-phenyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -223560.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     460.98;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=74780.0
 }

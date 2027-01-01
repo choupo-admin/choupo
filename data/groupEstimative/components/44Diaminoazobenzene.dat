@@ -1,0 +1,17 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4,4'-Diaminoazobenzene  (C12H12N4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        44Diaminoazobenzene;
+formula     C12H12N4;
+reviewStatus interim;
+InChIKey    KQIKKETXZQDHGE-UHFFFAOYSA-N;
+MW          212.256;      // g/mol [origin=calculated method=formula-sum]
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.5477066  0.00135066  0);
+    Trange        (530.0  560.0);
+}

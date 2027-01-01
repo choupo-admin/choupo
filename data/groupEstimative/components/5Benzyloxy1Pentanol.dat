@@ -14,7 +14,7 @@ MW          194.274;      // g/mol [origin=calculated method=formula-sum]
 Tc          802.27;      // K   [origin=predictive method=joback]
 Pc          25.925;      // bar [origin=predictive method=joback]
 omega       1.0393;      // -   [origin=predictive method=lee-kesler]
-Tb          615.44;      // K   [origin=predictive method=joback]
+Tb          615.44;      // K   [origin=predictive method=joback]  indicative only: Joback runs 40-60 K high here
 HvapTb      63671.0;      // J/mol [origin=predictive method=joback]
 
 vaporPressure
@@ -30,11 +30,13 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH2; count 4; } { group ACH; count 5; } { group ACCH2; count 1; } { group OH; count 1; } { group CH2O; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 5; } { group ACH; count 5; } { group AC; count 1; } { group OH_p; count 1; } { group CH2O; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2; count 6; } { group dCH_ring; count 5; } { group dC_ring; count 1; } { group OH; count 1; } { group O; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "5-phenylmethoxypentan-1-ol" "1-pentanol, 5-(benzyloxy)-" "1-pentanol, 5-(phenylmethoxy)-" "5-(benzyloxy)pentan-1-ol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -338930.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     579.17;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-79250.0
 }

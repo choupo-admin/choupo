@@ -14,7 +14,7 @@ MW          241.125;      // g/mol [origin=calculated method=formula-sum]
 Tc          880.47;      // K   [origin=predictive method=joback]
 Pc          30.057;      // bar [origin=predictive method=joback]
 omega       1.3330;      // -   [origin=predictive method=lee-kesler]
-Tb          687.89;      // K   [origin=predictive method=joback]
+Tb          687.89;      // K   [origin=predictive method=joback]  indicative only: Joback runs 40-60 K high here
 HvapTb      73974.0;      // J/mol [origin=predictive method=joback]
 
 vaporPressure
@@ -30,11 +30,13 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 1; } { group CH2; count 6; } { group OH; count 1; } { group COOH; count 1; } { group Br; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 6; } { group OH_p; count 1; } { group COOH; count 1; } { group Br; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2; count 6; } { group Br; count 1; } { group OH; count 1; } { group COOH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "6-bromanylhexan-1-ol;ethanoic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -796240.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     730.35;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-554690.0
 }

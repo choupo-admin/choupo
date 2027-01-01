@@ -1,0 +1,20 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: O-Phosphoserine  (C3H8NO6P)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        oPhosphoserine;
+formula     C3H8NO6P;
+reviewStatus interim;
+InChIKey    BZQFBWGGLXLEPQ-REOHCLBHSA-N;
+MW          185.072;      // g/mol [origin=calculated method=formula-sum]
+Tb          711.55;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      76850.4;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.3382843  2367.5948  -165.087);
+    Trange        (200.0  731.6);
+}

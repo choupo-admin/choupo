@@ -1,0 +1,63 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: benzimidazole, 5,6-dimethyl-  (C9H10N2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        benzimidazole56Dimethyl;
+formula     C9H10N2;
+reviewStatus interim;
+InChIKey    LJUQGASMPRMWIW-UHFFFAOYSA-N;
+MW          146.193;      // g/mol [origin=calculated method=formula-sum]
+Tc          864.14;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          40.518;      // bar [origin=predictive method=joback]
+omega       0.5512;      // -   [origin=derived method=lee-kesler]
+Tb          599.37;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      63956.6;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.594158  2264.0645  -105.945);
+    Trange        (200.0  619.4);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1484.7949 -1.4408648 0.00052350589);
+    Trange        (200.0  599.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.1532278  0.00143678  0);
+    Trange        (200.0  599.4);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -14.563807;
+        B     3193.9121;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  599.4;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.067957381;
+    B     0;
+    Tc    922.11;
+    n     1.25092;
+    Tmin  200.0;
+    Tmax  599.4;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-46.770454 0.91941478 -0.00066714186 1.9327433e-07);
+    Trange        (298.15  1000);
+}

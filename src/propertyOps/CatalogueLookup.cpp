@@ -794,7 +794,9 @@ int ComponentLookup::run(const DictPtr& dict, const ThermoPackage&, int verbosit
         card.add(0, "  tier estimateLake;");
         card.add(0, "  identity { name \"" + clean(get("name"), 50) + "\"; CAS " + (get("CAS").empty() ? std::string("undeclared") : get("CAS"))
                     + "; formula " + (get("formula").empty() ? std::string("undeclared") : clean(get("formula"), 30)) + "; }");
-        card.add(0, "  say \"Group-estimate lake, NOT reviewed: identity and UNIFAC groups are facts; every property number is a Joback / Lee-Kesler estimate and is not given here. It is not a curated component and a case cannot use it by name until it is curated (docs/ai/curation-protocol.md).\";");
+        card.add(0, "  say \"Predicted catalogue, NOT reviewed: every property number is an estimate ("
+                    + std::string(get("anchor_method") == "network" ? "trained network" : "Joback / Lee-Kesler")
+                    + ") unless its record says measured, and is not given here. A case reads it by name only after declaring speciesTables ( predicted ); for screening, not for a final design.\";");
         if (!get("unifac").empty()) card.add(1, "  groups { unifac \"" + clean(get("unifac"), 100) + "\"; }");
         std::string have = "  estimated (";
         for (const char* k : { "Tc_K", "Pc_Pa", "omega", "Tb_K", "Hf_ig_Jmol", "Cpig_a" })

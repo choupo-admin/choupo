@@ -1,40 +1,91 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 2-naphthyl acetate  (C12H10O2, CAS 1523-11-1)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: β-naphthyl acetate  (C12H10O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        2NaphthylAcetate;
 formula     C12H10O2;
+reviewStatus interim;
 CAS         1523-11-1;
 InChIKey    RJNPPEUAJCEUPV-UHFFFAOYSA-N;
-MW          186.21;      // g/mol [origin=calculated method=formula-sum]
-Tc          816.09;      // K   [origin=predictive method=joback]
+MW          186.210;      // g/mol [origin=calculated method=formula-sum]
+Tc          813.80;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          30.727;      // bar [origin=predictive method=joback]
-omega       0.5955;      // -   [origin=predictive method=lee-kesler]
-Tb          583.02;      // K   [origin=predictive method=joback]
-HvapTb      54291.0;      // J/mol [origin=predictive method=joback]
+omega       0.5955;      // -   [origin=derived method=lee-kesler]
+Tb          581.39;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      61676.1;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.6355215  2248.9948  -95.6221);
+    Trange        (350.0  601.4);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1469.6092 -1.1062878 0.00031925682);
+    Trange        (350.0  581.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.2567406  0.00142246  0);
+    Trange        (350.0  581.4);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.364193;
+        B     2326.304;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  350.0;
+        Tmax  581.4;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.9761958;
+        D     5.519e-05;
+        E     0;
+        Tmin  350.0;
+        Tmax  581.4;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.056492885;
+    B     0;
+    Tc    894.44;
+    n     0.825401;
+    Tmin  350.0;
+    Tmax  581.4;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-33.66 0.94692 -0.00063528 1.562e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-49.041994 1.0380189 -0.00079931113 2.4955785e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -209196.5;      // J/mol ideal gas [network, indicative only]
+    s_298     485.836;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 77282.0; }
 }
 groups
 {
     unifac ( { group ACH; count 7; } { group AC; count 3; } { group CH3COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 7; } { group AC; count 3; } { group CH3COO; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group dCH_ring; count 7; } { group dC_ring; count 3; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "naphthalen-2-yl ethanoate" "2-naphthalenol, acetate" "naphthalen-2-yl acetate" "2-acetoxynaphthalene" "2-naphthol, acetate" "beta-naphthyl acetate" "naphthalene, 2-acetoxy-" "2-naphthalenol, 2-acetate" "beta-naphthol acetate" "o-acetyl-beta-naphthol" ".beta.-naphthol acetate" ".beta.-naphthyl acetate" );
-standardThermochemistry
-{
-    dHf_298   -192160.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     453.23;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-50780.0
-}

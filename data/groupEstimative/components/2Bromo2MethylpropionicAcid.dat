@@ -1,25 +1,73 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 2-bromo-2-methylpropionic acid  (C4H7BrO2, CAS 2052-01-9)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 2-Bromo-2-methylpropanoic acid  (C4H7BrO2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        2Bromo2MethylpropionicAcid;
 formula     C4H7BrO2;
+reviewStatus interim;
 CAS         2052-01-9;
 InChIKey    XXSPGBOGLXKMDU-UHFFFAOYSA-N;
 MW          167.002;      // g/mol [origin=calculated method=formula-sum]
-Tc          723.33;      // K   [origin=predictive method=joback]
+Tc          705.73;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          49.246;      // bar [origin=predictive method=joback]
-omega       0.6089;      // -   [origin=predictive method=lee-kesler]
-Tb          499.56;      // K   [origin=predictive method=joback]
-HvapTb      46801.0;      // J/mol [origin=predictive method=joback]
+omega       0.6089;      // -   [origin=derived method=lee-kesler]
+Tb          487.40;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      54190.6;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (5.0022654  2095.283  -68.057);
+    Trange        (330.0  507.4);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1874.5434 -1.1986552 0.00031057413);
+    Trange        (330.0  487.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.7359909  0.00199928  0);
+    Trange        (330.0  487.4);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.648365;
+        B     2488.7607;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  330.0;
+        Tmax  487.4;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.9235536;
+        D     -0.00089602;
+        E     0;
+        Tmin  330.0;
+        Tmax  487.4;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.048672616;
+    B     0;
+    Tc    749.85;
+    n     0.771065;
+    Tmin  330.0;
+    Tmax  487.4;
 }
 idealGasHeatCapacity
 {
@@ -27,14 +75,16 @@ idealGasHeatCapacity
     coefficients  (-12.43 0.59864 -0.0005096 1.704e-07);
     Trange        (200 1000);
 }
-groups
-{
-    unifac ( { group CH3; count 2; } { group C; count 1; } { group COOH; count 1; } { group Br; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
-    joback ( { group CH3; count 2; } { group C; count 1; } { group Br; count 1; } { group COOH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
-}
-aliases     ( "2-bromanyl-2-methyl-propanoic acid" "2-bromoisobutyric acid" "2-bromo-2-methylpropanoic acid" "isobromobutyric acid" "alpha-bromoisobutyric acid" "propanoic acid, 2-bromo-2-methyl-" ".alpha.-bromoisobutyric acid" "propionic acid, 2-bromo-2-methyl-" "alpha-bromo-alpha-methylpropionic acid" "2-bromo isobutyric acid" "2-bromo-2-methyl-propanoic acid" "xxspgboglxkmdu-uhfffaoysa-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -458580.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     377.11;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-343950.0
 }
+groups
+{
+    unifac ( { group CH3; count 2; } { group C; count 1; } { group COOH; count 1; } { group Br; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group C; count 1; } { group COOH; count 1; } { group Br; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group C; count 1; } { group Br; count 1; } { group COOH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2-bromanyl-2-methyl-propanoic acid" "2-bromoisobutyric acid" "2-bromo-2-methylpropanoic acid" "isobromobutyric acid" "alpha-bromoisobutyric acid" "propanoic acid, 2-bromo-2-methyl-" ".alpha.-bromoisobutyric acid" "propionic acid, 2-bromo-2-methyl-" "alpha-bromo-alpha-methylpropionic acid" "2-bromo isobutyric acid" "2-bromo-2-methyl-propanoic acid" "xxspgboglxkmdu-uhfffaoysa-" );

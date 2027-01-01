@@ -1,0 +1,70 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: N-(2-Methyl-2-propyl)ethanamide  (C6H13NO)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        n2Methyl2PropylEthanamide;
+formula     C6H13NO;
+reviewStatus interim;
+InChIKey    ACYFWRHALJTSCF-UHFFFAOYSA-N;
+MW          115.176;      // g/mol [origin=calculated method=formula-sum]
+Tc          673.96;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          34.643;      // bar [origin=predictive method=joback]
+omega       0.4810;      // -   [origin=derived method=lee-kesler]
+Tb          467.04;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      51382.8;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.6992838  1790.3459  -85.5884);
+    Trange        (400.0  487.0);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1180.3872 -0.97507038 0.00030761411);
+    Trange        (400.0  467.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.9244751  0.00208125  0);
+    Trange        (400.0  467.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.914135;
+        B     2713.7373;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  400.0;
+        Tmax  467.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.5521622;
+        D     -0.00127074;
+        E     0;
+        Tmin  400.0;
+        Tmax  467.0;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.040641301;
+    B     0;
+    Tc    718.52;
+    n     0.773196;
+    Tmin  400.0;
+    Tmax  467.0;
+}

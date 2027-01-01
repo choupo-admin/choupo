@@ -35,6 +35,7 @@ groups
 aliases     ( "6h-dibenzo(b,d)pyran" "6h-dibenzo[b,d]pyrane" "6h-dibenzo[b,d]-pyran" "6h-dibenzo[b,d]pyran" "6h-benzo[c]isochromene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   105770.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     318.06;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=258580.0
 }

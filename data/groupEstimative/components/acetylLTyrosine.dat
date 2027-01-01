@@ -1,0 +1,51 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: acetyl-L-tyrosine  (C11H13NO4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        acetylLTyrosine;
+formula     C11H13NO4;
+reviewStatus interim;
+InChIKey    CAHKINHBCWCHCF-JTQLQIEISA-N;
+MW          223.228;      // g/mol [origin=calculated method=formula-sum]
+Tc          933.43;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          38.057;      // bar [origin=predictive method=joback]
+omega       1.4244;      // -   [origin=derived method=lee-kesler]
+Tb          724.68;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      75445.1;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.1861636  2328.9292  -167.579);
+    Trange        (430.0  744.7);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (2042.4297 -2.4611642 0.00096192563);
+    Trange        (430.0  724.7);
+}
+surfaceTension   // network, screening only
+{
+    A     0.081320121;
+    B     0;
+    Tc    1114.89;
+    n     1.95159;
+    Tmin  430.0;
+    Tmax  724.7;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-7.8114941 1.0110162 -0.00065310856 1.5828321e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -692553.0;      // J/mol ideal gas [network, indicative only]
+    s_298     595.509;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 141174.0; }
+}

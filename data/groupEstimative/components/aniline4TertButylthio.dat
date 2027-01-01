@@ -1,0 +1,77 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: aniline, 4-tert-butylthio-  (C10H15NS)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        aniline4TertButylthio;
+formula     C10H15NS;
+reviewStatus interim;
+InChIKey    RIVJAEWJKBJWRF-UHFFFAOYSA-N;
+MW          181.297;      // g/mol [origin=calculated method=formula-sum]
+Tc          787.54;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          31.955;      // bar [origin=predictive method=joback]
+omega       0.5293;      // -   [origin=derived method=lee-kesler]
+Tb          554.41;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      52784.2;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.364993  2118.5447  -68.425);
+    Trange        (200.0  574.4);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1325.9673 -1.0516805 0.00032943614);
+    Trange        (200.0  554.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.3578059  0.00140792  0);
+    Trange        (200.0  554.4);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.454617;
+        B     2585.3274;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  554.4;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.8712858;
+        D     -0.00034646;
+        E     0;
+        Tmin  200.0;
+        Tmax  554.4;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.054164227;
+    B     0;
+    Tc    852.94;
+    n     0.914269;
+    Tmin  200.0;
+    Tmax  554.4;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   17576.0;      // J/mol ideal gas [network, indicative only]
+    s_298     466.022;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 76483.0; }
+}

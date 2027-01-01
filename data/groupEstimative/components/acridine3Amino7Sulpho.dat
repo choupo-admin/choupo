@@ -1,0 +1,11 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: acridine, 3-amino-7-sulpho-  (C13H10N2O3S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        acridine3Amino7Sulpho;
+formula     C13H10N2O3S;
+reviewStatus interim;
+InChIKey    VFLMIPREASACDX-UHFFFAOYSA-N;
+MW          274.294;      // g/mol [origin=calculated method=formula-sum]

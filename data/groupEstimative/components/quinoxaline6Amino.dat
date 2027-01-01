@@ -1,0 +1,64 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: quinoxaline, 6-amino-  (C8H7N3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        quinoxaline6Amino;
+formula     C8H7N3;
+reviewStatus interim;
+InChIKey    MSGRFBKVMUKEGZ-UHFFFAOYSA-N;
+MW          145.165;      // g/mol [origin=calculated method=formula-sum]
+Tc          904.88;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          53.592;      // bar [origin=predictive method=joback]
+omega       0.6315;      // -   [origin=derived method=lee-kesler]
+Tb          623.59;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      60085.4;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.2503349  2232.3097  -97.6733);
+    Trange        (200.0  643.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.1433193  0.00151902  0);
+    Trange        (200.0  623.6);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -14.470396;
+        B     3283.6914;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  623.6;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.6534984;
+        D     -0.00015148;
+        E     0;
+        Tmin  200.0;
+        Tmax  623.6;
+    }
+}
+surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
+{
+    A     0.086325572;
+    B     0;
+    Tc    959.37;
+    n     1.41346;
+    Tmin  200.0;
+    Tmax  623.6;
+}

@@ -11,16 +11,8 @@ formula     C22H45Cl;
 CAS         42217-03-8;
 InChIKey    OACXFSZVCDOBKF-UHFFFAOYSA-N;
 MW          345.052;      // g/mol [origin=calculated method=formula-sum]
-Tc          910.59;      // K   [origin=predictive method=joback]
-Pc          8.821;      // bar [origin=predictive method=joback]
-omega       0.8053;      // -   [origin=predictive method=lee-kesler]
-Tb          740.39;      // K   [origin=predictive method=joback]
-HvapTb      68951.0;      // J/mol [origin=predictive method=joback]
+// Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
 
-vaporPressure
-{
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
-}
 idealGasHeatCapacity
 {
     model         polynomial;   // J/(mol K), T in K [est: joback_gc]
@@ -30,11 +22,13 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 1; } { group CH2; count 20; } { group CH2Cl; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 20; } { group CH2Cl; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2; count 21; } { group Cl; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1-chloranyldocosane" "chlorodocosane" "behenyl chloride" "docosyl chloride" "docosane, 1-chloro-" "1-chlorodocosane;behenyl chloride; docosyl chloride" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -513150.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1046.37;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=122430.0
 }

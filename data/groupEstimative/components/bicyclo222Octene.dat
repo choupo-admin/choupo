@@ -1,0 +1,70 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: bicyclo[2.2.2]octene  (C8H12)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        bicyclo222Octene;
+formula     C8H12;
+reviewStatus interim;
+InChIKey    DVSOAVWCFVGQLO-UHFFFAOYSA-N;
+MW          108.184;      // g/mol [origin=calculated method=formula-sum]
+Tc          636.38;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          38.010;      // bar [origin=predictive method=joback]
+omega       0.2913;      // -   [origin=derived method=lee-kesler]
+Tb          419.09;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      38267.7;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.051772  1438.4812  -63.5674);
+    Trange        (270.0  439.1);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1222.1792 -1.273678 0.00050642112);
+    Trange        (270.0  419.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.6734018  0.00176362  0);
+    Trange        (270.0  419.1);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -10.999905;
+        B     1208.6743;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  270.0;
+        Tmax  419.1;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.492461;
+        D     -0.00194965;
+        E     0;
+        Tmin  270.0;
+        Tmax  419.1;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.066954882;
+    B     0;
+    Tc    644.76;
+    n     1.26653;
+    Tmin  270.0;
+    Tmax  419.1;
+}

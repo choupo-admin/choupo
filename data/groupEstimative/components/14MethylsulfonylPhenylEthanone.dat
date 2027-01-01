@@ -1,0 +1,74 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1-(4-(methylsulfonyl)phenyl)ethanone  (C9H10O3S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        14MethylsulfonylPhenylEthanone;
+formula     C9H10O3S;
+reviewStatus interim;
+InChIKey    KAVZYDHKJNABPC-UHFFFAOYSA-N;
+MW          198.236;      // g/mol [origin=calculated method=formula-sum]
+Tb          668.40;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      65345.7;      // J/mol [origin=derived method=Clapeyron]
+Tm          398.22;      // K   [origin=measured doi=10.1021/acs.jced.6b00617]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.1777665  2278.284  -122.32);
+    Trange        (398.2  688.4);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1734.2258 -1.6714462 0.00056610791);
+    Trange        (398.2  668.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.264982  0.0017207  0);
+    Trange        (398.2  668.4);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -14.200613;
+        B     3444.2725;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  398.2;
+        Tmax  668.4;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.6542798;
+        D     -0.00041141;
+        E     0;
+        Tmin  398.2;
+        Tmax  668.4;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.071077923;
+    B     0;
+    Tc    1028.31;
+    n     1.39027;
+    Tmin  398.2;
+    Tmax  668.4;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-0.62557823 0.87512062 -0.00058355292 1.4920185e-07);
+    Trange        (298.15  1000);
+}

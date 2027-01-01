@@ -1,0 +1,29 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 18-oxopentatriacontanedioic acid  (C35H66O5)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        18OxopentatriacontanedioicAcid;
+formula     C35H66O5;
+reviewStatus interim;
+InChIKey    CRAIBFRGAXKPHR-UHFFFAOYSA-N;
+MW          566.908;      // g/mol [origin=calculated method=formula-sum]
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1349.2292 -1.428842 0.0005349909);
+    Trange        (400.0  550.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  6.9505788  0.0006907  0);
+    Trange        (400.0  550.0);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-97.505125 3.7357353 -0.0022367273 5.1566644e-07);
+    Trange        (298.15  1000);
+}

@@ -1,0 +1,68 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1-Butylcarbamoyl-5-fluorouracil  (C9H12FN3O3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        1Butylcarbamoyl5Fluorouracil;
+formula     C9H12FN3O3;
+reviewStatus interim;
+InChIKey    PVSNDBKXSKXPHM-UHFFFAOYSA-N;
+MW          229.211;      // g/mol [origin=calculated method=formula-sum]
+Tc          829.36;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          39.160;      // bar [origin=predictive method=joback]
+omega       1.3353;      // -   [origin=derived method=lee-kesler]
+Tb          637.83;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      50175.8;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (3.4219169  1811.5776  -107.544);
+    Trange        (200.0  657.8);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1757.6413 -1.9784875 0.00079648016);
+    Trange        (200.0  637.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.7477941  0.00112013  0);
+    Trange        (200.0  637.8);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -17.346237;
+        B     4948.4937;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  637.8;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.3204938;
+        D     -0.00111756;
+        E     0;
+        Tmin  200.0;
+        Tmax  637.8;
+    }
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -502920.5;      // J/mol ideal gas [network, indicative only]
+    s_298     575.490;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 96050.0; }
+}

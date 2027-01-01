@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3,8-Diazadecanedioic acid, 3,8-bis(carboxymethyl)-  (C12H20N2O8)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        38DiazadecanedioicAcid38BisCarboxymethyl;
+formula     C12H20N2O8;
+reviewStatus interim;
+InChIKey    ZIMXAFGAUMQPMG-UHFFFAOYSA-N;
+MW          320.298;      // g/mol [origin=calculated method=formula-sum]
+Tc          911.12;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          24.556;      // bar [origin=predictive method=joback]
+omega       1.7789;      // -   [origin=derived method=lee-kesler]
+Tb          743.88;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      92912.8;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.695964  2508.2695  -209.098);
+    Trange        (200.0  763.9);
+}

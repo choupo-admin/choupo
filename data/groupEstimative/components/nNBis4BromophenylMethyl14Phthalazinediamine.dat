@@ -1,0 +1,11 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: N ,N -bis[(4-bromophenyl)methyl]-1,4-phthalazinediamine  (C22H18Br2N4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        nNBis4BromophenylMethyl14Phthalazinediamine;
+formula     C22H18Br2N4;
+reviewStatus interim;
+InChIKey    NFZGXOGECZEOPI-UHFFFAOYSA-N;
+MW          498.222;      // g/mol [origin=calculated method=formula-sum]

@@ -1,0 +1,71 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: N-tert-butylbenzothiazole-2-sulphenamide  (C11H14N2S2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        nTertButylbenzothiazole2Sulphenamide;
+formula     C11H14N2S2;
+reviewStatus interim;
+InChIKey    IUJLOAKJZQBENM-UHFFFAOYSA-N;
+MW          238.367;      // g/mol [origin=calculated method=formula-sum]
+Tc          929.02;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          33.412;      // bar [origin=predictive method=joback]
+omega       0.7130;      // -   [origin=derived method=lee-kesler]
+Tb          671.84;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      59741.1;      // J/mol [origin=derived method=Clapeyron]
+Tm          382.45;      // K   [origin=measured doi=10.1021/acs.jced.8b00954]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.9297904  2227.3314  -104.235);
+    Trange        (382.4  691.8);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1503.2208 -1.2700053 0.00039024654);
+    Trange        (382.4  671.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.6142902  0.00123005  0);
+    Trange        (382.4  671.8);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -16.08161;
+        B     3822.5669;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  382.4;
+        Tmax  671.8;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.9053306;
+        D     -0.00018567;
+        E     0;
+        Tmin  382.4;
+        Tmax  671.8;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.055725868;
+    B     0;
+    Tc    1033.60;
+    n     1.43899;
+    Tmin  382.4;
+    Tmax  671.8;
+}

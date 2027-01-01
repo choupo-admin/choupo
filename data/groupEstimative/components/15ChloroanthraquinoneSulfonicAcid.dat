@@ -1,0 +1,11 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,5-Chloroanthraquinone sulfonic acid  (C14H7ClO5S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        15ChloroanthraquinoneSulfonicAcid;
+formula     C14H7ClO5S;
+reviewStatus interim;
+InChIKey    BJZJPUSHTCPALE-UHFFFAOYSA-N;
+MW          322.715;      // g/mol [origin=calculated method=formula-sum]

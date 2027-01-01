@@ -1,40 +1,91 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 1-heptadecyne  (C17H32, CAS 26186-00-5)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 1-heptadecyne  (C17H32)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        1Heptadecyne;
 formula     C17H32;
+reviewStatus interim;
 CAS         26186-00-5;
 InChIKey    DQDNKQWGBZFFRA-UHFFFAOYSA-N;
 MW          236.443;      // g/mol [origin=calculated method=formula-sum]
-Tc          744.60;      // K   [origin=predictive method=joback]
+Tc          744.53;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          13.697;      // bar [origin=predictive method=joback]
-omega       0.7277;      // -   [origin=predictive method=lee-kesler]
-Tb          578.68;      // K   [origin=predictive method=joback]
-HvapTb      53294.0;      // J/mol [origin=predictive method=joback]
+omega       0.7277;      // -   [origin=derived method=lee-kesler]
+Tb          578.63;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      59416.1;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.2525459  1945.6813  -120.477);
+    Trange        (200.0  598.6);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1067.381 -1.0060458 0.00035937817);
+    Trange        (200.0  578.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.8308531  0.00135139  0);
+    Trange        (200.0  578.6);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.999071;
+        B     1894.5806;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  578.6;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.483347;
+        D     -0.0014481;
+        E     0;
+        Tmin  200.0;
+        Tmax  578.6;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.05620868;
+    B     0;
+    Tc    890.19;
+    n     1.67004;
+    Tmin  200.0;
+    Tmax  578.6;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (1.214 1.52492 -0.00089693 2.0949e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, expected within the project tolerance at 298.15 K; group-contribution shape
+    coefficients  (-81.304472 1.879061 -0.001205477 3.159355e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -102106.0;      // J/mol ideal gas [network, expected within the project tolerance]
+    s_298     796.478;      // J/(mol K) absolute [network, expected within the project tolerance]
+    vaporisation { dH_298 86365.0; }
 }
 groups
 {
     unifac ( { group CH3; count 1; } { group CH2; count 14; } { group CH_C; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 14; } { group CHtripleC; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2; count 14; } { group tCH; count 1; } { group tC; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "heptadec-1-yne" "pentadecylacetylene" );
-standardThermochemistry
-{
-    dHf_298   -102310.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     787.69;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=315330.0
-}

@@ -1,25 +1,73 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: spiropentane  (C5H8, CAS 157-40-4)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: spiropentane  (C5H8)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        spiropentane;
 formula     C5H8;
+reviewStatus interim;
 CAS         157-40-4;
 InChIKey    OGNAOIGAPPSUMG-UHFFFAOYSA-N;
 MW          68.119;      // g/mol [origin=calculated method=formula-sum]
-Tc          525.24;      // K   [origin=predictive method=joback]
+Tc          497.46;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          52.132;      // bar [origin=predictive method=joback]
-omega       0.2074;      // -   [origin=predictive method=lee-kesler]
-Tb          328.12;      // K   [origin=predictive method=joback]
-HvapTb      25536.0;      // J/mol [origin=predictive method=joback]
+omega       0.2074;      // -   [origin=derived method=lee-kesler]
+Tb          310.76;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      27611.1;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (3.8975076  1014.1815  -50.1648);
+    Trange        (200.0  330.8);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1247.8796 -1.8614226 0.0010462207);
+    Trange        (200.0  310.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.2151699  0.00176165  0);
+    Trange        (200.0  310.8);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -10.550401;
+        B     763.09412;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  310.8;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.3030084;
+        D     -0.00278398;
+        E     0;
+        Tmin  200.0;
+        Tmax  310.8;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.11235843;
+    B     0;
+    Tc    497.46;
+    n     1.7463;
+    Tmin  200.0;
+    Tmax  310.8;
 }
 idealGasHeatCapacity
 {
@@ -27,14 +75,16 @@ idealGasHeatCapacity
     coefficients  (-152.95 1.1086 -0.001323 6.03e-07);
     Trange        (200 1000);
 }
-groups
-{
-    unifac ( { group CH2; count 4; } { group C; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
-    joback ( { group CH2_ring; count 4; } { group C_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
-}
-aliases     ( "spiro[2.2]pentane" "spiropentane(6ci,7ci,8ci); [2]triangulane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   40810.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     262.2;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=127040.0
 }
+groups
+{
+    unifac ( { group CH2; count 4; } { group C; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group c-CH2; count 4; } { group c-C; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2_ring; count 4; } { group C_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "spiro[2.2]pentane" "spiropentane(6ci,7ci,8ci); [2]triangulane" );

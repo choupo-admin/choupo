@@ -14,7 +14,7 @@ MW          202.294;      // g/mol [origin=calculated method=formula-sum]
 Tc          767.70;      // K   [origin=predictive method=joback]
 Pc          21.256;      // bar [origin=predictive method=joback]
 omega       1.1115;      // -   [origin=predictive method=lee-kesler]
-Tb          601.24;      // K   [origin=predictive method=joback]
+Tb          601.24;      // K   [origin=predictive method=joback]  indicative only: Joback runs 40-60 K high here
 HvapTb      63778.0;      // J/mol [origin=predictive method=joback]
 
 vaporPressure
@@ -30,11 +30,13 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 2; } { group CH2; count 6; } { group CH; count 1; } { group OH; count 1; } { group CH2COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 6; } { group CH; count 1; } { group CH2COO; count 1; } { group OH_s; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group CH2; count 7; } { group CH; count 1; } { group OH; count 1; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-oxidanylpropyl octanoate" "propylene glycol octanoate" "octanoic acid, ester with 1,2-propanediol" "octanoic acid, 2-hydroxypropyl ester" "octanoic acid, 1,2-propyleneglycol ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -745160.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     677.12;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-407890.0
 }

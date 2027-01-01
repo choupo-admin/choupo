@@ -1,0 +1,58 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,2,3,4,7,8-hexachlorodibenzofuran  (C12H2Cl6O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        123478Hexachlorodibenzofuran;
+formula     C12H2Cl6O;
+reviewStatus interim;
+InChIKey    LVYBAQIVPKCOEE-UHFFFAOYSA-N;
+MW          374.847;      // g/mol [origin=calculated method=formula-sum]
+Tc          994.46;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          26.407;      // bar [origin=predictive method=joback]
+omega       0.8983;      // -   [origin=derived method=lee-kesler]
+Tb          749.98;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      59937.6;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.5499556  2256.8075  -113.225);
+    Trange        (500.0  770.0);
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -2.1299238;
+        D     -0.00032426;
+        E     0;
+        Tmin  500.0;
+        Tmax  750.0;
+    }
+}
+surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
+{
+    A     0.05912043;
+    B     0;
+    Tc    1153.81;
+    n     2.02029;
+    Tmin  500.0;
+    Tmax  750.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (20.028247 1.2156619 -0.0011651394 4.2686207e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   21202.0;      // J/mol ideal gas [network, indicative only]
+    s_298     534.776;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 108254.0; }
+}

@@ -1,40 +1,91 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: diisopropyl adipate  (C12H22O4, CAS 6938-94-9)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: Diisopropyl adipate  (C12H22O4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        diisopropylAdipate;
 formula     C12H22O4;
+reviewStatus interim;
 CAS         6938-94-9;
 InChIKey    ZDQWESQEGGJUCH-UHFFFAOYSA-N;
 MW          230.304;      // g/mol [origin=calculated method=formula-sum]
-Tc          768.12;      // K   [origin=predictive method=joback]
+Tc          691.49;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          18.201;      // bar [origin=predictive method=joback]
-omega       0.8161;      // -   [origin=predictive method=lee-kesler]
-Tb          589.72;      // K   [origin=predictive method=joback]
-HvapTb      56344.0;      // J/mol [origin=predictive method=joback]
+omega       0.8161;      // -   [origin=derived method=lee-kesler]
+Tb          530.89;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      56904.3;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.6275197  2025.4858  -92.6396);
+    Trange        (280.0  550.9);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1275.6981 -1.1253026 0.00037883176);
+    Trange        (280.0  530.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.6714761  0.00133569  0);
+    Trange        (280.0  530.9);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -12.760613;
+        B     2167.4548;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  280.0;
+        Tmax  530.9;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.5969346;
+        D     -0.00127507;
+        E     0;
+        Tmin  280.0;
+        Tmax  530.9;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.051148214;
+    B     0;
+    Tc    816.75;
+    n     1.38489;
+    Tmin  280.0;
+    Tmax  530.9;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (39.434 1.04608 -0.0004462 1.64e-08);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-9.5491435 1.2627181 -0.00073610963 1.5854586e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -944137.0;      // J/mol ideal gas [network, indicative only]
+    s_298     703.606;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 76513.0; }
 }
 groups
 {
     unifac ( { group CH3; count 4; } { group CH2; count 2; } { group CH; count 2; } { group CH2COO; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 4; } { group CH2; count 2; } { group CH; count 2; } { group CH2COO; count 2; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 4; } { group CH2; count 4; } { group CH; count 2; } { group COO; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "dipropan-2-yl hexanedioate" "prodipate" "isopropyl adipate" "adipic acid, diisopropyl ester" "standamul dipa" "hexanedioic acid, bis(1-methylethyl) ester" "adipic acid diisopropyl ester" "beta dia" "schercemol dia" "crodamol da" "bis(1-methylethyl)hexanedioate" "hexanedioic acid, 1,6-bis(1-methylethyl) ester" );
-standardThermochemistry
-{
-    dHf_298   -936130.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     706.95;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-575460.0
-}

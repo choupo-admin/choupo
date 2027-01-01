@@ -1,0 +1,12 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: meloxicam  (C14H13N3O4S2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        meloxicam;
+formula     C14H13N3O4S2;
+reviewStatus interim;
+InChIKey    ZRVUJXDFFKFLMG-UHFFFAOYSA-N;
+MW          351.395;      // g/mol [origin=calculated method=formula-sum]
+Tm          536.70;      // K   [origin=measured doi=10.1016/j.fluid.2011.03.012]

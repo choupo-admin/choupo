@@ -1,0 +1,76 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1-bromo-N,N-bis(trifluoromethyl)vinylamine  (C4H2BrF6N)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        1BromoNNBisTrifluoromethylVinylamine;
+formula     C4H2BrF6N;
+reviewStatus interim;
+InChIKey    QEVSZVQRLBXJOJ-UHFFFAOYSA-N;
+MW          257.959;      // g/mol [origin=calculated method=formula-sum]
+Tc          486.08;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          33.802;      // bar [origin=predictive method=joback]
+omega       0.4841;      // -   [origin=derived method=lee-kesler]
+Tb          337.73;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      29836.4;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (3.9156368  1118.8635  -51.5692);
+    Trange        (200.0  357.7);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (3056.0441 -5.7314038 0.0037952204);
+    Trange        (200.0  337.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.9978234  0.00161395  0);
+    Trange        (200.0  337.7);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -11.020189;
+        B     1056.9161;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  337.7;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.7430848;
+        D     -0.00325901;
+        E     0;
+        Tmin  200.0;
+        Tmax  337.7;
+    }
+}
+surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
+{
+    A     0.23158011;
+    B     0;
+    Tc    519.58;
+    n     3.19655;
+    Tmin  200.0;
+    Tmax  337.7;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-2.4645515 0.75712001 -0.00074318375 2.7144896e-07);
+    Trange        (298.15  1000);
+}

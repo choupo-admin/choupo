@@ -1,40 +1,39 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: d-mannitol  (C6H14O6, CAS 69-65-8)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: D-mannitol  (C6H14O6)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        dMannitol;
 formula     C6H14O6;
+reviewStatus interim;
 CAS         69-65-8;
 InChIKey    FBPFZTCFMRRESA-KVTDHHQDSA-N;
 MW          182.172;      // g/mol [origin=calculated method=formula-sum]
-Tc          1093.15;      // K   [origin=predictive method=joback]
-Pc          68.301;      // bar [origin=predictive method=joback]
-omega       2.6044;      // -   [origin=predictive method=lee-kesler]
-Tb          888.20;      // K   [origin=predictive method=joback]
-HvapTb      127472.0;      // J/mol [origin=predictive method=joback]
-
-vaporPressure
+Tm          439.29;      // K   [origin=measured doi=10.1016/j.jct.2017.08.004,10.1016/j.tca.2015.12.010,10.1016/j.tca.2017.12.026,10.1021/je900285w]
+liquidHeatCapacity
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         chemsepCp16;   // measured-fit
+    // sources: doi:10.1016/j.jct.2017.08.004
+    coefficients  (0  0  6.2507116  -3.073e-05  0);
+    Trange        (439.3  550.0);
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (22.452 0.8014 -0.0004978 1.17e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (54.912305 0.71264659 -0.00028401802 7.7146001e-10);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -1101670.0;      // J/mol ideal-gas [origin=predictive method=joback]
+    s_298     656.92;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-831040.0
 }
 groups
 {
     unifac ( { group CH2; count 2; } { group CH; count 4; } { group OH; count 6; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 2; } { group CH; count 4; } { group OH_p; count 2; } { group OH_s; count 4; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2; count 2; } { group CH; count 4; } { group OH; count 6; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "(2r,3r,4r,5r)-hexane-1,2,3,4,5,6-hexol" "mannitol" "mannite" "osmitrol" "manna sugar" "osmofundin" "resectisol" "diosmol" "mannigen" "osmosal" "isotol" "mannit" );
-standardThermochemistry
-{
-    dHf_298   -1101670.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     656.92;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-831040.0
-}

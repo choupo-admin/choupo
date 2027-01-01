@@ -30,11 +30,13 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 1; } { group CH; count 1; } { group OH; count 1; } { group CH2SH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH; count 1; } { group CH2SH; count 1; } { group OH_s; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2; count 1; } { group CH; count 1; } { group OH; count 1; } { group SH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1-sulfanylpropan-2-ol" "mercapto-2-propanol" "1-mercaptopropan-2-ol" "2-propanol, 1-mercapto-(7ci,8ci,9ci)" "(?a'a a'a currency)-1-mercapto-2-propanol;1-mercapto-2-propanol; 1-methyl-2-mercaptoethanol; 2-hydroxy-1-propanethiol;2-hydroxy-3-propanethiol; 3-mercapto-2-propanol; b-hydroxypropylmercaptan" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -224280.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     376.76;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-135490.0
 }

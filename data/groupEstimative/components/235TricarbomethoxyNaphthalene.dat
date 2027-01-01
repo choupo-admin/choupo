@@ -1,0 +1,57 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,3,5-tricarbomethoxy naphthalene  (C16H14O6)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        235TricarbomethoxyNaphthalene;
+formula     C16H14O6;
+reviewStatus interim;
+InChIKey    BTDBPAMTVZLLEH-UHFFFAOYSA-N;
+MW          302.282;      // g/mol [origin=calculated method=formula-sum]
+Tc          870.58;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          20.512;      // bar [origin=predictive method=joback]
+omega       1.0858;      // -   [origin=derived method=lee-kesler]
+Tb          681.81;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      71615.4;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.3936052  2392.6856  -136.52);
+    Trange        (410.0  701.8);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1649.7163 -1.4480321 0.00045441849);
+    Trange        (410.0  681.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.8699711  0.0011563  0);
+    Trange        (410.0  681.8);
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.8336784;
+        D     -0.00012508;
+        E     0;
+        Tmin  410.0;
+        Tmax  681.8;
+    }
+}
+surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
+{
+    A     0.062729836;
+    B     0;
+    Tc    1048.94;
+    n     1.54226;
+    Tmin  410.0;
+    Tmax  681.8;
+}

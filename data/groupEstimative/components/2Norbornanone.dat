@@ -1,25 +1,73 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 2-norbornanone  (C7H10O, CAS 497-38-1)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 2-norbornanone  (C7H10O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        2Norbornanone;
 formula     C7H10O;
+reviewStatus interim;
 CAS         497-38-1;
 InChIKey    KPMKEVXVVHNIEY-UHFFFAOYSA-N;
 MW          110.156;      // g/mol [origin=calculated method=formula-sum]
-Tc          669.73;      // K   [origin=predictive method=joback]
+Tc          683.76;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          40.570;      // bar [origin=predictive method=joback]
-omega       0.3525;      // -   [origin=predictive method=lee-kesler]
-Tb          445.33;      // K   [origin=predictive method=joback]
-HvapTb      35421.0;      // J/mol [origin=predictive method=joback]
+omega       0.3525;      // -   [origin=derived method=lee-kesler]
+Tb          454.66;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      41161.5;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.1951326  1687.4904  -51.8629);
+    Trange        (370.0  474.7);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1281.0941 -0.9824861 0.0002949759);
+    Trange        (370.0  454.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.7334489  0.00160477  0);
+    Trange        (370.0  454.7);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.35248;
+        B     1491.7844;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  370.0;
+        Tmax  454.7;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.5435402;
+        D     -0.00141464;
+        E     0;
+        Tmin  370.0;
+        Tmax  454.7;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.053135237;
+    B     0;
+    Tc    699.48;
+    n     0.853849;
+    Tmin  370.0;
+    Tmax  454.7;
 }
 idealGasHeatCapacity
 {
@@ -30,11 +78,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH2; count 3; } { group CH; count 2; } { group CH2CO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2CO; count 1; } { group c-CH2; count 3; } { group c-CH; count 2; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2_ring; count 4; } { group CH_ring; count 2; } { group CdO_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "bicyclo[2.2.1]heptan-3-one" "bicyclo[2.2.1]heptan-2-one" "norcamphor" "norcampher" "2-oxonorbornane" "2,5-methanocyclohexanone" "8,9,10-trinorbornan-2-one" "bicyclo(2.2.1)heptan-2-one" "norbornan-2-one" "2-norcamphor" "bicyclo[2.2.1]heptanone" "agn-pc-00g6x7" );
-standardThermochemistry
-{
-    dHf_298   -186070.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     189.27;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-5130.0
-}

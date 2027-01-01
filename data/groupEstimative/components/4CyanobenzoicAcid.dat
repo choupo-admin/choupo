@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4-cyanobenzoic acid  (C8H5NO2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        4CyanobenzoicAcid;
+formula     C8H5NO2;
+reviewStatus interim;
+InChIKey    ADCUEPOHPCPMCE-UHFFFAOYSA-N;
+MW          147.133;      // g/mol [origin=calculated method=formula-sum]
+Tc          866.74;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          38.771;      // bar [origin=predictive method=joback]
+omega       0.8682;      // -   [origin=derived method=lee-kesler]
+Tb          633.86;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      66151.9;      // J/mol [origin=derived method=Clapeyron]
+Tm          493.00;      // K   [origin=measured doi=10.1016/j.jct.2008.04.004]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.3633192  2207.9247  -127.173);
+    Trange        (493.0  653.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.8766199  0.00194804  0);
+    Trange        (493.0  633.9);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -11.673602;
+        B     2444.0928;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  493.0;
+        Tmax  633.9;
+    }
+}
+surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
+{
+    A     0.061207883;
+    B     0;
+    Tc    975.16;
+    n     0.913598;
+    Tmin  493.0;
+    Tmax  633.9;
+}

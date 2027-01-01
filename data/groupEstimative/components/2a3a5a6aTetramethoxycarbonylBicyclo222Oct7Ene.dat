@@ -11,16 +11,8 @@ formula     C16H20O8;
 CAS         72598-54-0;
 InChIKey    CAOGMEMPDFAZPR-UHFFFAOYSA-N;
 MW          340.328;      // g/mol [origin=calculated method=formula-sum]
-Tc          1006.30;      // K   [origin=predictive method=joback]
-Pc          15.747;      // bar [origin=predictive method=joback]
-omega       1.0614;      // -   [origin=predictive method=lee-kesler]
-Tb          801.06;      // K   [origin=predictive method=joback]
-HvapTb      80064.0;      // J/mol [origin=predictive method=joback]
+// Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
 
-vaporPressure
-{
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
-}
 idealGasHeatCapacity
 {
     model         polynomial;   // J/(mol K), T in K [est: joback_gc]
@@ -30,11 +22,13 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 4; } { group CH; count 6; } { group CH=CH; count 1; } { group COO; count 4; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 4; } { group CH=CH; count 1; } { group COO; count 4; } { group c-CH; count 6; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 4; } { group CH_ring; count 6; } { group dCH_ring; count 2; } { group COO; count 4; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "tetramethyl bicyclo[2.2.2]oct-7-ene-2,3,5,6-tetracarboxylate" "agn-pc-00nhpd" "2a,3b,5a,6a-tetramethoxycarbonyl-bicyclo(2,2,2)oct-7-ene" "2a,3b,5b,6a-tetramethoxycarbonyl-bicyclo(2,2,2)oct-7-ene" "tetramethylbicyclo(2.2.2)-7-octene-2,3,5,6-tetracarboxylate" "methyl 3,7,8-tris(methoxycarbonyl)bicyclo[2.2.2]oct-5-ene-2-carboxylate" "tetramethyl (2r,3s,5r,6s)-bicyclo[2.2.2]oct-7-ene-2,3,5,6-tetracarboxylate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1532990.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     636.88;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-1061220.0
 }

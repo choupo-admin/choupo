@@ -1,0 +1,32 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: benzene, (1-amidino-1-hydroxy)ethyl-  (C9H12N2O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        benzene1Amidino1HydroxyEthyl;
+formula     C9H12N2O;
+reviewStatus interim;
+InChIKey    ZVYWQFCGNWHABY-UHFFFAOYSA-N;
+MW          164.208;      // g/mol [origin=calculated method=formula-sum]
+Tb          625.31;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      73904.0;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.8186405  2346.3552  -137.801);
+    Trange        (200.0  645.3);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1716.1616 -1.8688233 0.00073643709);
+    Trange        (200.0  625.3);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-29.798852 0.90077027 -0.00060287695 1.5665784e-07);
+    Trange        (298.15  1000);
+}

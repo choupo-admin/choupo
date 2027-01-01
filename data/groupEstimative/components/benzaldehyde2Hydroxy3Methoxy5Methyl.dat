@@ -1,0 +1,70 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: benzaldehyde, 2-hydroxy-3-methoxy-5-methyl-  (C9H10O3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        benzaldehyde2Hydroxy3Methoxy5Methyl;
+formula     C9H10O3;
+reviewStatus interim;
+InChIKey    NDGVJTXAOLGFKK-UHFFFAOYSA-N;
+MW          166.176;      // g/mol [origin=calculated method=formula-sum]
+Tc          761.19;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          40.312;      // bar [origin=predictive method=joback]
+omega       0.8303;      // -   [origin=derived method=lee-kesler]
+Tb          552.32;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      57466.0;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.5964459  2141.8212  -85.7662);
+    Trange        (200.0  572.3);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1520.3342 -1.2519444 0.00040447512);
+    Trange        (200.0  552.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.1901798  0.00158852  0);
+    Trange        (200.0  552.3);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.849676;
+        B     2486.3647;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  552.3;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.6487856;
+        D     -0.00050092;
+        E     0;
+        Tmin  200.0;
+        Tmax  552.3;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.06676604;
+    B     0;
+    Tc    849.72;
+    n     0.989482;
+    Tmin  200.0;
+    Tmax  552.3;
+}

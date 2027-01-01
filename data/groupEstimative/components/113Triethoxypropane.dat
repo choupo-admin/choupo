@@ -30,11 +30,13 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 3; } { group CH2; count 2; } { group CH; count 1; } { group CH2O; count 3; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 3; } { group CH2; count 2; } { group CH; count 1; } { group CH2O; count 3; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 3; } { group CH2; count 5; } { group CH; count 1; } { group O; count 3; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "3-ethoxypropionaldehyde diethyl acetal" "propane, 1,1,3-triethoxy-" "3-ethoxypropanal diethyl acetal" "1,3,3-triethoxypropane" ".beta.-ethoxypropionaldehyde diethyl acetal" "3-ethoxypropionaldehydediethylacetal" "propane, 1,3,3-triethoxy-" "beta-ethoxypropionaldehyde diethyl acetal" "1,3-triethoxypropane" "propane,3,3-triethoxy-" "1,1,3-triethoxy-propane" "propionaldehyde, 3-ethoxy-, diethyl acetal" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -631030.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     530.87;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-292540.0
 }

@@ -14,7 +14,7 @@ MW          222.24;      // g/mol [origin=calculated method=formula-sum]
 Tc          851.32;      // K   [origin=predictive method=joback]
 Pc          27.354;      // bar [origin=predictive method=joback]
 omega       0.7577;      // -   [origin=predictive method=lee-kesler]
-Tb          628.95;      // K   [origin=predictive method=joback]
+Tb          628.95;      // K   [origin=predictive method=joback]  indicative only: Joback runs 40-60 K high here
 HvapTb      61756.0;      // J/mol [origin=predictive method=joback]
 
 vaporPressure
@@ -35,6 +35,7 @@ groups
 aliases     ( "propyl 2,3-dihydro-1,4-benzodioxine-3-carboxylate" "propyl 1,4-benzodioxan-2-carboxylate" "1,4-benzodioxan-2-carboxylic acid, propyl ester" "1,4-benzodioxin-2-carboxylic acid, 2,3-dihydro-, propyl ester" "1,4-benzodioxin-2-carboxylicacid, 2,3-dihydro-, propyl ester" "1,4-benzodioxin-2-carboxylic acid, 2,3-dihydro-, propyl ester (9ci)" "1,4-benzodioxan-2-carboxylicacid, propyl ester (8ci); amlure; propyl 1,4-benzodioxan-2-carboxylate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -580590.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     389.16;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-281020.0
 }

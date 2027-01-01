@@ -30,11 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH2; count 2; } { group CH; count 1; } { group OH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group c-CH2; count 2; } { group c-CH; count 1; } { group OH_s; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2_ring; count 2; } { group CH_ring; count 1; } { group OH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "hydroxycyclopropane" "cyclopropyl alcohol" "cyclopropyl alcohol;hydroxycyclopropane;" );
-standardThermochemistry
-{
-    dHf_298   -184680.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     233.48;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-101690.0
-}

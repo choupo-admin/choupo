@@ -1,0 +1,83 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Benzoyl (3-cyclohexyloxy)carbonyl peroxide  (C14H16O5)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        benzoyl3CyclohexyloxyCarbonylPeroxide;
+formula     C14H16O5;
+reviewStatus interim;
+InChIKey    XHRPWCKLJGNVSL-UHFFFAOYSA-N;
+MW          264.277;      // g/mol [origin=calculated method=formula-sum]
+Tc          812.42;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          24.195;      // bar [origin=predictive method=joback]
+omega       0.8367;      // -   [origin=derived method=lee-kesler]
+Tb          612.00;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      62628.7;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.4330213  2244.1603  -105.106);
+    Trange        (200.0  632.0);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1478.4581 -1.1799217 0.00036608583);
+    Trange        (200.0  612.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.6326601  0.00146797  0);
+    Trange        (200.0  612.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -14.163287;
+        B     3111.7661;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  612.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.9090336;
+        D     -0.00015412;
+        E     0;
+        Tmin  200.0;
+        Tmax  612.0;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.066217271;
+    B     0;
+    Tc    941.53;
+    n     1.34851;
+    Tmin  200.0;
+    Tmax  612.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-15.533157 1.2165247 -0.00080669984 2.0727854e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -626262.5;      // J/mol ideal gas [network, indicative only]
+    s_298     580.947;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 91270.0; }
+}

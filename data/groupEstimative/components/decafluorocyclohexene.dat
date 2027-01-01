@@ -1,0 +1,70 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: decafluorocyclohexene  (C6F10)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        decafluorocyclohexene;
+formula     C6F10;
+reviewStatus interim;
+InChIKey    ZFFLXJVVPHACEG-UHFFFAOYSA-N;
+MW          262.046;      // g/mol [origin=calculated method=formula-sum]
+Tc          461.19;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          26.245;      // bar [origin=predictive method=joback]
+omega       0.4903;      // -   [origin=derived method=lee-kesler]
+Tb          327.66;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      30824.3;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.0046823  1066.3244  -61.0065);
+    Trange        (240.0  347.7);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (3181.259 -6.1542359 0.0041181917);
+    Trange        (240.0  327.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.0425022  0.00185818  0);
+    Trange        (240.0  327.7);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -11.371454;
+        B     1324.6177;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  240.0;
+        Tmax  327.7;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.7764224;
+        D     -0.00315033;
+        E     0;
+        Tmin  240.0;
+        Tmax  327.7;
+    }
+}
+surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
+{
+    A     0.18294267;
+    B     0;
+    Tc    504.09;
+    n     2.86306;
+    Tmin  240.0;
+    Tmax  327.7;
+}

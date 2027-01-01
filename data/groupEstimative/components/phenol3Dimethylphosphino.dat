@@ -1,0 +1,67 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: phenol, 3-dimethylphosphino-  (C8H11OP)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        phenol3Dimethylphosphino;
+formula     C8H11OP;
+reviewStatus interim;
+InChIKey    CHYRLTLTLXDQEN-UHFFFAOYSA-N;
+MW          154.149;      // g/mol [origin=calculated method=formula-sum]
+Tb          528.34;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      57369.2;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.7763441  2120.0989  -83.9376);
+    Trange        (200.0  548.3);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1392.3342 -1.1590595 0.00038016993);
+    Trange        (200.0  528.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.1326118  0.00183858  0);
+    Trange        (200.0  528.3);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -14.80552;
+        B     3195.4155;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  528.3;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.7087628;
+        D     -0.00057366;
+        E     0;
+        Tmin  200.0;
+        Tmax  528.3;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.056399632;
+    B     0;
+    Tc    812.84;
+    n     0.905322;
+    Tmin  200.0;
+    Tmax  528.3;
+}

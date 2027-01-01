@@ -1,0 +1,219 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://choupo.org/schemas/records/nrtlPairSets.schema.json",
+  "title": "NRTL pair record with named parameter sets",
+  "description": "An NRTL pair that holds several fitted parameter sets (`sets { <name> { parameters; provenance; fittedTo; } }`) and marks one `preferred`. The engine flattens the chosen set into the one-set form (pairSets::resolve) and reads it as an nrtlPair; a record with `sets` must not also carry a top-level `parameters`.",
+  "x-choupo": {
+    "home": "data/standards/parameters/NRTL/<i>-<j>.dat",
+    "caseHome": "constant/parameters/NRTL/<file>.dat",
+    "reader": "src/thermo/PairSets.H (pairSets::resolve), then the nrtlPair reader",
+    "audit": "No unread-key audit runs on records: a key the reader does not ask for is ignored without a message. `additionalProperties: false` here means 'not in the grammar', not 'refused by the engine'.",
+    "select": "a file in parameters/NRTL/ with a `sets` block"
+  },
+  "type": "object",
+  "required": [
+    "sets"
+  ],
+  "properties": {
+    "recordType": {
+      "type": "string",
+      "description": "Record type word (`binaryInteractionParameters`). Tells tools which kind of file this is; the record reader does not ask for it.",
+      "x-whenMissing": "ignore",
+      "x-status": "metadata",
+      "x-readBy": "bin/curate/check_regressed_pairs.py"
+    },
+    "schemaVersion": {
+      "type": "number",
+      "description": "Record format version (1). Not read by the record reader.",
+      "x-whenMissing": "ignore",
+      "x-status": "metadata",
+      "x-readBy": "people and tools: the record format version (no gate asks for it)"
+    },
+    "pair": {
+      "type": "object",
+      "description": "Pair identity `{ i; j; }`; not read.",
+      "x-whenMissing": "ignore",
+      "x-status": "metadata",
+      "x-duplicateOf": "parameters.i",
+      "x-open": true,
+      "x-readBy": "bin/curate/check_regressed_pairs.py (a promoted pair must carry `pair {}`); the engine reads parameters.i/j"
+    },
+    "components": {
+      "type": "array",
+      "description": "The two components as a list; not read.",
+      "x-whenMissing": "ignore",
+      "x-status": "dead",
+      "x-duplicateOf": "parameters.i"
+    },
+    "model": {
+      "type": "string",
+      "description": "Model word (NRTL).",
+      "x-reader": "src/thermo/activityCoefficient/NRTL.cpp:315",
+      "x-whenMissing": "ignore"
+    },
+    "provenance": {
+      "type": "object",
+      "description": "Source, fit and review of the pair. Read by the pair audit; `source` is asked for.",
+      "x-reader": "src/thermo/activityCoefficient/NRTL.cpp:336",
+      "x-whenMissing": "ignore",
+      "x-open": true
+    },
+    "curation": {
+      "type": "object",
+      "description": "Fit statistics and acceptance of the regression; not read.",
+      "x-whenMissing": "ignore",
+      "x-status": "metadata",
+      "x-open": true,
+      "x-readBy": "bin/curate/check_regressed_pairs.py"
+    },
+    "validation": {
+      "type": "object",
+      "description": "Held-out verdict of the regression. Not read for activity pairs (a `validation` block is read for cubic kij pairs, ThermoPackageBuilder.cpp:3906).",
+      "x-whenMissing": "ignore",
+      "x-status": "metadata",
+      "x-open": true,
+      "x-readBy": "bin/curate/check_regressed_pairs.py"
+    },
+    "overlayOf": {
+      "type": "string",
+      "description": "Case-local record only: a delta over the catalogue record of this name; only the keys written are changed.",
+      "x-reader": "src/thermo/PinCheck.cpp:420",
+      "x-whenMissing": "ignore",
+      "x-caseOnly": true
+    },
+    "variationOf": {
+      "type": "string",
+      "description": "Case-local record only: a full record, read alone, that differs on purpose from the catalogue record of this name.",
+      "x-reader": "src/thermo/PinCheck.cpp:420",
+      "x-whenMissing": "ignore",
+      "x-caseOnly": true
+    },
+    "distinctFrom": {
+      "type": "string",
+      "description": "Case-local record only: a record that shares a name with a catalogue record but is a different substance or pair.",
+      "x-reader": "src/thermo/PinCheck.cpp:420",
+      "x-whenMissing": "ignore",
+      "x-caseOnly": true
+    },
+    "variationReason": {
+      "type": "string",
+      "description": "Why the case-local record differs. Required with overlayOf, variationOf or distinctFrom.",
+      "x-reader": "src/thermo/PinCheck.cpp:429",
+      "x-whenMissing": "ignore",
+      "x-caseOnly": true
+    },
+    "sets": {
+      "type": "object",
+      "description": "Named parameter sets.",
+      "x-reader": "src/thermo/PairSets.H:87",
+      "x-whenMissing": "refuse",
+      "additionalProperties": {
+        "type": "object",
+        "description": "One parameter set.",
+        "x-whenMissing": "ignore",
+        "properties": {
+          "parameters": {
+            "type": "object",
+            "description": "The interaction parameters.",
+            "x-reader": "src/thermo/activityCoefficient/NRTL.cpp:326",
+            "x-whenMissing": "refuse",
+            "properties": {
+              "i": {
+                "type": "string",
+                "description": "First component.",
+                "x-reader": "src/thermo/activityCoefficient/NRTL.cpp:142",
+                "x-whenMissing": "refuse"
+              },
+              "j": {
+                "type": "string",
+                "description": "Second component.",
+                "x-reader": "src/thermo/activityCoefficient/NRTL.cpp:143",
+                "x-whenMissing": "refuse"
+              },
+              "a_ij": {
+                "type": "number",
+                "description": "tau_ij = a_ij + b_ij/T: constant part.",
+                "x-reader": "src/thermo/activityCoefficient/NRTL.cpp:154",
+                "x-whenMissing": "default",
+                "x-default": 0.0
+              },
+              "b_ij": {
+                "type": "number",
+                "description": "tau_ij temperature part.",
+                "unit": "K",
+                "x-reader": "src/thermo/activityCoefficient/NRTL.cpp:155",
+                "x-whenMissing": "default",
+                "x-default": 0.0
+              },
+              "a_ji": {
+                "type": "number",
+                "description": "tau_ji constant part.",
+                "x-reader": "src/thermo/activityCoefficient/NRTL.cpp:156",
+                "x-whenMissing": "default",
+                "x-default": 0.0
+              },
+              "b_ji": {
+                "type": "number",
+                "description": "tau_ji temperature part.",
+                "unit": "K",
+                "x-reader": "src/thermo/activityCoefficient/NRTL.cpp:157",
+                "x-whenMissing": "default",
+                "x-default": 0.0
+              },
+              "alpha": {
+                "type": "number",
+                "description": "Non-randomness parameter.",
+                "x-reader": "src/thermo/activityCoefficient/NRTL.cpp:158",
+                "x-whenMissing": "refuse"
+              },
+              "calorimetricFit": {
+                "type": "boolean",
+                "description": "true: fitted with excess enthalpy data as well.",
+                "x-reader": "src/thermo/activityCoefficient/NRTL.cpp:172",
+                "x-whenMissing": "default",
+                "x-default": false
+              }
+            },
+            "additionalProperties": false,
+            "required": [
+              "i",
+              "j",
+              "alpha"
+            ]
+          },
+          "provenance": {
+            "type": "object",
+            "description": "The set's own provenance (its validity folded in).",
+            "x-reader": "src/thermo/PairSets.H:153",
+            "x-whenMissing": "ignore",
+            "x-open": true
+          },
+          "validity": {
+            "type": "object",
+            "description": "The set's validity, folded into provenance.validity.",
+            "x-reader": "src/thermo/PairSets.H:153",
+            "x-whenMissing": "ignore",
+            "x-open": true
+          },
+          "fittedTo": {
+            "type": "string",
+            "description": "vle | lle | vlle | calorimetry: what the set was fitted to.",
+            "x-reader": "src/thermo/PairSets.H:173",
+            "x-whenMissing": "ignore"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "parameters"
+        ]
+      }
+    },
+    "preferred": {
+      "type": "string",
+      "description": "The set used when the case names none; required with two or more sets.",
+      "x-reader": "src/thermo/PairSets.H:100",
+      "x-whenMissing": "refuse"
+    }
+  },
+  "additionalProperties": false
+}

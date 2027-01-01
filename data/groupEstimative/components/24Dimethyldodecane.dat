@@ -1,40 +1,91 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 2,4-dimethyldodecane  (C14H30, CAS 6117-99-3)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 2,4-dimethyldodecane  (C14H30)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        24Dimethyldodecane;
 formula     C14H30;
+reviewStatus interim;
 CAS         6117-99-3;
 InChIKey    AFELDWXNIFIYOC-UHFFFAOYSA-N;
 MW          198.394;      // g/mol [origin=calculated method=formula-sum]
-Tc          684.57;      // K   [origin=predictive method=joback]
+Tc          667.65;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          15.427;      // bar [origin=predictive method=joback]
-omega       0.6136;      // -   [origin=predictive method=lee-kesler]
-Tb          519.04;      // K   [origin=predictive method=joback]
-HvapTb      45982.0;      // J/mol [origin=predictive method=joback]
+omega       0.6136;      // -   [origin=derived method=lee-kesler]
+Tb          506.21;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      48955.2;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.1479144  1719.3711  -91.1205);
+    Trange        (200.0  526.2);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1034.8181 -1.0361499 0.00039650493);
+    Trange        (200.0  506.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.5944493  0.00155347  0);
+    Trange        (200.0  506.2);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.805463;
+        B     1644.2881;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  506.2;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.558976;
+        D     -0.00166415;
+        E     0;
+        Tmin  200.0;
+        Tmax  506.2;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.05212065;
+    B     0;
+    Tc    778.78;
+    n     1.55443;
+    Tmin  200.0;
+    Tmax  506.2;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-13.202 1.34568 -0.0007442 1.544e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-62.282775 1.5838568 -0.00097826489 2.44427e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -342855.0;      // J/mol ideal gas [network, expected within the project tolerance]
+    s_298     679.830;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 67238.0; }
 }
 groups
 {
     unifac ( { group CH3; count 4; } { group CH2; count 8; } { group CH; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 4; } { group CH2; count 8; } { group CH; count 2; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 4; } { group CH2; count 8; } { group CH; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "dodecane, 2,4-dimethyl-" );
-standardThermochemistry
-{
-    dHf_298   -342850.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     682.28;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=62120.0
-}

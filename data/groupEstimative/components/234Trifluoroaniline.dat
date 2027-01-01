@@ -1,25 +1,80 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 2,3,4-trifluoroaniline  (C6H4F3N, CAS 3862-73-5)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 2,3,4-trifluoroaniline  (C6H4F3N)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        234Trifluoroaniline;
 formula     C6H4F3N;
+reviewStatus interim;
 CAS         3862-73-5;
 InChIKey    WRDGNXCXTDDYBZ-UHFFFAOYSA-N;
 MW          147.099;      // g/mol [origin=calculated method=formula-sum]
-Tc          647.31;      // K   [origin=predictive method=joback]
+Tc          605.32;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          39.755;      // bar [origin=predictive method=joback]
-omega       0.5417;      // -   [origin=predictive method=lee-kesler]
-Tb          448.84;      // K   [origin=predictive method=joback]
-HvapTb      41402.0;      // J/mol [origin=predictive method=joback]
+omega       0.5417;      // -   [origin=derived method=lee-kesler]
+Tb          419.73;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      40628.5;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.2728222  1511.535  -65.4968);
+    Trange        (200.0  439.7);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1875.8812 -1.8687945 0.00073149033);
+    Trange        (200.0  419.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.8916346  0.0014854  0);
+    Trange        (200.0  419.7);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.047152;
+        B     1814.8899;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  419.7;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.7880156;
+        D     -0.00098602;
+        E     0;
+        Tmin  200.0;
+        Tmax  419.7;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.080479382;
+    B     0;
+    Tc    645.73;
+    n     1.3406;
+    Tmin  200.0;
+    Tmax  419.7;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -458023.5;      // J/mol ideal gas [network, indicative only]
+    s_298     356.006;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 47524.7; }
 }
 idealGasHeatCapacity
 {
@@ -30,11 +85,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group ACH; count 2; } { group ACNH2; count 1; } { group ACF; count 3; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 2; } { group ACNH2; count 1; } { group ACF; count 3; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group dCH_ring; count 2; } { group dC_ring; count 4; } { group F; count 3; } { group NH2; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2,3,4-tris(fluoranyl)aniline" "2,3,4-trifluoraniline" "2,3,4-trifluorobenzenamine" "benzenamine, 2,3,4-trifluoro-" "2,3,4-trifluoro aniline" "2,3,4-trifluoro-phenylamine" "aniline, 2,3,4-trifluoro-" "2,3,4-tfa" "2,3,4-trifluorophenylamine" "benzenamine, 2,3,4-trifluoro-c198" "2,3,4-trifluoro-anilin" "2,3,4-trifluoro-benzenamin" );
-standardThermochemistry
-{
-    dHf_298   -519590.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     411.48;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-434820.0
-}

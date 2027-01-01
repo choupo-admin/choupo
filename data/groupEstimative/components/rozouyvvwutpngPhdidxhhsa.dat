@@ -35,6 +35,7 @@ groups
 aliases     ( "dimethyl (4r,5r)-2,2-dimethyl-1,3-dioxolane-4,5-dicarboxylate" "(-)-dimethyl 2,3-o-isopropylidene-l-tartrate" "(4r,5r)-2,2-dimethyl-1,3-dioxolane-4,5-dicarboxylic acid dimethyl ester" "(4r,5r)-dimethyl 2,2-dimethyl-1,3-dioxolane-4,5-dicarboxylate" "(-)-dimethyl-2,3-o-isopropylidene-l-tartrate" "dimethyl(-)-2,3-o-isopropylidene-l-tartrate" "dimethyl (-)-2,3-o-isopropylidene-l-tartrate" "(-)-2,3-o-isopropylidene-l-tartaric acid dimethyl ester" "methyl (4r,5r)-5-(methoxycarbonyl)-2,2-dimethyl-1,3-dioxolane-4-carboxylate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1092610.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     440.9;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-752440.0
 }

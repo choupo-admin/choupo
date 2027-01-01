@@ -1,0 +1,41 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Cyclohexylphosphoramidic acid, diphenyl ester  (C18H22NO3P)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        cyclohexylphosphoramidicAcidDiphenylEster;
+formula     C18H22NO3P;
+reviewStatus interim;
+InChIKey    SAZWYANVPYDMLE-UHFFFAOYSA-N;
+MW          331.352;      // g/mol [origin=calculated method=formula-sum]
+Tb          748.06;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      67267.4;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.8024279  2295.7909  -143.38);
+    Trange        (390.0  768.1);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1499.1503 -1.2769438 0.00038754376);
+    Trange        (390.0  748.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  6.0111206  0.00109832  0);
+    Trange        (390.0  748.1);
+}
+surfaceTension   // network, screening only
+{
+    A     0.058085943;
+    B     0;
+    Tc    1150.86;
+    n     1.80427;
+    Tmin  390.0;
+    Tmax  748.1;
+}

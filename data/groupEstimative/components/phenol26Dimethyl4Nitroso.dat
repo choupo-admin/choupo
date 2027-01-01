@@ -1,0 +1,70 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: phenol, 2,6-dimethyl-4-nitroso-  (C8H9NO2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        phenol26Dimethyl4Nitroso;
+formula     C8H9NO2;
+reviewStatus interim;
+InChIKey    JLGGFXVVFUIJBA-UHFFFAOYSA-N;
+MW          151.165;      // g/mol [origin=calculated method=formula-sum]
+Tc          749.34;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          41.409;      // bar [origin=predictive method=joback]
+omega       0.7546;      // -   [origin=derived method=lee-kesler]
+Tb          536.81;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      56146.0;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.6493152  2118.775  -80.5334);
+    Trange        (200.0  556.8);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1507.1091 -1.2792558 0.00042527724);
+    Trange        (200.0  536.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.1110793  0.00167242  0);
+    Trange        (200.0  536.8);
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.6209506;
+        D     -0.00052662;
+        E     0;
+        Tmin  200.0;
+        Tmax  536.8;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.065049971;
+    B     0;
+    Tc    825.86;
+    n     0.920905;
+    Tmin  200.0;
+    Tmax  536.8;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-21.553261 0.86008495 -0.00059484482 1.6113766e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -122924.0;      // J/mol ideal gas [network, indicative only]
+    s_298     419.053;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 78746.0; }
+}

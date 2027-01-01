@@ -1,25 +1,67 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 5,6,7,8-tetrahydroquinoline  (C9H11N, CAS 10500-57-9)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 5,6,7,8-tetrahydroquinoline  (C9H11N)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        5678Tetrahydroquinoline;
 formula     C9H11N;
+reviewStatus interim;
 CAS         10500-57-9;
 InChIKey    YQDGQEKUTLYWJU-UHFFFAOYSA-N;
 MW          133.194;      // g/mol [origin=calculated method=formula-sum]
-Tc          754.04;      // K   [origin=predictive method=joback]
+Tc          733.21;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          40.210;      // bar [origin=predictive method=joback]
-omega       0.3930;      // -   [origin=predictive method=lee-kesler]
-Tb          506.56;      // K   [origin=predictive method=joback]
-HvapTb      45170.0;      // J/mol [origin=predictive method=joback]
+omega       0.3930;      // -   [origin=derived method=lee-kesler]
+Tb          492.57;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      47384.2;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.4289824  1917.9399  -58.9652);
+    Trange        (230.0  512.6);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1345.7529 -1.2322112 0.00043732429);
+    Trange        (230.0  492.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.9428234  0.0014906  0);
+    Trange        (230.0  492.6);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.722836;
+        B     1713.4324;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  230.0;
+        Tmax  492.6;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.0653372;
+    B     0;
+    Tc    757.80;
+    n     1.14162;
+    Tmin  230.0;
+    Tmax  492.6;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   73270.0;      // J/mol ideal gas [network, indicative only]
+    s_298     430.496;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 57054.2; }
 }
 idealGasHeatCapacity
 {
@@ -30,11 +72,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH2; count 4; } { group C5H3N; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 2; } { group AC; count 1; } { group AC2HN; count 1; } { group c-CH2; count 4; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2_ring; count 4; } { group dCH_ring; count 3; } { group dC_ring; count 2; } { group Nd_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "quinoline, 5,6,7,8-tetrahydro-" "2,3-cyclohexeno pyridine" "5,6,7,8-tetrahydro-quinoline" "g00034-watson-int" "5,7,8-tetrahydroquinoline" "quinoline,6,7,8-tetrahydro-" "5,6,7,8-tetra-hydroquinoline" );
-standardThermochemistry
-{
-    dHf_298   115740.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     378.69;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=261090.0
-}

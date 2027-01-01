@@ -14,7 +14,7 @@ MW          251.164;      // g/mol [origin=calculated method=formula-sum]
 Tc          832.98;      // K   [origin=predictive method=joback]
 Pc          24.507;      // bar [origin=predictive method=joback]
 omega       1.0185;      // -   [origin=predictive method=lee-kesler]
-Tb          640.07;      // K   [origin=predictive method=joback]
+Tb          640.07;      // K   [origin=predictive method=joback]  indicative only: Joback runs 40-60 K high here
 HvapTb      61453.0;      // J/mol [origin=predictive method=joback]
 
 vaporPressure
@@ -30,11 +30,13 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH2; count 9; } { group COOH; count 1; } { group Br; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 9; } { group COOH; count 1; } { group Br; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2; count 9; } { group Br; count 1; } { group COOH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "10-bromanyldecanoic acid" "10-bromo-decanoic acid" ".omega.-bromodecanoic acid" "ghl.pd_mitscher_leg0.481" "q574" "capricacid, i-bromo- (4ci);10-bromodecanoicacid;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -573670.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     649.7;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-296270.0
 }

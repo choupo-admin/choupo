@@ -1,0 +1,29 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,9-dimethyladenine  (C7H9N5)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        29Dimethyladenine;
+formula     C7H9N5;
+reviewStatus interim;
+InChIKey    GUMXXYPZQWVFHT-UHFFFAOYSA-N;
+MW          163.184;      // g/mol [origin=calculated method=formula-sum]
+Tc          1008.84;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          53.124;      // bar [origin=predictive method=joback]
+omega       0.8400;      // -   [origin=derived method=lee-kesler]
+Tb          719.30;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      57798.9;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.6024288  2216.9529  -102.912);
+    Trange        (200.0  739.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.3464731  0.00144025  0);
+    Trange        (200.0  719.3);
+}

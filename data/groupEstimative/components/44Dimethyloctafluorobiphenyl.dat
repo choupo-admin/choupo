@@ -14,7 +14,7 @@ MW          326.186;      // g/mol [origin=calculated method=formula-sum]
 Tc          792.14;      // K   [origin=predictive method=joback]
 Pc          17.217;      // bar [origin=predictive method=joback]
 omega       0.9107;      // -   [origin=predictive method=lee-kesler]
-Tb          617.24;      // K   [origin=predictive method=joback]
+Tb          617.24;      // K   [origin=predictive method=joback]  indicative only: Joback runs 40-60 K high here
 HvapTb      51394.0;      // J/mol [origin=predictive method=joback]
 
 vaporPressure
@@ -30,11 +30,13 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group AC; count 2; } { group ACCH3; count 2; } { group ACF; count 8; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group AC; count 2; } { group ACCH3; count 2; } { group ACF; count 8; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group dC_ring; count 12; } { group F; count 8; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1,2,4,5-tetrakis(fluoranyl)-3-methyl-6-[2,3,5,6-tetrakis(fluoranyl)-4-methyl-phenyl]benzene" "2,2',3,3',5,5',6,6'-octafluoro-4,4'-dimethylbiphenyl" "1,2,4,5-tetrafluoro-3-methyl-6-(2,3,5,6-tetrafluoro-4-methylphenyl)benzene" "4,4'-dimethyl octafluoro biphenyl" "1,1'-biphenyl,2,2',3,3',5,5',6,6'-octafluoro-4,4'-dimethyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1542810.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     680.38;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-1362960.0
 }

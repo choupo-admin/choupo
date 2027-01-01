@@ -1,0 +1,77 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyridazine, 3-hydroxy-1-methyl-  (C5H8N2O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        pyridazine3Hydroxy1Methyl;
+formula     C5H8N2O;
+reviewStatus interim;
+InChIKey    SANRQXWKBTYQDZ-UHFFFAOYSA-N;
+MW          112.132;      // g/mol [origin=calculated method=formula-sum]
+Tc          643.07;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          58.006;      // bar [origin=predictive method=joback]
+omega       0.8600;      // -   [origin=derived method=lee-kesler]
+Tb          457.13;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      47912.1;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.5921677  1756.4303  -74.166);
+    Trange        (200.0  477.1);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1413.1526 -1.1733318 0.00039150972);
+    Trange        (200.0  457.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.7948777  0.00190999  0);
+    Trange        (200.0  457.1);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -11.906443;
+        B     1899.2064;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  457.1;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.4882016;
+        D     -0.00071597;
+        E     0;
+        Tmin  200.0;
+        Tmax  457.1;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.060160411;
+    B     0;
+    Tc    703.27;
+    n     0.626869;
+    Tmin  200.0;
+    Tmax  457.1;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   56995.5;      // J/mol ideal gas [network, indicative only]
+    s_298     349.033;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 84229.0; }
+}

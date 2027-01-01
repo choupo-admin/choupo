@@ -1,0 +1,55 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: N-(4-nitrophenyl)benzenesulfonamide  (C12H10N2O4S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        n4NitrophenylBenzenesulfonamide;
+formula     C12H10N2O4S;
+reviewStatus interim;
+InChIKey    SWSJPCDGJYPPCS-UHFFFAOYSA-N;
+MW          278.282;      // g/mol [origin=calculated method=formula-sum]
+Tb          660.74;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      59545.6;      // J/mol [origin=derived method=Clapeyron]
+Tm          411.30;      // K   [origin=measured doi=10.1016/j.jct.2010.12.007]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: boiling point within 25 K for half of the compounds
+    coefficients  (4.3177009  2609.8477  -55.4849);
+    Trange        (411.3  680.7);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1844.6771 -1.413433 0.000401369);
+    Trange        (411.3  660.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.1572097  0.00213215  0);
+    Trange        (411.3  660.7);
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -2.0077478;
+        D     -8.046e-05;
+        E     0;
+        Tmin  411.3;
+        Tmax  660.7;
+    }
+}
+surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
+{
+    A     0.065267893;
+    B     0;
+    Tc    1016.52;
+    n     0.995122;
+    Tmin  411.3;
+    Tmax  660.7;
+}

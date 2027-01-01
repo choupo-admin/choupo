@@ -1,0 +1,12 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4-thia-1-azabicyclo[3.2.0]heptane-2-carboxylic acid, 3,3-dimethyl-7-oxo-6-(2-phenylacetamido)-, 4-oxide, stereoisomer  (C16H18N2O5S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        4Thia1Azabicyclo320Heptane2CarboxylicAcid33Dimethyl7Oxo62Phe;
+formula     C16H18N2O5S;
+reviewStatus interim;
+InChIKey    FCZNNHHXCFARDY-RRJWCGLDSA-N;
+MW          350.389;      // g/mol [origin=calculated method=formula-sum]
+Tm          437.15;      // K   [origin=measured doi=10.1021/je900326e]

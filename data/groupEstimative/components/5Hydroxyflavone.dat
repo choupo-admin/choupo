@@ -1,0 +1,58 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 5-hydroxyflavone  (C15H10O3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        5Hydroxyflavone;
+formula     C15H10O3;
+reviewStatus interim;
+InChIKey    IYBLVRRCNVHZQJ-UHFFFAOYSA-N;
+MW          238.242;      // g/mol [origin=calculated method=formula-sum]
+Tc          991.62;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          37.777;      // bar [origin=predictive method=joback]
+omega       0.9601;      // -   [origin=derived method=lee-kesler]
+Tb          734.97;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      64499.7;      // J/mol [origin=derived method=Clapeyron]
+Tm          431.00;      // K   [origin=measured doi=10.1021/acs.jced.7b01034]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.7688665  2270.5543  -131.602);
+    Trange        (431.0  755.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.6933523  0.00099757  0);
+    Trange        (431.0  735.0);
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.9907418;
+        D     0.00048249;
+        E     0;
+        Tmin  431.0;
+        Tmax  735.0;
+    }
+}
+surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
+{
+    A     0.063005458;
+    B     0;
+    Tc    1130.72;
+    n     1.30316;
+    Tmin  431.0;
+    Tmax  735.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-58.326985 1.2738194 -0.001004003 3.1712715e-07);
+    Trange        (298.15  1000);
+}

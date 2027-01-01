@@ -1,0 +1,64 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4ʹ-Chloro-5-fluoro-2-hydroxy benzophenone  (C13H8ClFO2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        4Chloro5Fluoro2HydroxyBenzophenone;
+formula     C13H8ClFO2;
+reviewStatus interim;
+InChIKey    AYBQWBCUAWOLCT-UHFFFAOYSA-N;
+MW          250.653;      // g/mol [origin=calculated method=formula-sum]
+Tc          838.39;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          34.440;      // bar [origin=predictive method=joback]
+omega       0.9387;      // -   [origin=derived method=lee-kesler]
+Tb          623.68;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      63058.3;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.4177298  2298.8348  -102.642);
+    Trange        (200.0  643.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.3929982  0.0014277  0);
+    Trange        (200.0  623.7);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.568848;
+        B     2620.4224;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  623.7;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -2.025668;
+        D     -2.165e-05;
+        E     0;
+        Tmin  200.0;
+        Tmax  623.7;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.070730005;
+    B     0;
+    Tc    959.51;
+    n     1.29389;
+    Tmin  200.0;
+    Tmax  623.7;
+}

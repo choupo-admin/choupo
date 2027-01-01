@@ -1,0 +1,51 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3,5-bis(trifluoromethyl)pyrazole  (C5H2F6N2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        35BisTrifluoromethylPyrazole;
+formula     C5H2F6N2;
+reviewStatus interim;
+InChIKey    NGDDUAYSWPUSLX-UHFFFAOYSA-N;
+MW          204.073;      // g/mol [origin=calculated method=formula-sum]
+Tc          608.07;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          36.776;      // bar [origin=predictive method=joback]
+omega       0.5468;      // -   [origin=derived method=lee-kesler]
+Tb          424.63;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      44710.7;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.5945598  1625.8122  -70.3353);
+    Trange        (200.0  444.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.0154975  0.0018781  0);
+    Trange        (200.0  424.6);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.973553;
+        B     2192.9241;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  424.6;
+    }
+}
+surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
+{
+    A     0.095910999;
+    B     0;
+    Tc    653.28;
+    n     2.00057;
+    Tmin  200.0;
+    Tmax  424.6;
+}

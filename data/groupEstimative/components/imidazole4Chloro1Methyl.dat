@@ -1,0 +1,70 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: imidazole, 4-chloro-1-methyl-  (C4H5ClN2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        imidazole4Chloro1Methyl;
+formula     C4H5ClN2;
+reviewStatus interim;
+InChIKey    HSJTXGIHVAZHGA-UHFFFAOYSA-N;
+MW          116.548;      // g/mol [origin=calculated method=formula-sum]
+Tc          760.38;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          51.387;      // bar [origin=predictive method=joback]
+omega       0.3749;      // -   [origin=derived method=lee-kesler]
+Tb          498.32;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      44480.5;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.1105125  1800.8924  -59.5957);
+    Trange        (200.0  518.3);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1584.5494 -1.4832589 0.00053921634);
+    Trange        (200.0  498.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.8104489  0.0013827  0);
+    Trange        (200.0  498.3);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.185883;
+        B     1918.8357;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  498.3;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.074639569;
+    B     0;
+    Tc    766.65;
+    n     1.13175;
+    Tmin  200.0;
+    Tmax  498.3;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-5.4529429 0.47779334 -0.00033337955 8.9048719e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   91290.5;      // J/mol ideal gas [network, indicative only]
+    s_298     356.144;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 61949.0; }
+}

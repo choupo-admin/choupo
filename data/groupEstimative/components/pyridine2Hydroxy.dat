@@ -1,0 +1,70 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyridine, 2-hydroxy-  (C5H5NO)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        pyridine2Hydroxy;
+formula     C5H5NO;
+reviewStatus interim;
+InChIKey    UBQKCCHYAOITMY-UHFFFAOYSA-N;
+MW          95.101;      // g/mol [origin=calculated method=formula-sum]
+Tc          729.95;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          69.214;      // bar [origin=predictive method=joback]
+omega       0.4696;      // -   [origin=derived method=lee-kesler]
+Tb          477.74;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      50414.7;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.7341437  1937.7891  -67.9217);
+    Trange        (390.0  497.7);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1537.833 -1.3901541 0.00047074772);
+    Trange        (390.0  477.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.5660464  0.00180609  0);
+    Trange        (390.0  477.7);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.289236;
+        B     1976.9668;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  390.0;
+        Tmax  477.7;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.058059777;
+    B     0;
+    Tc    734.98;
+    n     0.699769;
+    Tmin  390.0;
+    Tmax  477.7;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-15.983485 0.46061339 -0.00034062244 9.997505e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -62775.5;      // J/mol ideal gas [network, indicative only]
+    s_298     308.807;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 59085.0; }
+}

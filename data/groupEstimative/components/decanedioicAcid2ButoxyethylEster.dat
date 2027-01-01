@@ -11,16 +11,8 @@ formula     C16H30O5;
 CAS         68186-66-3;
 InChIKey    ZGCXNQBDICMZNA-UHFFFAOYSA-N;
 MW          302.411;      // g/mol [origin=calculated method=formula-sum]
-Tc          976.83;      // K   [origin=predictive method=joback]
-Pc          13.954;      // bar [origin=predictive method=joback]
-omega       1.1733;      // -   [origin=predictive method=lee-kesler]
-Tb          791.83;      // K   [origin=predictive method=joback]
-HvapTb      78191.0;      // J/mol [origin=predictive method=joback]
+// Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
 
-vaporPressure
-{
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
-}
 idealGasHeatCapacity
 {
     model         polynomial;   // J/(mol K), T in K [est: joback_gc]
@@ -30,11 +22,13 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 1; } { group CH2; count 11; } { group CH2COO; count 1; } { group CH2O; count 1; } { group COOH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 11; } { group CH2COO; count 1; } { group CH2O; count 1; } { group COOH; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2; count 13; } { group O; count 1; } { group COOH; count 1; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "10-(2-butoxyethoxy)-10-oxidanylidene-decanoic acid" "10-(2-butoxyethoxy)-10-oxodecanoic acid" "decanedioic acid 2-butoxyethyl ester" "sebacic acid, butyl cellosolve reaction product" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1173340.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     894.93;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-675440.0
 }

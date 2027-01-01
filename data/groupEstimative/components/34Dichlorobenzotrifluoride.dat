@@ -1,40 +1,90 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 3,4-dichlorobenzotrifluoride  (C7H3Cl2F3, CAS 328-84-7)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 1-(trifluoromethyl)-3,4-dichlorobenzene  (C7H3Cl2F3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        34Dichlorobenzotrifluoride;
 formula     C7H3Cl2F3;
+reviewStatus interim;
 CAS         328-84-7;
 InChIKey    XILPLWOGHPSJBK-UHFFFAOYSA-N;
 MW          214.995;      // g/mol [origin=calculated method=formula-sum]
-Tc          673.68;      // K   [origin=predictive method=joback]
+Tc          643.48;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          31.597;      // bar [origin=predictive method=joback]
-omega       0.4321;      // -   [origin=predictive method=lee-kesler]
-Tb          465.84;      // K   [origin=predictive method=joback]
-HvapTb      39799.0;      // J/mol [origin=predictive method=joback]
+omega       0.4321;      // -   [origin=derived method=lee-kesler]
+Tb          444.96;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      41447.1;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.281955  1672.3233  -53.8861);
+    Trange        (200.0  465.0);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (2016.5508 -1.9591233 0.00074559113);
+    Trange        (200.0  445.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.0422413  0.00120116  0);
+    Trange        (200.0  445.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.154602;
+        B     1408.3954;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  445.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.9399654;
+        D     -0.00135653;
+        E     0;
+        Tmin  200.0;
+        Tmax  445.0;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.079225101;
+    B     0;
+    Tc    684.55;
+    n     1.6069;
+    Tmin  200.0;
+    Tmax  445.0;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (10.8 0.6457 -0.00051592 1.545e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-22.690018 0.85347239 -0.00081197623 3.0028292e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -602780.0;      // J/mol ideal-gas [origin=predictive method=joback]
+    s_298     432.98;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-504240.0
 }
 groups
 {
     unifac ( { group ACH; count 3; } { group AC; count 1; } { group ACCl; count 2; } { group CF3; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 3; } { group AC; count 1; } { group ACCl; count 2; } { group CF3; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group C; count 1; } { group dCH_ring; count 3; } { group dC_ring; count 3; } { group F; count 3; } { group Cl; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1,2-bis(chloranyl)-4-(trifluoromethyl)benzene" "1,2-dichloro-4-(trifluoromethyl)benzene" "benzene, 1,2-dichloro-4-(trifluoromethyl)-" "3,4-dichloro-alpha,alpha,alpha-trifluorotoluene" "3,4-dichlorotrifluoromethylbenzene" "1,2-dichlor-4-(trifluormethyl)benzol" "3,4-dichloro-1-(trifluoromethyl)benzene" "3,4-dcbte" "3,4-dichlorophenyltrifluoromethane" "3,4-dichloro-a,a,a-trifluorotoluene" "3,4-dichloro trifluoro methyl benzene" "toluene, 3,4-dichloro-alpha,alpha,alpha-trifluoro-" );
-standardThermochemistry
-{
-    dHf_298   -602780.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     432.98;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-504240.0
-}

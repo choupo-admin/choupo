@@ -30,11 +30,13 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH2; count 1; } { group CH3CO; count 1; } { group CH3S; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 1; } { group CH3CO; count 1; } { group CH3S; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group CH2; count 1; } { group CdO; count 1; } { group S; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1-methylsulfanylpropan-2-one" "(methylthio)acetone" "2-thia-4-pentanone" "acetonyl methyl sulfide" "alpha(methylthio)acetone" "1-(methylsulfanyl)acetone" "alpha-(methylthio)propanone" "1-(methylthio)-2-propanone" "2-propanone, 1-(methylthio)-" "1-methylthio-2-propanone [fhfi]" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -196600.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     399.9;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-113000.0
 }

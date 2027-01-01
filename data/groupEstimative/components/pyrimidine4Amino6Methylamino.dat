@@ -1,0 +1,48 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyrimidine, 4-amino-6-methylamino-  (C5H8N4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        pyrimidine4Amino6Methylamino;
+formula     C5H8N4;
+reviewStatus interim;
+InChIKey    OWHSQUDSJWIYDC-UHFFFAOYSA-N;
+MW          124.147;      // g/mol [origin=calculated method=formula-sum]
+Tc          954.31;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          47.694;      // bar [origin=predictive method=joback]
+omega       0.6132;      // -   [origin=derived method=lee-kesler]
+Tb          661.17;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      69831.5;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.4556459  2373.213  -127.86);
+    Trange        (200.0  681.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.1059349  0.00156131  0);
+    Trange        (200.0  661.2);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -16.061087;
+        B     4099.6104;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  661.2;
+    }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-10.417308 0.51362253 -0.00030934364 6.136403e-08);
+    Trange        (298.15  1000);
+}

@@ -1,40 +1,91 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 2,2,2-trifluoro-1-phenylethanol  (C8H7F3O, CAS 340-05-6)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: ethanol, 2,2,2-trifluoro-1-phenyl-  (C8H7F3O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        222Trifluoro1Phenylethanol;
 formula     C8H7F3O;
+reviewStatus interim;
 CAS         340-05-6;
 InChIKey    VNOMEAQPOMDWSR-UHFFFAOYSA-N;
 MW          176.137;      // g/mol [origin=calculated method=formula-sum]
-Tc          680.10;      // K   [origin=predictive method=joback]
+Tc          635.77;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          35.814;      // bar [origin=predictive method=joback]
-omega       0.8015;      // -   [origin=predictive method=lee-kesler]
-Tb          495.64;      // K   [origin=predictive method=joback]
-HvapTb      48222.0;      // J/mol [origin=predictive method=joback]
+omega       0.8015;      // -   [origin=derived method=lee-kesler]
+Tb          463.33;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      49593.2;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.5286056  1695.2977  -88.5067);
+    Trange        (200.0  483.3);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1728.3893 -1.7736713 0.00070130502);
+    Trange        (200.0  463.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.0523022  0.00197338  0);
+    Trange        (200.0  463.3);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -14.021681;
+        B     2612.5449;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  463.3;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.9259636;
+        D     -0.00072357;
+        E     0;
+        Tmin  200.0;
+        Tmax  463.3;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.068802628;
+    B     0;
+    Tc    712.82;
+    n     1.39899;
+    Tmin  200.0;
+    Tmax  463.3;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-40.88 0.886 -0.0006972 2.075e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-36.255212 0.88799917 -0.00073460071 2.4458701e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -821482.0;      // J/mol ideal gas [network, indicative only]
+    s_298     435.315;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 66181.0; }
 }
 groups
 {
     unifac ( { group ACH; count 5; } { group ACCH; count 1; } { group OH; count 1; } { group CF3; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 5; } { group ACCH; count 1; } { group CF3; count 1; } { group OH_s; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH; count 1; } { group C; count 1; } { group dCH_ring; count 5; } { group dC_ring; count 1; } { group F; count 3; } { group OH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2,2,2-tris(fluoranyl)-1-phenyl-ethanol" "1-phenyl-2,2,2-trifluoroethanol" "alpha-(trifluoromethyl)benzyl alcohol" "2,2,2-trifluoro-1-phenylethan-1-ol" "alpha-(trifluoromethyl) benzyl alcohol" "2,2,2-trifluorophenylethanol" "2,2,2-trifluoro-1-phenyl-ethanol" "alpha-(trifluoromethyl)benzenemethanol" "()-1-phenyl-2,2,2-trifluoroethanol" "()-alpha-(trifluoromethyl)benzyl alcohol" "benzyl alcohol, alpha-(trifluoromethyl)-" "benzenemethanol, alpha-(trifluoromethyl)-" );
-standardThermochemistry
-{
-    dHf_298   -726510.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     458.79;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-591960.0
-}

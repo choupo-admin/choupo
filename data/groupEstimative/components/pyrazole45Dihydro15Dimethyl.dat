@@ -1,0 +1,70 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyrazole, 4,5-dihydro-1,5-dimethyl-  (C5H10N2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        pyrazole45Dihydro15Dimethyl;
+formula     C5H10N2;
+reviewStatus interim;
+InChIKey    YTDZUPBPWJAQDV-UHFFFAOYSA-N;
+MW          98.149;      // g/mol [origin=calculated method=formula-sum]
+Tc          704.73;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          43.974;      // bar [origin=predictive method=joback]
+omega       0.3381;      // -   [origin=derived method=lee-kesler]
+Tb          463.72;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      48140.5;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.8049876  1969.6769  -53.3049);
+    Trange        (200.0  483.7);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1250.7216 -1.124486 0.00039969073);
+    Trange        (200.0  463.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.8070109  0.00152733  0);
+    Trange        (200.0  463.7);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.800465;
+        B     1592.0199;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  463.7;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.3444738;
+        D     -0.00144326;
+        E     0;
+        Tmin  200.0;
+        Tmax  463.7;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.067513596;
+    B     0;
+    Tc    713.41;
+    n     1.14327;
+    Tmin  200.0;
+    Tmax  463.7;
+}

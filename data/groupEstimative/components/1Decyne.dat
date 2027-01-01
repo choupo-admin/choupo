@@ -1,25 +1,73 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 1-decyne  (C10H18, CAS 764-93-2)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 1-decyne  (C10H18)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        1Decyne;
 formula     C10H18;
+reviewStatus interim;
 CAS         764-93-2;
 InChIKey    ILLHQJIJCRNRCJ-UHFFFAOYSA-N;
 MW          138.254;      // g/mol [origin=calculated method=formula-sum]
-Tc          591.98;      // K   [origin=predictive method=joback]
+Tc          632.77;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          24.267;      // bar [origin=predictive method=joback]
-omega       0.4285;      // -   [origin=predictive method=lee-kesler]
-Tb          418.52;      // K   [origin=predictive method=joback]
-HvapTb      37712.0;      // J/mol [origin=predictive method=joback]
+omega       0.4285;      // -   [origin=derived method=lee-kesler]
+Tb          447.35;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      42999.7;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.1659489  1542.1298  -76.6697);
+    Trange        (230.0  467.4);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1119.7144 -1.3614488 0.00061272525);
+    Trange        (230.0  447.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.1474679  0.00180002  0);
+    Trange        (230.0  447.4);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.425849;
+        B     1317.2981;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  230.0;
+        Tmax  447.4;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.416327;
+        D     -0.0020511;
+        E     0;
+        Tmin  230.0;
+        Tmax  447.4;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.066289058;
+    B     0;
+    Tc    688.24;
+    n     1.69044;
+    Tmin  230.0;
+    Tmax  447.4;
 }
 idealGasHeatCapacity
 {
@@ -27,14 +75,16 @@ idealGasHeatCapacity
     coefficients  (7.577 0.85992 -0.00051613 1.2619e-07);
     Trange        (200 1000);
 }
-groups
-{
-    unifac ( { group CH3; count 1; } { group CH2; count 7; } { group CH_C; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
-    joback ( { group CH3; count 1; } { group CH2; count 7; } { group tCH; count 1; } { group tC; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
-}
-aliases     ( "dec-1-yne" "octylacetylene" "decyne" "octylacetylene;n-octylacetylene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   42170.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     515.02;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=256390.0
 }
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2; count 7; } { group CH_C; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 7; } { group CHtripleC; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH2; count 7; } { group tCH; count 1; } { group tC; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "dec-1-yne" "octylacetylene" "decyne" "octylacetylene;n-octylacetylene" );

@@ -1,25 +1,74 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 2,6-diphenylthian-4-one  (C17H16OS, CAS 37014-01-0)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: tetrahydro-2,6-diphenyl-4H -thiopyran-4-one  (C17H16OS)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        26Diphenylthian4One;
 formula     C17H16OS;
+reviewStatus interim;
 CAS         37014-01-0;
 InChIKey    PPJHHCQGZVIWAR-UHFFFAOYSA-N;
 MW          268.374;      // g/mol [origin=calculated method=formula-sum]
-Tc          1060.36;      // K   [origin=predictive method=joback]
+Tc          1029.07;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          25.328;      // bar [origin=predictive method=joback]
-omega       0.6209;      // -   [origin=predictive method=lee-kesler]
-Tb          772.45;      // K   [origin=predictive method=joback]
-HvapTb      68167.0;      // J/mol [origin=predictive method=joback]
+omega       0.6209;      // -   [origin=derived method=lee-kesler]
+Tb          749.65;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      59700.4;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.5234128  2230.0375  -115.707);
+    Trange        (200.0  769.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.7337527  0.00112023  0);
+    Trange        (200.0  749.7);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -14.651989;
+        B     3595.6602;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  749.7;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -2.124209;
+        D     0.0005322;
+        E     0;
+        Tmin  200.0;
+        Tmax  749.7;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.06623652;
+    B     0;
+    Tc    1153.32;
+    n     1.4421;
+    Tmin  200.0;
+    Tmax  749.7;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   38768.5;      // J/mol ideal gas [network, indicative only]
+    s_298     579.246;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 117294.0; }
 }
 idealGasHeatCapacity
 {
@@ -30,11 +79,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH2; count 1; } { group ACH; count 10; } { group AC; count 1; } { group ACCH; count 1; } { group CH2CO; count 1; } { group CHS; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 10; } { group AC; count 2; } { group CH2CO; count 1; } { group c-CH2; count 1; } { group c-CH; count 1; } { group CHS; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2_ring; count 2; } { group CH_ring; count 2; } { group dCH_ring; count 10; } { group dC_ring; count 2; } { group CdO_ring; count 1; } { group S_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2,6-diphenyl-thiacyclohexanone-4" "2,6-diphenyl-tetrahydro-thiopyran-4-one" "cis-2,6-diphenyl-4-tetrahydrothiopyranone" "2,6-diphenyltetrahydro-4h-thiopyran-4-one" "2,6-diphenyldihydro-2h-thiopyran-4(3h)-one" "4h-thiopyran-4-one,tetrahydro-2,6-diphenyl-" "4h-thiopyran-4-one, tetrahydro-, 2,6-diphenyl-(trans)" "2,6-diphenyl-1-thiacyclohexan-4-one;2,6-diphenyltetrahydrothiopyran-4-one; tetrahydro-2,6-diphenyl-4h-thiopyran-4-one" );
-standardThermochemistry
-{
-    dHf_298   20390.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     503.87;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=251090.0
-}

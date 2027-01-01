@@ -14,7 +14,7 @@ MW          212.454;      // g/mol [origin=calculated method=formula-sum]
 Tc          903.80;      // K   [origin=predictive method=joback]
 Pc          50.086;      // bar [origin=predictive method=joback]
 omega       0.8075;      // -   [origin=predictive method=lee-kesler]
-Tb          643.94;      // K   [origin=predictive method=joback]
+Tb          643.94;      // K   [origin=predictive method=joback]  indicative only: Joback runs 40-60 K high here
 HvapTb      70022.0;      // J/mol [origin=predictive method=joback]
 
 vaporPressure
@@ -30,11 +30,13 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group ACH; count 1; } { group ACOH; count 1; } { group ACNH2; count 1; } { group ACCl; count 3; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 1; } { group ACOH; count 1; } { group ACNH2; count 1; } { group ACCl; count 3; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group dCH_ring; count 1; } { group dC_ring; count 5; } { group Cl; count 3; } { group OH_phenol; count 1; } { group NH2; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-azanyl-3,4,6-tris(chloranyl)phenol" "phenol, 2-amino-3,4,6-trichloro-" "2-amino-3,6-trichlorophenol" "phenol,2-amino-3,4,6-trichloro-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -155790.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     443.11;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-40800.0
 }

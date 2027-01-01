@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,5-di-n-octyloxy-1,4-benzoquinone  (C22H36O4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        25DiNOctyloxy14Benzoquinone;
+formula     C22H36O4;
+reviewStatus interim;
+InChIKey    SMKUUUPLAVCTPZ-UHFFFAOYSA-N;
+MW          364.526;      // g/mol [origin=calculated method=formula-sum]
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  6.2310296  0.00108295  0);
+    Trange        (410.0  550.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -15.131815;
+        B     3561.2842;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  410.0;
+        Tmax  550.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.718246;
+        D     -0.00052715;
+        E     0;
+        Tmin  410.0;
+        Tmax  550.0;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.061504092;
+    B     0;
+    Tc    1153.85;
+    n     2.22817;
+    Tmin  410.0;
+    Tmax  550.0;
+}

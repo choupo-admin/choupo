@@ -11,16 +11,8 @@ formula     C22H44O;
 CAS         104513-12-4;
 InChIKey    WHESZEJVMWPTSE-UHFFFAOYSA-N;
 MW          324.593;      // g/mol [origin=calculated method=formula-sum]
-Tc          978.67;      // K   [origin=predictive method=joback]
-Pc          9.852;      // bar [origin=predictive method=joback]
-omega       0.9535;      // -   [origin=predictive method=lee-kesler]
-Tb          799.30;      // K   [origin=predictive method=joback]
-HvapTb      81203.0;      // J/mol [origin=predictive method=joback]
+// Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
 
-vaporPressure
-{
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
-}
 idealGasHeatCapacity
 {
     model         polynomial;   // J/(mol K), T in K [est: joback_gc]
@@ -30,11 +22,13 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 1; } { group CH2; count 19; } { group CH=CH; count 1; } { group OH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 19; } { group CH=CH; count 1; } { group OH_p; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2; count 19; } { group dCH; count 2; } { group OH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "docos-11-en-1-ol" "11-docosen-1-ol, (z)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -532420.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1057.26;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=77760.0
 }

@@ -14,7 +14,7 @@ MW          203.282;      // g/mol [origin=calculated method=formula-sum]
 Tc          844.84;      // K   [origin=predictive method=joback]
 Pc          26.763;      // bar [origin=predictive method=joback]
 omega       1.6127;      // -   [origin=predictive method=lee-kesler]
-Tb          679.07;      // K   [origin=predictive method=joback]
+Tb          679.07;      // K   [origin=predictive method=joback]  indicative only: Joback runs 40-60 K high here
 HvapTb      80001.0;      // J/mol [origin=predictive method=joback]
 
 vaporPressure
@@ -30,11 +30,13 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 1; } { group CH2; count 6; } { group OH; count 2; } { group CON_CH2_2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 6; } { group OH_p; count 2; } { group AM_CH2_2; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2; count 8; } { group OH; count 2; } { group CdO; count 1; } { group N; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "hexanamide, n,n-bis(2-hydroxyethyl)-" "caproic diethanolamide" "amides, c6-12, n,n-bis(hydroxyethyl)" "hexanoic acid, diethanolamide" "hexanamide,n,n-bis(2-hydroxyethyl)-" "caproicacid diethanolamide; caproic diethanolamide; n,n-bis(2-hydroxyethyl)caproamide" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -599240.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     690.07;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-258460.0
 }

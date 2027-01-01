@@ -14,7 +14,7 @@ MW          228.42;      // g/mol [origin=calculated method=formula-sum]
 Tc          799.36;      // K   [origin=predictive method=joback]
 Pc          15.610;      // bar [origin=predictive method=joback]
 omega       0.9639;      // -   [origin=predictive method=lee-kesler]
-Tb          630.87;      // K   [origin=predictive method=joback]
+Tb          630.87;      // K   [origin=predictive method=joback]  indicative only: Joback runs 40-60 K high here
 HvapTb      63591.0;      // J/mol [origin=predictive method=joback]
 
 vaporPressure
@@ -30,11 +30,13 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 5; } { group CH2; count 7; } { group CH; count 2; } { group C; count 1; } { group OH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 5; } { group CH2; count 7; } { group CH; count 2; } { group C; count 1; } { group OH_t; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 5; } { group CH2; count 7; } { group CH; count 2; } { group C; count 1; } { group OH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "3,7,11-trimethyldodecan-3-ol" "3-dodecanol, 3,7,11-trimethyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -524470.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     733.25;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-63440.0
 }

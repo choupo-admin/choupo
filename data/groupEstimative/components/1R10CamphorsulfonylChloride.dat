@@ -1,0 +1,41 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: (1R)-(-)-10-camphorsulfonyl chloride  (C10H15ClO3S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        1R10CamphorsulfonylChloride;
+formula     C10H15ClO3S;
+reviewStatus interim;
+InChIKey    BGABKEVTHIJBIW-XVKPBYJWSA-N;
+MW          250.737;      // g/mol [origin=calculated method=formula-sum]
+Tb          623.25;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      51658.2;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (3.6962642  1960.73  -91.9664);
+    Trange        (200.0  643.3);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1577.4551 -1.1510836 0.00033137144);
+    Trange        (200.0  623.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.4893153  0.00150095  0);
+    Trange        (200.0  623.3);
+}
+surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
+{
+    A     0.066849335;
+    B     0;
+    Tc    958.85;
+    n     1.30974;
+    Tmin  200.0;
+    Tmax  623.3;
+}

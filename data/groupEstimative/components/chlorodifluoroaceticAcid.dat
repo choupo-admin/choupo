@@ -1,31 +1,86 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: chlorodifluoroacetic acid  (C2HClF2O2, CAS 76-04-0)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: acetic acid, chlorodifluoro-  (C2HClF2O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        chlorodifluoroaceticAcid;
 formula     C2HClF2O2;
+reviewStatus interim;
 CAS         76-04-0;
 InChIKey    OAWAZQITIZDJRB-UHFFFAOYSA-N;
 MW          130.474;      // g/mol [origin=calculated method=formula-sum]
-Tc          619.03;      // K   [origin=predictive method=joback]
+Tc          573.57;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          48.971;      // bar [origin=predictive method=joback]
-omega       0.5571;      // -   [origin=predictive method=lee-kesler]
-Tb          423.61;      // K   [origin=predictive method=joback]
-HvapTb      38665.0;      // J/mol [origin=predictive method=joback]
+omega       0.5571;      // -   [origin=derived method=lee-kesler]
+Tb          392.50;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      39180.4;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.484698  1510.1494  -55.3369);
+    Trange        (300.0  412.5);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (2342.6897 -2.8509128 0.0012790524);
+    Trange        (300.0  392.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.4998315  0.00195141  0);
+    Trange        (300.0  392.5);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -10.888115;
+        B     1397.0557;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  300.0;
+        Tmax  392.5;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.7672468;
+        D     -0.00178246;
+        E     0;
+        Tmin  300.0;
+        Tmax  392.5;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.07248316;
+    B     0;
+    Tc    603.85;
+    n     1.73099;
+    Tmin  300.0;
+    Tmax  392.5;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (6.27 0.4008 -0.0003826 1.327e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (37.177844 0.26421082 -0.00024386711 8.3154163e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -833985.0;      // J/mol ideal gas [network, indicative only]
+    s_298     373.921;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 49160.0; }
 }
 groups
 {
@@ -33,8 +88,3 @@ groups
     joback ( { group C; count 1; } { group F; count 2; } { group Cl; count 1; } { group COOH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-chloranyl-2,2-bis(fluoranyl)ethanoic acid" "acetic acid, chlorodifluoro-" "acetic acid, 2-chloro-2,2-difluoro-" "2-chloro-2,2-difluoroacetic acid" "snpljqdjptadtaetp@" "difluorochloroacetic acid" "chloro(difluoro)acetic acid" "2923-14-0 (silver salt)" "1895-39-2 (hydrochloride salt)" "aceticacid, 2-chloro-2,2-difluoro-" "c102" "s096" );
-standardThermochemistry
-{
-    dHf_298   -851590.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     344.98;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-776660.0
-}

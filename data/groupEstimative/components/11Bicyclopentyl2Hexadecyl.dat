@@ -1,40 +1,82 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 1,1'-bicyclopentyl, 2-hexadecyl-  (C26H50, CAS 55334-11-7)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 2-hexadecylbicyclopentyl  (C26H50)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        11Bicyclopentyl2Hexadecyl;
 formula     C26H50;
+reviewStatus interim;
 CAS         55334-11-7;
 InChIKey    ZENJJKDYBBKFAI-UHFFFAOYSA-N;
 MW          362.686;      // g/mol [origin=calculated method=formula-sum]
-Tc          1011.96;      // K   [origin=predictive method=joback]
+Tc          901.78;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          8.717;      // bar [origin=predictive method=joback]
-omega       0.7644;      // -   [origin=predictive method=lee-kesler]
-Tb          820.37;      // K   [origin=predictive method=joback]
-HvapTb      73675.0;      // J/mol [origin=predictive method=joback]
+omega       0.7644;      // -   [origin=derived method=lee-kesler]
+Tb          731.05;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      67266.4;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.7513245  2133.9901  -161.32);
+    Trange        (200.0  751.1);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1104.2107 -0.88522349 0.00026771325);
+    Trange        (200.0  731.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  6.2780942  0.00107345  0);
+    Trange        (200.0  731.1);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -14.216305;
+        B     3164.2783;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  731.1;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.6763842;
+        D     -0.00077644;
+        E     0;
+        Tmin  200.0;
+        Tmax  731.1;
+    }
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-135.775 2.71072 -0.00159 3.49e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-108.63024 2.6130689 -0.0016445367 4.1859407e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -467433.5;      // J/mol ideal gas [network, indicative only]
+    s_298     1055.707;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 122606.0; }
 }
 groups
 {
     unifac ( { group CH3; count 1; } { group CH2; count 22; } { group CH; count 3; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 15; } { group c-CH2; count 7; } { group c-CH; count 3; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2; count 15; } { group CH2_ring; count 7; } { group CH_ring; count 3; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1-cyclopentyl-2-hexadecyl-cyclopentane" "1-cyclopentyl-2-n-hexadecylcyclopentane" "1, 2-hexadecyl-" "2-hexadecyl-1,1'-bi(cyclopentyl)" "1-cyclopentyl-2-hexadecylcyclopentane" );
-standardThermochemistry
-{
-    dHf_298   -479350.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     1025.56;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=233430.0
-}

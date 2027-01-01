@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Nonanohydroxamic acid, 9-ureido-  (C10H21N3O3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        nonanohydroxamicAcid9Ureido;
+formula     C10H21N3O3;
+reviewStatus interim;
+InChIKey    AKDMXOHUOLQRBL-UHFFFAOYSA-N;
+MW          231.296;      // g/mol [origin=calculated method=formula-sum]
+Tc          859.73;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          28.384;      // bar [origin=predictive method=joback]
+omega       1.7257;      // -   [origin=derived method=lee-kesler]
+Tb          693.99;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      73710.8;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.1864906  2186.4624  -171.013);
+    Trange        (200.0  714.0);
+}

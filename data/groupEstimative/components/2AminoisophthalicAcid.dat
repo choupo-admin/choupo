@@ -11,16 +11,8 @@ formula     C8H7NO4;
 CAS         39622-79-2;
 InChIKey    LDOMKUVUXZRECL-UHFFFAOYSA-N;
 MW          181.147;      // g/mol [origin=calculated method=formula-sum]
-Tc          1026.33;      // K   [origin=predictive method=joback]
-Pc          47.562;      // bar [origin=predictive method=joback]
-omega       1.3699;      // -   [origin=predictive method=lee-kesler]
-Tb          782.83;      // K   [origin=predictive method=joback]
-HvapTb      81971.0;      // J/mol [origin=predictive method=joback]
+// Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
 
-vaporPressure
-{
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
-}
 idealGasHeatCapacity
 {
     model         polynomial;   // J/(mol K), T in K [est: joback_gc]
@@ -30,11 +22,13 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group ACH; count 3; } { group AC; count 2; } { group ACNH2; count 1; } { group COOH; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 3; } { group AC; count 2; } { group ACNH2; count 1; } { group COOH; count 2; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group dCH_ring; count 3; } { group dC_ring; count 3; } { group COOH; count 2; } { group NH2; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-azanylbenzene-1,3-dicarboxylic acid" "2-aminobenzene-1,3-dicarboxylic acid" "2-aminoiophthalic acid" "2-aminoisophthalicacid" "2,6-dicarboxy aniline" "o-aminoisophthalic acid" "39622-79-2 2-aminoisophthalic acid" "2,6-dicarboxyaniline" "2-amino-isophthalic acid" "wt003" "wt379" "2-amino-1,3-benzenedicarboxylic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -661610.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     506.71;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-511740.0
 }

@@ -1,0 +1,29 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-Pivaloyloxymethyl allopurinol  (C11H14N4O3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        2PivaloyloxymethylAllopurinol;
+formula     C11H14N4O3;
+reviewStatus interim;
+InChIKey    WLATWLPHXIPYFO-UHFFFAOYSA-N;
+MW          250.258;      // g/mol [origin=calculated method=formula-sum]
+Tc          975.34;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          38.579;      // bar [origin=predictive method=joback]
+omega       1.1852;      // -   [origin=derived method=lee-kesler]
+Tb          740.11;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      52867.3;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.22185  2051.7212  -102.159);
+    Trange        (200.0  760.1);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1653.5888 -1.7072181 0.00062528357);
+    Trange        (200.0  740.1);
+}

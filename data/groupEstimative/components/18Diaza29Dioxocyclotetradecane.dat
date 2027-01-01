@@ -1,0 +1,32 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,8-diaza-2,9-dioxocyclotetradecane  (C12H22N2O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        18Diaza29Dioxocyclotetradecane;
+formula     C12H22N2O2;
+reviewStatus interim;
+InChIKey    HERSSAVMHCMYSQ-UHFFFAOYSA-N;
+MW          226.320;      // g/mol [origin=calculated method=formula-sum]
+Tc          971.99;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          30.457;      // bar [origin=predictive method=joback]
+omega       0.7016;      // -   [origin=derived method=lee-kesler]
+Tb          706.62;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      71383.5;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.0719237  2214.1607  -162.098);
+    Trange        (620.0  726.6);
+}
+surfaceTension   // network, screening only
+{
+    A     0.057676193;
+    B     0;
+    Tc    1087.12;
+    n     1.44766;
+    Tmin  620.0;
+    Tmax  706.6;
+}

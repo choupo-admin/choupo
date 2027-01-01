@@ -11,16 +11,8 @@ formula     C38H22;
 CAS         216-07-9;
 InChIKey    RIQXSPGGOGYAPV-UHFFFAOYSA-N;
 MW          478.594;      // g/mol [origin=calculated method=formula-sum]
-Tc          1580.44;      // K   [origin=predictive method=joback]
-Pc          13.923;      // bar [origin=predictive method=joback]
-omega       1.1839;      // -   [origin=predictive method=lee-kesler]
-Tb          1282.42;      // K   [origin=predictive method=joback]
-HvapTb      120212.0;      // J/mol [origin=predictive method=joback]
+// Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
 
-vaporPressure
-{
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
-}
 idealGasHeatCapacity
 {
     model         polynomial;   // J/(mol K), T in K [est: joback_gc]
@@ -30,11 +22,13 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group ACH; count 22; } { group AC; count 16; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 22; } { group AC; count 16; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group dCH_ring; count 22; } { group dC_ring; count 16; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "tetrabenzo[a,c,l,o]pentacene" "tetrabenz[a,c,l,n]pentacene" "tetrabenzo[a,c,l,n]pentacene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   857150.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     615.42;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=1167280.0
 }

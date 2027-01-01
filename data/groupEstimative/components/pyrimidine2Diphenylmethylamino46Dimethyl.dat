@@ -1,0 +1,45 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyrimidine, 2-diphenylmethylamino-4,6-dimethyl-  (C19H19N3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        pyrimidine2Diphenylmethylamino46Dimethyl;
+formula     C19H19N3;
+reviewStatus interim;
+InChIKey    HTHWZAJWYCEIMU-UHFFFAOYSA-N;
+MW          289.382;      // g/mol [origin=calculated method=formula-sum]
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1482.5181 -1.3739155 0.00048820572);
+    Trange        (200.0  550.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.9745003  0.0008734  0);
+    Trange        (200.0  550.0);
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.9180362;
+        D     7.121e-05;
+        E     0;
+        Tmin  200.0;
+        Tmax  550.0;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.081358441;
+    B     0;
+    Tc    1153.85;
+    n     2.3874;
+    Tmin  200.0;
+    Tmax  550.0;
+}

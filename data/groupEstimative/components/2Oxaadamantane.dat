@@ -1,0 +1,51 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-oxaadamantane  (C9H14O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        2Oxaadamantane;
+formula     C9H14O;
+reviewStatus interim;
+InChIKey    CMRFJAMFEWYMKE-UHFFFAOYSA-N;
+MW          138.210;      // g/mol [origin=calculated method=formula-sum]
+Tc          691.15;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          34.239;      // bar [origin=predictive method=joback]
+omega       0.3665;      // -   [origin=derived method=lee-kesler]
+Tb          467.91;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      41352.6;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (3.9380946  1567.4161  -69.3188);
+    Trange        (320.0  487.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.9163144  0.00161683  0);
+    Trange        (320.0  467.9);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.943645;
+        B     2245.3911;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  320.0;
+        Tmax  467.9;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.055762331;
+    B     0;
+    Tc    719.86;
+    n     1.03853;
+    Tmin  320.0;
+    Tmax  467.9;
+}

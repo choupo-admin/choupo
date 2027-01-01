@@ -1,0 +1,29 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,2,4-Triazolo[1,5-a]pyrimidin-7(1H)-one, 5-methyl-  (C6H6N4O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        124Triazolo15APyrimidin71HOne5Methyl;
+formula     C6H6N4O;
+reviewStatus interim;
+InChIKey    INVVMIXYILXINW-UHFFFAOYSA-N;
+MW          150.141;      // g/mol [origin=calculated method=formula-sum]
+Tc          1050.28;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          61.035;      // bar [origin=predictive method=joback]
+omega       0.7406;      // -   [origin=derived method=lee-kesler]
+Tb          730.61;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      60328.3;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.6377652  2234.6003  -115.362);
+    Trange        (200.0  750.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.1904344  0.00150241  0);
+    Trange        (200.0  730.6);
+}

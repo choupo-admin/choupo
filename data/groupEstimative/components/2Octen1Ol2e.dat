@@ -1,40 +1,91 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 2-octen-1-ol, (2e)-  (C8H16O, CAS 18409-17-1)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 2-Octen-1-ol  (C8H16O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        2Octen1Ol2e;
 formula     C8H16O;
+reviewStatus interim;
 CAS         18409-17-1;
 InChIKey    AYQPVPFZWIQERS-UHFFFAOYSA-N;
 MW          128.215;      // g/mol [origin=calculated method=formula-sum]
-Tc          645.76;      // K   [origin=predictive method=joback]
+Tc          637.14;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          29.473;      // bar [origin=predictive method=joback]
-omega       0.8283;      // -   [origin=predictive method=lee-kesler]
-Tb          478.98;      // K   [origin=predictive method=joback]
-HvapTb      50039.0;      // J/mol [origin=predictive method=joback]
+omega       0.8283;      // -   [origin=derived method=lee-kesler]
+Tb          472.58;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      53891.0;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.6179378  1687.7609  -106.651);
+    Trange        (200.0  492.6);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1135.4049 -1.0712855 0.00039491135);
+    Trange        (200.0  472.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.9809191  0.00240386  0);
+    Trange        (200.0  472.6);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -14.321742;
+        B     2681.3794;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  472.6;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.4157104;
+        D     -0.00147463;
+        E     0;
+        Tmin  200.0;
+        Tmax  472.6;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.054900813;
+    B     0;
+    Tc    727.05;
+    n     1.25594;
+    Tmin  200.0;
+    Tmax  472.6;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-13.275 0.81782 -0.0005256 1.412e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-27.812051 0.88641513 -0.00055579017 1.4075345e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -247455.5;      // J/mol ideal gas [network, expected within the project tolerance]
+    s_298     509.113;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 69857.0; }
 }
 groups
 {
     unifac ( { group CH3; count 1; } { group CH2; count 5; } { group CH=CH; count 1; } { group OH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 5; } { group CH=CH; count 1; } { group OH_p; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2; count 5; } { group dCH; count 2; } { group OH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "oct-2-en-1-ol" "2-octenol-1" "2-octenol;4-butyl-2-buten-1-ol" );
-standardThermochemistry
-{
-    dHf_298   -243460.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     511.92;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-40120.0
-}

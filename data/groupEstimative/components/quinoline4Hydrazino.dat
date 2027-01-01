@@ -1,0 +1,29 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: quinoline, 4-hydrazino-  (C9H9N3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        quinoline4Hydrazino;
+formula     C9H9N3;
+reviewStatus interim;
+InChIKey    MYGFXCLXHGITIQ-UHFFFAOYSA-N;
+MW          159.192;      // g/mol [origin=calculated method=formula-sum]
+Tc          996.74;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          39.655;      // bar [origin=predictive method=joback]
+omega       0.6722;      // -   [origin=derived method=lee-kesler]
+Tb          707.17;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      71811.3;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.2051874  2351.2131  -147.285);
+    Trange        (200.0  727.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.3163059  0.00129684  0);
+    Trange        (200.0  707.2);
+}

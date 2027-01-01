@@ -30,11 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 1; } { group CH2; count 4; } { group CH; count 3; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group c-CH2; count 4; } { group c-CH; count 3; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2_ring; count 4; } { group CH_ring; count 3; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "(3r)-3-methylbicyclo[2.2.1]heptane" );
-standardThermochemistry
-{
-    dHf_298   -89350.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     264.65;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=118170.0
-}

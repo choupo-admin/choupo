@@ -29,13 +29,14 @@ idealGasHeatCapacity
 }
 groups
 {
-    unifac ( { group CH3; count 3; } { group CH2; count 6; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
-    // UNRESOLVED unifac subgroup(s) not yet in data/standards/unifac/groups.dat: ?46:1
+    unifac ( { group CH3; count 3; } { group CH2; count 6; } { group CCl; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 3; } { group CH2; count 6; } { group CCl; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 3; } { group CH2; count 6; } { group C; count 1; } { group Cl; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "5-chloranyl-5-methyl-nonane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -274220.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     540.07;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=24230.0
 }

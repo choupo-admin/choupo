@@ -11,16 +11,8 @@ formula     C20H23NO4;
 CAS         6703-27-1;
 InChIKey    MFXFQKMUCYHPFQ-BKRJIHRRSA-N;
 MW          341.407;      // g/mol [origin=calculated method=formula-sum]
-Tc          1064.00;      // K   [origin=predictive method=joback]
-Pc          18.388;      // bar [origin=predictive method=joback]
-omega       1.0434;      // -   [origin=predictive method=lee-kesler]
-Tb          836.27;      // K   [origin=predictive method=joback]
-HvapTb      79058.0;      // J/mol [origin=predictive method=joback]
+// Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
 
-vaporPressure
-{
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
-}
 idealGasHeatCapacity
 {
     model         polynomial;   // J/(mol K), T in K [est: joback_gc]
@@ -35,6 +27,7 @@ groups
 aliases     ( "[(4r,4ar,7s,7ar,12bs)-9-methoxy-3-methyl-2,4,4a,7,7a,13-hexahydro-1h-4,12-methanobenzofuro[3,2-e]isoquinoline-7-yl] ethanoate" "6-acetylcodeine" "codeine, acetyl-" "6-o-acetyl codeine" "7,8-didehydro-4,5alpha-epoxy-3-methoxy-17-methylmorphinan-6alpha-ol acetate" "morphinan-6-alpha-ol, 7,8-didehydro-4,5-alpha-epoxy-3-methoxy-17-methyl-, acetate" "morphinan-6-ol, 7,8-didehydro-4,5-epoxy-3-methoxy-17-methyl-, acetate, (5alpha,6alpha)-" "6-monoacetylcodeine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -417940.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     446.26;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=82190.0
 }

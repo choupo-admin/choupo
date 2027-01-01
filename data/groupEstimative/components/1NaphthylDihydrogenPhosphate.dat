@@ -1,0 +1,26 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1-Naphthyl dihydrogen phosphate  (C10H9O4P)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        1NaphthylDihydrogenPhosphate;
+formula     C10H9O4P;
+reviewStatus interim;
+InChIKey    YNXICDMQCQPQEW-UHFFFAOYSA-N;
+MW          224.152;      // g/mol [origin=calculated method=formula-sum]
+Tb          717.74;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      67995.1;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.9865992  2298.6092  -140.328);
+    Trange        (200.0  737.7);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1821.2367 -1.7443446 0.0006073027);
+    Trange        (200.0  717.7);
+}

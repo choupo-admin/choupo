@@ -14,7 +14,7 @@ MW          188.267;      // g/mol [origin=calculated method=formula-sum]
 Tc          841.59;      // K   [origin=predictive method=joback]
 Pc          25.075;      // bar [origin=predictive method=joback]
 omega       1.3545;      // -   [origin=predictive method=lee-kesler]
-Tb          666.09;      // K   [origin=predictive method=joback]
+Tb          666.09;      // K   [origin=predictive method=joback]  indicative only: Joback runs 40-60 K high here
 HvapTb      71697.0;      // J/mol [origin=predictive method=joback]
 
 vaporPressure
@@ -30,11 +30,13 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH2; count 9; } { group OH; count 1; } { group COOH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 9; } { group OH_p; count 1; } { group COOH; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2; count 9; } { group OH; count 1; } { group COOH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "10-oxidanyldecanoic acid" "decanoic acid, 10-hydroxy-" "10-oh-capric acid" "10-hydroxycapric acid" "10-oh-decanoic acid" "10-hydroxy capric acid" "10-hydroxy-decanoic acid" "decanoic acid,10-hydroxy-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -752230.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     649.54;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-447410.0
 }

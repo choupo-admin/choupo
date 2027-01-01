@@ -1,40 +1,90 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 2-chloropropene  (C3H5Cl, CAS 557-98-2)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 2-Chloro-1-propene  (C3H5Cl)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        2Chloropropene;
 formula     C3H5Cl;
+reviewStatus interim;
 CAS         557-98-2;
 InChIKey    PNLQPWWBHXMFCA-UHFFFAOYSA-N;
 MW          76.523;      // g/mol [origin=calculated method=formula-sum]
-Tc          481.51;      // K   [origin=predictive method=joback]
+Tc          462.67;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          44.682;      // bar [origin=predictive method=joback]
-omega       0.1777;      // -   [origin=predictive method=lee-kesler]
-Tb          302.23;      // K   [origin=predictive method=joback]
-HvapTb      26067.0;      // J/mol [origin=predictive method=joback]
+omega       0.1777;      // -   [origin=derived method=lee-kesler]
+Tb          290.40;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      26227.7;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.1280311  1046.0988  -36.6377);
+    Trange        (200.0  310.4);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1357.0904 -1.8216533 0.00094963585);
+    Trange        (200.0  290.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.5333159  0.00081491  0);
+    Trange        (200.0  290.4);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -10.538928;
+        B     662.4397;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  290.4;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.3325228;
+        D     -0.00284406;
+        E     0;
+        Tmin  200.0;
+        Tmax  290.4;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.10488353;
+    B     0;
+    Tc    462.67;
+    n     1.68223;
+    Tmin  200.0;
+    Tmax  290.4;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (10.37 0.27552 -0.000185 5.27e-08);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-8.6722419 0.37226275 -0.00027996498 9.0182161e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -5350.0;      // J/mol ideal-gas [origin=predictive method=joback]
+    s_298     297.52;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=41740.0
 }
 groups
 {
     unifac ( { group CH3; count 1; } { group CH2=C; count 1; } { group Cl_C=C_; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2=C; count 1; } { group Cl_C=C_; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group dCH2; count 1; } { group dC; count 1; } { group Cl; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-chloranylprop-1-ene" "isopropenyl chloride" "1-propene, 2-chloro-" "2-chloro-1-propene" "2-chloroprop-1-ene" "2-chloropropylene" "beta-chloropropene" "beta-chloropropylene" "propene, 2-chloro-" "pnlqpwwbhxmfca-uhfffaoysa-" "propene,2-chloro- (8ci); 1-methylvinyl chloride; 2-chloro-1-propene; 2-chloropropene;2-chloropropylene; isopropenyl chloride; b-chloropropene; b-chloropropylene" );
-standardThermochemistry
-{
-    dHf_298   -5350.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     297.52;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=41740.0
-}

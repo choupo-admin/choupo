@@ -11,16 +11,8 @@ formula     C10H15NO4;
 CAS         487-79-6;
 InChIKey    VLSMHEGGTFMBBZ-OOZYFLPDSA-N;
 MW          213.233;      // g/mol [origin=calculated method=formula-sum]
-Tc          996.40;      // K   [origin=predictive method=joback]
-Pc          30.390;      // bar [origin=predictive method=joback]
-omega       1.2253;      // -   [origin=predictive method=lee-kesler]
-Tb          770.47;      // K   [origin=predictive method=joback]
-HvapTb      77989.0;      // J/mol [origin=predictive method=joback]
+// Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
 
-vaporPressure
-{
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
-}
 idealGasHeatCapacity
 {
     model         polynomial;   // J/(mol K), T in K [est: joback_gc]
@@ -30,11 +22,13 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 1; } { group CH2; count 1; } { group CH; count 3; } { group CH2=C; count 1; } { group CH2NH; count 1; } { group COOH; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 1; } { group CH2=C; count 1; } { group CH2NH; count 1; } { group COOH; count 2; } { group c-CH; count 3; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2; count 1; } { group dCH2; count 1; } { group dC; count 1; } { group CH2_ring; count 1; } { group CH_ring; count 3; } { group COOH; count 2; } { group NH_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "(2s,3s,4s)-3-(2-hydroxy-2-oxoethyl)-4-prop-1-en-2-yl-pyrrolidine-2-carboxylic acid" "kainate" "digenic acid" "digenin" "helminal" "l-alpha-kainic acid" "acide kainique" "acido kainico" "acidum kainicum" "acide kainique [inn-french]" "acidum kainicum [inn-latin]" "3-pyrrolidineacetic acid, 2-carboxy-4-isopropenyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -777020.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     501.65;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-466370.0
 }

@@ -1,0 +1,51 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: benzoic acid, 4-chloro-2,3,5,6-tetrafluoro-  (C7HClF4O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        benzoicAcid4Chloro2356Tetrafluoro;
+formula     C7HClF4O2;
+reviewStatus interim;
+InChIKey    ZFQCNEAYPFEVPZ-UHFFFAOYSA-N;
+MW          228.525;      // g/mol [origin=calculated method=formula-sum]
+Tc          736.33;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          32.210;      // bar [origin=predictive method=joback]
+omega       0.9440;      // -   [origin=derived method=lee-kesler]
+Tb          550.63;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      59434.7;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.5629119  2028.2335  -105.564);
+    Trange        (200.0  570.6);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (2071.4889 -1.3854001 0.00037759994);
+    Trange        (200.0  550.6);
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.9371592;
+        D     -0.00063914;
+        E     0;
+        Tmin  200.0;
+        Tmax  550.6;
+    }
+}
+surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
+{
+    A     0.068090661;
+    B     0;
+    Tc    847.12;
+    n     1.23878;
+    Tmin  200.0;
+    Tmax  550.6;
+}

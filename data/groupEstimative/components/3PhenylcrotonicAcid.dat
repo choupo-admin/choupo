@@ -1,0 +1,70 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3-Phenylcrotonic acid  (C10H10O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        3PhenylcrotonicAcid;
+formula     C10H10O2;
+reviewStatus interim;
+InChIKey    PEXWJYDPDXUVSV-FPLPWBNLSA-N;
+MW          162.188;      // g/mol [origin=calculated method=formula-sum]
+Tc          794.54;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          34.561;      // bar [origin=predictive method=joback]
+omega       0.7104;      // -   [origin=derived method=lee-kesler]
+Tb          572.93;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      65672.1;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.7992497  2198.7736  -114.232);
+    Trange        (340.0  592.9);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1462.3393 -1.1814297 0.00036205994);
+    Trange        (340.0  572.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.1184167  0.00169971  0);
+    Trange        (340.0  572.9);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.200976;
+        B     2829.7429;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  340.0;
+        Tmax  572.9;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.7216308;
+        D     -0.00048241;
+        E     0;
+        Tmin  340.0;
+        Tmax  572.9;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.053297455;
+    B     0;
+    Tc    881.43;
+    n     0.78835;
+    Tmin  340.0;
+    Tmax  572.9;
+}

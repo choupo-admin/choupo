@@ -1,0 +1,57 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4,8-Dimethoxyfuro[2,3-b] quinoline  (C13H11NO3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        48Dimethoxyfuro23BQuinoline;
+formula     C13H11NO3;
+reviewStatus interim;
+InChIKey    KFBCTNNQFGONHB-UHFFFAOYSA-N;
+MW          229.235;      // g/mol [origin=calculated method=formula-sum]
+Tc          881.31;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          31.106;      // bar [origin=predictive method=joback]
+omega       0.8491;      // -   [origin=derived method=lee-kesler]
+Tb          652.92;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      65290.9;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.3369641  2344.9972  -111.506);
+    Trange        (420.0  672.9);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1515.6691 -1.0980605 0.00029845419);
+    Trange        (420.0  652.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.518248  0.00121632  0);
+    Trange        (420.0  652.9);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.809835;
+        B     3033.606;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  420.0;
+        Tmax  652.9;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.057447378;
+    B     0;
+    Tc    1004.49;
+    n     1.23324;
+    Tmin  420.0;
+    Tmax  652.9;
+}

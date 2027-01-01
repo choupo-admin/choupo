@@ -1,0 +1,64 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: glycerine carbonate  (C4H6O4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        glycerineCarbonate;
+formula     C4H6O4;
+reviewStatus interim;
+InChIKey    JFMGYULNQJPJCY-UHFFFAOYSA-N;
+MW          118.088;      // g/mol [origin=calculated method=formula-sum]
+Tc          896.83;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          52.207;      // bar [origin=predictive method=joback]
+omega       0.9129;      // -   [origin=derived method=lee-kesler]
+Tb          646.68;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      59545.5;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.101639  2255.7213  -95.9581);
+    Trange        (340.0  666.7);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1771.7135 -1.4927369 0.00046458737);
+    Trange        (340.0  646.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // measured-fit
+    // sources: doi:10.1021/je034173q
+    coefficients  (0  0  5.3874948  -0.000776346  2.3524e-06);
+    Trange        (340.0  646.7);
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.419841;
+        D     -0.00041315;
+        E     0;
+        Tmin  340.0;
+        Tmax  646.7;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.076526027;
+    B     0;
+    Tc    994.90;
+    n     1.04974;
+    Tmin  340.0;
+    Tmax  646.7;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (25.54227 0.33883826 -0.00017611541 2.4585534e-08);
+    Trange        (298.15  1000);
+}

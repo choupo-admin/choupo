@@ -1,40 +1,79 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: chlorophenothane  (C14H9Cl5, CAS 50-29-3)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 1,1-Bis(4-chloro-pheny])-2,2,2-tri-chloroethane  (C14H9Cl5)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        chlorophenothane;
 formula     C14H9Cl5;
+reviewStatus interim;
 CAS         50-29-3;
 InChIKey    YVGGHNCTFXOJCH-UHFFFAOYSA-N;
 MW          354.476;      // g/mol [origin=calculated method=formula-sum]
-Tc          1041.61;      // K   [origin=predictive method=joback]
+Tc          850.78;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          22.937;      // bar [origin=predictive method=joback]
-omega       0.6368;      // -   [origin=predictive method=lee-kesler]
-Tb          766.72;      // K   [origin=predictive method=joback]
-HvapTb      72875.0;      // J/mol [origin=predictive method=joback]
+omega       0.6368;      // -   [origin=derived method=lee-kesler]
+Tb          626.25;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      64802.0;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.5536349  2396.5504  -99.2979);
+    Trange        (390.0  646.3);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.68335;
+        B     2971.4348;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  390.0;
+        Tmax  626.3;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -2.1737226;
+        D     -0.00011322;
+        E     0;
+        Tmin  390.0;
+        Tmax  626.3;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.05602769;
+    B     0;
+    Tc    963.47;
+    n     1.2831;
+    Tmin  390.0;
+    Tmax  626.3;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-10.75 1.2227 -0.00094312 2.73e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-26.254078 1.3418796 -0.0011210156 3.7880163e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   46223.0;      // J/mol ideal gas [network, indicative only]
+    s_298     606.659;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 95051.0; }
 }
 groups
 {
     unifac ( { group ACH; count 8; } { group AC; count 1; } { group ACCH; count 1; } { group CCl3; count 1; } { group ACCl; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 8; } { group AC; count 1; } { group ACCH; count 1; } { group CCl3; count 1; } { group ACCl; count 2; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH; count 1; } { group C; count 1; } { group dCH_ring; count 8; } { group dC_ring; count 4; } { group Cl; count 5; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1-chloranyl-4-[2,2,2-tris(chloranyl)-1-(4-chlorophenyl)ethyl]benzene" "clofenotane" "p,p'-ddt" "dichlorodiphenyltrichloroethane" "chlorphenothan" "chlorphenotoxum" "parachlorocidum" "pentachlorin" "dicophane" "4,4'-ddt" "benzochloryl" "arkotine" );
-standardThermochemistry
-{
-    dHf_298   25100.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     594.86;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=213310.0
-}

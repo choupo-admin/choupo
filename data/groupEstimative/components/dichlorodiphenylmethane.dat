@@ -1,40 +1,91 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: dichlorodiphenylmethane  (C13H10Cl2, CAS 2051-90-3)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: Dichlorodiphenylmethane  (C13H10Cl2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        dichlorodiphenylmethane;
 formula     C13H10Cl2;
+reviewStatus interim;
 CAS         2051-90-3;
 InChIKey    OPTDDWCXQQYKGU-UHFFFAOYSA-N;
 MW          237.123;      // g/mol [origin=calculated method=formula-sum]
-Tc          890.74;      // K   [origin=predictive method=joback]
+Tc          825.90;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          28.936;      // bar [origin=predictive method=joback]
-omega       0.4437;      // -   [origin=predictive method=lee-kesler]
-Tb          622.03;      // K   [origin=predictive method=joback]
-HvapTb      56558.0;      // J/mol [origin=predictive method=joback]
+omega       0.4437;      // -   [origin=derived method=lee-kesler]
+Tb          576.75;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      57412.2;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.4749264  2215.5893  -81.0095);
+    Trange        (200.0  596.8);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1557.6634 -1.1733771 0.00035051813);
+    Trange        (200.0  576.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.3353111  0.00129498  0);
+    Trange        (200.0  576.8);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.972158;
+        B     2055.2808;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  576.8;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -2.1772208;
+        D     3.654e-05;
+        E     0;
+        Tmin  200.0;
+        Tmax  576.8;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.059054732;
+    B     0;
+    Tc    887.31;
+    n     1.04658;
+    Tmin  200.0;
+    Tmax  576.8;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-75.43 1.2204 -0.0009584 2.844e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-57.597523 1.1680947 -0.00095071891 3.1636294e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   133235.0;      // J/mol ideal gas [network, indicative only]
+    s_298     494.274;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 74153.0; }
 }
 groups
 {
     unifac ( { group ACH; count 10; } { group AC; count 2; } { group CCl2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 10; } { group AC; count 2; } { group CCl2; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group C; count 1; } { group dCH_ring; count 10; } { group dC_ring; count 2; } { group Cl; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "[bis(chloranyl)-phenyl-methyl]benzene" "diphenyldichloromethane" "dpm (halocarbon)" "alpha,alpha-dichlorodiphenylmethane" "methane, dichlorodiphenyl-" "dichlorodiphenyl methane" "benzene, 1,1'-(dichloromethylene)bis-" "[dichloro(phenyl)methyl]benzene" "bisphenyldichloromethane" "diphenyl-dichloromethane" "bis-chlorodiphenylmethane" "(dichloro)diphenylmethane" );
-standardThermochemistry
-{
-    dHf_298   121180.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     477.51;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=262380.0
-}

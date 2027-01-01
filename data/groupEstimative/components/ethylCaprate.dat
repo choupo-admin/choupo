@@ -30,11 +30,13 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 2; } { group CH2; count 8; } { group CH2COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 8; } { group CH2COO; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group CH2; count 9; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "ethyl decanoate" "ethyl caprinate" "ethyl decylate" "decanoic acid ethyl ester" "decanoic acid, ethyl ester" "capric acid ethyl ester" "capric acid, ethyl ester" "ethyl decanoate (natural)" "m411" "we(2:0/10:0)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -608290.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     674.71;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-260210.0
 }

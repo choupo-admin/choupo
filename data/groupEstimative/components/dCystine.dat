@@ -1,0 +1,29 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: d-Cystine  (C6H12N2O4S2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        dCystine;
+formula     C6H12N2O4S2;
+reviewStatus interim;
+InChIKey    LEVWYRKDKASIDU-QWWZWVQMSA-N;
+MW          240.292;      // g/mol [origin=calculated method=formula-sum]
+Tc          922.11;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          47.431;      // bar [origin=predictive method=joback]
+omega       1.7041;      // -   [origin=derived method=lee-kesler]
+Tb          722.87;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      83711.0;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.5226384  2438.2363  -183.072);
+    Trange        (200.0  742.9);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (71.773501 0.69336525 -0.00025547411 -2.5445006e-08);
+    Trange        (298.15  1000);
+}

@@ -14,7 +14,7 @@ MW          216.102;      // g/mol [origin=calculated method=formula-sum]
 Tc          801.64;      // K   [origin=predictive method=joback]
 Pc          32.064;      // bar [origin=predictive method=joback]
 omega       1.4616;      // -   [origin=predictive method=lee-kesler]
-Tb          630.54;      // K   [origin=predictive method=joback]
+Tb          630.54;      // K   [origin=predictive method=joback]  indicative only: Joback runs 40-60 K high here
 HvapTb      74571.0;      // J/mol [origin=predictive method=joback]
 
 vaporPressure
@@ -30,11 +30,13 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH2; count 2; } { group CH; count 2; } { group OH; count 2; } { group CH3N; count 1; } { group CH2Cl; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 2; } { group CH; count 2; } { group CH3N; count 1; } { group CH2Cl; count 2; } { group OH_s; count 2; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2; count 4; } { group CH; count 2; } { group Cl; count 2; } { group OH; count 2; } { group N; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1-chloranyl-3-[(3-chloranyl-2-oxidanyl-propyl)-methyl-amino]propan-2-ol" "2-propanol, 1,1'-(methylimino)bis(3-chloro-" "2-propanol, 1,1'-(methylimino)bis[3-chloro-" "bis(3-chloro-2-hydroxypropyl)methylamine" "1-chloro-3-[(3-chloro-2-hydroxypropyl)-methylamino]propan-2-ol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -466780.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     594.31;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-183540.0
 }

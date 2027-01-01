@@ -1,0 +1,70 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: [4-(Dimethylamino) phenyl]-phenylmethanone  (C15H15NO)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        4DimethylaminoPhenylPhenylmethanone;
+formula     C15H15NO;
+reviewStatus interim;
+InChIKey    BEUGBYXJXMVRFO-UHFFFAOYSA-N;
+MW          225.291;      // g/mol [origin=calculated method=formula-sum]
+Tc          902.21;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          26.298;      // bar [origin=predictive method=joback]
+omega       0.7178;      // -   [origin=derived method=lee-kesler]
+Tb          664.82;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      69456.3;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.4076772  2360.723  -128.536);
+    Trange        (370.0  684.8);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1419.503 -1.1016493 0.00031833564);
+    Trange        (370.0  664.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.5057958  0.00130299  0);
+    Trange        (370.0  664.8);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.71385;
+        B     3055.2158;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  370.0;
+        Tmax  664.8;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.9294384;
+        D     -3.438e-05;
+        E     0;
+        Tmin  370.0;
+        Tmax  664.8;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.058303413;
+    B     0;
+    Tc    1022.81;
+    n     1.24521;
+    Tmin  370.0;
+    Tmax  664.8;
+}

@@ -1,0 +1,76 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Bis(2-chloroethyl) carbonate  (C5H8Cl2O3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        bis2ChloroethylCarbonate;
+formula     C5H8Cl2O3;
+reviewStatus interim;
+InChIKey    WQULVXNWEYLDJY-UHFFFAOYSA-N;
+MW          187.016;      // g/mol [origin=calculated method=formula-sum]
+Tc          741.10;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          31.420;      // bar [origin=predictive method=joback]
+omega       0.6006;      // -   [origin=derived method=lee-kesler]
+Tb          528.97;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      46766.2;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.0308777  1855.8574  -67.9049);
+    Trange        (290.0  549.0);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1672.6348 -1.2059967 0.00034464252);
+    Trange        (290.0  529.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.2880477  0.00108251  0);
+    Trange        (290.0  529.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.371266;
+        B     2096.6926;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  290.0;
+        Tmax  529.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.6841612;
+        D     -0.00092919;
+        E     0;
+        Tmin  290.0;
+        Tmax  529.0;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.058394299;
+    B     0;
+    Tc    813.80;
+    n     0.904006;
+    Tmin  290.0;
+    Tmax  529.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (42.547361 0.52519979 -0.0002957365 5.6307576e-08);
+    Trange        (298.15  1000);
+}

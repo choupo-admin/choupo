@@ -1,0 +1,42 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-thiouracil  (C4H4N2OS)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        2Thiouracil;
+formula     C4H4N2OS;
+reviewStatus interim;
+InChIKey    ZEMGGZBWXRYJHK-UHFFFAOYSA-N;
+MW          128.149;      // g/mol [origin=calculated method=formula-sum]
+Tc          1028.34;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          89.675;      // bar [origin=predictive method=joback]
+omega       0.6129;      // -   [origin=derived method=lee-kesler]
+Tb          680.80;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      56060.0;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.7065005  2167.8454  -95.0236);
+    Trange        (520.0  700.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.8390348  0.00167508  0);
+    Trange        (520.0  680.8);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.753782;
+        B     2953.9863;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  520.0;
+        Tmax  680.8;
+    }
+}

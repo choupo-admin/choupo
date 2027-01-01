@@ -1,40 +1,91 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 1-bromo-3,4-dichlorobenzene  (C6H3BrCl2, CAS 18282-59-2)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 4-Bromo-1,2-dichlorobenzene  (C6H3BrCl2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        1Bromo34Dichlorobenzene;
 formula     C6H3BrCl2;
+reviewStatus interim;
 CAS         18282-59-2;
 InChIKey    CFPZDVAZISWERM-UHFFFAOYSA-N;
 MW          225.894;      // g/mol [origin=calculated method=formula-sum]
-Tc          765.83;      // K   [origin=predictive method=joback]
+Tc          756.73;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          44.563;      // bar [origin=predictive method=joback]
-omega       0.4316;      // -   [origin=predictive method=lee-kesler]
-Tb          514.54;      // K   [origin=predictive method=joback]
-HvapTb      47755.0;      // J/mol [origin=predictive method=joback]
+omega       0.4316;      // -   [origin=derived method=lee-kesler]
+Tb          508.43;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      46791.3;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.2804867  1932.7012  -56.3073);
+    Trange        (300.0  528.4);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (2225.5346 -1.6501313 0.00048365081);
+    Trange        (300.0  508.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.9113156  0.00105615  0);
+    Trange        (300.0  508.4);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -10.873224;
+        B     1461.2217;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  300.0;
+        Tmax  508.4;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -2.0113238;
+        D     -0.00101861;
+        E     0;
+        Tmin  300.0;
+        Tmax  508.4;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.068178531;
+    B     0;
+    Tc    782.19;
+    n     1.1349;
+    Tmin  300.0;
+    Tmax  508.4;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (26.1 0.4277 -0.00031192 8.8e-08);
-    Trange        (200 1000);
+    model         polynomial;   // network, expected within the project tolerance at 298.15 K; group-contribution shape
+    coefficients  (-4.2705157 0.58935199 -0.00054667929 2.005923e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   39987.0;      // J/mol ideal gas [network, expected within the project tolerance]
+    s_298     356.587;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 57184.0; }
 }
 groups
 {
     unifac ( { group ACH; count 3; } { group AC; count 1; } { group ACCl; count 2; } { group Br; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 3; } { group AC; count 1; } { group ACCl; count 2; } { group Br; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group dCH_ring; count 3; } { group dC_ring; count 3; } { group Cl; count 2; } { group Br; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "4-bromanyl-1,2-bis(chloranyl)benzene" "4-bromo-1,2-dichlorobenzene" "3,4-dichlorobromobenzene" "benzene, 4-bromo-1,2-dichloro-" "3,4-dichlorophenyl bromide" "3,4-dichlorobromobenzene; pterostilbene" "3,4-dichloro-1-bromobenzene;3,4-dichlorobromobenzene;4-bromo-1,2-dichlorobenzene;" );
-standardThermochemistry
-{
-    dHf_298   41270.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     388.84;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=83250.0
-}

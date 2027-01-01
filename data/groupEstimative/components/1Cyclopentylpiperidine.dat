@@ -1,40 +1,90 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 1-cyclopentylpiperidine  (C10H19N, CAS 7335-04-8)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: N -cyclopentylpiperidine  (C10H19N)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        1Cyclopentylpiperidine;
 formula     C10H19N;
+reviewStatus interim;
 CAS         7335-04-8;
 InChIKey    WYANFTXHKVXPFJ-UHFFFAOYSA-N;
 MW          153.269;      // g/mol [origin=calculated method=formula-sum]
-Tc          695.25;      // K   [origin=predictive method=joback]
+Tc          709.65;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          31.315;      // bar [origin=predictive method=joback]
-omega       0.3824;      // -   [origin=predictive method=lee-kesler]
-Tb          476.07;      // K   [origin=predictive method=joback]
-HvapTb      40720.0;      // J/mol [origin=predictive method=joback]
+omega       0.3824;      // -   [origin=derived method=lee-kesler]
+Tb          485.93;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      42646.3;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (3.8265777  1547.5482  -80.907);
+    Trange        (200.0  505.9);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1170.1977 -0.95200018 0.00030995198);
+    Trange        (200.0  485.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.0874031  0.00168451  0);
+    Trange        (200.0  485.9);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.113127;
+        B     1900.9111;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  485.9;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.6889516;
+        D     -0.00133322;
+        E     0;
+        Tmin  200.0;
+        Tmax  485.9;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.059502285;
+    B     0;
+    Tc    747.59;
+    n     1.16813;
+    Tmin  200.0;
+    Tmax  485.9;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-143.8 1.3676 -0.000943 2.524e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-36.852982 0.91088295 -0.00058208773 1.4956472e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -40900.0;      // J/mol ideal-gas [origin=predictive method=joback]
+    s_298     503.13;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=224910.0
 }
 groups
 {
     unifac ( { group CH2; count 8; } { group CH; count 1; } { group CH2N; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2N; count 1; } { group c-CH2; count 8; } { group c-CH; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2_ring; count 9; } { group CH_ring; count 1; } { group N; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "piperidine,1-cyclopentyl-" "1-cyclopentylpiperidine;n-cyclopentylpiperidine" );
-standardThermochemistry
-{
-    dHf_298   -40900.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     503.13;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=224910.0
-}

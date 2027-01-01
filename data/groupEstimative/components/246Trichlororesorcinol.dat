@@ -1,0 +1,57 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,4,6-Trichlororesorcinol  (C6H3Cl3O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        246Trichlororesorcinol;
+formula     C6H3Cl3O2;
+reviewStatus interim;
+InChIKey    NHOATJNESSAPCQ-UHFFFAOYSA-N;
+MW          213.438;      // g/mol [origin=calculated method=formula-sum]
+Tc          819.67;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          58.629;      // bar [origin=predictive method=joback]
+omega       0.8791;      // -   [origin=derived method=lee-kesler]
+Tb          583.84;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      58657.9;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.4606246  2207.9302  -88.2202);
+    Trange        (360.0  603.8);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1953.3189 -1.286778 0.00033280815);
+    Trange        (360.0  583.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.1617803  0.00135669  0);
+    Trange        (360.0  583.8);
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.9254522;
+        D     -0.00034994;
+        E     0;
+        Tmin  360.0;
+        Tmax  583.8;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.060591252;
+    B     0;
+    Tc    898.21;
+    n     0.826363;
+    Tmin  360.0;
+    Tmax  583.8;
+}

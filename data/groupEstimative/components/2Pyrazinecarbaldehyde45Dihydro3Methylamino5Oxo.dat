@@ -1,0 +1,17 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-Pyrazinecarbaldehyde, 4,5-dihydro-3-methylamino-5-oxo-  (C6H7N3O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        2Pyrazinecarbaldehyde45Dihydro3Methylamino5Oxo;
+formula     C6H7N3O2;
+reviewStatus interim;
+InChIKey    WFMMFTZDPZSUHQ-UHFFFAOYSA-N;
+MW          153.141;      // g/mol [origin=calculated method=formula-sum]
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.3814988  0.0012612  0);
+    Trange        (200.0  550.0);
+}

@@ -1,0 +1,57 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-Methyl-4-acetaminophenol  (C9H11NO2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        2Methyl4Acetaminophenol;
+formula     C9H11NO2;
+reviewStatus interim;
+InChIKey    AVIDZQVUWISHES-UHFFFAOYSA-N;
+MW          165.192;      // g/mol [origin=calculated method=formula-sum]
+Tc          903.25;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          42.111;      // bar [origin=predictive method=joback]
+omega       0.8934;      // -   [origin=derived method=lee-kesler]
+Tb          659.02;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      74688.0;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.6019766  2351.8119  -147.338);
+    Trange        (200.0  679.0);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1718.6508 -1.7940001 0.00067782514);
+    Trange        (200.0  659.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.4806272  0.00105105  0);
+    Trange        (200.0  659.0);
+}
+surfaceTension   // network, screening only
+{
+    A     0.077375054;
+    B     0;
+    Tc    1013.87;
+    n     1.34431;
+    Tmin  200.0;
+    Tmax  659.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-23.859662 0.8887554 -0.00060451979 1.614904e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -323727.5;      // J/mol ideal gas [network, indicative only]
+    s_298     448.487;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 110409.0; }
+}

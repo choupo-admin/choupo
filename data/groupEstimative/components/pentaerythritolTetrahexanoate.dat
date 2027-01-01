@@ -1,0 +1,71 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pentaerythritol tetrahexanoate  (C29H52O8)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        pentaerythritolTetrahexanoate;
+formula     C29H52O8;
+reviewStatus interim;
+InChIKey    AOZDHFFNBZAHJF-UHFFFAOYSA-N;
+MW          528.727;      // g/mol [origin=calculated method=formula-sum]
+Tc          941.19;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          6.367;      // bar [origin=predictive method=joback]
+omega       0.3310;      // -   [origin=derived method=lee-kesler]
+Tb          747.31;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      77072.9;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.1660388  2401.066  -170.176);
+    Trange        (290.0  767.3);
+}
+liquidDensity
+{
+    model         polynomial;   // measured-fit
+    // sources: doi:10.1021/je060271a doi:10.1021/je800429j
+    coefficients  (1237.714 -0.84233523 7.2919389e-05);
+    Trange        (290.0  747.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  6.5969318  0.00106796  0);
+    Trange        (290.0  747.3);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -14.274115;
+        B     3253.6655;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  290.0;
+        Tmax  747.3;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.7389988;
+        D     -0.00052451;
+        E     0;
+        Tmin  290.0;
+        Tmax  747.3;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.055223109;
+    B     0;
+    Tc    1149.71;
+    n     2.04057;
+    Tmin  290.0;
+    Tmax  747.3;
+}

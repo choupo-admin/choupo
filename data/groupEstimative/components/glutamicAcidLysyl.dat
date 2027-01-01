@@ -1,0 +1,29 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: glutamic acid, lysyl-  (C11H21N3O5)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        glutamicAcidLysyl;
+formula     C11H21N3O5;
+reviewStatus interim;
+InChIKey    UGTZHPSKYRIGRJ-YUMQZZPRSA-N;
+MW          275.305;      // g/mol [origin=calculated method=formula-sum]
+Tc          901.57;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          27.995;      // bar [origin=predictive method=joback]
+omega       1.8262;      // -   [origin=derived method=lee-kesler]
+Tb          732.95;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      66217.7;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.7147569  2136.6932  -156.868);
+    Trange        (200.0  752.9);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (23.76208 1.1877803 -0.00059884575 7.6505861e-08);
+    Trange        (298.15  1000);
+}

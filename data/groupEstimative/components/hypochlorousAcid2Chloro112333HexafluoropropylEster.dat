@@ -1,0 +1,70 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: hypochlorous acid, 2-chloro-1,1,2,3,3,3-hexafluoropropyl ester  (C3Cl2F6O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        hypochlorousAcid2Chloro112333HexafluoropropylEster;
+formula     C3Cl2F6O;
+reviewStatus interim;
+InChIKey    PZSPFXPBTUMFEE-UHFFFAOYSA-N;
+MW          236.920;      // g/mol [origin=calculated method=formula-sum]
+Tc          474.57;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          30.524;      // bar [origin=predictive method=joback]
+omega       0.3983;      // -   [origin=derived method=lee-kesler]
+Tb          326.81;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      30690.2;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.1130123  1123.969  -53.1589);
+    Trange        (200.0  346.8);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (2755.5879 -4.6679769 0.0028755315);
+    Trange        (200.0  326.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.0148617  0.00160488  0);
+    Trange        (200.0  326.8);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.271395;
+        B     1214.1895;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  326.8;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.7850908;
+        D     -0.00281696;
+        E     0;
+        Tmin  200.0;
+        Tmax  326.8;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.16983153;
+    B     0;
+    Tc    502.79;
+    n     2.56172;
+    Tmin  200.0;
+    Tmax  326.8;
+}

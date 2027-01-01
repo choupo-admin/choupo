@@ -1,0 +1,57 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-(Acetylamino)fluorene  (C15H13NO)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        2AcetylaminoFluorene;
+formula     C15H13NO;
+reviewStatus interim;
+InChIKey    CZIHNRWJTSTCEX-UHFFFAOYSA-N;
+MW          223.275;      // g/mol [origin=calculated method=formula-sum]
+Tc          986.39;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          29.155;      // bar [origin=predictive method=joback]
+omega       0.8905;      // -   [origin=derived method=lee-kesler]
+Tb          737.98;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      68487.8;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.9441712  2361.455  -138.393);
+    Trange        (470.0  758.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.6106693  0.00104378  0);
+    Trange        (470.0  738.0);
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.9014144;
+        D     0.00012837;
+        E     0;
+        Tmin  470.0;
+        Tmax  738.0;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.056253051;
+    B     0;
+    Tc    1135.36;
+    n     1.2921;
+    Tmin  470.0;
+    Tmax  738.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-78.831047 1.4350419 -0.0010979915 3.3955944e-07);
+    Trange        (298.15  1000);
+}

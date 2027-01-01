@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: undecanediamide  (C11H22N2O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        undecanediamide;
+formula     C11H22N2O2;
+reviewStatus interim;
+InChIKey    QVIOSFDCRBBCBW-UHFFFAOYSA-N;
+MW          214.309;      // g/mol [origin=calculated method=formula-sum]
+Tc          851.17;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          24.171;      // bar [origin=predictive method=joback]
+omega       1.1813;      // -   [origin=derived method=lee-kesler]
+Tb          665.22;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      77405.9;      // J/mol [origin=derived method=Clapeyron]
+Tm          451.20;      // K   [origin=measured doi=10.1016/j.jct.2006.04.004]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.6258211  2336.2221  -159.559);
+    Trange        (451.2  685.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.7681256  0.0012525  0);
+    Trange        (451.2  665.2);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -15.365794;
+        B     4579.7065;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  451.2;
+        Tmax  665.2;
+    }
+}
+surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
+{
+    A     0.071659083;
+    B     0;
+    Tc    1023.42;
+    n     1.71306;
+    Tmin  451.2;
+    Tmax  665.2;
+}

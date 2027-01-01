@@ -1,0 +1,57 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pteridine, 2,4,6,7-tetramethyl-  (C10H12N4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        pteridine2467Tetramethyl;
+formula     C10H12N4;
+reviewStatus interim;
+InChIKey    RQBISTPBQULBOF-UHFFFAOYSA-N;
+MW          188.234;      // g/mol [origin=calculated method=formula-sum]
+Tc          822.01;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          36.377;      // bar [origin=predictive method=joback]
+omega       0.7535;      // -   [origin=derived method=lee-kesler]
+Tb          594.30;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      58619.1;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.3002141  2127.4013  -98.9234);
+    Trange        (200.0  614.3);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1483.5278 -1.508622 0.00056925464);
+    Trange        (200.0  594.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.498538  0.00136608  0);
+    Trange        (200.0  594.3);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -17.043756;
+        B     4105.3848;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  594.3;
+    }
+}
+surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
+{
+    A     0.073939367;
+    B     0;
+    Tc    914.31;
+    n     1.69076;
+    Tmin  200.0;
+    Tmax  594.3;
+}

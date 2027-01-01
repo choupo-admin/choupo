@@ -11,16 +11,8 @@ formula     C27H39NO2;
 CAS         14410-98-1;
 InChIKey    SKWIGGSUCKQTMK-XDDOBYEYSA-N;
 MW          409.614;      // g/mol [origin=calculated method=formula-sum]
-Tc          1292.94;      // K   [origin=predictive method=joback]
-Pc          12.884;      // bar [origin=predictive method=joback]
-omega       0.9184;      // -   [origin=predictive method=lee-kesler]
-Tb          1030.74;      // K   [origin=predictive method=joback]
-HvapTb      91234.0;      // J/mol [origin=predictive method=joback]
+// Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
 
-vaporPressure
-{
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
-}
 idealGasHeatCapacity
 {
     model         polynomial;   // J/(mol K), T in K [est: joback_gc]
@@ -35,6 +27,7 @@ groups
 aliases     ( "(3'r,3'as,6's,6as,6bs,7'ar,9r,11as,11br)-3',6',10,11b-tetramethylspiro[1,2,5,6,6a,6b,7,8,11,11a-decahydrobenzo[a]fluorene-9,2'-3a,4,5,6,7,7a-hexahydro-3h-furo[3,2-b]pyridine]-3-one" "spiro(9h-benzo(a)fluorene-9,2'(3'h)-furo(3,2-b)pyridin)-3(1h)-one, 2,3'a,4',5,5',6,6',6a,6b,7,7',7'a,8,11,11a,11b-hexadecahydro-3',6',10,11b-tetramethyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -388210.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     587.98;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=332180.0
 }

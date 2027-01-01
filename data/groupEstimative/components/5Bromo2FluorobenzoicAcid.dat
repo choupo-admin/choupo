@@ -1,0 +1,83 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 5-bromo-2-fluorobenzoic acid  (C7H4BrFO2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        5Bromo2FluorobenzoicAcid;
+formula     C7H4BrFO2;
+reviewStatus interim;
+InChIKey    PEXAZYDITWXYNJ-UHFFFAOYSA-N;
+MW          219.009;      // g/mol [origin=calculated method=formula-sum]
+Tc          827.93;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          45.902;      // bar [origin=predictive method=joback]
+omega       0.8368;      // -   [origin=derived method=lee-kesler]
+Tb          595.92;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      66289.0;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.6979527  2258.1366  -114.675);
+    Trange        (440.0  615.9);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (2165.3164 -1.6572081 0.00047394167);
+    Trange        (440.0  595.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.9348085  0.0018209  0);
+    Trange        (440.0  595.9);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.545032;
+        B     2632.48;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  440.0;
+        Tmax  595.9;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.9451762;
+        D     -0.00054014;
+        E     0;
+        Tmin  440.0;
+        Tmax  595.9;
+    }
+}
+surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
+{
+    A     0.05964814;
+    B     0;
+    Tc    916.81;
+    n     0.961774;
+    Tmin  440.0;
+    Tmax  595.9;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-9.4317824 0.70207572 -0.00059617342 1.9894681e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -441767.5;      // J/mol ideal gas [network, indicative only]
+    s_298     389.528;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 83117.0; }
+}

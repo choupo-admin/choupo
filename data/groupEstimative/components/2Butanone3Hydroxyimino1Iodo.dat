@@ -1,0 +1,70 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-Butanone, 3-hydroxyimino-1-iodo-  (C4H6INO2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        2Butanone3Hydroxyimino1Iodo;
+formula     C4H6INO2;
+reviewStatus interim;
+InChIKey    QCBWFZKJGGRXAW-UHFFFAOYSA-N;
+MW          227.001;      // g/mol [origin=calculated method=formula-sum]
+Tc          735.97;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          40.621;      // bar [origin=predictive method=joback]
+omega       0.8864;      // -   [origin=derived method=lee-kesler]
+Tb          537.79;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      57179.1;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.7330862  2164.0903  -80.01);
+    Trange        (200.0  557.8);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (2253.8689 -1.7918149 0.00056475087);
+    Trange        (200.0  537.8);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.35372;
+        B     2362.4568;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  537.8;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.7478092;
+        D     -0.00085409;
+        E     0;
+        Tmin  200.0;
+        Tmax  537.8;
+    }
+}
+surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
+{
+    A     0.072834527;
+    B     0;
+    Tc    827.37;
+    n     1.00389;
+    Tmin  200.0;
+    Tmax  537.8;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (19.167149 0.441084 -0.00027811898 6.2806727e-08);
+    Trange        (298.15  1000);
+}

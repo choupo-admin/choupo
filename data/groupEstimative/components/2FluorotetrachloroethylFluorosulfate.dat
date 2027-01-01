@@ -1,0 +1,67 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-fluorotetrachloroethyl fluorosulfate  (C2Cl4F2O3S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        2FluorotetrachloroethylFluorosulfate;
+formula     C2Cl4F2O3S;
+reviewStatus interim;
+InChIKey    ALAPOPIKAOFUAZ-UHFFFAOYSA-N;
+MW          283.875;      // g/mol [origin=calculated method=formula-sum]
+Tb          440.72;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      41154.3;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.2645059  1638.8395  -55.9087);
+    Trange        (200.0  460.7);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (2339.5196 -1.6845402 0.00050140147);
+    Trange        (200.0  440.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.1887343  0.00117517  0);
+    Trange        (200.0  440.7);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -11.876345;
+        B     1978.0122;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  440.7;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.921652;
+        D     -0.00134575;
+        E     0;
+        Tmin  200.0;
+        Tmax  440.7;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.068101887;
+    B     0;
+    Tc    678.03;
+    n     1.19516;
+    Tmin  200.0;
+    Tmax  440.7;
+}

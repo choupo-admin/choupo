@@ -1,0 +1,63 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,2ʹ,6,2ʹʹ-terpyridine  (C15H11N3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        2262Terpyridine_JFJNVIPVOCESGZUHFFFAOYSA;
+formula     C15H11N3;
+reviewStatus interim;
+InChIKey    JFJNVIPVOCESGZ-UHFFFAOYSA-N;
+MW          233.274;      // g/mol [origin=calculated method=formula-sum]
+Tc          957.14;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          35.558;      // bar [origin=predictive method=joback]
+omega       0.7233;      // -   [origin=derived method=lee-kesler]
+Tb          690.06;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      64537.0;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.0551387  2316.3107  -118.047);
+    Trange        (200.0  710.1);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1531.2676 -1.3449916 0.00044126014);
+    Trange        (200.0  690.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.5494308  0.00121878  0);
+    Trange        (200.0  690.1);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.9362;
+        B     3090.5452;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  690.1;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.075889868;
+    B     0;
+    Tc    1061.63;
+    n     1.73632;
+    Tmin  200.0;
+    Tmax  690.1;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-78.67164 1.3239747 -0.0010274803 3.1561167e-07);
+    Trange        (298.15  1000);
+}

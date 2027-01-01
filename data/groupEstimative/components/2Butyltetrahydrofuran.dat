@@ -35,6 +35,7 @@ groups
 aliases     ( "2-butyloxolane" "octane, 1,4-epoxy-" "furan, 2-butyltetrahydro-" "1,4-epoxyoctane" "2-butyl-tetrahydrofuran" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -279970.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     365.89;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-33090.0
 }

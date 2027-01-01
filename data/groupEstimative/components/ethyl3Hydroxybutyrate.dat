@@ -1,40 +1,92 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: ethyl 3-hydroxybutyrate  (C6H12O3, CAS 5405-41-4)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: ethyl 3-hydroxybutanoate  (C6H12O3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        ethyl3Hydroxybutyrate;
 formula     C6H12O3;
+reviewStatus interim;
 CAS         5405-41-4;
 InChIKey    OMSUIQOIVADKIM-UHFFFAOYSA-N;
 MW          132.159;      // g/mol [origin=calculated method=formula-sum]
-Tc          658.27;      // K   [origin=predictive method=joback]
+Tc          609.85;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          35.054;      // bar [origin=predictive method=joback]
-omega       0.9013;      // -   [origin=predictive method=lee-kesler]
-Tb          486.84;      // K   [origin=predictive method=joback]
-HvapTb      52648.0;      // J/mol [origin=predictive method=joback]
+omega       0.9013;      // -   [origin=derived method=lee-kesler]
+Tb          451.03;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      48823.9;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network anchored to measurements
+    // sources: doi:10.1016/j.tca.2005.03.021
+    coefficients  (4.7453542  1791.9077  -72.9601);
+    Trange        (250.0  471.0);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1339.1208 -1.1879983 0.00041367126);
+    Trange        (250.0  451.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.0466539  0.00190593  0);
+    Trange        (250.0  451.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -13.679942;
+        B     2421.8254;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  250.0;
+        Tmax  451.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.5109946;
+        D     -0.00117692;
+        E     0;
+        Tmin  250.0;
+        Tmax  451.0;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.057784012;
+    B     0;
+    Tc    693.89;
+    n     1.12867;
+    Tmin  250.0;
+    Tmax  451.0;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (26.452 0.55894 -0.0002416 1.24e-08);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (5.9139018 0.65568438 -0.00036753303 7.2936126e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -656853.5;      // J/mol ideal gas [network, indicative only]
+    s_298     483.583;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 60136.4; }
 }
 groups
 {
     unifac ( { group CH3; count 2; } { group CH2; count 1; } { group CH; count 1; } { group OH; count 1; } { group CH2COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 1; } { group CH; count 1; } { group CH2COO; count 1; } { group OH_s; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group CH2; count 2; } { group CH; count 1; } { group OH; count 1; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "ethyl 3-oxidanylbutanoate" "ethyl 3-hydroxybutanoate" "butanoic acid, 3-hydroxy-, ethyl ester" "butyric acid, 3-hydroxy-, ethyl ester" "ethyl beta-hydroxybutyrate" "ethyl dl-3-hydroxybutyrate" "ethyl (1)-3-hydroxybutyrate" "ethyl 3-hydroxybutyrate (natural)" "agn-pc-00gt2v" "3-hydroxy-butyric acid ethyl ester" "dl-3-hydroxybutyric acid ethyl ester" "butanoic acid, 3-hydroxy-, ethyl ester, (.+/-.)-" );
-standardThermochemistry
-{
-    dHf_298   -641960.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     482.36;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-449990.0
-}

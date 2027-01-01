@@ -1,0 +1,11 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Ergostine  (C34H37N5O5)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        ergostine;
+formula     C34H37N5O5;
+reviewStatus interim;
+InChIKey    BOLCFGMGGWCOOE-CTTKVJGISA-N;
+MW          595.700;      // g/mol [origin=calculated method=formula-sum]

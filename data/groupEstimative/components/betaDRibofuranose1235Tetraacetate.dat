@@ -11,16 +11,8 @@ formula     C13H18O9;
 CAS         13035-61-5;
 InChIKey    IHNHAHWGVLXCCI-FDYHWXHSSA-N;
 MW          318.278;      // g/mol [origin=calculated method=formula-sum]
-Tc          956.75;      // K   [origin=predictive method=joback]
-Pc          17.743;      // bar [origin=predictive method=joback]
-omega       1.1038;      // -   [origin=predictive method=lee-kesler]
-Tb          758.14;      // K   [origin=predictive method=joback]
-HvapTb      78000.0;      // J/mol [origin=predictive method=joback]
+// Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
 
-vaporPressure
-{
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
-}
 idealGasHeatCapacity
 {
     model         polynomial;   // J/(mol K), T in K [est: joback_gc]
@@ -35,6 +27,7 @@ groups
 aliases     ( "[(2r,3r,4r,5s)-3,4,5-triacetyloxyoxolan-2-yl]methyl ethanoate" "tetra-o-acetyl-beta-d-ribofuranose" "1,2,3,5-tetra-o-acetyl-beta-d-ribofuranose" "tetra-o-acetyl-b-d-ribofuranose" "1,2,3,5-tetraacetyl-beta-d-ribofuranose" "tetraacetylribofuranose" "tetraacetylribose" "ribofuranose tetraacetate" "beta(r)-d-tetraacetyl ribose" "a-d-ribofuranose, tetraacetate" "ss-d-ribofuranose, tetraacetate" "tetraacetyl-beta-d-ribofuranoside" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1713310.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     638.7;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-1255600.0
 }

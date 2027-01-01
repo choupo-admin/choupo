@@ -1,0 +1,38 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Medrogestone  (C23H32O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        medrogestone_HCFSGRMEEXUOSSJXEXPEPMSA;
+formula     C23H32O2;
+reviewStatus interim;
+InChIKey    HCFSGRMEEXUOSS-JXEXPEPMSA-N;
+MW          340.507;      // g/mol [origin=calculated method=formula-sum]
+Tc          942.86;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          15.117;      // bar [origin=predictive method=joback]
+omega       0.8304;      // -   [origin=derived method=lee-kesler]
+Tb          735.59;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      48567.1;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (2.9385402  1834.6543  -110.033);
+    Trange        (200.0  755.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  6.2455938  0.00045338  0);
+    Trange        (200.0  735.6);
+}
+surfaceTension   // network, screening only
+{
+    A     0.058154211;
+    B     0;
+    Tc    1131.68;
+    n     1.72012;
+    Tmin  200.0;
+    Tmax  735.6;
+}

@@ -1,40 +1,78 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: diphenyl phthalate  (C20H14O4, CAS 84-62-8)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: diphenyl phthalate  (C20H14O4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        diphenylPhthalate;
 formula     C20H14O4;
+reviewStatus interim;
 CAS         84-62-8;
 InChIKey    DWNAQMUDCDVSLT-UHFFFAOYSA-N;
 MW          318.328;      // g/mol [origin=calculated method=formula-sum]
-Tc          1113.87;      // K   [origin=predictive method=joback]
+Tc          951.93;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          21.633;      // bar [origin=predictive method=joback]
-omega       0.9664;      // -   [origin=predictive method=lee-kesler]
-Tb          858.66;      // K   [origin=predictive method=joback]
-HvapTb      82418.0;      // J/mol [origin=predictive method=joback]
+omega       0.9664;      // -   [origin=derived method=lee-kesler]
+Tb          733.83;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      64050.4;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.7698028  2280.5225  -127.963);
+    Trange        (350.0  753.8);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1526.6238 -1.205946 0.00034940527);
+    Trange        (350.0  733.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.9182418  0.00112176  0);
+    Trange        (350.0  733.8);
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -2.1057654;
+        D     0.00055412;
+        E     0;
+        Tmin  350.0;
+        Tmax  733.8;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.063122052;
+    B     0;
+    Tc    1128.96;
+    n     1.50564;
+    Tmin  350.0;
+    Tmax  733.8;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-51.89 1.498 -0.00090156 1.642e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-75.022186 1.7134989 -0.0013255086 4.1030261e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -344031.5;      // J/mol ideal gas [network, indicative only]
+    s_298     667.933;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 115833.0; }
 }
 groups
 {
     unifac ( { group ACH; count 14; } { group AC; count 4; } { group COO; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 14; } { group AC; count 4; } { group COO; count 2; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group dCH_ring; count 14; } { group dC_ring; count 4; } { group COO; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "diphenyl benzene-1,2-dicarboxylate" "phenyl phthalate" "phthalic acid, diphenyl ester" "1,2-benzenedicarboxylic acid, diphenyl ester" "phthalic acid diphenyl ester" "1,2-benzenedicarboxylic acid, 1,2-diphenyl ester" "phenyl 2-(phenoxycarbonyl)benzoate" "m331" );
-standardThermochemistry
-{
-    dHf_298   -392570.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     712.19;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-175620.0
-}

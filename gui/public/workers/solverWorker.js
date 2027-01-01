@@ -171,6 +171,53 @@ function installData(FS, data) {
   }
 }
 
+//  THE PREDICTED CATALOGUE, ONE RECORD AT A TIME.  A case that declares
+//  `speciesTables ( predicted );` may name a component whose record exists only
+//  in data/groupEstimative/components.  Those records are served in packages
+//  (gui/scripts/predictedCatalogue.mjs); this fetches the packages of the names
+//  the case lists and writes the records where the engine looks for them.  The
+//  engine still decides: a name found nowhere is refused by the engine, by name.
+const PREDICTED_SHARDS = 512;   // = SHARDS in gui/scripts/predictedCatalogue.mjs
+function fnv1a(name) {
+  let h = 0x811c9dc5;
+  for (const b of new TextEncoder().encode(name)) h = Math.imul(h ^ b, 0x01000193) >>> 0;
+  return h;
+}
+
+//  The names to ask for: every `components ( ... )` list of a case that declares
+//  the predicted catalogue, less what the case and the standards already hold.
+function predictedNames(files, standards) {
+  const texts = Object.entries(files)
+    .filter(([path, body]) => typeof body === "string" && !path.endsWith(".csv"))
+    .map(([, body]) => body.replace(/\/\*[\s\S]*?\*\//g, " ").replace(/\/\/[^\n]*/g, " "));
+  if (!texts.some((t) => /\bspeciesTables\s*\([^)]*\bpredicted\b[^)]*\)/.test(t))) return [];
+  const own = new Set(Object.keys(files)
+    .map((p) => (/(?:^|\/)components\/([^/]+)\.dat$/.exec(p) || [])[1]).filter(Boolean));
+  const out = new Set();
+  for (const t of texts)
+    for (const m of t.matchAll(/\bcomponents\s*\(([^)]*)\)/g))
+      for (const n of m[1].split(/\s+/))
+        if (n && !own.has(n) && !standards.has(n)) out.add(n);
+  return [...out];
+}
+
+const predictedCache = {};
+async function predictedRecords(names) {
+  const found = {};
+  for (const name of names) {
+    const shard = fnv1a(name) % PREDICTED_SHARDS;
+    predictedCache[shard] = predictedCache[shard] || (async () => {
+      const url = new URL(`../predicted/s/${shard}.json`, self.location.href).href;
+      const res = await fetch(url, { cache: "no-cache" });
+      if (!res.ok) throw new Error(`HTTP ${res.status} fetching ${url}`);
+      return res.json();
+    })().catch((e) => { delete predictedCache[shard]; throw e; });
+    const pack = await predictedCache[shard];
+    if (Object.prototype.hasOwnProperty.call(pack, name)) found[name] = pack[name];
+  }
+  return found;
+}
+
 self.postMessage({ type: "log", line: "[worker] booted, awaiting run message" });
 
 //  THE CATALOGUE A DOWNLOADED CASE CARRIES (contract K4, docs/design/
@@ -249,6 +296,9 @@ self.addEventListener("message", async (e) => {
     const factory = await loadFactory(binary);
     const data = await loadData();
     self.postMessage({ type: "log", line: "[worker] glue + catalogue loaded; invoking factory..." });
+    const standards = new Set(data.files
+      .map((f) => (/^\/data\/standards\/components\/([^/]+)\.dat$/.exec(f.filename) || [])[1]).filter(Boolean));
+    const predicted = await predictedRecords(predictedNames(msg.files || {}, standards));
 
     const log = (s) => self.postMessage({ type: "log", line: s });
     factory({
@@ -284,6 +334,10 @@ self.addEventListener("message", async (e) => {
                 ensureDir("/case/" + relPath.substring(0, lastSlash));
               }
               FS.writeFile("/case/" + relPath, body);
+            }
+            for (const [name, text] of Object.entries(predicted)) {
+              ensureDir("/data/groupEstimative/components");
+              FS.writeFile(`/data/groupEstimative/components/${name}.dat`, text);
             }
             log("[worker] preRun: MEMFS prepared (" + Object.keys(msg.files).length + " files)");
           } catch (err) {

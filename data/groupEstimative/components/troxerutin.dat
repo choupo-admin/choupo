@@ -1,0 +1,12 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Troxerutin  (C33H42O19)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        troxerutin;
+formula     C33H42O19;
+reviewStatus interim;
+InChIKey    IYVFNTXFRYQLRP-VVSTWUKXSA-N;
+MW          742.680;      // g/mol [origin=calculated method=formula-sum]
+Tm          441.83;      // K   [origin=measured doi=10.1016/j.jct.2016.09.015]

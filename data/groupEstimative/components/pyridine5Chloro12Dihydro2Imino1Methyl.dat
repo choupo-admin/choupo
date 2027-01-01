@@ -1,0 +1,67 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyridine, 5-chloro-1,2-dihydro-2-imino-1-methyl-  (C6H7ClN2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        pyridine5Chloro12Dihydro2Imino1Methyl;
+formula     C6H7ClN2;
+reviewStatus interim;
+InChIKey    FPYMNLZHTALCAA-UHFFFAOYSA-N;
+MW          142.586;      // g/mol [origin=calculated method=formula-sum]
+Tb          618.08;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      62164.4;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.4000219  2271.8127  -101.086);
+    Trange        (200.0  638.1);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1651.2385 -1.5337997 0.00053576412);
+    Trange        (200.0  618.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.9664078  0.00161621  0);
+    Trange        (200.0  618.1);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.598348;
+        B     2864.4756;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  618.1;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.076648302;
+    B     0;
+    Tc    950.89;
+    n     1.2968;
+    Tmin  200.0;
+    Tmax  618.1;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-15.61876 0.59812089 -0.00042542559 1.1857085e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   138830.5;      // J/mol ideal gas [network, indicative only]
+    s_298     378.304;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 41353.0; }
+}

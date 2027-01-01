@@ -1,0 +1,11 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Ammelide  (C3H4N4O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        ammelide;
+formula     C3H4N4O2;
+reviewStatus interim;
+InChIKey    YSKUZVBSHIWEFK-UHFFFAOYSA-N;
+MW          128.091;      // g/mol [origin=calculated method=formula-sum]

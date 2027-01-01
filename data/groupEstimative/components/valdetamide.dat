@@ -1,25 +1,73 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: valdetamide  (C9H17NO, CAS 512-48-1)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 2,2-Diethyl-4-pentenamide  (C9H17NO)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        valdetamide;
 formula     C9H17NO;
+reviewStatus interim;
 CAS         512-48-1;
 InChIKey    LOMDVEFCNVDZMZ-UHFFFAOYSA-N;
 MW          155.241;      // g/mol [origin=calculated method=formula-sum]
-Tc          725.50;      // K   [origin=predictive method=joback]
+Tc          746.54;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          27.672;      // bar [origin=predictive method=joback]
-omega       0.6278;      // -   [origin=predictive method=lee-kesler]
-Tb          525.37;      // K   [origin=predictive method=joback]
-HvapTb      51049.0;      // J/mol [origin=predictive method=joback]
+omega       0.6278;      // -   [origin=derived method=lee-kesler]
+Tb          540.61;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      59591.7;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.8331781  2188.0939  -87.348);
+    Trange        (350.0  560.6);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1254.7782 -1.053583 0.00033466577);
+    Trange        (350.0  540.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.2653315  0.0016749  0);
+    Trange        (350.0  540.6);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -14.175505;
+        B     2928.9888;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  350.0;
+        Tmax  540.6;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.5600076;
+        D     -0.00098397;
+        E     0;
+        Tmin  350.0;
+        Tmax  540.6;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.047776651;
+    B     0;
+    Tc    831.70;
+    n     0.950155;
+    Tmin  350.0;
+    Tmax  540.6;
 }
 idealGasHeatCapacity
 {
@@ -27,14 +75,16 @@ idealGasHeatCapacity
     coefficients  (-18.907 0.99854 -0.0006852 1.8716e-07);
     Trange        (200 1000);
 }
-groups
-{
-    unifac ( { group CH3; count 2; } { group CH2; count 3; } { group C; count 1; } { group CH2=CH; count 1; } { group CONH2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
-    joback ( { group CH3; count 2; } { group CH2; count 3; } { group C; count 1; } { group dCH2; count 1; } { group dCH; count 1; } { group CdO; count 1; } { group NH2; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
-}
-aliases     ( "2,2-diethylpent-4-enamide" "epinoval" "novonal" "4-pentenamide, 2,2-diethyl-" "2,2-diethyl-4-pentenamide" "diethylallylacetamide" "valdetamidum [latin]" "diaethylallylacetamide [german]" "valdetamida" "valdetamidum" "valdetamide [inn]" "diaethylallylacetamide" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -191200.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     541.39;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=53110.0
 }
+groups
+{
+    unifac ( { group CH3; count 2; } { group CH2; count 3; } { group C; count 1; } { group CH2=CH; count 1; } { group CONH2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 3; } { group C; count 1; } { group CH2=CH; count 1; } { group CONH2; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group CH2; count 3; } { group C; count 1; } { group dCH2; count 1; } { group dCH; count 1; } { group CdO; count 1; } { group NH2; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2,2-diethylpent-4-enamide" "epinoval" "novonal" "4-pentenamide, 2,2-diethyl-" "2,2-diethyl-4-pentenamide" "diethylallylacetamide" "valdetamidum [latin]" "diaethylallylacetamide [german]" "valdetamida" "valdetamidum" "valdetamide [inn]" "diaethylallylacetamide" );

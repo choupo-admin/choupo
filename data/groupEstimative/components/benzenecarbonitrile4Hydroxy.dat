@@ -1,0 +1,70 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: benzenecarbonitrile, 4-hydroxy-  (C7H5NO)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        benzenecarbonitrile4Hydroxy;
+formula     C7H5NO;
+reviewStatus interim;
+InChIKey    CVNOWLNNPYYEOH-UHFFFAOYSA-N;
+MW          119.123;      // g/mol [origin=calculated method=formula-sum]
+Tc          802.14;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          48.562;      // bar [origin=predictive method=joback]
+omega       0.6472;      // -   [origin=derived method=lee-kesler]
+Tb          558.33;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      58114.5;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.5411311  2112.3944  -92.5707);
+    Trange        (390.0  578.3);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1546.6807 -1.2036104 0.00035538376);
+    Trange        (390.0  558.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.7879627  0.00183958  0);
+    Trange        (390.0  558.3);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -11.701177;
+        B     2293.0681;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  390.0;
+        Tmax  558.3;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.7252666;
+        D     -0.00016117;
+        E     0;
+        Tmin  390.0;
+        Tmax  558.3;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.05918722;
+    B     0;
+    Tc    858.96;
+    n     0.5345;
+    Tmin  390.0;
+    Tmax  558.3;
+}

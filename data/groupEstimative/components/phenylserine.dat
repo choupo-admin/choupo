@@ -1,0 +1,44 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Phenylserine  (C9H11NO3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        phenylserine;
+formula     C9H11NO3;
+reviewStatus interim;
+InChIKey    CXIYBDIJKQJUMN-QMMMGPOBSA-N;
+MW          181.191;      // g/mol [origin=calculated method=formula-sum]
+Tc          824.84;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          41.677;      // bar [origin=predictive method=joback]
+omega       1.4357;      // -   [origin=derived method=lee-kesler]
+Tb          637.64;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      73585.3;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.6576046  2289.0931  -145.558);
+    Trange        (200.0  657.6);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1778.2315 -1.8324165 0.00068979252);
+    Trange        (200.0  637.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.4933898  0.00115133  0);
+    Trange        (200.0  637.6);
+}
+surfaceTension   // network, screening only
+{
+    A     0.080094329;
+    B     0;
+    Tc    980.98;
+    n     1.3357;
+    Tmin  200.0;
+    Tmax  637.6;
+}

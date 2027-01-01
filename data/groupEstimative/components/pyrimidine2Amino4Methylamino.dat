@@ -1,0 +1,32 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyrimidine, 2-amino-4-methylamino-  (C5H8N4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        pyrimidine2Amino4Methylamino;
+formula     C5H8N4;
+reviewStatus interim;
+InChIKey    ZYRZYWIROWSDLB-UHFFFAOYSA-N;
+MW          124.147;      // g/mol [origin=calculated method=formula-sum]
+Tb          714.87;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      75651.8;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.3121077  2398.3118  -157.946);
+    Trange        (200.0  734.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.1535899  0.00134211  0);
+    Trange        (200.0  714.9);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-9.2551038 0.45632039 -0.00027483181 5.4517971e-08);
+    Trange        (298.15  1000);
+}

@@ -1,0 +1,61 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: ethane, 1-(N-hydroxy)amidino-2-methylamino-  (C4H11N3O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        ethane1NHydroxyAmidino2Methylamino;
+formula     C4H11N3O;
+reviewStatus interim;
+InChIKey    PHRUWATXNWJXMZ-UHFFFAOYSA-N;
+MW          117.152;      // g/mol [origin=calculated method=formula-sum]
+Tb          603.57;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      71926.3;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.9376012  2358.5592  -125.346);
+    Trange        (200.0  623.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.118366  0.0015414  0);
+    Trange        (200.0  603.6);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -18.875664;
+        B     5385.6074;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  603.6;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.1113648;
+        D     -0.00118956;
+        E     0;
+        Tmin  200.0;
+        Tmax  603.6;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.081913891;
+    B     0;
+    Tc    928.57;
+    n     1.43912;
+    Tmin  200.0;
+    Tmax  603.6;
+}

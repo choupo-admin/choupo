@@ -1,40 +1,91 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 3-bromophenol  (C6H5BrO, CAS 591-20-8)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: phenol, 3-bromo-  (C6H5BrO)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        3Bromophenol;
 formula     C6H5BrO;
+reviewStatus interim;
 CAS         591-20-8;
 InChIKey    MNOJRWOWILAHAV-UHFFFAOYSA-N;
 MW          173.009;      // g/mol [origin=calculated method=formula-sum]
-Tc          762.27;      // K   [origin=predictive method=joback]
+Tc          768.03;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          64.515;      // bar [origin=predictive method=joback]
-omega       0.5510;      // -   [origin=predictive method=lee-kesler]
-Tb          510.34;      // K   [origin=predictive method=joback]
-HvapTb      50675.0;      // J/mol [origin=predictive method=joback]
+omega       0.5510;      // -   [origin=derived method=lee-kesler]
+Tb          514.20;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      54713.4;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.7034343  2041.7242  -79.5813);
+    Trange        (310.0  534.2);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (2014.5069 -1.4057216 0.00039074342);
+    Trange        (310.0  514.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.7760757  0.00186888  0);
+    Trange        (310.0  514.2);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.558074;
+        B     2477.9167;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  310.0;
+        Tmax  514.2;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -2.0305932;
+        D     -0.00012579;
+        E     0;
+        Tmin  310.0;
+        Tmax  514.2;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.060213787;
+    B     0;
+    Tc    791.08;
+    n     0.614941;
+    Tmin  310.0;
+    Tmax  514.2;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-37.2 0.6877 -0.00066156 2.529e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-16.530319 0.56212721 -0.00045808709 1.5137654e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -79186.0;      // J/mol ideal gas [network, indicative only]
+    s_298     337.660;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 67687.0; }
 }
 groups
 {
     unifac ( { group ACH; count 4; } { group AC; count 1; } { group ACOH; count 1; } { group Br; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 4; } { group AC; count 1; } { group ACOH; count 1; } { group Br; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group dCH_ring; count 4; } { group dC_ring; count 2; } { group Br; count 1; } { group OH_phenol; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "3-bromanylphenol" "m-bromophenol" "phenol, 3-bromo-" "3-bromo phenol" "phenol, m-bromo-" "3 bromophenol" "3-bromo-phenol" "3-brom-phenol" "3-bromo-1-hydroxybenzene" "l495" "b3r" );
-standardThermochemistry
-{
-    dHf_298   -81620.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     360.81;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-28250.0
-}

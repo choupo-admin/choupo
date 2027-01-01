@@ -30,11 +30,13 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 1; } { group CH2; count 3; } { group CH; count 1; } { group FCH2O; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group c-CH2OCH2; count 1; } { group c-CH2; count 2; } { group c-CH; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2_ring; count 4; } { group CH_ring; count 1; } { group O_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "3-methyloxane" "2h-pyran, tetrahydro-3-methyl-" "tetrahydro-3-methyl-2h-pyran" "2h-pyran,tetrahydro-3-methyl-" "pyran,tetrahydro-3-methyl- (7ci);3-methyloxane;3-methyltetrahydropyran;tetrahydro-3-methylpyran;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -244850.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     307.91;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-62030.0
 }

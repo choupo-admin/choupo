@@ -1,0 +1,38 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 11-beta-Hydroxypregna-1,4,16-triene-3,20-dione  (C21H26O3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        11BetaHydroxypregna1416Triene320Dione;
+formula     C21H26O3;
+reviewStatus interim;
+InChIKey    UVOTVQIUSZDLAM-GGLFOPPFSA-N;
+MW          326.436;      // g/mol [origin=calculated method=formula-sum]
+Tc          885.40;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          18.953;      // bar [origin=predictive method=joback]
+omega       1.2198;      // -   [origin=derived method=lee-kesler]
+Tb          705.57;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      34790.8;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (2.2993955  1441.2199  -77.2248);
+    Trange        (460.0  725.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  6.4648632  -0.00014078  0);
+    Trange        (460.0  705.6);
+}
+surfaceTension   // network, screening only
+{
+    A     0.056096093;
+    B     0;
+    Tc    1085.49;
+    n     1.57685;
+    Tmin  460.0;
+    Tmax  705.6;
+}

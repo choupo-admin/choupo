@@ -1,0 +1,64 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Benzoylsalicylic acid  (C14H10O4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        benzoylsalicylicAcid;
+formula     C14H10O4;
+reviewStatus interim;
+InChIKey    QSOVSKMNRYAVJR-UHFFFAOYSA-N;
+MW          242.230;      // g/mol [origin=calculated method=formula-sum]
+Tc          856.19;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          30.156;      // bar [origin=predictive method=joback]
+omega       1.0461;      // -   [origin=derived method=lee-kesler]
+Tb          650.60;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      72245.3;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.584905  2352.0337  -136.963);
+    Trange        (490.0  670.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.5565452  0.00138006  0);
+    Trange        (490.0  650.6);
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.860087;
+        D     -6.1e-06;
+        E     0;
+        Tmin  490.0;
+        Tmax  650.6;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.056313511;
+    B     0;
+    Tc    1000.92;
+    n     1.06236;
+    Tmin  490.0;
+    Tmax  650.6;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-38.677558 1.2163816 -0.00092311679 2.7820385e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -504061.0;      // J/mol ideal gas [network, indicative only]
+    s_298     545.563;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 117228.0; }
+}

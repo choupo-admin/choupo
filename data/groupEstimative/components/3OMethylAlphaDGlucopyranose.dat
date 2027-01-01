@@ -11,16 +11,8 @@ formula     C7H14O6;
 CAS         13224-94-7;
 InChIKey    SCBBSJMAPKXHAH-OVHBTUCOSA-N;
 MW          194.183;      // g/mol [origin=calculated method=formula-sum]
-Tc          958.41;      // K   [origin=predictive method=joback]
-Pc          45.964;      // bar [origin=predictive method=joback]
-omega       2.2549;      // -   [origin=predictive method=lee-kesler]
-Tb          778.72;      // K   [origin=predictive method=joback]
-HvapTb      104005.0;      // J/mol [origin=predictive method=joback]
+// Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
 
-vaporPressure
-{
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
-}
 idealGasHeatCapacity
 {
     model         polynomial;   // J/(mol K), T in K [est: joback_gc]
@@ -35,6 +27,7 @@ groups
 aliases     ( "(2s,3r,4s,5r,6r)-6-(hydroxymethyl)-4-methoxy-oxane-2,3,5-triol" "(2s,3r,4s,5r,6r)-6-(hydroxymethyl)-4-methoxyoxane-2,3,5-triol" "3-o-methylglucose" "3-o-methyl-" "a-d-glucopyranose" "alpha-d-glucopyranose, 3-o-methyl-" "(2s,3r,4s,5r,6r)-6-(hydroxymethyl)-4-methoxytetrahydro-2h-pyran-2,3,5-triol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1087990.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     392.23;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-736730.0
 }

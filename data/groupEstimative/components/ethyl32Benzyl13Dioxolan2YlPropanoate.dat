@@ -14,7 +14,7 @@ MW          264.321;      // g/mol [origin=calculated method=formula-sum]
 Tc          921.52;      // K   [origin=predictive method=joback]
 Pc          22.355;      // bar [origin=predictive method=joback]
 omega       0.8232;      // -   [origin=predictive method=lee-kesler]
-Tb          697.12;      // K   [origin=predictive method=joback]
+Tb          697.12;      // K   [origin=predictive method=joback]  indicative only: Joback runs 40-60 K high here
 HvapTb      66793.0;      // J/mol [origin=predictive method=joback]
 
 vaporPressure
@@ -35,6 +35,7 @@ groups
 aliases     ( "ethyl 3-[2-(phenylmethyl)-1,3-dioxolan-2-yl]propanoate" "ethyl 4-ethylenedioxy-5-phenylvalerate" "ethyl 2-benzyl-1,3-dioxolane-2-propionate" "1,3-dioxolane-2-propanoic acid, 2-(phenylmethyl)-, ethyl ester" "ethyl-4-ethylenedioxy-5-phenyl valerate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -621960.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     601.64;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-263720.0
 }

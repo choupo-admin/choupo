@@ -1,0 +1,57 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1-methyltetrazole  (C2H4N4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        1Methyltetrazole;
+formula     C2H4N4;
+reviewStatus interim;
+InChIKey    OMAFFHIGWTVZOH-UHFFFAOYSA-N;
+MW          84.082;      // g/mol [origin=calculated method=formula-sum]
+Tc          764.75;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          75.746;      // bar [origin=predictive method=joback]
+omega       0.4189;      // -   [origin=derived method=lee-kesler]
+Tb          491.16;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      45064.6;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.3170738  1904.953  -49.3121);
+    Trange        (320.0  511.2);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1521.167 -1.7142818 0.00069872991);
+    Trange        (320.0  491.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.6867014  0.00145744  0);
+    Trange        (320.0  491.2);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.41217;
+        B     1862.2874;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  320.0;
+        Tmax  491.2;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.072259255;
+    B     0;
+    Tc    764.75;
+    n     1.12612;
+    Tmin  320.0;
+    Tmax  491.2;
+}

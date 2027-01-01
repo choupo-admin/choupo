@@ -1,0 +1,48 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: purine, 6,7-dimethyl-2-methylthio-  (C8H10N4S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        purine67Dimethyl2Methylthio;
+formula     C8H10N4S;
+reviewStatus interim;
+InChIKey    BLSRYZXFNUMONN-UHFFFAOYSA-N;
+MW          194.256;      // g/mol [origin=calculated method=formula-sum]
+Tc          1022.64;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          43.974;      // bar [origin=predictive method=joback]
+omega       0.7617;      // -   [origin=derived method=lee-kesler]
+Tb          730.25;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      55959.9;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.4595911  2176.379  -100.128);
+    Trange        (200.0  750.3);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1610.8985 -1.6242055 0.00058595418);
+    Trange        (200.0  730.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.4279844  0.00138786  0);
+    Trange        (200.0  730.3);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -15.855695;
+        B     3672.8484;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  730.3;
+    }
+}

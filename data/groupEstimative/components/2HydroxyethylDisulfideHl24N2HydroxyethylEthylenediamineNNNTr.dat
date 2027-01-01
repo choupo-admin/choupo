@@ -1,0 +1,63 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-Hydroxyethyl disulfide hl24 N-(2-Hydroxyethyl)-ethylenediamine-N,N,N “triacetic acid  (C4H10O2S2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        2HydroxyethylDisulfideHl24N2HydroxyethylEthylenediamineNNNTr;
+formula     C4H10O2S2;
+reviewStatus interim;
+InChIKey    KYNFOMQIXZUKRK-UHFFFAOYSA-N;
+MW          154.242;      // g/mol [origin=calculated method=formula-sum]
+Tc          810.37;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          52.207;      // bar [origin=predictive method=joback]
+omega       1.4124;      // -   [origin=derived method=lee-kesler]
+Tb          617.20;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      63807.1;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.4391514  2246.5388  -110.474);
+    Trange        (300.0  637.2);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1551.2552 -1.2860657 0.00040156409);
+    Trange        (300.0  617.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.2937263  0.00174871  0);
+    Trange        (300.0  617.2);
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.4349628;
+        D     -0.00034036;
+        E     0;
+        Tmin  300.0;
+        Tmax  617.2;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.079014078;
+    B     0;
+    Tc    949.54;
+    n     1.29384;
+    Tmin  300.0;
+    Tmax  617.2;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (39.146591 0.49238976 -0.00021132781 9.962924e-09);
+    Trange        (298.15  1000);
+}

@@ -1,0 +1,17 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Formononetin  (C16H12O4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        formononetin;
+formula     C16H12O4;
+reviewStatus interim;
+InChIKey    HKQYGTCOTHHOMP-UHFFFAOYSA-N;
+MW          268.268;      // g/mol [origin=calculated method=formula-sum]
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.8583898  0.00091282  0);
+    Trange        (530.0  560.0);
+}

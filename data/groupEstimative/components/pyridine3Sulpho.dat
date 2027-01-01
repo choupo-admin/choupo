@@ -1,0 +1,20 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyridine, 3-sulpho-  (C5H5NO3S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        pyridine3Sulpho;
+formula     C5H5NO3S;
+reviewStatus interim;
+InChIKey    DVECLMOWYVDJRM-UHFFFAOYSA-N;
+MW          159.159;      // g/mol [origin=calculated method=formula-sum]
+Tb          614.40;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      62673.0;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.3926358  2219.1651  -108.54);
+    Trange        (200.0  634.4);
+}

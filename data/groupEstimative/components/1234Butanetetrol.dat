@@ -1,40 +1,65 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 1,2,3,4-butanetetrol  (C4H10O4, CAS 149-32-6)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 1,2,3,4-Butanetetrol  (C4H10O4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        1234Butanetetrol;
 formula     C4H10O4;
+reviewStatus interim;
 CAS         149-32-6;
 InChIKey    UNXHWFMMPAWVPI-UHFFFAOYSA-N;
-MW          122.12;      // g/mol [origin=calculated method=formula-sum]
-Tc          820.15;      // K   [origin=predictive method=joback]
+MW          122.120;      // g/mol [origin=calculated method=formula-sum]
+Tc          811.17;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          67.407;      // bar [origin=predictive method=joback]
-omega       2.3717;      // -   [origin=predictive method=lee-kesler]
-Tb          658.96;      // K   [origin=predictive method=joback]
-HvapTb      90438.0;      // J/mol [origin=predictive method=joback]
+omega       2.3717;      // -   [origin=derived method=lee-kesler]
+Tb          651.75;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      67331.1;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.3254018  2253.6906  -130.02);
+    Trange        (400.0  671.7);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1945.4683 -2.2310761 0.00086302258);
+    Trange        (400.0  651.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // measured-fit
+    // sources: doi:10.1016/j.jct.2017.08.004
+    coefficients  (0  0  5.8774499  -1.215e-05  0);
+    Trange        (400.0  651.7);
+}
+surfaceTension   // network, screening only
+{
+    A     0.10642431;
+    B     0;
+    Tc    1002.68;
+    n     1.65576;
+    Tmin  400.0;
+    Tmax  651.7;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (17.052 0.5316 -0.0003218 7.46e-08);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (32.992074 0.48565497 -0.00020747872 1.0994374e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -745370.0;      // J/mol ideal-gas [origin=predictive method=joback]
+    s_298     496.3;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-569360.0
 }
 groups
 {
     unifac ( { group CH2; count 2; } { group CH; count 2; } { group OH; count 4; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 2; } { group CH; count 2; } { group OH_p; count 2; } { group OH_s; count 2; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2; count 2; } { group CH; count 2; } { group OH; count 4; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "butane-1,2,3,4-tetrol" "dl-threitol" "erythrite" "erythrol" "erythrol (van)" "dl-1,2,3,4-butanetetrol" "l-threitol" "butane-1,2,3,4-tetraol" "antierythrite" "paycite" "1,2,3,4-butanetetrol, (2r,3s)-rel-" "1,2,3,4-butanetetrol, [s-(r*,r*)]-" );
-standardThermochemistry
-{
-    dHf_298   -745370.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     496.3;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-569360.0
-}

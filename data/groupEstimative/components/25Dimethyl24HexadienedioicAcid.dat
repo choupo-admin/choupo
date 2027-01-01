@@ -14,7 +14,7 @@ MW          170.164;      // g/mol [origin=calculated method=formula-sum]
 Tc          901.96;      // K   [origin=predictive method=joback]
 Pc          34.848;      // bar [origin=predictive method=joback]
 omega       1.0853;      // -   [origin=predictive method=lee-kesler]
-Tb          681.74;      // K   [origin=predictive method=joback]
+Tb          681.74;      // K   [origin=predictive method=joback]  indicative only: Joback runs 40-60 K high here
 HvapTb      67806.0;      // J/mol [origin=predictive method=joback]
 
 vaporPressure
@@ -30,11 +30,13 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 2; } { group CH=C; count 2; } { group COOH; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH=C; count 2; } { group COOH; count 2; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group dCH; count 2; } { group dC; count 2; } { group COOH; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2,5-dimethylhexa-2,4-dienedioic acid" "(2z,4z)-2,5-dimethylhexa-2,4-dienedioic acid" "2,4-hexadienedioic acid, 2,5-dimethyl-" "alpha,alpha`-dimethyl-trans, trans-muconic acid" "2,4-hexadienedioicacid, 2,5-dimethyl-, (e,e)- (8ci,9ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -694130.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     552.4;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-528000.0
 }

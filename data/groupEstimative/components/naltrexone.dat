@@ -11,16 +11,8 @@ formula     C20H23NO4;
 CAS         16590-41-3;
 InChIKey    DQCKKXVULJGBQN-XFWGSAIBSA-N;
 MW          341.407;      // g/mol [origin=calculated method=formula-sum]
-Tc          1251.62;      // K   [origin=predictive method=joback]
-Pc          28.999;      // bar [origin=predictive method=joback]
-omega       1.6460;      // -   [origin=predictive method=lee-kesler]
-Tb          1003.76;      // K   [origin=predictive method=joback]
-HvapTb      101298.0;      // J/mol [origin=predictive method=joback]
+// Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
 
-vaporPressure
-{
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
-}
 idealGasHeatCapacity
 {
     model         polynomial;   // J/(mol K), T in K [est: joback_gc]
@@ -35,6 +27,7 @@ groups
 aliases     ( "(4r,4as,7ar,12bs)-3-(cyclopropylmethyl)-4a,9-bis(oxidanyl)-2,4,5,6,7a,13-hexahydro-1h-4,12-methanobenzofuro[3,2-e]isoquinoline-7-one" "celupan" "vivitrex" "vivitrol" "revia" "depade" "naltrexonum" "naltrexona" "n-cyclopropylmethylnoroxymorphone" "naltrexonum [inn-latin]" "morviva" "vivitrol (tn)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -373610.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     447.43;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=126170.0
 }

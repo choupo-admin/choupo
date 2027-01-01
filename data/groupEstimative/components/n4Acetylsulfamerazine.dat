@@ -1,0 +1,11 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: N4-Acetylsulfamerazine  (C13H14N4O3S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        n4Acetylsulfamerazine;
+formula     C13H14N4O3S;
+reviewStatus interim;
+InChIKey    PHFJZKMLXDFUNB-UHFFFAOYSA-N;
+MW          306.340;      // g/mol [origin=calculated method=formula-sum]

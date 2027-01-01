@@ -1,0 +1,44 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: benzaldehyde oxime, 4-hydroxy-  (C7H7NO2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        benzaldehydeOxime4Hydroxy;
+formula     C7H7NO2;
+reviewStatus interim;
+InChIKey    LJEARAFLOCEYHX-UHFFFAOYSA-N;
+MW          137.138;      // g/mol [origin=calculated method=formula-sum]
+Tc          800.53;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          49.384;      // bar [origin=predictive method=joback]
+omega       1.0452;      // -   [origin=derived method=lee-kesler]
+Tb          589.04;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      68644.9;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.7847912  2210.1195  -126.58);
+    Trange        (200.0  609.0);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1725.7198 -1.6394921 0.00058758639);
+    Trange        (200.0  589.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.039495  0.00170112  0);
+    Trange        (200.0  589.0);
+}
+surfaceTension   // network, screening only
+{
+    A     0.074732113;
+    B     0;
+    Tc    906.21;
+    n     0.820809;
+    Tmin  200.0;
+    Tmax  589.0;
+}

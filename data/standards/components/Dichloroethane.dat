@@ -96,6 +96,7 @@ uniquac
 groups
 {
     unifac ( { group CH2Cl; count 2; } );   // derived from structure [Cl]CC[Cl] by bin/curate/unifac_groups.py
+    unifacDortmund ( { group CH2Cl; count 2; } );   // from column modfac of data/groupEstimative/compounds.csv; the atoms add up to the formula
 }
 
 //  HANSEN solubility-parameter triple (DEV.md 4c C428; read by `hansenMixture`

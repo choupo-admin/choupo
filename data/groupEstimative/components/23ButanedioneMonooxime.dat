@@ -1,0 +1,76 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,3-Butanedione monooxime  (C4H7NO2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        23ButanedioneMonooxime;
+formula     C4H7NO2;
+reviewStatus interim;
+InChIKey    FSEUPUDHEBLWJY-UHFFFAOYSA-N;
+MW          101.105;      // g/mol [origin=calculated method=formula-sum]
+Tc          605.63;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          41.785;      // bar [origin=predictive method=joback]
+omega       0.8302;      // -   [origin=derived method=lee-kesler]
+Tb          438.35;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      48485.8;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.859644  1787.5355  -70.0794);
+    Trange        (350.0  458.3);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1416.8259 -1.1961471 0.00039140934);
+    Trange        (350.0  438.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.7408669  0.00191537  0);
+    Trange        (350.0  438.3);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -11.953121;
+        B     1849.1776;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  350.0;
+        Tmax  438.3;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.344609;
+        D     -0.0011796;
+        E     0;
+        Tmin  350.0;
+        Tmax  438.3;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.052499317;
+    B     0;
+    Tc    674.38;
+    n     0.668771;
+    Tmin  350.0;
+    Tmax  438.3;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (5.082665 0.41558873 -0.00024171279 4.8341825e-08);
+    Trange        (298.15  1000);
+}

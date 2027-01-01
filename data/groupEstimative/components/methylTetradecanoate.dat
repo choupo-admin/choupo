@@ -1,40 +1,98 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: methyl tetradecanoate  (C15H30O2, CAS 124-10-7)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: methyl tetradecanoate  (C15H30O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        methylTetradecanoate;
 formula     C15H30O2;
+reviewStatus interim;
 CAS         124-10-7;
 InChIKey    ZAZKJZBWRNNLDS-UHFFFAOYSA-N;
 MW          242.403;      // g/mol [origin=calculated method=formula-sum]
-Tc          766.00;      // K   [origin=predictive method=joback]
-Pc          14.208;      // bar [origin=predictive method=joback]
-omega       0.8378;      // -   [origin=predictive method=lee-kesler]
-Tb          601.02;      // K   [origin=predictive method=joback]
-HvapTb      56391.0;      // J/mol [origin=predictive method=joback]
+Tc          730.00;      // K   [origin=measured doi=10.1016/j.fluid.2014.07.038]
+Pc          13.200;      // bar [origin=measured doi=10.1016/j.fluid.2014.07.038]
+omega       0.7652;      // -   [origin=derived method=lee-kesler]
+Tb          571.55;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      59036.9;      // J/mol [origin=derived method=Clapeyron]
+Tm          292.14;      // K   [origin=measured doi=10.1021/je0499364]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network anchored to measurements
+    // sources: doi:10.1016/j.jct.2016.07.024 doi:10.1016/j.tca.2010.10.002 doi:10.1021/acs.jced.7b00099 doi:10.1021/acs.jced.8b00168
+    coefficients  (4.3645661  2012.7085  -109.8);
+    Trange        (292.1  591.6);
+}
+liquidDensity
+{
+    model         polynomial;   // measured-fit
+    // sources: doi:10.1016/j.jct.2019.02.025 doi:10.1016/j.jct.2019.05.021 doi:10.1021/acs.jced.8b01025 doi:10.1021/je100042c
+    //          doi:10.1021/je400122k
+    coefficients  (1110.5772 -0.87215424 0.00014616696);
+    Trange        (292.1  571.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // measured-fit
+    // sources: doi:10.1021/je0499364
+    coefficients  (0  0  5.8830168  0.00110133  0);
+    Trange        (292.1  571.6);
+}
+liquidViscosity
+{
+    chemsepEq101   // measured-fit
+    // sources: doi:10.1016/j.jct.2019.05.021 doi:10.1021/acs.jced.5b00612 doi:10.1021/je100042c doi:10.1021/je600552b
+    {
+        A     -12.243779;
+        B     1998.2534;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  292.1;
+        Tmax  571.6;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // measured-fit
+    // sources: doi:10.1016/j.jct.2018.06.005
+    {
+        A     0;
+        B     0;
+        C     -1.6987539;
+        D     -9.718e-06;
+        E     -2.2593e-06;
+        Tmin  292.1;
+        Tmax  571.6;
+    }
+}
+surfaceTension   // measured-fit
+{
+    // sources: doi:10.1016/j.jct.2019.02.025
+    A     0.034554349;
+    B     0;
+    Tc    730.00;
+    n     0.706913;
+    Tmin  292.1;
+    Tmax  571.6;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (14.662 1.37404 -0.0006976 1.102e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-44.847055 1.6316295 -0.00098444282 2.3250498e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -670210.0;      // J/mol ideal-gas [origin=predictive method=joback]
+    s_298     791.57;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-234950.0
 }
 groups
 {
     unifac ( { group CH3; count 2; } { group CH2; count 11; } { group CH2COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 11; } { group CH2COO; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group CH2; count 12; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "methyl myristate" "tetradecanoic acid, methyl ester" "myristic acid methyl ester" "uniphat a50" "methyl n-tetradecanoate" "myristic acid, methyl ester" "methyl-myristate" "formyl tetradecanoate" "e(r)eaea(1/4)xo yen" "agn-pc-00g09o" "tetradecanoic acid methyl ester" "myristic acid, methyl ester (8ci)" );
-standardThermochemistry
-{
-    dHf_298   -670210.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     791.57;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-234950.0
-}

@@ -1,40 +1,91 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 3-methoxyphenethylamine  (C9H13NO, CAS 2039-67-0)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: benzene, 1-(2-aminoethyl)-3-methoxy-  (C9H13NO)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        3Methoxyphenethylamine;
 formula     C9H13NO;
+reviewStatus interim;
 CAS         2039-67-0;
 InChIKey    WJBMRZAHTUFBGE-UHFFFAOYSA-N;
 MW          151.209;      // g/mol [origin=calculated method=formula-sum]
-Tc          750.37;      // K   [origin=predictive method=joback]
+Tc          740.65;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          33.567;      // bar [origin=predictive method=joback]
-omega       0.5930;      // -   [origin=predictive method=lee-kesler]
-Tb          532.13;      // K   [origin=predictive method=joback]
-HvapTb      51617.0;      // J/mol [origin=predictive method=joback]
+omega       0.5930;      // -   [origin=derived method=lee-kesler]
+Tb          525.24;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      54850.9;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.6645719  2089.9362  -76.6416);
+    Trange        (200.0  545.2);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1376.5176 -1.2796694 0.00045906732);
+    Trange        (200.0  525.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.2287619  0.00144169  0);
+    Trange        (200.0  525.2);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -12.823717;
+        B     2233.2527;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  525.2;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.6212222;
+        D     -0.00070769;
+        E     0;
+        Tmin  200.0;
+        Tmax  525.2;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.066606924;
+    B     0;
+    Tc    808.06;
+    n     1.1027;
+    Tmin  200.0;
+    Tmax  525.2;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (7.092 0.71912 -0.00036236 5.27e-08);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-35.093451 0.96113893 -0.00064778109 1.7463143e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -84333.0;      // J/mol ideal gas [network, expected within the project tolerance]
+    s_298     495.909;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 71588.0; }
 }
 groups
 {
     unifac ( { group ACH; count 4; } { group AC; count 1; } { group ACCH2; count 1; } { group CH3O; count 1; } { group CH2NH2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 4; } { group AC; count 1; } { group ACCH2; count 1; } { group CH3O; count 1; } { group CH2NH2; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2; count 2; } { group dCH_ring; count 4; } { group dC_ring; count 2; } { group O; count 1; } { group NH2; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-(3-methoxyphenyl)ethanamine" "2-(3-methoxyphenyl)ethylamine" "m-methoxyphenethylamine" "m-methoxyphenylethylamine" "3-methoxyphenylethylamine" "phenethylamine, m-methoxy-" "3-methoxy-2-phenylethylamine" "3-methoxy-beta-phenethylamine" "benzeneethanamine, 3-methoxy-" "2-(3-methoxyphenyl)ethan-1-amine" "3-(2-aminoethyl)anisole" "(3-methoxybenzyl)methylamine" );
-standardThermochemistry
-{
-    dHf_298   -102460.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     456.85;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=89130.0
-}

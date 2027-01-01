@@ -1,40 +1,91 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: tert-butyl chloroacetate  (C6H11ClO2, CAS 107-59-5)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: tert-Butyl chloroacetate  (C6H11ClO2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        tertButylChloroacetate;
 formula     C6H11ClO2;
+reviewStatus interim;
 CAS         107-59-5;
 InChIKey    KUYMVWXKHQSIAS-UHFFFAOYSA-N;
 MW          150.602;      // g/mol [origin=calculated method=formula-sum]
-Tc          622.11;      // K   [origin=predictive method=joback]
+Tc          625.80;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          30.626;      // bar [origin=predictive method=joback]
-omega       0.4094;      // -   [origin=predictive method=lee-kesler]
-Tb          429.30;      // K   [origin=predictive method=joback]
-HvapTb      39446.0;      // J/mol [origin=predictive method=joback]
+omega       0.4094;      // -   [origin=derived method=lee-kesler]
+Tb          431.85;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      41523.1;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.327093  1605.7129  -60.2746);
+    Trange        (200.0  451.8);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1400.3692 -1.2282084 0.00043176048);
+    Trange        (200.0  431.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.1124153  0.0013524  0);
+    Trange        (200.0  431.8);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -11.833361;
+        B     1627.3511;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  431.8;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.6138806;
+        D     -0.00156972;
+        E     0;
+        Tmin  200.0;
+        Tmax  431.8;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.06144358;
+    B     0;
+    Tc    664.38;
+    n     1.26762;
+    Tmin  200.0;
+    Tmax  431.8;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (11.261 0.65166 -0.0004002 8.4e-08);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (5.409714 0.65057439 -0.00039469513 9.245295e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -528167.5;      // J/mol ideal gas [network, indicative only]
+    s_298     449.397;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 51017.0; }
 }
 groups
 {
     unifac ( { group CH3; count 3; } { group C; count 1; } { group CH2Cl; count 1; } { group COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 3; } { group C; count 1; } { group CH2Cl; count 1; } { group COO; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 3; } { group CH2; count 1; } { group C; count 1; } { group Cl; count 1; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "tert-butyl 2-chloranylethanoate" "tert-butyl 2-chloroacetate" "chloroacetic acid tert-butyl ester" "acetic acid, chloro-, 1,1-dimethylethyl ester" "acetic acid, chloro-, tert-butyl ester" "acetic acid, 2-chloro-, 1,1-dimethylethyl ester" "kuymvwxkhqsias-uhfffaoysa-" "acetic acid, chloro-, tert-butyl ester (8ci)" );
-standardThermochemistry
-{
-    dHf_298   -508940.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     435.55;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-319820.0
-}

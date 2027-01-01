@@ -1,0 +1,80 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: diethyl ether  (C4H10O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        diethylEther_RTZKZFJDLAIYFHUHFFFAOYSA;
+formula     C4H10O;
+reviewStatus interim;
+InChIKey    RTZKZFJDLAIYFH-UHFFFAOYSA-N;
+MW          74.123;      // g/mol [origin=calculated method=formula-sum]
+Tc          466.85;      // K   [origin=measured doi=10.1007/s10765-011-0948-4]
+Pc          36.050;      // bar [origin=measured doi=10.1007/s10765-011-0948-4]
+omega       0.2756;      // -   [origin=derived method=lee-kesler]
+Tb          307.65;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      27933.4;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network anchored to measurements
+    // sources: doi:10.1016/j.fluid.2008.03.015
+    coefficients  (3.9663571  1017.5744  -50.7267);
+    Trange        (200.0  327.6);
+}
+liquidDensity
+{
+    model         polynomial;   // measured-fit
+    // sources: doi:10.1007/s10765-011-0948-4 doi:10.1016/j.fluid.2008.06.014 doi:10.1016/j.jct.2005.01.002 doi:10.1016/j.jct.2012.04.005
+    //          doi:10.1021/je100341q doi:10.1021/je100594u
+    coefficients  (-581.20151 9.6495282 -0.017789039);
+    Trange        (200.0  307.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.6345546  0.0016384  0);
+    Trange        (200.0  307.6);
+}
+liquidViscosity
+{
+    chemsepEq101   // measured-fit
+    // sources: doi:10.1016/j.fluid.2008.06.014 doi:10.1021/je100594u
+    {
+        A     -11.360003;
+        B     892.66796;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  307.6;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // measured-fit
+    // sources: doi:10.1021/je900615b
+    {
+        A     0;
+        B     0;
+        C     -1.982584;
+        D     0.002369154;
+        E     -9.1276e-06;
+        Tmin  200.0;
+        Tmax  307.6;
+    }
+}
+surfaceTension   // measured-fit
+{
+    // sources: doi:10.1021/je900665a
+    A     0.044396077;
+    B     0;
+    Tc    466.85;
+    n     0.9442;
+    Tmin  200.0;
+    Tmax  307.6;
+}
+groups
+{
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 1; } { group CH2O; count 1; } );   // modified UNIFAC (Dortmund) groups
+}

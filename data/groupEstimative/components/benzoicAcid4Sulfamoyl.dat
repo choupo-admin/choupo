@@ -1,0 +1,20 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: benzoic acid, 4-sulfamoyl-  (C7H7NO4S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        benzoicAcid4Sulfamoyl;
+formula     C7H7NO4S;
+reviewStatus interim;
+InChIKey    UCAGLBKTLXCODC-UHFFFAOYSA-N;
+MW          201.196;      // g/mol [origin=calculated method=formula-sum]
+surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
+{
+    A     0.15815696;
+    B     0;
+    Tc    1153.85;
+    n     3.14666;
+    Tmin  200.0;
+    Tmax  550.0;
+}

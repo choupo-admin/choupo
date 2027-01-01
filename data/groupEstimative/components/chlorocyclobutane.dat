@@ -30,11 +30,13 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH2; count 3; } { group CHCl; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CHCl; count 1; } { group c-CH2; count 3; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2_ring; count 3; } { group CH_ring; count 1; } { group Cl; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "chloranylcyclobutane" "cyclobutyl chloride" "cyclobutane, chloro-" "chloro-cyclobutane" "chlorocyclobutane," "chlorocyclobutane;cyclobutyl chloride" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -74990.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     274.89;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=19520.0
 }

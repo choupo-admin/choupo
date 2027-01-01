@@ -1,25 +1,60 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 3-isopropylcatechol  (C9H12O2, CAS 2138-48-9)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 3-isopropyl-1,2-dihydroxybenzene  (C9H12O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        3Isopropylcatechol;
 formula     C9H12O2;
+reviewStatus interim;
 CAS         2138-48-9;
 InChIKey    XLZHGKDRKSKCAU-UHFFFAOYSA-N;
 MW          152.193;      // g/mol [origin=calculated method=formula-sum]
-Tc          831.86;      // K   [origin=predictive method=joback]
+Tc          776.79;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          47.892;      // bar [origin=predictive method=joback]
-omega       0.7903;      // -   [origin=predictive method=lee-kesler]
-Tb          593.00;      // K   [origin=predictive method=joback]
-HvapTb      63544.0;      // J/mol [origin=predictive method=joback]
+omega       0.7903;      // -   [origin=derived method=lee-kesler]
+Tb          553.75;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      63378.6;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.8631974  2185.4941  -103.822);
+    Trange        (200.0  573.7);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1392.9765 -1.142563 0.00036782817);
+    Trange        (200.0  553.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.2382932  0.00152325  0);
+    Trange        (200.0  553.7);
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.7032034;
+        D     -0.00052488;
+        E     0;
+        Tmin  200.0;
+        Tmax  553.7;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.051511801;
+    B     0;
+    Tc    851.92;
+    n     0.801798;
+    Tmin  200.0;
+    Tmax  553.7;
 }
 idealGasHeatCapacity
 {
@@ -27,14 +62,16 @@ idealGasHeatCapacity
     coefficients  (-58.72 1.09504 -0.00101292 3.871e-07);
     Trange        (200 1000);
 }
-groups
-{
-    unifac ( { group CH3; count 2; } { group ACH; count 3; } { group ACCH; count 1; } { group ACOH; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
-    joback ( { group CH3; count 2; } { group CH; count 1; } { group dCH_ring; count 3; } { group dC_ring; count 3; } { group OH_phenol; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
-}
-aliases     ( "3-propan-2-ylbenzene-1,2-diol" "3-isopropylpyrocatechol" "3-isopropylbenzene-1,2-diol" "3-(1-methylethyl)-1,2-benzenediol" "pyrocatechol, 3-isopropyl-" "1,2-benzenediol, 3-(1-methylethyl)-" "3-isopropylcatecol" "ambap2138-48-9" "1,2-benzenediol,3-(1-methylethyl)-" "1,2-benzenediol, 3-(1-methylethyl)- (9ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -352460.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     443.56;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-174370.0
 }
+groups
+{
+    unifac ( { group CH3; count 2; } { group ACH; count 3; } { group ACCH; count 1; } { group ACOH; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group ACH; count 3; } { group ACCH; count 1; } { group ACOH; count 2; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group CH; count 1; } { group dCH_ring; count 3; } { group dC_ring; count 3; } { group OH_phenol; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "3-propan-2-ylbenzene-1,2-diol" "3-isopropylpyrocatechol" "3-isopropylbenzene-1,2-diol" "3-(1-methylethyl)-1,2-benzenediol" "pyrocatechol, 3-isopropyl-" "1,2-benzenediol, 3-(1-methylethyl)-" "3-isopropylcatecol" "ambap2138-48-9" "1,2-benzenediol,3-(1-methylethyl)-" "1,2-benzenediol, 3-(1-methylethyl)- (9ci)" );

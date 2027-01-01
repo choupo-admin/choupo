@@ -6,10 +6,10 @@
   "license": "GPL-3.0-or-later",
   "type": "module",
   "scripts": {
-    "predev": "node scripts/copyDocs.mjs",
+    "predev": "node scripts/copyDocs.mjs && node scripts/predictedCatalogue.mjs",
     "dev": "vite",
     "bridge": "node bridge/claudeBridge.mjs",
-    "prebuild": "node scripts/generateThirdPartyNotices.mjs && node scripts/copyDocs.mjs",
+    "prebuild": "node scripts/generateThirdPartyNotices.mjs && node scripts/copyDocs.mjs && node scripts/predictedCatalogue.mjs",
     "build": "tsc -p tsconfig.json --noEmit && node --max-old-space-size=4096 ./node_modules/vite/bin/vite.js build",
     "preview": "vite preview",
     "typecheck": "tsc -p tsconfig.json --noEmit",

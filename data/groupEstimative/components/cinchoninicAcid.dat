@@ -1,0 +1,64 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Cinchoninic acid  (C10H7NO2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        cinchoninicAcid;
+formula     C10H7NO2;
+reviewStatus interim;
+InChIKey    VQMSRUREDGBWKT-UHFFFAOYSA-N;
+MW          173.171;      // g/mol [origin=calculated method=formula-sum]
+Tc          904.40;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          42.887;      // bar [origin=predictive method=joback]
+omega       0.8566;      // -   [origin=derived method=lee-kesler]
+Tb          655.80;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      69821.5;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.4356979  2314.2139  -133.399);
+    Trange        (530.0  675.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.1494715  0.00154209  0);
+    Trange        (530.0  655.8);
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.8094812;
+        D     -0.00019994;
+        E     0;
+        Tmin  530.0;
+        Tmax  655.8;
+    }
+}
+surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
+{
+    A     0.054988214;
+    B     0;
+    Tc    1008.92;
+    n     1.02694;
+    Tmin  530.0;
+    Tmax  655.8;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-36.367013 0.89170356 -0.00068902358 2.1054751e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -168594.0;      // J/mol ideal gas [network, indicative only]
+    s_298     425.535;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 98888.0; }
+}

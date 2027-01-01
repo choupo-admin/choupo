@@ -1,0 +1,76 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3,4-dihydro-2,2-dimethyl-4-oxo-2H-pyran-6-carboxylic acid, butyl ester  (C12H18O4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        34Dihydro22Dimethyl4Oxo2HPyran6CarboxylicAcidButylEster;
+formula     C12H18O4;
+reviewStatus interim;
+InChIKey    OKIJSNGRQAOIGZ-UHFFFAOYSA-N;
+MW          226.272;      // g/mol [origin=calculated method=formula-sum]
+Tc          843.04;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          23.383;      // bar [origin=predictive method=joback]
+omega       0.7710;      // -   [origin=derived method=lee-kesler]
+Tb          631.39;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      62322.5;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.2781545  2235.3956  -108.178);
+    Trange        (200.0  651.4);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1374.8187 -1.0871298 0.00033320252);
+    Trange        (200.0  631.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.5675567  0.00148854  0);
+    Trange        (200.0  631.4);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -14.781779;
+        B     3320.7769;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  631.4;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.6848038;
+        D     -0.00063151;
+        E     0;
+        Tmin  200.0;
+        Tmax  631.4;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.062859929;
+    B     0;
+    Tc    971.37;
+    n     1.51678;
+    Tmin  200.0;
+    Tmax  631.4;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-14.01042 1.1915056 -0.00074268774 1.7745096e-07);
+    Trange        (298.15  1000);
+}

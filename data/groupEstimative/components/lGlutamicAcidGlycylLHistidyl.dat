@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: L-Glutamic acid, glycyl-L-histidyl-  (C13H19N5O6)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        lGlutamicAcidGlycylLHistidyl;
+formula     C13H19N5O6;
+reviewStatus interim;
+InChIKey    ORXZVPZCPMKHNR-IUCAKERBSA-N;
+MW          341.324;      // g/mol [origin=calculated method=formula-sum]
+Tc          782.01;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          32.028;      // bar [origin=predictive method=joback]
+omega       2.0275;      // -   [origin=derived method=lee-kesler]
+Tb          638.74;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      26873.5;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (1.9505011  1099.2856  -73.4871);
+    Trange        (200.0  658.7);
+}

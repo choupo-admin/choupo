@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: hydrazine, 1-benzoyl-2-glycylglycyl-  (C11H14N4O3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        hydrazine1Benzoyl2Glycylglycyl;
+formula     C11H14N4O3;
+reviewStatus interim;
+InChIKey    GPHCRHCQDDRNKI-UHFFFAOYSA-N;
+MW          250.258;      // g/mol [origin=calculated method=formula-sum]
+Tc          487.49;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          36.377;      // bar [origin=predictive method=joback]
+omega       1.6192;      // -   [origin=derived method=lee-kesler]
+Tb          385.30;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      17970.1;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (2.327454  852.53846  -18.0975);
+    Trange        (200.0  405.3);
+}

@@ -14,7 +14,7 @@ MW          296.583;      // g/mol [origin=calculated method=formula-sum]
 Tc          841.95;      // K   [origin=predictive method=joback]
 Pc          9.561;      // bar [origin=predictive method=joback]
 omega       0.8074;      // -   [origin=predictive method=lee-kesler]
-Tb          680.08;      // K   [origin=predictive method=joback]
+Tb          680.08;      // K   [origin=predictive method=joback]  indicative only: Joback runs 40-60 K high here
 HvapTb      62340.0;      // J/mol [origin=predictive method=joback]
 
 vaporPressure
@@ -30,11 +30,13 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 2; } { group CH2; count 19; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 19; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group CH2; count 19; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "henicosane" "n-heneicosane" "ai3-36479" "CH3-[CH2]19-ch3" "eicosane, methyl-" "CH3-(CH2)19-CH3" "heneicosane; n-heneicosane; henicosane;" "henicosan" "henicosane #" "heneicosane, 98%" "heneicosane, analytical standard" "HY-W089845" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -476770.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     974.0;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=125940.0
 }

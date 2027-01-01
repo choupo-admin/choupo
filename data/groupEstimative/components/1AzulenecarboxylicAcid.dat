@@ -1,0 +1,57 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1-Azulenecarboxylic acid  (C11H8O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        1AzulenecarboxylicAcid;
+formula     C11H8O2;
+reviewStatus interim;
+InChIKey    HGLFWLLFPGIKOT-UHFFFAOYSA-N;
+MW          172.183;      // g/mol [origin=calculated method=formula-sum]
+Tc          851.57;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          37.916;      // bar [origin=predictive method=joback]
+omega       0.7929;      // -   [origin=derived method=lee-kesler]
+Tb          617.33;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      64997.2;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.4387492  2205.9632  -119.715);
+    Trange        (200.0  637.3);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1563.9199 -1.2382876 0.0003812579);
+    Trange        (200.0  617.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.1160814  0.00157566  0);
+    Trange        (200.0  617.3);
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.9156426;
+        D     -2.412e-05;
+        E     0;
+        Tmin  200.0;
+        Tmax  617.3;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.063339761;
+    B     0;
+    Tc    949.75;
+    n     0.973253;
+    Tmin  200.0;
+    Tmax  617.3;
+}

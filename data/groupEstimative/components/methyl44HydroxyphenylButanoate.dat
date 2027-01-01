@@ -14,7 +14,7 @@ MW          194.23;      // g/mol [origin=calculated method=formula-sum]
 Tc          834.18;      // K   [origin=predictive method=joback]
 Pc          31.245;      // bar [origin=predictive method=joback]
 omega       0.8365;      // -   [origin=predictive method=lee-kesler]
-Tb          616.80;      // K   [origin=predictive method=joback]
+Tb          616.80;      // K   [origin=predictive method=joback]  indicative only: Joback runs 40-60 K high here
 HvapTb      62777.0;      // J/mol [origin=predictive method=joback]
 
 vaporPressure
@@ -30,11 +30,13 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 1; } { group CH2; count 1; } { group ACH; count 4; } { group ACCH2; count 1; } { group ACOH; count 1; } { group CH2COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 1; } { group ACH; count 4; } { group ACCH2; count 1; } { group ACOH; count 1; } { group CH2COO; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2; count 3; } { group dCH_ring; count 4; } { group dC_ring; count 2; } { group OH_phenol; count 1; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "benzenebutanoic acid, 4-hydroxy-, methyl ester" "butyric acid, 4-(p-hydroxyphenyl)-, methyl ester" "4-(4-hydroxyphenyl)butanoic acid methyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -528430.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     555.81;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-310840.0
 }

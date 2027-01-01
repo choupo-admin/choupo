@@ -11,16 +11,8 @@ formula     C16H32O2;
 CAS         25354-97-6;
 InChIKey    JMOLZNNXZPAGBH-UHFFFAOYSA-N;
 MW          256.43;      // g/mol [origin=calculated method=formula-sum]
-Tc          889.12;      // K   [origin=predictive method=joback]
-Pc          14.165;      // bar [origin=predictive method=joback]
-omega       1.0230;      // -   [origin=predictive method=lee-kesler]
-Tb          710.75;      // K   [origin=predictive method=joback]
-HvapTb      67986.0;      // J/mol [origin=predictive method=joback]
+// Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
 
-vaporPressure
-{
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
-}
 idealGasHeatCapacity
 {
     model         polynomial;   // J/(mol K), T in K [est: joback_gc]
@@ -30,11 +22,13 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 2; } { group CH2; count 12; } { group CH; count 1; } { group COOH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 12; } { group CH; count 1; } { group COOH; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group CH2; count 12; } { group CH; count 1; } { group COOH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "decanoic acid, 2-hexyl-" "c16 guerbet fatty acid" "7-pentadecanecarboxylic acid" "2-hexyldecansaeure [german]" "2-hexyldecansaeure" "2-hexyl-decanoic acid" "pentadecane-7-carboxylic acid" "2-hexyldecanoicacid; c16 guerbet fatty acid; isocarb 16" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -729120.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     822.84;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-262510.0
 }

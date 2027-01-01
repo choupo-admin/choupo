@@ -12,11 +12,7 @@ formula     C22H26N2O6;
 CAS         72928-58-6;
 InChIKey    VHVHVKYQOWSJOL-UHFFFAOYSA-N;
 MW          414.458;      // g/mol [origin=calculated method=formula-sum]
-Tc          1282.25;      // K   [origin=predictive method=joback]
-Pc          17.390;      // bar [origin=predictive method=joback]
-omega       1.4699;      // -   [origin=predictive method=lee-kesler]
-Tb          1047.20;      // K   [origin=predictive method=joback]
-HvapTb      113939.0;      // J/mol [origin=predictive method=joback]
+// Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
 
 idealGasHeatCapacity
 {
@@ -31,6 +27,7 @@ groups
 aliases     ( "2-propenoic acid, 2-methyl-, 1,1'-(phenylenebis(methylenenitrilobis(2-hydroxy-3,1-propanediyl))) ester" "2-propenoic acid, 2-methyl-, phenylenebis(methylenenitrilobis(2-hydroxy-3,1-propanediyl)) ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -554770.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1003.43;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-69170.0
 }

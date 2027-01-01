@@ -1,0 +1,33 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: N,N',N''-tributyl-1,3,5-benzenetricarboxamide  (C21H33N3O3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        nNNTributyl135Benzenetricarboxamide;
+formula     C21H33N3O3;
+reviewStatus interim;
+InChIKey    WKRZPDWCWSJGPJ-UHFFFAOYSA-N;
+MW          375.513;      // g/mol [origin=calculated method=formula-sum]
+Tc          778.48;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          13.667;      // bar [origin=predictive method=joback]
+omega       1.2527;      // -   [origin=derived method=lee-kesler]
+Tb          635.86;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      30685.4;      // J/mol [origin=derived method=Clapeyron]
+Tm          502.15;      // K   [origin=measured doi=10.1016/j.tca.2017.07.003]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (2.1856468  1198.7592  -85.957);
+    Trange        (502.1  655.9);
+}
+surfaceTension   // network, screening only
+{
+    A     0.075329335;
+    B     0;
+    Tc    978.25;
+    n     2.56516;
+    Tmin  502.1;
+    Tmax  635.9;
+}

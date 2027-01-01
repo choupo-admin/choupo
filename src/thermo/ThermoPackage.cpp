@@ -3815,9 +3815,13 @@ scalar ThermoPackage::liquidMolarVolumeOf(std::size_t i, scalar T) const
     //  states it, 298.15 K when it does not -- so a record without the key
     //  computes exactly what it computed before.
     const scalar Tref_Vliq = c.VliqT();                         // `Vliq` datum
-    const scalar Tc = c.Tc(), Pc_Pa = c.Pc() * 1.0e5, omega = c.omega();
+    const scalar Tc = c.Tc(), Pc_Pa = c.Pc() * 1.0e5;
     const scalar Vdecl = c.Vliq();
     const bool   hasCrit = (Tc > 0.0 && Pc_Pa > 0.0);
+    //  omega is asked only where the critical routes can use it: a record
+    //  with no Tc/Pc never reaches Rackett, and one with them and no omega is
+    //  refused by name there (never read as 0).
+    const scalar omega = hasCrit ? c.omega() : 0.0;
     //  WHICH ROUTE: one home, read by the liquid-property door too (C378).
     const LiquidVolumeRoute route = liquidVolumeRouteOf(i);
 

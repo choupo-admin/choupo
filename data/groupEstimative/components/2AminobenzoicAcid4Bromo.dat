@@ -1,0 +1,32 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-Aminobenzoic acid, 4-bromo-  (C7H6BrNO2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        2AminobenzoicAcid4Bromo;
+formula     C7H6BrNO2;
+reviewStatus interim;
+InChIKey    BNNICQAVXPXQAH-UHFFFAOYSA-N;
+MW          216.034;      // g/mol [origin=calculated method=formula-sum]
+Tc          902.97;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          52.970;      // bar [origin=predictive method=joback]
+omega       0.9921;      // -   [origin=derived method=lee-kesler]
+Tb          657.20;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      71408.2;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.5139512  2353.488  -135.16);
+    Trange        (200.0  677.2);
+}
+surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
+{
+    A     0.089382865;
+    B     0;
+    Tc    1011.08;
+    n     1.51029;
+    Tmin  200.0;
+    Tmax  657.2;
+}

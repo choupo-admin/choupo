@@ -1,45 +1,91 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: cyclohexyl formate  (C7H12O2, CAS 4351-54-6)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
-  WARNING: Joback fragmentation INCOMPLETE -- group atoms do not close the
-  formula C7H12O2 (delta C+1H+1O+2; Joback lacks these groups).  The `joback`
-  block AND every property estimate below are therefore UNRELIABLE for this
-  compound.  Identity and UNIFAC groups are still valid.
+  Component: cyclohexyl methanoate  (C7H12O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        cyclohexylFormate;
 formula     C7H12O2;
+reviewStatus interim;
 CAS         4351-54-6;
 InChIKey    VUXKVKAHWOVIDN-UHFFFAOYSA-N;
-jobackIncomplete   true;   // group atoms do not close the formula
 MW          128.171;      // g/mol [origin=calculated method=formula-sum]
-Tc          555.69;      // K   [origin=predictive method=joback]
-Pc          35.728;      // bar [origin=predictive method=joback]
-omega       0.1720;      // -   [origin=predictive method=lee-kesler]
-Tb          355.73;      // K   [origin=predictive method=joback]
-HvapTb      29232.0;      // J/mol [origin=predictive method=joback]
+Tc          643.54;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          37.362;      // bar [origin=predictive method=joback]
+omega       0.4082;      // -   [origin=derived method=lee-kesler]
+Tb          436.50;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      41311.1;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.2789984  1612.3882  -59.179);
+    Trange        (210.0  456.5);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1307.9721 -1.1645056 0.00041274652);
+    Trange        (210.0  436.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.914047  0.0015568  0);
+    Trange        (210.0  436.5);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -11.498461;
+        B     1521.2869;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  210.0;
+        Tmax  436.5;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.5508292;
+        D     -0.00157139;
+        E     0;
+        Tmin  210.0;
+        Tmax  436.5;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.067284575;
+    B     0;
+    Tc    671.53;
+    n     1.22879;
+    Tmin  210.0;
+    Tmax  436.5;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-88.58 0.799 -0.000591 1.784e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-12.367277 0.66530602 -0.00042081977 1.0547247e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -429359.0;      // J/mol ideal gas [network, expected within the project tolerance]
+    s_298     418.352;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 48050.6; }
 }
 groups
 {
     unifac ( { group CH2; count 5; } { group CH; count 1; } { group HCOO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group HCOO; count 1; } { group c-CH2; count 5; } { group c-CH; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2_ring; count 5; } { group CH_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "cyclohexyl methanoate" "formic acid, cyclohexyl ester" "cyclohexanol, formate" "formic acid cyclohexyl ester" );
-standardThermochemistry
-{
-    dHf_298   -57040.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     581.61;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=76470.0
-}

@@ -1,0 +1,61 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: triisobutyl phosphate  (C12H27O4P)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        triisobutylPhosphate;
+formula     C12H27O4P;
+reviewStatus interim;
+InChIKey    HRKAMJBPFPHCSD-UHFFFAOYSA-N;
+MW          266.318;      // g/mol [origin=calculated method=formula-sum]
+Tb          538.34;      // K   [origin=measured doi=10.1016/j.tca.2010.07.032]
+HvapTb      55741.8;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network anchored to measurements
+    // sources: doi:10.1016/j.tca.2010.07.032
+    coefficients  (4.6382537  2136.0507  -77.2376);
+    Trange        (200.0  558.3);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1252.1174 -1.0809232 0.00036411347);
+    Trange        (200.0  538.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.9082122  0.00087843  0);
+    Trange        (200.0  538.3);
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.7038594;
+        D     -0.00118138;
+        E     0;
+        Tmin  200.0;
+        Tmax  538.3;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.050766882;
+    B     0;
+    Tc    828.21;
+    n     1.4884;
+    Tmin  200.0;
+    Tmax  538.3;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (10.053909 1.2486492 -0.00062968031 9.6246943e-08);
+    Trange        (298.15  1000);
+}

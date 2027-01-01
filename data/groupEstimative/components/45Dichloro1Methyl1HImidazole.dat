@@ -1,0 +1,71 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4,5-dichloro-1-methyl-1H-imidazole  (C4H4Cl2N2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        45Dichloro1Methyl1HImidazole;
+formula     C4H4Cl2N2;
+reviewStatus interim;
+InChIKey    VVYQLPWYFQBZOL-UHFFFAOYSA-N;
+MW          150.990;      // g/mol [origin=calculated method=formula-sum]
+Tc          812.87;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          47.760;      // bar [origin=predictive method=joback]
+omega       0.4338;      // -   [origin=derived method=lee-kesler]
+Tb          543.35;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      49910.3;      // J/mol [origin=derived method=Clapeyron]
+Tm          330.10;      // K   [origin=measured doi=10.1016/j.jct.2011.08.017]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.1961046  1988.4837  -68.8119);
+    Trange        (330.1  563.3);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1716.4355 -1.365814 0.00041739506);
+    Trange        (330.1  543.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.9452183  0.0012829  0);
+    Trange        (330.1  543.3);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.613327;
+        B     2225.1965;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  330.1;
+        Tmax  543.3;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.067267586;
+    B     0;
+    Tc    835.92;
+    n     1.11708;
+    Tmin  330.1;
+    Tmax  543.3;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (10.127384 0.48627803 -0.00035226481 9.6849076e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   56619.5;      // J/mol ideal gas [network, expected within the project tolerance]
+    s_298     368.246;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 64341.2; }
+}

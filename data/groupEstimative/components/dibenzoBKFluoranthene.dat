@@ -11,16 +11,8 @@ formula     C24H14;
 CAS         205-97-0;
 InChIKey    JKKWIMTZWPKTTI-UHFFFAOYSA-N;
 MW          302.376;      // g/mol [origin=calculated method=formula-sum]
-Tc          1151.64;      // K   [origin=predictive method=joback]
-Pc          22.419;      // bar [origin=predictive method=joback]
-omega       0.9353;      // -   [origin=predictive method=lee-kesler]
-Tb          882.52;      // K   [origin=predictive method=joback]
-HvapTb      81506.0;      // J/mol [origin=predictive method=joback]
+// Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
 
-vaporPressure
-{
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
-}
 idealGasHeatCapacity
 {
     model         polynomial;   // J/(mol K), T in K [est: joback_gc]
@@ -30,11 +22,13 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group ACH; count 14; } { group AC; count 10; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 14; } { group AC; count 10; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group dCH_ring; count 14; } { group dC_ring; count 10; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "dibenzo(b,k)fluoranthene" "naphth(2,3-e)acephenanthrylene" "naphth[2,3-e]acephenanthrylene" "dibenzo[b,k]fluoranthene(6ci,8ci); dibenzo-3,4,11,12-fluoranthene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   561850.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     412.81;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=752580.0
 }

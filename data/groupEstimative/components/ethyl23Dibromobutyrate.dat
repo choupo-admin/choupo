@@ -1,40 +1,79 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: ethyl 2,3-dibromobutyrate  (C6H10Br2O2, CAS 609-11-0)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: Ethyl 2,3-dibromobutanoate  (C6H10Br2O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        ethyl23Dibromobutyrate;
 formula     C6H10Br2O2;
+reviewStatus interim;
 CAS         609-11-0;
 InChIKey    YPZLAXFGOUPECS-UHFFFAOYSA-N;
 MW          273.952;      // g/mol [origin=calculated method=formula-sum]
-Tc          742.35;      // K   [origin=predictive method=joback]
+Tc          713.57;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          37.408;      // bar [origin=predictive method=joback]
-omega       0.6437;      // -   [origin=predictive method=lee-kesler]
-Tb          526.54;      // K   [origin=predictive method=joback]
-HvapTb      48451.0;      // J/mol [origin=predictive method=joback]
+omega       0.6437;      // -   [origin=derived method=lee-kesler]
+Tb          506.13;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      50819.5;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.5876766  2026.0079  -63.9565);
+    Trange        (340.0  526.1);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.678164;
+        B     2193.2144;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  340.0;
+        Tmax  506.1;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.9622998;
+        D     -0.00099401;
+        E     0;
+        Tmin  340.0;
+        Tmax  506.1;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.05652507;
+    B     0;
+    Tc    778.66;
+    n     1.04307;
+    Tmin  340.0;
+    Tmax  506.1;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (35.861 0.60724 -0.0003572 7.03e-08);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (17.855132 0.66702349 -0.00043009807 1.0823843e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -461864.0;      // J/mol ideal gas [network, indicative only]
+    s_298     523.960;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 65952.0; }
 }
 groups
 {
     unifac ( { group CH3; count 2; } { group CH2; count 1; } { group CH; count 2; } { group Br; count 2; } { group COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 1; } { group CH; count 2; } { group Br; count 2; } { group COO; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group CH2; count 1; } { group CH; count 2; } { group Br; count 2; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "ethyl 2,3-bis(bromanyl)butanoate" "ethyl 2,3-dibromobutanoate" "butanoic acid, 2,3-dibromo-, ethyl ester" "butyric acid, 2,3-dibromo-, ethyl ester" "ethyl a,b-dibromobutyrate" "2,3-dibromobutyric acid ethyl ester" "butyric acid,3-dibromo-, ethyl ester" "butanoic acid,3-dibromo-, ethyl ester" "2,3-dibromo-n-butyric acid ethyl ester" "butanoic acid,2,3-dibromo-, ethyl ester" "butyric acid, 2,3-dibromo-, ethyl ester (8ci)" );
-standardThermochemistry
-{
-    dHf_298   -442350.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     524.03;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-286970.0
-}

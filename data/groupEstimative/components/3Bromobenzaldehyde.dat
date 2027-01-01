@@ -1,45 +1,85 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 3-bromobenzaldehyde  (C7H5BrO, CAS 3132-99-8)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
-  WARNING: Joback fragmentation INCOMPLETE -- group atoms do not close the
-  formula C7H5BrO (delta C+1H+1O+1; Joback lacks these groups).  The `joback`
-  block AND every property estimate below are therefore UNRELIABLE for this
-  compound.  Identity and UNIFAC groups are still valid.
+  Component: 3-Bromobenzaldehyde  (C7H5BrO)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        3Bromobenzaldehyde;
 formula     C7H5BrO;
+reviewStatus interim;
 CAS         3132-99-8;
 InChIKey    SUISZCALMBHJQX-UHFFFAOYSA-N;
-jobackIncomplete   true;   // group atoms do not close the formula
-MW          185.02;      // g/mol [origin=calculated method=formula-sum]
-Tc          667.17;      // K   [origin=predictive method=joback]
-Pc          46.849;      // bar [origin=predictive method=joback]
-omega       0.3147;      // -   [origin=predictive method=lee-kesler]
-Tb          434.00;      // K   [origin=predictive method=joback]
-HvapTb      38176.0;      // J/mol [origin=predictive method=joback]
+MW          185.020;      // g/mol [origin=calculated method=formula-sum]
+// no Joback value: the groups below do not cover the whole molecule
+Tc          761.86;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          48.834;      // bar [origin=predictive method=joback]
+omega       0.5235;      // -   [origin=derived method=lee-kesler]
+Tb          518.05;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      50876.1;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.4211386  1968.8931  -72.1365);
+    Trange        (200.0  538.0);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1978.4775 -1.5177763 0.00046698826);
+    Trange        (200.0  518.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.8775346  0.00142725  0);
+    Trange        (200.0  518.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.145134;
+        B     1631.408;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  518.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.9192642;
+        D     -0.00059914;
+        E     0;
+        Tmin  200.0;
+        Tmax  518.0;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.072381244;
+    B     0;
+    Tc    797.00;
+    n     0.959191;
+    Tmin  200.0;
+    Tmax  518.0;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-34.39 0.5767 -0.00054556 2.035e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-23.646236 0.63472817 -0.00052920664 1.7793904e-07);
+    Trange        (298.15  1000);
 }
 groups
 {
     unifac ( { group ACH; count 4; } { group AC; count 2; } { group CHO; count 1; } { group Br; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 4; } { group AC; count 2; } { group CHO; count 1; } { group Br; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group dCH_ring; count 4; } { group dC_ring; count 2; } { group Br; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "3-bromanylbenzaldehyde" "m-bromobenzaldehyde" "benzaldehyde, 3-bromo-" "benzaldehyde, m-bromo-" "221-526-9[einecs]" "benzaldehyde, m-bromo- (6ci,7ci,8ci)" "3-bromo benzaldehyde" "3-bromo-benzaldehyde" "3-bromobenzeldehyde" );
-standardThermochemistry
-{
-    dHf_298   140030.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     447.98;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=169120.0
-}

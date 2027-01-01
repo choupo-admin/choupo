@@ -1,40 +1,77 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: (2r,4r)-pentanediol  (C5H12O2, CAS 42075-32-1)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: (2R,4R)-2,4-pentanediol  (C5H12O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        2r4rPentanediol;
 formula     C5H12O2;
+reviewStatus interim;
 CAS         42075-32-1;
 InChIKey    GTCCGKPBSJZVRZ-RFZPGFLSSA-N;
 MW          104.149;      // g/mol [origin=calculated method=formula-sum]
-Tc          661.47;      // K   [origin=predictive method=joback]
+Tc          626.79;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          44.563;      // bar [origin=predictive method=joback]
-omega       1.1852;      // -   [origin=predictive method=lee-kesler]
-Tb          497.48;      // K   [origin=predictive method=joback]
-HvapTb      59306.0;      // J/mol [origin=predictive method=joback]
+omega       1.1852;      // -   [origin=derived method=lee-kesler]
+Tb          471.40;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      57036.9;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.9012064  1787.5993  -106.25);
+    Trange        (280.0  491.4);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1368.3969 -1.3871838 0.00052977259);
+    Trange        (280.0  471.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.8052791  0.00256381  0);
+    Trange        (280.0  471.4);
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.4146058;
+        D     -0.00102861;
+        E     0;
+        Tmin  280.0;
+        Tmax  471.4;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.056485708;
+    B     0;
+    Tc    725.24;
+    n     0.997937;
+    Tmin  280.0;
+    Tmax  471.4;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (5.561 0.55864 -0.0003154 6.69e-08);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-0.83848716 0.61918226 -0.0003451449 7.038329e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -461550.0;      // J/mol ideal-gas [origin=predictive method=joback]
+    s_298     433.48;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-287300.0
 }
 groups
 {
     unifac ( { group CH3; count 2; } { group CH2; count 1; } { group CH; count 2; } { group OH; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 1; } { group CH; count 2; } { group OH_s; count 2; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group CH2; count 1; } { group CH; count 2; } { group OH; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "(2r,4r)-pentane-2,4-diol" "(r,r)-(-)-2,4-pentanediol" "(2r,4r)-(-)-2,4-pentanediol" "(2r,4r)-(-)-2,4-dihydroxypentane" "2,4-pentanediol,(r*,r*)-; (r*,r*)-2,4-pentanediol; (?a'a a'a currency)-2,4-pentanediol; dl-2,4-pentanediol;dl-2,4-pentanediol; rac-2,4-pentanediol" );
-standardThermochemistry
-{
-    dHf_298   -461550.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     433.48;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-287300.0
-}

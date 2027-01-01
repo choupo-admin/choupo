@@ -1,0 +1,57 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3-[2-(Dimethylamino) ethyl]-1H-indol-5-ol  (C12H16N2O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        32DimethylaminoEthyl1HIndol5Ol;
+formula     C12H16N2O;
+reviewStatus interim;
+InChIKey    VTTONGPRPXSUTJ-UHFFFAOYSA-N;
+MW          204.273;      // g/mol [origin=calculated method=formula-sum]
+Tc          951.63;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          34.684;      // bar [origin=predictive method=joback]
+omega       0.9271;      // -   [origin=derived method=lee-kesler]
+Tb          706.58;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      71993.1;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.2178766  2355.5463  -147.355);
+    Trange        (420.0  726.6);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1530.6181 -1.4510455 0.00047879216);
+    Trange        (420.0  706.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.7940531  0.00076675  0);
+    Trange        (420.0  706.6);
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.5037;
+        D     -0.00060635;
+        E     0;
+        Tmin  420.0;
+        Tmax  706.6;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.059591778;
+    B     0;
+    Tc    1087.05;
+    n     1.50185;
+    Tmin  420.0;
+    Tmax  706.6;
+}

@@ -1,40 +1,90 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: butyl valerate  (C9H18O2, CAS 591-68-4)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: butyl pentanoate  (C9H18O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        butylValerate;
 formula     C9H18O2;
+reviewStatus interim;
 CAS         591-68-4;
 InChIKey    OKJADYKTJJGKDX-UHFFFAOYSA-N;
 MW          158.241;      // g/mol [origin=calculated method=formula-sum]
-Tc          634.33;      // K   [origin=predictive method=joback]
+Tc          624.79;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          23.181;      // bar [origin=predictive method=joback]
-omega       0.5978;      // -   [origin=predictive method=lee-kesler]
-Tb          463.74;      // K   [origin=predictive method=joback]
-HvapTb      43035.0;      // J/mol [origin=predictive method=joback]
+omega       0.5978;      // -   [origin=derived method=lee-kesler]
+Tb          456.76;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      44459.0;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.2247906  1599.2228  -77.7186);
+    Trange        (220.0  476.8);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1192.1697 -1.237925 0.00049223907);
+    Trange        (220.0  456.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.3109185  0.00142922  0);
+    Trange        (220.0  456.8);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.390701;
+        B     1369.0117;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  220.0;
+        Tmax  456.8;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.4576368;
+        D     -0.00183271;
+        E     0;
+        Tmin  220.0;
+        Tmax  456.8;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.06303921;
+    B     0;
+    Tc    702.71;
+    n     1.59003;
+    Tmin  220.0;
+    Tmax  456.8;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (20.116 0.80404 -0.0003712 3.88e-08);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-19.600727 0.97395521 -0.00058560421 1.3697565e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -546370.0;      // J/mol ideal-gas [origin=predictive method=joback]
+    s_298     557.86;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-285470.0
 }
 groups
 {
     unifac ( { group CH3; count 2; } { group CH2; count 5; } { group CH2COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 5; } { group CH2COO; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group CH2; count 6; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "butyl pentanoate" "valeric acid, butyl ester" "pentanoic acid, butyl ester" "n-butyl valerate" "butyl valerianate" "pentanoic acid butyl ester" "valericacid, butyl ester (6ci,7ci,8ci);butyl pentanoate;butyl valerate;n-butylpentanoate;n-butyl valerate;" );
-standardThermochemistry
-{
-    dHf_298   -546370.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     557.86;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-285470.0
-}

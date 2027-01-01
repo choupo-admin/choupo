@@ -30,11 +30,13 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 4; } { group CH2=C; count 1; } { group C=C; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 4; } { group CH2=C; count 1; } { group C=C; count 2; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 4; } { group dCH2; count 1; } { group dC_ring; count 5; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1,2,3,4-tetramethyl-5-methylidene-cyclopenta-1,3-diene" "1,2,3,4-tetramethyl-5-methylene-1,3-cyclopentadiene" "1,2,3,4-tetramethyl-5-methylidenecyclopenta-1,3-diene" "1,3-cyclopentadiene, 1,2,3,4-tetramethyl-5-methylene-" "rylmktlfcigrqd-uhfffaoysa-" "1,3-cyclopentadiene,1,2,3,4-tetramethyl-5-methylene-" "1,2,3,4-tetramethylfulvene;2,3,4,5-tetramethylfulvene; tetramethylfulvene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -14990.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     411.87;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=152060.0
 }

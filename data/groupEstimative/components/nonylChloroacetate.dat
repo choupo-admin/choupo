@@ -30,11 +30,13 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 1; } { group CH2; count 8; } { group CH2Cl; count 1; } { group COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 8; } { group CH2Cl; count 1; } { group COO; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2; count 9; } { group Cl; count 1; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "nonyl 2-chloranylethanoate" "chloroacetic acid, nonyl ester" "nonyl 2-chloroacetate" "acetic acid, 2-chloro-,nonyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -603390.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     669.18;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-280560.0
 }

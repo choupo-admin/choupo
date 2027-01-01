@@ -1,0 +1,26 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pteridine, 2-isobutylamino-4,6,7-trimethyl-  (C13H19N5)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        pteridine2Isobutylamino467Trimethyl;
+formula     C13H19N5;
+reviewStatus interim;
+InChIKey    SQRSVCOCEYETJG-UHFFFAOYSA-N;
+MW          245.330;      // g/mol [origin=calculated method=formula-sum]
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.97802  0.000789  0);
+    Trange        (200.0  550.0);
+}
+surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
+{
+    A     0.089954111;
+    B     0;
+    Tc    1153.85;
+    n     2.91837;
+    Tmin  200.0;
+    Tmax  550.0;
+}

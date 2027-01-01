@@ -1,0 +1,32 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,2,5,5,6-exo,8,9,9,10,10-decachlorobornane  (C10H8Cl10)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        22556Exo8991010Decachlorobornane;
+formula     C10H8Cl10;
+reviewStatus interim;
+InChIKey    DGYUTICLLXPLLK-MOXNOQEZSA-N;
+MW          482.674;      // g/mol [origin=calculated method=formula-sum]
+Tc          928.07;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          20.680;      // bar [origin=predictive method=joback]
+omega       0.6285;      // -   [origin=derived method=lee-kesler]
+Tb          688.07;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      68586.9;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.2461579  2376.3016  -127.684);
+    Trange        (390.0  708.1);
+}
+surfaceTension   // network, screening only
+{
+    A     0.066382769;
+    B     0;
+    Tc    1058.58;
+    n     1.99791;
+    Tmin  390.0;
+    Tmax  688.1;
+}

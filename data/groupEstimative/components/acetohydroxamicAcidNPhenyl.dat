@@ -1,0 +1,76 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: acetohydroxamic acid, N-phenyl-  (C8H9NO2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        acetohydroxamicAcidNPhenyl;
+formula     C8H9NO2;
+reviewStatus interim;
+InChIKey    GMJUGPZVHVVVCG-UHFFFAOYSA-N;
+MW          151.165;      // g/mol [origin=calculated method=formula-sum]
+Tc          729.76;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          44.326;      // bar [origin=predictive method=joback]
+omega       0.9905;      // -   [origin=derived method=lee-kesler]
+Tb          537.17;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      54749.7;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.5539089  2087.2265  -78.2566);
+    Trange        (200.0  557.2);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1441.2072 -1.0680983 0.00031791961);
+    Trange        (200.0  537.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.0392639  0.00156409  0);
+    Trange        (200.0  537.2);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.451134;
+        B     2213.1797;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  537.2;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.729953;
+        D     -0.000505;
+        E     0;
+        Tmin  200.0;
+        Tmax  537.2;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.063876282;
+    B     0;
+    Tc    826.42;
+    n     0.945366;
+    Tmin  200.0;
+    Tmax  537.2;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-16.675157 0.66542375 -0.00046021485 1.2466772e-07);
+    Trange        (298.15  1000);
+}

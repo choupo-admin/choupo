@@ -1,0 +1,48 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyrimidine, 2-amino-5-bromo-4-dimethylamino-  (C6H9BrN4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        pyrimidine2Amino5Bromo4Dimethylamino;
+formula     C6H9BrN4;
+reviewStatus interim;
+InChIKey    GQCWVPKWMGNNLA-UHFFFAOYSA-N;
+MW          217.070;      // g/mol [origin=calculated method=formula-sum]
+Tb          643.23;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      58356.3;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.0551834  2225.7893  -93.5751);
+    Trange        (200.0  663.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.1971948  0.00164349  0);
+    Trange        (200.0  643.2);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -14.648249;
+        B     3279.5874;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  643.2;
+    }
+}
+surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
+{
+    A     0.087248885;
+    B     0;
+    Tc    989.58;
+    n     1.69593;
+    Tmin  200.0;
+    Tmax  643.2;
+}

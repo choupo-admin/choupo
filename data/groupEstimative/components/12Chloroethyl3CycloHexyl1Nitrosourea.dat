@@ -1,0 +1,70 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1-(2-Chloroethyl)-3-cyclo-hexyl-1-nitrosourea  (C9H16ClN3O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        12Chloroethyl3CycloHexyl1Nitrosourea;
+formula     C9H16ClN3O2;
+reviewStatus interim;
+InChIKey    GQYIWUVLTXOXAJ-UHFFFAOYSA-N;
+MW          233.696;      // g/mol [origin=calculated method=formula-sum]
+Tc          750.05;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          28.967;      // bar [origin=predictive method=joback]
+omega       0.9681;      // -   [origin=derived method=lee-kesler]
+Tb          566.59;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      50451.4;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (3.725408  1685.5131  -113.46);
+    Trange        (370.0  586.6);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1499.1658 -1.1291933 0.000325705);
+    Trange        (370.0  566.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.4118656  0.00168546  0);
+    Trange        (370.0  566.6);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.935005;
+        B     3091.8459;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  370.0;
+        Tmax  566.6;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.6791038;
+        D     -0.00082971;
+        E     0;
+        Tmin  370.0;
+        Tmax  566.6;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.059190386;
+    B     0;
+    Tc    871.68;
+    n     1.12607;
+    Tmin  370.0;
+    Tmax  566.6;
+}

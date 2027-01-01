@@ -1,0 +1,63 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3-[(hydroxyimino)(4-ethoxyphenyl)methyl]-1,2,2-trimethylcyclopentanecarboxylic acid methyl ester  (C19H27NO4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        3Hydroxyimino4EthoxyphenylMethyl122Trimethylcyclopentanecarb;
+formula     C19H27NO4;
+reviewStatus interim;
+InChIKey    SWEGMIHGLGIDFZ-UHFFFAOYSA-N;
+MW          333.428;      // g/mol [origin=calculated method=formula-sum]
+Tc          871.17;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          15.476;      // bar [origin=predictive method=joback]
+omega       1.1555;      // -   [origin=derived method=lee-kesler]
+Tb          700.08;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      69338.7;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.1776149  2355.2339  -135.53);
+    Trange        (410.0  720.1);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1374.8315 -1.0362712 0.00028822237);
+    Trange        (410.0  700.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  6.1232239  0.00085314  0);
+    Trange        (410.0  700.1);
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.859731;
+        D     -0.0001523;
+        E     0;
+        Tmin  410.0;
+        Tmax  700.1;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.049058187;
+    B     0;
+    Tc    1077.04;
+    n     1.42509;
+    Tmin  410.0;
+    Tmax  700.1;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-44.280389 1.825269 -0.0011694494 2.9040632e-07);
+    Trange        (298.15  1000);
+}

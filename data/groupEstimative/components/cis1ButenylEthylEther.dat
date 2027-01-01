@@ -30,11 +30,13 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 2; } { group CH2; count 1; } { group CH=CH; count 1; } { group CH2O; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 1; } { group CH=CH; count 1; } { group CH2O; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group CH2; count 2; } { group dCH; count 2; } { group O; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "(e)-1-ethoxybut-1-ene" "trans-1-butenyl ethyl ether" "1-butene, 1-ethoxy-, (e)-" "trans-1-ethoxy-1-butene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -182170.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     394.41;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-25140.0
 }

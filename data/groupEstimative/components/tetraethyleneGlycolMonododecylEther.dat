@@ -1,25 +1,73 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: tetraethylene glycol monododecyl ether  (C20H42O5, CAS 5274-68-0)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 3,6,9,12-tetraoxa-1-tetracosanol  (C20H42O5)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        tetraethyleneGlycolMonododecylEther;
 formula     C20H42O5;
+reviewStatus interim;
 CAS         5274-68-0;
 InChIKey    WPMWEFXCIYCJSA-UHFFFAOYSA-N;
 MW          362.551;      // g/mol [origin=calculated method=formula-sum]
-Tc          1028.53;      // K   [origin=predictive method=joback]
+Tc          913.02;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          10.312;      // bar [origin=predictive method=joback]
-omega       0.9817;      // -   [origin=predictive method=lee-kesler]
-Tb          839.06;      // K   [origin=predictive method=joback]
-HvapTb      86433.0;      // J/mol [origin=predictive method=joback]
+omega       0.9817;      // -   [origin=derived method=lee-kesler]
+Tb          744.83;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      58325.1;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.4126369  2113.64  -124.433);
+    Trange        (290.0  764.8);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1214.547 -0.92416057 0.00026259749);
+    Trange        (290.0  744.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  6.2618867  0.00125251  0);
+    Trange        (290.0  744.8);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.163725;
+        B     2765.48;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  290.0;
+        Tmax  744.8;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.6850496;
+        D     -0.00048822;
+        E     0;
+        Tmin  290.0;
+        Tmax  744.8;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.058119039;
+    B     0;
+    Tc    1145.89;
+    n     1.89978;
+    Tmin  290.0;
+    Tmax  744.8;
 }
 idealGasHeatCapacity
 {
@@ -27,14 +75,16 @@ idealGasHeatCapacity
     coefficients  (91.999 1.68502 -0.0006506 1.74e-08);
     Trange        (200 1000);
 }
-groups
-{
-    unifac ( { group CH3; count 1; } { group CH2; count 14; } { group CH2O; count 3; } { group C2H5O2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
-    joback ( { group CH3; count 1; } { group CH2; count 19; } { group OH; count 1; } { group O; count 4; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
-}
-aliases     ( "2-[2-[2-(2-dodecoxyethoxy)ethoxy]ethoxy]ethanol" "dodecyltetraglycol" "3,6,9,12-tetraoxatetracosan-1-ol" "polyoxyethylene (4) lauryl ether" "la 4" "polyoxyethylene(4) lauryl ether" "tetra(oxyethylene) dodecyl ether" "polyethylene glycol dodecyl ether" "dodecyl tetraethylene glycol ether" "tetraethylene glycol dodecyl ether" "c12e4" "tetra(oxydiethanol) monodecyl ether" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1137240.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1031.03;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-439300.0
 }
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2; count 14; } { group CH2O; count 3; } { group C2H5O2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 15; } { group OH_p; count 1; } { group CH2O; count 4; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH2; count 19; } { group OH; count 1; } { group O; count 4; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2-[2-[2-(2-dodecoxyethoxy)ethoxy]ethoxy]ethanol" "dodecyltetraglycol" "3,6,9,12-tetraoxatetracosan-1-ol" "polyoxyethylene (4) lauryl ether" "la 4" "polyoxyethylene(4) lauryl ether" "tetra(oxyethylene) dodecyl ether" "polyethylene glycol dodecyl ether" "dodecyl tetraethylene glycol ether" "tetraethylene glycol dodecyl ether" "c12e4" "tetra(oxydiethanol) monodecyl ether" );

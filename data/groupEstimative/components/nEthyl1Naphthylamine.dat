@@ -1,25 +1,80 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: n-ethyl-1-naphthylamine  (C12H13N, CAS 118-44-5)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: naphthalene, 1-ethylamino-  (C12H13N)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        nEthyl1Naphthylamine;
 formula     C12H13N;
+reviewStatus interim;
 CAS         118-44-5;
 InChIKey    KDFFXYVOTKKBDI-UHFFFAOYSA-N;
 MW          171.243;      // g/mol [origin=calculated method=formula-sum]
-Tc          804.61;      // K   [origin=predictive method=joback]
+Tc          812.05;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          31.002;      // bar [origin=predictive method=joback]
-omega       0.6013;      // -   [origin=predictive method=lee-kesler]
-Tb          574.97;      // K   [origin=predictive method=joback]
-HvapTb      53320.0;      // J/mol [origin=predictive method=joback]
+omega       0.6013;      // -   [origin=derived method=lee-kesler]
+Tb          580.29;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      57169.7;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.2873107  2067.1845  -97.4791);
+    Trange        (200.0  600.3);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1345.2227 -1.0517231 0.00032351047);
+    Trange        (200.0  580.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.2989121  0.00133746  0);
+    Trange        (200.0  580.3);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -13.368936;
+        B     2661.6348;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  580.3;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.9034486;
+        D     -9.957e-05;
+        E     0;
+        Tmin  200.0;
+        Tmax  580.3;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.057202385;
+    B     0;
+    Tc    892.75;
+    n     0.916392;
+    Tmin  200.0;
+    Tmax  580.3;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   132324.5;      // J/mol ideal gas [network, expected within the project tolerance]
+    s_298     450.077;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 78669.0; }
 }
 idealGasHeatCapacity
 {
@@ -30,11 +85,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 1; } { group ACH; count 7; } { group AC; count 3; } { group CH2NH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group ACH; count 7; } { group AC; count 3; } { group CH2NH; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2; count 1; } { group dCH_ring; count 7; } { group dC_ring; count 3; } { group NH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "n-ethylnaphthalen-1-amine" "1-naphthalenamine, n-ethyl-" "1-(ethylamino)naphthalene" "1-naphthylamine, n-ethyl-" "2-(ethylamino)naphthalene" "ethylnaphthylamine" "alpha-ethylaminonaphthalene" "ethyl(1-naphthyl)amine" "a-ethylaminonaphthalene" "ethyl-alpha-naphthylamine" "n-ethyl-1-naphthalenamine" "n-ethyl-alpha-naphthylamine" );
-standardThermochemistry
-{
-    dHf_298   178590.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     442.61;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=348980.0
-}

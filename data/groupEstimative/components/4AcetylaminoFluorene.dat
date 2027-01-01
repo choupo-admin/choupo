@@ -1,0 +1,51 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4-(Acetylamino)fluorene  (C15H13NO)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        4AcetylaminoFluorene;
+formula     C15H13NO;
+reviewStatus interim;
+InChIKey    PHPWISAFHNEMSR-UHFFFAOYSA-N;
+MW          223.275;      // g/mol [origin=calculated method=formula-sum]
+Tc          958.95;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          29.155;      // bar [origin=predictive method=joback]
+omega       0.8905;      // -   [origin=derived method=lee-kesler]
+Tb          717.45;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      66678.7;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.9828694  2337.7224  -129.664);
+    Trange        (480.0  737.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.5753085  0.00110047  0);
+    Trange        (480.0  717.5);
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.95676;
+        D     0.00017405;
+        E     0;
+        Tmin  480.0;
+        Tmax  717.5;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.053198846;
+    B     0;
+    Tc    1103.77;
+    n     1.1631;
+    Tmin  480.0;
+    Tmax  717.5;
+}

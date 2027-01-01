@@ -1,0 +1,11 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 9-[(2-hydroxyethoxyl)methyl]guanine  (C8H11N5O3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        92HydroxyethoxylMethylGuanine;
+formula     C8H11N5O3;
+reviewStatus interim;
+InChIKey    MKUXAQIIEYXACX-UHFFFAOYSA-N;
+MW          225.208;      // g/mol [origin=calculated method=formula-sum]

@@ -1,0 +1,35 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Benzenesulfonic anhydride  (C12H10O5S2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        benzenesulfonicAnhydride;
+formula     C12H10O5S2;
+reviewStatus interim;
+InChIKey    MLWPJXZKQOPTKZ-UHFFFAOYSA-N;
+MW          298.327;      // g/mol [origin=calculated method=formula-sum]
+Tb          721.01;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      55733.4;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.3976789  2054.5662  -115.295);
+    Trange        (370.0  741.0);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1917.9099 -1.9620621 0.00069021631);
+    Trange        (370.0  721.0);
+}
+surfaceTension   // network, screening only
+{
+    A     0.078616429;
+    B     0;
+    Tc    1109.25;
+    n     1.75281;
+    Tmin  370.0;
+    Tmax  721.0;
+}

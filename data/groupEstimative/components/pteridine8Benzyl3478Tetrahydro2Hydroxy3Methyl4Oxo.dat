@@ -1,0 +1,20 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pteridine, 8-benzyl-3,4,7,8-tetrahydro-2-hydroxy-3-methyl-4-oxo-  (C14H14N4O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        pteridine8Benzyl3478Tetrahydro2Hydroxy3Methyl4Oxo;
+formula     C14H14N4O2;
+reviewStatus interim;
+InChIKey    MQIUWIXSQWGSPR-UHFFFAOYSA-N;
+MW          270.292;      // g/mol [origin=calculated method=formula-sum]
+surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
+{
+    A     0.16734474;
+    B     0;
+    Tc    1153.85;
+    n     3.92062;
+    Tmin  200.0;
+    Tmax  550.0;
+}

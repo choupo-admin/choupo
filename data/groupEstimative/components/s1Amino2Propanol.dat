@@ -1,40 +1,95 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: (s)-(+)-1-amino-2-propanol  (C3H9NO, CAS 2799-17-9)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: (2S)-1-amino-2-propanol  (C3H9NO)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        s1Amino2Propanol;
 formula     C3H9NO;
+reviewStatus interim;
 CAS         2799-17-9;
 InChIKey    HXKKHQJGJAFBHI-VKHMYHEASA-N;
 MW          75.111;      // g/mol [origin=calculated method=formula-sum]
-Tc          613.68;      // K   [origin=predictive method=joback]
+Tc          607.94;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          54.951;      // bar [origin=predictive method=joback]
-omega       0.7776;      // -   [origin=predictive method=lee-kesler]
-Tb          432.51;      // K   [origin=predictive method=joback]
-HvapTb      49204.0;      // J/mol [origin=predictive method=joback]
+omega       0.7776;      // -   [origin=derived method=lee-kesler]
+Tb          428.47;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      50818.4;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (5.0212636  1739.8124  -81.5841);
+    Trange        (280.0  448.5);
+}
+liquidDensity
+{
+    model         polynomial;   // measured-fit
+    // sources: doi:10.1021/je200121f doi:10.1021/je900739x
+    coefficients  (1233.6936 -1.0298149 0.00034072741);
+    Trange        (280.0  428.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // measured-fit
+    // sources: doi:10.1021/je0604232
+    coefficients  (0  0  4.7980557  0.00180485  0);
+    Trange        (280.0  428.5);
+}
+liquidViscosity
+{
+    chemsepEq101   // measured-fit
+    // sources: doi:10.1021/je200121f
+    {
+        A     -19.826096;
+        B     4793.772;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  280.0;
+        Tmax  428.5;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.2965928;
+        D     -0.00085351;
+        E     0;
+        Tmin  280.0;
+        Tmax  428.5;
+    }
+}
+surfaceTension   // measured-fit
+{
+    // sources: doi:10.1021/je200121f
+    A     0.04910724;
+    B     0;
+    Tc    659.18;
+    n     0.465083;
+    Tmin  280.0;
+    Tmax  428.5;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (10.261 0.39062 -0.0002164 4.48e-08);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (0.66218932 0.44846855 -0.00023590874 4.0509595e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -235414.0;      // J/mol ideal gas [network, indicative only]
+    s_298     359.737;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 57610.0; }
 }
 groups
 {
     unifac ( { group CH3; count 1; } { group CH; count 1; } { group OH; count 1; } { group CH2NH2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH; count 1; } { group CH2NH2; count 1; } { group OH_s; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2; count 1; } { group CH; count 1; } { group OH; count 1; } { group NH2; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "(2s)-1-azanylpropan-2-ol" "(s)-1-aminopropan-2-ol" "(+)-isopropanolamine" "(2s)-1-aminopropan-2-ol" "(s)-1-amino-2-propanol" "(s)-(+)-isopropanolamine" "u881" "2-propanol, 1-amino-, (s)-;1-aminopropan-2-ol;(s)-1-aminopropan-2-ol;(s)-(+)-1-aminopropan-2-ol;s(+) amino 1 propanol;(s)-1-amino-2-propanol;(+)-(s)-1-amino-2-propanol;" );
-standardThermochemistry
-{
-    dHf_298   -228970.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     365.82;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-98430.0
-}

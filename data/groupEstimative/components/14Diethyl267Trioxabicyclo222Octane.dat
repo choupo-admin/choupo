@@ -35,6 +35,7 @@ groups
 aliases     ( "1,4-diethyl-3,5,8-trioxabicyclo[2.2.2]octane" "1,4-diethyl-2,6,7-trioxabicyclo(2.2.2)octane" "3,6-diethyl-1,5,7-trioxabicyclo(2.2.2)octane" "2,6,7-trioxabicyclo(2.2.2)octane, 1,4-diethyl-" "2,6,7-trioxabicyclo[2.2.2]octane, 1,4-diethyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -461330.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     351.01;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-147140.0
 }

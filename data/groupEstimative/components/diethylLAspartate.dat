@@ -1,40 +1,91 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: diethyl l-aspartate  (C8H15NO4, CAS 43101-48-0)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: Aspartic acid diethyl ester  (C8H15NO4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        diethylLAspartate;
 formula     C8H15NO4;
+reviewStatus interim;
 CAS         43101-48-0;
 InChIKey    HMNXRLQSCJJMBT-LURJTMIESA-N;
 MW          189.211;      // g/mol [origin=calculated method=formula-sum]
-Tc          762.74;      // K   [origin=predictive method=joback]
+Tc          692.77;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          27.383;      // bar [origin=predictive method=joback]
-omega       0.8616;      // -   [origin=predictive method=lee-kesler]
-Tb          571.17;      // K   [origin=predictive method=joback]
-HvapTb      58469.0;      // J/mol [origin=predictive method=joback]
+omega       0.8616;      // -   [origin=derived method=lee-kesler]
+Tb          518.77;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      57068.8;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.8382411  2108.4115  -82.4776);
+    Trange        (200.0  538.8);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1458.9931 -1.31862 0.00046334253);
+    Trange        (200.0  518.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.4219703  0.00148906  0);
+    Trange        (200.0  518.8);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -13.802469;
+        B     2653.0139;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  518.8;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.5655092;
+        D     -0.00100479;
+        E     0;
+        Tmin  200.0;
+        Tmax  518.8;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.063571782;
+    B     0;
+    Tc    798.11;
+    n     1.28183;
+    Tmin  200.0;
+    Tmax  518.8;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (51.243 0.72204 -0.0002688 -1.97e-08);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (14.342826 0.86010285 -0.00046013995 7.6364144e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -830638.5;      // J/mol ideal gas [network, indicative only]
+    s_298     607.728;      // J/(mol K) absolute [network, expected within the project tolerance]
+    vaporisation { dH_298 76505.0; }
 }
 groups
 {
     unifac ( { group CH3; count 2; } { group CH2; count 2; } { group CH2COO; count 1; } { group CHNH2; count 1; } { group COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 2; } { group CH2COO; count 1; } { group CHNH2; count 1; } { group COO; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group CH2; count 3; } { group CH; count 1; } { group COO; count 2; } { group NH2; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "diethyl (2s)-2-azanylbutanedioate" "diethyl aspartate" "l-aspartic acid, diethyl ester" "aspartic acid, diethyl ester" "aspartic acid, 1,4-diethyl ester" "diethyl dl-aspartate" "diethyl (2s)-2-aminobutanedioate" );
-standardThermochemistry
-{
-    dHf_298   -814500.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     612.26;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-540250.0
-}

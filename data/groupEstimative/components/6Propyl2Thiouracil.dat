@@ -1,0 +1,42 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 6-propyl-2-thiouracil  (C7H10N2OS)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        6Propyl2Thiouracil;
+formula     C7H10N2OS;
+reviewStatus interim;
+InChIKey    KNAHARQHSZJURB-UHFFFAOYSA-N;
+MW          170.230;      // g/mol [origin=calculated method=formula-sum]
+Tc          994.73;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          54.145;      // bar [origin=predictive method=joback]
+omega       0.7667;      // -   [origin=derived method=lee-kesler]
+Tb          700.60;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      58031.7;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.6783834  2184.1955  -105.887);
+    Trange        (500.0  720.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.2714348  0.00151407  0);
+    Trange        (500.0  700.6);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -15.601;
+        B     3651.3428;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  500.0;
+        Tmax  700.6;
+    }
+}

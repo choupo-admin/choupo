@@ -1,0 +1,32 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,3,4,5-Tetraphenyl-2,4-cyclopentadien-1-one  (C29H20O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        2345Tetraphenyl24Cyclopentadien1One;
+formula     C29H20O;
+reviewStatus interim;
+InChIKey    PLGPSDNOLCVGSS-UHFFFAOYSA-N;
+MW          384.478;      // g/mol [origin=calculated method=formula-sum]
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  6.2105521  0.00075606  0);
+    Trange        (500.0  550.0);
+}
+surfaceTension   // network, screening only
+{
+    A     0.074451595;
+    B     0;
+    Tc    1153.85;
+    n     2.30208;
+    Tmin  500.0;
+    Tmax  550.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-158.10255 2.3662194 -0.0019125848 6.2732807e-07);
+    Trange        (298.15  1000);
+}

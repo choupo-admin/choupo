@@ -1,40 +1,91 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: mustard gas  (C4H8Cl2S, CAS 505-60-2)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: bis(2-chloroethyl) sulfide  (C4H8Cl2S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        mustardGas;
 formula     C4H8Cl2S;
+reviewStatus interim;
 CAS         505-60-2;
 InChIKey    QKSKPIVNLNLAAV-UHFFFAOYSA-N;
 MW          159.068;      // g/mol [origin=calculated method=formula-sum]
-Tc          642.25;      // K   [origin=predictive method=joback]
-Pc          36.334;      // bar [origin=predictive method=joback]
-omega       0.3886;      // -   [origin=predictive method=lee-kesler]
-Tb          434.76;      // K   [origin=predictive method=joback]
-HvapTb      40085.0;      // J/mol [origin=predictive method=joback]
+Tc          727.08;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          36.333;      // bar [origin=predictive method=joback]
+omega       0.3886;      // -   [origin=derived method=lee-kesler]
+Tb          492.18;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      49420.9;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.6593409  2032.239  -55.4825);
+    Trange        (290.0  512.2);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1583.6023 -1.1171603 0.00031627529);
+    Trange        (290.0  492.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.1123281  0.00105157  0);
+    Trange        (290.0  492.2);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -12.001817;
+        B     1850.5393;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  290.0;
+        Tmax  492.2;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.715196;
+        D     -0.0008831;
+        E     0;
+        Tmin  290.0;
+        Tmax  492.2;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.058601913;
+    B     0;
+    Tc    757.20;
+    n     0.836738;
+    Tmin  290.0;
+    Tmax  492.2;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (44.634 0.39179 -0.0001944 2.68e-08);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (20.584157 0.49316238 -0.00030755229 7.6286156e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -134097.5;      // J/mol ideal gas [network, indicative only]
+    s_298     442.935;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 58731.5; }
 }
 groups
 {
     unifac ( { group CH2; count 1; } { group CH2Cl; count 2; } { group CH2S; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 1; } { group CH2Cl; count 2; } { group CH2S; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2; count 4; } { group Cl; count 2; } { group S; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1-chloranyl-2-(2-chloroethylsulfanyl)ethane" "sulfur mustard" "yperite" "senfgas" "iprit" "lost" "yellow cross liquid" "bis(2-chloroethyl) sulfide" "schwefel-lost" "mustard, sulfur" "distilled mustard" "s-lost" );
-standardThermochemistry
-{
-    dHf_298   -115500.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     440.05;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-7940.0
-}

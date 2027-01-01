@@ -1,0 +1,71 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3-sulfanyl-L-valine  (C5H11NO2S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        3SulfanylLValine;
+formula     C5H11NO2S;
+reviewStatus interim;
+InChIKey    VVNCNSJFMMFHPL-GSVOUGTGSA-N;
+MW          149.208;      // g/mol [origin=calculated method=formula-sum]
+Tc          763.51;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          46.849;      // bar [origin=predictive method=joback]
+omega       0.7661;      // -   [origin=derived method=lee-kesler]
+Tb          543.14;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      63000.7;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (5.0176668  2251.8591  -93.8419);
+    Trange        (510.0  563.1);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -15.213954;
+        B     3790.1387;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  510.0;
+        Tmax  543.1;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.5984176;
+        D     -0.00082682;
+        E     0;
+        Tmin  510.0;
+        Tmax  543.1;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.043266916;
+    B     0;
+    Tc    835.60;
+    n     0.511258;
+    Tmin  510.0;
+    Tmax  543.1;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (20.163267 0.62521436 -0.00031424294 4.1662336e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -437859.0;      // J/mol ideal gas [network, indicative only]
+    s_298     488.540;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 80376.0; }
+}

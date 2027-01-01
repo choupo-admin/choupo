@@ -1,25 +1,45 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: acetylsalicylsalicylic acid  (C16H12O6, CAS 530-75-6)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: Benzoic acid, 2-(acetyloxy)-, 2-carboxyphenyl ester  (C16H12O6)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        acetylsalicylsalicylicAcid;
 formula     C16H12O6;
+reviewStatus interim;
 CAS         530-75-6;
 InChIKey    DDSFKIFGAPZBSR-UHFFFAOYSA-N;
 MW          300.266;      // g/mol [origin=calculated method=formula-sum]
-Tc          1130.93;      // K   [origin=predictive method=joback]
+Tc          860.21;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          24.435;      // bar [origin=predictive method=joback]
-omega       1.2794;      // -   [origin=predictive method=lee-kesler]
-Tb          890.95;      // K   [origin=predictive method=joback]
-HvapTb      89064.0;      // J/mol [origin=predictive method=joback]
+omega       1.2794;      // -   [origin=derived method=lee-kesler]
+Tb          677.68;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      80048.9;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.7548227  2477.2354  -156.058);
+    Trange        (200.0  697.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.9439443  0.00097191  0);
+    Trange        (200.0  677.7);
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.7143282;
+        D     -0.00020859;
+        E     0;
+        Tmin  200.0;
+        Tmax  677.7;
+    }
 }
 idealGasHeatCapacity
 {
@@ -27,14 +47,16 @@ idealGasHeatCapacity
     coefficients  (4.55 1.18822 -0.00065832 9.42e-08);
     Trange        (200 1000);
 }
-groups
-{
-    unifac ( { group ACH; count 8; } { group AC; count 4; } { group CH3COO; count 1; } { group COOH; count 1; } { group COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
-    joback ( { group CH3; count 1; } { group dCH_ring; count 8; } { group dC_ring; count 4; } { group COOH; count 1; } { group COO; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
-}
-aliases     ( "2-(2-acetyloxyphenyl)carbonyloxybenzoic acid" "salicylacetylsalicylic acid" "2-((2-acetoxybenzoyl)oxy)benzoic acid" "2-carboxyphenyl o-acetylsalicylate" "benzoic acid, 2-(acetyloxy)-, 2-carboxyphenyl ester" "2-carboxyphenyl 2-(acetyloxy)benzoate" "prestwick_544" "diplosalacetat" "acesalum" "diplosal acetate" "aspirin impurity d" "2-(2-acetyloxybenzoyl)oxybenzoic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -908280.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     709.75;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-675250.0
 }
+groups
+{
+    unifac ( { group ACH; count 8; } { group AC; count 4; } { group CH3COO; count 1; } { group COOH; count 1; } { group COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 8; } { group AC; count 4; } { group CH3COO; count 1; } { group COOH; count 1; } { group COO; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group dCH_ring; count 8; } { group dC_ring; count 4; } { group COOH; count 1; } { group COO; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2-(2-acetyloxyphenyl)carbonyloxybenzoic acid" "salicylacetylsalicylic acid" "2-((2-acetoxybenzoyl)oxy)benzoic acid" "2-carboxyphenyl o-acetylsalicylate" "benzoic acid, 2-(acetyloxy)-, 2-carboxyphenyl ester" "2-carboxyphenyl 2-(acetyloxy)benzoate" "prestwick_544" "diplosalacetat" "acesalum" "diplosal acetate" "aspirin impurity d" "2-(2-acetyloxybenzoyl)oxybenzoic acid" );

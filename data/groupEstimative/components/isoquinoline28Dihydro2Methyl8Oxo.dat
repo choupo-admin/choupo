@@ -1,0 +1,57 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: isoquinoline, 2,8-dihydro-2-methyl-8-oxo-  (C10H9NO)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        isoquinoline28Dihydro2Methyl8Oxo;
+formula     C10H9NO;
+reviewStatus interim;
+InChIKey    LAHNVGJTYOXVCZ-UHFFFAOYSA-N;
+MW          159.188;      // g/mol [origin=calculated method=formula-sum]
+Tc          902.86;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          37.638;      // bar [origin=predictive method=joback]
+omega       0.5508;      // -   [origin=derived method=lee-kesler]
+Tb          629.81;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      59427.3;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.1600255  2205.3923  -98.9451);
+    Trange        (200.0  649.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.0905288  0.00148869  0);
+    Trange        (200.0  629.8);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.453762;
+        B     2462.4363;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  629.8;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.070727759;
+    B     0;
+    Tc    968.94;
+    n     1.17308;
+    Tmin  200.0;
+    Tmax  629.8;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-43.785433 0.88254415 -0.00066931159 2.0428542e-07);
+    Trange        (298.15  1000);
+}

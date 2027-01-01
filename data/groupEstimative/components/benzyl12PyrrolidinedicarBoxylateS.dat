@@ -1,0 +1,57 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Benzyl 1,2-pyrrolidinedicar-boxylate, (S)-  (C13H15NO4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        benzyl12PyrrolidinedicarBoxylateS;
+formula     C13H15NO4;
+reviewStatus interim;
+InChIKey    JXGVXCZADZNAMJ-NSHDSACASA-N;
+MW          249.266;      // g/mol [origin=calculated method=formula-sum]
+Tc          883.41;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          28.054;      // bar [origin=predictive method=joback]
+omega       1.0958;      // -   [origin=derived method=lee-kesler]
+Tb          678.04;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      70268.3;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.3198255  2331.1855  -137.672);
+    Trange        (360.0  698.0);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1590.7664 -1.4022028 0.0004465772);
+    Trange        (360.0  678.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.5973947  0.00143543  0);
+    Trange        (360.0  678.0);
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.670766;
+        D     -0.00054525;
+        E     0;
+        Tmin  360.0;
+        Tmax  678.0;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.063844168;
+    B     0;
+    Tc    1043.13;
+    n     1.46564;
+    Tmin  360.0;
+    Tmax  678.0;
+}

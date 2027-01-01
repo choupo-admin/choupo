@@ -1,0 +1,51 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,4-bis(butylamino)anthracene-9,10-dione  (C22H26N2O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        14BisButylaminoAnthracene910Dione;
+formula     C22H26N2O2;
+reviewStatus interim;
+InChIKey    OCQDPIXQTSYZJL-UHFFFAOYSA-N;
+MW          350.462;      // g/mol [origin=calculated method=formula-sum]
+Tc          919.39;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          16.077;      // bar [origin=predictive method=joback]
+omega       1.2657;      // -   [origin=derived method=lee-kesler]
+Tb          743.50;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      37568.8;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (2.4310137  1656.9621  -60.299);
+    Trange        (410.0  763.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  6.3809434  0.00037308  0);
+    Trange        (410.0  743.5);
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.6886038;
+        D     -0.00032926;
+        E     0;
+        Tmin  410.0;
+        Tmax  743.5;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.063442202;
+    B     0;
+    Tc    1143.84;
+    n     2.30682;
+    Tmin  410.0;
+    Tmax  743.5;
+}

@@ -1,25 +1,73 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: diiodomethane  (CH2I2, CAS 75-11-6)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: diiodomethane  (CH2I2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        diiodomethane;
 formula     CH2I2;
+reviewStatus interim;
 CAS         75-11-6;
 InChIKey    NZZFYRREKKOMAT-UHFFFAOYSA-N;
-MW          267.827;      // g/mol [origin=calculated method=formula-sum]
-Tc          665.40;      // K   [origin=predictive method=joback]
+MW          267.835;      // g/mol [origin=calculated method=formula-sum]
+Tc          749.02;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          54.225;      // bar [origin=predictive method=joback]
-omega       0.1677;      // -   [origin=predictive method=lee-kesler]
-Tb          408.76;      // K   [origin=predictive method=joback]
-HvapTb      36566.0;      // J/mol [origin=predictive method=joback]
+omega       0.1677;      // -   [origin=derived method=lee-kesler]
+Tb          460.13;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      41313.1;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.197913  1724.2758  -48.8239);
+    Trange        (280.0  480.1);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (4025.1417 -3.0651504 0.00093321503);
+    Trange        (280.0  460.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.3376324  0.00145792  0);
+    Trange        (280.0  460.1);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -10.39329;
+        B     1325.2294;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  280.0;
+        Tmax  460.1;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.8007056;
+        D     -0.00203697;
+        E     0;
+        Tmin  280.0;
+        Tmax  460.1;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.10959836;
+    B     0;
+    Tc    749.02;
+    n     1.50307;
+    Tmin  280.0;
+    Tmax  460.1;
 }
 idealGasHeatCapacity
 {
@@ -27,14 +75,16 @@ idealGasHeatCapacity
     coefficients  (25.361 0.1768 -0.0001934 8.05e-08);
     Trange        (200 1000);
 }
-groups
-{
-    unifac ( { group CH2; count 1; } { group I; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
-    joback ( { group CH2; count 1; } { group I; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
-}
-aliases     ( "bis(iodanyl)methane" "methylene iodide" "methane, diiodo-" "methylene diiodide" "mi-gee" "di-iodomethane; methylene iodide" "dijodmethan" "methylenjodid" "diiodo-methane" "qmablzqih@" "k284" "diiodomethane, stabilized with copper chip" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   89770.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     306.19;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=73780.0
 }
+groups
+{
+    unifac ( { group CH2; count 1; } { group I; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 1; } { group I; count 2; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2; count 1; } { group I; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "bis(iodanyl)methane" "methylene iodide" "methane, diiodo-" "methylene diiodide" "mi-gee" "di-iodomethane; methylene iodide" "dijodmethan" "methylenjodid" "diiodo-methane" "qmablzqih@" "k284" "diiodomethane, stabilized with copper chip" );

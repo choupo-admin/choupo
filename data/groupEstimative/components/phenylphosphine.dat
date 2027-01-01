@@ -1,0 +1,67 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Phenylphosphine  (C6H7P)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        phenylphosphine;
+formula     C6H7P;
+reviewStatus interim;
+InChIKey    RPGWZZNNEUHDAQ-UHFFFAOYSA-N;
+MW          110.096;      // g/mol [origin=calculated method=formula-sum]
+Tb          452.85;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      43028.3;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.4291044  1785.2917  -49.2442);
+    Trange        (200.0  472.8);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1383.3721 -1.4923242 0.00061601693);
+    Trange        (200.0  452.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.7517462  0.00164116  0);
+    Trange        (200.0  452.8);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.434821;
+        B     1405.0559;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  452.8;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.6341004;
+        D     -0.00103108;
+        E     0;
+        Tmin  200.0;
+        Tmax  452.8;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.072050642;
+    B     0;
+    Tc    696.69;
+    n     1.22101;
+    Tmin  200.0;
+    Tmax  452.8;
+}

@@ -1,0 +1,59 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3-(phenethylamino)-2-methylnaphthalene-1,4-dione  (C19H17NO2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        3Phenethylamino2Methylnaphthalene14Dione;
+formula     C19H17NO2;
+reviewStatus interim;
+InChIKey    GLLARDMZNLQQGH-UHFFFAOYSA-N;
+MW          291.350;      // g/mol [origin=calculated method=formula-sum]
+Tm          365.70;      // K   [origin=measured doi=10.1016/j.jct.2016.08.016]
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1455.5329 -1.1614727 0.00035235615);
+    Trange        (365.7  550.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.8873028  0.00101086  0);
+    Trange        (365.7  550.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -14.97597;
+        B     3802.4939;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  365.7;
+        Tmax  550.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.9381912;
+        D     0.00013281;
+        E     0;
+        Tmin  365.7;
+        Tmax  550.0;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.077203123;
+    B     0;
+    Tc    1153.85;
+    n     2.18325;
+    Tmin  365.7;
+    Tmax  550.0;
+}

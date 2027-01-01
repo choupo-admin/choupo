@@ -1,0 +1,48 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyrimidine, 2-β-hydroxyethylamino-  (C6H9N3O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        pyrimidine2Hydroxyethylamino;
+formula     C6H9N3O;
+reviewStatus interim;
+InChIKey    KTMJYEXQVZXYKE-UHFFFAOYSA-N;
+MW          139.158;      // g/mol [origin=calculated method=formula-sum]
+Tc          956.04;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          54.385;      // bar [origin=predictive method=joback]
+omega       1.0928;      // -   [origin=derived method=lee-kesler]
+Tb          703.14;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      65532.4;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.9672114  2266.6813  -130.958);
+    Trange        (200.0  723.1);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1660.7653 -1.822439 0.000705994);
+    Trange        (200.0  703.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.2697751  0.00147508  0);
+    Trange        (200.0  703.1);
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.3182884;
+        D     -0.00068243;
+        E     0;
+        Tmin  200.0;
+        Tmax  703.1;
+    }
+}

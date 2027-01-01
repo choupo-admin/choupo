@@ -1,0 +1,63 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: quinoline, 6-methoxycarbonyl-  (C11H9NO2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        quinoline6Methoxycarbonyl;
+formula     C11H9NO2;
+reviewStatus interim;
+InChIKey    XSRWQTDEIOHXSL-UHFFFAOYSA-N;
+MW          187.198;      // g/mol [origin=calculated method=formula-sum]
+Tc          832.86;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          34.319;      // bar [origin=predictive method=joback]
+omega       0.6493;      // -   [origin=derived method=lee-kesler]
+Tb          595.16;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      61361.9;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.5059511  2238.1604  -97.8188);
+    Trange        (200.0  615.2);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1578.5643 -1.3617692 0.0004515224);
+    Trange        (200.0  595.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.229751  0.00144923  0);
+    Trange        (200.0  595.2);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -12.927413;
+        B     2514.0024;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  595.2;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.073426735;
+    B     0;
+    Tc    915.63;
+    n     1.31142;
+    Tmin  200.0;
+    Tmax  595.2;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-40.459348 0.99925305 -0.00075179657 2.248309e-07);
+    Trange        (298.15  1000);
+}

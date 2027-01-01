@@ -1,0 +1,57 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Bis(4-chlorophenoxy)-acetic acid  (C14H10Cl2O4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        bis4ChlorophenoxyAceticAcid;
+formula     C14H10Cl2O4;
+reviewStatus interim;
+InChIKey    ZKNSZZXBPSICFK-UHFFFAOYSA-N;
+MW          313.130;      // g/mol [origin=calculated method=formula-sum]
+Tc          873.59;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          26.543;      // bar [origin=predictive method=joback]
+omega       1.1287;      // -   [origin=derived method=lee-kesler]
+Tb          675.17;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      73687.5;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.5352886  2429.972  -138.705);
+    Trange        (420.0  695.2);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1810.1587 -1.6922821 0.00055663333);
+    Trange        (420.0  675.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.80084  0.00127391  0);
+    Trange        (420.0  675.2);
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.9110746;
+        D     -1.812e-05;
+        E     0;
+        Tmin  420.0;
+        Tmax  675.2;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.064933043;
+    B     0;
+    Tc    1038.73;
+    n     1.45923;
+    Tmin  420.0;
+    Tmax  675.2;
+}

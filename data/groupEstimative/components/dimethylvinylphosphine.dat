@@ -1,0 +1,67 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: dimethylvinylphosphine  (C4H9P)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        dimethylvinylphosphine;
+formula     C4H9P;
+reviewStatus interim;
+InChIKey    RWXXEDVNDWCUIA-UHFFFAOYSA-N;
+MW          88.090;      // g/mol [origin=calculated method=formula-sum]
+Tb          365.11;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      34405.7;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.294844  1364.5822  -46.9589);
+    Trange        (200.0  385.1);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1151.5492 -1.4703637 0.0007152882);
+    Trange        (200.0  365.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.7659731  0.00166693  0);
+    Trange        (200.0  365.1);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.121589;
+        B     980.85535;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  365.1;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.3153568;
+        D     -0.00225396;
+        E     0;
+        Tmin  200.0;
+        Tmax  365.1;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.078081053;
+    B     0;
+    Tc    561.70;
+    n     1.57971;
+    Tmin  200.0;
+    Tmax  365.1;
+}

@@ -14,7 +14,7 @@ MW          198.236;      // g/mol [origin=calculated method=formula-sum]
 Tc          907.31;      // K   [origin=predictive method=joback]
 Pc          36.029;      // bar [origin=predictive method=joback]
 omega       0.9769;      // -   [origin=predictive method=lee-kesler]
-Tb          675.98;      // K   [origin=predictive method=joback]
+Tb          675.98;      // K   [origin=predictive method=joback]  indicative only: Joback runs 40-60 K high here
 HvapTb      67162.0;      // J/mol [origin=predictive method=joback]
 
 vaporPressure
@@ -30,11 +30,13 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH2; count 2; } { group CH2CO; count 1; } { group COOH; count 1; } { group C4H3S; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 2; } { group ACH; count 2; } { group CH2CO; count 1; } { group COOH; count 1; } { group AC2HS; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2; count 3; } { group dCH_ring; count 3; } { group dC_ring; count 1; } { group CdO; count 1; } { group COOH; count 1; } { group S_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "5-oxidanylidene-5-thiophen-2-yl-pentanoic acid" "5-oxo-5-thien-2-ylpentanoic acid" "5-oxo-5-(2-thienyl)pentanoic acid" "4-(2-thienoyl)butyric acid" "2-thiophenepentanoicacid, d-oxo-" "5-oxo-5-thiophen-2-ylpentanoic acid" "5-oxo-5-(thiophen-2-yl)pentanoic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -461770.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     547.59;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-313520.0
 }

@@ -1,0 +1,35 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,2'-Ethylidenebis-(4,6-di-tert-butyl-phenyl) fluoro-phosphite  (C30H44FO2P)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        22Ethylidenebis46DiTertButylPhenylFluoroPhosphite;
+formula     C30H44FO2P;
+reviewStatus interim;
+InChIKey    MYMKXVFDVQUQLG-UHFFFAOYSA-N;
+MW          486.652;      // g/mol [origin=calculated method=formula-sum]
+Tb          647.28;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      60389.9;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.1597624  2291.9912  -95.5312);
+    Trange        (480.0  667.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  6.6674632  0.00036419  0);
+    Trange        (480.0  647.3);
+}
+surfaceTension   // network, screening only
+{
+    A     0.03812183;
+    B     0;
+    Tc    995.82;
+    n     1.20795;
+    Tmin  480.0;
+    Tmax  647.3;
+}

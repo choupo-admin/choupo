@@ -1,0 +1,26 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyridine, 2,6-dimethyl-4-sulpho-  (C7H9NO3S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        pyridine26Dimethyl4Sulpho;
+formula     C7H9NO3S;
+reviewStatus interim;
+InChIKey    BWNFBXMNEZOLLR-UHFFFAOYSA-N;
+MW          187.213;      // g/mol [origin=calculated method=formula-sum]
+Tb          606.44;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      63984.2;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.5234102  2245.8984  -109.309);
+    Trange        (200.0  626.4);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1821.6074 -1.8707281 0.00070875811);
+    Trange        (200.0  606.4);
+}

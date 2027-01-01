@@ -1,0 +1,73 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: di-propyl sulfate  (C6H14O4S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        diPropylSulfate;
+formula     C6H14O4S;
+reviewStatus interim;
+InChIKey    JYCKNDWZDXGNBW-UHFFFAOYSA-N;
+MW          182.234;      // g/mol [origin=calculated method=formula-sum]
+Tb          499.43;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      51166.2;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.7093924  2064.8773  -60.4396);
+    Trange        (220.0  519.4);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1435.6405 -1.2639493 0.00043497658);
+    Trange        (220.0  499.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.3827873  0.00120615  0);
+    Trange        (220.0  499.4);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.304203;
+        B     1880.9192;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  220.0;
+        Tmax  499.4;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.5655598;
+        D     -0.00130586;
+        E     0;
+        Tmin  220.0;
+        Tmax  499.4;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.059645803;
+    B     0;
+    Tc    768.36;
+    n     1.31905;
+    Tmin  220.0;
+    Tmax  499.4;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (37.648985 0.66074656 -0.00029498077 2.2196182e-08);
+    Trange        (298.15  1000);
+}

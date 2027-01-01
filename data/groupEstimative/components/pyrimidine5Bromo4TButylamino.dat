@@ -1,0 +1,63 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyrimidine, 5-bromo-4-t-butylamino-  (C8H12BrN3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        pyrimidine5Bromo4TButylamino;
+formula     C8H12BrN3;
+reviewStatus interim;
+InChIKey    YFADHQOBQOXYIH-UHFFFAOYSA-N;
+MW          230.109;      // g/mol [origin=calculated method=formula-sum]
+Tc          808.76;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          40.725;      // bar [origin=predictive method=joback]
+omega       0.6781;      // -   [origin=derived method=lee-kesler]
+Tb          573.22;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      53878.4;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.2686378  2121.7347  -75.5008);
+    Trange        (200.0  593.2);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1720.9343 -1.4636832 0.00048265719);
+    Trange        (200.0  573.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.3370198  0.0014073  0);
+    Trange        (200.0  573.2);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -14.512607;
+        B     3040.1133;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  573.2;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.065798604;
+    B     0;
+    Tc    881.88;
+    n     1.34074;
+    Tmin  200.0;
+    Tmax  573.2;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-19.209512 0.85013228 -0.00055609998 1.3734762e-07);
+    Trange        (298.15  1000);
+}

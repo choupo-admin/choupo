@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(1-oxa-4-azaspiro[4.5]decan-4-yl)ethanol" "1-oxa-4-azaspiro[4.5]decane-4-ethanol" "1-oxa-4-azaspiro(4.5)decane-4-ethanol" "1-oxo-4-azaspiro[4.5]decane-4-ethanol" "2-(1-oxa-4-azaspiro[4.5]dec-4-yl)ethanol" "2-(4-oxa-1-azaspiro[4.5]decan-1-yl)ethanol" "3'-(2-hydroxyethyl)spiro(cyclohexane-1,2'-oxazolidine)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -303730.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     552.31;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=8580.0
 }

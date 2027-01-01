@@ -1,0 +1,41 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: benzoic acid, 3-sulfino-  (C7H6O4S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        benzoicAcid3Sulfino;
+formula     C7H6O4S;
+reviewStatus interim;
+InChIKey    UZEGQEQFRRYLRK-UHFFFAOYSA-N;
+MW          186.181;      // g/mol [origin=calculated method=formula-sum]
+Tb          649.21;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      77419.0;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.7743003  2370.0052  -152.204);
+    Trange        (200.0  669.2);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (2120.8101 -2.4010944 0.00096748953);
+    Trange        (200.0  649.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.136611  0.00179065  0);
+    Trange        (200.0  649.2);
+}
+surfaceTension   // network, screening only
+{
+    A     0.095079964;
+    B     0;
+    Tc    998.78;
+    n     1.59763;
+    Tmin  200.0;
+    Tmax  649.2;
+}

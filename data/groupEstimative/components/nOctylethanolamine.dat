@@ -30,11 +30,13 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 1; } { group CH2; count 8; } { group OH; count 1; } { group CH2NH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 8; } { group OH_p; count 1; } { group CH2NH; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2; count 9; } { group OH; count 1; } { group NH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-(octylamino)ethanol" "ethanol, 2-(octylamino)-" "n-octyl-amino ethanol" "n-(2-hydroxyethyl)octylamine" "2-(octylamino)ethan-1-ol" "octyl ethanolamine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -348490.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     637.07;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-14110.0
 }

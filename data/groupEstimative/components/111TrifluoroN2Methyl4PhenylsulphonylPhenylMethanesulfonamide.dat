@@ -1,0 +1,35 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,1,1-trifluoro-N -[2-methyl-4-(phenylsulphonyl)phenyl]methanesulfonamide  (C14H12F3NO4S2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        111TrifluoroN2Methyl4PhenylsulphonylPhenylMethanesulfonamide;
+formula     C14H12F3NO4S2;
+reviewStatus interim;
+InChIKey    WHTBVLXUSXVMEV-UHFFFAOYSA-N;
+MW          379.367;      // g/mol [origin=calculated method=formula-sum]
+Tb          745.10;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      57462.1;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.3696196  2093.0916  -122.882);
+    Trange        (420.0  765.1);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1948.9673 -1.9021145 0.00063563323);
+    Trange        (420.0  745.1);
+}
+surfaceTension   // network, screening only
+{
+    A     0.070095928;
+    B     0;
+    Tc    1146.31;
+    n     1.95663;
+    Tmin  420.0;
+    Tmax  745.1;
+}

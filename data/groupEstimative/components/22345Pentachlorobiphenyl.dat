@@ -1,40 +1,78 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 2,2',3,4,5'-pentachlorobiphenyl  (C12H5Cl5, CAS 38380-02-8)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 2,2ʹ,3,4,5ʹ-Pentachlorobiphenyl  (C12H5Cl5)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        22345Pentachlorobiphenyl;
 formula     C12H5Cl5;
+reviewStatus interim;
 CAS         38380-02-8;
 InChIKey    OPKYDBFRKPQCBS-UHFFFAOYSA-N;
 MW          326.422;      // g/mol [origin=calculated method=formula-sum]
-Tc          1008.49;      // K   [origin=predictive method=joback]
+Tc          912.45;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          25.820;      // bar [origin=predictive method=joback]
-omega       0.6747;      // -   [origin=predictive method=lee-kesler]
-Tb          739.57;      // K   [origin=predictive method=joback]
-HvapTb      72093.0;      // J/mol [origin=predictive method=joback]
+omega       0.6747;      // -   [origin=derived method=lee-kesler]
+Tb          669.14;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      62017.5;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.1157575  2334.8783  -101.05);
+    Trange        (200.0  689.1);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.833872;
+        B     2700.2529;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  669.1;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -2.170177;
+        D     -0.0002239;
+        E     0;
+        Tmin  200.0;
+        Tmax  669.1;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.075728559;
+    B     0;
+    Tc    1029.45;
+    n     1.79925;
+    Tmin  200.0;
+    Tmax  669.1;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (60.12 0.7225 -0.0004582 1.031e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-17.362433 1.2083674 -0.0010858982 3.8684973e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   46000.0;      // J/mol ideal-gas [origin=predictive method=joback]
+    s_298     546.84;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=167180.0
 }
 groups
 {
     unifac ( { group ACH; count 5; } { group AC; count 2; } { group ACCl; count 5; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 5; } { group AC; count 2; } { group ACCl; count 5; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group dCH_ring; count 5; } { group dC_ring; count 7; } { group Cl; count 5; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1-[2,5-bis(chloranyl)phenyl]-2,3,4-tris(chloranyl)benzene" "1,1'-biphenyl, 2,2',3,4,5'-pentachloro-" "pcb 87" "2,2',3,4,5'-pentachlorodiphenyl" "2,3,4,2',5'-pentachlorobiphenyl" "2,5,2',3',4'-pentachlorobiphenyl" "1,2,3-trichloro-4-(2,5-dichlorophenyl)benzene" );
-standardThermochemistry
-{
-    dHf_298   46000.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     546.84;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=167180.0
-}

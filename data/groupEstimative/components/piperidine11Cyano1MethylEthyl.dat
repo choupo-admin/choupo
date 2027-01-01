@@ -1,0 +1,76 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: piperidine, 1-(1-cyano-1-methyl)ethyl-  (C9H16N2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        piperidine11Cyano1MethylEthyl;
+formula     C9H16N2;
+reviewStatus interim;
+InChIKey    IGSJLBUPRRXRDY-UHFFFAOYSA-N;
+MW          152.241;      // g/mol [origin=calculated method=formula-sum]
+Tc          709.26;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          28.384;      // bar [origin=predictive method=joback]
+omega       0.5009;      // -   [origin=derived method=lee-kesler]
+Tb          501.58;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      46289.5;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.1976576  1828.3976  -65.4059);
+    Trange        (320.0  521.6);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1140.132 -0.81710682 0.00023229152);
+    Trange        (320.0  501.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.1783939  0.00158678  0);
+    Trange        (320.0  501.6);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -12.157454;
+        B     2003.2836;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  320.0;
+        Tmax  501.6;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.6900218;
+        D     -0.00114176;
+        E     0;
+        Tmin  320.0;
+        Tmax  501.6;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.048513656;
+    B     0;
+    Tc    771.65;
+    n     0.917179;
+    Tmin  320.0;
+    Tmax  501.6;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-37.064794 0.98232253 -0.00062669204 1.5636126e-07);
+    Trange        (298.15  1000);
+}

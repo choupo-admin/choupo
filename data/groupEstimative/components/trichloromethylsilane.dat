@@ -1,0 +1,68 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: trichloromethylsilane  (CH3Cl3Si)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        trichloromethylsilane;
+formula     CH3Cl3Si;
+reviewStatus interim;
+InChIKey    JLUFWMXJHAVVNN-UHFFFAOYSA-N;
+MW          149.470;      // g/mol [origin=calculated method=formula-sum]
+Tb          339.50;      // K   [origin=measured doi=10.1016/j.fluid.2006.01.014]
+HvapTb      26325.1;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network anchored to measurements
+    // sources: doi:10.1016/j.fluid.2006.01.014
+    coefficients  (3.6461826  1110.894  -34.3484);
+    Trange        (200.0  359.5);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1728.9501 -1.7019939 0.00067690552);
+    Trange        (200.0  339.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.9888434  0.00044755  0);
+    Trange        (200.0  339.5);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -10.848846;
+        B     1104.376;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  339.5;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.5986886;
+        D     -0.00237592;
+        E     0;
+        Tmin  200.0;
+        Tmax  339.5;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.083213144;
+    B     0;
+    Tc    522.31;
+    n     1.62454;
+    Tmin  200.0;
+    Tmax  339.5;
+}

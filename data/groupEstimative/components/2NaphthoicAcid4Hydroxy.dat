@@ -1,0 +1,64 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-Naphthoic acid, 4-hydroxy-  (C11H8O3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        2NaphthoicAcid4Hydroxy;
+formula     C11H8O3;
+reviewStatus interim;
+InChIKey    NIOAVQYSSKOCQP-UHFFFAOYSA-N;
+MW          188.182;      // g/mol [origin=calculated method=formula-sum]
+Tc          911.96;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          45.964;      // bar [origin=predictive method=joback]
+omega       1.0817;      // -   [origin=derived method=lee-kesler]
+Tb          676.93;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      73423.8;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.4126316  2320.4248  -150.387);
+    Trange        (200.0  696.9);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1771.3979 -1.690807 0.00059360132);
+    Trange        (200.0  676.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.3609853  0.00126475  0);
+    Trange        (200.0  676.9);
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.6309318;
+        D     -0.00039951;
+        E     0;
+        Tmin  200.0;
+        Tmax  676.9;
+    }
+}
+surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
+{
+    A     0.075251009;
+    B     0;
+    Tc    1041.43;
+    n     1.32292;
+    Tmin  200.0;
+    Tmax  676.9;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -407908.0;      // J/mol ideal gas [network, indicative only]
+    s_298     444.019;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 115924.0; }
+}

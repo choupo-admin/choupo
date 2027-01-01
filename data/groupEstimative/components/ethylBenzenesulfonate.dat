@@ -1,0 +1,67 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: ethyl benzenesulfonate  (C8H10O3S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        ethylBenzenesulfonate;
+formula     C8H10O3S;
+reviewStatus interim;
+InChIKey    XDRMBCMMABGNMM-UHFFFAOYSA-N;
+MW          186.225;      // g/mol [origin=calculated method=formula-sum]
+Tb          555.02;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      56446.4;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.5332951  2141.7309  -81.9803);
+    Trange        (200.0  575.0);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1618.5213 -1.4546684 0.00050375114);
+    Trange        (200.0  555.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.2024805  0.00151569  0);
+    Trange        (200.0  555.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.860548;
+        B     2319.1838;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  555.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.786948;
+        D     -0.00049685;
+        E     0;
+        Tmin  200.0;
+        Tmax  555.0;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.069302626;
+    B     0;
+    Tc    853.88;
+    n     1.22613;
+    Tmin  200.0;
+    Tmax  555.0;
+}

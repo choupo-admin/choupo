@@ -11,16 +11,8 @@ formula     C18H18;
 CAS         27165-88-4;
 InChIKey    KGQZPENLTBITEJ-UHFFFAOYSA-N;
 MW          234.342;      // g/mol [origin=calculated method=formula-sum]
-Tc          963.75;      // K   [origin=predictive method=joback]
-Pc          24.556;      // bar [origin=predictive method=joback]
-omega       0.6555;      // -   [origin=predictive method=lee-kesler]
-Tb          707.54;      // K   [origin=predictive method=joback]
-HvapTb      63306.0;      // J/mol [origin=predictive method=joback]
+// Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
 
-vaporPressure
-{
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
-}
 idealGasHeatCapacity
 {
     model         polynomial;   // J/(mol K), T in K [est: joback_gc]
@@ -30,11 +22,13 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group ACH; count 6; } { group ACCH2; count 6; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 6; } { group AC; count 6; } { group c-CH2; count 6; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2_ring; count 6; } { group dCH_ring; count 6; } { group dC_ring; count 6; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "(2.2.2)(1,3,5)cyclophane" "tetracyclo[6.6.2.13,13.16,10]octadeca-1,3(17),6(18),7,9,13-hexaene" "tetracyclo[6.6.2.13,13.16,10]octadeca-1,3(17),6,8,10(18),13-hexaene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   198610.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     523.81;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=423900.0
 }

@@ -1,0 +1,41 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: methane, N-methoxyamino-N-methyl-  (C3H9NO)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        methaneNMethoxyaminoNMethyl;
+formula     C3H9NO;
+reviewStatus interim;
+InChIKey    QVDVENIYNXDSOK-UHFFFAOYSA-N;
+MW          75.111;      // g/mol [origin=calculated method=formula-sum]
+Tc          468.40;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          42.999;      // bar [origin=predictive method=joback]
+omega       0.2925;      // -   [origin=derived method=lee-kesler]
+Tb          305.19;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      27737.4;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.0721608  1063.0719  -43.7677);
+    Trange        (200.0  325.2);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1295.264 -2.0887662 0.0012508196);
+    Trange        (200.0  305.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.6552159  0.00145039  0);
+    Trange        (200.0  305.2);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (0.61062028 0.41354335 -0.00021753697 3.7354846e-08);
+    Trange        (298.15  1000);
+}

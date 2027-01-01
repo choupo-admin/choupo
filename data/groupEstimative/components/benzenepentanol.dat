@@ -1,40 +1,91 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: benzenepentanol  (C11H16O, CAS 10521-91-2)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 1-pentanol, 5-phenyl-  (C11H16O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        benzenepentanol;
 formula     C11H16O;
+reviewStatus interim;
 CAS         10521-91-2;
 InChIKey    DPZMVZIQRMVBBW-UHFFFAOYSA-N;
 MW          164.248;      // g/mol [origin=calculated method=formula-sum]
-Tc          760.26;      // K   [origin=predictive method=joback]
+Tc          720.48;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          29.187;      // bar [origin=predictive method=joback]
-omega       0.9106;      // -   [origin=predictive method=lee-kesler]
-Tb          570.14;      // K   [origin=predictive method=joback]
-HvapTb      59035.0;      // J/mol [origin=predictive method=joback]
+omega       0.9106;      // -   [origin=derived method=lee-kesler]
+Tb          540.31;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      61099.9;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.7133063  2027.167  -109.691);
+    Trange        (290.0  560.3);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1254.3988 -1.0449908 0.0003345547);
+    Trange        (290.0  540.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.284781  0.00179711  0);
+    Trange        (290.0  540.3);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -15.043656;
+        B     3266.062;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  290.0;
+        Tmax  540.3;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.6314868;
+        D     -0.00068991;
+        E     0;
+        Tmin  290.0;
+        Tmax  540.3;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.053418224;
+    B     0;
+    Tc    831.24;
+    n     1.01827;
+    Tmin  290.0;
+    Tmax  540.3;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-35.725 1.0039 -0.0006362 1.55e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-45.9403 1.0660591 -0.00073425405 2.0793934e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -184615.0;      // J/mol ideal gas [network, expected within the project tolerance]
+    s_298     529.286;      // J/(mol K) absolute [network, expected within the project tolerance]
+    vaporisation { dH_298 84107.0; }
 }
 groups
 {
     unifac ( { group CH2; count 4; } { group ACH; count 5; } { group ACCH2; count 1; } { group OH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 4; } { group ACH; count 5; } { group ACCH2; count 1; } { group OH_p; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2; count 5; } { group dCH_ring; count 5; } { group dC_ring; count 1; } { group OH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "5-phenylpentan-1-ol" "5-phenyl-1-pentanol" "1-pentanol, 5-phenyl-" "5-phenylpentanol" "phenylamyl alcohol" "pentanol, 5-phenyl-" "phenylpentanol (van)" "1-pentanol, 5-phenyl- (8ci)" );
-standardThermochemistry
-{
-    dHf_298   -186070.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     528.94;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=17330.0
-}

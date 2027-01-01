@@ -30,11 +30,13 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH2; count 2; } { group CH2CN; count 1; } { group CON_CH2_2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2CN; count 1; } { group c-CH2; count 2; } { group AM_CH2_2; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2; count 1; } { group CH2_ring; count 4; } { group CdO; count 1; } { group N; count 1; } { group CN; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "3-oxidanylidene-3-pyrrolidin-1-yl-propanenitrile" "3-oxo-3-pyrrolidin-1-ylpropanenitrile" "pyrrolidine, 1-(cyanoacetyl)-" "3-oxo-3-(pyrrolidin-1-yl)propanenitrile" "3-oxo-3-pyrrolidin-1-yl-propionitrile" "3-oxo-3-pyrrolidinylpropanenitrile" "1-(cyanoacetyl)pyrrolidine" "oxopyrrolidinylpropanenitrile" "1-pyrrolidinepropanenitrile,b-oxo-" "3-oxo-3-(1-pyrrolidinyl)propanenitrile" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   19000.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     449.56;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=179460.0
 }

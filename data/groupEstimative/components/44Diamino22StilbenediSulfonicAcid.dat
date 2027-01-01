@@ -1,0 +1,11 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4,4'-Diamino-2,2'-stilbenedi-sulfonic acid  (C14H14N2O6S2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        44Diamino22StilbenediSulfonicAcid;
+formula     C14H14N2O6S2;
+reviewStatus interim;
+InChIKey    REJHVSOVQBJEBF-UHFFFAOYSA-N;
+MW          370.394;      // g/mol [origin=calculated method=formula-sum]

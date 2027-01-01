@@ -1,0 +1,38 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Hydroxycitric acid  (C6H8O8)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        hydroxycitricAcid;
+formula     C6H8O8;
+reviewStatus interim;
+InChIKey    ZMJBYMUCKBYSCP-UHFFFAOYSA-N;
+MW          208.122;      // g/mol [origin=calculated method=formula-sum]
+Tc          895.52;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          57.742;      // bar [origin=predictive method=joback]
+omega       2.4876;      // -   [origin=derived method=lee-kesler]
+Tb          728.76;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      84641.4;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.4929913  2418.8076  -189.723);
+    Trange        (440.0  748.8);
+}
+surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
+{
+    A     0.10219239;
+    B     0;
+    Tc    1121.17;
+    n     2.01656;
+    Tmin  440.0;
+    Tmax  728.8;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (81.350232 0.4969589 -0.00017730838 -2.3845041e-08);
+    Trange        (298.15  1000);
+}

@@ -1,0 +1,33 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: (+)-Simvastatin  (C25H38O5)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        simvastatin;
+formula     C25H38O5;
+reviewStatus interim;
+InChIKey    RYMZZMVNJRMUDD-HGQWONQESA-N;
+MW          418.574;      // g/mol [origin=calculated method=formula-sum]
+Tm          413.88;      // K   [origin=measured doi=10.1016/j.fluid.2009.03.006,10.1016/j.fluid.2015.07.055]
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  6.8286888  -0.00038537  0);
+    Trange        (413.9  550.0);
+}
+surfaceTension   // network, screening only
+{
+    A     0.069152078;
+    B     0;
+    Tc    1153.85;
+    n     2.41234;
+    Tmin  413.9;
+    Tmax  550.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-64.48682 2.4980275 -0.0015843587 3.9364462e-07);
+    Trange        (298.15  1000);
+}

@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,4-Benzoquinone, 3,5,6-tribromo-2-hydroxy-  (C6HBr3O3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        14Benzoquinone356Tribromo2Hydroxy;
+formula     C6HBr3O3;
+reviewStatus interim;
+InChIKey    AWYSCCOALBGFGW-UHFFFAOYSA-N;
+MW          360.783;      // g/mol [origin=calculated method=formula-sum]
+Tc          830.03;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          72.431;      // bar [origin=predictive method=joback]
+omega       1.4719;      // -   [origin=derived method=lee-kesler]
+Tb          624.21;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      59857.0;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.2390433  2233.3929  -96.6396);
+    Trange        (200.0  644.2);
+}

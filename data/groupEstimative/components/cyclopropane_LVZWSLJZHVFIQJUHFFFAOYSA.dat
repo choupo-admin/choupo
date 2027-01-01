@@ -1,0 +1,75 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: cyclopropane  (C3H6)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        cyclopropane_LVZWSLJZHVFIQJUHFFFAOYSA;
+formula     C3H6;
+reviewStatus interim;
+InChIKey    LVZWSLJZHVFIQJ-UHFFFAOYSA-N;
+MW          42.081;      // g/mol [origin=calculated method=formula-sum]
+Tc          391.96;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          55.443;      // bar [origin=predictive method=joback]
+omega       0.1630;      // -   [origin=derived method=lee-kesler]
+Tb          239.90;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      20071.9;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network anchored to measurements
+    // sources: doi:10.1016/j.fluid.2006.10.023
+    coefficients  (4.0924884  916.81601  -15.5626);
+    Trange        (200.0  259.9);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1027.9481 -1.5958692 0.00095539931);
+    Trange        (200.0  239.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  3.8716489  0.00184006  0);
+    Trange        (200.0  239.9);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -10.333464;
+        B     489.42734;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  239.9;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.2562522;
+        D     -0.00299904;
+        E     0;
+        Tmin  200.0;
+        Tmax  239.9;
+    }
+}
+surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
+{
+    A     0.097995558;
+    B     0;
+    Tc    391.96;
+    n     1.47384;
+    Tmin  200.0;
+    Tmax  239.9;
+}
+groups
+{
+    unifacDortmund ( { group c-CH2; count 3; } );   // modified UNIFAC (Dortmund) groups
+}

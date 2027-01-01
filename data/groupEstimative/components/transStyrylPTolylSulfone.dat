@@ -1,0 +1,45 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: trans-styryl p-tolyl sulfone  (C15H14O2S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        transStyrylPTolylSulfone;
+formula     C15H14O2S;
+reviewStatus interim;
+InChIKey    PIALZYNUNCIZLT-VAWYXSNFSA-N;
+MW          258.335;      // g/mol [origin=calculated method=formula-sum]
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1620.7939 -1.5299736 0.00052486354);
+    Trange        (400.0  550.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.7036121  0.00123739  0);
+    Trange        (400.0  550.0);
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.875445;
+        D     5.85e-05;
+        E     0;
+        Tmin  400.0;
+        Tmax  550.0;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.079456549;
+    B     0;
+    Tc    1153.85;
+    n     2.03157;
+    Tmin  400.0;
+    Tmax  550.0;
+}

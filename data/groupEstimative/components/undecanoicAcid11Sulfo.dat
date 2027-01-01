@@ -1,0 +1,33 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: undecanoic acid, 11-sulfo-  (C11H22O5S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        undecanoicAcid11Sulfo;
+formula     C11H22O5S;
+reviewStatus interim;
+InChIKey    HODIOTABVUHCTC-UHFFFAOYSA-N;
+MW          266.352;      // g/mol [origin=calculated method=formula-sum]
+Tb          742.16;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      77985.0;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.1780492  2353.935  -177.985);
+    Trange        (200.0  762.2);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -17.149319;
+        B     5513.4473;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  742.2;
+    }
+}

@@ -1,40 +1,90 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 1h-indene, octahydro-  (C9H16, CAS 496-10-6)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 1H-indene, octahydro-  (C9H16)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        1hIndeneOctahydro;
 formula     C9H16;
+reviewStatus interim;
 CAS         496-10-6;
 InChIKey    BNRNAKTVFSZAFA-UHFFFAOYSA-N;
 MW          124.227;      // g/mol [origin=calculated method=formula-sum]
-Tc          648.18;      // K   [origin=predictive method=joback]
+Tc          653.82;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          32.765;      // bar [origin=predictive method=joback]
-omega       0.2836;      // -   [origin=predictive method=lee-kesler]
-Tb          431.81;      // K   [origin=predictive method=joback]
-HvapTb      35970.0;      // J/mol [origin=predictive method=joback]
+omega       0.2836;      // -   [origin=derived method=lee-kesler]
+Tb          435.57;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      38686.7;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (3.8578326  1393.1399  -73.91);
+    Trange        (230.0  455.6);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1204.4348 -1.2713465 0.00051406473);
+    Trange        (230.0  435.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.7634145  0.00191519  0);
+    Trange        (230.0  435.6);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.443739;
+        B     1437.6962;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  230.0;
+        Tmax  435.6;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.5957214;
+        D     -0.00187903;
+        E     0;
+        Tmin  230.0;
+        Tmax  435.6;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.069533894;
+    B     0;
+    Tc    670.10;
+    n     1.44532;
+    Tmin  230.0;
+    Tmax  435.6;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-121.14 1.1318 -0.000767 2.048e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-35.674205 0.74870551 -0.00050385567 1.4123047e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -101970.0;      // J/mol ideal-gas [origin=predictive method=joback]
+    s_298     385.81;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=110100.0
 }
 groups
 {
     unifac ( { group CH2; count 7; } { group CH; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group c-CH2; count 7; } { group c-CH; count 2; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2_ring; count 7; } { group CH_ring; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2,3,3a,4,5,6,7,7a-octahydro-1h-indene" "hexahydroindan" "bicyclo[4.3.0]nonane" "indan, hexahydro-" "hexahydroindane" "hydrindane" "hydrindan" "perhydroindene" "1h-indene, octahydro-, cis-" "1h-indene, octahydro-, trans-" "trans-hexahydroindan" "octahydro-1h-indene" );
-standardThermochemistry
-{
-    dHf_298   -101970.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     385.81;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=110100.0
-}

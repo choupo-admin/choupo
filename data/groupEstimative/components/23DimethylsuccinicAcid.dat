@@ -1,40 +1,78 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 2,3-dimethylsuccinic acid  (C6H10O4, CAS 13545-04-5)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 2,3-dimethyl-1,4-butanedioic acid  (C6H10O4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        23DimethylsuccinicAcid;
 formula     C6H10O4;
+reviewStatus interim;
 CAS         13545-04-5;
 InChIKey    KLZYRCVPDWTZLH-UHFFFAOYSA-N;
 MW          146.142;      // g/mol [origin=calculated method=formula-sum]
-Tc          838.85;      // K   [origin=predictive method=joback]
-Pc          39.062;      // bar [origin=predictive method=joback]
-omega       1.0514;      // -   [origin=predictive method=lee-kesler]
-Tb          627.02;      // K   [origin=predictive method=joback]
-HvapTb      62502.0;      // J/mol [origin=predictive method=joback]
+Tc          756.14;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          39.063;      // bar [origin=predictive method=joback]
+omega       1.0514;      // -   [origin=derived method=lee-kesler]
+Tb          565.20;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      72695.3;      // J/mol [origin=derived method=Clapeyron]
+Tm          392.50;      // K   [origin=measured doi=10.1021/je200681k,10.1021/je200800f,10.1021/je400686f]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (5.2493321  2313.183  -124.058);
+    Trange        (392.5  585.2);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1534.5303 -1.1679888 0.00033817818);
+    Trange        (392.5  565.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.0514327  0.00156979  0);
+    Trange        (392.5  565.2);
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.439611;
+        D     -0.00119555;
+        E     0;
+        Tmin  392.5;
+        Tmax  565.2;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.045272381;
+    B     0;
+    Tc    869.54;
+    n     0.581681;
+    Tmin  392.5;
+    Tmax  565.2;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (3.27 0.68724 -0.0004542 1.152e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (17.901937 0.60430042 -0.00033515983 6.1516077e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -878270.0;      // J/mol ideal-gas [origin=predictive method=joback]
+    s_298     476.92;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-693060.0
 }
 groups
 {
     unifac ( { group CH3; count 2; } { group CH; count 2; } { group COOH; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH; count 2; } { group COOH; count 2; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group CH; count 2; } { group COOH; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2,3-dimethylbutanedioic acid" "2,3-butanedicarboxylic acid" "(-)-2,3-dimethylbutanedioic acid" "meso-2,3-dimethyl-butanedioic acid" "racemic-2,3-dimethyl-succinic acid" ".alpha.,.beta.-dimethylsuccinic acid" "racemic-2,3-dimethyl-butanedioic acid" "polymaleic acid" "maleic acid homopolymer" "poly(maleic acid)" "maleic acid, polymers" "2-butenedioic acid (2z)-, homopolymer" );
-standardThermochemistry
-{
-    dHf_298   -878270.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     476.92;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-693060.0
-}

@@ -30,11 +30,13 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 4; } { group CH=C; count 2; } { group CH3N; count 4; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 4; } { group CH=C; count 2; } { group CH3N; count 4; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 8; } { group dCH; count 2; } { group dC; count 2; } { group N; count 4; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "n1,n1,n1',n1',n4,n4,n4',n4'-octamethylbuta-1,3-diene-1,1,4,4-tetramine" "n1,n1,n1,n1,n4,n4,n4,n4-octamethylbuta-1,3-diene-1,1,4,4-tetramine" "1-n,1-n,1-n',1-n',4-n,4-n,4-n',4-n'-octamethylbuta-1,3-diene-1,1,4,4-tetramine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   193970.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     666.26;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=636620.0
 }

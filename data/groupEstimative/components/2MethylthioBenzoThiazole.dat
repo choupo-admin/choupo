@@ -1,0 +1,63 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-(Methylthio)benzo-thiazole  (C8H7NS2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        2MethylthioBenzoThiazole;
+formula     C8H7NS2;
+reviewStatus interim;
+InChIKey    UTBVIMLZIRIFFR-UHFFFAOYSA-N;
+MW          181.271;      // g/mol [origin=calculated method=formula-sum]
+Tc          835.55;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          46.026;      // bar [origin=predictive method=joback]
+omega       0.4979;      // -   [origin=derived method=lee-kesler]
+Tb          567.85;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      55418.2;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.4076438  2158.4809  -77.4996);
+    Trange        (330.0  587.8);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1644.4276 -1.3776713 0.00043596537);
+    Trange        (330.0  567.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.1850659  0.00127435  0);
+    Trange        (330.0  567.8);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.727759;
+        B     2281.6228;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  330.0;
+        Tmax  567.8;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.064616744;
+    B     0;
+    Tc    873.61;
+    n     1.1088;
+    Tmin  330.0;
+    Tmax  567.8;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-19.026183 0.77092582 -0.00057129369 1.6491743e-07);
+    Trange        (298.15  1000);
+}

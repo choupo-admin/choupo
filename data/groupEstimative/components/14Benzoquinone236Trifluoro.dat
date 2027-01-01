@@ -1,0 +1,36 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,4-Benzoquinone, 2,3,6-trifluoro-  (C6HF3O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        14Benzoquinone236Trifluoro;
+formula     C6HF3O2;
+reviewStatus interim;
+InChIKey    XZUKPUPEYNAPPU-UHFFFAOYSA-N;
+MW          162.066;      // g/mol [origin=calculated method=formula-sum]
+Tc          592.20;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          39.357;      // bar [origin=predictive method=joback]
+omega       0.5919;      // -   [origin=derived method=lee-kesler]
+Tb          414.73;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      37519.3;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.0200576  1414.3207  -62.4097);
+    Trange        (200.0  434.7);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -10.506533;
+        B     1297.6746;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  414.7;
+    }
+}

@@ -1,40 +1,90 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: undecanoic acid  (C11H22O2, CAS 112-37-8)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: undecanoic acid  (C11H22O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        undecanoicAcid;
 formula     C11H22O2;
+reviewStatus interim;
 CAS         112-37-8;
 InChIKey    ZDPHROOEEOARMN-UHFFFAOYSA-N;
 MW          186.295;      // g/mol [origin=calculated method=formula-sum]
-Tc          776.30;      // K   [origin=predictive method=joback]
+Tc          720.05;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          20.946;      // bar [origin=predictive method=joback]
-omega       0.9197;      // -   [origin=predictive method=lee-kesler]
-Tb          596.79;      // K   [origin=predictive method=joback]
-HvapTb      57244.0;      // J/mol [origin=predictive method=joback]
+omega       0.9197;      // -   [origin=derived method=lee-kesler]
+Tb          553.55;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      66545.9;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.9347874  2141.7457  -119.034);
+    Trange        (310.0  573.5);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1185.6636 -1.0668626 0.00036003527);
+    Trange        (310.0  553.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.3810068  0.00196372  0);
+    Trange        (310.0  553.5);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.856678;
+        B     2498.9639;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  310.0;
+        Tmax  553.5;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.392778;
+        D     -0.00155405;
+        E     0;
+        Tmin  310.0;
+        Tmax  553.5;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.048535085;
+    B     0;
+    Tc    851.61;
+    n     1.26067;
+    Tmin  310.0;
+    Tmax  553.5;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-2.511 1.09962 -0.0006472 1.477e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-27.915096 1.1888501 -0.00071594307 1.6820629e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -620640.0;      // J/mol ideal-gas [origin=predictive method=joback]
+    s_298     637.61;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-302170.0
 }
 groups
 {
     unifac ( { group CH3; count 1; } { group CH2; count 9; } { group COOH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 9; } { group COOH; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2; count 9; } { group COOH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "undecylic acid" "n-undecanoic acid" "n-undecoic acid" "n-undecylic acid" "undecoic acid" "1-decanecarboxylic acid" "undecans" "undekansaeure" "undecanoate" "hendecanoate" "undecylate" "n-undecanoate" );
-standardThermochemistry
-{
-    dHf_298   -620640.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     637.61;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-302170.0
-}

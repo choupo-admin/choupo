@@ -1,0 +1,78 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: isocollinin  (C20H24O4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        isocollinin;
+formula     C20H24O4;
+reviewStatus interim;
+InChIKey    XAYYFUCCPRQGRP-NTCAYCPXSA-N;
+MW          328.408;      // g/mol [origin=calculated method=formula-sum]
+Tc          926.68;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          14.873;      // bar [origin=predictive method=joback]
+omega       0.9992;      // -   [origin=derived method=lee-kesler]
+Tb          736.49;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      71912.4;      // J/mol [origin=derived method=Clapeyron]
+Tm          316.85;      // K   [origin=measured doi=10.1021/acs.jced.9b00234]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.0797579  2396.7652  -148.184);
+    Trange        (316.9  756.5);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1427.7496 -1.1821429 0.00035729359);
+    Trange        (316.9  736.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  6.0951201  0.00097517  0);
+    Trange        (316.9  736.5);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -16.632759;
+        B     4288.5342;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  316.9;
+        Tmax  736.5;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.8350788;
+        D     -0.00010661;
+        E     0;
+        Tmin  316.9;
+        Tmax  736.5;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.061311654;
+    B     0;
+    Tc    1133.06;
+    n     1.81601;
+    Tmin  316.9;
+    Tmax  736.5;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -301286.5;      // J/mol ideal gas [network, indicative only]
+    s_298     829.123;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 132036.0; }
+}

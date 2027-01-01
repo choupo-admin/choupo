@@ -11,16 +11,8 @@ formula     C12H17NO9;
 CAS         51-40-1;
 InChIKey    WNPNNLQNNJQYFA-UHFFFAOYSA-N;
 MW          319.266;      // g/mol [origin=calculated method=formula-sum]
-Tc          1616.51;      // K   [origin=predictive method=joback]
-Pc          59.722;      // bar [origin=predictive method=joback]
-omega       2.3201;      // -   [origin=predictive method=lee-kesler]
-Tb          1302.25;      // K   [origin=predictive method=joback]
-HvapTb      164746.0;      // J/mol [origin=predictive method=joback]
+// Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
 
-vaporPressure
-{
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
-}
 idealGasHeatCapacity
 {
     model         polynomial;   // J/(mol K), T in K [est: joback_gc]
@@ -30,11 +22,13 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH; count 2; } { group ACH; count 3; } { group ACCH; count 1; } { group OH; count 3; } { group ACOH; count 2; } { group CH2NH2; count 1; } { group COOH; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH; count 2; } { group ACH; count 3; } { group ACCH; count 1; } { group ACOH; count 2; } { group CH2NH2; count 1; } { group COOH; count 2; } { group OH_s; count 3; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2; count 1; } { group CH; count 3; } { group dCH_ring; count 3; } { group dC_ring; count 3; } { group OH; count 3; } { group OH_phenol; count 2; } { group COOH; count 2; } { group NH2; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "4-(2-azanyl-1-oxidanyl-ethyl)benzene-1,2-diol;2,3-bis(oxidanyl)butanedioic acid" "levophed bitartrate" "l-noradrenaline bitartrate" "arterenol bitartrate" "noradrenaline tartrate" "norartrinal bitartrate" "l-arterenol bitartrate" "levarterenol bitartrate" "norepinephrine tartrate" "l-noradrenaline tartrate" "l-norepinephrine bitartrate" "noradrenaline acid tartrate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1660000.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     959.55;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-1290580.0
 }

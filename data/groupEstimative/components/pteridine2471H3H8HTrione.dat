@@ -1,0 +1,11 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Pteridine-2,4,7(1H,3H,8H)-trione-  (C6H4N4O3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        pteridine2471H3H8HTrione;
+formula     C6H4N4O3;
+reviewStatus interim;
+InChIKey    BCVUYVOMXUKYFC-UHFFFAOYSA-N;
+MW          180.123;      // g/mol [origin=calculated method=formula-sum]

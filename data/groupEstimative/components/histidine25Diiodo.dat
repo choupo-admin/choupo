@@ -1,0 +1,11 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: histidine, 2,5-diiodo-  (C6H7I2N3O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        histidine25Diiodo;
+formula     C6H7I2N3O2;
+reviewStatus interim;
+InChIKey    ZMELUTBTYDGWOF-REOHCLBHSA-N;
+MW          406.949;      // g/mol [origin=calculated method=formula-sum]

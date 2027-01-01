@@ -105,6 +105,7 @@ uniquac
 groups
 {
     unifac ( { group AC; count 4; } { group ACH; count 12; } );   // derived from structure c1(c2ccccc2)cccc2ccccc21 by bin/curate/unifac_groups.py
+    unifacDortmund ( { group ACH; count 12; } { group AC; count 4; } );   // from column modfac of data/groupEstimative/compounds.csv; the atoms add up to the formula
 }
 
 provenance

@@ -1,0 +1,50 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 5-Quinoxalinecarboxylic acid  (C9H6N2O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        5QuinoxalinecarboxylicAcid;
+formula     C9H6N2O2;
+reviewStatus interim;
+InChIKey    QLZNISOPACYKOR-UHFFFAOYSA-N;
+MW          174.159;      // g/mol [origin=calculated method=formula-sum]
+Tc          922.61;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          48.902;      // bar [origin=predictive method=joback]
+omega       0.9245;      // -   [origin=derived method=lee-kesler]
+Tb          669.17;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      70751.5;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.3896227  2328.6611  -137.983);
+    Trange        (200.0  689.2);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1752.4456 -1.7857801 0.0006605552);
+    Trange        (200.0  669.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.1847526  0.00156289  0);
+    Trange        (200.0  669.2);
+}
+surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
+{
+    A     0.086447128;
+    B     0;
+    Tc    1029.49;
+    n     1.77015;
+    Tmin  200.0;
+    Tmax  669.2;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-25.640066 0.81338619 -0.00061055605 1.7580232e-07);
+    Trange        (298.15  1000);
+}

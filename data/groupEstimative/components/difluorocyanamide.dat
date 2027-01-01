@@ -1,0 +1,36 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: difluorocyanamide  (CF2N2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        difluorocyanamide;
+formula     CF2N2;
+reviewStatus interim;
+InChIKey    HFFQLQRGCQEGJG-UHFFFAOYSA-N;
+MW          78.021;      // g/mol [origin=calculated method=formula-sum]
+Tc          326.78;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          48.834;      // bar [origin=predictive method=joback]
+omega       0.3977;      // -   [origin=derived method=lee-kesler]
+Tb          216.24;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      18891.3;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.2866571  868.45341  -13.3767);
+    Trange        (200.0  236.2);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -10.773985;
+        B     612.94134;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  230.0;
+    }
+}

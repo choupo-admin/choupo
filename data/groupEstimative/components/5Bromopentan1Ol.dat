@@ -30,11 +30,13 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH2; count 5; } { group OH; count 1; } { group Br; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 5; } { group OH_p; count 1; } { group Br; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2; count 5; } { group Br; count 1; } { group OH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "5-bromanylpentan-1-ol" "5-bromo-1-pentanol" "1-pentanol, 5-bromo-" "5-bromo-pentan-1-ol" "5-bromopentanol;5-bromo-1-pentano" "5-bromo-1-pentanol;5-bromopentanol;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -272430.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     452.69;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-131280.0
 }

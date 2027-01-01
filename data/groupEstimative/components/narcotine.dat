@@ -1,0 +1,17 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Narcotine  (C22H23NO7)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        narcotine;
+formula     C22H23NO7;
+reviewStatus interim;
+InChIKey    AKNNEGZIBPJZJG-MSOLQXFVSA-N;
+MW          413.426;      // g/mol [origin=calculated method=formula-sum]
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  6.5459981  0.00031776  0);
+    Trange        (450.0  550.0);
+}

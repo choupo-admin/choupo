@@ -1,0 +1,70 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyrrolidine, 1-(2-pyrrolidin-1-yl)ethyl-  (C10H20N2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        pyrrolidine12Pyrrolidin1YlEthyl;
+formula     C10H20N2;
+reviewStatus interim;
+InChIKey    HBIXFRSMLXSLQI-UHFFFAOYSA-N;
+MW          168.284;      // g/mol [origin=calculated method=formula-sum]
+Tc          716.92;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          30.659;      // bar [origin=predictive method=joback]
+omega       0.5369;      // -   [origin=derived method=lee-kesler]
+Tb          507.09;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      44429.2;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (3.7983607  1593.7775  -86.8567);
+    Trange        (200.0  527.1);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1186.1907 -0.94060851 0.00029821108);
+    Trange        (200.0  507.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.3159945  0.00152151  0);
+    Trange        (200.0  507.1);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.911041;
+        B     2293.75;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  507.1;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.649521;
+        D     -0.001083;
+        E     0;
+        Tmin  200.0;
+        Tmax  507.1;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.057052838;
+    B     0;
+    Tc    780.13;
+    n     1.08608;
+    Tmin  200.0;
+    Tmax  507.1;
+}

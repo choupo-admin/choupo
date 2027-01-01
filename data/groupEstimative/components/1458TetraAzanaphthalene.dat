@@ -1,0 +1,63 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,4,5,8-Tetra-azanaphthalene  (C6H4N4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        1458TetraAzanaphthalene;
+formula     C6H4N4;
+reviewStatus interim;
+InChIKey    FQOBINBWTPHVEO-UHFFFAOYSA-N;
+MW          132.126;      // g/mol [origin=calculated method=formula-sum]
+Tc          778.05;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          67.852;      // bar [origin=predictive method=joback]
+omega       0.5506;      // -   [origin=derived method=lee-kesler]
+Tb          518.93;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      47661.2;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.2559721  1954.0285  -59.185);
+    Trange        (200.0  538.9);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1739.5253 -1.9587128 0.00081850116);
+    Trange        (200.0  518.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.9534881  0.00135763  0);
+    Trange        (200.0  518.9);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -12.980341;
+        B     2327.7646;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  518.9;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.084618371;
+    B     0;
+    Tc    798.35;
+    n     1.26514;
+    Tmin  200.0;
+    Tmax  518.9;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-22.982119 0.57256161 -0.00041918391 1.1159126e-07);
+    Trange        (298.15  1000);
+}

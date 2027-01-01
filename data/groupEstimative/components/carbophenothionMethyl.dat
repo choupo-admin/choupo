@@ -1,0 +1,60 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Carbophenothion-methyl  (C9H12ClO2PS3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        carbophenothionMethyl;
+formula     C9H12ClO2PS3;
+reviewStatus interim;
+InChIKey    OUCCVXVYGFBXSV-UHFFFAOYSA-N;
+MW          314.797;      // g/mol [origin=calculated method=formula-sum]
+Tb          571.30;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      46732.0;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (3.6972717  1822.1468  -77.702);
+    Trange        (200.0  591.3);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1845.7373 -1.862925 0.00070358591);
+    Trange        (200.0  571.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.7129259  0.00126534  0);
+    Trange        (200.0  571.3);
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.9205716;
+        D     -0.00035987;
+        E     0;
+        Tmin  200.0;
+        Tmax  571.3;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.082676749;
+    B     0;
+    Tc    878.92;
+    n     1.65238;
+    Tmin  200.0;
+    Tmax  571.3;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (49.846384 0.73942467 -0.0003931992 5.8223398e-08);
+    Trange        (298.15  1000);
+}

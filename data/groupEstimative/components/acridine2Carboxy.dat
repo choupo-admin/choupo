@@ -1,0 +1,48 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: acridine, 2-carboxy-  (C14H9NO2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        acridine2Carboxy;
+formula     C14H9NO2;
+reviewStatus interim;
+InChIKey    ZCIXDWOBWIAUNV-UHFFFAOYSA-N;
+MW          223.231;      // g/mol [origin=calculated method=formula-sum]
+Tc          964.64;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          35.389;      // bar [origin=predictive method=joback]
+omega       1.0280;      // -   [origin=derived method=lee-kesler]
+Tb          723.81;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      71947.9;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.1438802  2387.2447  -146.926);
+    Trange        (200.0  743.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.4496522  0.00135503  0);
+    Trange        (200.0  723.8);
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.872221;
+        D     -5.815e-05;
+        E     0;
+        Tmin  200.0;
+        Tmax  723.8;
+    }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-63.025512 1.2464874 -0.00098723615 3.1109323e-07);
+    Trange        (298.15  1000);
+}

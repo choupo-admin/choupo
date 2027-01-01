@@ -1,0 +1,51 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,2,3,3-Tetrabromobutane  (C4H6Br4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        2233Tetrabromobutane;
+formula     C4H6Br4;
+reviewStatus interim;
+InChIKey    MVIAXEGUXPAUPQ-UHFFFAOYSA-N;
+MW          373.708;      // g/mol [origin=calculated method=formula-sum]
+Tc          796.60;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          60.279;      // bar [origin=predictive method=joback]
+omega       0.5046;      // -   [origin=derived method=lee-kesler]
+Tb          530.93;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      49428.9;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.30498  2018.0473  -61.536);
+    Trange        (320.0  550.9);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.364074;
+        B     2265.4929;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  320.0;
+        Tmax  530.9;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.072788692;
+    B     0;
+    Tc    816.81;
+    n     1.39088;
+    Tmin  320.0;
+    Tmax  530.9;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (32.875901 0.53173081 -0.00042718426 1.4003506e-07);
+    Trange        (298.15  1000);
+}

@@ -14,7 +14,7 @@ MW          208.293;      // g/mol [origin=calculated method=formula-sum]
 Tc          899.54;      // K   [origin=predictive method=joback]
 Pc          42.943;      // bar [origin=predictive method=joback]
 omega       0.5323;      // -   [origin=predictive method=lee-kesler]
-Tb          618.88;      // K   [origin=predictive method=joback]
+Tb          618.88;      // K   [origin=predictive method=joback]  indicative only: Joback runs 40-60 K high here
 HvapTb      59158.0;      // J/mol [origin=predictive method=joback]
 
 vaporPressure
@@ -35,6 +35,7 @@ groups
 aliases     ( "dithieno(2,3-c:3',2'-e)oxepin, 4,6-dihydro-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   148810.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     356.35;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=265220.0
 }

@@ -1,40 +1,91 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 3,5-dimethoxyaniline  (C8H11NO2, CAS 10272-07-8)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: aniline, 3,5-dimethoxy-  (C8H11NO2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        35Dimethoxyaniline;
 formula     C8H11NO2;
+reviewStatus interim;
 CAS         10272-07-8;
 InChIKey    WNRGWPVJGDABME-UHFFFAOYSA-N;
 MW          153.181;      // g/mol [origin=calculated method=formula-sum]
-Tc          757.31;      // K   [origin=predictive method=joback]
+Tc          805.16;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          36.202;      // bar [origin=predictive method=joback]
-omega       0.6232;      // -   [origin=predictive method=lee-kesler]
-Tb          536.65;      // K   [origin=predictive method=joback]
-HvapTb      52463.0;      // J/mol [origin=predictive method=joback]
+omega       0.6232;      // -   [origin=derived method=lee-kesler]
+Tb          570.56;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      59329.0;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.5892375  2206.9192  -89.0717);
+    Trange        (200.0  590.6);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1577.5078 -1.5281662 0.00055904599);
+    Trange        (200.0  570.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.2003051  0.00162169  0);
+    Trange        (200.0  570.6);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.561035;
+        B     2869.6025;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  570.6;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.5608784;
+        D     -0.00041308;
+        E     0;
+        Tmin  200.0;
+        Tmax  570.6;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.076948239;
+    B     0;
+    Tc    877.79;
+    n     1.05928;
+    Tmin  200.0;
+    Tmax  570.6;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (47.8 0.50144 -0.00012992 -3.89e-08);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-18.11433 0.86720271 -0.00056818833 1.4424649e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -215779.5;      // J/mol ideal gas [network, indicative only]
+    s_298     471.420;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 82124.0; }
 }
 groups
 {
     unifac ( { group ACH; count 3; } { group AC; count 2; } { group CH3O; count 2; } { group ACNH2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 3; } { group AC; count 2; } { group CH3O; count 2; } { group ACNH2; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group dCH_ring; count 3; } { group dC_ring; count 3; } { group O; count 2; } { group NH2; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "benzenamine, 3,5-dimethoxy-" "3,5-dimethoxybenzeneamine" "5-aminoresorcinol dimethyl ether" "3,5-dimethoxyanaline" "3,5-dimethoxy-phenylamine" "3,5-dimethoxyphenylamine" "3,5-dimethoxy aniline" "3,5-dimethoxybenzenamine" "10272-07-8 3,5-dimethoxyaniline" "5-aminoresorcinol dimethyl ester" "3,5-dimethoxy-phenylamine;3,5-dimethoxybenzeneamine;benzenamine, 3,5-dimethoxy-;3a'a pounda'a not5-dimethoxy aniline;5-aminoresorcinol dimethylether;" );
-standardThermochemistry
-{
-    dHf_298   -225510.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     423.0;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-33920.0
-}

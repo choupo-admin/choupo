@@ -1,40 +1,93 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: heptylamine  (C7H17N, CAS 111-68-2)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 1-heptanamine  (C7H17N)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        heptylamine;
 formula     C7H17N;
+reviewStatus interim;
 CAS         111-68-2;
 InChIKey    WJYIASZWHGOTOU-UHFFFAOYSA-N;
-MW          115.22;      // g/mol [origin=calculated method=formula-sum]
-Tc          611.06;      // K   [origin=predictive method=joback]
+MW          115.220;      // g/mol [origin=calculated method=formula-sum]
+Tc          608.40;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          29.763;      // bar [origin=predictive method=joback]
-omega       0.5244;      // -   [origin=predictive method=lee-kesler]
-Tb          432.29;      // K   [origin=predictive method=joback]
-HvapTb      41817.0;      // J/mol [origin=predictive method=joback]
+omega       0.5244;      // -   [origin=derived method=lee-kesler]
+Tb          430.41;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      41630.5;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.1872389  1489.589  -74.1759);
+    Trange        (260.0  450.4);
+}
+liquidDensity
+{
+    model         polynomial;   // measured-fit
+    // sources: doi:10.1016/j.jct.2008.01.006
+    coefficients  (1070.577 -1.14321 0.00046313338);
+    Trange        (260.0  430.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.0530709  0.00186101  0);
+    Trange        (260.0  430.4);
+}
+liquidViscosity
+{
+    chemsepEq101   // measured-fit
+    // sources: doi:10.1016/j.jct.2008.08.006
+    {
+        A     -11.759906;
+        B     1445.0833;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  260.0;
+        Tmax  430.4;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.4444026;
+        D     -0.00156797;
+        E     0;
+        Tmin  260.0;
+        Tmax  430.4;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.056434035;
+    B     0;
+    Tc    662.16;
+    n     1.2573;
+    Tmin  260.0;
+    Tmax  430.4;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (3.016 0.73072 -0.0004004 8.31e-08);
-    Trange        (200 1000);
+    model         polynomial;   // network, expected within the project tolerance at 298.15 K; group-contribution shape
+    coefficients  (-28.117558 0.86551089 -0.00051465955 1.1931729e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -153404.5;      // J/mol ideal gas [network, expected within the project tolerance]
+    s_298     478.302;      // J/(mol K) absolute [network, expected within the project tolerance]
+    vaporisation { dH_298 50534.8; }
 }
 groups
 {
     unifac ( { group CH3; count 1; } { group CH2; count 5; } { group CH2NH2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 5; } { group CH2NH2; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2; count 6; } { group NH2; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "heptan-1-amine" "1-aminoheptane" "1-heptanamine" "1-heptylamine" "n-heptylamine" "heptyl-amine" "heptanamine" "BRN 1731688" "heptyl amine" "ai3-24038" "NSC2074" "heptane, 1-amino-" );
-standardThermochemistry
-{
-    dHf_298   -154020.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     480.27;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=74510.0
-}

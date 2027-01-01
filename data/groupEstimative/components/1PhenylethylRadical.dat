@@ -32,6 +32,7 @@ groups
 aliases     ( "ethylbenzene" "1-phenylethyl" "1-phenyl-ethyl" "1-(phenyl)ethyl" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   86690.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     357.91;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=169000.0
 }

@@ -1,45 +1,79 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 9-anthraldehyde  (C15H10O, CAS 642-31-9)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
-  WARNING: Joback fragmentation INCOMPLETE -- group atoms do not close the
-  formula C15H10O (delta C+1H+1O+1; Joback lacks these groups).  The `joback`
-  block AND every property estimate below are therefore UNRELIABLE for this
-  compound.  Identity and UNIFAC groups are still valid.
+  Component: 9-anthraldehyde  (C15H10O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        9Anthraldehyde;
 formula     C15H10O;
+reviewStatus interim;
 CAS         642-31-9;
 InChIKey    YMNKUHIVVMFOFO-UHFFFAOYSA-N;
-jobackIncomplete   true;   // group atoms do not close the formula
 MW          206.244;      // g/mol [origin=calculated method=formula-sum]
-Tc          844.57;      // K   [origin=predictive method=joback]
-Pc          30.090;      // bar [origin=predictive method=joback]
-omega       0.4959;      // -   [origin=predictive method=lee-kesler]
-Tb          593.82;      // K   [origin=predictive method=joback]
-HvapTb      53491.0;      // J/mol [origin=predictive method=joback]
+// no Joback value: the groups below do not cover the whole molecule
+Tc          945.96;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          31.106;      // bar [origin=predictive method=joback]
+omega       0.7146;      // -   [origin=derived method=lee-kesler]
+Tb          687.92;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      60604.1;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.8217062  2176.9189  -117.45);
+    Trange        (380.0  707.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.3779021  0.00126733  0);
+    Trange        (380.0  687.9);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.417944;
+        B     2666.4836;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  380.0;
+        Tmax  687.9;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -2.1501412;
+        D     0.00057991;
+        E     0;
+        Tmin  380.0;
+        Tmax  687.9;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.057772051;
+    B     0;
+    Tc    1058.34;
+    n     0.932517;
+    Tmin  380.0;
+    Tmax  687.9;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-98.44 1.2316 -0.00111576 4.019e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-84.778616 1.3068162 -0.0010708508 3.5572437e-07);
+    Trange        (298.15  1000);
 }
 groups
 {
     unifac ( { group ACH; count 9; } { group AC; count 5; } { group CHO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 9; } { group AC; count 5; } { group CHO; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group dCH_ring; count 9; } { group dC_ring; count 5; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "anthracene-9-carbaldehyde" "9-anthracenecarboxaldehyde" "9-anthrylaldehyde" "9-formylanthracene" "9-anthrylcarboxaldehyde" "anthracen-9-carbaldehyd" "9-anthraldehyde (8ci)" "anthracene-10-carbaldehyde" "ymnkuhivvmfofo-uhfffaoysa-" );
-standardThermochemistry
-{
-    dHf_298   319250.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     484.6;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=425830.0
-}

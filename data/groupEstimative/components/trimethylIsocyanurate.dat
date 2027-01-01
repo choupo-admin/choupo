@@ -1,0 +1,32 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: trimethyl isocyanurate  (C6H9N3O3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        trimethylIsocyanurate;
+formula     C6H9N3O3;
+reviewStatus interim;
+InChIKey    AHWDQDMGFXRVFB-UHFFFAOYSA-N;
+MW          171.156;      // g/mol [origin=calculated method=formula-sum]
+Tc          902.64;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          42.607;      // bar [origin=predictive method=joback]
+omega       0.8441;      // -   [origin=derived method=lee-kesler]
+Tb          653.70;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      64470.7;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.2225097  2256.3486  -118.611);
+    Trange        (460.0  673.7);
+}
+surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
+{
+    A     0.072074524;
+    B     0;
+    Tc    1005.69;
+    n     1.58222;
+    Tmin  460.0;
+    Tmax  653.7;
+}

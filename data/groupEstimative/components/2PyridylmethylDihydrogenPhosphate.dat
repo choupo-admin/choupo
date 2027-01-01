@@ -1,0 +1,26 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-Pyridylmethyl dihydrogen phosphate  (C6H8NO4P)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        2PyridylmethylDihydrogenPhosphate;
+formula     C6H8NO4P;
+reviewStatus interim;
+InChIKey    ZIZHNCYYIXHQKH-UHFFFAOYSA-N;
+MW          189.107;      // g/mol [origin=calculated method=formula-sum]
+Tb          659.34;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      70854.6;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.4342386  2303.6786  -139.152);
+    Trange        (200.0  679.3);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1875.1114 -2.052055 0.00080352615);
+    Trange        (200.0  659.3);
+}

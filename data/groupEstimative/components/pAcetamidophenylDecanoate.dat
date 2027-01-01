@@ -1,0 +1,67 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: p-Acetamidophenyl decanoate  (C18H27NO3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        pAcetamidophenylDecanoate;
+formula     C18H27NO3;
+reviewStatus interim;
+InChIKey    MKSNUUCDBOSWNQ-UHFFFAOYSA-N;
+MW          305.418;      // g/mol [origin=calculated method=formula-sum]
+Tc          865.76;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          15.391;      // bar [origin=predictive method=joback]
+omega       1.1115;      // -   [origin=derived method=lee-kesler]
+Tb          693.39;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      76925.2;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.5083849  2425.9503  -154.614);
+    Trange        (200.0  713.4);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1378.8554 -1.1983184 0.00038957114);
+    Trange        (200.0  693.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  6.0360569  0.00113341  0);
+    Trange        (200.0  693.4);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -15.807396;
+        B     4028.2234;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  693.4;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.605534;
+        D     -0.0006465;
+        E     0;
+        Tmin  200.0;
+        Tmax  693.4;
+    }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-50.560666 1.7773118 -0.0011398647 2.8602287e-07);
+    Trange        (298.15  1000);
+}

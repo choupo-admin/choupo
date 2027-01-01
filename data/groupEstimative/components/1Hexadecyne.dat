@@ -1,25 +1,73 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 1-hexadecyne  (C16H30, CAS 629-74-3)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 1-Hexadecyne  (C16H30)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        1Hexadecyne;
 formula     C16H30;
+reviewStatus interim;
 CAS         629-74-3;
 InChIKey    UCIDYSLOTJMRAM-UHFFFAOYSA-N;
 MW          222.416;      // g/mol [origin=calculated method=formula-sum]
-Tc          722.49;      // K   [origin=predictive method=joback]
+Tc          730.37;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          14.725;      // bar [origin=predictive method=joback]
-omega       0.6935;      // -   [origin=predictive method=lee-kesler]
-Tb          555.80;      // K   [origin=predictive method=joback]
-HvapTb      51068.0;      // J/mol [origin=predictive method=joback]
+omega       0.6935;      // -   [origin=derived method=lee-kesler]
+Tb          561.86;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      57441.6;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.2706855  1913.8951  -113.117);
+    Trange        (290.0  581.9);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1065.9181 -1.0118274 0.00035698109);
+    Trange        (290.0  561.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.757287  0.00138601  0);
+    Trange        (290.0  561.9);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.936443;
+        B     1824.6011;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  290.0;
+        Tmax  561.9;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.4798404;
+        D     -0.00150458;
+        E     0;
+        Tmin  290.0;
+        Tmax  561.9;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.050683943;
+    B     0;
+    Tc    864.41;
+    n     1.51085;
+    Tmin  290.0;
+    Tmax  561.9;
 }
 idealGasHeatCapacity
 {
@@ -27,14 +75,16 @@ idealGasHeatCapacity
     coefficients  (2.123 1.42992 -0.00084253 1.9759e-07);
     Trange        (200 1000);
 }
-groups
-{
-    unifac ( { group CH3; count 1; } { group CH2; count 13; } { group CH_C; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
-    joback ( { group CH3; count 1; } { group CH2; count 13; } { group tCH; count 1; } { group tC; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
-}
-aliases     ( "hexadec-1-yne" "tetradecylacetylene" "1-hexadecyne;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -81670.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     748.74;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=306910.0
 }
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2; count 13; } { group CH_C; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 13; } { group CHtripleC; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH2; count 13; } { group tCH; count 1; } { group tC; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "hexadec-1-yne" "tetradecylacetylene" "1-hexadecyne;" );

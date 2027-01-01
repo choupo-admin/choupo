@@ -1,0 +1,17 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pteridine, 2-amino-7,8-dihydro-4-isopropyloxy-6,8-dimethyl-7-oxo-  (C11H15N5O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        pteridine2Amino78Dihydro4Isopropyloxy68Dimethyl7Oxo;
+formula     C11H15N5O2;
+reviewStatus interim;
+InChIKey    NRBRWJALLVRRDZ-UHFFFAOYSA-N;
+MW          249.274;      // g/mol [origin=calculated method=formula-sum]
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-13.067355 1.1493017 -0.00068918665 1.37424e-07);
+    Trange        (298.15  1000);
+}

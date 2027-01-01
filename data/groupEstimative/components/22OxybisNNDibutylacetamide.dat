@@ -1,0 +1,61 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,2'-oxybis[N,N-dibutylacetamide]  (C20H40N2O3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        22OxybisNNDibutylacetamide;
+formula     C20H40N2O3;
+reviewStatus interim;
+InChIKey    YFMTUEQOIRXZOE-UHFFFAOYSA-N;
+MW          356.551;      // g/mol [origin=calculated method=formula-sum]
+Tc          895.85;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          10.871;      // bar [origin=predictive method=joback]
+omega       1.0265;      // -   [origin=derived method=lee-kesler]
+Tb          730.64;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      72988.8;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.0744635  2318.0536  -160.919);
+    Trange        (270.0  750.6);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1263.7593 -1.1095431 0.00035471118);
+    Trange        (270.0  730.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  6.2061824  0.00114993  0);
+    Trange        (270.0  730.6);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -15.246834;
+        B     3531.7446;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  270.0;
+        Tmax  730.6;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.5959026;
+        D     -0.00087192;
+        E     0;
+        Tmin  270.0;
+        Tmax  730.6;
+    }
+}

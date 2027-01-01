@@ -1,40 +1,91 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 2,6-nonadien-1-ol  (C9H16O, CAS 28069-72-9)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 2,6-Nonadien-1-ol  (C9H16O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        26Nonadien1Ol;
 formula     C9H16O;
+reviewStatus interim;
 CAS         28069-72-9;
 InChIKey    AMXYRHBJZOVHOL-UHFFFAOYSA-N;
 MW          140.226;      // g/mol [origin=calculated method=formula-sum]
-Tc          678.80;      // K   [origin=predictive method=joback]
+Tc          652.98;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          28.114;      // bar [origin=predictive method=joback]
-omega       0.8408;      // -   [origin=predictive method=lee-kesler]
-Tb          506.02;      // K   [origin=predictive method=joback]
-HvapTb      52223.0;      // J/mol [origin=predictive method=joback]
+omega       0.8408;      // -   [origin=derived method=lee-kesler]
+Tb          486.77;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      57258.5;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.6642697  1719.3458  -117.699);
+    Trange        (200.0  506.8);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1143.1893 -1.0429817 0.00037265873);
+    Trange        (200.0  486.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.1390901  0.0021146  0);
+    Trange        (200.0  486.8);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.67689;
+        B     2426.1909;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  486.8;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.4070852;
+        D     -0.00141769;
+        E     0;
+        Tmin  200.0;
+        Tmax  486.8;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.054012754;
+    B     0;
+    Tc    748.88;
+    n     1.19254;
+    Tmin  200.0;
+    Tmax  486.8;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-28.366 0.93282 -0.0006638 2.005e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-34.751651 0.97082275 -0.00063132724 1.674373e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -152022.0;      // J/mol ideal gas [network, indicative only]
+    s_298     533.819;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 74620.0; }
 }
 groups
 {
     unifac ( { group CH3; count 1; } { group CH2; count 4; } { group CH=CH; count 2; } { group OH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 4; } { group CH=CH; count 2; } { group OH_p; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2; count 4; } { group dCH; count 4; } { group OH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "nona-2,6-dien-1-ol" "trans,cis-2,6-nonadien-1-ol" "agn-pc-00lion" "2,6-nonadien-1-ol,trans- (7ci)" "2,6-nonadien-1-ol,(e,e)- (8ci,9ci)" "2,6-nonadienol;cucumber alcohol;violet-leaf alcohol;" );
-standardThermochemistry
-{
-    dHf_298   -146880.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     544.3;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=48520.0
-}

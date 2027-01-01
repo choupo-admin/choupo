@@ -1,40 +1,92 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: methyl (s)-(+)-3-hydroxy-2-methylpropionate  (C5H10O3, CAS 80657-57-4)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: (2S)-3-hydroxy-2-methyl-propanoic acid methyl ester  (C5H10O3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        methylS3Hydroxy2Methylpropionate;
 formula     C5H10O3;
+reviewStatus interim;
 CAS         80657-57-4;
 InChIKey    ATCCIZURPPEVIZ-BYPYZUCNSA-N;
 MW          118.132;      // g/mol [origin=calculated method=formula-sum]
-Tc          636.68;      // K   [origin=predictive method=joback]
+Tc          623.68;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          39.407;      // bar [origin=predictive method=joback]
-omega       0.8500;      // -   [origin=predictive method=lee-kesler]
-Tb          463.96;      // K   [origin=predictive method=joback]
-HvapTb      50422.0;      // J/mol [origin=predictive method=joback]
+omega       0.8500;      // -   [origin=derived method=lee-kesler]
+Tb          454.49;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      49519.5;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.7587691  1804.096  -74.9201);
+    Trange        (250.0  474.5);
+}
+liquidDensity
+{
+    model         polynomial;   // measured-fit
+    // sources: doi:10.1016/j.jct.2005.10.019
+    coefficients  (1358.7488 -1.070548 0.0003380993);
+    Trange        (250.0  454.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.9090034  0.0019143  0);
+    Trange        (250.0  454.5);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.945697;
+        B     2610.6479;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  250.0;
+        Tmax  454.5;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.4867304;
+        D     -0.00101578;
+        E     0;
+        Tmin  250.0;
+        Tmax  454.5;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.058481152;
+    B     0;
+    Tc    699.21;
+    n     0.952507;
+    Tmin  250.0;
+    Tmax  454.5;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (27.361 0.46394 -0.0001872 5e-10);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (10.558331 0.54890499 -0.00030224918 5.7034272e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -619139.0;      // J/mol ideal gas [network, indicative only]
+    s_298     452.754;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 64426.0; }
 }
 groups
 {
     unifac ( { group CH3; count 2; } { group CH2; count 1; } { group CH; count 1; } { group OH; count 1; } { group COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 1; } { group CH; count 1; } { group OH_p; count 1; } { group COO; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group CH2; count 1; } { group CH; count 1; } { group OH; count 1; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "methyl (2s)-2-methyl-3-oxidanyl-propanoate" "(s)-methyl 3-hydroxy-2-methylpropanoate" "(s)-(+)-3-hydroxy-2-methylpropionic acid methyl ester" "(+)-methyl (s)-3-hydroxy-2-methylpropionate" "s-(+)-3-hydroxy-2-methylpropionic acid methyl ester" "(+)-methyl l-beta-hydroxyisobutyrate" "a-hydroxyisobutyric acid" "dl-3-hydroxyisobutyric acid" "rac 3-hydroxyisobutyric acid" "2-(hydroxymethyl)propionic acid" "2-methyl-3-hydroxypropanoic acid" "2-methyl-3-hydroxypropionic acid" );
-standardThermochemistry
-{
-    dHf_298   -621320.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     443.41;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-458410.0
-}

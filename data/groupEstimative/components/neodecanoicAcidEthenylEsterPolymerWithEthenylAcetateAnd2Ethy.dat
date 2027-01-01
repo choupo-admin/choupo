@@ -11,16 +11,8 @@ formula     C27H48O6;
 CAS         96247-27-7;
 InChIKey    DQCRWECKHKFBHL-UHFFFAOYSA-N;
 MW          468.675;      // g/mol [origin=calculated method=formula-sum]
-Tc          1202.68;      // K   [origin=predictive method=joback]
-Pc          6.860;      // bar [origin=predictive method=joback]
-omega       0.6140;      // -   [origin=predictive method=lee-kesler]
-Tb          981.19;      // K   [origin=predictive method=joback]
-HvapTb      94811.0;      // J/mol [origin=predictive method=joback]
+// Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
 
-vaporPressure
-{
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
-}
 idealGasHeatCapacity
 {
     model         polynomial;   // J/(mol K), T in K [est: joback_gc]
@@ -30,11 +22,13 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 5; } { group CH2; count 9; } { group CH; count 1; } { group C; count 1; } { group CH2=CH; count 3; } { group CH3COO; count 1; } { group CH2COO; count 1; } { group COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 5; } { group CH2; count 9; } { group CH; count 1; } { group C; count 1; } { group CH2=CH; count 3; } { group CH3COO; count 1; } { group CH2COO; count 1; } { group COO; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 6; } { group CH2; count 10; } { group CH; count 1; } { group C; count 1; } { group dCH2; count 3; } { group dCH; count 3; } { group COO; count 3; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "ethenyl 7,7-dimethyloctanoate;ethenyl ethanoate;2-ethylhexyl prop-2-enoate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1413430.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1514.7;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-700250.0
 }

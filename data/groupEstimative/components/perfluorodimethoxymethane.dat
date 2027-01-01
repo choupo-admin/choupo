@@ -1,0 +1,61 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Perfluorodimethoxymethane  (C3F8O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        perfluorodimethoxymethane;
+formula     C3F8O2;
+reviewStatus interim;
+InChIKey    JBMJTZMGVDWHRJ-UHFFFAOYSA-N;
+MW          220.015;      // g/mol [origin=calculated method=formula-sum]
+Tc          373.53;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          29.441;      // bar [origin=predictive method=joback]
+omega       0.4721;      // -   [origin=derived method=lee-kesler]
+Tb          261.92;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      23856.9;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.08098  914.32157  -37.5654);
+    Trange        (200.0  281.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.9249636  0.00202699  0);
+    Trange        (200.0  261.9);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -11.284303;
+        B     1042.929;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  261.9;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.6105392;
+        D     -0.00385969;
+        E     0;
+        Tmin  200.0;
+        Tmax  261.9;
+    }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (24.937928 0.66237477 -0.00070844384 2.6834241e-07);
+    Trange        (298.15  1000);
+}

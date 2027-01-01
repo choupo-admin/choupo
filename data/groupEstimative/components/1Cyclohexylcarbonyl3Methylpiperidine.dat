@@ -30,11 +30,13 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 1; } { group CH2; count 7; } { group CH; count 2; } { group CON_CH2_2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group c-CH2; count 7; } { group c-CH; count 2; } { group AM_CH2_2; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2_ring; count 9; } { group CH_ring; count 2; } { group CdO; count 1; } { group N; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "cyclohexyl-(3-methylpiperidin-1-yl)methanone" "piperidine, 1-(cyclohexylcarbonyl)-3-methyl-" "cyclohexyl 3-methylpiperidyl ketone" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -241900.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     624.24;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=101440.0
 }

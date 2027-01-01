@@ -1,0 +1,11 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: S-methyl-N ′-tosylisothiourea  (C9H12N2O2S2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        sMethylNTosylisothiourea;
+formula     C9H12N2O2S2;
+reviewStatus interim;
+InChIKey    ZWAMEGGTEJHAOT-UHFFFAOYSA-N;
+MW          244.327;      // g/mol [origin=calculated method=formula-sum]

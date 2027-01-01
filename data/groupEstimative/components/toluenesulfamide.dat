@@ -1,0 +1,20 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Toluenesulfamide  (C7H10N2O2S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        toluenesulfamide;
+formula     C7H10N2O2S;
+reviewStatus interim;
+InChIKey    QYWUBUCXNBNXLM-UHFFFAOYSA-N;
+MW          186.229;      // g/mol [origin=calculated method=formula-sum]
+Tb          724.76;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      68149.0;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.9493536  2294.9223  -142.826);
+    Trange        (200.0  744.8);
+}

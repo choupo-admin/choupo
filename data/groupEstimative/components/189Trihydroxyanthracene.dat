@@ -1,25 +1,29 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 1,8,9-trihydroxyanthracene  (C14H10O3, CAS 480-22-8)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 1,8,9-Anthracenetriol  (C14H10O3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        189Trihydroxyanthracene;
 formula     C14H10O3;
+reviewStatus interim;
 CAS         480-22-8;
 InChIKey    YUTJCNNFTOIOGT-UHFFFAOYSA-N;
 MW          226.231;      // g/mol [origin=calculated method=formula-sum]
-Tc          1104.41;      // K   [origin=predictive method=joback]
-Pc          58.361;      // bar [origin=predictive method=joback]
-omega       1.3546;      // -   [origin=predictive method=lee-kesler]
-Tb          831.40;      // K   [origin=predictive method=joback]
-HvapTb      92018.0;      // J/mol [origin=predictive method=joback]
-
-vaporPressure
+liquidHeatCapacity
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.8591531  0.00059791  0);
+    Trange        (460.0  550.0);
+}
+surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
+{
+    A     0.080248684;
+    B     0;
+    Tc    1153.85;
+    n     1.83748;
+    Tmin  460.0;
+    Tmax  550.0;
 }
 idealGasHeatCapacity
 {
@@ -27,14 +31,16 @@ idealGasHeatCapacity
     coefficients  (-119.09 1.6518 -0.00174448 7.175e-07);
     Trange        (200 1000);
 }
-groups
-{
-    unifac ( { group ACH; count 7; } { group AC; count 4; } { group ACOH; count 3; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
-    joback ( { group dCH_ring; count 7; } { group dC_ring; count 7; } { group OH_phenol; count 3; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
-}
-aliases     ( "anthracene-1,8,9-triol" "1,8,9-anthracenetriol" "lasan" "dioxyanthranol" "dermaline" "derobin" "1,8,9-anthratriol" "1,8-dihydroxyanthranol" "1,8-dihydroxy-9-anthranol" "psoriacide" "batidrol" "cygnolin" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -257020.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     450.36;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-80780.0
 }
+groups
+{
+    unifac ( { group ACH; count 7; } { group AC; count 4; } { group ACOH; count 3; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 7; } { group AC; count 4; } { group ACOH; count 3; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group dCH_ring; count 7; } { group dC_ring; count 7; } { group OH_phenol; count 3; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "anthracene-1,8,9-triol" "1,8,9-anthracenetriol" "lasan" "dioxyanthranol" "dermaline" "derobin" "1,8,9-anthratriol" "1,8-dihydroxyanthranol" "1,8-dihydroxy-9-anthranol" "psoriacide" "batidrol" "cygnolin" );

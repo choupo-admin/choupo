@@ -30,11 +30,13 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 6; } { group C; count 2; } { group C_C; count 4; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 6; } { group C; count 2; } { group CtripleC; count 4; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 6; } { group C; count 2; } { group tC; count 8; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2,2,11,11-tetramethyldodeca-3,5,7,9-tetrayne" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   698130.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     588.47;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=900720.0
 }

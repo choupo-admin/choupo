@@ -1,40 +1,90 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 4,4'-difluorodiphenylmethane  (C13H10F2, CAS 457-68-1)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: Bis(4-fluorophenyl)-methane  (C13H10F2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        44Difluorodiphenylmethane;
 formula     C13H10F2;
+reviewStatus interim;
 CAS         457-68-1;
 InChIKey    DXQVFHQUHOFROC-UHFFFAOYSA-N;
 MW          204.219;      // g/mol [origin=calculated method=formula-sum]
-Tc          781.35;      // K   [origin=predictive method=joback]
+Tc          761.26;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          27.014;      // bar [origin=predictive method=joback]
-omega       0.5418;      // -   [origin=predictive method=lee-kesler]
-Tb          558.90;      // K   [origin=predictive method=joback]
-HvapTb      48774.0;      // J/mol [origin=predictive method=joback]
+omega       0.5418;      // -   [origin=derived method=lee-kesler]
+Tb          544.53;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      53434.3;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.3596477  2013.8776  -81.9853);
+    Trange        (310.0  564.5);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1561.7754 -1.422872 0.00048600701);
+    Trange        (310.0  544.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.2739841  0.00133033  0);
+    Trange        (310.0  544.5);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.786804;
+        B     1806.8278;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  310.0;
+        Tmax  544.5;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.9523312;
+        D     -0.00047254;
+        E     0;
+        Tmin  310.0;
+        Tmax  544.5;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.058821248;
+    B     0;
+    Tc    837.73;
+    n     1.15346;
+    Tmin  310.0;
+    Tmax  544.5;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-35.959 0.9856 -0.00064452 1.559e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-81.563201 1.2703026 -0.001057846 3.5776405e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -253750.0;      // J/mol ideal-gas [origin=predictive method=joback]
+    s_298     500.6;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-125480.0
 }
 groups
 {
     unifac ( { group ACH; count 8; } { group AC; count 1; } { group ACCH2; count 1; } { group ACF; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 8; } { group AC; count 1; } { group ACCH2; count 1; } { group ACF; count 2; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2; count 1; } { group dCH_ring; count 8; } { group dC_ring; count 4; } { group F; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1-fluoranyl-4-[(4-fluorophenyl)methyl]benzene" "bis(4-fluorophenyl)methane" "1,1'-methylenebis(4-fluorobenzene)" "1-fluoro-4-[(4-fluorophenyl)methyl]benzene" "4-fluoro-1-[(4-fluorophenyl)methyl]benzene" "bis-(4-fluorophenyl)methane" "4,4'-difluorodiphenyl methane" "1,1-methylenebis[4-fluorobenzene]" "u564" "1,1'-methylenebis(4-fluorobenzene), 1,1'-methanediylbis(4-fluorobenzene)" );
-standardThermochemistry
-{
-    dHf_298   -253750.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     500.6;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-125480.0
-}

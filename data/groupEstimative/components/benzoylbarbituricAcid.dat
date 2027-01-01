@@ -1,0 +1,11 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Benzoylbarbituric acid  (C11H8N2O4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        benzoylbarbituricAcid;
+formula     C11H8N2O4;
+reviewStatus interim;
+InChIKey    SCNVVYSDQBAFDE-UHFFFAOYSA-N;
+MW          232.195;      // g/mol [origin=calculated method=formula-sum]

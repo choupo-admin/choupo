@@ -11,16 +11,8 @@ formula     C6H13NO5;
 CAS         2351-15-7;
 InChIKey    MSWZFWKMSRAUBD-GQNBSWLHSA-N;
 MW          179.172;      // g/mol [origin=calculated method=formula-sum]
-Tc          993.03;      // K   [origin=predictive method=joback]
-Pc          58.719;      // bar [origin=predictive method=joback]
-omega       2.4487;      // -   [origin=predictive method=lee-kesler]
-Tb          805.95;      // K   [origin=predictive method=joback]
-HvapTb      110010.0;      // J/mol [origin=predictive method=joback]
+// Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
 
-vaporPressure
-{
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
-}
 idealGasHeatCapacity
 {
     model         polynomial;   // J/(mol K), T in K [est: joback_gc]
@@ -35,6 +27,7 @@ groups
 aliases     ( "(2s,5r)-3-azanyl-6-(hydroxymethyl)oxane-2,4,5-triol" "glucosamine" "d-glucosamine" "2-amino-2-deoxyglucose" "glucosaminum [inn-latin]" "2-amino-2-deoxy-d-glucose" "glucosamina" "glucosaminum" "viartril-s" "d-glucose, 2-amino-2-deoxy-" "galactosamine" "glucosamine [usan:inn]" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -901340.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     393.6;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-573700.0
 }

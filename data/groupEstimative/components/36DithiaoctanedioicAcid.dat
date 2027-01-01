@@ -1,0 +1,42 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3,6-Dithiaoctanedioic acid  (C6H10O4S2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        36DithiaoctanedioicAcid;
+formula     C6H10O4S2;
+reviewStatus interim;
+InChIKey    CCQMORVULNZXIA-UHFFFAOYSA-N;
+MW          210.262;      // g/mol [origin=calculated method=formula-sum]
+Tc          896.92;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          39.956;      // bar [origin=predictive method=joback]
+omega       1.3080;      // -   [origin=derived method=lee-kesler]
+Tb          687.24;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      83068.7;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.7255399  2424.8565  -173.484);
+    Trange        (200.0  707.2);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -15.295454;
+        B     4589.3784;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  687.2;
+    }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (54.863725 0.58373712 -0.00026663289 1.6449241e-08);
+    Trange        (298.15  1000);
+}

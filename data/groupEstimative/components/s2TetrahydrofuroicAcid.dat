@@ -35,6 +35,7 @@ groups
 aliases     ( "(2s)-oxolane-2-carboxylic acid" "(s)-(-)-2-tetrahydrofuroic acid" "(s)-(-)-tetrahydro-2-furoic acid" "(s)-(-)-2-carboxytetrahydrofuroic acid" "(s)-tetrahydro-2-furoic acid" "(s)-(-)-tetrahydrofuran-2-carboxylic acid" "tfb" "(-)-tetrahydro-2-furoic acid" "(2s)-2-oxolanecarboxylic acid" "tetrahydro-2-furoic acid, (-)-" "(2s)-(-)-2-carboxytetrahydrofuran" "(s)-tetrahydro-2-furancarboxylic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -568320.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     302.16;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-402260.0
 }

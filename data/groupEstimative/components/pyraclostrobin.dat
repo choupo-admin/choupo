@@ -1,0 +1,46 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Pyraclostrobin  (C19H18ClN3O4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        pyraclostrobin;
+formula     C19H18ClN3O4;
+reviewStatus interim;
+InChIKey    HZRSNVGNWUDEFX-UHFFFAOYSA-N;
+MW          387.820;      // g/mol [origin=calculated method=formula-sum]
+Tm          333.73;      // K   [origin=measured doi=10.1016/j.jct.2016.05.005,10.1016/j.jct.2018.07.025]
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1624.9107 -1.495731 0.0005113274);
+    Trange        (333.7  550.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  6.1500594  0.00106408  0);
+    Trange        (333.7  550.0);
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.9495546;
+        D     4.048e-05;
+        E     0;
+        Tmin  333.7;
+        Tmax  550.0;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.089027031;
+    B     0;
+    Tc    1153.85;
+    n     2.70851;
+    Tmin  333.7;
+    Tmax  550.0;
+}

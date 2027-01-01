@@ -30,11 +30,13 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 6; } { group CH2; count 2; } { group CH; count 2; } { group C; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 6; } { group CH2; count 2; } { group CH; count 2; } { group C; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 6; } { group CH2; count 2; } { group CH; count 2; } { group C; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2,3-dimethyl-3-propan-2-yl-hexane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -289680.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     526.55;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=39700.0
 }

@@ -1,0 +1,57 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyrimidine, 1,2-dihydro-1,5-dimethyl-2-oxo-  (C6H8N2O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        pyrimidine12Dihydro15Dimethyl2Oxo;
+formula     C6H8N2O;
+reviewStatus interim;
+InChIKey    INTGUMWWADWLDF-UHFFFAOYSA-N;
+MW          124.143;      // g/mol [origin=calculated method=formula-sum]
+Tc          786.17;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          45.043;      // bar [origin=predictive method=joback]
+omega       0.4927;      // -   [origin=derived method=lee-kesler]
+Tb          534.64;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      53201.7;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.5161192  2092.5606  -70.6991);
+    Trange        (200.0  554.6);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1491.5553 -1.4471034 0.0005355722);
+    Trange        (200.0  534.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.8880882  0.00156203  0);
+    Trange        (200.0  534.6);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.159589;
+        B     1936.3267;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  534.6;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.075273624;
+    B     0;
+    Tc    822.52;
+    n     1.30474;
+    Tmin  200.0;
+    Tmax  534.6;
+}

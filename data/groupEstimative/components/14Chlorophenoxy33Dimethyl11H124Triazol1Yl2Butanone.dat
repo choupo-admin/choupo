@@ -1,0 +1,38 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1-(4-chlorophenoxy)-3,3-dimethyl-1-(1H-1,2,4-triazol-1-yl)-2-butanone  (C14H16ClN3O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        14Chlorophenoxy33Dimethyl11H124Triazol1Yl2Butanone;
+formula     C14H16ClN3O2;
+reviewStatus interim;
+InChIKey    WURBVZBTWMNKQT-UHFFFAOYSA-N;
+MW          293.751;      // g/mol [origin=calculated method=formula-sum]
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1603.0688 -1.5006367 0.00051643612);
+    Trange        (360.0  550.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.8965072  0.00108425  0);
+    Trange        (360.0  550.0);
+}
+surfaceTension   // network, screening only
+{
+    A     0.078746535;
+    B     0;
+    Tc    1153.85;
+    n     2.38838;
+    Tmin  360.0;
+    Tmax  550.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-29.609024 1.4199633 -0.00095111883 2.4235142e-07);
+    Trange        (298.15  1000);
+}

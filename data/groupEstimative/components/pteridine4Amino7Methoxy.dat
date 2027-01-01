@@ -1,0 +1,48 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pteridine, 4-amino-7-methoxy-  (C7H7N5O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        pteridine4Amino7Methoxy;
+formula     C7H7N5O;
+reviewStatus interim;
+InChIKey    LPKHCRYSAZRFQR-UHFFFAOYSA-N;
+MW          177.167;      // g/mol [origin=calculated method=formula-sum]
+Tc          942.63;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          59.172;      // bar [origin=predictive method=joback]
+omega       0.9067;      // -   [origin=derived method=lee-kesler]
+Tb          673.60;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      56131.2;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.7452721  2164.1886  -94.8753);
+    Trange        (200.0  693.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.3792147  0.00141624  0);
+    Trange        (200.0  673.6);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -15.890554;
+        B     3874.4233;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  673.6;
+    }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-8.5906432 0.71701246 -0.00045240988 9.2238121e-08);
+    Trange        (298.15  1000);
+}

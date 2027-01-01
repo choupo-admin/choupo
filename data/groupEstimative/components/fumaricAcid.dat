@@ -1,25 +1,73 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: fumaric acid  (C4H4O4, CAS 110-17-8)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: trans-2-butenedioic acid  (C4H4O4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        fumaricAcid;
 formula     C4H4O4;
+reviewStatus interim;
 CAS         110-17-8;
 InChIKey    VZCYOOQTPOCHFL-OWOJBTEDSA-N;
 MW          116.072;      // g/mol [origin=calculated method=formula-sum]
-Tc          805.68;      // K   [origin=predictive method=joback]
+Tc          793.50;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          53.124;      // bar [origin=predictive method=joback]
-omega       0.9923;      // -   [origin=predictive method=lee-kesler]
-Tb          586.30;      // K   [origin=predictive method=joback]
-HvapTb      58784.0;      // J/mol [origin=predictive method=joback]
+omega       0.9923;      // -   [origin=derived method=lee-kesler]
+Tb          577.43;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      71068.8;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.9846904  2226.6677  -130.22);
+    Trange        (430.0  597.4);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1831.7099 -1.6566579 0.00054253144);
+    Trange        (430.0  577.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.6345886  0.00192854  0);
+    Trange        (430.0  577.4);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -11.271322;
+        B     2750.5081;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  430.0;
+        Tmax  577.4;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.301249;
+        D     -0.001193;
+        E     0;
+        Tmin  430.0;
+        Tmax  577.4;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.053885595;
+    B     0;
+    Tc    888.36;
+    n     0.509914;
+    Tmin  430.0;
+    Tmax  577.4;
 }
 idealGasHeatCapacity
 {
@@ -27,14 +75,16 @@ idealGasHeatCapacity
     coefficients  (-5.73 0.5054 -0.0004228 1.398e-07);
     Trange        (200 1000);
 }
-groups
-{
-    unifac ( { group CH=CH; count 1; } { group COOH; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
-    joback ( { group dCH; count 2; } { group COOH; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
-}
-aliases     ( "(e)-but-2-enedioic acid" "trans-butenedioic acid" "2-butenedioic acid" "allomaleic acid" "lichenic acid" "boletic acid" "fumarate" "tumaric acid" "2-butenedioic acid (e)-" "trans-1,2-ethylenedicarboxylic acid" "(2e)-but-2-enedioic acid" "allomalenic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -709210.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     411.49;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-624800.0
 }
+groups
+{
+    unifac ( { group CH=CH; count 1; } { group COOH; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH=CH; count 1; } { group COOH; count 2; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group dCH; count 2; } { group COOH; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "(e)-but-2-enedioic acid" "trans-butenedioic acid" "2-butenedioic acid" "allomaleic acid" "lichenic acid" "boletic acid" "fumarate" "tumaric acid" "2-butenedioic acid (e)-" "trans-1,2-ethylenedicarboxylic acid" "(2e)-but-2-enedioic acid" "allomalenic acid" );

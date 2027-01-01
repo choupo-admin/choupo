@@ -1,0 +1,68 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+|       \|/    C hemicals     |  Choupo: open-source, glass-box simulation    |
+|      \\|//   H eat-transfer |  Version:  Choupo-dev                         |
+|     \\\|///  O perations    |  Website:  https://choupo.org                 |
+|      \\|//   U nits         |  Licence:  GPL-3.0-or-later                   |
+|       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
+|        |     O ptimization  |                                               |
+\*-----------------------------------------------------------------------------*/
+
+/*---------------------------------------------------------------------------*\
+  cognac01_ethylAcetate_water -- COGNAC beside the original UNIFAC.
+  README.md has the question and the reading.
+
+  tie_343K, tie_343K_unifac: the liquid-liquid split (common tangent on
+  g_mix) with COGNAC (the system) and with the original UNIFAC (variant
+  `unifac`).  hz_*: the two layers of each split (compositions copied from
+  its printout) priced as bubble points at 343.55 K.  A heteroazeotrope
+  boils where both layers reach the system pressure together; the pressure
+  is compared with the measured 101.325 kPa (Merriman 1913: 70.38 C at
+  760 mm) and y_ethylAcetate with the measured 0.6885 (8.47 % water by mass).
+\*---------------------------------------------------------------------------*/
+
+operations
+(
+    {
+        name   tie_343K;
+        type   propertyScanBinary;
+        state  { T 343.55 K; P 101.325 kPa; }
+        grid   { n 41; }
+        feed   { water 0.5; }
+        output { file tie_343K.csv; }
+    }
+    {
+        name   tie_343K_unifac;
+        type   propertyScanBinary;
+        thermo unifac;
+        state  { T 343.55 K; P 101.325 kPa; }
+        grid   { n 41; }
+        feed   { water 0.5; }
+        output { file tie_343K_unifac.csv; }
+    }
+    {
+        name        hz_esterLayer;
+        type        propertyPoint;
+        state       { T 343.55 K; P 101.325 kPa; composition { ethylAcetate 0.752682; water 0.247318; } }
+        properties  ( P_bubble y_eqT_ethylAcetate );
+    }
+    {
+        name        hz_waterLayer;
+        type        propertyPoint;
+        state       { T 343.55 K; P 101.325 kPa; composition { ethylAcetate 0.0167122; water 0.9832878; } }
+        properties  ( P_bubble y_eqT_ethylAcetate );
+    }
+    {
+        name        hz_esterLayer_unifac;
+        type        propertyPoint;
+        thermo      unifac;
+        state       { T 343.55 K; P 101.325 kPa; composition { ethylAcetate 0.793859; water 0.206141; } }
+        properties  ( P_bubble y_eqT_ethylAcetate );
+    }
+    {
+        name        hz_waterLayer_unifac;
+        type        propertyPoint;
+        thermo      unifac;
+        state       { T 343.55 K; P 101.325 kPa; composition { ethylAcetate 0.0179643; water 0.9820357; } }
+        properties  ( P_bubble y_eqT_ethylAcetate );
+    }
+);

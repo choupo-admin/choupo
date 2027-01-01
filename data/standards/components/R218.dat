@@ -71,7 +71,9 @@ uniquac
     q   3.6800;
 }
 
-groups { unifac ( { group CF3; count 2; } { group CF2; count 1; } ); joback ( { group C; count 3; } { group F; count 8; } ); }
+groups { unifac ( { group CF3; count 2; } { group CF2; count 1; } ); joback ( { group C; count 3; } { group F; count 8; } );
+    unifacDortmund ( { group CF3; count 2; } { group CF2; count 1; } );   // from column modfac of data/groupEstimative/compounds.csv; the atoms add up to the formula
+}
 
 provenance
 {

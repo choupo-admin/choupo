@@ -1,0 +1,74 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4-Octylphenol diethoxylate  (C18H30O3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        4OctylphenolDiethoxylate;
+formula     C18H30O3;
+reviewStatus interim;
+InChIKey    NMTRTIUWHYPKTQ-UHFFFAOYSA-N;
+MW          294.435;      // g/mol [origin=calculated method=formula-sum]
+Tc          865.90;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          15.117;      // bar [origin=predictive method=joback]
+omega       1.2091;      // -   [origin=derived method=lee-kesler]
+Tb          700.04;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      67655.7;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.0820289  2304.2393  -134.766);
+    Trange        (200.0  720.0);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1275.1752 -1.0293424 0.00031533551);
+    Trange        (200.0  700.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  6.0347282  0.00119289  0);
+    Trange        (200.0  700.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -15.047962;
+        B     3503.0273;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  700.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.6733222;
+        D     -0.00048629;
+        E     0;
+        Tmin  200.0;
+        Tmax  700.0;
+    }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-53.010895 1.8700363 -0.0011779322 2.9313009e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -584560.5;      // J/mol ideal gas [network, indicative only]
+    s_298     870.707;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 122835.0; }
+}

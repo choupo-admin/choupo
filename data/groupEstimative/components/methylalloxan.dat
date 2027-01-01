@@ -1,0 +1,29 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Methylalloxan  (C5H4N2O4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        methylalloxan;
+formula     C5H4N2O4;
+reviewStatus interim;
+InChIKey    MYANJNWISKAXRA-UHFFFAOYSA-N;
+MW          156.097;      // g/mol [origin=calculated method=formula-sum]
+Tc          946.31;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          57.219;      // bar [origin=predictive method=joback]
+omega       0.8575;      // -   [origin=derived method=lee-kesler]
+Tb          673.06;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      64423.6;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.0255827  2175.376  -131.903);
+    Trange        (430.0  693.1);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (25.3404 0.35529217 -0.00020052786 2.7235892e-08);
+    Trange        (298.15  1000);
+}

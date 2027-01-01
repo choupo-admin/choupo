@@ -1,0 +1,77 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: N -myristylheptanamide  (C21H43NO)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        nMyristylheptanamide;
+formula     C21H43NO;
+reviewStatus interim;
+InChIKey    AWANZHOCCMPNDH-UHFFFAOYSA-N;
+MW          325.581;      // g/mol [origin=calculated method=formula-sum]
+Tc          865.41;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          10.027;      // bar [origin=predictive method=joback]
+omega       0.9402;      // -   [origin=derived method=lee-kesler]
+Tb          704.99;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      69294.1;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.9313613  2116.1382  -165.937);
+    Trange        (340.0  725.0);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1144.9358 -1.000768 0.00031604517);
+    Trange        (340.0  705.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  6.1737358  0.00130526  0);
+    Trange        (340.0  705.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -13.934664;
+        B     3182.9375;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  340.0;
+        Tmax  705.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.3576286;
+        D     -0.00136642;
+        E     0;
+        Tmin  340.0;
+        Tmax  705.0;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.054469941;
+    B     0;
+    Tc    1084.60;
+    n     1.98945;
+    Tmin  340.0;
+    Tmax  705.0;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -615065.5;      // J/mol ideal gas [network, indicative only]
+    s_298     1009.151;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 134142.0; }
+}

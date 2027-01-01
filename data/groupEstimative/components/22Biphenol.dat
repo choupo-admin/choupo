@@ -1,25 +1,60 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 2,2'-biphenol  (C12H10O2, CAS 1806-29-7)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: Biphenyl-2,2'-diol  (C12H10O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        22Biphenol;
 formula     C12H10O2;
+reviewStatus interim;
 CAS         1806-29-7;
 InChIKey    IMHDGJOMLMDPJN-UHFFFAOYSA-N;
-MW          186.21;      // g/mol [origin=calculated method=formula-sum]
-Tc          957.08;      // K   [origin=predictive method=joback]
+MW          186.210;      // g/mol [origin=calculated method=formula-sum]
+Tc          819.88;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          50.299;      // bar [origin=predictive method=joback]
-omega       0.8801;      // -   [origin=predictive method=lee-kesler]
-Tb          688.76;      // K   [origin=predictive method=joback]
-HvapTb      72886.0;      // J/mol [origin=predictive method=joback]
+omega       0.8801;      // -   [origin=derived method=lee-kesler]
+Tb          590.02;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      60243.2;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.3579896  2095.6172  -108.524);
+    Trange        (390.0  610.0);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1519.2313 -1.2210441 0.00036715234);
+    Trange        (390.0  590.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.4592316  0.00119346  0);
+    Trange        (390.0  590.0);
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.9010668;
+        D     0.00020989;
+        E     0;
+        Tmin  390.0;
+        Tmax  590.0;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.051939969;
+    B     0;
+    Tc    907.73;
+    n     0.534243;
+    Tmin  390.0;
+    Tmax  590.0;
 }
 idealGasHeatCapacity
 {
@@ -27,14 +62,16 @@ idealGasHeatCapacity
     coefficients  (-93.67 1.2952 -0.00120412 4.488e-07);
     Trange        (200 1000);
 }
-groups
-{
-    unifac ( { group ACH; count 8; } { group AC; count 2; } { group ACOH; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
-    joback ( { group dCH_ring; count 8; } { group dC_ring; count 4; } { group OH_phenol; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
-}
-aliases     ( "2-(2-hydroxyphenyl)phenol" "2,2'-dihydroxybiphenyl" "o,o'-diphenol" "o,o'-biphenol" "[1,1'-biphenyl]-2,2'-diol" "2,2'-biphenyldiol" "biphenyl-2,2'-diol" "o-dihydroxydiphenyl" "2,2'-dihydroxydiphenyl" "o,o'-dihydroxybiphenyl" "2,2'-diphenol" "(1,1'-biphenyl)-2,2'-diol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -172570.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     463.53;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-34260.0
 }
+groups
+{
+    unifac ( { group ACH; count 8; } { group AC; count 2; } { group ACOH; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 8; } { group AC; count 2; } { group ACOH; count 2; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group dCH_ring; count 8; } { group dC_ring; count 4; } { group OH_phenol; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2-(2-hydroxyphenyl)phenol" "2,2'-dihydroxybiphenyl" "o,o'-diphenol" "o,o'-biphenol" "[1,1'-biphenyl]-2,2'-diol" "2,2'-biphenyldiol" "biphenyl-2,2'-diol" "o-dihydroxydiphenyl" "2,2'-dihydroxydiphenyl" "o,o'-dihydroxybiphenyl" "2,2'-diphenol" "(1,1'-biphenyl)-2,2'-diol" );

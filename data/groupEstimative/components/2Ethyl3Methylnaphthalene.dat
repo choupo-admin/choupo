@@ -1,0 +1,70 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-Ethyl-3-methylnaphthalene  (C13H14)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        2Ethyl3Methylnaphthalene;
+formula     C13H14;
+reviewStatus interim;
+InChIKey    OKUXCOASJUSADT-UHFFFAOYSA-N;
+MW          170.255;      // g/mol [origin=calculated method=formula-sum]
+Tc          773.42;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          27.127;      // bar [origin=predictive method=joback]
+omega       0.4909;      // -   [origin=derived method=lee-kesler]
+Tb          548.02;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      53604.9;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.3731187  2045.868  -79.575);
+    Trange        (340.0  568.0);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1276.3299 -0.97839163 0.00028927164);
+    Trange        (340.0  548.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.2381936  0.00137197  0);
+    Trange        (340.0  548.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.898402;
+        B     1918.8463;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  340.0;
+        Tmax  548.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.8883266;
+        D     -0.00042312;
+        E     0;
+        Tmin  340.0;
+        Tmax  548.0;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.049628299;
+    B     0;
+    Tc    843.10;
+    n     0.84751;
+    Tmin  340.0;
+    Tmax  548.0;
+}

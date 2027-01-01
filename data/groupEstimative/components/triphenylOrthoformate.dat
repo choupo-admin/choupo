@@ -1,0 +1,57 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Triphenyl orthoformate  (C19H16O3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        triphenylOrthoformate;
+formula     C19H16O3;
+reviewStatus interim;
+InChIKey    BSNNCWZXRJKCBZ-UHFFFAOYSA-N;
+MW          292.334;      // g/mol [origin=calculated method=formula-sum]
+Tc          860.19;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          22.849;      // bar [origin=predictive method=joback]
+omega       0.8142;      // -   [origin=derived method=lee-kesler]
+Tb          648.93;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      61431.0;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.1176197  2218.9271  -109.294);
+    Trange        (360.0  668.9);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1464.4584 -1.1103765 0.00031681646);
+    Trange        (360.0  648.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.8153925  0.00116331  0);
+    Trange        (360.0  648.9);
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -2.2704616;
+        D     0.00088528;
+        E     0;
+        Tmin  360.0;
+        Tmax  648.9;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.055959028;
+    B     0;
+    Tc    998.35;
+    n     0.932857;
+    Tmin  360.0;
+    Tmax  648.9;
+}

@@ -1,25 +1,73 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: thiomorpholine  (C4H9NS, CAS 123-90-0)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: thiomorpholine  (C4H9NS)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        thiomorpholine;
 formula     C4H9NS;
+reviewStatus interim;
 CAS         123-90-0;
 InChIKey    BRNULMACUQOKMR-UHFFFAOYSA-N;
 MW          103.183;      // g/mol [origin=calculated method=formula-sum]
-Tc          649.44;      // K   [origin=predictive method=joback]
+Tc          731.19;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          55.278;      // bar [origin=predictive method=joback]
-omega       0.2732;      // -   [origin=predictive method=lee-kesler]
-Tb          411.72;      // K   [origin=predictive method=joback]
-HvapTb      37806.0;      // J/mol [origin=predictive method=joback]
+omega       0.2732;      // -   [origin=derived method=lee-kesler]
+Tb          463.55;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      45364.8;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.520609  1848.4913  -54.1281);
+    Trange        (390.0  483.5);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1358.6461 -1.0246765 0.00030151416);
+    Trange        (390.0  463.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.7569382  0.00148618  0);
+    Trange        (390.0  463.5);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -11.502911;
+        B     1827.8501;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  390.0;
+        Tmax  463.5;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.7086298;
+        D     -0.00071246;
+        E     0;
+        Tmin  390.0;
+        Tmax  463.5;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.049438966;
+    B     0;
+    Tc    731.19;
+    n     0.471751;
+    Tmin  390.0;
+    Tmax  463.5;
 }
 idealGasHeatCapacity
 {
@@ -27,14 +75,16 @@ idealGasHeatCapacity
     coefficients  (-33.55 0.53341 -0.0002883 5.01e-08);
     Trange        (200 1000);
 }
-groups
-{
-    unifac ( { group CH2; count 2; } { group CH2NH; count 1; } { group CH2S; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
-    joback ( { group CH2_ring; count 4; } { group NH_ring; count 1; } { group S_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
-}
-aliases     ( "thiamorpholine" "parathiazan" "thiazolidinane" "1,4-thiazane" "1,4-thiazan" "1-thia-4-azacyclohexane" "tetrahydro-1,4-thiazine" "tetrahydro-2h-1,4-thiazine" "thiamorpholin" "1,4-thiazaperhydroine" "1,4-thiazine, tetrahydro-" "4-thiomorpholine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   31840.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     367.61;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=142530.0
 }
+groups
+{
+    unifac ( { group CH2; count 2; } { group CH2NH; count 1; } { group CH2S; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2NH; count 1; } { group c-CH2; count 2; } { group CH2S; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2_ring; count 4; } { group NH_ring; count 1; } { group S_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "thiamorpholine" "parathiazan" "thiazolidinane" "1,4-thiazane" "1,4-thiazan" "1-thia-4-azacyclohexane" "tetrahydro-1,4-thiazine" "tetrahydro-2h-1,4-thiazine" "thiamorpholin" "1,4-thiazaperhydroine" "1,4-thiazine, tetrahydro-" "4-thiomorpholine" );

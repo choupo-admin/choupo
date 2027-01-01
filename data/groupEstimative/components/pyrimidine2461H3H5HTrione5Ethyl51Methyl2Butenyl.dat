@@ -1,0 +1,57 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyrimidine-2,4,6(1H,3H,5H)-trione, 5-ethyl-5-(1-methyl-2-butenyl)-  (C11H16N2O3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        pyrimidine2461H3H5HTrione5Ethyl51Methyl2Butenyl;
+formula     C11H16N2O3;
+reviewStatus interim;
+InChIKey    PUAFBJFWUGOCOU-UHFFFAOYSA-N;
+MW          224.260;      // g/mol [origin=calculated method=formula-sum]
+Tc          871.53;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          30.558;      // bar [origin=predictive method=joback]
+omega       0.9078;      // -   [origin=derived method=lee-kesler]
+Tb          651.26;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      75070.0;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.6704223  2353.6708  -146.694);
+    Trange        (200.0  671.3);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1537.5476 -1.4120326 0.00048449321);
+    Trange        (200.0  651.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.5705668  0.0013961  0);
+    Trange        (200.0  651.3);
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.5468386;
+        D     -0.00067982;
+        E     0;
+        Tmin  200.0;
+        Tmax  651.3;
+    }
+}
+surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
+{
+    A     0.071368055;
+    B     0;
+    Tc    1001.94;
+    n     1.51866;
+    Tmin  200.0;
+    Tmax  651.3;
+}

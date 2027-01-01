@@ -14,7 +14,7 @@ MW          313.808;      // g/mol [origin=calculated method=formula-sum]
 Tc          949.94;      // K   [origin=predictive method=joback]
 Pc          32.393;      // bar [origin=predictive method=joback]
 omega       0.4912;      // -   [origin=predictive method=lee-kesler]
-Tb          663.24;      // K   [origin=predictive method=joback]
+Tb          663.24;      // K   [origin=predictive method=joback]  indicative only: Joback runs 40-60 K high here
 HvapTb      64042.0;      // J/mol [origin=predictive method=joback]
 
 vaporPressure
@@ -30,11 +30,13 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group C5H3N; count 1; } { group CCl3; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 2; } { group AC; count 1; } { group AC2HN; count 1; } { group CCl3; count 2; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group C; count 2; } { group dCH_ring; count 3; } { group dC_ring; count 2; } { group Cl; count 6; } { group Nd_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "pyridine,2,4-bis(trichloromethyl)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -41900.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     451.55;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=121990.0
 }

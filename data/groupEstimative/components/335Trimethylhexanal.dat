@@ -30,11 +30,13 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 4; } { group CH2; count 2; } { group CH; count 1; } { group C; count 1; } { group CHO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 4; } { group CH2; count 2; } { group CH; count 1; } { group C; count 1; } { group CHO; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 4; } { group CH2; count 2; } { group CH; count 1; } { group C; count 1; } { group OdCH_al; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "hexanal, 3,3,5-trimethyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -328700.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     476.82;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-74220.0
 }

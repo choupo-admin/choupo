@@ -1,0 +1,83 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: (Z )-5-decenyl acetate  (C12H22O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        z5DecenylAcetate;
+formula     C12H22O2;
+reviewStatus interim;
+InChIKey    VTUFOIHYMMMNOM-SREVYHEPSA-N;
+MW          198.306;      // g/mol [origin=calculated method=formula-sum]
+Tc          683.92;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          18.692;      // bar [origin=predictive method=joback]
+omega       0.7020;      // -   [origin=derived method=lee-kesler]
+Tb          516.53;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      54164.1;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.4801088  1888.0147  -94.5744);
+    Trange        (200.0  536.5);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1152.028 -1.0456651 0.00036892974);
+    Trange        (200.0  516.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.6103738  0.00122761  0);
+    Trange        (200.0  516.5);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.56912;
+        B     1585.116;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  516.5;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.4833392;
+        D     -0.00155394;
+        E     0;
+        Tmin  200.0;
+        Tmax  516.5;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.057032811;
+    B     0;
+    Tc    794.67;
+    n     1.4865;
+    Tmin  200.0;
+    Tmax  516.5;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-34.838472 1.2794154 -0.00079468522 1.9540972e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -489085.5;      // J/mol ideal gas [network, indicative only]
+    s_298     670.556;      // J/(mol K) absolute [network, expected within the project tolerance]
+    vaporisation { dH_298 77530.6; }
+}

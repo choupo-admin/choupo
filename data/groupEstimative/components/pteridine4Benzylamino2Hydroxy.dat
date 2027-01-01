@@ -1,0 +1,11 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pteridine, 4-benzylamino-2-hydroxy-  (C13H11N5O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        pteridine4Benzylamino2Hydroxy;
+formula     C13H11N5O;
+reviewStatus interim;
+InChIKey    PZLVCBCMWJGBEO-UHFFFAOYSA-N;
+MW          253.265;      // g/mol [origin=calculated method=formula-sum]

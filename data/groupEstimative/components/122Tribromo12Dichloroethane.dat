@@ -1,0 +1,58 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,2,2-Tribromo-1,2-dichloroethane  (C2HBr3Cl2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        122Tribromo12Dichloroethane;
+formula     C2HBr3Cl2;
+reviewStatus interim;
+InChIKey    RWNFYPOMIKVLNO-UHFFFAOYSA-N;
+MW          335.642;      // g/mol [origin=calculated method=formula-sum]
+Tc          760.01;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          64.000;      // bar [origin=predictive method=joback]
+omega       0.4668;      // -   [origin=derived method=lee-kesler]
+Tb          500.09;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      46228.5;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.3061769  1915.4355  -54.6885);
+    Trange        (280.0  520.1);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -11.406968;
+        B     1876.3695;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  280.0;
+        Tmax  500.1;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.9561474;
+        D     -0.00176633;
+        E     0;
+        Tmin  280.0;
+        Tmax  500.1;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.085258745;
+    B     0;
+    Tc    769.37;
+    n     1.35305;
+    Tmin  280.0;
+    Tmax  500.1;
+}

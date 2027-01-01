@@ -1,40 +1,91 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 4-methoxy-3-methylaniline  (C8H11NO, CAS 136-90-3)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 5-Amino-2-methoxytoluene  (C8H11NO)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        4Methoxy3Methylaniline;
 formula     C8H11NO;
+reviewStatus interim;
 CAS         136-90-3;
 InChIKey    NFWPZNNZUCPLAX-UHFFFAOYSA-N;
 MW          137.182;      // g/mol [origin=calculated method=formula-sum]
-Tc          737.46;      // K   [origin=predictive method=joback]
+Tc          748.58;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          36.955;      // bar [origin=predictive method=joback]
-omega       0.5409;      // -   [origin=predictive method=lee-kesler]
-Tb          514.23;      // K   [origin=predictive method=joback]
-HvapTb      50053.0;      // J/mol [origin=predictive method=joback]
+omega       0.5409;      // -   [origin=derived method=lee-kesler]
+Tb          521.99;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      53835.0;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.6510953  2090.9581  -71.8705);
+    Trange        (330.0  542.0);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1434.308 -1.2757539 0.00042803324);
+    Trange        (330.0  522.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.0988672  0.0015827  0);
+    Trange        (330.0  522.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.115623;
+        B     2489.1685;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  330.0;
+        Tmax  522.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.6173074;
+        D     -0.00051463;
+        E     0;
+        Tmin  330.0;
+        Tmax  522.0;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.05917355;
+    B     0;
+    Tc    803.06;
+    n     0.771098;
+    Tmin  330.0;
+    Tmax  522.0;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (22.3 0.56464 -0.00024092 1.59e-08);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-30.826732 0.85038869 -0.00058120167 1.5885964e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -103536.5;      // J/mol ideal gas [network, indicative only]
+    s_298     423.120;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 74678.0; }
 }
 groups
 {
     unifac ( { group ACH; count 3; } { group AC; count 1; } { group ACCH3; count 1; } { group CH3O; count 1; } { group ACNH2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 3; } { group AC; count 1; } { group ACCH3; count 1; } { group CH3O; count 1; } { group ACNH2; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group dCH_ring; count 3; } { group dC_ring; count 3; } { group O; count 1; } { group NH2; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "4-methoxy-3-methyl-aniline" "3-methyl-4-methoxyaniline" "4-methoxy-3-methylphenylamine" "3-methyl-p-anisidine" "4-methoxy-3-methylbenzenamine" "4-amino-2-methylanisole" "p-anisidine, 3-methyl-" "3-methyl-4-methoxybenzenamine" "benzenamine, 4-methoxy-3-methyl-" );
-standardThermochemistry
-{
-    dHf_298   -93290.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     411.73;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=71080.0
-}

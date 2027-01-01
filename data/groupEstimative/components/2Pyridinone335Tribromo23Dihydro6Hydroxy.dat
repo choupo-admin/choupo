@@ -1,0 +1,36 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-Pyridinone, 3,3,5-tribromo-2,3-dihydro-6-hydroxy-  (C5H2Br3NO2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        2Pyridinone335Tribromo23Dihydro6Hydroxy;
+formula     C5H2Br3NO2;
+reviewStatus interim;
+InChIKey    BGNINHWDBZSJDS-UHFFFAOYSA-N;
+MW          347.788;      // g/mol [origin=calculated method=formula-sum]
+Tc          914.08;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          79.012;      // bar [origin=predictive method=joback]
+omega       0.8632;      // -   [origin=derived method=lee-kesler]
+Tb          637.13;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      64733.2;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.3990156  2317.196  -109.693);
+    Trange        (200.0  657.1);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -11.962149;
+        B     2574.9392;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  637.1;
+    }
+}

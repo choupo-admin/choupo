@@ -1,0 +1,64 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3-Methyl-1,2-cyclo-pentanedione  (C6H8O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        3Methyl12CycloPentanedione;
+formula     C6H8O2;
+reviewStatus interim;
+InChIKey    OACYKCIZDVVNJL-UHFFFAOYSA-N;
+MW          112.128;      // g/mol [origin=calculated method=formula-sum]
+Tc          737.34;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          41.947;      // bar [origin=predictive method=joback]
+omega       0.4158;      // -   [origin=derived method=lee-kesler]
+Tb          496.13;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      47418.2;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.4463741  1959.6724  -54.8239);
+    Trange        (380.0  516.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.789783  0.00161249  0);
+    Trange        (380.0  496.1);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.181475;
+        B     1515.7411;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  380.0;
+        Tmax  496.1;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.460822;
+        D     -0.0011047;
+        E     0;
+        Tmin  380.0;
+        Tmax  496.1;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.053930758;
+    B     0;
+    Tc    763.27;
+    n     0.724422;
+    Tmin  380.0;
+    Tmax  496.1;
+}

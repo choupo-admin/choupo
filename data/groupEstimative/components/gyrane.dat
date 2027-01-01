@@ -35,6 +35,7 @@ groups
 aliases     ( "6-butyl-2,4-dimethyl-3,6-dihydro-2h-pyran" "2h-pyran, 6-butyl-3,6-dihydro-2,4-dimethyl-" "2-butyl-4,6-dimethyldihydropyran" "6-butyl-2,4-dimethyldihydropyrane" "6-butyl-3,6-dihydro-2,4-dimethyl-2h-pyran" "2h-pyran, 3,6-dihydro-6-butyl-2,4-dimethyl-" "agn-pc-00b3bj" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -322080.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     416.77;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-7310.0
 }

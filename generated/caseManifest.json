@@ -6,7 +6,7 @@
   "runtime": "not recorded; runTests does not time per case and this script does not run the corpus"
  },
  "counts": {
-  "cases": 2387,
+  "cases": 2388,
   "witnesses": 16,
   "validationOp": 13,
   "anchored": 58
@@ -26515,6 +26515,21 @@
    "roles": [],
    "hasGolden": true
   },
+  "tutorials/props/compare/cognac01_ethylAcetate_water": {
+   "application": "choupoProps",
+   "ops": [
+    "propertyPoint",
+    "propertyScanBinary"
+   ],
+   "thermo": {
+    "formulation": "gammaGamma",
+    "activityModels": [
+     "COGNAC"
+    ]
+   },
+   "roles": [],
+   "hasGolden": true
+  },
   "tutorials/props/compare/compare_activity_etoh_water": {
    "application": "choupoProps",
    "ops": [
@@ -40588,6 +40603,7 @@
     "tutorials/props/compare/acetone01_ipa_water_azeotrope",
     "tutorials/props/compare/acetone04_acetone_water_vle",
     "tutorials/props/compare/aniline01_water_lle",
+    "tutorials/props/compare/cognac01_ethylAcetate_water",
     "tutorials/props/compare/compare_activity_etoh_water",
     "tutorials/props/compare/compare_eos_co2",
     "tutorials/props/compare/compare_kinetics_order",
@@ -42719,6 +42735,9 @@
    ]
   },
   "byModel": {
+   "COGNAC": [
+    "tutorials/props/compare/cognac01_ethylAcetate_water"
+   ],
    "NRTL": [
     "data/curation/heats/1122Tetrachloroethane-cyclohexane",
     "data/curation/heats/1122Tetrachloroethane-dimethylSulfoxide",
@@ -47384,6 +47403,7 @@
     "tutorials/props/compare/acetone01_ipa_water_azeotrope",
     "tutorials/props/compare/acetone04_acetone_water_vle",
     "tutorials/props/compare/aniline01_water_lle",
+    "tutorials/props/compare/cognac01_ethylAcetate_water",
     "tutorials/props/compare/eosLadder01_water_methane_against_reference",
     "tutorials/props/compare/eosLadder02_co2_cubics_against_reference",
     "tutorials/props/compare/lkp02_n2_ch4_ar_112K",
@@ -48484,6 +48504,7 @@
    ],
    "propertyScanBinary": [
     "tutorials/props/compare/aniline01_water_lle",
+    "tutorials/props/compare/cognac01_ethylAcetate_water",
     "tutorials/props/compare/predictedPair01_ethylAcetate_water",
     "tutorials/props/scan/binary01_lle_water_nbutanol",
     "tutorials/props/scan/binary04_tangent_plane_water_nbutanol"

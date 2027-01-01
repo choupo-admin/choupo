@@ -30,11 +30,13 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 3; } { group C; count 1; } { group ACH; count 7; } { group AC; count 3; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 3; } { group C; count 1; } { group ACH; count 7; } { group AC; count 3; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 3; } { group C; count 1; } { group dCH_ring; count 7; } { group dC_ring; count 3; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "naphthalene, 1-tert-butyl-" "naphthalene, 1-(1,1-dimethylethyl)-" "1-tert.-butylnaphtalene" "1-tert-butyl-naphthalene" ".alpha.-tert-butylnaphthalene" "1-(tert-butyl)naphthalene" "1-(1,1-dimethylethyl)naphthalene" "naphthalene, (1,1-dimethylethyl)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   75090.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     440.98;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=279270.0
 }

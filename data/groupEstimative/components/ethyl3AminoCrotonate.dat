@@ -1,0 +1,70 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Ethyl 3-amino-crotonate  (C6H11NO2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        ethyl3AminoCrotonate;
+formula     C6H11NO2;
+reviewStatus interim;
+InChIKey    YPMPTULBFPFSEQ-PLNGDYQASA-N;
+MW          129.159;      // g/mol [origin=calculated method=formula-sum]
+Tc          703.13;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          35.643;      // bar [origin=predictive method=joback]
+omega       0.5643;      // -   [origin=derived method=lee-kesler]
+Tb          493.80;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      54153.9;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.9420006  2100.5331  -68.2749);
+    Trange        (310.0  513.8);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1410.5958 -1.3407442 0.00047985421);
+    Trange        (310.0  493.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.9903241  0.00188684  0);
+    Trange        (310.0  493.8);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.759721;
+        B     2243.3242;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  310.0;
+        Tmax  493.8;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.3782388;
+        D     -0.00118386;
+        E     0;
+        Tmin  310.0;
+        Tmax  493.8;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.058642208;
+    B     0;
+    Tc    759.70;
+    n     0.986595;
+    Tmin  310.0;
+    Tmax  493.8;
+}

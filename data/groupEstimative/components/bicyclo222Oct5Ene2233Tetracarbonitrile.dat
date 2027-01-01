@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Bicyclo[2.2.2]oct-5-ene-2,2,3,3-tetracarbonitrile  (C12H8N4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        bicyclo222Oct5Ene2233Tetracarbonitrile;
+formula     C12H8N4;
+reviewStatus interim;
+InChIKey    GFDRDNGZQZLSRI-UHFFFAOYSA-N;
+MW          208.224;      // g/mol [origin=calculated method=formula-sum]
+Tc          785.35;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          22.676;      // bar [origin=predictive method=joback]
+omega       0.9946;      // -   [origin=derived method=lee-kesler]
+Tb          605.21;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      32598.0;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (2.5776549  1422.9745  -51.9438);
+    Trange        (540.0  625.2);
+}

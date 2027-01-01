@@ -1,0 +1,60 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyridine, 3,5-dichloro-1,2-dihydro-2-imino-1-methyl-  (C6H6Cl2N2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        pyridine35Dichloro12Dihydro2Imino1Methyl;
+formula     C6H6Cl2N2;
+reviewStatus interim;
+InChIKey    ULJCIHWZTHYEHS-UHFFFAOYSA-N;
+MW          177.028;      // g/mol [origin=calculated method=formula-sum]
+Tb          603.54;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      58053.0;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.2799881  2194.6105  -90.0905);
+    Trange        (200.0  623.5);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1782.4555 -1.5437864 0.00051235493);
+    Trange        (200.0  603.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.046729  0.00150418  0);
+    Trange        (200.0  603.5);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.210788;
+        B     2687.7488;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  603.5;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.077998773;
+    B     0;
+    Tc    928.52;
+    n     1.37852;
+    Tmin  200.0;
+    Tmax  603.5;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-3.5740225 0.62337167 -0.00045530803 1.2959193e-07);
+    Trange        (298.15  1000);
+}

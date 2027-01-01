@@ -61,6 +61,7 @@ groups
 {
     unifac ( { group CH3; count 2; } );
     joback ( { group CH3; count 2; } );
+    unifacDortmund ( { group CH3; count 2; } );   // from column modfac of data/groupEstimative/compounds.csv; the atoms add up to the formula
 }
 
 // Friendly-name aliases -- resolved to this file via the generated ALIASES index.

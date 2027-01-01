@@ -1,0 +1,61 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pteridine, 2-sec-butylamino-  (C10H13N5)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        pteridine2SecButylamino;
+formula     C10H13N5;
+reviewStatus interim;
+InChIKey    VVWYITDJCXWVRI-UHFFFAOYSA-N;
+MW          203.249;      // g/mol [origin=calculated method=formula-sum]
+Tc          921.17;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          39.456;      // bar [origin=predictive method=joback]
+omega       0.9041;      // -   [origin=derived method=lee-kesler]
+Tb          676.01;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      58799.2;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.8337041  2180.364  -106.428);
+    Trange        (200.0  696.0);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1548.4413 -1.6334756 0.00061910861);
+    Trange        (200.0  676.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.5604147  0.00128569  0);
+    Trange        (200.0  676.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -16.93656;
+        B     4165.2534;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  676.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.6594616;
+        D     -0.00048272;
+        E     0;
+        Tmin  200.0;
+        Tmax  676.0;
+    }
+}

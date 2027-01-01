@@ -1,25 +1,74 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 1,4-dioxan-2-one  (C4H6O3, CAS 3041-16-5)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 1,4-dioxan-2-one  (C4H6O3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        14Dioxan2One;
 formula     C4H6O3;
+reviewStatus interim;
 CAS         3041-16-5;
 InChIKey    VPVXHAANQNHFSF-UHFFFAOYSA-N;
 MW          102.089;      // g/mol [origin=calculated method=formula-sum]
-Tc          592.91;      // K   [origin=predictive method=joback]
+Tc          750.80;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          49.733;      // bar [origin=predictive method=joback]
-omega       0.4000;      // -   [origin=predictive method=lee-kesler]
-Tb          391.97;      // K   [origin=predictive method=joback]
-HvapTb      36809.0;      // J/mol [origin=predictive method=joback]
+omega       0.4000;      // -   [origin=derived method=lee-kesler]
+Tb          496.35;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      50488.5;      // J/mol [origin=derived method=Clapeyron]
+Tm          301.56;      // K   [origin=measured doi=10.1021/je050149w,10.1021/je050406x]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.6984248  2057.239  -57.962);
+    Trange        (301.6  516.4);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1588.2547 -1.2038442 0.00036011961);
+    Trange        (301.6  496.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.7663431  0.00124853  0);
+    Trange        (301.6  496.4);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.377234;
+        B     1715.467;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  301.6;
+        Tmax  496.4;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.4874476;
+        D     -0.00080307;
+        E     0;
+        Tmin  301.6;
+        Tmax  496.4;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.063336006;
+    B     0;
+    Tc    763.62;
+    n     0.621807;
+    Tmin  301.6;
+    Tmax  496.4;
 }
 idealGasHeatCapacity
 {
@@ -27,14 +76,15 @@ idealGasHeatCapacity
     coefficients  (-19.32 0.4938 -0.0003145 6.82e-08);
     Trange        (200 1000);
 }
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -488190.0;      // J/mol ideal-gas [origin=predictive method=joback]
+    s_298     283.8;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-357330.0
+}
 groups
 {
     unifac ( { group CH2; count 1; } { group CH2COO; count 1; } { group FCH2O; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
     joback ( { group CH2_ring; count 3; } { group O_ring; count 1; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "p-dioxanone" "dioxanone" "4-dioxanone" "p-dioxan-2-one" "2-p-dioxanone" "(2-hydroxyethoxy)acetic acic gamma-lactone" "acetic acid, (2-hydroxyethoxy)-, gamma-lactone (6ci,7ci)" "poly-p-dioxanone" "poly-4-dioxan-2-one" "1,4-dioxane-2-one" "1,4-dioxan-2-one (9ci)" "1,4-dioxan-2-one, homopolymer" );
-standardThermochemistry
-{
-    dHf_298   -488190.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     283.8;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-357330.0
-}

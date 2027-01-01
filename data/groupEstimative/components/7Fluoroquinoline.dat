@@ -30,11 +30,13 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group ACH; count 3; } { group C5H3N; count 1; } { group ACF; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 5; } { group AC; count 1; } { group AC2HN; count 1; } { group ACF; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group dCH_ring; count 6; } { group dC_ring; count 3; } { group F; count 1; } { group Nd_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "7-fluoranylquinoline" "quinoline, 7-fluoro-" "7-fluoro-quinolinium" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   23720.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     329.48;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=116570.0
 }

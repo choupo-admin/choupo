@@ -1,0 +1,67 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyridine, 4-methylsulphinyl-  (C6H7NOS)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        pyridine4Methylsulphinyl;
+formula     C6H7NOS;
+reviewStatus interim;
+InChIKey    HYVLELBIMWJSDS-UHFFFAOYSA-N;
+MW          141.188;      // g/mol [origin=calculated method=formula-sum]
+Tb          563.01;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      60137.1;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.7295441  2251.755  -86.3256);
+    Trange        (200.0  583.0);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1706.5338 -1.7397126 0.00066381091);
+    Trange        (200.0  563.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.9639399  0.00169106  0);
+    Trange        (200.0  563.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.597275;
+        B     2812.3889;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  563.0;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.081280786;
+    B     0;
+    Tc    866.16;
+    n     1.18921;
+    Tmin  200.0;
+    Tmax  563.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-6.1368004 0.59218866 -0.00040221861 1.0426289e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -23730.5;      // J/mol ideal gas [network, indicative only]
+    s_298     385.659;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 75287.0; }
+}

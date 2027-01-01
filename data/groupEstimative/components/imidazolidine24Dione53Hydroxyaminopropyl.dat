@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: imidazolidine-2,4-dione, 5-(3-hydroxyaminopropyl)-  (C6H11N3O3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        imidazolidine24Dione53Hydroxyaminopropyl;
+formula     C6H11N3O3;
+reviewStatus interim;
+InChIKey    DTCPROPPMHIILS-UHFFFAOYSA-N;
+MW          173.172;      // g/mol [origin=calculated method=formula-sum]
+Tc          975.24;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          51.832;      // bar [origin=predictive method=joback]
+omega       1.4605;      // -   [origin=derived method=lee-kesler]
+Tb          746.24;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      68374.5;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.7161974  2146.7291  -167.686);
+    Trange        (200.0  766.2);
+}

@@ -1,0 +1,76 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,3-Bis(2,3-epoxypropoxy)-benzene  (C12H14O4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        13Bis23EpoxypropoxyBenzene;
+formula     C12H14O4;
+reviewStatus interim;
+InChIKey    WPYCRFCQABTEKC-UHFFFAOYSA-N;
+MW          222.240;      // g/mol [origin=calculated method=formula-sum]
+Tc          896.10;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          29.345;      // bar [origin=predictive method=joback]
+omega       0.7601;      // -   [origin=derived method=lee-kesler]
+Tb          658.80;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      64381.9;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.2151588  2286.8561  -115.529);
+    Trange        (320.0  678.8);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1521.3629 -1.1007023 0.00030447687);
+    Trange        (320.0  658.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.5806932  0.00126802  0);
+    Trange        (320.0  658.8);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -14.728703;
+        B     3444.7522;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  320.0;
+        Tmax  658.8;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.9616564;
+        D     0.00026842;
+        E     0;
+        Tmin  320.0;
+        Tmax  658.8;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.064325743;
+    B     0;
+    Tc    1013.53;
+    n     1.11342;
+    Tmin  320.0;
+    Tmax  658.8;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-19.303748 1.153832 -0.00077438129 2.0378869e-07);
+    Trange        (298.15  1000);
+}

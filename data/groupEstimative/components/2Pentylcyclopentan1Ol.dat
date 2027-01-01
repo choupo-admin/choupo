@@ -30,11 +30,13 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 1; } { group CH2; count 7; } { group CH; count 2; } { group OH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 4; } { group c-CH2; count 3; } { group c-CH; count 2; } { group OH_s; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2; count 4; } { group CH2_ring; count 3; } { group CH_ring; count 2; } { group OH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "cyclopentanol, 2-pentyl-" "cyclopentanol,2-pentyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -361820.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     503.63;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-74660.0
 }

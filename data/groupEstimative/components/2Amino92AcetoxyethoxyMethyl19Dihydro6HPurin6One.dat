@@ -1,0 +1,11 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-amino-9-[(2-acetoxyethoxy)methyl]-1,9-dihydro-6H -purin-6-one  (C10H13N5O4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        2Amino92AcetoxyethoxyMethyl19Dihydro6HPurin6One;
+formula     C10H13N5O4;
+reviewStatus interim;
+InChIKey    DMHAXLGAKQREIL-UHFFFAOYSA-N;
+MW          267.245;      // g/mol [origin=calculated method=formula-sum]

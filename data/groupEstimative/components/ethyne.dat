@@ -1,0 +1,20 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: ethyne  (C2H2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        ethyne;
+formula     C2H2;
+reviewStatus interim;
+InChIKey    HSFWRNGVRCDJHI-UHFFFAOYSA-N;
+MW          26.038;      // g/mol [origin=calculated method=formula-sum]
+Tb          193.39;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      17202.6;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.4296838  814.56898  -9.25946);
+    Trange        (200.0  230.0);
+}

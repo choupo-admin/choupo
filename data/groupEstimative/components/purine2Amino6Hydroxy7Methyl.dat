@@ -1,0 +1,11 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: purine, 2-amino-6-hydroxy-7-methyl-  (C6H7N5O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        purine2Amino6Hydroxy7Methyl;
+formula     C6H7N5O;
+reviewStatus interim;
+InChIKey    FZWGECJQACGGTI-UHFFFAOYSA-N;
+MW          165.156;      // g/mol [origin=calculated method=formula-sum]

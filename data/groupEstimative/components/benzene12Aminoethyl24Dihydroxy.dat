@@ -1,0 +1,50 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: benzene, 1-(2-aminoethyl)-2,4-dihydroxy-  (C8H11NO2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        benzene12Aminoethyl24Dihydroxy;
+formula     C8H11NO2;
+reviewStatus interim;
+InChIKey    URFGSZVXJZMYHZ-UHFFFAOYSA-N;
+MW          153.181;      // g/mol [origin=calculated method=formula-sum]
+Tc          850.70;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          59.172;      // bar [origin=predictive method=joback]
+omega       1.0044;      // -   [origin=derived method=lee-kesler]
+Tb          615.77;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      72759.1;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.8172972  2309.8257  -135.717);
+    Trange        (200.0  635.8);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1714.5612 -1.8367583 0.00071685442);
+    Trange        (200.0  615.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.4231935  0.00123967  0);
+    Trange        (200.0  615.8);
+}
+surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
+{
+    A     0.082266176;
+    B     0;
+    Tc    947.34;
+    n     1.19875;
+    Tmin  200.0;
+    Tmax  615.8;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-18.755577 0.89790169 -0.0005883022 1.4935282e-07);
+    Trange        (298.15  1000);
+}

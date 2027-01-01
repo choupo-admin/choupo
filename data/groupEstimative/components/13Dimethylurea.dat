@@ -1,0 +1,71 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,3-dimethylurea  (C3H8N2O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        13Dimethylurea;
+formula     C3H8N2O;
+reviewStatus interim;
+InChIKey    MGJKQDOBUOMPEZ-UHFFFAOYSA-N;
+MW          88.110;      // g/mol [origin=calculated method=formula-sum]
+Tc          765.34;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          49.804;      // bar [origin=predictive method=joback]
+omega       0.6015;      // -   [origin=derived method=lee-kesler]
+Tb          527.43;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      57872.6;      // J/mol [origin=derived method=Clapeyron]
+Tm          376.35;      // K   [origin=measured doi=10.1016/j.jct.2015.12.032,10.1021/acs.jced.5b00882]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.632052  1969.6039  -101.692);
+    Trange        (376.4  547.4);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1391.2015 -1.240042 0.00041155207);
+    Trange        (376.4  527.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.6073816  0.00201331  0);
+    Trange        (376.4  527.4);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.993168;
+        B     2961.6809;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  376.4;
+        Tmax  527.4;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.278677;
+        D     -0.00124385;
+        E     0;
+        Tmin  376.4;
+        Tmax  527.4;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.053286866;
+    B     0;
+    Tc    811.43;
+    n     0.834836;
+    Tmin  376.4;
+    Tmax  527.4;
+}

@@ -14,7 +14,7 @@ MW          240.343;      // g/mol [origin=calculated method=formula-sum]
 Tc          844.32;      // K   [origin=predictive method=joback]
 Pc          18.154;      // bar [origin=predictive method=joback]
 omega       0.7332;      // -   [origin=predictive method=lee-kesler]
-Tb          641.78;      // K   [origin=predictive method=joback]
+Tb          641.78;      // K   [origin=predictive method=joback]  indicative only: Joback runs 40-60 K high here
 HvapTb      60334.0;      // J/mol [origin=predictive method=joback]
 
 vaporPressure
@@ -30,11 +30,13 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 3; } { group CH2; count 3; } { group CH; count 4; } { group CH3CO; count 1; } { group CH2COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 3; } { group CH; count 1; } { group CH3CO; count 1; } { group CH2COO; count 1; } { group c-CH2; count 3; } { group c-CH; count 3; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 4; } { group CH2; count 1; } { group CH; count 1; } { group CH2_ring; count 3; } { group CH_ring; count 3; } { group CdO; count 1; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "(5-methyl-2-propan-2-yl-cyclohexyl) 3-oxidanylidenebutanoate" "menthyl acetoacetate" "butanoic acid, 3-oxo-, 5-methyl-2-(1-methylethyl)cyclohexyl ester" "butanoic acid, 3-oxo-menthylester" "(5-methyl-2-propan-2-ylcyclohexyl) 3-oxobutanoate" "5-methyl-2-(propan-2-yl)cyclohexyl 3-oxobutanoate" "butanoic acid, 3-oxo-,(1r,2s,5r)-5-methyl-2-(1-methylethyl)cyclohexyl ester" "butanoicacid, 3-oxo-, 5-methyl-2-(1-methylethyl)cyclohexyl ester, [1r-(1a,2b,5a)]-; (-)-menthyl acetoacetate; l-menthyl acetoacetate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -753790.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     654.57;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-365700.0
 }

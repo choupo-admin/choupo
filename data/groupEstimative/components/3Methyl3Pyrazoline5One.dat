@@ -1,0 +1,29 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3-methyl-3-pyrazoline-5-one  (C4H6N2O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        3Methyl3Pyrazoline5One;
+formula     C4H6N2O;
+reviewStatus interim;
+InChIKey    WGVHNCAJPFIFCR-UHFFFAOYSA-N;
+MW          98.105;      // g/mol [origin=calculated method=formula-sum]
+Tc          844.37;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          74.702;      // bar [origin=predictive method=joback]
+omega       0.5911;      // -   [origin=derived method=lee-kesler]
+Tb          563.81;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      61938.4;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.7641591  2224.7933  -96.2666);
+    Trange        (440.0  583.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.7088843  0.00190509  0);
+    Trange        (440.0  563.8);
+}

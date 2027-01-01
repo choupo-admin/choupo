@@ -1,0 +1,48 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: imidazole, 4-amino-5-(methylthio)carbonyl-  (C5H7N3OS)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        imidazole4Amino5MethylthioCarbonyl;
+formula     C5H7N3OS;
+reviewStatus interim;
+InChIKey    MIVISOXLGSRMED-UHFFFAOYSA-N;
+MW          157.191;      // g/mol [origin=calculated method=formula-sum]
+Tc          1016.14;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          61.035;      // bar [origin=predictive method=joback]
+omega       0.8169;      // -   [origin=derived method=lee-kesler]
+Tb          715.34;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      68372.1;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.0455229  2338.3918  -136.502);
+    Trange        (200.0  735.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.2944789  0.00147057  0);
+    Trange        (200.0  715.3);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -16.376604;
+        B     4436.9189;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  715.3;
+    }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (11.830486 0.58098433 -0.00032965606 5.2758554e-08);
+    Trange        (298.15  1000);
+}

@@ -1,0 +1,32 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: urea, O-cyclohexyl-  (C7H14N2O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        ureaOCyclohexyl;
+formula     C7H14N2O;
+reviewStatus interim;
+InChIKey    DNCUQLUKVHRSHU-UHFFFAOYSA-N;
+MW          142.202;      // g/mol [origin=calculated method=formula-sum]
+Tb          531.15;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      57177.0;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.7588594  2134.1443  -82.153);
+    Trange        (200.0  551.1);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1416.9294 -1.1003291 0.00034081168);
+    Trange        (200.0  531.1);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-14.156597 0.77144407 -0.00045286775 9.6006357e-08);
+    Trange        (298.15  1000);
+}

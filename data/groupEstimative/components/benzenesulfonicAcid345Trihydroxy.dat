@@ -1,0 +1,26 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: benzenesulfonic acid, 3,4,5-trihydroxy-  (C6H6O6S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        benzenesulfonicAcid345Trihydroxy;
+formula     C6H6O6S;
+reviewStatus interim;
+InChIKey    VCNCOKVOWKMRGJ-UHFFFAOYSA-N;
+MW          206.168;      // g/mol [origin=calculated method=formula-sum]
+Tb          743.90;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      78726.7;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.2262311  2397.1232  -175.933);
+    Trange        (200.0  763.9);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (2608.5185 -3.6091041 0.0016359043);
+    Trange        (200.0  743.9);
+}

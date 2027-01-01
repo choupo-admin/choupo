@@ -1,0 +1,65 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: O-(2-methylpropyl) S-[2-(diethylamino)ethyl] methylphosphonothiolate  (C11H26NO2PS)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        o2MethylpropylS2DiethylaminoEthylMethylphosphonothiolate;
+formula     C11H26NO2PS;
+reviewStatus interim;
+InChIKey    MNLAVFKVRUQAKW-UHFFFAOYSA-N;
+MW          267.368;      // g/mol [origin=calculated method=formula-sum]
+Tb          575.07;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      60483.9;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network anchored to measurements
+    // sources: doi:10.1021/je200891j
+    coefficients  (4.5857184  2195.7581  -95.648);
+    Trange        (200.0  595.1);
+}
+liquidDensity
+{
+    model         polynomial;   // measured-fit
+    // sources: doi:10.1021/je200891j
+    coefficients  (1324.2376 -1.1809272 0.00040419496);
+    Trange        (200.0  575.1);
+}
+liquidViscosity
+{
+    chemsepEq101   // measured-fit
+    // sources: doi:10.1021/je200891j
+    {
+        A     -21.044227;
+        B     4874.1158;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  575.1;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.7058362;
+        D     -0.00084794;
+        E     0;
+        Tmin  200.0;
+        Tmax  575.1;
+    }
+}
+surfaceTension   // measured-fit
+{
+    // sources: doi:10.1021/je200891j
+    A     0.055655969;
+    B     0;
+    Tc    884.72;
+    n     1.76785;
+    Tmin  200.0;
+    Tmax  575.1;
+}

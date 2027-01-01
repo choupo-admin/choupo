@@ -11,16 +11,8 @@ formula     C12H24O3;
 CAS         505-95-3;
 InChIKey    ZDHCZVWCTKTBRY-UHFFFAOYSA-N;
 MW          216.321;      // g/mol [origin=calculated method=formula-sum]
-Tc          887.52;      // K   [origin=predictive method=joback]
-Pc          20.869;      // bar [origin=predictive method=joback]
-omega       1.3780;      // -   [origin=predictive method=lee-kesler]
-Tb          711.85;      // K   [origin=predictive method=joback]
-HvapTb      76149.0;      // J/mol [origin=predictive method=joback]
+// Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
 
-vaporPressure
-{
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
-}
 idealGasHeatCapacity
 {
     model         polynomial;   // J/(mol K), T in K [est: joback_gc]
@@ -30,11 +22,13 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH2; count 11; } { group OH; count 1; } { group COOH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 11; } { group OH_p; count 1; } { group COOH; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2; count 11; } { group OH; count 1; } { group COOH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "12-oxidanyldodecanoic acid" "12-hydroxylauric acid" "omega-hydroxydodecanoic acid" "12-hydroxy-dodecanoic acid" "dodecanoic acid, 12-hydroxy-" "12-hydroxydodecanoate" "omega-hydroxydodecanoate" "12h" "12-hydroxylaurate" "omega-oh lauric acid" "12-hydroxy lauric acid" "omega hydroxy dodecanoate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -793510.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     727.44;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-430570.0
 }

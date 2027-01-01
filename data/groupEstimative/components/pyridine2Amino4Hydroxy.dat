@@ -1,0 +1,60 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyridine, 2-amino-4-hydroxy-  (C5H6N2O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        pyridine2Amino4Hydroxy;
+formula     C5H6N2O;
+reviewStatus interim;
+InChIKey    HQNIMNQVKVPZES-UHFFFAOYSA-N;
+MW          110.116;      // g/mol [origin=calculated method=formula-sum]
+Tb          661.82;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      77145.1;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.6850502  2380.0915  -153.184);
+    Trange        (200.0  681.8);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (2061.0258 -2.6766278 0.0011896182);
+    Trange        (200.0  661.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.0478163  0.00133224  0);
+    Trange        (200.0  661.8);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -17.288631;
+        B     5488.8213;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  661.8;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.1084853;
+    B     0;
+    Tc    1018.19;
+    n     1.54962;
+    Tmin  200.0;
+    Tmax  661.8;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-9.7363842 0.46393033 -0.00031158957 7.8133576e-08);
+    Trange        (298.15  1000);
+}

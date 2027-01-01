@@ -11,16 +11,8 @@ formula     C23H44O3;
 CAS         6940-09-6;
 InChIKey    RYQKMSDUKYBZSD-UHFFFAOYSA-N;
 MW          368.602;      // g/mol [origin=calculated method=formula-sum]
-Tc          1014.35;      // K   [origin=predictive method=joback]
-Pc          9.467;      // bar [origin=predictive method=joback]
-omega       0.8883;      // -   [origin=predictive method=lee-kesler]
-Tb          826.29;      // K   [origin=predictive method=joback]
-HvapTb      78966.0;      // J/mol [origin=predictive method=joback]
+// Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
 
-vaporPressure
-{
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
-}
 idealGasHeatCapacity
 {
     model         polynomial;   // J/(mol K), T in K [est: joback_gc]
@@ -35,6 +27,7 @@ groups
 aliases     ( "oxolan-2-ylmethyl octadecanoate" "octadecanoic acid, (tetrahydro-2-furanyl)methyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -906850.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1001.46;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-217160.0
 }

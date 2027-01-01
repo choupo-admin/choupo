@@ -11,16 +11,8 @@ formula     C22H44O2;
 CAS         16456-36-3;
 InChIKey    HJUSCZXBOMVODD-UHFFFAOYSA-N;
 MW          340.592;      // g/mol [origin=calculated method=formula-sum]
-Tc          934.44;      // K   [origin=predictive method=joback]
-Pc          9.045;      // bar [origin=predictive method=joback]
-omega       0.8473;      // -   [origin=predictive method=lee-kesler]
-Tb          761.18;      // K   [origin=predictive method=joback]
-HvapTb      71973.0;      // J/mol [origin=predictive method=joback]
+// Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
 
-vaporPressure
-{
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
-}
 idealGasHeatCapacity
 {
     model         polynomial;   // J/(mol K), T in K [est: joback_gc]
@@ -30,11 +22,13 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 2; } { group CH2; count 18; } { group CH2COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 18; } { group CH2COO; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group CH2; count 19; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "octanoic acid, tetradecyl ester" "octanoic acid,tetradecyl ester" "octanoic acid tetradecyl ester" "we(14:0/8:0)" "myristylcaprylate; myristyl octanoate; tetradecyl caprylate; tetradecyl octanoate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -814690.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1064.24;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-176010.0
 }

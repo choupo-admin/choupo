@@ -17,25 +17,10 @@ CAS         18043-71-5;
 InChIKey    GSKVLVXXJRJNAN-UHFFFAOYSA-N;
 jobackIncomplete   true;   // group atoms do not close the formula
 MW          244.525;      // g/mol [origin=calculated method=formula-sum]
-Tc          675.81;      // K   [origin=predictive method=joback]
-Pc          15.911;      // bar [origin=predictive method=joback]
-omega       0.4262;      // -   [origin=predictive method=lee-kesler]
-Tb          496.22;      // K   [origin=predictive method=joback]
-HvapTb      43458.0;      // J/mol [origin=predictive method=joback]
+// no Joback value: the groups below do not cover the whole molecule
 
-idealGasHeatCapacity
-{
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (51.57 0.89816 -0.000116 -1.424e-07);
-    Trange        (200 1000);
-}
 groups
 {
     joback ( { group CH3; count 8; } { group CH; count 4; } { group O; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "[di(propan-2-yl)-$l^{3}-silanyl]oxy-di(propan-2-yl)silicon" "sym-tetra(isopropyl)disiloxane" "[di(propan-2-yl)-" );
-standardThermochemistry
-{
-    dHf_298   -555970.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     741.89;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-169360.0
-}

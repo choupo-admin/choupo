@@ -1,0 +1,76 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 5-methylisoxazole-3-carboxylic acid  (C5H5NO3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        5Methylisoxazole3CarboxylicAcid;
+formula     C5H5NO3;
+reviewStatus interim;
+InChIKey    BNMPIJWVMVNSRD-UHFFFAOYSA-N;
+MW          127.099;      // g/mol [origin=calculated method=formula-sum]
+Tc          786.86;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          53.907;      // bar [origin=predictive method=joback]
+omega       0.7721;      // -   [origin=derived method=lee-kesler]
+Tb          554.83;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      62541.1;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.7888948  2155.9379  -104.096);
+    Trange        (200.0  574.8);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1691.8602 -1.6093114 0.00058296306);
+    Trange        (200.0  554.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.8011138  0.00185146  0);
+    Trange        (200.0  554.8);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.688883;
+        B     2501.5435;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  554.8;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.518527;
+        D     -0.00086535;
+        E     0;
+        Tmin  200.0;
+        Tmax  554.8;
+    }
+}
+surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
+{
+    A     0.072000546;
+    B     0;
+    Tc    853.58;
+    n     1.16794;
+    Tmin  200.0;
+    Tmax  554.8;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (11.952751 0.50764255 -0.00032494414 7.2934291e-08);
+    Trange        (298.15  1000);
+}

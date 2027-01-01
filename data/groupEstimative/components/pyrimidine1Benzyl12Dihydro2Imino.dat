@@ -1,0 +1,45 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyrimidine, 1-benzyl-1,2-dihydro-2-imino-  (C11H11N3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        pyrimidine1Benzyl12Dihydro2Imino;
+formula     C11H11N3;
+reviewStatus interim;
+InChIKey    HSRVNTXNHCVCEG-UHFFFAOYSA-N;
+MW          185.230;      // g/mol [origin=calculated method=formula-sum]
+Tb          726.01;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      61930.1;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.7025093  2226.8248  -123.645);
+    Trange        (200.0  746.0);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1634.9074 -1.720144 0.00064151426);
+    Trange        (200.0  726.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.3936092  0.00134234  0);
+    Trange        (200.0  726.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -15.488556;
+        B     3811.6077;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  726.0;
+    }
+}

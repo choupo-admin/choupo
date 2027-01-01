@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: glycyl-L-serylglycine  (C7H13N3O5)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        glycylLSerylglycine;
+formula     C7H13N3O5;
+reviewStatus interim;
+InChIKey    SOEGEPHNZOISMT-BYPYZUCNSA-N;
+MW          219.197;      // g/mol [origin=calculated method=formula-sum]
+Tc          792.06;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          44.922;      // bar [origin=predictive method=joback]
+omega       2.1202;      // -   [origin=derived method=lee-kesler]
+Tb          639.52;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      30429.8;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (2.2717587  1321.2854  -56.4409);
+    Trange        (400.0  659.5);
+}

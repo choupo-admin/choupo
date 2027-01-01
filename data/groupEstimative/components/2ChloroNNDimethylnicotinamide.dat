@@ -1,0 +1,76 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-chloro-N, N -dimethylnicotinamide  (C8H9ClN2O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        2ChloroNNDimethylnicotinamide;
+formula     C8H9ClN2O;
+reviewStatus interim;
+InChIKey    QNZRJGJNLOMEGJ-UHFFFAOYSA-N;
+MW          184.623;      // g/mol [origin=calculated method=formula-sum]
+Tc          840.21;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          36.955;      // bar [origin=predictive method=joback]
+omega       0.6420;      // -   [origin=derived method=lee-kesler]
+Tb          596.33;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      59408.4;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.3991967  2212.0607  -92.8458);
+    Trange        (350.0  616.3);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1584.044 -1.2756264 0.00038694943);
+    Trange        (350.0  596.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.1709438  0.00139699  0);
+    Trange        (350.0  596.3);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.037825;
+        B     2501.9861;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  350.0;
+        Tmax  596.3;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.7350994;
+        D     -0.00070533;
+        E     0;
+        Tmin  350.0;
+        Tmax  596.3;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.064317081;
+    B     0;
+    Tc    917.44;
+    n     1.3053;
+    Tmin  350.0;
+    Tmax  596.3;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-14.642287 0.82231602 -0.0005675279 1.5112158e-07);
+    Trange        (298.15  1000);
+}

@@ -1,0 +1,44 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: butanedioic acid, 2,3-dichloro-  (C4H4Cl2O4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        butanedioicAcid23Dichloro;
+formula     C4H4Cl2O4;
+reviewStatus interim;
+InChIKey    XSCRWBSKSVOZOK-UHFFFAOYSA-N;
+MW          186.972;      // g/mol [origin=calculated method=formula-sum]
+Tc          819.15;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          45.531;      // bar [origin=predictive method=joback]
+omega       1.0926;      // -   [origin=derived method=lee-kesler]
+Tb          609.15;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      74464.3;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.9451084  2327.5311  -137.931);
+    Trange        (200.0  629.1);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (2101.162 -1.94776 0.00068094746);
+    Trange        (200.0  609.1);
+}
+surfaceTension   // network, screening only
+{
+    A     0.070634254;
+    B     0;
+    Tc    937.15;
+    n     1.00945;
+    Tmin  200.0;
+    Tmax  609.1;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (66.694594 0.32044116 -0.00016972004 2.1124275e-08);
+    Trange        (298.15  1000);
+}

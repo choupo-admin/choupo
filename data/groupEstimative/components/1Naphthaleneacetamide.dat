@@ -14,7 +14,7 @@ MW          185.226;      // g/mol [origin=calculated method=formula-sum]
 Tc          896.72;      // K   [origin=predictive method=joback]
 Pc          35.054;      // bar [origin=predictive method=joback]
 omega       0.7656;      // -   [origin=predictive method=lee-kesler]
-Tb          651.20;      // K   [origin=predictive method=joback]
+Tb          651.20;      // K   [origin=predictive method=joback]  indicative only: Joback runs 40-60 K high here
 HvapTb      64271.0;      // J/mol [origin=predictive method=joback]
 
 vaporPressure
@@ -30,11 +30,13 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group ACH; count 7; } { group AC; count 2; } { group ACCH2; count 1; } { group CONH2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 7; } { group AC; count 2; } { group ACCH2; count 1; } { group CONH2; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2; count 1; } { group dCH_ring; count 7; } { group dC_ring; count 3; } { group CdO; count 1; } { group NH2; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-naphthalen-1-ylethanamide" "1-naphthylacetamide" "rootone" "frufix" "2-(1-naphthyl)acetamide" "amid-thin" "dirigol n" "alpha-naa amide" "alpha-naphthaleneacetamide" "amid-thin w" "naam" "naphthaleneacetamide" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   46330.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     480.24;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=197120.0
 }

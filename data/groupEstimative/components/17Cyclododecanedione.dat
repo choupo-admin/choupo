@@ -1,25 +1,54 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 1,7-cyclododecanedione  (C12H20O2, CAS 10329-90-5)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 1,7-cyclododecanedione  (C12H20O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        17Cyclododecanedione;
 formula     C12H20O2;
+reviewStatus interim;
 CAS         10329-90-5;
 InChIKey    VUYDJCCPGNUSHU-UHFFFAOYSA-N;
-MW          196.29;      // g/mol [origin=calculated method=formula-sum]
-Tc          928.12;      // K   [origin=predictive method=joback]
+MW          196.290;      // g/mol [origin=calculated method=formula-sum]
+Tc          814.05;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          27.354;      // bar [origin=predictive method=joback]
-omega       0.5114;      // -   [origin=predictive method=lee-kesler]
-Tb          659.64;      // K   [origin=predictive method=joback]
-HvapTb      52570.0;      // J/mol [origin=predictive method=joback]
+omega       0.5114;      // -   [origin=derived method=lee-kesler]
+Tb          578.57;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      57877.8;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.4614372  2198.2867  -85.2063);
+    Trange        (410.0  598.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.3972391  0.00172684  0);
+    Trange        (410.0  578.6);
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.6864212;
+        D     -0.00063739;
+        E     0;
+        Tmin  410.0;
+        Tmax  578.6;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.050401648;
+    B     0;
+    Tc    890.11;
+    n     0.689254;
+    Tmin  410.0;
+    Tmax  578.6;
 }
 idealGasHeatCapacity
 {
@@ -27,14 +56,16 @@ idealGasHeatCapacity
     coefficients  (-37.43 0.8982 1e-06 -2.36e-07);
     Trange        (200 1000);
 }
-groups
-{
-    unifac ( { group CH2; count 8; } { group CH2CO; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
-    joback ( { group CH2_ring; count 10; } { group CdO_ring; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
-}
-aliases     ( "cyclododecane-1,7-dione" "agn-pc-00k8xn" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -528710.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     597.25;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-235460.0
 }
+groups
+{
+    unifac ( { group CH2; count 8; } { group CH2CO; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2CO; count 2; } { group c-CH2; count 8; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2_ring; count 10; } { group CdO_ring; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "cyclododecane-1,7-dione" "agn-pc-00k8xn" );

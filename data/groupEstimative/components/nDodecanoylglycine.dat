@@ -1,0 +1,77 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: N -dodecanoylglycine  (C14H27NO3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        nDodecanoylglycine;
+formula     C14H27NO3;
+reviewStatus interim;
+InChIKey    JWGGSJFIGIGFSQ-UHFFFAOYSA-N;
+MW          257.374;      // g/mol [origin=calculated method=formula-sum]
+Tc          764.03;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          17.405;      // bar [origin=predictive method=joback]
+omega       1.2564;      // -   [origin=derived method=lee-kesler]
+Tb          614.15;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      52311.3;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (3.6348576  1818.0646  -113.186);
+    Trange        (400.0  634.1);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1402.4288 -1.3592772 0.00046828398);
+    Trange        (400.0  614.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.9350332  0.00112674  0);
+    Trange        (400.0  614.1);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -15.879165;
+        B     4508.8833;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  400.0;
+        Tmax  614.1;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.0979962;
+        D     -0.00182464;
+        E     0;
+        Tmin  400.0;
+        Tmax  614.1;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.058142291;
+    B     0;
+    Tc    944.84;
+    n     1.51294;
+    Tmin  400.0;
+    Tmax  614.1;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -809081.5;      // J/mol ideal gas [network, indicative only]
+    s_298     799.327;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 136150.0; }
+}
