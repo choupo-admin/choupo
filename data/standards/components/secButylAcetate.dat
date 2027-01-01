@@ -92,10 +92,10 @@ provenance
     Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
     Pc { origin predictive; method "joback"; confidence screening; }
     omega { origin derived; method "lee-kesler"; confidence screening; }
-    Tb { origin measured; source "doi:10.1016/j.fluid.2015.05.032 doi:10.1016/j.jct.2019.05.005 doi:10.1021/acs.jced.6b00471 doi:10.1021/je500160t"; confidence measured; }
+    Tb { origin measured; source "doi:10.1016/j.fluid.2015.05.032 doi:10.1016/j.jct.2019.05.005 doi:10.1021/acs.jced.6b00471 doi:10.1021/je500160t"; }
     HvapTb { origin derived; method "Clapeyron"; confidence screening; }
-    vaporPressure { origin fitted; method "GRAPPA anchored to published measurements"; source "doi:10.1016/j.fluid.2015.05.032 doi:10.1016/j.jct.2019.05.005 doi:10.1021/acs.jced.5b00582 doi:10.1021/acs.jced.6b00471 doi:10.1021/acs.jced.7b00999 doi:10.1021/acs.jced.9b00430 doi:10.1021/je400226q doi:10.1021/je500160t"; confidence measured; }
-    liquidDensity { origin fitted; method "law fitted to published measurements"; source "doi:10.1016/j.fluid.2015.05.032 doi:10.1016/j.fluid.2016.10.027 doi:10.1021/acs.jced.5b00582 doi:10.1021/acs.jced.7b00445 doi:10.1021/acs.jced.9b00430 doi:10.1021/je500160t doi:10.1021/je900332x"; confidence measured; }
+    vaporPressure { origin fitted; method "GRAPPA anchored to published measurements"; source "doi:10.1016/j.fluid.2015.05.032 doi:10.1016/j.jct.2019.05.005 doi:10.1021/acs.jced.5b00582 doi:10.1021/acs.jced.6b00471 doi:10.1021/acs.jced.7b00999 doi:10.1021/acs.jced.9b00430 doi:10.1021/je400226q doi:10.1021/je500160t"; }
+    liquidDensity { origin fitted; method "law fitted to published measurements"; source "doi:10.1016/j.fluid.2015.05.032 doi:10.1016/j.fluid.2016.10.027 doi:10.1021/acs.jced.5b00582 doi:10.1021/acs.jced.7b00445 doi:10.1021/acs.jced.9b00430 doi:10.1021/je500160t doi:10.1021/je900332x"; }
     liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
     liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
     liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }

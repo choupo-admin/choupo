@@ -46,7 +46,7 @@ aliases     ( "(8s,11r,13s,14s,17s)-11-[4-(dimethylamino)phenyl]-13-methyl-17-ox
 provenance
 {
     MW { origin calculated; method "formula-sum"; }
-    Tm { origin measured; source "doi:10.1021/acs.jced.8b01062"; confidence measured; }
+    Tm { origin measured; source "doi:10.1021/acs.jced.8b01062"; }
     liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
     surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
     idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }

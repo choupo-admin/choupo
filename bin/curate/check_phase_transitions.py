@@ -150,6 +150,8 @@ import re
 import subprocess
 import sys
 from pathlib import Path
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import catalogue  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
 PROBE = ROOT / "build" / "linux64Gcc" / "phaseDoorProbe"
@@ -387,7 +389,7 @@ def selftest():
 
 
 def catalogue_arm_c():
-    paths = sorted((ROOT / "data/standards/components").glob("*.dat"))
+    paths = catalogue.paths()
     for sub in ("tutorials", "cases"):
         base = ROOT / sub
         if base.is_dir():
@@ -414,7 +416,7 @@ def build_probe():
 
 
 def run_census_probe(names=None, lend=()):
-    names = names or sorted(p.stem for p in COMP.glob("*.dat"))
+    names = names or sorted(p.stem for p in catalogue.paths())
     env = dict(os.environ, CHOUPO_HOME=str(ROOT))
     out, step = [], (len(names) + 3) // 4
     for i in range(0, len(names), step):

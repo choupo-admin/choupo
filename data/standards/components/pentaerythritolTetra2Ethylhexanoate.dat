@@ -50,7 +50,7 @@ idealGasHeatCapacity
 provenance
 {
     MW { origin calculated; method "formula-sum"; }
-    liquidDensity { origin fitted; method "law fitted to published measurements"; source "doi:10.1021/je049580w"; confidence measured; }
+    liquidDensity { origin fitted; method "law fitted to published measurements"; source "doi:10.1021/je049580w"; }
     liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
     liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
     surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }

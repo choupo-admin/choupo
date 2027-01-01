@@ -92,12 +92,12 @@ provenance
     omega { origin derived; method "lee-kesler"; confidence screening; }
     Tb { origin derived; method "vapour-pressure law"; confidence screening; }
     HvapTb { origin derived; method "Clapeyron"; confidence screening; }
-    vaporPressure { origin fitted; method "GRAPPA anchored to published measurements"; source "doi:10.1021/je400783h"; confidence measured; }
-    liquidDensity { origin fitted; method "law fitted to published measurements"; source "doi:10.1016/j.jct.2013.06.020 doi:10.1021/je049605r doi:10.1021/je400783h"; confidence measured; }
+    vaporPressure { origin fitted; method "GRAPPA anchored to published measurements"; source "doi:10.1021/je400783h"; }
+    liquidDensity { origin fitted; method "law fitted to published measurements"; source "doi:10.1016/j.jct.2013.06.020 doi:10.1021/je049605r doi:10.1021/je400783h"; }
     liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
-    liquidViscosity { origin fitted; method "law fitted to published measurements"; source "doi:10.1021/je400783h"; confidence measured; }
+    liquidViscosity { origin fitted; method "law fitted to published measurements"; source "doi:10.1021/je400783h"; }
     liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
-    surfaceTension { origin fitted; method "law fitted to published measurements"; source "doi:10.1021/je400783h"; confidence measured; }
+    surfaceTension { origin fitted; method "law fitted to published measurements"; source "doi:10.1021/je400783h"; }
     idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
     dHf_298 { origin predictive; method "joback"; confidence screening; }
     s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-195170.0"; }

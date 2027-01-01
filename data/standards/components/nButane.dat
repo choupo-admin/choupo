@@ -180,7 +180,7 @@ liquidThermalConductivity
 
 provenance
 {
-    liquidViscosity { origin fitted; method "law fitted to published measurements"; source "doi:10.1007/s10765-006-0053-2"; confidence measured; }
+    liquidViscosity { origin fitted; method "law fitted to published measurements"; source "doi:10.1007/s10765-006-0053-2"; }
     liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
     uniquac
     {

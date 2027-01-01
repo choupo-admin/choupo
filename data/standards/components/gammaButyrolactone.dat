@@ -89,16 +89,16 @@ aliases     ( "oxolan-2-one" "4-butyrolactone" "butyrolactone" "dihydrofuran-2(3
 provenance
 {
     MW { origin calculated; method "formula-sum"; }
-    Tc { origin measured; source "doi:10.1021/je060269j"; confidence measured; }
-    Pc { origin measured; source "doi:10.1021/je060269j"; confidence measured; }
+    Tc { origin measured; source "doi:10.1021/je060269j"; }
+    Pc { origin measured; source "doi:10.1021/je060269j"; }
     omega { origin derived; method "lee-kesler"; confidence screening; }
-    Tb { origin measured; source "doi:10.1021/acs.jced.6b00088"; confidence measured; }
+    Tb { origin measured; source "doi:10.1021/acs.jced.6b00088"; }
     HvapTb { origin derived; method "Clapeyron"; confidence screening; }
-    Tm { origin measured; source "doi:10.1016/j.fluid.2018.05.033 doi:10.1016/j.jct.2008.05.012 doi:10.1021/je100803e"; confidence measured; }
-    vaporPressure { origin fitted; method "GRAPPA anchored to published measurements"; source "doi:10.1021/acs.jced.6b00088 doi:10.1021/acs.jced.7b00008 doi:10.1021/acs.jced.7b00584 doi:10.1021/je050317k doi:10.1021/je060269j doi:10.1021/je100803e"; confidence measured; }
-    liquidDensity { origin fitted; method "law fitted to published measurements"; source "doi:10.1016/j.fluid.2009.09.019 doi:10.1016/j.fluid.2018.05.033 doi:10.1016/j.jct.2006.10.005 doi:10.1016/j.jct.2008.05.004 doi:10.1016/j.jct.2012.05.026 doi:10.1016/j.jct.2014.03.025 doi:10.1016/j.jct.2015.08.014 doi:10.1016/j.jct.2015.09.017 doi:10.1016/j.jct.2017.02.009 doi:10.1021/acs.jced.5b00893 doi:10.1021/acs.jced.6b00088 doi:10.1021/acs.jced.8b01146 doi:10.1021/je100803e doi:10.1021/je900503p"; confidence measured; }
+    Tm { origin measured; source "doi:10.1016/j.fluid.2018.05.033 doi:10.1016/j.jct.2008.05.012 doi:10.1021/je100803e"; }
+    vaporPressure { origin fitted; method "GRAPPA anchored to published measurements"; source "doi:10.1021/acs.jced.6b00088 doi:10.1021/acs.jced.7b00008 doi:10.1021/acs.jced.7b00584 doi:10.1021/je050317k doi:10.1021/je060269j doi:10.1021/je100803e"; }
+    liquidDensity { origin fitted; method "law fitted to published measurements"; source "doi:10.1016/j.fluid.2009.09.019 doi:10.1016/j.fluid.2018.05.033 doi:10.1016/j.jct.2006.10.005 doi:10.1016/j.jct.2008.05.004 doi:10.1016/j.jct.2012.05.026 doi:10.1016/j.jct.2014.03.025 doi:10.1016/j.jct.2015.08.014 doi:10.1016/j.jct.2015.09.017 doi:10.1016/j.jct.2017.02.009 doi:10.1021/acs.jced.5b00893 doi:10.1021/acs.jced.6b00088 doi:10.1021/acs.jced.8b01146 doi:10.1021/je100803e doi:10.1021/je900503p"; }
     liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
-    liquidViscosity { origin fitted; method "law fitted to published measurements"; source "doi:10.1016/j.jct.2008.05.004 doi:10.1016/j.jct.2014.03.025 doi:10.1016/j.jct.2015.08.014 doi:10.1016/j.jct.2017.02.009 doi:10.1021/je100803e"; confidence measured; }
+    liquidViscosity { origin fitted; method "law fitted to published measurements"; source "doi:10.1016/j.jct.2008.05.004 doi:10.1016/j.jct.2014.03.025 doi:10.1016/j.jct.2015.08.014 doi:10.1016/j.jct.2017.02.009 doi:10.1021/je100803e"; }
     liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
     surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
     idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }

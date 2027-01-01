@@ -73,10 +73,10 @@ provenance
     omega { origin derived; method "lee-kesler"; confidence screening; }
     Tb { origin derived; method "vapour-pressure law"; confidence screening; }
     HvapTb { origin derived; method "Clapeyron"; confidence screening; }
-    vaporPressure { origin fitted; method "GRAPPA anchored to published measurements"; source "doi:10.1007/s10765-013-1546-4 doi:10.1016/j.fluid.2006.04.014 doi:10.1021/je050054u doi:10.1021/je050539i doi:10.1021/je100143k doi:10.1021/je2000827 doi:10.1021/je800505y"; confidence measured; }
-    liquidDensity { origin fitted; method "law fitted to published measurements"; source "doi:10.1007/s10765-016-2061-1 doi:10.1021/je2000827"; confidence measured; }
+    vaporPressure { origin fitted; method "GRAPPA anchored to published measurements"; source "doi:10.1007/s10765-013-1546-4 doi:10.1016/j.fluid.2006.04.014 doi:10.1021/je050054u doi:10.1021/je050539i doi:10.1021/je100143k doi:10.1021/je2000827 doi:10.1021/je800505y"; }
+    liquidDensity { origin fitted; method "law fitted to published measurements"; source "doi:10.1007/s10765-016-2061-1 doi:10.1021/je2000827"; }
     liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
-    liquidViscosity { origin fitted; method "law fitted to published measurements"; source "doi:10.1007/s10765-013-1546-4"; confidence measured; }
-    liquidThermalConductivity { origin fitted; method "law fitted to published measurements"; source "doi:10.1016/j.fluid.2014.04.038"; confidence measured; }
-    surfaceTension { origin fitted; method "law fitted to published measurements"; source "doi:10.1016/j.fluid.2011.12.015 doi:10.1016/j.fluid.2015.07.010"; confidence measured; }
+    liquidViscosity { origin fitted; method "law fitted to published measurements"; source "doi:10.1007/s10765-013-1546-4"; }
+    liquidThermalConductivity { origin fitted; method "law fitted to published measurements"; source "doi:10.1016/j.fluid.2014.04.038"; }
+    surfaceTension { origin fitted; method "law fitted to published measurements"; source "doi:10.1016/j.fluid.2011.12.015 doi:10.1016/j.fluid.2015.07.010"; }
 }

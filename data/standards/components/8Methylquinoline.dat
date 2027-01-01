@@ -76,13 +76,13 @@ aliases     ( "quinoline, 8-methyl-" "o-toluquinoline" "8-methyl-quinoline" "qui
 provenance
 {
     MW { origin calculated; method "formula-sum"; }
-    Tc { origin measured; source "doi:10.1021/je049595u"; confidence measured; }
+    Tc { origin measured; source "doi:10.1021/je049595u"; }
     Pc { origin predictive; method "joback"; confidence screening; }
     omega { origin derived; method "lee-kesler"; confidence screening; }
     Tb { origin derived; method "vapour-pressure law"; confidence screening; }
     HvapTb { origin derived; method "Clapeyron"; confidence screening; }
-    vaporPressure { origin fitted; method "GRAPPA anchored to published measurements"; source "doi:10.1021/je049595u"; confidence measured; }
-    liquidDensity { origin fitted; method "law fitted to published measurements"; source "doi:10.1021/je049595u"; confidence measured; }
+    vaporPressure { origin fitted; method "GRAPPA anchored to published measurements"; source "doi:10.1021/je049595u"; }
+    liquidDensity { origin fitted; method "law fitted to published measurements"; source "doi:10.1021/je049595u"; }
     liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
     liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
     surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }

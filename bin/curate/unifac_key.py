@@ -46,6 +46,8 @@ catalogue is the one home for what a group name means here).
 
 import re
 import sys
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import catalogue  # noqa: E402
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
@@ -71,7 +73,7 @@ def curated():
     Records carrying the importer's own marker are excluded: see IMPORT_MARK.
     """
     out = {}
-    for p in sorted(COMP.glob("*.dat")):
+    for p in catalogue.paths():
         t = p.read_text(errors="ignore")
         if IMPORT_MARK in t:
             continue

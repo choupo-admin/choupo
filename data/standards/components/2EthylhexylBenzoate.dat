@@ -87,9 +87,9 @@ provenance
     Tb { origin derived; method "vapour-pressure law"; confidence screening; }
     HvapTb { origin derived; method "Clapeyron"; confidence screening; }
     vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
-    liquidDensity { origin fitted; method "law fitted to published measurements"; source "doi:10.1021/je900284z"; confidence measured; }
+    liquidDensity { origin fitted; method "law fitted to published measurements"; source "doi:10.1021/je900284z"; }
     liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
-    liquidViscosity { origin fitted; method "law fitted to published measurements"; source "doi:10.1021/je900284z"; confidence measured; }
+    liquidViscosity { origin fitted; method "law fitted to published measurements"; source "doi:10.1021/je900284z"; }
     liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
     surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
     idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }

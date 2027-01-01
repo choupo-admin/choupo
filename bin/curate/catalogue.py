@@ -1,0 +1,71 @@
+#!/usr/bin/env python3
+# Copyright (C) 2026 Vítor Geraldes
+# SPDX-License-Identifier: GPL-3.0-or-later
+"""catalogue -- the ONE place that knows where the component records are and how to find one.
+
+Every gate and tool that reads the component catalogue asks here; none of them holds the folder's path, its file
+extension or a walk of its own.  One compound is one record (about 42 000), so:
+
+  index()            the rows of data/standards/componentIndex.tsv, as dictionaries: name, formula, CAS, InChIKey,
+                     has (a list), title, aliases (a list).  Use it to FIND a compound; it opens no record.
+  path(name)         the record of a compound.
+  names()            every name, sorted.
+  paths(having=...)  every record, sorted by name; with `having`, only those whose text holds that string (a key
+                     such as "solidPhases", "fittedInCase"), for a gate about one kind of data.
+  entries(text)      property -> {origin, method, source, confidence, ...} of the record's provenance{}.
+  is_prediction(e)   True when an entry says the number was predicted, not measured or fitted to measurements.
+
+`root` lets a self-test point at a copy of the tree.
+"""
+import re
+import subprocess
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+PREDICTIONS = {"predictive", "predicted", "estimated", "estimate"}
+
+
+def folder(root=ROOT):
+    return Path(root) / "data/standards/components"
+
+
+def index(root=ROOT):
+    lines = (Path(root) / "data/standards/componentIndex.tsv").read_text(encoding="utf-8").split("\n")
+    head = lines[0].split("\t")
+    rows = [dict(zip(head, l.split("\t"))) for l in lines[1:] if l]
+    for r in rows:
+        r["has"] = [x for x in r["has"].split("|") if x]
+        r["aliases"] = [x for x in r["aliases"].split("|") if x]
+    return rows
+
+
+def path(name, root=ROOT):
+    return folder(root) / (name + ".dat")
+
+
+def names(root=ROOT):
+    return sorted(p.stem for p in folder(root).glob("*.dat"))
+
+
+def paths(having=None, root=ROOT):
+    d = folder(root)
+    if having is None:
+        return sorted(d.glob("*.dat"))
+    #  grep reads the folder in about a quarter of a second; opening each record in Python takes ten times that
+    out = subprocess.run(["grep", "-rlF", "--include=*.dat", "-e", having, str(d)], capture_output=True, text=True)
+    return sorted(Path(x) for x in out.stdout.split("\n") if x)
+
+
+_ENTRY = re.compile(r"^    (\w+)\s*\{(.*?)^?\s*\}", re.M | re.S)
+_FIELD = re.compile(r'(\w+)\s+("[^"]*"|[^;{}"]+);')
+
+
+def entries(text):
+    m = re.search(r"^provenance\s*\{\s*\n(.*?)^\}", text, re.M | re.S)
+    if not m:
+        return {}
+    return {k: {a: b.strip().strip('"') for a, b in _FIELD.findall(body)} for k, body in _ENTRY.findall(m.group(1))}
+
+
+def is_prediction(entry):
+    return entry.get("origin") in PREDICTIONS or (entry.get("origin") == "derived" and "confidence" in entry)

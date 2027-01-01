@@ -89,15 +89,15 @@ aliases     ( "diethyl propanedioate" "propanedioic acid, diethyl ester" "maloni
 provenance
 {
     MW { origin calculated; method "formula-sum"; }
-    Tc { origin measured; source "doi:10.1016/j.fluid.2015.12.031"; confidence measured; }
-    Pc { origin measured; source "doi:10.1016/j.fluid.2015.12.031"; confidence measured; }
+    Tc { origin measured; source "doi:10.1016/j.fluid.2015.12.031"; }
+    Pc { origin measured; source "doi:10.1016/j.fluid.2015.12.031"; }
     omega { origin derived; method "lee-kesler"; confidence screening; }
     Tb { origin derived; method "vapour-pressure law"; confidence screening; }
     HvapTb { origin derived; method "Clapeyron"; confidence screening; }
-    vaporPressure { origin fitted; method "GRAPPA anchored to published measurements"; source "doi:10.1016/j.fluid.2014.03.008 doi:10.1016/j.jct.2004.07.023 doi:10.1021/je500428d"; confidence measured; }
-    liquidDensity { origin fitted; method "law fitted to published measurements"; source "doi:10.1016/j.fluid.2009.11.030 doi:10.1016/j.fluid.2014.03.008 doi:10.1016/j.fluid.2014.10.043 doi:10.1016/j.jct.2004.07.023 doi:10.1016/j.tca.2004.07.014 doi:10.1021/je049609w doi:10.1021/je9003806"; confidence measured; }
+    vaporPressure { origin fitted; method "GRAPPA anchored to published measurements"; source "doi:10.1016/j.fluid.2014.03.008 doi:10.1016/j.jct.2004.07.023 doi:10.1021/je500428d"; }
+    liquidDensity { origin fitted; method "law fitted to published measurements"; source "doi:10.1016/j.fluid.2009.11.030 doi:10.1016/j.fluid.2014.03.008 doi:10.1016/j.fluid.2014.10.043 doi:10.1016/j.jct.2004.07.023 doi:10.1016/j.tca.2004.07.014 doi:10.1021/je049609w doi:10.1021/je9003806"; }
     liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
-    liquidViscosity { origin fitted; method "law fitted to published measurements"; source "doi:10.1016/j.tca.2004.07.014 doi:10.1021/je049609w"; confidence measured; }
+    liquidViscosity { origin fitted; method "law fitted to published measurements"; source "doi:10.1016/j.tca.2004.07.014 doi:10.1021/je049609w"; }
     liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
     surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
     dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }

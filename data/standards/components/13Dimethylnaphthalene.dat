@@ -88,12 +88,12 @@ aliases     ( "naphthalene, 1,3-dimethyl-" "1,3-dimethyl-naphthalene" "1,3-dimet
 provenance
 {
     MW { origin calculated; method "formula-sum"; }
-    Tc { origin measured; source "doi:10.1016/j.fluid.2013.08.041"; confidence measured; }
-    Pc { origin measured; source "doi:10.1016/j.fluid.2013.08.041"; confidence measured; }
+    Tc { origin measured; source "doi:10.1016/j.fluid.2013.08.041"; }
+    Pc { origin measured; source "doi:10.1016/j.fluid.2013.08.041"; }
     omega { origin derived; method "lee-kesler"; confidence screening; }
-    Tb { origin measured; source "doi:10.1016/j.fluid.2013.08.041"; confidence measured; }
+    Tb { origin measured; source "doi:10.1016/j.fluid.2013.08.041"; }
     HvapTb { origin derived; method "Clapeyron"; confidence screening; }
-    vaporPressure { origin fitted; method "GRAPPA anchored to published measurements"; source "doi:10.1016/j.fluid.2013.08.041"; confidence measured; }
+    vaporPressure { origin fitted; method "GRAPPA anchored to published measurements"; source "doi:10.1016/j.fluid.2013.08.041"; }
     liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
     liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
     liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }

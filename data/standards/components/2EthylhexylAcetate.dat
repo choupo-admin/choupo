@@ -92,14 +92,14 @@ provenance
     Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
     Pc { origin predictive; method "joback"; confidence screening; }
     omega { origin derived; method "lee-kesler"; confidence screening; }
-    Tb { origin measured; source "doi:10.1016/j.fluid.2014.07.032"; confidence measured; }
+    Tb { origin measured; source "doi:10.1016/j.fluid.2014.07.032"; }
     HvapTb { origin derived; method "Clapeyron"; confidence screening; }
-    vaporPressure { origin fitted; method "GRAPPA anchored to published measurements"; source "doi:10.1016/j.fluid.2014.07.032"; confidence measured; }
-    liquidDensity { origin fitted; method "law fitted to published measurements"; source "doi:10.1016/j.fluid.2014.07.032 doi:10.1016/j.fluid.2017.08.016 doi:10.1021/acs.jced.5b00385"; confidence measured; }
+    vaporPressure { origin fitted; method "GRAPPA anchored to published measurements"; source "doi:10.1016/j.fluid.2014.07.032"; }
+    liquidDensity { origin fitted; method "law fitted to published measurements"; source "doi:10.1016/j.fluid.2014.07.032 doi:10.1016/j.fluid.2017.08.016 doi:10.1021/acs.jced.5b00385"; }
     liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
     liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
-    liquidThermalConductivity { origin fitted; method "law fitted to published measurements"; source "doi:10.1021/je300778e"; confidence measured; }
-    surfaceTension { origin fitted; method "law fitted to published measurements"; source "doi:10.1016/j.fluid.2017.08.016"; confidence measured; }
+    liquidThermalConductivity { origin fitted; method "law fitted to published measurements"; source "doi:10.1021/je300778e"; }
+    surfaceTension { origin fitted; method "law fitted to published measurements"; source "doi:10.1016/j.fluid.2017.08.016"; }
     idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence project; }
     dHf_298 { origin predictive; method "Choupo property networks"; confidence project; }
     s_298 { origin predictive; method "Choupo property networks"; confidence screening; }

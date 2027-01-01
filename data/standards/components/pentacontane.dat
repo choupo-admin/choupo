@@ -60,7 +60,7 @@ groups
 provenance
 {
     MW { origin calculated; method "formula-sum"; }
-    Tm { origin measured; source "doi:10.1016/j.tca.2016.10.003"; confidence measured; }
+    Tm { origin measured; source "doi:10.1016/j.tca.2016.10.003"; }
     liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
     liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
     liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }

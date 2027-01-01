@@ -16,6 +16,9 @@ condensed-phase rule stopped compB and silica from blocking their gases).
 Every record carries a role decided from its formula (`gasOnly` for a radical,
 atom or listed biradical, `gasData` for a closed-shell molecule; retag --check).  A home of that size is outside
 every golden: a record edited by hand, a species silently added to or dropped
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import catalogue  # noqa: E402
 from the folder, a duplicate of a curated component, or an engine that starts
 reading the home without being asked would each leave the suite green, because
 a golden pins what a run PRINTS and no case but one reads the home.
@@ -154,7 +157,7 @@ def arm_b():
 
 def comp_index():
     by_name, by_formula = {}, {}
-    for p in COMP.glob("*.dat"):
+    for p in catalogue.paths():
         t = read(p)
         me = T_ENTRY.search(t) if "TP-2002-211556" in t else None
         ent = me.group(1) if me else None

@@ -79,9 +79,9 @@ provenance
     omega { origin derived; method "lee-kesler"; confidence screening; }
     Tb { origin derived; method "vapour-pressure law"; confidence screening; }
     HvapTb { origin derived; method "Clapeyron"; confidence screening; }
-    vaporPressure { origin fitted; method "GRAPPA anchored to published measurements"; source "doi:10.1021/je700546r"; confidence measured; }
+    vaporPressure { origin fitted; method "GRAPPA anchored to published measurements"; source "doi:10.1021/je700546r"; }
     liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
-    liquidHeatCapacity { origin fitted; method "law fitted to published measurements"; source "doi:10.1021/je700546r"; confidence measured; }
+    liquidHeatCapacity { origin fitted; method "law fitted to published measurements"; source "doi:10.1021/je700546r"; }
     liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
     liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
     surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }

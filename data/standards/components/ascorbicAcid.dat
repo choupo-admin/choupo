@@ -37,7 +37,7 @@ aliases     ( "(2r)-2-[(1s)-1,2-bis(oxidanyl)ethyl]-3,4-bis(oxidanyl)-2h-furan-5
 provenance
 {
     MW { origin calculated; method "formula-sum"; }
-    Tm { origin measured; source "doi:10.1016/j.tca.2012.09.024"; confidence measured; }
+    Tm { origin measured; source "doi:10.1016/j.tca.2012.09.024"; }
     liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
     idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence project; }
     dHf_298 { origin predictive; method "joback"; confidence screening; }

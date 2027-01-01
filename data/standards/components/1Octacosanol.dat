@@ -79,7 +79,7 @@ aliases     ( "octacosan-1-ol" "octacosanol" "montanyl alcohol" "octacosyl alcoh
 provenance
 {
     MW { origin calculated; method "formula-sum"; }
-    Tm { origin measured; source "doi:10.1016/j.jct.2017.02.025"; confidence measured; }
+    Tm { origin measured; source "doi:10.1016/j.jct.2017.02.025"; }
     liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
     liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
     liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }

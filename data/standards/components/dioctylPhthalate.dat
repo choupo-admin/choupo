@@ -80,15 +80,15 @@ aliases     ( "dioctyl benzene-1,2-dicarboxylate" "di-n-octyl phthalate" "dinopo
 provenance
 {
     MW { origin calculated; method "formula-sum"; }
-    Tc { origin measured; source "doi:10.1021/je060068f"; confidence measured; }
-    Pc { origin measured; source "doi:10.1021/je060068f"; confidence measured; }
+    Tc { origin measured; source "doi:10.1021/je060068f"; }
+    Pc { origin measured; source "doi:10.1021/je060068f"; }
     omega { origin derived; method "lee-kesler"; confidence screening; }
     Tb { origin derived; method "vapour-pressure law"; confidence screening; }
     HvapTb { origin derived; method "Clapeyron"; confidence screening; }
     vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
-    liquidDensity { origin fitted; method "law fitted to published measurements"; source "doi:10.1021/je0301489"; confidence measured; }
+    liquidDensity { origin fitted; method "law fitted to published measurements"; source "doi:10.1021/je0301489"; }
     liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
-    liquidViscosity { origin fitted; method "law fitted to published measurements"; source "doi:10.1021/je0301489"; confidence measured; }
+    liquidViscosity { origin fitted; method "law fitted to published measurements"; source "doi:10.1021/je0301489"; }
     liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
     dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
     s_298 { origin predictive; method "Choupo property networks"; confidence screening; }

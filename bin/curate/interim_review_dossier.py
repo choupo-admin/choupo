@@ -38,6 +38,8 @@ import re
 import sys
 from collections import Counter
 from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import catalogue  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
 STD = ROOT / "data" / "standards"
@@ -57,7 +59,7 @@ def strip(t):
 
 # ---- declared-fact registries ---------------------------------------------
 formulaOf, compFacts = {}, {}
-for c in sorted((STD / "components").glob("*.dat")):
+for c in catalogue.paths():
     t = strip(c.read_text())
     m = re.search(r'^\s*formula\s+(\S+)\s*;', t, re.M)
     if m:

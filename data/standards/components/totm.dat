@@ -78,9 +78,9 @@ aliases     ( "tris(2-ethylhexyl) benzene-1,2,4-tricarboxylate" "tris(2-ethylhex
 provenance
 {
     MW { origin calculated; method "formula-sum"; }
-    liquidDensity { origin fitted; method "law fitted to published measurements"; source "doi:10.1016/j.fluid.2014.10.003 doi:10.1016/j.fluid.2016.01.012 doi:10.1016/j.jct.2019.06.016 doi:10.1021/acs.jced.7b00162 doi:10.1021/acs.jced.7b00939"; confidence measured; }
-    liquidHeatCapacity { origin fitted; method "law fitted to published measurements"; source "doi:10.1021/acs.jced.7b00162"; confidence measured; }
-    liquidViscosity { origin fitted; method "law fitted to published measurements"; source "doi:10.1016/j.fluid.2014.10.002 doi:10.1016/j.jct.2019.06.016"; confidence measured; }
+    liquidDensity { origin fitted; method "law fitted to published measurements"; source "doi:10.1016/j.fluid.2014.10.003 doi:10.1016/j.fluid.2016.01.012 doi:10.1016/j.jct.2019.06.016 doi:10.1021/acs.jced.7b00162 doi:10.1021/acs.jced.7b00939"; }
+    liquidHeatCapacity { origin fitted; method "law fitted to published measurements"; source "doi:10.1021/acs.jced.7b00162"; }
+    liquidViscosity { origin fitted; method "law fitted to published measurements"; source "doi:10.1016/j.fluid.2014.10.002 doi:10.1016/j.jct.2019.06.016"; }
     liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
     surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
     dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }

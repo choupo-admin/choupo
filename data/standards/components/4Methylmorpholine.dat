@@ -93,12 +93,12 @@ provenance
     omega { origin derived; method "lee-kesler"; confidence screening; }
     Tb { origin derived; method "vapour-pressure law"; confidence screening; }
     HvapTb { origin derived; method "Clapeyron"; confidence screening; }
-    vaporPressure { origin fitted; method "GRAPPA anchored to published measurements"; source "doi:10.1021/acs.jced.6b00576 doi:10.1021/je800530u"; confidence measured; }
-    liquidDensity { origin fitted; method "law fitted to published measurements"; source "doi:10.1016/j.jct.2007.11.002 doi:10.1021/je200093f doi:10.1021/je7005055 doi:10.1021/je800197t"; confidence measured; }
+    vaporPressure { origin fitted; method "GRAPPA anchored to published measurements"; source "doi:10.1021/acs.jced.6b00576 doi:10.1021/je800530u"; }
+    liquidDensity { origin fitted; method "law fitted to published measurements"; source "doi:10.1016/j.jct.2007.11.002 doi:10.1021/je200093f doi:10.1021/je7005055 doi:10.1021/je800197t"; }
     liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
-    liquidViscosity { origin fitted; method "law fitted to published measurements"; source "doi:10.1016/j.jct.2007.11.002 doi:10.1021/je800197t"; confidence measured; }
+    liquidViscosity { origin fitted; method "law fitted to published measurements"; source "doi:10.1016/j.jct.2007.11.002 doi:10.1021/je800197t"; }
     liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
-    surfaceTension { origin fitted; method "law fitted to published measurements"; source "doi:10.1021/je0340250"; confidence measured; }
+    surfaceTension { origin fitted; method "law fitted to published measurements"; source "doi:10.1021/je0340250"; }
     idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
     dHf_298 { origin predictive; method "joback"; confidence screening; }
     s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=60140.0"; }

@@ -21,6 +21,9 @@ Usage:  python3 bin/curate/migrate_minerals_to_components.py [--emit]
 Without --emit it is a dry run (reports migrate vs fold-skip).
 """
 import re, os, sys
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import catalogue  # noqa: E402
 
 REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 COMP = os.path.join(REPO, "data/standards/components")
@@ -32,7 +35,7 @@ def norm_formula(f):
 def component_formulas():
     """map normalised formula -> component filename (for fold-case detection)."""
     out = {}
-    for fn in os.listdir(COMP):
+    for fn in [p.name for p in catalogue.paths()]:
         if not fn.endswith(".dat"): continue
         txt = open(os.path.join(COMP, fn)).read()
         m = re.search(r'\bformula\s+"?([^";\n]+)"?\s*;', txt)

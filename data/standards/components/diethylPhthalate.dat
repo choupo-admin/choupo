@@ -88,15 +88,15 @@ aliases     ( "diethyl benzene-1,2-dicarboxylate" "anozol" "ethyl phthalate" "ph
 provenance
 {
     MW { origin calculated; method "formula-sum"; }
-    Tc { origin measured; source "doi:10.1021/je060068f"; confidence measured; }
-    Pc { origin measured; source "doi:10.1021/je060068f"; confidence measured; }
+    Tc { origin measured; source "doi:10.1021/je060068f"; }
+    Pc { origin measured; source "doi:10.1021/je060068f"; }
     omega { origin derived; method "lee-kesler"; confidence screening; }
-    Tb { origin measured; source "doi:10.1016/j.jct.2005.02.005"; confidence measured; }
+    Tb { origin measured; source "doi:10.1016/j.jct.2005.02.005"; }
     HvapTb { origin derived; method "Clapeyron"; confidence screening; }
-    vaporPressure { origin fitted; method "GRAPPA anchored to published measurements"; source "doi:10.1016/j.jct.2004.07.025 doi:10.1016/j.jct.2005.02.005 doi:10.1021/acs.jced.5b00752"; confidence measured; }
-    liquidDensity { origin fitted; method "law fitted to published measurements"; source "doi:10.1016/j.jct.2005.02.005 doi:10.1016/j.jct.2006.02.008 doi:10.1021/je0301489"; confidence measured; }
+    vaporPressure { origin fitted; method "GRAPPA anchored to published measurements"; source "doi:10.1016/j.jct.2004.07.025 doi:10.1016/j.jct.2005.02.005 doi:10.1021/acs.jced.5b00752"; }
+    liquidDensity { origin fitted; method "law fitted to published measurements"; source "doi:10.1016/j.jct.2005.02.005 doi:10.1016/j.jct.2006.02.008 doi:10.1021/je0301489"; }
     liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
-    liquidViscosity { origin fitted; method "law fitted to published measurements"; source "doi:10.1021/je0301489"; confidence measured; }
+    liquidViscosity { origin fitted; method "law fitted to published measurements"; source "doi:10.1021/je0301489"; }
     liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
     surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
     idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }

@@ -75,6 +75,8 @@ import subprocess
 import sys
 import tempfile
 from pathlib import Path
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import catalogue  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
 EXE = ROOT / "choupoProps"
@@ -165,7 +167,7 @@ def scal(t, k):
 
 def records():
     out = []
-    for f in sorted((ROOT / "data/standards/components").glob("*.dat")):
+    for f in catalogue.paths():
         t = strip(f.read_text())
         if not re.search(r"^\s*model\s+AmbroseWalton", t, re.M):
             continue

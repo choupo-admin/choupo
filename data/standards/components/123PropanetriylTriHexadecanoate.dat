@@ -62,7 +62,7 @@ groups
 provenance
 {
     MW { origin calculated; method "formula-sum"; }
-    Tm { origin measured; source "doi:10.1016/j.fluid.2005.12.017 doi:10.1016/j.fluid.2019.05.020 doi:10.1021/acs.jced.6b00355 doi:10.1021/acs.jced.8b01200 doi:10.1021/je101092j doi:10.1021/je200033b doi:10.1021/je900342a"; confidence measured; }
+    Tm { origin measured; source "doi:10.1016/j.fluid.2005.12.017 doi:10.1016/j.fluid.2019.05.020 doi:10.1021/acs.jced.6b00355 doi:10.1021/acs.jced.8b01200 doi:10.1021/je101092j doi:10.1021/je200033b doi:10.1021/je900342a"; }
     liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
     liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
     liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }

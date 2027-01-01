@@ -80,15 +80,15 @@ aliases     ( "bis(2-ethylhexyl) benzene-1,2-dicarboxylate" "bis(2-ethylhexyl) p
 provenance
 {
     MW { origin calculated; method "formula-sum"; }
-    Tc { origin measured; source "doi:10.1021/je060068f"; confidence measured; }
-    Pc { origin measured; source "doi:10.1021/je060068f"; confidence measured; }
+    Tc { origin measured; source "doi:10.1021/je060068f"; }
+    Pc { origin measured; source "doi:10.1021/je060068f"; }
     omega { origin derived; method "lee-kesler"; confidence screening; }
     Tb { origin derived; method "vapour-pressure law"; confidence screening; }
     HvapTb { origin derived; method "Clapeyron"; confidence screening; }
     vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
-    liquidDensity { origin fitted; method "law fitted to published measurements"; source "doi:10.1021/je900284z"; confidence measured; }
-    liquidHeatCapacity { origin fitted; method "law fitted to published measurements"; source "doi:10.1016/j.jct.2012.01.011"; confidence measured; }
-    liquidViscosity { origin fitted; method "law fitted to published measurements"; source "doi:10.1021/je4005245 doi:10.1021/je900284z"; confidence measured; }
+    liquidDensity { origin fitted; method "law fitted to published measurements"; source "doi:10.1021/je900284z"; }
+    liquidHeatCapacity { origin fitted; method "law fitted to published measurements"; source "doi:10.1016/j.jct.2012.01.011"; }
+    liquidViscosity { origin fitted; method "law fitted to published measurements"; source "doi:10.1021/je4005245 doi:10.1021/je900284z"; }
     liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
     dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
     s_298 { origin predictive; method "Choupo property networks"; confidence screening; }

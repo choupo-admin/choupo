@@ -46,7 +46,7 @@ aliases     ( "(3s,8s,9s,10r,13r,14s,17r)-17-[(2r,5r)-5-ethyl-6-methyl-heptan-2-
 provenance
 {
     MW { origin calculated; method "formula-sum"; }
-    Tm { origin measured; source "doi:10.1021/je800395m"; confidence measured; }
+    Tm { origin measured; source "doi:10.1021/je800395m"; }
     liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
     surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
     idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }

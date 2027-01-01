@@ -53,6 +53,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from record_reader import Block, PROPERTY_BLOCKS, laws_of, parse_file   # noqa: E402
+import catalogue
 from debt_registry import LAWS_WITHOUT_CHECK, LAWS_WITHOUT_CHECK_DEBT   # noqa: E402  ONE home
 from debt_registry import RECORDS_NOT_LOADABLE, RECORDS_NOT_LOADABLE_DEBT   # noqa: E402
 
@@ -87,7 +88,7 @@ def carries_check(block):
 def main():
     fails = []
     #  1. `preferred`, read from the records' shape.
-    for f in sorted((ROOT / "data/standards/components").glob("*.dat")):
+    for f in catalogue.paths():
         rec = parse_file(f)
         for prop in PROPERTY_BLOCKS:
             blk = rec.get(prop)

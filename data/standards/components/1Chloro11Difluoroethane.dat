@@ -87,8 +87,8 @@ aliases     ( "1-chloranyl-1,1-bis(fluoranyl)ethane" "chlorodifluoroethane" "hcf
 provenance
 {
     MW { origin calculated; method "formula-sum"; }
-    Tc { origin measured; source "doi:10.1021/je0201976"; confidence measured; }
-    Pc { origin measured; source "doi:10.1021/je0201976"; confidence measured; }
+    Tc { origin measured; source "doi:10.1021/je0201976"; }
+    Pc { origin measured; source "doi:10.1021/je0201976"; }
     omega { origin derived; method "lee-kesler"; confidence screening; }
     Tb { origin derived; method "vapour-pressure law"; confidence screening; }
     HvapTb { origin derived; method "Clapeyron"; confidence screening; }

@@ -213,9 +213,9 @@ LastLoad& lastLoad()
 
 int Database::confidenceRank(const std::string& w)
 {
-    static const char* words[] = { "measured", "project", "screening", "indicative" };
-    for (int i = 0; i < 4; ++i) if (w == words[i]) return i;
-    throw std::runtime_error("confidence '" + w + "' is not one of: measured, project, screening, indicative.");
+    static const char* words[] = { "project", "screening", "indicative" };
+    for (int i = 0; i < 3; ++i) if (w == words[i]) return i;
+    throw std::runtime_error("confidence '" + w + "' is not one of: project, screening, indicative.");
 }
 
 namespace {
@@ -233,17 +233,26 @@ std::map<std::string, int> confidences(const DictPtr& d)
     return out;
 }
 
+bool isPrediction(const DictPtr& d, const std::string& property)
+{
+    if (!d->found("provenance")) return false;
+    const auto p = d->subDict("provenance");
+    if (!p->found(property) || !std::holds_alternative<DictPtr>(p->entryValue(property))) return false;
+    const Origin o = originFromWord(p->subDict(property)->lookupWordOrDefault("origin", ""));
+    //  `derived` here is a number computed from the record's other predictions.
+    return o == Origin::predictive || o == Origin::estimated
+        || (o == Origin::derived && p->subDict(property)->found("confidence"));
+}
+
 //  A MEASUREMENT OF ONE'S OWN BEATS A PREDICTION, property by property: where
-//  the catalogue's value is predicted and data/local/ holds a surer one.
+//  the catalogue's value is a prediction and data/local/ holds one that is not.
 void preferLocalMeasurements(const DictPtr& dict, const fs::path& local, const std::string& name)
 {
     const auto l = Dictionary::fromFile(local.string());
-    const auto lc = confidences(l);
     std::string taken;
-    for (const auto& [k, rank] : confidences(dict))
+    for (const auto& k : dict->keys())
     {
-        const auto it = lc.find(k);
-        if (!l->found(k) || (it == lc.end() ? 0 : it->second) >= rank) continue;
+        if (!isPrediction(dict, k) || !l->found(k) || isPrediction(l, k)) continue;
         dict->insert(k, l->entryValue(k));
         dict->subDict("provenance")->erase(k);
         if (l->found("provenance") && l->subDict("provenance")->found(k))
@@ -260,17 +269,15 @@ void applyConfidence(const DictPtr& dict, const std::string& name)
     std::string used, refused;
     for (const auto& [k, rank] : confidences(dict))
     {
-        if (rank == 0) continue;
-        const auto entry = dict->subDict("provenance")->subDict(k);
-        const std::string word = entry->lookupWord("confidence");
-        if (rank <= Database::acceptedConfidence()) { used += (used.empty() ? "" : ", ") + k + " (" + word + ")"; continue; }
+        const std::string word = dict->subDict("provenance")->subDict(k)->lookupWord("confidence");
+        if (rank <= Database::acceptedConfidence()) { if (isPrediction(dict, k)) used += (used.empty() ? "" : ", ") + k + " (" + word + ")"; continue; }
         refused += (refused.empty() ? "" : ", ") + k + " (" + word + ")";
         //  The formation data are keys of one block; every other property is a key of the record.
         if (!dict->found(k) && dict->found("standardThermochemistry")) dict->subDict("standardThermochemistry")->erase(k);
         else dict->erase(k);
     }
     if (!used.empty() && announceOnce("predicted:" + name))
-        std::cerr << "[predicted] component '" << name << "': values not measured: " << used
+        std::cerr << "[predicted] component '" << name << "': predicted values, with their confidence: " << used
                   << ".  A value below `project` is for screening, not for a final design.\n";
     if (!refused.empty() && announceOnce("notAccepted:" + name))
         std::cerr << "[acceptedConfidence] component '" << name << "': absent from this case, below the"

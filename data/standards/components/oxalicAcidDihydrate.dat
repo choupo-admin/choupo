@@ -21,6 +21,6 @@ aliases     ( "ethanedioic acid;dihydrate" "ethanedioic acid, dihydrate" "ethane
 provenance
 {
     MW { origin calculated; method "formula-sum"; }
-    Tm { origin measured; source "doi:10.1016/j.tca.2016.10.016"; confidence measured; }
+    Tm { origin measured; source "doi:10.1016/j.tca.2016.10.016"; }
     groups { origin definition; method "groups cut from the molecular structure"; }
 }

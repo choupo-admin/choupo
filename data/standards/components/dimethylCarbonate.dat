@@ -115,7 +115,7 @@ surfaceTension
 provenance
 {
     liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
-    surfaceTension { origin fitted; method "law fitted to published measurements"; source "doi:10.1021/je301282p doi:10.1021/je800594e"; confidence measured; }
+    surfaceTension { origin fitted; method "law fitted to published measurements"; source "doi:10.1021/je301282p doi:10.1021/je800594e"; }
     uniquac
     {
         origin        definition;

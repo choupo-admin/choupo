@@ -80,12 +80,12 @@ provenance
     omega { origin derived; method "lee-kesler"; confidence screening; }
     Tb { origin derived; method "vapour-pressure law"; confidence screening; }
     HvapTb { origin derived; method "Clapeyron"; confidence screening; }
-    Tm { origin measured; source "doi:10.1016/j.jct.2014.03.029 doi:10.1016/j.jct.2018.04.009"; confidence measured; }
+    Tm { origin measured; source "doi:10.1016/j.jct.2014.03.029 doi:10.1016/j.jct.2018.04.009"; }
     vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
-    liquidDensity { origin fitted; method "law fitted to published measurements"; source "doi:10.1016/j.jct.2012.02.001 doi:10.1016/j.jct.2015.09.028"; confidence measured; }
-    liquidHeatCapacity { origin fitted; method "law fitted to published measurements"; source "doi:10.1016/j.jct.2014.03.029 doi:10.1016/j.jct.2015.09.028 doi:10.1016/j.jct.2018.04.009"; confidence measured; }
-    liquidViscosity { origin fitted; method "law fitted to published measurements"; source "doi:10.1016/j.jct.2012.02.001 doi:10.1016/j.jct.2015.09.028"; confidence measured; }
-    liquidThermalConductivity { origin fitted; method "law fitted to published measurements"; source "doi:10.1016/j.jct.2012.02.001"; confidence measured; }
+    liquidDensity { origin fitted; method "law fitted to published measurements"; source "doi:10.1016/j.jct.2012.02.001 doi:10.1016/j.jct.2015.09.028"; }
+    liquidHeatCapacity { origin fitted; method "law fitted to published measurements"; source "doi:10.1016/j.jct.2014.03.029 doi:10.1016/j.jct.2015.09.028 doi:10.1016/j.jct.2018.04.009"; }
+    liquidViscosity { origin fitted; method "law fitted to published measurements"; source "doi:10.1016/j.jct.2012.02.001 doi:10.1016/j.jct.2015.09.028"; }
+    liquidThermalConductivity { origin fitted; method "law fitted to published measurements"; source "doi:10.1016/j.jct.2012.02.001"; }
     surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
     idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
 }

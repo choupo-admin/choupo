@@ -88,16 +88,16 @@ aliases     ( "ethyl pentanoate" "valeric acid, ethyl ester" "pentanoic acid, et
 provenance
 {
     MW { origin calculated; method "formula-sum"; }
-    Tc { origin measured; source "doi:10.1021/je5002494"; confidence measured; }
-    Pc { origin measured; source "doi:10.1021/je5002494"; confidence measured; }
+    Tc { origin measured; source "doi:10.1021/je5002494"; }
+    Pc { origin measured; source "doi:10.1021/je5002494"; }
     omega { origin derived; method "lee-kesler"; confidence screening; }
-    Tb { origin measured; source "doi:10.1016/j.fluid.2014.03.008"; confidence measured; }
+    Tb { origin measured; source "doi:10.1016/j.fluid.2014.03.008"; }
     HvapTb { origin derived; method "Clapeyron"; confidence screening; }
-    vaporPressure { origin fitted; method "GRAPPA anchored to published measurements"; source "doi:10.1016/j.fluid.2014.03.008"; confidence measured; }
-    liquidDensity { origin fitted; method "law fitted to published measurements"; source "doi:10.1016/j.fluid.2014.03.008 doi:10.1016/j.fluid.2014.10.043 doi:10.1016/j.fluid.2016.08.041 doi:10.1016/j.jct.2005.03.020 doi:10.1016/j.jct.2012.03.011 doi:10.1021/je800251v"; confidence measured; }
+    vaporPressure { origin fitted; method "GRAPPA anchored to published measurements"; source "doi:10.1016/j.fluid.2014.03.008"; }
+    liquidDensity { origin fitted; method "law fitted to published measurements"; source "doi:10.1016/j.fluid.2014.03.008 doi:10.1016/j.fluid.2014.10.043 doi:10.1016/j.fluid.2016.08.041 doi:10.1016/j.jct.2005.03.020 doi:10.1016/j.jct.2012.03.011 doi:10.1021/je800251v"; }
     liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
     liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
-    liquidThermalConductivity { origin fitted; method "law fitted to published measurements"; source "doi:10.1016/j.jct.2019.06.014"; confidence measured; }
+    liquidThermalConductivity { origin fitted; method "law fitted to published measurements"; source "doi:10.1016/j.jct.2019.06.014"; }
     surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
     idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
     dHf_298 { origin predictive; method "joback"; confidence screening; }

@@ -92,15 +92,15 @@ provenance
     Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
     Pc { origin predictive; method "joback"; confidence screening; }
     omega { origin derived; method "lee-kesler"; confidence screening; }
-    Tb { origin measured; source "doi:10.1016/j.jct.2006.05.001"; confidence measured; }
+    Tb { origin measured; source "doi:10.1016/j.jct.2006.05.001"; }
     HvapTb { origin derived; method "Clapeyron"; confidence screening; }
-    Tm { origin measured; source "doi:10.1016/j.fluid.2005.07.009 doi:10.1016/j.fluid.2006.11.012 doi:10.1016/j.fluid.2010.12.008"; confidence measured; }
-    vaporPressure { origin fitted; method "GRAPPA anchored to published measurements"; source "doi:10.1016/j.jct.2006.05.001 doi:10.1016/j.jct.2018.12.030"; confidence measured; }
-    liquidDensity { origin fitted; method "law fitted to published measurements"; source "doi:10.1016/j.fluid.2019.02.006 doi:10.1016/j.jct.2006.05.001 doi:10.1016/j.jct.2008.09.018 doi:10.1016/j.jct.2011.10.023 doi:10.1016/j.jct.2012.10.023 doi:10.1016/j.jct.2012.11.015 doi:10.1016/j.jct.2012.12.003 doi:10.1016/j.jct.2016.12.019 doi:10.1016/j.jct.2017.11.003 doi:10.1016/j.tca.2014.01.027 doi:10.1021/acs.jced.6b00834 doi:10.1021/acs.jced.8b00201 doi:10.1021/acs.jced.8b00992 doi:10.1021/je0301895 doi:10.1021/je050116g doi:10.1021/je050200w doi:10.1021/je060353z doi:10.1021/je0604378 doi:10.1021/je100734t doi:10.1021/je101358p doi:10.1021/je400630f doi:10.1021/je800497u doi:10.1021/je9004933 doi:10.1021/je901043q doi:10.1021/je9010882"; confidence measured; }
-    liquidHeatCapacity { origin fitted; method "law fitted to published measurements"; source "doi:10.1016/j.fluid.2005.07.009"; confidence measured; }
-    liquidViscosity { origin fitted; method "law fitted to published measurements"; source "doi:10.1016/j.jct.2008.09.018 doi:10.1016/j.jct.2014.03.022 doi:10.1016/j.jct.2016.12.019 doi:10.1021/acs.jced.6b00834 doi:10.1021/acs.jced.8b00201 doi:10.1021/acs.jced.8b00524 doi:10.1021/acs.jced.8b00992 doi:10.1021/je050200w doi:10.1021/je060353z doi:10.1021/je800497u doi:10.1021/je901043q"; confidence measured; }
+    Tm { origin measured; source "doi:10.1016/j.fluid.2005.07.009 doi:10.1016/j.fluid.2006.11.012 doi:10.1016/j.fluid.2010.12.008"; }
+    vaporPressure { origin fitted; method "GRAPPA anchored to published measurements"; source "doi:10.1016/j.jct.2006.05.001 doi:10.1016/j.jct.2018.12.030"; }
+    liquidDensity { origin fitted; method "law fitted to published measurements"; source "doi:10.1016/j.fluid.2019.02.006 doi:10.1016/j.jct.2006.05.001 doi:10.1016/j.jct.2008.09.018 doi:10.1016/j.jct.2011.10.023 doi:10.1016/j.jct.2012.10.023 doi:10.1016/j.jct.2012.11.015 doi:10.1016/j.jct.2012.12.003 doi:10.1016/j.jct.2016.12.019 doi:10.1016/j.jct.2017.11.003 doi:10.1016/j.tca.2014.01.027 doi:10.1021/acs.jced.6b00834 doi:10.1021/acs.jced.8b00201 doi:10.1021/acs.jced.8b00992 doi:10.1021/je0301895 doi:10.1021/je050116g doi:10.1021/je050200w doi:10.1021/je060353z doi:10.1021/je0604378 doi:10.1021/je100734t doi:10.1021/je101358p doi:10.1021/je400630f doi:10.1021/je800497u doi:10.1021/je9004933 doi:10.1021/je901043q doi:10.1021/je9010882"; }
+    liquidHeatCapacity { origin fitted; method "law fitted to published measurements"; source "doi:10.1016/j.fluid.2005.07.009"; }
+    liquidViscosity { origin fitted; method "law fitted to published measurements"; source "doi:10.1016/j.jct.2008.09.018 doi:10.1016/j.jct.2014.03.022 doi:10.1016/j.jct.2016.12.019 doi:10.1021/acs.jced.6b00834 doi:10.1021/acs.jced.8b00201 doi:10.1021/acs.jced.8b00524 doi:10.1021/acs.jced.8b00992 doi:10.1021/je050200w doi:10.1021/je060353z doi:10.1021/je800497u doi:10.1021/je901043q"; }
     liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
-    surfaceTension { origin fitted; method "law fitted to published measurements"; source "doi:10.1016/j.jct.2014.03.022"; confidence measured; }
+    surfaceTension { origin fitted; method "law fitted to published measurements"; source "doi:10.1016/j.jct.2014.03.022"; }
     idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
     dHf_298 { origin predictive; method "joback"; confidence screening; }
     s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-111920.0"; }

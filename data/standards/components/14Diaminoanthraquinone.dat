@@ -17,6 +17,6 @@ liquidHeatCapacity
 provenance
 {
     MW { origin calculated; method "formula-sum"; }
-    Tm { origin measured; source "doi:10.1021/je8003673"; confidence measured; }
+    Tm { origin measured; source "doi:10.1021/je8003673"; }
     liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
 }

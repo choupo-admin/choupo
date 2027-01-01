@@ -88,15 +88,15 @@ aliases     ( "n-butylbutan-1-amine" "di-n-butylamine" "1-butanamine, n-butyl-" 
 provenance
 {
     MW { origin calculated; method "formula-sum"; }
-    Tc { origin measured; source "doi:10.1021/je0341357"; confidence measured; }
+    Tc { origin measured; source "doi:10.1021/je0341357"; }
     Pc { origin predictive; method "joback"; confidence screening; }
     omega { origin derived; method "lee-kesler"; confidence screening; }
     Tb { origin derived; method "vapour-pressure law"; confidence screening; }
     HvapTb { origin derived; method "Clapeyron"; confidence screening; }
     vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
-    liquidDensity { origin fitted; method "law fitted to published measurements"; source "doi:10.1007/s10765-009-0593-3 doi:10.1016/j.fluid.2013.01.011 doi:10.1016/j.fluid.2019.112283 doi:10.1016/j.jct.2005.12.007 doi:10.1016/j.jct.2011.05.003 doi:10.1016/j.jct.2015.09.002 doi:10.1016/j.jct.2018.12.012 doi:10.1016/j.tca.2004.08.013 doi:10.1016/j.tca.2009.02.005 doi:10.1016/j.tca.2010.09.004 doi:10.1021/acs.jced.5b00802"; confidence measured; }
+    liquidDensity { origin fitted; method "law fitted to published measurements"; source "doi:10.1007/s10765-009-0593-3 doi:10.1016/j.fluid.2013.01.011 doi:10.1016/j.fluid.2019.112283 doi:10.1016/j.jct.2005.12.007 doi:10.1016/j.jct.2011.05.003 doi:10.1016/j.jct.2015.09.002 doi:10.1016/j.jct.2018.12.012 doi:10.1016/j.tca.2004.08.013 doi:10.1016/j.tca.2009.02.005 doi:10.1016/j.tca.2010.09.004 doi:10.1021/acs.jced.5b00802"; }
     liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
-    liquidViscosity { origin fitted; method "law fitted to published measurements"; source "doi:10.1016/j.jct.2005.12.007 doi:10.1016/j.tca.2004.08.013 doi:10.1016/j.tca.2009.02.005"; confidence measured; }
+    liquidViscosity { origin fitted; method "law fitted to published measurements"; source "doi:10.1016/j.jct.2005.12.007 doi:10.1016/j.tca.2004.08.013 doi:10.1016/j.tca.2009.02.005"; }
     liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
     surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
     idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }

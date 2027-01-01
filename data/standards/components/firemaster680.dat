@@ -31,7 +31,7 @@ aliases     ( "1,3,5-tris(bromanyl)-2-[2-[2,4,6-tris(bromanyl)phenoxy]ethoxy]ben
 provenance
 {
     MW { origin calculated; method "formula-sum"; }
-    Tm { origin measured; source "doi:10.1021/je400520e"; confidence measured; }
+    Tm { origin measured; source "doi:10.1021/je400520e"; }
     idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
     dHf_298 { origin predictive; method "joback"; confidence screening; }
     s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=109960.0"; }

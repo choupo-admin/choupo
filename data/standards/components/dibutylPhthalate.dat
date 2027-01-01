@@ -80,13 +80,13 @@ aliases     ( "dibutyl benzene-1,2-dicarboxylate" "di-n-butyl phthalate" "n-buty
 provenance
 {
     MW { origin calculated; method "formula-sum"; }
-    Tc { origin measured; source "doi:10.1021/je060068f"; confidence measured; }
-    Pc { origin measured; source "doi:10.1021/je060068f"; confidence measured; }
+    Tc { origin measured; source "doi:10.1021/je060068f"; }
+    Pc { origin measured; source "doi:10.1021/je060068f"; }
     omega { origin derived; method "lee-kesler"; confidence screening; }
-    Tb { origin measured; source "doi:10.1016/j.jct.2005.03.003 doi:10.1016/j.jct.2007.01.013"; confidence measured; }
+    Tb { origin measured; source "doi:10.1016/j.jct.2005.03.003 doi:10.1016/j.jct.2007.01.013"; }
     HvapTb { origin derived; method "Clapeyron"; confidence screening; }
-    vaporPressure { origin fitted; method "GRAPPA anchored to published measurements"; source "doi:10.1016/j.jct.2005.03.003 doi:10.1016/j.jct.2007.01.013"; confidence measured; }
-    liquidDensity { origin fitted; method "law fitted to published measurements"; source "doi:10.1016/j.jct.2005.03.003 doi:10.1016/j.jct.2007.01.013 doi:10.1016/j.jct.2018.12.016 doi:10.1021/je060025z"; confidence measured; }
+    vaporPressure { origin fitted; method "GRAPPA anchored to published measurements"; source "doi:10.1016/j.jct.2005.03.003 doi:10.1016/j.jct.2007.01.013"; }
+    liquidDensity { origin fitted; method "law fitted to published measurements"; source "doi:10.1016/j.jct.2005.03.003 doi:10.1016/j.jct.2007.01.013 doi:10.1016/j.jct.2018.12.016 doi:10.1021/je060025z"; }
     liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
     liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
     liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }

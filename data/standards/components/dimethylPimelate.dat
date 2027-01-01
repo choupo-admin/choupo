@@ -89,8 +89,8 @@ aliases     ( "dimethyl heptanedioate" "heptanedioic acid, dimethyl ester" "pime
 provenance
 {
     MW { origin calculated; method "formula-sum"; }
-    Tc { origin measured; source "doi:10.1021/je0602418"; confidence measured; }
-    Pc { origin measured; source "doi:10.1021/je0602418"; confidence measured; }
+    Tc { origin measured; source "doi:10.1021/je0602418"; }
+    Pc { origin measured; source "doi:10.1021/je0602418"; }
     omega { origin derived; method "lee-kesler"; confidence screening; }
     Tb { origin derived; method "vapour-pressure law"; confidence screening; }
     HvapTb { origin derived; method "Clapeyron"; confidence screening; }

@@ -89,17 +89,17 @@ aliases     ( "butyl prop-2-enoate" "n-butyl acrylate" "acrylic acid butyl ester
 provenance
 {
     MW { origin calculated; method "formula-sum"; }
-    Tc { origin measured; source "doi:10.1021/je060269j"; confidence measured; }
-    Pc { origin measured; source "doi:10.1021/je060269j"; confidence measured; }
+    Tc { origin measured; source "doi:10.1021/je060269j"; }
+    Pc { origin measured; source "doi:10.1021/je060269j"; }
     omega { origin derived; method "lee-kesler"; confidence screening; }
     Tb { origin derived; method "vapour-pressure law"; confidence screening; }
     HvapTb { origin derived; method "Clapeyron"; confidence screening; }
-    vaporPressure { origin fitted; method "GRAPPA anchored to published measurements"; source "doi:10.1021/je060269j doi:10.1021/je301333b"; confidence measured; }
-    liquidDensity { origin fitted; method "law fitted to published measurements"; source "doi:10.1007/s10765-005-5571-9 doi:10.1007/s10765-009-0562-x doi:10.1007/s10765-010-0768-y doi:10.1016/j.jct.2006.05.012 doi:10.1016/j.jct.2012.10.015 doi:10.1021/je301333b"; confidence measured; }
+    vaporPressure { origin fitted; method "GRAPPA anchored to published measurements"; source "doi:10.1021/je060269j doi:10.1021/je301333b"; }
+    liquidDensity { origin fitted; method "law fitted to published measurements"; source "doi:10.1007/s10765-005-5571-9 doi:10.1007/s10765-009-0562-x doi:10.1007/s10765-010-0768-y doi:10.1016/j.jct.2006.05.012 doi:10.1016/j.jct.2012.10.015 doi:10.1021/je301333b"; }
     liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
-    liquidViscosity { origin fitted; method "law fitted to published measurements"; source "doi:10.1007/s10765-009-0562-x doi:10.1021/je301333b"; confidence measured; }
+    liquidViscosity { origin fitted; method "law fitted to published measurements"; source "doi:10.1007/s10765-009-0562-x doi:10.1021/je301333b"; }
     liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
-    surfaceTension { origin fitted; method "law fitted to published measurements"; source "doi:10.1021/je301333b"; confidence measured; }
+    surfaceTension { origin fitted; method "law fitted to published measurements"; source "doi:10.1021/je301333b"; }
     idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
     dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
     s_298 { origin predictive; method "Choupo property networks"; confidence screening; }

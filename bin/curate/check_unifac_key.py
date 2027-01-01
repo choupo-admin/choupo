@@ -8,6 +8,9 @@
 WHY THIS EXISTS.  ChemSep gives a compound's UNIFAC decomposition as subgroup
 IDS; Choupo names its subgroups.  Nothing in the ChemSep distribution carries
 the key -- so the tempting move is to write the classic Fredenslund numbering
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import catalogue  # noqa: E402
 from memory.  It is wrong: ChemSep numbers water 17 and methanol 16 where the
 classic table has 16 and 15.  A remembered key maps ethanol's OH onto a
 neighbouring group and yields an activity coefficient that looks perfectly
@@ -131,7 +134,7 @@ def cas_of(text):
 
 def main() -> int:
     fails, notes, notrun = [], [], []
-    records = {p: p.read_text(errors="ignore") for p in sorted(COMP.glob("*.dat"))}
+    records = {p: p.read_text(errors="ignore") for p in catalogue.paths()}
     imported = {p: t for p, t in records.items() if MARK in t}
 
     # ---- (a) one home ----------------------------------------------------

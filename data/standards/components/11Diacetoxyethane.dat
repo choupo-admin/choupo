@@ -88,12 +88,12 @@ aliases     ( "1-acetyloxyethyl ethanoate" "ethylidene diacetate" "1,1-ethanedio
 provenance
 {
     MW { origin calculated; method "formula-sum"; }
-    Tc { origin measured; source "doi:10.1021/je060269j"; confidence measured; }
-    Pc { origin measured; source "doi:10.1021/je060269j"; confidence measured; }
+    Tc { origin measured; source "doi:10.1021/je060269j"; }
+    Pc { origin measured; source "doi:10.1021/je060269j"; }
     omega { origin derived; method "lee-kesler"; confidence screening; }
     Tb { origin derived; method "vapour-pressure law"; confidence screening; }
     HvapTb { origin derived; method "Clapeyron"; confidence screening; }
-    vaporPressure { origin fitted; method "GRAPPA anchored to published measurements"; source "doi:10.1021/je060269j"; confidence measured; }
+    vaporPressure { origin fitted; method "GRAPPA anchored to published measurements"; source "doi:10.1021/je060269j"; }
     liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
     liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
     liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }

@@ -88,15 +88,15 @@ aliases     ( "propan-1-amine" "1-propanamine" "1-aminopropane" "n-propylamine" 
 provenance
 {
     MW { origin calculated; method "formula-sum"; }
-    Tc { origin measured; source "doi:10.1021/je0341357"; confidence measured; }
+    Tc { origin measured; source "doi:10.1021/je0341357"; }
     Pc { origin predictive; method "joback"; confidence screening; }
     omega { origin derived; method "lee-kesler"; confidence screening; }
     Tb { origin derived; method "vapour-pressure law"; confidence screening; }
     HvapTb { origin derived; method "Clapeyron"; confidence screening; }
     vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
-    liquidDensity { origin fitted; method "law fitted to published measurements"; source "doi:10.1007/s10765-006-0047-0 doi:10.1016/j.jct.2010.05.009 doi:10.1016/j.jct.2015.09.002 doi:10.1016/j.jct.2016.12.016 doi:10.1016/j.tca.2004.08.013 doi:10.1016/j.tca.2006.08.006 doi:10.1016/j.tca.2009.02.005 doi:10.1021/je900597n"; confidence measured; }
+    liquidDensity { origin fitted; method "law fitted to published measurements"; source "doi:10.1007/s10765-006-0047-0 doi:10.1016/j.jct.2010.05.009 doi:10.1016/j.jct.2015.09.002 doi:10.1016/j.jct.2016.12.016 doi:10.1016/j.tca.2004.08.013 doi:10.1016/j.tca.2006.08.006 doi:10.1016/j.tca.2009.02.005 doi:10.1021/je900597n"; }
     liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
-    liquidViscosity { origin fitted; method "law fitted to published measurements"; source "doi:10.1016/j.jct.2010.05.009 doi:10.1016/j.tca.2004.08.013 doi:10.1016/j.tca.2009.02.005"; confidence measured; }
+    liquidViscosity { origin fitted; method "law fitted to published measurements"; source "doi:10.1016/j.jct.2010.05.009 doi:10.1016/j.tca.2004.08.013 doi:10.1016/j.tca.2009.02.005"; }
     liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
     surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
     idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }

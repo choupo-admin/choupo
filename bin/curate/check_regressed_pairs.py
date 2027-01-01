@@ -249,6 +249,8 @@ import shutil
 import subprocess
 import sys
 import tempfile
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import catalogue  # noqa: E402
 import threading
 from pathlib import Path
 
@@ -1193,7 +1195,7 @@ def check_vapour_pressures(tmp, fails, not_run, fetched):
     """Arm (i).  Returns the list of records reproduced."""
     done = []
     recs = []
-    for p in sorted(STD_COMP.glob("*.dat")):
+    for p in catalogue.paths():
         ent = vp_entry(p.read_text())
         if ent is None:
             continue

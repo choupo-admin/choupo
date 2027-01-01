@@ -80,15 +80,15 @@ aliases     ( "2-[2-[2-[2-(2-hydroxyethyloxy)ethoxy]ethoxy]ethoxy]ethanol" "3,6,
 provenance
 {
     MW { origin calculated; method "formula-sum"; }
-    Tc { origin measured; source "doi:10.1016/j.fluid.2018.05.011"; confidence measured; }
-    Pc { origin measured; source "doi:10.1016/j.fluid.2018.05.011"; confidence measured; }
+    Tc { origin measured; source "doi:10.1016/j.fluid.2018.05.011"; }
+    Pc { origin measured; source "doi:10.1016/j.fluid.2018.05.011"; }
     omega { origin derived; method "lee-kesler"; confidence screening; }
     Tb { origin derived; method "vapour-pressure law"; confidence screening; }
     HvapTb { origin derived; method "Clapeyron"; confidence screening; }
-    Tm { origin measured; source "doi:10.1021/acs.jced.9b00140"; confidence measured; }
+    Tm { origin measured; source "doi:10.1021/acs.jced.9b00140"; }
     vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
-    liquidDensity { origin fitted; method "law fitted to published measurements"; source "doi:10.1016/j.fluid.2017.01.003"; confidence measured; }
-    liquidHeatCapacity { origin fitted; method "law fitted to published measurements"; source "doi:10.1021/acs.jced.9b00140"; confidence measured; }
+    liquidDensity { origin fitted; method "law fitted to published measurements"; source "doi:10.1016/j.fluid.2017.01.003"; }
+    liquidHeatCapacity { origin fitted; method "law fitted to published measurements"; source "doi:10.1021/acs.jced.9b00140"; }
     liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
     liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
     idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }

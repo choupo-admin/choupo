@@ -88,15 +88,15 @@ aliases     ( "pentane-1,5-diol" "pentamethylene glycol" "pentylene glycol" "1,5
 provenance
 {
     MW { origin calculated; method "formula-sum"; }
-    Tc { origin measured; source "doi:10.1016/j.fluid.2013.06.048"; confidence measured; }
-    Pc { origin measured; source "doi:10.1016/j.fluid.2013.06.048"; confidence measured; }
+    Tc { origin measured; source "doi:10.1016/j.fluid.2013.06.048"; }
+    Pc { origin measured; source "doi:10.1016/j.fluid.2013.06.048"; }
     omega { origin derived; method "lee-kesler"; confidence screening; }
     Tb { origin derived; method "vapour-pressure law"; confidence screening; }
     HvapTb { origin derived; method "Clapeyron"; confidence screening; }
     vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
-    liquidDensity { origin fitted; method "law fitted to published measurements"; source "doi:10.1016/j.jct.2006.10.004 doi:10.1016/j.jct.2017.06.001 doi:10.1021/acs.jced.6b00526"; confidence measured; }
-    liquidHeatCapacity { origin fitted; method "law fitted to published measurements"; source "doi:10.1021/je800356x"; confidence measured; }
-    liquidViscosity { origin fitted; method "law fitted to published measurements"; source "doi:10.1016/j.jct.2006.10.004 doi:10.1021/acs.jced.6b00526"; confidence measured; }
+    liquidDensity { origin fitted; method "law fitted to published measurements"; source "doi:10.1016/j.jct.2006.10.004 doi:10.1016/j.jct.2017.06.001 doi:10.1021/acs.jced.6b00526"; }
+    liquidHeatCapacity { origin fitted; method "law fitted to published measurements"; source "doi:10.1021/je800356x"; }
+    liquidViscosity { origin fitted; method "law fitted to published measurements"; source "doi:10.1016/j.jct.2006.10.004 doi:10.1021/acs.jced.6b00526"; }
     liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
     surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
     idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }

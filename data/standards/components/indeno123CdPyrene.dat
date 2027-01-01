@@ -40,7 +40,7 @@ aliases     ( "o-phenylenepyrene" "1,10-(1,2-phenylene)pyrene" "indeno(1,2,3-cd)
 provenance
 {
     MW { origin calculated; method "formula-sum"; }
-    Tm { origin measured; source "doi:10.1016/j.jct.2011.05.030"; confidence measured; }
+    Tm { origin measured; source "doi:10.1016/j.jct.2011.05.030"; }
     surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
     idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
     dHf_298 { origin predictive; method "joback"; confidence screening; }

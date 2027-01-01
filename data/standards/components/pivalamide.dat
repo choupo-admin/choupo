@@ -94,7 +94,7 @@ provenance
     omega { origin derived; method "lee-kesler"; confidence screening; }
     Tb { origin derived; method "vapour-pressure law"; confidence screening; }
     HvapTb { origin derived; method "Clapeyron"; confidence screening; }
-    Tm { origin measured; source "doi:10.1021/je700662a"; confidence measured; }
+    Tm { origin measured; source "doi:10.1021/je700662a"; }
     vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
     liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
     liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }

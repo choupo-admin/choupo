@@ -80,16 +80,16 @@ aliases     ( "1-methoxy-2-(2-methoxyethoxy)ethane" "bis(2-methoxyethyl) ether" 
 provenance
 {
     MW { origin calculated; method "formula-sum"; }
-    Tc { origin measured; source "doi:10.1021/acs.jced.8b00298"; confidence measured; }
-    Pc { origin measured; source "doi:10.1021/acs.jced.8b00298"; confidence measured; }
+    Tc { origin measured; source "doi:10.1021/acs.jced.8b00298"; }
+    Pc { origin measured; source "doi:10.1021/acs.jced.8b00298"; }
     omega { origin derived; method "lee-kesler"; confidence screening; }
     Tb { origin derived; method "vapour-pressure law"; confidence screening; }
     HvapTb { origin derived; method "Clapeyron"; confidence screening; }
     vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
-    liquidDensity { origin fitted; method "law fitted to published measurements"; source "doi:10.1016/j.fluid.2010.08.014 doi:10.1016/j.fluid.2017.08.016 doi:10.1016/j.jct.2005.02.011 doi:10.1016/j.jct.2007.06.002 doi:10.1016/j.jct.2008.09.006 doi:10.1016/j.jct.2010.09.008 doi:10.1021/acs.jced.5b00662 doi:10.1021/acs.jced.7b00176 doi:10.1021/je0302304 doi:10.1021/je0340304 doi:10.1021/je100757w doi:10.1021/je101361u doi:10.1021/je500389t doi:10.1021/je901072c"; confidence measured; }
+    liquidDensity { origin fitted; method "law fitted to published measurements"; source "doi:10.1016/j.fluid.2010.08.014 doi:10.1016/j.fluid.2017.08.016 doi:10.1016/j.jct.2005.02.011 doi:10.1016/j.jct.2007.06.002 doi:10.1016/j.jct.2008.09.006 doi:10.1016/j.jct.2010.09.008 doi:10.1021/acs.jced.5b00662 doi:10.1021/acs.jced.7b00176 doi:10.1021/je0302304 doi:10.1021/je0340304 doi:10.1021/je100757w doi:10.1021/je101361u doi:10.1021/je500389t doi:10.1021/je901072c"; }
     liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
-    liquidViscosity { origin fitted; method "law fitted to published measurements"; source "doi:10.1016/j.fluid.2010.08.014 doi:10.1021/acs.jced.5b00662 doi:10.1021/je500389t"; confidence measured; }
-    liquidThermalConductivity { origin fitted; method "law fitted to published measurements"; source "doi:10.1021/je900641w"; confidence measured; }
+    liquidViscosity { origin fitted; method "law fitted to published measurements"; source "doi:10.1016/j.fluid.2010.08.014 doi:10.1021/acs.jced.5b00662 doi:10.1021/je500389t"; }
+    liquidThermalConductivity { origin fitted; method "law fitted to published measurements"; source "doi:10.1021/je900641w"; }
     idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
     dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
     s_298 { origin predictive; method "Choupo property networks"; confidence screening; }

@@ -83,13 +83,13 @@ aliases     ( "anthracin" "paranaphthalene" "green oil" "tetra olive n2g" "anthr
 provenance
 {
     MW { origin calculated; method "formula-sum"; }
-    Tc { origin measured; source "doi:10.1016/j.jct.2014.09.004"; confidence measured; }
-    Pc { origin measured; source "doi:10.1016/j.jct.2014.09.004"; confidence measured; }
+    Tc { origin measured; source "doi:10.1016/j.jct.2014.09.004"; }
+    Pc { origin measured; source "doi:10.1016/j.jct.2014.09.004"; }
     omega { origin derived; method "lee-kesler"; confidence screening; }
     Tb { origin derived; method "vapour-pressure law"; confidence screening; }
     HvapTb { origin derived; method "Clapeyron"; confidence screening; }
-    Tm { origin measured; source "doi:10.1016/j.fluid.2012.12.036 doi:10.1016/j.jct.2015.06.021 doi:10.1016/j.tca.2012.04.032 doi:10.1016/j.tca.2017.06.024 doi:10.1021/acs.jced.7b01034 doi:10.1021/acs.jced.9b00234 doi:10.1021/je060380p doi:10.1021/je1001945"; confidence measured; }
-    vaporPressure { origin fitted; method "GRAPPA anchored to published measurements"; source "doi:10.1021/je800091s"; confidence measured; }
+    Tm { origin measured; source "doi:10.1016/j.fluid.2012.12.036 doi:10.1016/j.jct.2015.06.021 doi:10.1016/j.tca.2012.04.032 doi:10.1016/j.tca.2017.06.024 doi:10.1021/acs.jced.7b01034 doi:10.1021/acs.jced.9b00234 doi:10.1021/je060380p doi:10.1021/je1001945"; }
+    vaporPressure { origin fitted; method "GRAPPA anchored to published measurements"; source "doi:10.1021/je800091s"; }
     liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
     liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
     liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }

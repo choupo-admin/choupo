@@ -89,7 +89,7 @@ aliases     ( "1-octoxyoctane" "di-n-octyl ether" "dioctyl ether" "n-octyl ether
 provenance
 {
     MW { origin calculated; method "formula-sum"; }
-    Tc { origin measured; source "doi:10.1016/j.jct.2013.09.019 doi:10.1021/acs.jced.8b00298"; confidence measured; }
+    Tc { origin measured; source "doi:10.1016/j.jct.2013.09.019 doi:10.1021/acs.jced.8b00298"; }
     Pc { origin predictive; method "joback"; confidence screening; }
     omega { origin derived; method "lee-kesler"; confidence screening; }
     Tb { origin derived; method "vapour-pressure law"; confidence screening; }

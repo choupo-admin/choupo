@@ -80,8 +80,8 @@ aliases     ( "1-decoxydecane" "didecyl ether" "decane, 1,1'-oxybis-" "capric et
 provenance
 {
     MW { origin calculated; method "formula-sum"; }
-    Tc { origin measured; source "doi:10.1016/j.jct.2013.09.019"; confidence measured; }
-    Pc { origin measured; source "doi:10.1016/j.jct.2013.09.019"; confidence measured; }
+    Tc { origin measured; source "doi:10.1016/j.jct.2013.09.019"; }
+    Pc { origin measured; source "doi:10.1016/j.jct.2013.09.019"; }
     omega { origin derived; method "lee-kesler"; confidence screening; }
     Tb { origin derived; method "vapour-pressure law"; confidence screening; }
     HvapTb { origin derived; method "Clapeyron"; confidence screening; }

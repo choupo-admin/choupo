@@ -143,7 +143,7 @@ surfaceTension
 
 provenance
 {
-    liquidDensity { origin fitted; method "law fitted to published measurements"; source "doi:10.1021/je300810p"; confidence measured; }
+    liquidDensity { origin fitted; method "law fitted to published measurements"; source "doi:10.1021/je300810p"; }
     liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
     liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
     liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }

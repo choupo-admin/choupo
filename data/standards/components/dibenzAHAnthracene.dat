@@ -41,7 +41,7 @@ aliases     ( "naphtho[1,2-b]phenanthrene" "dibenzo[a,h]anthracene" "benzo[k]tet
 provenance
 {
     MW { origin calculated; method "formula-sum"; }
-    Tm { origin measured; source "doi:10.1016/j.jct.2011.05.030"; confidence measured; }
+    Tm { origin measured; source "doi:10.1016/j.jct.2011.05.030"; }
     surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
     idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
     dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }

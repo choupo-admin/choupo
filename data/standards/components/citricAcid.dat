@@ -97,8 +97,8 @@ groups
 
 provenance
 {
-    Tm { origin measured; source "doi:10.1016/j.tca.2012.09.024 doi:10.1021/acs.jced.8b00064"; confidence measured; }
-    liquidHeatCapacity { origin fitted; method "law fitted to published measurements"; source "doi:10.1021/acs.jced.8b00064"; confidence measured; }
+    Tm { origin measured; source "doi:10.1016/j.tca.2012.09.024 doi:10.1021/acs.jced.8b00064"; }
+    liquidHeatCapacity { origin fitted; method "law fitted to published measurements"; source "doi:10.1021/acs.jced.8b00064"; }
     surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
     idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
     groups { origin definition; method "groups cut from the molecular structure"; }

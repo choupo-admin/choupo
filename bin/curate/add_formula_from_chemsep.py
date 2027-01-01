@@ -15,6 +15,9 @@ place.  The source the records were imported from,
 `thirdParty/chemsep/chemsep1.xml` (Artistic License 2.0), carries a
 STRUCTURE formula for each compound ("CHCl2CH2Cl", "(CH3)2CHOH"), from which
 the elemental formula follows by counting -- a derivation, not a new datum,
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import catalogue  # noqa: E402
 from the same licensed source the rest of the record came from.
 
 WHAT IT DOES, and what it refuses.  For each standards record with a CAS and
@@ -141,7 +144,7 @@ def main() -> int:
     weights = atomic_weights()
     cs = chemsep_by_cas()
     written, refused, skipped = [], [], 0
-    for p in sorted(STD.glob("*.dat")):
+    for p in catalogue.paths():
         text = p.read_text(errors="ignore")
         if re.search(r"^\s*formula\s", text, re.M):
             skipped += 1

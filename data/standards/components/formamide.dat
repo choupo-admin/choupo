@@ -74,11 +74,11 @@ provenance
     omega { origin derived; method "lee-kesler"; confidence screening; }
     Tb { origin derived; method "vapour-pressure law"; confidence screening; }
     HvapTb { origin derived; method "Clapeyron"; confidence screening; }
-    Tm { origin measured; source "doi:10.1016/j.fluid.2007.07.065"; confidence measured; }
-    vaporPressure { origin fitted; method "GRAPPA anchored to published measurements"; source "doi:10.1021/je200683f doi:10.1021/je700517f"; confidence measured; }
-    liquidDensity { origin fitted; method "law fitted to published measurements"; source "doi:10.1007/s10765-016-2096-3 doi:10.1016/j.fluid.2015.04.001 doi:10.1016/j.jct.2005.07.012 doi:10.1016/j.jct.2006.01.015 doi:10.1016/j.jct.2007.05.015 doi:10.1016/j.jct.2008.05.010 doi:10.1016/j.jct.2012.04.024 doi:10.1016/j.jct.2013.09.043 doi:10.1016/j.jct.2013.12.006 doi:10.1016/j.jct.2014.05.013 doi:10.1016/j.tca.2007.07.008 doi:10.1016/j.tca.2012.03.001 doi:10.1016/j.tca.2012.11.004 doi:10.1016/j.tca.2013.02.010 doi:10.1021/acs.jced.5b00670 doi:10.1021/acs.jced.6b00786 doi:10.1021/acs.jced.9b00794 doi:10.1021/je400536f doi:10.1021/je700026d doi:10.1021/je700517f"; confidence measured; }
-    liquidHeatCapacity { origin fitted; method "law fitted to published measurements"; source "doi:10.1016/j.jct.2013.12.006"; confidence measured; }
-    liquidViscosity { origin fitted; method "law fitted to published measurements"; source "doi:10.1016/j.fluid.2007.12.007 doi:10.1016/j.jct.2013.09.043 doi:10.1016/j.tca.2012.03.001 doi:10.1021/acs.jced.5b00670 doi:10.1021/je400536f doi:10.1021/je500284p doi:10.1021/je700026d doi:10.1021/je700517f"; confidence measured; }
+    Tm { origin measured; source "doi:10.1016/j.fluid.2007.07.065"; }
+    vaporPressure { origin fitted; method "GRAPPA anchored to published measurements"; source "doi:10.1021/je200683f doi:10.1021/je700517f"; }
+    liquidDensity { origin fitted; method "law fitted to published measurements"; source "doi:10.1007/s10765-016-2096-3 doi:10.1016/j.fluid.2015.04.001 doi:10.1016/j.jct.2005.07.012 doi:10.1016/j.jct.2006.01.015 doi:10.1016/j.jct.2007.05.015 doi:10.1016/j.jct.2008.05.010 doi:10.1016/j.jct.2012.04.024 doi:10.1016/j.jct.2013.09.043 doi:10.1016/j.jct.2013.12.006 doi:10.1016/j.jct.2014.05.013 doi:10.1016/j.tca.2007.07.008 doi:10.1016/j.tca.2012.03.001 doi:10.1016/j.tca.2012.11.004 doi:10.1016/j.tca.2013.02.010 doi:10.1021/acs.jced.5b00670 doi:10.1021/acs.jced.6b00786 doi:10.1021/acs.jced.9b00794 doi:10.1021/je400536f doi:10.1021/je700026d doi:10.1021/je700517f"; }
+    liquidHeatCapacity { origin fitted; method "law fitted to published measurements"; source "doi:10.1016/j.jct.2013.12.006"; }
+    liquidViscosity { origin fitted; method "law fitted to published measurements"; source "doi:10.1016/j.fluid.2007.12.007 doi:10.1016/j.jct.2013.09.043 doi:10.1016/j.tca.2012.03.001 doi:10.1021/acs.jced.5b00670 doi:10.1021/je400536f doi:10.1021/je500284p doi:10.1021/je700026d doi:10.1021/je700517f"; }
     liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
     surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
 }

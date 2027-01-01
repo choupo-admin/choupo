@@ -90,12 +90,12 @@ aliases     ( "1,12-dodecanedicarboxylic acid" "tetradecane-1,14-dioic acid" "1,
 provenance
 {
     MW { origin calculated; method "formula-sum"; }
-    Tc { origin measured; source "doi:10.1021/je0498356"; confidence measured; }
-    Pc { origin measured; source "doi:10.1021/je0498356"; confidence measured; }
+    Tc { origin measured; source "doi:10.1021/je0498356"; }
+    Pc { origin measured; source "doi:10.1021/je0498356"; }
     omega { origin derived; method "lee-kesler"; confidence screening; }
     Tb { origin derived; method "vapour-pressure law"; confidence screening; }
     HvapTb { origin derived; method "Clapeyron"; confidence screening; }
-    Tm { origin measured; source "doi:10.1016/j.jct.2004.12.011"; confidence measured; }
+    Tm { origin measured; source "doi:10.1016/j.jct.2004.12.011"; }
     vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
     liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
     liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }

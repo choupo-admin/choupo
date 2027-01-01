@@ -39,7 +39,7 @@ aliases     ( "(2s)-2-(4-methoxy-3-oxidanyl-phenyl)-5,7-bis(oxidanyl)-2,3-dihydr
 provenance
 {
     MW { origin calculated; method "formula-sum"; }
-    Tm { origin measured; source "doi:10.1021/je7001094"; confidence measured; }
+    Tm { origin measured; source "doi:10.1021/je7001094"; }
     surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
     idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
     dHf_298 { origin predictive; method "joback"; confidence screening; }

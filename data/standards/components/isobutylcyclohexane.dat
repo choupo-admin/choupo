@@ -89,7 +89,7 @@ aliases     ( "2-methylpropylcyclohexane" "cyclohexane, isobutyl-" "cyclohexane,
 provenance
 {
     MW { origin calculated; method "formula-sum"; }
-    Tc { origin measured; source "doi:10.1021/je0341357"; confidence measured; }
+    Tc { origin measured; source "doi:10.1021/je0341357"; }
     Pc { origin predictive; method "joback"; confidence screening; }
     omega { origin derived; method "lee-kesler"; confidence screening; }
     Tb { origin derived; method "vapour-pressure law"; confidence screening; }

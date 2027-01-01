@@ -20,6 +20,6 @@ surfaceTension
 provenance
 {
     MW { origin calculated; method "formula-sum"; }
-    Tm { origin measured; source "doi:10.1021/je700404u"; confidence measured; }
+    Tm { origin measured; source "doi:10.1021/je700404u"; }
     surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
 }

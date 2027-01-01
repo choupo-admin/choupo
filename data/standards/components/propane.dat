@@ -105,7 +105,7 @@ liquidThermalConductivity
 
 provenance
 {
-    Tm { origin measured; source "doi:10.1021/je900137r"; confidence measured; }
+    Tm { origin measured; source "doi:10.1021/je900137r"; }
     liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
     liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
     uniquac

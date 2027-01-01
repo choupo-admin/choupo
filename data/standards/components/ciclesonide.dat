@@ -17,6 +17,6 @@ liquidHeatCapacity
 provenance
 {
     MW { origin calculated; method "formula-sum"; }
-    Tm { origin measured; source "doi:10.1016/j.jct.2016.10.014"; confidence measured; }
-    liquidHeatCapacity { origin fitted; method "law fitted to published measurements"; source "doi:10.1016/j.jct.2016.10.014"; confidence measured; }
+    Tm { origin measured; source "doi:10.1016/j.jct.2016.10.014"; }
+    liquidHeatCapacity { origin fitted; method "law fitted to published measurements"; source "doi:10.1016/j.jct.2016.10.014"; }
 }

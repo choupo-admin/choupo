@@ -46,7 +46,7 @@ aliases     ( "1,3-bis(3-phenylphenyl)benzene" "1,1':3',1'':3'',1''':3''',1''''-
 provenance
 {
     MW { origin calculated; method "formula-sum"; }
-    Tm { origin measured; source "doi:10.1016/j.jct.2013.03.026"; confidence measured; }
+    Tm { origin measured; source "doi:10.1016/j.jct.2013.03.026"; }
     liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
     surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
     idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }

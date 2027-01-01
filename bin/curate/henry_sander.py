@@ -23,6 +23,9 @@ rule here is the median of the M (measured) and L (literature) rows; Q (QSPR),
 E (estimate) and the unreliable types (V, T, X, C, ?, W, R) are excluded.
 """
 import re
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import catalogue  # noqa: E402
 import statistics
 import sys
 from pathlib import Path
@@ -108,7 +111,7 @@ def load(tsv):
 
 def catalogue():
     m = {}
-    for p in sorted(COMP.glob("*.dat")):
+    for p in catalogue.paths():
         t = p.read_text(errors="replace")
         c = re.search(r"^CAS\s+([\d-]+);", t, re.M)
         if c:

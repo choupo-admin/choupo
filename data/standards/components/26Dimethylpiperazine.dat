@@ -88,8 +88,8 @@ aliases     ( "piperazine, 2,6-dimethyl-" "piperazine,6-dimethyl-" "piperazine, 
 provenance
 {
     MW { origin calculated; method "formula-sum"; }
-    Tc { origin measured; source "doi:10.1016/j.fluid.2018.05.029"; confidence measured; }
-    Pc { origin measured; source "doi:10.1016/j.fluid.2018.05.029"; confidence measured; }
+    Tc { origin measured; source "doi:10.1016/j.fluid.2018.05.029"; }
+    Pc { origin measured; source "doi:10.1016/j.fluid.2018.05.029"; }
     omega { origin derived; method "lee-kesler"; confidence screening; }
     Tb { origin derived; method "vapour-pressure law"; confidence screening; }
     HvapTb { origin derived; method "Clapeyron"; confidence screening; }

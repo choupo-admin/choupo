@@ -94,8 +94,8 @@ provenance
     omega { origin derived; method "lee-kesler"; confidence screening; }
     Tb { origin derived; method "vapour-pressure law"; confidence screening; }
     HvapTb { origin derived; method "Clapeyron"; confidence screening; }
-    Tm { origin measured; source "doi:10.1016/j.fluid.2014.01.004 doi:10.1016/j.fluid.2014.07.021 doi:10.1016/j.fluid.2015.06.015 doi:10.1016/j.fluid.2016.04.008 doi:10.1016/j.fluid.2019.05.020 doi:10.1016/j.tca.2014.05.022 doi:10.1016/j.tca.2017.07.006 doi:10.1016/j.tca.2017.10.003 doi:10.1021/acs.jced.5b00330 doi:10.1021/acs.jced.8b01006"; confidence measured; }
-    vaporPressure { origin fitted; method "GRAPPA anchored to published measurements"; source "doi:10.1016/j.fluid.2010.06.019"; confidence measured; }
+    Tm { origin measured; source "doi:10.1016/j.fluid.2014.01.004 doi:10.1016/j.fluid.2014.07.021 doi:10.1016/j.fluid.2015.06.015 doi:10.1016/j.fluid.2016.04.008 doi:10.1016/j.fluid.2019.05.020 doi:10.1016/j.tca.2014.05.022 doi:10.1016/j.tca.2017.07.006 doi:10.1016/j.tca.2017.10.003 doi:10.1021/acs.jced.5b00330 doi:10.1021/acs.jced.8b01006"; }
+    vaporPressure { origin fitted; method "GRAPPA anchored to published measurements"; source "doi:10.1016/j.fluid.2010.06.019"; }
     liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
     liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
     liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }

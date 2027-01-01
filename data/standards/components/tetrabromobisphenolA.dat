@@ -40,7 +40,7 @@ aliases     ( "4-[2-[3,5-bis(bromanyl)-4-oxidanyl-phenyl]propan-2-yl]-2,6-bis(br
 provenance
 {
     MW { origin calculated; method "formula-sum"; }
-    Tm { origin measured; source "doi:10.1016/j.tca.2017.12.022"; confidence measured; }
+    Tm { origin measured; source "doi:10.1016/j.tca.2017.12.022"; }
     surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
     idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
     dHf_298 { origin predictive; method "joback"; confidence screening; }

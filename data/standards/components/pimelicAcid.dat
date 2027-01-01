@@ -88,8 +88,8 @@ aliases     ( "heptanedioic acid" "pimelate" "pileric acid" "heptandioic acid" "
 provenance
 {
     MW { origin calculated; method "formula-sum"; }
-    Tc { origin measured; source "doi:10.1021/je0498356"; confidence measured; }
-    Pc { origin measured; source "doi:10.1021/je0498356"; confidence measured; }
+    Tc { origin measured; source "doi:10.1021/je0498356"; }
+    Pc { origin measured; source "doi:10.1021/je0498356"; }
     omega { origin derived; method "lee-kesler"; confidence screening; }
     Tb { origin derived; method "vapour-pressure law"; confidence screening; }
     HvapTb { origin derived; method "Clapeyron"; confidence screening; }

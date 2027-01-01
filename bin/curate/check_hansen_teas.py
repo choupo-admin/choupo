@@ -79,6 +79,9 @@ S3 -- THE ONE TO KNOW: the Teas fractions normalised by the MAGNITUDE
 sqrt(dD^2+dP^2+dH^2) instead of the SUM dD+dP+dH.  The output still looks
 exactly like a Teas diagram -- three fractions, plausible ordering, the right
 solvent nearest each corner -- and it is wrong.  Only recomputing each row
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import catalogue  # noqa: E402
 from its own printed components sees it:
 
     - benzene: the Teas fractions sum to 144.30, not 100
@@ -117,7 +120,7 @@ DIRS = {"benzene": (.90, .30, .20), "acetone": (.75, .55, .30),
 #  DEV.md 4c C428: the catalogue records that carry a measured triple -- READ from the catalogue,
 #  never listed (C428 (b) moved ten more there and a hand list had already gone stale once).
 REAL_TRIPLE_IN_CATALOGUE = tuple(sorted(
-    f.stem for f in STD.glob("*.dat")
+    f.stem for f in catalogue.paths()
     if re.search(r"(?m)^hansen\s*\{", f.read_text())))
 
 

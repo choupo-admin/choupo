@@ -45,7 +45,7 @@ surfaceTension
 provenance
 {
     MW { origin calculated; method "formula-sum"; }
-    Tm { origin measured; source "doi:10.1016/j.jct.2016.05.005 doi:10.1016/j.jct.2018.07.025"; confidence measured; }
+    Tm { origin measured; source "doi:10.1016/j.jct.2016.05.005 doi:10.1016/j.jct.2018.07.025"; }
     liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
     liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
     liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }

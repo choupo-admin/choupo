@@ -70,6 +70,7 @@ import tempfile
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import catalogue
 from runtests_verdict import verdict  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -108,7 +109,7 @@ def main() -> int:
     fails, notes = [], []
 
     # ---- (e) the zero-collision measurement, recounted -------------------
-    names = [p.stem for p in COMP.glob("*.dat")]
+    names = [p.stem for p in catalogue.paths()]
     folded = collections.Counter(
         "".join(ch.lower() for ch in n if ch.isalnum()) for n in names)
     clashes = [k for k, v in folded.items() if v > 1]

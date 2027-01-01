@@ -80,8 +80,8 @@ aliases     ( "n-hexatriacontane" "CH3-[CH2]34-ch3" "ai3-52389" "CH3-(CH2)34-CH3
 provenance
 {
     MW { origin calculated; method "formula-sum"; }
-    Tc { origin measured; source "doi:10.1016/j.fluid.2014.07.017"; confidence measured; }
-    Tm { origin measured; source "doi:10.1016/j.tca.2006.03.011 doi:10.1016/j.tca.2006.06.022"; confidence measured; }
+    Tc { origin measured; source "doi:10.1016/j.fluid.2014.07.017"; }
+    Tm { origin measured; source "doi:10.1016/j.tca.2006.03.011 doi:10.1016/j.tca.2006.06.022"; }
     liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
     liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
     liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }

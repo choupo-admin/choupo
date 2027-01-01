@@ -137,7 +137,7 @@ surfaceTension
 
 provenance
 {
-    surfaceTension { origin fitted; method "law fitted to published measurements"; source "doi:10.1021/je060485s doi:10.1021/je500498m doi:10.1021/je8002699"; confidence measured; }
+    surfaceTension { origin fitted; method "law fitted to published measurements"; source "doi:10.1021/je060485s doi:10.1021/je500498m doi:10.1021/je8002699"; }
     uniquac
     {
         origin        definition;

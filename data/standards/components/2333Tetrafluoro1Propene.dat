@@ -71,11 +71,11 @@ provenance
     omega { origin derived; method "lee-kesler"; confidence screening; }
     Tb { origin derived; method "vapour-pressure law"; confidence screening; }
     HvapTb { origin derived; method "Clapeyron"; confidence screening; }
-    Tm { origin measured; source "doi:10.1016/j.fluid.2013.06.019"; confidence measured; }
-    vaporPressure { origin fitted; method "GRAPPA anchored to published measurements"; source "doi:10.1016/j.fluid.2016.02.005 doi:10.1016/j.fluid.2017.07.002 doi:10.1016/j.jct.2017.06.018 doi:10.1021/je2000952 doi:10.1021/je200369m doi:10.1021/je400970y doi:10.1021/je900306v"; confidence measured; }
-    liquidDensity { origin fitted; method "law fitted to published measurements"; source "doi:10.1016/j.jct.2013.01.006 doi:10.1021/je201030g doi:10.1021/je3009304 doi:10.1021/je900515a"; confidence measured; }
+    Tm { origin measured; source "doi:10.1016/j.fluid.2013.06.019"; }
+    vaporPressure { origin fitted; method "GRAPPA anchored to published measurements"; source "doi:10.1016/j.fluid.2016.02.005 doi:10.1016/j.fluid.2017.07.002 doi:10.1016/j.jct.2017.06.018 doi:10.1021/je2000952 doi:10.1021/je200369m doi:10.1021/je400970y doi:10.1021/je900306v"; }
+    liquidDensity { origin fitted; method "law fitted to published measurements"; source "doi:10.1016/j.jct.2013.01.006 doi:10.1021/je201030g doi:10.1021/je3009304 doi:10.1021/je900515a"; }
     liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
-    liquidViscosity { origin fitted; method "law fitted to published measurements"; source "doi:10.1016/j.jct.2013.03.013 doi:10.1016/j.jct.2015.05.009"; confidence measured; }
-    liquidThermalConductivity { origin fitted; method "law fitted to published measurements"; source "doi:10.1021/je200811n"; confidence measured; }
+    liquidViscosity { origin fitted; method "law fitted to published measurements"; source "doi:10.1016/j.jct.2013.03.013 doi:10.1016/j.jct.2015.05.009"; }
+    liquidThermalConductivity { origin fitted; method "law fitted to published measurements"; source "doi:10.1021/je200811n"; }
     idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
 }

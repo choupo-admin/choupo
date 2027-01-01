@@ -33,6 +33,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
+import catalogue
 import pairs_c283 as pc   # noqa: E402
 
 ROOT = pc.ROOT
@@ -100,7 +101,7 @@ def main(argv):
     write = "--write" in argv
     plans = [x for x in (pair_plan(p) for p in sorted(NRTL.glob("*.dat"))) if x]
     comps = []
-    for p in sorted(COMP.glob("*.dat")):
+    for p in catalogue.paths():
         text = p.read_text()
         if GRADE_RE.search(text):
             comps.append({"path": p, "old": text, "new": label_text(text)})

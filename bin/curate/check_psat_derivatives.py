@@ -7,6 +7,9 @@
 
 THE REAL DEFECT THIS WOULD HAVE CAUGHT (C545 step 3, 2026-11-29).  The column
 MESH's chain-rule Jacobian takes d ln K_i/dT = d ln gamma_i/dT + d ln Psat_i/dT
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import catalogue  # noqa: E402
 from each record's own vapour-pressure correlation.  A wrong slope (the ln 10
 of Antoine's base-10 logarithm dropped, a sign in the IF97 region-4 chain rule,
 the continuation's -s/T^2 taken as -s/T) does not fail a run: the Newton still
@@ -53,7 +56,7 @@ NAME = "check_psat_derivatives"
 def forms_in_catalogue(root):
     """Every model word inside a vaporPressure block of a component record."""
     forms = set()
-    for p in sorted((root / "data/standards/components").glob("*.dat")):
+    for p in catalogue.paths():
         text = p.read_text(errors="replace")
         for m in re.finditer(r"\bvaporPressure\b", text):
             depth, i, start = 0, text.find("{", m.end()), None
@@ -82,7 +85,7 @@ def main():
     lib = libs[0]
     #  only the records that declare a vapour-pressure law are loaded (a mineral
     #  or an ion record has none and is not a loadable molecular component)
-    names = sorted(p.stem for p in (root / "data/standards/components").glob("*.dat")
+    names = sorted(p.stem for p in catalogue.paths()
                    if re.search(r"^\s*vaporPressure\b", p.read_text(errors="replace"), re.M))
     helm = sorted(p.stem for p in (root / "data/standards/parameters/Helmholtz").glob("*.dat"))
     work = Path(tempfile.mkdtemp(prefix="psatderiv_"))

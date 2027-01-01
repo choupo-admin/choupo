@@ -90,12 +90,12 @@ aliases     ( "dodecane-1,12-diol" "dodecamethylene glycol" "1,12-dihydroxydodec
 provenance
 {
     MW { origin calculated; method "formula-sum"; }
-    Tc { origin measured; source "doi:10.1016/j.fluid.2013.06.048"; confidence measured; }
-    Pc { origin measured; source "doi:10.1016/j.fluid.2013.06.048"; confidence measured; }
+    Tc { origin measured; source "doi:10.1016/j.fluid.2013.06.048"; }
+    Pc { origin measured; source "doi:10.1016/j.fluid.2013.06.048"; }
     omega { origin derived; method "lee-kesler"; confidence screening; }
     Tb { origin derived; method "vapour-pressure law"; confidence screening; }
     HvapTb { origin derived; method "Clapeyron"; confidence screening; }
-    Tm { origin measured; source "doi:10.1016/j.jct.2013.08.019"; confidence measured; }
+    Tm { origin measured; source "doi:10.1016/j.jct.2013.08.019"; }
     vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
     liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
     liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }

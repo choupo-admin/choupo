@@ -88,14 +88,14 @@ aliases     ( "1,4-dimethylpiperazine" "lupetazine" "piperazine, 1,4-dimethyl-" 
 provenance
 {
     MW { origin calculated; method "formula-sum"; }
-    Tc { origin measured; source "doi:10.1016/j.fluid.2018.05.029"; confidence measured; }
-    Pc { origin measured; source "doi:10.1016/j.fluid.2018.05.029"; confidence measured; }
+    Tc { origin measured; source "doi:10.1016/j.fluid.2018.05.029"; }
+    Pc { origin measured; source "doi:10.1016/j.fluid.2018.05.029"; }
     omega { origin derived; method "lee-kesler"; confidence screening; }
     Tb { origin derived; method "vapour-pressure law"; confidence screening; }
     HvapTb { origin derived; method "Clapeyron"; confidence screening; }
-    vaporPressure { origin fitted; method "GRAPPA anchored to published measurements"; source "doi:10.1016/j.jct.2009.09.003 doi:10.1021/acs.jced.6b00576"; confidence measured; }
+    vaporPressure { origin fitted; method "GRAPPA anchored to published measurements"; source "doi:10.1016/j.jct.2009.09.003 doi:10.1021/acs.jced.6b00576"; }
     liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
-    liquidHeatCapacity { origin fitted; method "law fitted to published measurements"; source "doi:10.1021/je400178k"; confidence measured; }
+    liquidHeatCapacity { origin fitted; method "law fitted to published measurements"; source "doi:10.1021/je400178k"; }
     liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
     liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
     surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }

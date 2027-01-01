@@ -89,8 +89,8 @@ aliases     ( "phenylheptanoic acid" "benzeneheptanoic acid" "7-phenylheptanoic 
 provenance
 {
     MW { origin calculated; method "formula-sum"; }
-    Tc { origin measured; source "doi:10.1021/je060078g"; confidence measured; }
-    Pc { origin measured; source "doi:10.1021/je060078g"; confidence measured; }
+    Tc { origin measured; source "doi:10.1021/je060078g"; }
+    Pc { origin measured; source "doi:10.1021/je060078g"; }
     omega { origin derived; method "lee-kesler"; confidence screening; }
     Tb { origin derived; method "vapour-pressure law"; confidence screening; }
     HvapTb { origin derived; method "Clapeyron"; confidence screening; }

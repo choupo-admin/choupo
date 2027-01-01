@@ -47,7 +47,7 @@ aliases     ( "(8r,9s,13s,14s)-13-methyl-3-oxidanyl-7,8,9,11,12,14,15,16-octahyd
 provenance
 {
     MW { origin calculated; method "formula-sum"; }
-    Tm { origin measured; source "doi:10.1016/j.jct.2010.07.001 doi:10.1016/j.jct.2016.02.006"; confidence measured; }
+    Tm { origin measured; source "doi:10.1016/j.jct.2010.07.001 doi:10.1016/j.jct.2016.02.006"; }
     liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
     surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
     dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }

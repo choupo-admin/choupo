@@ -54,6 +54,9 @@ Table A row passed its Zc audit lends that confidence to nothing in Table B.
 
 MATCHING IS BY CAS NUMBER, NEVER BY NAME.  The F2 contract's reason applies
 here exactly: a name is not an identity, and the appendix's IUPAC names differ
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import catalogue  # noqa: E402
 from ours often enough that name matching would produce both misses and, worse,
 false hits between isomers.
 """
@@ -294,7 +297,7 @@ def read_catalogue():
     loader.  Only top-level `key value;` lines are read -- everything compared
     here lives at that level."""
     out = {}
-    for f in sorted(COMPONENTS.glob("*.dat")):
+    for f in catalogue.paths():
         txt = f.read_text(encoding="utf-8", errors="replace")
         #  strip block and line comments so a commented-out value is not read
         txt = re.sub(r"/\*.*?\*/", "", txt, flags=re.S)

@@ -100,7 +100,7 @@ private:
 class Database
 {
     static std::vector<std::string>& tables_() { static std::vector<std::string> t; return t; }
-    static int& accepted_() { static int a = 3; return a; }
+    static int& accepted_() { static int a = 2; return a; }
 public:
     explicit Database(const std::string& explicitRoot = "");
 
@@ -144,14 +144,18 @@ public:
     static const std::vector<std::string>& speciesTables() { return tables_(); }
 
     //  HOW SURE A VALUE MUST BE (Vitor, 2027-01-01): one record per compound,
-    //  and each property states `confidence` in its provenance entry:
-    //      measured | project | screening | indicative
-    //  (project: the prediction method met the project tolerance on compounds
-    //  kept out of its fit).  `acceptedConfidence project;` at the top of a
+    //  and each property's provenance entry states two INDEPENDENT things:
+    //  `origin`, how the number was produced, and `confidence`, how far it may
+    //  be trusted:
+    //      project | screening | indicative
+    //  (project: errors within the project tolerance, for a prediction on
+    //  compounds kept out of its fit).  A measurement may be poor and say
+    //  `confidence screening;` too.  A value with no `confidence` has not been
+    //  assessed: it is used, and its origin is what the record says of it.  `acceptedConfidence project;` at the top of a
     //  thermoPhysPropDict makes every property below that level absent from
     //  this case; without the key all are accepted and announced.  Set once by
     //  the builder; read where a record is loaded.
-    static int  confidenceRank(const std::string& word);          // 0 = measured; throws on an unknown word
+    static int  confidenceRank(const std::string& word);          // 0 = project; throws on an unknown word
     static void setAcceptedConfidence(const std::string& word) { accepted_() = confidenceRank(word); }
     static int  acceptedConfidence() { return accepted_(); }
 

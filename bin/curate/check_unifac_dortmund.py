@@ -66,6 +66,8 @@ from pathlib import Path
 import sys as _sys_cr  # noqa: E402
 from pathlib import Path as _Path_cr  # noqa: E402
 _sys_cr.path.insert(0, str(_Path_cr(__file__).resolve().parent))
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import catalogue  # noqa: E402
 import case_records  # noqa: E402  (C420: the probe copy has one home)
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -324,7 +326,7 @@ def write_case(d, components, tag):
 
 def assigned_components():
     out = {}
-    for f in sorted((ROOT / "data/standards/components").glob("*.dat")):
+    for f in catalogue.paths():
         t = f.read_text()
         m = re.search(r"unifacDortmund \((.*?)\);", t, re.S)
         if m:
@@ -339,7 +341,7 @@ def check_refusals(subs, rows):
         return ["(e) only %d components carry a unifacDortmund block" % len(asg)]
     # (e1) a component with no Dortmund block, though it HAS the original unifac block
     orig_only = None
-    for f in sorted((ROOT / "data/standards/components").glob("*.dat")):
+    for f in catalogue.paths():
         t = f.read_text()
         if re.search(r"\bunifac \(", t) and "unifacDortmund" not in t:
             orig_only = f.stem

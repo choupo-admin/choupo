@@ -89,8 +89,8 @@ groups
 
 provenance
 {
-    Tm { origin measured; source "doi:10.1016/j.fluid.2010.05.013"; confidence measured; }
-    liquidDensity { origin fitted; method "law fitted to published measurements"; source "doi:10.1016/j.fluid.2013.06.007 doi:10.1016/j.jct.2008.07.014 doi:10.1021/acs.jced.9b00041"; confidence measured; }
+    Tm { origin measured; source "doi:10.1016/j.fluid.2010.05.013"; }
+    liquidDensity { origin fitted; method "law fitted to published measurements"; source "doi:10.1016/j.fluid.2013.06.007 doi:10.1016/j.jct.2008.07.014 doi:10.1021/acs.jced.9b00041"; }
     liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
     liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
     surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }

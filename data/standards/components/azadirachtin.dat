@@ -11,5 +11,5 @@ Tm          447.15;      // K
 provenance
 {
     MW { origin calculated; method "formula-sum"; }
-    Tm { origin measured; source "doi:10.1021/je200239p"; confidence measured; }
+    Tm { origin measured; source "doi:10.1021/je200239p"; }
 }

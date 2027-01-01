@@ -89,18 +89,18 @@ aliases     ( "phenylmethanol" "benzenemethanol" "phenylcarbinol" "alpha-tolueno
 provenance
 {
     MW { origin calculated; method "formula-sum"; }
-    Tc { origin measured; source "doi:10.1016/j.fluid.2014.07.038"; confidence measured; }
-    Pc { origin measured; source "doi:10.1016/j.fluid.2014.07.038"; confidence measured; }
+    Tc { origin measured; source "doi:10.1016/j.fluid.2014.07.038"; }
+    Pc { origin measured; source "doi:10.1016/j.fluid.2014.07.038"; }
     omega { origin derived; method "lee-kesler"; confidence screening; }
     Tb { origin derived; method "vapour-pressure law"; confidence screening; }
     HvapTb { origin derived; method "Clapeyron"; confidence screening; }
-    Tm { origin measured; source "doi:10.1016/j.fluid.2015.12.048"; confidence measured; }
+    Tm { origin measured; source "doi:10.1016/j.fluid.2015.12.048"; }
     vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
-    liquidDensity { origin fitted; method "law fitted to published measurements"; source "doi:10.1016/j.fluid.2014.01.019 doi:10.1016/j.fluid.2018.01.025 doi:10.1016/j.jct.2006.07.001 doi:10.1016/j.jct.2009.12.003 doi:10.1016/j.jct.2015.08.040 doi:10.1016/j.tca.2014.01.027 doi:10.1016/j.tca.2016.04.001 doi:10.1021/acs.jced.5b00162 doi:10.1021/acs.jced.9b00396 doi:10.1021/je0201828 doi:10.1021/je030163d doi:10.1021/je0342062 doi:10.1021/je049591p doi:10.1021/je0497395 doi:10.1021/je0500431 doi:10.1021/je050085p doi:10.1021/je050159x doi:10.1021/je0501991 doi:10.1021/je0504212 doi:10.1021/je100095p doi:10.1021/je200150r doi:10.1021/je201009c doi:10.1021/je300146k doi:10.1021/je5009334 doi:10.1021/je700140j doi:10.1021/je7007445"; confidence measured; }
+    liquidDensity { origin fitted; method "law fitted to published measurements"; source "doi:10.1016/j.fluid.2014.01.019 doi:10.1016/j.fluid.2018.01.025 doi:10.1016/j.jct.2006.07.001 doi:10.1016/j.jct.2009.12.003 doi:10.1016/j.jct.2015.08.040 doi:10.1016/j.tca.2014.01.027 doi:10.1016/j.tca.2016.04.001 doi:10.1021/acs.jced.5b00162 doi:10.1021/acs.jced.9b00396 doi:10.1021/je0201828 doi:10.1021/je030163d doi:10.1021/je0342062 doi:10.1021/je049591p doi:10.1021/je0497395 doi:10.1021/je0500431 doi:10.1021/je050085p doi:10.1021/je050159x doi:10.1021/je0501991 doi:10.1021/je0504212 doi:10.1021/je100095p doi:10.1021/je200150r doi:10.1021/je201009c doi:10.1021/je300146k doi:10.1021/je5009334 doi:10.1021/je700140j doi:10.1021/je7007445"; }
     liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
-    liquidViscosity { origin fitted; method "law fitted to published measurements"; source "doi:10.1021/acs.jced.5b00162 doi:10.1021/je0201828 doi:10.1021/je030163d doi:10.1021/je0501991 doi:10.1021/je2000606 doi:10.1021/je200150r doi:10.1021/je201009c doi:10.1021/je700140j doi:10.1021/je7007445"; confidence measured; }
+    liquidViscosity { origin fitted; method "law fitted to published measurements"; source "doi:10.1021/acs.jced.5b00162 doi:10.1021/je0201828 doi:10.1021/je030163d doi:10.1021/je0501991 doi:10.1021/je2000606 doi:10.1021/je200150r doi:10.1021/je201009c doi:10.1021/je700140j doi:10.1021/je7007445"; }
     liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
-    surfaceTension { origin fitted; method "law fitted to published measurements"; source "doi:10.1021/je049591p doi:10.1021/je201009c doi:10.1021/je700140j doi:10.1021/je7007445"; confidence measured; }
+    surfaceTension { origin fitted; method "law fitted to published measurements"; source "doi:10.1021/je049591p doi:10.1021/je201009c doi:10.1021/je700140j doi:10.1021/je7007445"; }
     idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
     dHf_298 { origin predictive; method "joback"; confidence screening; }
     s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-16350.0"; }

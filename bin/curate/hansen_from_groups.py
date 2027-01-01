@@ -20,6 +20,9 @@ SOURCE.  Stefanis, E. and Panayiotou, C., Prediction of Hansen Solubility
 Parameters with a New Group-Contribution Method, Int. J. Thermophys. 29 (2008)
 568-585: Table 3 (first-order contributions, Eqs. 24-26) and Table 5 (the
 low-value contributions, Eqs. 27-28).  The numbers are cited facts transcribed
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import catalogue  # noqa: E402
 from the page: each table was extracted twice (the text layer in `-layout` and
 in `-raw` mode, parsed by two separate routines) and the two readings diffed
 (0 disagreements over 76 + 43 rows); the paper's own worked examples (1-hexanal,
@@ -352,7 +355,7 @@ def selftest():
 def catalogue():
     out = []
     d = os.path.join(root(), 'data', 'standards', 'components')
-    for fn in sorted(os.listdir(d)):
+    for fn in [p.name for p in catalogue.paths()]:
         if fn.endswith('.dat'):
             r = read_record(os.path.join(d, fn))
             r['file'] = fn[:-4]
@@ -393,7 +396,7 @@ def write_csv():
             r['tier'] = 'standards-unmeasured'
             recs.append(r)
     d = os.path.join(root(), 'data', 'groupEstimative', 'components')
-    for fn in sorted(os.listdir(d)):
+    for fn in [p.name for p in catalogue.paths()]:
         if fn.endswith('.dat'):
             r = read_record(os.path.join(d, fn))
             r['tier'] = 'groupEstimative'

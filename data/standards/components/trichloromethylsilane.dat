@@ -65,9 +65,9 @@ surfaceTension
 provenance
 {
     MW { origin calculated; method "formula-sum"; }
-    Tb { origin measured; source "doi:10.1016/j.fluid.2006.01.014"; confidence measured; }
+    Tb { origin measured; source "doi:10.1016/j.fluid.2006.01.014"; }
     HvapTb { origin derived; method "Clapeyron"; confidence screening; }
-    vaporPressure { origin fitted; method "GRAPPA anchored to published measurements"; source "doi:10.1016/j.fluid.2006.01.014"; confidence measured; }
+    vaporPressure { origin fitted; method "GRAPPA anchored to published measurements"; source "doi:10.1016/j.fluid.2006.01.014"; }
     liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
     liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
     liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }

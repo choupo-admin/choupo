@@ -79,7 +79,7 @@ aliases     ( "n-tetratriacontane" "ai3-36492" "tetratriacontane, analytical sta
 provenance
 {
     MW { origin calculated; method "formula-sum"; }
-    Tm { origin measured; source "doi:10.1016/j.tca.2006.06.022"; confidence measured; }
+    Tm { origin measured; source "doi:10.1016/j.tca.2006.06.022"; }
     liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
     liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
     liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }

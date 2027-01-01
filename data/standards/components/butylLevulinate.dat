@@ -89,14 +89,14 @@ aliases     ( "butyl 4-oxidanylidenepentanoate" "butyl 4-oxopentanoate" "levulin
 provenance
 {
     MW { origin calculated; method "formula-sum"; }
-    Tc { origin measured; source "doi:10.1016/j.jct.2019.03.040"; confidence measured; }
-    Pc { origin measured; source "doi:10.1016/j.jct.2019.03.040"; confidence measured; }
+    Tc { origin measured; source "doi:10.1016/j.jct.2019.03.040"; }
+    Pc { origin measured; source "doi:10.1016/j.jct.2019.03.040"; }
     omega { origin derived; method "lee-kesler"; confidence screening; }
     Tb { origin derived; method "vapour-pressure law"; confidence screening; }
     HvapTb { origin derived; method "Clapeyron"; confidence screening; }
     vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
-    liquidDensity { origin fitted; method "law fitted to published measurements"; source "doi:10.1016/j.jct.2013.06.020 doi:10.1016/j.jct.2015.09.017"; confidence measured; }
-    liquidHeatCapacity { origin fitted; method "law fitted to published measurements"; source "doi:10.1016/j.jct.2019.03.040"; confidence measured; }
+    liquidDensity { origin fitted; method "law fitted to published measurements"; source "doi:10.1016/j.jct.2013.06.020 doi:10.1016/j.jct.2015.09.017"; }
+    liquidHeatCapacity { origin fitted; method "law fitted to published measurements"; source "doi:10.1016/j.jct.2019.03.040"; }
     liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
     liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
     surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }

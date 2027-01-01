@@ -26,7 +26,7 @@ aliases     ( "hexabenzobenzene" "dibenzo(ghi,pqr)perylene" "dibenzo[ghi,pqr]per
 provenance
 {
     MW { origin calculated; method "formula-sum"; }
-    Tm { origin measured; source "doi:10.1016/j.jct.2009.03.010"; confidence measured; }
+    Tm { origin measured; source "doi:10.1016/j.jct.2009.03.010"; }
     idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
     groups { origin definition; method "groups cut from the molecular structure"; }
 }

@@ -49,6 +49,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import catalogue
 import case_records   # noqa: E402  (C413: a case references the catalogue records it reads)
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -139,7 +140,7 @@ def main() -> int:
 
     #  (d) THE RATCHET.  No status may live only in a banner comment.
     banner_only = []
-    for p in sorted((STD / "components").glob("*.dat")):
+    for p in catalogue.paths():
         t = p.read_text()
         if BANNER_ONLY.search(t) and not MARK.search(t):
             banner_only.append(p.relative_to(ROOT).as_posix())
@@ -156,7 +157,7 @@ def main() -> int:
             print("  " + f)
         return 1
 
-    n = sum(1 for p in (STD / "components").glob("*.dat")
+    n = sum(1 for p in catalogue.paths()
             if (m := MARK.search(p.read_text())) and m.group(1) == "interim")
     print(f"check_review_status: OK -- {n} standard record(s) declare "
           f"`reviewStatus interim` in a PARSED field (none in a banner only); "

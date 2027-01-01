@@ -89,13 +89,13 @@ aliases     ( "diethyl decanedioate" "decanedioic acid, diethyl ester" "sebacic 
 provenance
 {
     MW { origin calculated; method "formula-sum"; }
-    Tc { origin measured; source "doi:10.1016/j.jct.2017.09.004"; confidence measured; }
-    Pc { origin measured; source "doi:10.1016/j.jct.2017.09.004"; confidence measured; }
+    Tc { origin measured; source "doi:10.1016/j.jct.2017.09.004"; }
+    Pc { origin measured; source "doi:10.1016/j.jct.2017.09.004"; }
     omega { origin derived; method "lee-kesler"; confidence screening; }
     Tb { origin derived; method "vapour-pressure law"; confidence screening; }
     HvapTb { origin derived; method "Clapeyron"; confidence screening; }
     vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
-    liquidDensity { origin fitted; method "law fitted to published measurements"; source "doi:10.1016/j.fluid.2016.08.041"; confidence measured; }
+    liquidDensity { origin fitted; method "law fitted to published measurements"; source "doi:10.1016/j.fluid.2016.08.041"; }
     liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
     liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
     liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }

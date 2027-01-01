@@ -109,7 +109,7 @@ Tm          353.75;      // K
 
 provenance
 {
-    Tm { origin measured; source "doi:10.1016/j.tca.2016.03.018 doi:10.1016/j.tca.2018.06.006"; confidence measured; }
+    Tm { origin measured; source "doi:10.1016/j.tca.2016.03.018 doi:10.1016/j.tca.2018.06.006"; }
     uniquac
     {
         origin        definition;

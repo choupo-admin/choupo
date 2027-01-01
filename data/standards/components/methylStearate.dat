@@ -116,7 +116,7 @@ surfaceTension
 
 provenance
 {
-    Tm { origin measured; source "doi:10.1021/je0499364"; confidence measured; }
+    Tm { origin measured; source "doi:10.1021/je0499364"; }
     liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
     surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
     uniquac

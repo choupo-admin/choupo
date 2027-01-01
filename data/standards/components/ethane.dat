@@ -122,7 +122,7 @@ liquidHeatCapacity
 
 provenance
 {
-    liquidHeatCapacity { origin fitted; method "law fitted to published measurements"; source "doi:10.1021/je300762m"; confidence measured; }
+    liquidHeatCapacity { origin fitted; method "law fitted to published measurements"; source "doi:10.1021/je300762m"; }
     surfaceTension
     {
         origin        fitted;

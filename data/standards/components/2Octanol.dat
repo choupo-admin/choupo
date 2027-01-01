@@ -95,9 +95,9 @@ provenance
     Tb { origin derived; method "vapour-pressure law"; confidence screening; }
     HvapTb { origin derived; method "Clapeyron"; confidence screening; }
     vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
-    liquidDensity { origin fitted; method "law fitted to published measurements"; source "doi:10.1007/s10765-011-1087-7 doi:10.1016/j.fluid.2007.01.001 doi:10.1016/j.jct.2005.04.019 doi:10.1016/j.jct.2013.05.014 doi:10.1016/j.jct.2017.02.023 doi:10.1016/j.jct.2017.07.035 doi:10.1016/j.tca.2012.05.004"; confidence measured; }
-    liquidHeatCapacity { origin fitted; method "law fitted to published measurements"; source "doi:10.1016/j.jct.2006.10.007"; confidence measured; }
-    liquidViscosity { origin fitted; method "law fitted to published measurements"; source "doi:10.1007/s10765-011-1087-7 doi:10.1016/j.fluid.2007.01.001 doi:10.1016/j.jct.2005.04.019 doi:10.1016/j.jct.2013.05.014"; confidence measured; }
+    liquidDensity { origin fitted; method "law fitted to published measurements"; source "doi:10.1007/s10765-011-1087-7 doi:10.1016/j.fluid.2007.01.001 doi:10.1016/j.jct.2005.04.019 doi:10.1016/j.jct.2013.05.014 doi:10.1016/j.jct.2017.02.023 doi:10.1016/j.jct.2017.07.035 doi:10.1016/j.tca.2012.05.004"; }
+    liquidHeatCapacity { origin fitted; method "law fitted to published measurements"; source "doi:10.1016/j.jct.2006.10.007"; }
+    liquidViscosity { origin fitted; method "law fitted to published measurements"; source "doi:10.1007/s10765-011-1087-7 doi:10.1016/j.fluid.2007.01.001 doi:10.1016/j.jct.2005.04.019 doi:10.1016/j.jct.2013.05.014"; }
     liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
     surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
     idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }

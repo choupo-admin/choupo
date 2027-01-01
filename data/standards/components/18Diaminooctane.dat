@@ -90,12 +90,12 @@ aliases     ( "octane-1,8-diamine" "octamethylenediamine" "1,8-octanediamine" "1
 provenance
 {
     MW { origin calculated; method "formula-sum"; }
-    Tc { origin measured; source "doi:10.1021/je050424e"; confidence measured; }
-    Pc { origin measured; source "doi:10.1021/je050424e"; confidence measured; }
+    Tc { origin measured; source "doi:10.1021/je050424e"; }
+    Pc { origin measured; source "doi:10.1021/je050424e"; }
     omega { origin derived; method "lee-kesler"; confidence screening; }
     Tb { origin derived; method "vapour-pressure law"; confidence screening; }
     HvapTb { origin derived; method "Clapeyron"; confidence screening; }
-    Tm { origin measured; source "doi:10.1016/j.jct.2005.12.004"; confidence measured; }
+    Tm { origin measured; source "doi:10.1016/j.jct.2005.12.004"; }
     vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
     liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
     liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }

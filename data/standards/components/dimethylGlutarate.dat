@@ -88,13 +88,13 @@ aliases     ( "dimethyl pentanedioate" "glutaric acid dimethyl ester" "pentanedi
 provenance
 {
     MW { origin calculated; method "formula-sum"; }
-    Tc { origin measured; source "doi:10.1021/je0602418"; confidence measured; }
-    Pc { origin measured; source "doi:10.1021/je0602418"; confidence measured; }
+    Tc { origin measured; source "doi:10.1021/je0602418"; }
+    Pc { origin measured; source "doi:10.1021/je0602418"; }
     omega { origin derived; method "lee-kesler"; confidence screening; }
     Tb { origin derived; method "vapour-pressure law"; confidence screening; }
     HvapTb { origin derived; method "Clapeyron"; confidence screening; }
-    vaporPressure { origin fitted; method "GRAPPA anchored to published measurements"; source "doi:10.1016/j.jct.2019.02.006 doi:10.1021/je049571n doi:10.1021/je700027n doi:10.1021/je700206y"; confidence measured; }
-    liquidDensity { origin fitted; method "law fitted to published measurements"; source "doi:10.1016/j.fluid.2009.04.017 doi:10.1021/je049571n doi:10.1021/je700206y"; confidence measured; }
+    vaporPressure { origin fitted; method "GRAPPA anchored to published measurements"; source "doi:10.1016/j.jct.2019.02.006 doi:10.1021/je049571n doi:10.1021/je700027n doi:10.1021/je700206y"; }
+    liquidDensity { origin fitted; method "law fitted to published measurements"; source "doi:10.1016/j.fluid.2009.04.017 doi:10.1021/je049571n doi:10.1021/je700206y"; }
     liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
     liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
     liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }

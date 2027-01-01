@@ -684,8 +684,8 @@ int ComponentLookup::run(const DictPtr& dict, const ThermoPackage&, int verbosit
                     e.first = w; e.second += " " + k;
                 }
         for (const auto& [rank, e] : sure) card.add(0, "  confidence " + e.first + " (" + e.second + " );");
-        if (sure.size() > (sure.count(0) ? 1u : 0u))
-            card.add(0, "  note \"project: the method met the project tolerance on compounds kept out of its fit. screening, indicative: a first look, not a design. A case chooses with acceptedConfidence.\";");
+        if (!sure.empty())
+            card.add(0, "  note \"project: errors within the project tolerance. screening, indicative: a first look, not a design. A case chooses with acceptedConfidence.\";");
         if (d->found("vaporPressure"))
         {
             auto v = d->subDict("vaporPressure");

@@ -89,15 +89,15 @@ aliases     ( "dimethyl benzene-1,2-dicarboxylate" "fermine" "solvanom" "solvaro
 provenance
 {
     MW { origin calculated; method "formula-sum"; }
-    Tc { origin measured; source "doi:10.1021/je060068f"; confidence measured; }
-    Pc { origin measured; source "doi:10.1021/je060068f"; confidence measured; }
+    Tc { origin measured; source "doi:10.1021/je060068f"; }
+    Pc { origin measured; source "doi:10.1021/je060068f"; }
     omega { origin derived; method "lee-kesler"; confidence screening; }
-    Tb { origin measured; source "doi:10.1016/j.jct.2004.12.003 doi:10.1016/j.jct.2007.01.013"; confidence measured; }
+    Tb { origin measured; source "doi:10.1016/j.jct.2004.12.003 doi:10.1016/j.jct.2007.01.013"; }
     HvapTb { origin derived; method "Clapeyron"; confidence screening; }
-    vaporPressure { origin fitted; method "GRAPPA anchored to published measurements"; source "doi:10.1016/j.fluid.2006.06.013 doi:10.1016/j.jct.2004.12.003 doi:10.1016/j.jct.2007.01.013 doi:10.1016/j.jct.2018.11.015"; confidence measured; }
-    liquidDensity { origin fitted; method "law fitted to published measurements"; source "doi:10.1016/j.fluid.2004.12.004 doi:10.1016/j.jct.2004.12.003 doi:10.1016/j.jct.2007.01.013 doi:10.1016/j.tca.2012.01.013 doi:10.1021/acs.jced.5b00156 doi:10.1021/je060025z"; confidence measured; }
+    vaporPressure { origin fitted; method "GRAPPA anchored to published measurements"; source "doi:10.1016/j.fluid.2006.06.013 doi:10.1016/j.jct.2004.12.003 doi:10.1016/j.jct.2007.01.013 doi:10.1016/j.jct.2018.11.015"; }
+    liquidDensity { origin fitted; method "law fitted to published measurements"; source "doi:10.1016/j.fluid.2004.12.004 doi:10.1016/j.jct.2004.12.003 doi:10.1016/j.jct.2007.01.013 doi:10.1016/j.tca.2012.01.013 doi:10.1021/acs.jced.5b00156 doi:10.1021/je060025z"; }
     liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
-    liquidViscosity { origin fitted; method "law fitted to published measurements"; source "doi:10.1021/acs.jced.5b00156"; confidence measured; }
+    liquidViscosity { origin fitted; method "law fitted to published measurements"; source "doi:10.1021/acs.jced.5b00156"; }
     liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
     surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
     idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }

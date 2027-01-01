@@ -78,11 +78,11 @@ aliases     ( "bis(8-methylnonyl) benzene-1,2-dicarboxylate" "phthalic acid, dii
 provenance
 {
     MW { origin calculated; method "formula-sum"; }
-    liquidDensity { origin fitted; method "law fitted to published measurements"; source "doi:10.1016/j.fluid.2006.03.012 doi:10.1016/j.jct.2009.04.002 doi:10.1016/j.jct.2009.12.002 doi:10.1021/je050151n doi:10.1021/je060382+ doi:10.1021/je1001413 doi:10.1021/je600562n doi:10.1021/je7001623"; confidence measured; }
-    liquidHeatCapacity { origin fitted; method "law fitted to published measurements"; source "doi:10.1016/j.jct.2009.12.002"; confidence measured; }
-    liquidViscosity { origin fitted; method "law fitted to published measurements"; source "doi:10.1016/j.fluid.2006.03.012 doi:10.1016/j.jct.2009.04.002 doi:10.1016/j.jct.2013.05.041 doi:10.1021/je050151n doi:10.1021/je060382+ doi:10.1021/je101256z doi:10.1021/je301306e doi:10.1021/je600562n doi:10.1021/je7001623 doi:10.1021/je900113f doi:10.1021/je900284z"; confidence measured; }
+    liquidDensity { origin fitted; method "law fitted to published measurements"; source "doi:10.1016/j.fluid.2006.03.012 doi:10.1016/j.jct.2009.04.002 doi:10.1016/j.jct.2009.12.002 doi:10.1021/je050151n doi:10.1021/je060382+ doi:10.1021/je1001413 doi:10.1021/je600562n doi:10.1021/je7001623"; }
+    liquidHeatCapacity { origin fitted; method "law fitted to published measurements"; source "doi:10.1016/j.jct.2009.12.002"; }
+    liquidViscosity { origin fitted; method "law fitted to published measurements"; source "doi:10.1016/j.fluid.2006.03.012 doi:10.1016/j.jct.2009.04.002 doi:10.1016/j.jct.2013.05.041 doi:10.1021/je050151n doi:10.1021/je060382+ doi:10.1021/je101256z doi:10.1021/je301306e doi:10.1021/je600562n doi:10.1021/je7001623 doi:10.1021/je900113f doi:10.1021/je900284z"; }
     liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
-    surfaceTension { origin fitted; method "law fitted to published measurements"; source "doi:10.1016/j.fluid.2006.03.012"; confidence measured; }
+    surfaceTension { origin fitted; method "law fitted to published measurements"; source "doi:10.1016/j.fluid.2006.03.012"; }
     dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
     s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
     idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }

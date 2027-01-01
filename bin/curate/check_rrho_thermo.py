@@ -66,6 +66,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 sys.path.insert(0, str(HERE))
+import catalogue
 import rrho_thermo as T          # noqa: E402
 
 SCAN_ROOTS = ("data/standards/thermoTables/RRHO-computed",)
@@ -174,7 +175,7 @@ def arm_d(spec):
             fails.append("(d) %s is also a components/ record" % sp["name"])
         if (nasa / (sp["name"] + ".dat")).is_file():
             fails.append("(d) %s is also a NASA table record" % sp["name"])
-        for p in list(comp.glob("*.dat")) + list(nasa.glob("*.dat")):
+        for p in list(catalogue.paths()) + list(nasa.glob("*.dat")):
             tx = p.read_text()
             m = re.search(r"(?m)^formula\s+(\S+);", tx)
             if m and m.group(1) == sp["formula"] and sp.get("same_formula_ok") is None:

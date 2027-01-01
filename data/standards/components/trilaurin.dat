@@ -79,12 +79,12 @@ aliases     ( "2,3-di(dodecanoyloxy)propyl dodecanoate" "glycerol trilaurate" "g
 provenance
 {
     MW { origin calculated; method "formula-sum"; }
-    Tc { origin measured; source "doi:10.1016/j.jct.2017.07.006"; confidence measured; }
-    Tm { origin measured; source "doi:10.1016/j.fluid.2016.04.008 doi:10.1021/acs.jced.6b00355"; confidence measured; }
-    liquidDensity { origin fitted; method "law fitted to published measurements"; source "doi:10.1021/acs.jced.8b01046"; confidence measured; }
-    liquidHeatCapacity { origin fitted; method "law fitted to published measurements"; source "doi:10.1016/j.jct.2017.07.006"; confidence measured; }
+    Tc { origin measured; source "doi:10.1016/j.jct.2017.07.006"; }
+    Tm { origin measured; source "doi:10.1016/j.fluid.2016.04.008 doi:10.1021/acs.jced.6b00355"; }
+    liquidDensity { origin fitted; method "law fitted to published measurements"; source "doi:10.1021/acs.jced.8b01046"; }
+    liquidHeatCapacity { origin fitted; method "law fitted to published measurements"; source "doi:10.1016/j.jct.2017.07.006"; }
     liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
-    liquidThermalConductivity { origin fitted; method "law fitted to published measurements"; source "doi:10.1016/j.jct.2017.07.006"; confidence measured; }
+    liquidThermalConductivity { origin fitted; method "law fitted to published measurements"; source "doi:10.1016/j.jct.2017.07.006"; }
     surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
     idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
     dHf_298 { origin predictive; method "joback"; confidence screening; }

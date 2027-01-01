@@ -89,14 +89,14 @@ aliases     ( "4-oxidanylidenepentanoic acid" "4-oxopentanoic acid" "laevulinic 
 provenance
 {
     MW { origin calculated; method "formula-sum"; }
-    Tc { origin measured; source "doi:10.1016/j.jct.2019.03.040"; confidence measured; }
-    Pc { origin measured; source "doi:10.1016/j.jct.2019.03.040"; confidence measured; }
+    Tc { origin measured; source "doi:10.1016/j.jct.2019.03.040"; }
+    Pc { origin measured; source "doi:10.1016/j.jct.2019.03.040"; }
     omega { origin derived; method "lee-kesler"; confidence screening; }
-    Tb { origin measured; source "doi:10.1016/j.fluid.2008.08.004"; confidence measured; }
+    Tb { origin measured; source "doi:10.1016/j.fluid.2008.08.004"; }
     HvapTb { origin derived; method "Clapeyron"; confidence screening; }
-    vaporPressure { origin fitted; method "GRAPPA anchored to published measurements"; source "doi:10.1016/j.fluid.2008.08.004"; confidence measured; }
-    liquidDensity { origin fitted; method "law fitted to published measurements"; source "doi:10.1016/j.fluid.2008.08.004 doi:10.1016/j.jct.2019.02.010 doi:10.1021/acs.jced.9b00041"; confidence measured; }
-    liquidHeatCapacity { origin fitted; method "law fitted to published measurements"; source "doi:10.1016/j.jct.2019.03.040"; confidence measured; }
+    vaporPressure { origin fitted; method "GRAPPA anchored to published measurements"; source "doi:10.1016/j.fluid.2008.08.004"; }
+    liquidDensity { origin fitted; method "law fitted to published measurements"; source "doi:10.1016/j.fluid.2008.08.004 doi:10.1016/j.jct.2019.02.010 doi:10.1021/acs.jced.9b00041"; }
+    liquidHeatCapacity { origin fitted; method "law fitted to published measurements"; source "doi:10.1016/j.jct.2019.03.040"; }
     liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
     liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
     surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }

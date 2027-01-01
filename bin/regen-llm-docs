@@ -29,6 +29,9 @@
 
 """
 bin/regen-llm-docs --- regenerate the machine-derivable LLM-facing docs
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parent / "curate"))
+import catalogue  # noqa: E402
 from the canonical sources, to prevent drift.
 
 Two outputs:
@@ -180,7 +183,7 @@ def _classify(c: dict) -> str:
 
 def render_components_md() -> str:
     comps = sorted(
-        (parse_component(p) for p in COMP_DIR.glob("*.dat")),
+        (parse_component(p) for p in catalogue.paths()),
         key=lambda c: c["name"].lower(),
     )
 

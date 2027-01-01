@@ -212,7 +212,7 @@ liquidThermalConductivity
 
 provenance
 {
-    Tm { origin measured; source "doi:10.1016/j.jct.2008.06.003"; confidence measured; }
+    Tm { origin measured; source "doi:10.1016/j.jct.2008.06.003"; }
     liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
     hansen
     {

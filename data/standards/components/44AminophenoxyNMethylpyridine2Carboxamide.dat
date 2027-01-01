@@ -33,7 +33,7 @@ standardThermochemistry
 provenance
 {
     MW { origin calculated; method "formula-sum"; }
-    Tm { origin measured; source "doi:10.1021/acs.jced.8b00165"; confidence measured; }
+    Tm { origin measured; source "doi:10.1021/acs.jced.8b00165"; }
     liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
     surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
     dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }

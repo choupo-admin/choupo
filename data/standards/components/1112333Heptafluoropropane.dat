@@ -72,13 +72,13 @@ standardThermochemistry
 provenance
 {
     MW { origin calculated; method "formula-sum"; }
-    Tc { origin measured; source "doi:10.1007/s10765-006-0122-6 doi:10.1021/je0499420"; confidence measured; }
-    Pc { origin measured; source "doi:10.1021/je0499420"; confidence measured; }
+    Tc { origin measured; source "doi:10.1007/s10765-006-0122-6 doi:10.1021/je0499420"; }
+    Pc { origin measured; source "doi:10.1021/je0499420"; }
     omega { origin derived; method "lee-kesler"; confidence screening; }
     Tb { origin derived; method "vapour-pressure law"; confidence screening; }
     HvapTb { origin derived; method "Clapeyron"; confidence screening; }
-    vaporPressure { origin fitted; method "GRAPPA anchored to published measurements"; source "doi:10.1016/j.fluid.2009.08.023 doi:10.1016/j.fluid.2009.09.008 doi:10.1016/j.fluid.2013.09.056 doi:10.1021/je034084d doi:10.1021/je0342769 doi:10.1021/je100583z doi:10.1021/je700271n doi:10.1021/je7004837 doi:10.1021/je800591u"; confidence measured; }
-    liquidDensity { origin fitted; method "law fitted to published measurements"; source "doi:10.1021/acs.jced.5b00784 doi:10.1021/je700260f"; confidence measured; }
+    vaporPressure { origin fitted; method "GRAPPA anchored to published measurements"; source "doi:10.1016/j.fluid.2009.08.023 doi:10.1016/j.fluid.2009.09.008 doi:10.1016/j.fluid.2013.09.056 doi:10.1021/je034084d doi:10.1021/je0342769 doi:10.1021/je100583z doi:10.1021/je700271n doi:10.1021/je7004837 doi:10.1021/je800591u"; }
+    liquidDensity { origin fitted; method "law fitted to published measurements"; source "doi:10.1021/acs.jced.5b00784 doi:10.1021/je700260f"; }
     liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
     liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
     liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }

@@ -20,6 +20,6 @@ aliases     ( "methyl-[methyl(diphenyl)silyl]oxy-diphenyl-silane" "1,1,3,3-tetra
 provenance
 {
     MW { origin calculated; method "formula-sum"; }
-    Tm { origin measured; source "doi:10.1016/j.tca.2012.04.033"; confidence measured; }
+    Tm { origin measured; source "doi:10.1016/j.tca.2012.04.033"; }
     groups { origin definition; method "groups cut from the molecular structure"; }
 }

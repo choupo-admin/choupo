@@ -141,7 +141,7 @@ surfaceTension
 
 provenance
 {
-    liquidViscosity { origin fitted; method "law fitted to published measurements"; source "doi:10.1021/acs.jced.6b01024"; confidence measured; }
+    liquidViscosity { origin fitted; method "law fitted to published measurements"; source "doi:10.1021/acs.jced.6b01024"; }
     surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
     uniquac
     {

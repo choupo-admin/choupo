@@ -21,6 +21,6 @@ aliases     ( "2-azanylethanol;methanoic acid" "2-aminoethanol, formate" "2-amin
 provenance
 {
     MW { origin calculated; method "formula-sum"; }
-    Tm { origin measured; source "doi:10.1021/je060479w"; confidence measured; }
+    Tm { origin measured; source "doi:10.1021/je060479w"; }
     groups { origin definition; method "groups cut from the molecular structure"; }
 }

@@ -95,9 +95,9 @@ provenance
     Tb { origin derived; method "vapour-pressure law"; confidence screening; }
     HvapTb { origin derived; method "Clapeyron"; confidence screening; }
     vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
-    liquidDensity { origin fitted; method "law fitted to published measurements"; source "doi:10.1007/s10765-006-0047-0 doi:10.1016/j.jct.2008.01.023 doi:10.1016/j.jct.2009.01.010 doi:10.1016/j.jct.2011.07.008 doi:10.1021/acs.jced.5b00662 doi:10.1021/acs.jced.8b01012 doi:10.1021/je034218n doi:10.1021/je0504212 doi:10.1021/je700281z"; confidence measured; }
-    liquidHeatCapacity { origin fitted; method "law fitted to published measurements"; source "doi:10.1021/acs.jced.5b00051"; confidence measured; }
-    liquidViscosity { origin fitted; method "law fitted to published measurements"; source "doi:10.1016/j.jct.2007.01.010 doi:10.1021/acs.jced.5b00662 doi:10.1021/acs.jced.8b01012"; confidence measured; }
+    liquidDensity { origin fitted; method "law fitted to published measurements"; source "doi:10.1007/s10765-006-0047-0 doi:10.1016/j.jct.2008.01.023 doi:10.1016/j.jct.2009.01.010 doi:10.1016/j.jct.2011.07.008 doi:10.1021/acs.jced.5b00662 doi:10.1021/acs.jced.8b01012 doi:10.1021/je034218n doi:10.1021/je0504212 doi:10.1021/je700281z"; }
+    liquidHeatCapacity { origin fitted; method "law fitted to published measurements"; source "doi:10.1021/acs.jced.5b00051"; }
+    liquidViscosity { origin fitted; method "law fitted to published measurements"; source "doi:10.1016/j.jct.2007.01.010 doi:10.1021/acs.jced.5b00662 doi:10.1021/acs.jced.8b01012"; }
     liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
     surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
     idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }

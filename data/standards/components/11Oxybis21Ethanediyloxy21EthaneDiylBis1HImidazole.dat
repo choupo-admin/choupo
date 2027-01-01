@@ -38,7 +38,7 @@ surfaceTension
 provenance
 {
     MW { origin calculated; method "formula-sum"; }
-    liquidDensity { origin fitted; method "law fitted to published measurements"; source "doi:10.1016/j.fluid.2014.06.026"; confidence measured; }
-    liquidViscosity { origin fitted; method "law fitted to published measurements"; source "doi:10.1016/j.fluid.2014.06.026"; confidence measured; }
+    liquidDensity { origin fitted; method "law fitted to published measurements"; source "doi:10.1016/j.fluid.2014.06.026"; }
+    liquidViscosity { origin fitted; method "law fitted to published measurements"; source "doi:10.1016/j.fluid.2014.06.026"; }
     surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
 }
