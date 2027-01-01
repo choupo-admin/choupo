@@ -447,7 +447,7 @@
       <a class="door" href="/app/?case=steady/distillation/column14_klemola_c4_splitter" target="choupo-app" rel="noopener"><strong>Simulate</strong><span>The validation demonstration: a measured industrial column, run in your browser.</span></a>
       <a class="door" href="#assistant"><strong>Work with AI</strong><span>Your own assistant prepares the case; Choupo computes it and shows every number.</span></a>
     </div>
-    <!--GEN:BEGIN--><p class="hero-meta" id="heroCounts"><strong data-size="eduTools">…</strong> interactive lessons (EduTools) · <strong data-size="runnableCases">…</strong> runnable cases · <strong data-size="unitOperations">…</strong> unit operations</p><!--GEN:END-->
+    <!--GEN:BEGIN--><p class="hero-meta" id="heroCounts"><strong data-size="eduTools">…</strong> interactive lessons (EduTools) · <strong data-size="runnableCases">…</strong> runnable cases · <strong data-size="unitOperations">…</strong> unit operations<br><a class="text-link" href="#catalogue"><strong data-size="compounds">…</strong> chemical components, <strong data-size="predictedForDistillation">…</strong> of them ready for a first distillation run</a></p><!--GEN:END-->
   </div>
 </header>
 
@@ -737,21 +737,23 @@ energy balance      <span class="hot">reported</span></pre>
     <div class="wrap">
       <div class="section-head">
         <p class="eyebrow">Data provenance</p>
-        <h2>Property data you can trace and trust.</h2>
-        <p class="lede">Every record in the catalogue is one of three things and says which: a measured value, a parameter regressed from measured data, or an estimate labelled as one. Each carries its source, and a run prints which record it used. The catalogue is small on purpose: most pairs you need will be missing, and that is normal.</p>
+        <!--GEN:BEGIN--><h2><span data-size="compounds">…</span> chemical components.</h2><!--GEN:END-->
+        <p class="lede">Experimental data, fitted correlations, group-contribution methods and neural network predictions, with documented sources and confidence indicators where available.</p>
       </div>
       <!--GEN:BEGIN-->
       <div class="included-grid">
-        <div class="included"><strong data-size="components">…</strong><span>curated pure-component records</span></div>
+        <div class="included"><strong data-size="predictedForDistillation">…</strong><span>components with the data a first distillation run starts from: vapour pressure, heat of vaporisation, gas heat capacity, critical constants and UNIFAC groups</span></div>
         <div class="included"><strong data-size="aqueousSpecies">…</strong><span>aqueous species and ions</span></div>
         <div class="included"><strong data-size="mixtureParameterRecords">…</strong><span>mixture-parameter records: NRTL, Wilson, UNIQUAC, Henry, Pitzer, eNRTL</span></div>
         <div class="included"><a href="/models/"><strong>Catalogue</strong><span>every model, its status and source&nbsp;→</span></a></div>
       </div>
       <p class="included-note">Counted on <span data-size="line">…</span> when this page was built, from what is active and distributed: no READMEs, templates, generated outputs or private data. Regenerate with <code>bin/curate/release_inventory.py</code>.</p>
       <!--GEN:END-->
-      <p class="plant-copy">The curated catalogue is frozen: the engine refuses to write into it. A value of your own lives in the case or in a private folder beside the catalogue, the case wins over the catalogue, and a run that falls back on a private value announces it as unverified. No third-party databank is redistributed: each value names the source it was taken or regressed from, and a record whose primary reference is still pending says so on its card in Explore.</p>
+      <p class="plant-copy"><strong>Measured or predicted, always marked.</strong> A value is a measurement from a published source, a parameter regressed from measured data, or a prediction labelled as one. Where validation data are available, the page of a compound shows the errors observed for the method; where there are none, it says so. The run names every predicted component it used.</p>
+      <p class="plant-copy">A predicted value is for screening, not for design. Not every compound has every property, and the interaction parameters of many pairs are still missing: a missing value is reported as missing. The wide catalogue is in Choupo-dev, not in the stable release.</p>
+      <p class="plant-copy">The catalogue is frozen: the engine refuses to write into it. A value of your own lives in the case or in a private folder beside the catalogue, the case wins over the catalogue, and a run that falls back on a private value announces it as unverified. No third-party databank is redistributed: each value names the source it was taken or regressed from, and a record whose primary reference is still pending says so on its card in Explore.</p>
       <p class="plant-copy">Bring measured data &mdash; a T-x-y table from a paper is enough. Your assistant prepares the fitting case; Choupo runs the regression itself, checks it on points it did not fit, and shows you how good it is. With no data, you get a labelled estimate (UNIFAC), never a number from memory. On a computer with the Choupo repository, the NIST ThermoML archive can be downloaded and searched locally (<code>bin/choupo-thermoml</code>).</p>
-      <p class="plant-actions"><a class="button light" href="/app/?workspace=explore" target="choupo-app" rel="noopener">Explore properties in the app</a></p>
+      <p class="plant-actions"><a class="button light" href="/app/?workspace=explore" target="choupo-app" rel="noopener">Search for a component in the app</a></p>
     </div>
   </section>
 

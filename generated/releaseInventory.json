@@ -4,6 +4,8 @@
   "latestReleasedAt": "2026-12-02",
   "catalogue": {
     "components": 691,
+    "predictedComponents": 41780,
+    "predictedForDistillation": 21011,
     "aqueousSpecies": 251,
     "nrtlPairs": 794,
     "wilsonPairs": 790,
