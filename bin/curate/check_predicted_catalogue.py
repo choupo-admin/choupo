@@ -1,18 +1,20 @@
 #!/usr/bin/env python3
 # Copyright (C) 2026 Vítor Geraldes
 # SPDX-License-Identifier: GPL-3.0-or-later
-"""Gate: the PREDICTED catalogue is read only when the case declares it, and never outranks another record.
+"""Gate: a predicted value is announced with its confidence, and a case can refuse what is below the level it accepts.
 
     bin/curate/check_predicted_catalogue.py
 
 WHAT IT CHECKS, on private copies of flash01_benzene_toluene with toluene
-replaced by 2-methoxypyridine, which only data/groupEstimative/ has:
-  (a) without `speciesTables ( predicted );` the run is refused, by name;
-  (b) with it the run ends and announces `[predicted]` with the name;
-  (c) a record of the same name in the case is the one read: no announcement;
-  (d) the shipped case, all standard, gives the same KPIs with and without it;
+replaced by 2-methoxypyridine, whose record holds predictions only:
+  (a) the run ends and announces `[predicted]` with the name and the levels;
+  (b) with `acceptedConfidence project;` it is refused, naming the component
+      and a property it may not use;
+  (c) a record of the same name in the case, which states no confidence, is
+      the one read: no announcement;
+  (d) the shipped case gives the same KPIs with and without the level;
   (e) a compound whose record has no vapour pressure is refused by name;
-and on every record of the catalogue:
+and on every record of the catalogue that states a confidence:
   (f) no number is NaN or infinite; Tb, where present, is between 20 and
       850 K (the range in which the predictions were found usable, not a limit
       of physics) and below Tc; Pc is between 1 and 250 bar;
@@ -29,7 +31,7 @@ and on every record of the catalogue:
 WHAT IT DOES NOT CHECK: how good any prediction is; the rank of data/local/.
 
     reads: tutorials/steady/flash/flash01_benzene_toluene
-    reads: data/groupEstimative/components
+    reads: data/standards/components
     reads: data/groupEstimative/compounds.csv
     reads: src/thermo/Database.cpp src/thermo/Database.H src/thermo/ThermoPackageBuilder.cpp
 """
@@ -37,20 +39,19 @@ import csv
 import json
 import math
 import re
-import shutil
 import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import catalogue  # noqa: E402
 import gatekit  # noqa: E402
 
 #  The glob reads the catalogue; the rglob walks only the gate's own scratch copy.
-SCAN_ROOTS = ("data/groupEstimative/components", "tutorials/steady/flash/flash01_benzene_toluene",
+SCAN_ROOTS = ("data/standards/components", "tutorials/steady/flash/flash01_benzene_toluene",
               "src")
 
 NAME = "check_predicted_catalogue"
 CASE = "tutorials/steady/flash/flash01_benzene_toluene"
-HOME = "data/groupEstimative/components"
 PROBE = "2Methoxypyridine"
 HEAVY = "124Triphenylbenzene"
 failures = []
@@ -114,11 +115,13 @@ def solve(component, declared, own=False):
                     p.write_text(n)
         if declared:
             gatekit.edit(case / "constant/thermoPhysPropDict", r"^components\b",
-                         "speciesTables ( predicted );\ncomponents", regex=True)
+                         "acceptedConfidence project;\ncomponents", regex=True)
         if own:
             d = case / "constant/components"
             d.mkdir(exist_ok=True)
-            shutil.copy(gatekit.repo / HOME / f"{component}.dat", d)
+            t = catalogue.path(component, gatekit.repo).read_text(encoding="utf-8")
+            (d / f"{component}.dat").write_text(re.sub(r" confidence \w+;", "", t)
+                                                 + f'\nvariationOf {component};\nvariationReason "the gate\'s own copy";\n', encoding="utf-8")
         rc, log = gatekit.run(gatekit.binary("choupoSolve"), case)
         m = re.search(r"<<<Choupo:result-begin>>>(.*?)<<<Choupo:result-end>>>", log, re.S)
         return rc, log, json.loads(m.group(1)).get("kpis", {}) if m else {}
@@ -130,13 +133,13 @@ def records():
         own = {r["InChIKey"]: float(r["Smin298_JmolK"]) for r in csv.DictReader(f) if r["Smin298_JmolK"]}
     if len(own) < 1000:
         failures.append(f"(h) only {len(own)} molecules with their own minimum entropy")
-    for p in sorted((gatekit.repo / HOME).glob("*.dat")):
+    for p in catalogue.paths(" confidence ", gatekit.repo):
         n += 1
         raw = re.sub(r"/\*.*?\*/", "", p.read_text(errors="replace"), flags=re.S)
         t = strip(raw)
         key = re.search(r"(?m)^InChIKey\s+(\S+?)\s*;", t)
         low, miss = entropy_below_minimum(t, own.get(key[1]) if key else None), groups_miss_atoms(t)
-        if low:
+        if low and "confidence" in catalogue.entries(raw).get("s_298", {}):
             failures.append(f"(h) {p.name}: s_298 {low[0]} J/(mol K), below the physical minimum {low[1]:.1f}")
         if miss:
             failures.append(f"(i) {p.name}: the unifac groups add up to {miss[0]}, the formula is {miss[1]}")
@@ -147,33 +150,33 @@ def records():
             failures.append(f"(f) {p.name}: Tb {v['Tb']} K, Tc {v.get('Tc')} K")
         if not 1 <= v.get("Pc", 50) <= 250:
             failures.append(f"(f) {p.name}: Pc {v['Pc']} bar")
-        if re.search(r"(?m)^jobackIncomplete\s+true", t) and re.search(r"method=joback[\]+]|joback_gc|AmbroseWalton", raw):
+        if re.search(r"(?m)^jobackIncomplete\s+true", t) and re.search(r'method "joback"', raw):
             failures.append(f"(g) {p.name}: a Joback value from groups that do not cover the molecule")
     return n
 
 
 def main():
-    rc, log, _ = solve(PROBE, False)
-    if rc == 0 or PROBE not in log:
-        failures.append(f"(a) an undeclared predicted component was not refused by name (exit {rc}): {log[-300:]}")
-    rc, log, k = solve(PROBE, True)
-    if rc != 0 or not k or f"[predicted] component '{PROBE}'" not in log:
-        failures.append(f"(b) declared: exit {rc}, or not announced: {log[-300:]}")
-    rc, log, _ = solve(PROBE, True, own=True)
+    rc, log, k = solve(PROBE, False)
+    if rc != 0 or not k or not re.search(r"\[predicted\] component '%s'.*\((project|screening|indicative)\)" % PROBE, log):
+        failures.append(f"(a) exit {rc}, or not announced with its confidence: {log[-300:]}")
+    rc, log, _ = solve(PROBE, True)
+    if rc == 0 or not re.search(r"\[acceptedConfidence\][^\n]*%s[^\n]*vaporPressure" % PROBE, log):
+        failures.append(f"(b) a value below the accepted level was not refused by name (exit {rc}): {log[-300:]}")
+    rc, log, _ = solve(PROBE, False, own=True)
     if rc != 0 or f"[predicted] component '{PROBE}'" in log:
         failures.append(f"(c) the case's own record is not the one read (exit {rc}): {log[-300:]}")
     ra, la, a = solve(None, False)
     rb, lb, b = solve(None, True)
     if ra or rb or not a or a != b:
-        failures.append(f"(d) the declaration changes an all-standard case (exits {ra}, {rb}): {lb[-300:]}")
-    rc, log, _ = solve(HEAVY, True)
+        failures.append(f"(d) the level changes a case that uses no prediction (exits {ra}, {rb}): {lb[-300:]}")
+    rc, log, _ = solve(HEAVY, False)
     if rc == 0 or HEAVY not in log or "vaporPressure" not in log:
         failures.append(f"(e) no vapour pressure, not refused by name (exit {rc}): {log[-300:]}")
     n = records()
     if n < 1000:
         failures.append(f"(f) only {n} records read: the sweep proves nothing")
-    return gatekit.verdict(NAME, failures[:20], f"refused undeclared, announced declared, never above another"
-                           f" record; {n} records within the accepted ranges")
+    return gatekit.verdict(NAME, failures[:20], f"announced with its confidence, refused below the accepted level,"
+                           f" never above the case's own record; {n} records within the accepted ranges")
 
 
 if __name__ == "__main__":

@@ -57,75 +57,8 @@ solidHeatCapacity
 
 CAS         443-79-8;
 InChIKey    AGPKZVBTJJNPAG-UHFFFAOYSA-N;
-liquidDensity
-{
-    model         polynomial;
-    coefficients  (1359.7162 -1.1673697 0.00039385626);
-    Trange        (200.0  516.3);
-}
-liquidHeatCapacity
-{
-    model         chemsepCp16;
-    coefficients  (0  0  5.0329414  0.00180488  0);
-    Trange        (200.0  516.3);
-}
-liquidViscosity
-{
-    chemsepEq101
-    {
-        A     -14.183077;
-        B     2968.3071;
-        C     0;
-        D     0;
-        E     1;
-        Tmin  200.0;
-        Tmax  516.3;
-    }
-}
-liquidThermalConductivity
-{
-    chemsepEq16
-    {
-        A     0;
-        B     0;
-        C     -1.5440794;
-        D     -0.00107183;
-        E     0;
-        Tmin  200.0;
-        Tmax  516.3;
-    }
-}
-surfaceTension
-{
-    A     0.052674748;
-    B     0;
-    Tc    794.24;
-    n     0.946191;
-    Tmin  200.0;
-    Tmax  516.3;
-}
-idealGasHeatCapacity
-{
-    model         polynomial;
-    coefficients  (-1.5096175 0.71366554 -0.00039726141 7.6486422e-08);
-    Trange        (298.15  1000);
-}
-groups
-{
-    unifac ( { group CH3; count 2; } { group CH2; count 1; } { group CH; count 1; } { group CHNH2; count 1; } { group COOH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
-    unifacDortmund ( { group CH3; count 2; } { group CH2; count 1; } { group CH; count 1; } { group CHNH2; count 1; } { group COOH; count 1; } );   // modified UNIFAC (Dortmund) groups
-    joback ( { group CH3; count 2; } { group CH2; count 1; } { group CH; count 2; } { group COOH; count 1; } { group NH2; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
-}
-
 provenance
 {
-    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
-    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
-    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
-    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
-    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
-    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
-    groups { origin definition; method "groups cut from the molecular structure"; }
     dHf_298
     {
         origin        literature;

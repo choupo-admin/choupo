@@ -88,4 +88,5 @@ provenance
     surfaceTension { origin fitted; method "law fitted to published measurements"; source "doi:10.1021/acs.jced.8b00086"; }
     dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
     s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    dH_298 { origin predictive; method "Choupo property networks"; confidence screening; }
 }

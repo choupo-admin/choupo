@@ -109,18 +109,7 @@ cosmo
 
 InChIKey    CURLTUGMZLYLDI-UHFFFAOYSA-N;
 Tm          216.56;      // K
-surfaceTension
-{
-    A     0.040052107;
-    B     0;
-    Tc    304.50;
-    n     1.21371;
-    Tmin  200.0;
-    Tmax  230.0;
-}
-
 provenance
 {
     Tm { origin measured; source "doi:10.1007/s10765-008-0511-0 doi:10.1016/j.fluid.2013.06.019 doi:10.1021/je0603067 doi:10.1021/je700384e"; }
-    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
 }

@@ -113,12 +113,6 @@ cosmo
 }
 
 InChIKey    QQONPFPTGQHPMA-UHFFFAOYSA-N;
-liquidHeatCapacity
-{
-    model         chemsepCp16;
-    coefficients  (0  0  4.1027955  0.00170383  0);
-    Trange        (200.0  230.0);
-}
 liquidViscosity
 {
     chemsepEq101
@@ -135,7 +129,6 @@ liquidViscosity
 
 provenance
 {
-    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
     liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
     uniquac
     {

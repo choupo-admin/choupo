@@ -75,12 +75,6 @@ liquidDensity
     coefficients  (1111.6063 -1.2287766 0.00052132251);
     Trange        (200.0  428.4);
 }
-liquidHeatCapacity
-{
-    model         chemsepCp16;
-    coefficients  (0  0  5.2093727  0.00160117  0);
-    Trange        (200.0  428.4);
-}
 liquidViscosity
 {
     chemsepEq101
@@ -120,7 +114,6 @@ surfaceTension
 provenance
 {
     liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
-    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
     liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
     liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
     surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }

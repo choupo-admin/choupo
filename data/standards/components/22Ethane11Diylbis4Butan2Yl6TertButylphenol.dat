@@ -25,12 +25,14 @@ aliases     ( "4-butan-2-yl-2-[1-(5-butan-2-yl-3-tert-butyl-2-oxidanyl-phenyl)et
 standardThermochemistry
 {
     origin    predictive;
-    dHf_298   -623310.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     1033.66;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=77140.0
+    dHf_298   -623310.0;      // J/mol ideal-gas
+    s_298     1033.66;      // J/(mol K) absolute
 }
 provenance
 {
     MW { origin calculated; method "formula-sum"; }
     idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=77140.0"; }
     groups { origin definition; method "groups cut from the molecular structure"; }
 }

@@ -40,62 +40,9 @@ standardThermochemistry
 CAS         50-21-5;
 InChIKey    JVTAAEKCZFNVCJ-UHFFFAOYSA-N;
 Tm          290.00;      // K
-liquidDensity
-{
-    model         polynomial;
-    coefficients  (1516.4069 -1.1583675 0.00035078241);
-    Trange        (290.0  483.0);
-}
-liquidHeatCapacity
-{
-    model         chemsepCp16;
-    coefficients  (0  0  4.5000159  0.00214459  0);
-    Trange        (290.0  483.0);
-}
-liquidThermalConductivity
-{
-    chemsepEq16
-    {
-        A     0;
-        B     0;
-        C     -1.560411;
-        D     -0.0007251;
-        E     0;
-        Tmin  290.0;
-        Tmax  483.0;
-    }
-}
-surfaceTension
-{
-    A     0.049454539;
-    B     0;
-    Tc    743.00;
-    n     0.52219;
-    Tmin  290.0;
-    Tmax  483.0;
-}
-idealGasHeatCapacity
-{
-    model         polynomial;
-    coefficients  (20.666667 0.32863431 -0.00016706704 2.385244e-08);
-    Trange        (298.15  1000);
-}
-groups
-{
-    unifac ( { group CH3; count 1; } { group CH; count 1; } { group OH; count 1; } { group COOH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
-    unifacDortmund ( { group CH3; count 1; } { group CH; count 1; } { group COOH; count 1; } { group OH_s; count 1; } );   // modified UNIFAC (Dortmund) groups
-    joback ( { group CH3; count 1; } { group CH; count 1; } { group OH; count 1; } { group COOH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
-}
-
 provenance
 {
     Tm { origin measured; source "doi:10.1016/j.fluid.2010.05.013"; }
-    liquidDensity { origin fitted; method "law fitted to published measurements"; source "doi:10.1016/j.fluid.2013.06.007 doi:10.1016/j.jct.2008.07.014 doi:10.1021/acs.jced.9b00041"; }
-    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
-    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
-    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
-    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
-    groups { origin definition; method "groups cut from the molecular structure"; }
     dHf_298
     {
         origin        literature;

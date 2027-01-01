@@ -24,12 +24,14 @@ aliases     ( "spirosol-5-en-3-ol" "solasod-5-en-3.beta.-ol" "purapuridine" "sol
 standardThermochemistry
 {
     origin    predictive;
-    dHf_298   -463020.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     752.17;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=286340.0
+    dHf_298   -463020.0;      // J/mol ideal-gas
+    s_298     752.17;      // J/(mol K) absolute
 }
 provenance
 {
     MW { origin calculated; method "formula-sum"; }
     idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=286340.0"; }
     groups { origin definition; method "groups cut from the molecular structure"; }
 }

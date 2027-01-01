@@ -45,41 +45,9 @@ standardThermochemistry
 CAS         6915-15-7;
 InChIKey    BJEPYKJPYRNKOW-UHFFFAOYSA-N;
 Tm          403.15;      // K
-liquidDensity
-{
-    model         polynomial;
-    coefficients  (1960.743 -1.9174102 0.00066376707);
-    Trange        (403.1  618.9);
-}
-surfaceTension
-{
-    A     0.06520694;
-    B     0;
-    Tc    952.14;
-    n     0.837782;
-    Tmin  403.1;
-    Tmax  618.9;
-}
-idealGasHeatCapacity
-{
-    model         polynomial;
-    coefficients  (44.655962 0.36052152 -0.00015655034 3.9557526e-09);
-    Trange        (298.15  1000);
-}
-groups
-{
-    unifac ( { group CH2; count 1; } { group CH; count 1; } { group OH; count 1; } { group COOH; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
-    unifacDortmund ( { group CH2; count 1; } { group CH; count 1; } { group COOH; count 2; } { group OH_s; count 1; } );   // modified UNIFAC (Dortmund) groups
-    joback ( { group CH2; count 1; } { group CH; count 1; } { group OH; count 1; } { group COOH; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
-}
-
 provenance
 {
     Tm { origin measured; source "doi:10.1016/j.jct.2015.02.002"; }
-    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
-    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
-    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
-    groups { origin definition; method "groups cut from the molecular structure"; }
     dHf_298
     {
         origin        literature;

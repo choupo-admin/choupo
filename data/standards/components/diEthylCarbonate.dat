@@ -97,12 +97,6 @@ groups
 }
 
 Tm          196.40;      // K
-liquidHeatCapacity
-{
-    model         chemsepCp16;
-    coefficients  (0  0  5.2378083  -0.000184092  2.4798e-06);
-    Trange        (200.0  399.3);
-}
 liquidThermalConductivity
 {
     chemsepEq16
@@ -120,7 +114,6 @@ liquidThermalConductivity
 provenance
 {
     Tm { origin measured; source "doi:10.1016/j.jct.2008.05.012 doi:10.1021/acs.jced.7b00295 doi:10.1021/je034134e"; }
-    liquidHeatCapacity { origin fitted; method "law fitted to published measurements"; source "doi:10.1021/acs.jced.7b00295 doi:10.1021/je034134e doi:10.1021/je050444g"; }
     liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
     uniquac
     {

@@ -66,12 +66,6 @@ surfaceTension
     Tmin  200.0;
     Tmax  293.1;
 }
-idealGasHeatCapacity
-{
-    model         polynomial;
-    coefficients  (-90.99 0.7048 -0.000727 2.948e-07);
-    Trange        (200 1000);
-}
 groups
 {
     unifac ( { group CH2; count 2; } { group CH; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
@@ -93,6 +87,5 @@ provenance
     liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
     liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
     surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
-    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
     groups { origin definition; method "groups cut from the molecular structure"; }
 }

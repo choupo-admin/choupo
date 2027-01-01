@@ -25,12 +25,14 @@ aliases     ( "hexa-tert-butyl(hexahydroxy)calix[6]arene" "5,11,17,23,29,35-hexa
 standardThermochemistry
 {
     origin    predictive;
-    dHf_298   -1165730.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     1951.71;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=185220.0
+    dHf_298   -1165730.0;      // J/mol ideal-gas
+    s_298     1951.71;      // J/(mol K) absolute
 }
 provenance
 {
     MW { origin calculated; method "formula-sum"; }
     idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=185220.0"; }
     groups { origin definition; method "groups cut from the molecular structure"; }
 }

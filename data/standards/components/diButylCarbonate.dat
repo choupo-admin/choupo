@@ -68,12 +68,6 @@ uniquac
     q   6.0495;
 }
 
-liquidHeatCapacity
-{
-    model         chemsepCp16;
-    coefficients  (0  0  5.3954862  0.00135186  0);
-    Trange        (200.0  478.7);
-}
 liquidViscosity
 {
     chemsepEq101
@@ -112,7 +106,6 @@ surfaceTension
 
 provenance
 {
-    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
     liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
     liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
     surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }

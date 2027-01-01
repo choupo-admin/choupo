@@ -62,23 +62,8 @@ solidHeatCapacity
 
 CAS         3130-87-8;
 InChIKey    DCXYFEDJOCDNAF-UHFFFAOYSA-N;
-idealGasHeatCapacity
-{
-    model         polynomial;
-    coefficients  (22.511 0.5363 -0.0003377 7.686e-08);
-    Trange        (200 1000);
-}
-groups
-{
-    unifac ( { group CH2; count 1; } { group CHNH2; count 1; } { group COOH; count 1; } { group CONH2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
-    unifacDortmund ( { group CH2; count 1; } { group CHNH2; count 1; } { group COOH; count 1; } { group CONH2; count 1; } );   // modified UNIFAC (Dortmund) groups
-    joback ( { group CH2; count 1; } { group CH; count 1; } { group CdO; count 1; } { group COOH; count 1; } { group NH2; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
-}
-
 provenance
 {
-    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
-    groups { origin definition; method "groups cut from the molecular structure"; }
     dHf_298
     {
         origin        literature;

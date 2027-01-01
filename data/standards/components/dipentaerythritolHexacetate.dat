@@ -25,12 +25,14 @@ aliases     ( "[3-acetyloxy-2-[[3-acetyloxy-2,2-bis(acetyloxymethyl)propoxy]meth
 standardThermochemistry
 {
     origin    predictive;
-    dHf_298   -2550810.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     1254.18;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-1827180.0
+    dHf_298   -2550810.0;      // J/mol ideal-gas
+    s_298     1254.18;      // J/(mol K) absolute
 }
 provenance
 {
     MW { origin calculated; method "formula-sum"; }
     idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-1827180.0"; }
     groups { origin definition; method "groups cut from the molecular structure"; }
 }

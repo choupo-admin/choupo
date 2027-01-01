@@ -69,12 +69,6 @@ liquidDensity
     coefficients  (1469.5211 -1.7947301 0.00083266066);
     Trange        (219.4  380.1);
 }
-liquidHeatCapacity
-{
-    model         chemsepCp16;
-    coefficients  (0  0  4.8145267  0.001303644  3.04e-08);
-    Trange        (219.4  380.1);
-}
 liquidViscosity
 {
     chemsepEq101
@@ -115,7 +109,6 @@ provenance
 {
     Tm { origin measured; source "doi:10.1016/j.fluid.2018.05.033 doi:10.1016/j.jct.2008.05.012 doi:10.1021/je034134e"; }
     liquidDensity { origin fitted; method "law fitted to published measurements"; source "doi:10.1016/j.fluid.2018.05.033 doi:10.1016/j.jct.2012.12.025"; }
-    liquidHeatCapacity { origin fitted; method "law fitted to published measurements"; source "doi:10.1021/je034134e"; }
     liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
     liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
     surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }

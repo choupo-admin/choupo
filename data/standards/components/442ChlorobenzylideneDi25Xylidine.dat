@@ -25,12 +25,14 @@ aliases     ( "4-[(4-azanyl-2,5-dimethyl-phenyl)-(2-chlorophenyl)methyl]-2,5-dim
 standardThermochemistry
 {
     origin    predictive;
-    dHf_298   157810.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     816.54;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=531130.0
+    dHf_298   157810.0;      // J/mol ideal-gas
+    s_298     816.54;      // J/(mol K) absolute
 }
 provenance
 {
     MW { origin calculated; method "formula-sum"; }
     idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=531130.0"; }
     groups { origin definition; method "groups cut from the molecular structure"; }
 }

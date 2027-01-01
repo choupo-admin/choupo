@@ -63,7 +63,6 @@ standardThermochemistry
     origin    predictive;
     dHf_298   370703.5;      // J/mol ideal gas
     s_298     464.861;      // J/(mol K) absolute
-    vaporisation { dH_298 48546.0; }
 }
 provenance
 {

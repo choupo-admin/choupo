@@ -77,7 +77,6 @@ standardThermochemistry
     origin    predictive;
     dHf_298   -46552.5;      // J/mol ideal gas
     s_298     342.414;      // J/(mol K) absolute
-    vaporisation { dH_298 27818.0; }
 }
 groups
 {

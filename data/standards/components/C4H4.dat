@@ -46,61 +46,8 @@ idealGasHeatCapacity
 }
 
 InChIKey    WFYPICNXBKQZGB-UHFFFAOYSA-N;
-liquidDensity
-{
-    model         polynomial;
-    coefficients  (1247.1483 -2.3975355 0.0016623774);
-    Trange        (200.0  281.7);
-}
-liquidHeatCapacity
-{
-    model         chemsepCp16;
-    coefficients  (0  0  4.1599787  0.00193686  0);
-    Trange        (200.0  281.7);
-}
-liquidViscosity
-{
-    chemsepEq101
-    {
-        A     -11.297076;
-        B     810.43481;
-        C     0;
-        D     0;
-        E     1;
-        Tmin  200.0;
-        Tmax  281.7;
-    }
-}
-liquidThermalConductivity
-{
-    chemsepEq16
-    {
-        A     0;
-        B     0;
-        C     -1.0957206;
-        D     -0.00324692;
-        E     0;
-        Tmin  200.0;
-        Tmax  281.7;
-    }
-}
-surfaceTension
-{
-    A     0.15489081;
-    B     0;
-    Tc    460.94;
-    n     2.24858;
-    Tmin  200.0;
-    Tmax  281.7;
-}
-
 provenance
 {
-    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
-    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
-    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
-    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
-    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
     dHf_298
     {
         origin        derived;

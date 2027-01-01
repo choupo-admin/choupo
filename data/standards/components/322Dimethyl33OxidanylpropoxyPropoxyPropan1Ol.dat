@@ -33,8 +33,8 @@ aliases     ( "poly(oxy(methyl-1,2-ethanediyl)), alpha,alpha'-(2,2-dimethyl-1,3-
 standardThermochemistry
 {
     origin    predictive;
-    dHf_298   -848020.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     669.92;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-439060.0
+    dHf_298   -848020.0;      // J/mol ideal-gas
+    s_298     669.92;      // J/(mol K) absolute
 }
 provenance
 {
@@ -46,5 +46,7 @@ provenance
     HvapTb { origin predictive; method "joback"; confidence screening; }
     vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
     idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-439060.0"; }
     groups { origin definition; method "groups cut from the molecular structure"; }
 }

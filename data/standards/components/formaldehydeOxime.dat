@@ -93,4 +93,5 @@ provenance
     surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
     idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
     dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    dH_298 { origin predictive; method "Choupo property networks"; confidence screening; }
 }

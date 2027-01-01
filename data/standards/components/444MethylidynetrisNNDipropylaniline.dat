@@ -25,12 +25,14 @@ aliases     ( "4-[bis[4-(dipropylamino)phenyl]methyl]-n,n-dipropyl-aniline" "ben
 standardThermochemistry
 {
     origin    predictive;
-    dHf_298   65480.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     1298.18;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=898900.0
+    dHf_298   65480.0;      // J/mol ideal-gas
+    s_298     1298.18;      // J/(mol K) absolute
 }
 provenance
 {
     MW { origin calculated; method "formula-sum"; }
     idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=898900.0"; }
     groups { origin definition; method "groups cut from the molecular structure"; }
 }

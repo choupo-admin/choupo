@@ -93,61 +93,8 @@ cosmo
 }
 
 InChIKey    IKHGUXGNUITLKF-UHFFFAOYSA-N;
-liquidDensity
-{
-    model         polynomial;
-    coefficients  (1179.7023 -1.5964509 0.00083648928);
-    Trange        (200.0  293.9);
-}
-liquidHeatCapacity
-{
-    model         chemsepCp16;
-    coefficients  (0  0  4.2056462  0.0012111  0);
-    Trange        (200.0  293.9);
-}
-liquidViscosity
-{
-    chemsepEq101
-    {
-        A     -10.855297;
-        B     756.42194;
-        C     0;
-        D     0;
-        E     1;
-        Tmin  200.0;
-        Tmax  293.9;
-    }
-}
-liquidThermalConductivity
-{
-    chemsepEq16
-    {
-        A     0;
-        B     0;
-        C     -1.0912024;
-        D     -0.00231203;
-        E     0;
-        Tmin  200.0;
-        Tmax  293.9;
-    }
-}
-surfaceTension
-{
-    A     0.080883912;
-    B     0;
-    Tc    465.36;
-    n     1.34949;
-    Tmin  200.0;
-    Tmax  293.9;
-}
-
 provenance
 {
-    liquidDensity { origin fitted; method "law fitted to published measurements"; source "doi:10.1021/je300810p"; }
-    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
-    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
-    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
-    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
     uniquac
     {
         origin        definition;

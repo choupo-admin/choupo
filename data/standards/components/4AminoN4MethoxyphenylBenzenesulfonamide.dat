@@ -21,4 +21,5 @@ provenance
     Tm { origin measured; source "doi:10.1021/je500918t"; }
     dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
     s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    dH_298 { origin predictive; method "Choupo property networks"; confidence screening; }
 }

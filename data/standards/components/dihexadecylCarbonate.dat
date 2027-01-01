@@ -73,4 +73,5 @@ provenance
     surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
     dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
     s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    dH_298 { origin predictive; method "Choupo property networks"; confidence screening; }
 }

@@ -30,4 +30,5 @@ provenance
     Tm { origin measured; source "doi:10.1016/j.fluid.2015.01.009"; }
     vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
     dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    dH_298 { origin predictive; method "Choupo property networks"; confidence screening; }
 }

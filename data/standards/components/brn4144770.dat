@@ -25,12 +25,14 @@ aliases     ( "1-chloranyl-4-[(3r,4s)-4-(4-chlorophenyl)-2,2,5,5-tetramethyl-hex
 standardThermochemistry
 {
     origin    predictive;
-    dHf_298   -106830.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     757.82;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=316860.0
+    dHf_298   -106830.0;      // J/mol ideal-gas
+    s_298     757.82;      // J/(mol K) absolute
 }
 provenance
 {
     MW { origin calculated; method "formula-sum"; }
     idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=316860.0"; }
     groups { origin definition; method "groups cut from the molecular structure"; }
 }
