@@ -21,7 +21,7 @@ propertyManifest
     pins
     {
         "components/Ar.dat"  "45ae611efbb8395728ce427a54595a255f34eed650bae5a7df9aab72422aec3e";
-        "components/CH4.dat"  "043479100702ebb4d4877777dd3ec967330328fe991421dc1acc86c8cf355e05";
+        "components/CH4.dat"  "f1dc94ad652b6184848d5d376f7c9cb621ffa48bf9d10b667e29e4f66448e83c";
         "components/H2.dat"  "879162454da7c142677b0029de8484c451f251e8a5e9f1cdb1794522535ae9be";
         "components/N2.dat"  "89834e7bdadc120e039062b0c02040531c9f6c65176c2091faa380e13db810ab";
         "components/NH3.dat"  "52173045bafc8bd9f8f1a3df8e7775206ab9ea66b9f8d78c1fb10e7772b31fda";

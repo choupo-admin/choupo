@@ -24,7 +24,7 @@ E (estimate) and the unreliable types (V, T, X, C, ?, W, R) are excluded.
 """
 import re
 import sys
-sys.path.insert(0, str(Path(__file__).resolve().parent))
+sys.path.insert(0, __import__("os").path.dirname(__import__("os").path.abspath(__file__)))
 import catalogue  # noqa: E402
 import statistics
 import sys

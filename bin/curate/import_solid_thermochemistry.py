@@ -18,7 +18,7 @@ Usage:  python3 bin/curate/import_solid_thermochemistry.py [--emit]
 """
 import csv, os, re, sys
 import sys
-sys.path.insert(0, str(Path(__file__).resolve().parent))
+sys.path.insert(0, __import__("os").path.dirname(__import__("os").path.abspath(__file__)))
 import catalogue  # noqa: E402
 
 REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))

@@ -17,9 +17,12 @@ extension or a walk of its own.  One compound is one record (about 42 000), so:
 
 `root` lets a self-test point at a copy of the tree.
 """
-import re
 import subprocess
+import sys
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import record_reader  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
 PREDICTIONS = {"predictive", "predicted", "estimated", "estimate"}
@@ -56,15 +59,12 @@ def paths(having=None, root=ROOT):
     return sorted(Path(x) for x in out.stdout.split("\n") if x)
 
 
-_ENTRY = re.compile(r"^    (\w+)\s*\{(.*?)^?\s*\}", re.M | re.S)
-_FIELD = re.compile(r'(\w+)\s+("[^"]*"|[^;{}"]+);')
-
-
 def entries(text):
-    m = re.search(r"^provenance\s*\{\s*\n(.*?)^\}", text, re.M | re.S)
-    if not m:
+    prov = record_reader.parse(text).get("provenance")
+    if not isinstance(prov, record_reader.Block):
         return {}
-    return {k: {a: b.strip().strip('"') for a, b in _FIELD.findall(body)} for k, body in _ENTRY.findall(m.group(1))}
+    return {k: {a: " ".join(v).strip('"') for a, v, _ in b.entries if not isinstance(v, record_reader.Block)}
+            for k, b, _ in prov.blocks()}
 
 
 def is_prediction(entry):

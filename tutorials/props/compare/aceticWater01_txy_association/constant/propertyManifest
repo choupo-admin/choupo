@@ -21,7 +21,7 @@ propertyManifest
     pins
     {
         "chemistry/aceticAcid-dissolution.dat"  "d4ba48829ce261df83d2cfc7f7661e1cd42d3020e0c1b87a1de5a611c4e29f72";
-        "components/aceticAcid.dat"  "12b1e213d8a4f2fefc25a4d417510b8a0e1058d85d30a309ead10f6fa3f303fb";
+        "components/aceticAcid.dat"  "485e35706b345059422ac9b6c43801ad5477884a05ee87588c24007992b0e5c1";
         "components/water.dat"  "75def1b1aace9aab97e08dd8d8257dd6908b9844659e21f9042a8d98dcd41360";
         "parameters/Henry/"  "relevant:bba9f83cc42e9897d6e44df4c750943a486f61583f71cfc72b70bd5d72543b62";
         "parameters/Henry/aceticAcid-water.dat"  "2f8bd145544e6613d408306a238adc2980f185e6d805833a684381211c004cad";

@@ -21,11 +21,11 @@ propertyManifest
     pins
     {
         "chemistry/aceticAcid-dissolution.dat"  "d4ba48829ce261df83d2cfc7f7661e1cd42d3020e0c1b87a1de5a611c4e29f72";
-        "components/1Propanol.dat"  "83aa2d2c18ed33fbfb5d2041f42287595dd246725ae75242ae5a0c1dd88710ea";
+        "components/1Propanol.dat"  "ed58e3c51babda7a46affe6d638e6d5a1337ea606912015d32c96d8064c2004c";
         "components/ethanol.dat"  "613f3a5538c12e23e38e697cf8e27222f8e922f9642546f107d7f39713c724fe";
-        "components/methanol.dat"  "a839408190a55d25f799bbf24bbe6f98b7fadbe390570d3223b2771b81b2ef4a";
-        "components/nHexane.dat"  "f45add506781ad9c3858755da807a69ff3cf2cd50461c9242eb15e255935e01f";
-        "components/triethanolamine.dat"  "536b6bf165ce323d7d76c3b6473c299873c214543f4f401537608d46866ffc9a";
+        "components/methanol.dat"  "0e67db728873c36665355ec563e60284a38f90a8af3e40e5524f5e7305e4a8b9";
+        "components/nHexane.dat"  "4ad8dba6b9db67101624d9832cd7229b8a68d77601676962381b7c028bbcd4af";
+        "components/triethanolamine.dat"  "daaaf315b05b0fa5585c56f237d5dd8ee6110e07c3a5164aa49eae4c0d690c44";
         "parameters/Henry/"  "relevant:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855";
         "parameters/solution/"  "relevant:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855";
     }

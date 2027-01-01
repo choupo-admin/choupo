@@ -23,7 +23,7 @@ propertyManifest
         "chemistry/aceticAcid-dissolution.dat"  "d4ba48829ce261df83d2cfc7f7661e1cd42d3020e0c1b87a1de5a611c4e29f72";
         "components/ALIASES"  "c341953e34718480b8215da2139b8c85cfc29e01092cc7398febddb473320ad0";
         "components/CO.dat"  "b911352c6ddabd07a2489c99df1767338dbedd95e7704ade0fcfbb4c9e371056";
-        "components/CO2.dat"  "d3f0aed5182384187b60745f71f93cc3062a4ccc6c5542f6fe6d3d222b22eee0";
+        "components/CO2.dat"  "0e66cbc7e338f260878d14ed095a4fde8b63a7e45d7954a88a566186561d2cf4";
         "components/CS2.dat"  "a45d26b4165b8a30cb15811b0172f78b98eedbee54f9df4312e551c636440aad";
         "components/H2.dat"  "879162454da7c142677b0029de8484c451f251e8a5e9f1cdb1794522535ae9be";
         "components/H2S.dat"  "8ed50c37859ccc28f8a367072600651a3248510668288735d8aa76bb11c198b4";

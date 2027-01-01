@@ -20,8 +20,8 @@ propertyManifest
 {
     pins
     {
-        "components/ethane.dat"  "8daf258badf88e35c19b2f5aa290de83a5bd286d6135873c3c198a36f37e1af8";
-        "components/ethylene.dat"  "aa9b77f1a729c01e3770e6416ef5650338b0e1e84090cb908239a2f78ed0b20c";
+        "components/ethane.dat"  "d82ed34b158c95af39dde20e8e13539a46ef3b2f174c176da52470d58d95ee8b";
+        "components/ethylene.dat"  "ed1eebc89835769f86fba48964a5546278751765858990373851fef06f860d67";
         "parameters/Henry/"  "relevant:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855";
         "parameters/solution/"  "relevant:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855";
     }

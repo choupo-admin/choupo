@@ -9,7 +9,7 @@ WHY THIS EXISTS.  ChemSep gives a compound's UNIFAC decomposition as subgroup
 IDS; Choupo names its subgroups.  Nothing in the ChemSep distribution carries
 the key -- so the tempting move is to write the classic Fredenslund numbering
 import sys
-sys.path.insert(0, str(Path(__file__).resolve().parent))
+sys.path.insert(0, __import__("os").path.dirname(__import__("os").path.abspath(__file__)))
 import catalogue  # noqa: E402
 from memory.  It is wrong: ChemSep numbers water 17 and methanol 16 where the
 classic table has 16 and 15.  A remembered key maps ethanol's OH onto a

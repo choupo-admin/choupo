@@ -15,7 +15,7 @@ has      which of solidPhases, hansen the record carries, joined by `|` (what a 
 aliases  the record's other names, joined by `|`
 
 ONE COMPOUND, ONE RECORD.  Two records with the same InChIKey or the same CAS number are refused, except the
-pairs in TWINS, each with its reason.
+pairs in TWINS, each with its reason; so are two names that differ only in case or punctuation.
 """
 import re
 import sys
@@ -59,7 +59,11 @@ def repeats(rows):
                 seen.setdefault(r[col], []).append(r[0])
         out += ["%s %s: %s" % (what, k, ", ".join(v)) for k, v in seen.items()
                 if len(v) > 1 and tuple(sorted(v)) not in TWINS]
-    return out
+    #  two names that differ in case or punctuation are one file on Windows and macOS, and one word to a reader
+    folded = {}
+    for r in rows:
+        folded.setdefault("".join(c for c in r[0].lower() if c.isalnum()), []).append(r[0])
+    return out + ["name: " + ", ".join(v) for v in folded.values() if len(v) > 1]
 
 
 def main():
@@ -67,7 +71,7 @@ def main():
     text = "name\tformula\tCAS\tInChIKey\thas\ttitle\taliases\n" + "".join("\t".join(r) + "\n" for r in rows)
     bad = repeats(rows)
     for b in bad[:60]:
-        print("component_index: ONE COMPOUND, TWO RECORDS: " + b)
+        print("component_index: ONE COMPOUND (OR ONE NAME), TWO RECORDS: " + b)
     if "--check" in sys.argv[1:]:
         stale = not OUT.exists() or OUT.read_text(encoding="utf-8") != text
         if stale:

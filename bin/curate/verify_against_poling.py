@@ -55,7 +55,7 @@ Table A row passed its Zc audit lends that confidence to nothing in Table B.
 MATCHING IS BY CAS NUMBER, NEVER BY NAME.  The F2 contract's reason applies
 here exactly: a name is not an identity, and the appendix's IUPAC names differ
 import sys
-sys.path.insert(0, str(Path(__file__).resolve().parent))
+sys.path.insert(0, __import__("os").path.dirname(__import__("os").path.abspath(__file__)))
 import catalogue  # noqa: E402
 from ours often enough that name matching would produce both misses and, worse,
 false hits between isomers.

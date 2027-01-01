@@ -26,7 +26,7 @@ propertyManifest
         "components/calciumHydroxide.dat"  "908bcce3216400672556c95c3cc6cfaa4bc82498b329b71f42d5be026a3e5403";
         "components/calciumTartrate.dat"  "601c5b80175fbcbe30b45580d5db3d22bf37e2e4583af5b4c598468ef8a8bc01";
         "components/potassiumBitartrate.dat"  "f9187fd79668cb21ddfea2bda139120fb3fd36c1c9698034f92300e8903b2e50";
-        "components/tartaricAcid.dat"  "9d74e122061ecba029e662a5a94711c4f7caff7fddf2f0366dbf1a0051d382b8";
+        "components/tartaricAcid.dat"  "58fb076bddf279405556536d7a38d54fe82b4efb4526b880387253461b979355";
         "components/water.dat"  "75def1b1aace9aab97e08dd8d8257dd6908b9844659e21f9042a8d98dcd41360";
         "parameters/Helmholtz/IAPWS95.dat"  "90905732d2876811da5bbd679749aca5880bd07fc05af9d08178149330efdfe1";
         "parameters/Henry/"  "relevant:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855";

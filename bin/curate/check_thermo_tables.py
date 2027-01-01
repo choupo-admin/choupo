@@ -17,7 +17,7 @@ Every record carries a role decided from its formula (`gasOnly` for a radical,
 atom or listed biradical, `gasData` for a closed-shell molecule; retag --check).  A home of that size is outside
 every golden: a record edited by hand, a species silently added to or dropped
 import sys
-sys.path.insert(0, str(Path(__file__).resolve().parent))
+sys.path.insert(0, __import__("os").path.dirname(__import__("os").path.abspath(__file__)))
 import catalogue  # noqa: E402
 from the folder, a duplicate of a curated component, or an engine that starts
 reading the home without being asked would each leave the suite green, because

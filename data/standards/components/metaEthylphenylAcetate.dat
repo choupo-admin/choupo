@@ -3,7 +3,7 @@
   Each property states its origin and confidence in provenance{} below.
 \*---------------------------------------------------------------------------*/
 
-name        mEthylphenylAcetate;
+name        metaEthylphenylAcetate;
 formula     C10H12O2;
 CAS         3056-60-8;
 InChIKey    KAGKFSYVRVNAND-UHFFFAOYSA-N;

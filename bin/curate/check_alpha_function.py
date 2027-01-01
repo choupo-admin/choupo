@@ -68,7 +68,7 @@ import math
 import re
 import shutil
 import sys
-sys.path.insert(0, str(Path(__file__).resolve().parent))
+sys.path.insert(0, __import__("os").path.dirname(__import__("os").path.abspath(__file__)))
 import catalogue  # noqa: E402
 import case_records  # noqa: E402  (the probe copy has one home)
 import subprocess

@@ -21,7 +21,7 @@ Parameters with a New Group-Contribution Method, Int. J. Thermophys. 29 (2008)
 568-585: Table 3 (first-order contributions, Eqs. 24-26) and Table 5 (the
 low-value contributions, Eqs. 27-28).  The numbers are cited facts transcribed
 import sys
-sys.path.insert(0, str(Path(__file__).resolve().parent))
+sys.path.insert(0, __import__("os").path.dirname(__import__("os").path.abspath(__file__)))
 import catalogue  # noqa: E402
 from the page: each table was extracted twice (the text layer in `-layout` and
 in `-raw` mode, parsed by two separate routines) and the two readings diffed

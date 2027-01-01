@@ -8,7 +8,7 @@
 THE REAL DEFECT THIS WOULD HAVE CAUGHT (C545 step 3, 2026-11-29).  The column
 MESH's chain-rule Jacobian takes d ln K_i/dT = d ln gamma_i/dT + d ln Psat_i/dT
 import sys
-sys.path.insert(0, str(Path(__file__).resolve().parent))
+sys.path.insert(0, __import__("os").path.dirname(__import__("os").path.abspath(__file__)))
 import catalogue  # noqa: E402
 from each record's own vapour-pressure correlation.  A wrong slope (the ln 10
 of Antoine's base-10 logarithm dropped, a sign in the IF97 region-4 chain rule,

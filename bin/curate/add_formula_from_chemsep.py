@@ -16,7 +16,7 @@ place.  The source the records were imported from,
 STRUCTURE formula for each compound ("CHCl2CH2Cl", "(CH3)2CHOH"), from which
 the elemental formula follows by counting -- a derivation, not a new datum,
 import sys
-sys.path.insert(0, str(Path(__file__).resolve().parent))
+sys.path.insert(0, __import__("os").path.dirname(__import__("os").path.abspath(__file__)))
 import catalogue  # noqa: E402
 from the same licensed source the rest of the record came from.
 

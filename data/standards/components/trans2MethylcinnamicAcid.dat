@@ -3,7 +3,7 @@
   Each property states its origin and confidence in provenance{} below.
 \*---------------------------------------------------------------------------*/
 
-name        2Methylcinnamicacid;
+name        trans2MethylcinnamicAcid;
 formula     C10H10O2;
 CAS         2373-76-4;
 InChIKey    RSWBWHPZXKLUEX-VOTSOKGWSA-N;

@@ -20,10 +20,10 @@ propertyManifest
 {
     pins
     {
-        "components/CH4.dat"  "043479100702ebb4d4877777dd3ec967330328fe991421dc1acc86c8cf355e05";
-        "components/ethane.dat"  "8daf258badf88e35c19b2f5aa290de83a5bd286d6135873c3c198a36f37e1af8";
-        "components/nButane.dat"  "b58c166d6392698591a8cba8b3f13483d1b11a4b8fa2d7f349ff6569ed192b45";
-        "components/propane.dat"  "9ed023ca8a2a1c545552d8aca879cdcab4c0b79860dbbc3fb8e138f2452c6918";
+        "components/CH4.dat"  "f1dc94ad652b6184848d5d376f7c9cb621ffa48bf9d10b667e29e4f66448e83c";
+        "components/ethane.dat"  "d82ed34b158c95af39dde20e8e13539a46ef3b2f174c176da52470d58d95ee8b";
+        "components/nButane.dat"  "08958114430a0bdf8aea083c2740f0da36cca0834beefe7f0895b27ff92b5bc0";
+        "components/propane.dat"  "14b0da11385c4372da28778f214ff28168ae5deb5d280f0ebf76e93bfbaf6f0e";
         "parameters/Henry/"  "relevant:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855";
         "parameters/solution/"  "relevant:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855";
     }

@@ -21,10 +21,10 @@ propertyManifest
     pins
     {
         "chemistry/aceticAcid-dissolution.dat"  "d4ba48829ce261df83d2cfc7f7661e1cd42d3020e0c1b87a1de5a611c4e29f72";
-        "components/nButane.dat"  "b58c166d6392698591a8cba8b3f13483d1b11a4b8fa2d7f349ff6569ed192b45";
-        "components/nHexane.dat"  "f45add506781ad9c3858755da807a69ff3cf2cd50461c9242eb15e255935e01f";
-        "components/nPentane.dat"  "e4416f8465ee439e271ee80740cfa1f5411b17220dcd64920882851e63eb345b";
-        "components/propane.dat"  "9ed023ca8a2a1c545552d8aca879cdcab4c0b79860dbbc3fb8e138f2452c6918";
+        "components/nButane.dat"  "08958114430a0bdf8aea083c2740f0da36cca0834beefe7f0895b27ff92b5bc0";
+        "components/nHexane.dat"  "4ad8dba6b9db67101624d9832cd7229b8a68d77601676962381b7c028bbcd4af";
+        "components/nPentane.dat"  "71b41c9407f0e93efbaef9f0a0fd82d3cf2aa03a18806d7f0384a90fb5649b1c";
+        "components/propane.dat"  "14b0da11385c4372da28778f214ff28168ae5deb5d280f0ebf76e93bfbaf6f0e";
         "parameters/Henry/"  "relevant:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855";
         "parameters/solution/"  "relevant:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855";
         "utilities/coolingWater.dat"  "1a102e5d6af04d64dad773826b58c3ceb20d872d98c2cfb39be5641d0aa0f153";

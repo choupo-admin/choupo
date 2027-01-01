@@ -20,8 +20,8 @@ propertyManifest
 {
     pins
     {
-        "components/isoButane.dat"  "24b9d3ebea3a2c50e1026327f73b94d0b064e7d19a12b9ded16857f1cb88136d";
-        "components/nButane.dat"  "b58c166d6392698591a8cba8b3f13483d1b11a4b8fa2d7f349ff6569ed192b45";
+        "components/isoButane.dat"  "4124c5f63a5edfe1b5358e20f812b5fddf7b0c3f84c38411d6649203b9d36067";
+        "components/nButane.dat"  "08958114430a0bdf8aea083c2740f0da36cca0834beefe7f0895b27ff92b5bc0";
         "parameters/Henry/"  "relevant:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855";
         "parameters/solution/"  "relevant:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855";
     }

@@ -3,7 +3,7 @@
   Each property states its origin and confidence in provenance{} below.
 \*---------------------------------------------------------------------------*/
 
-name        alphaAngelicalactone;
+name        alphaPrimeAngelicalactone;
 formula     C5H6O2;
 CAS         10008-73-8;
 InChIKey    SIFBVNDLLGPEKT-UHFFFAOYSA-N;
