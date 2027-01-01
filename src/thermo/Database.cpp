@@ -36,6 +36,7 @@ License
 #include "liquidProperty/ExperimentsFile.H"
 
 #include <iostream>
+#include <map>
 #include <memory>
 #include <cstdlib>
 #include <filesystem>

@@ -28,7 +28,6 @@ import re, subprocess, sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-import catalogue  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
 STD = ROOT / "data" / "standards"
@@ -216,7 +215,7 @@ PROPERTIES = {"Tb", "Tm", "Tc", "Pc", "omega", "HvapTb", "vaporPressure", "liqui
 def component_keys() -> list:
     """The top-level keys of each component record, plus `unifac` when its groups block has that list."""
     out = []
-    for path in catalogue.paths():
+    for path in sorted((STD / "components").glob("*.dat")):
         text = path.read_text(encoding="utf-8")
         keys = set(re.findall(r"^(\w+)", text, re.M))
         if re.search(r"^\s+unifac\s*\(", text, re.M):

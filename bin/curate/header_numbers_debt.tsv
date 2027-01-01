@@ -114,7 +114,7 @@ tutorials/steady/distillation/column09_tray_hydraulics	7
 tutorials/steady/distillation/column10_flooding	10
 tutorials/steady/distillation/column11_murphree	8
 tutorials/steady/distillation/column14_klemola_c4_splitter	115
-tutorials/steady/distillation/column15_klemola_ideal_trays	15
+tutorials/steady/distillation/column15_klemola_ideal_trays	14
 tutorials/steady/distillation/column18_partial_condenser	1
 tutorials/steady/distillation/column21_design_curve_ethanol_water	1
 tutorials/steady/distillation/column22_wide_boiling_retry	2
@@ -268,7 +268,7 @@ tutorials/steady/reactors/cstr04_adiabatic	2
 tutorials/steady/reactors/cstr05_multiplicity	2
 tutorials/steady/reactors/cstr06_jacketed	3
 tutorials/steady/reactors/cstr07_lhhw_methylAcetate	6
-tutorials/steady/reactors/cstr08_furusawa_bistable	17
+tutorials/steady/reactors/cstr08_furusawa_bistable	15
 tutorials/steady/reactors/equil02_methanol_declared_pathways	2
 tutorials/steady/reactors/equil03_ammonia_oxidation_declared_pathways	6
 tutorials/steady/reactors/equil04_reforming_carbon_declared_pathways	5

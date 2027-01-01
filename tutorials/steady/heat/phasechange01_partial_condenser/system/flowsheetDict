@@ -11,7 +11,7 @@
 
   A superheated benzene/toluene vapour enters a condenser that is asked to
   land its outlet at a vapour QUALITY of 0.4 (40 % of the moles stay vapour,
-  60 % condense).  The duty Q is the RESULT -- the unit solves it as a
+  the rest condenses).  The duty Q is the RESULT -- the unit solves it as a
   built-in self-target (no outerDict, no variables block) and ANNOUNCES that
   it did so.  Because the mixture is multicomponent, the condensed liquid is
   toluene-RICH and the remaining vapour benzene-RICH -- the partial-
