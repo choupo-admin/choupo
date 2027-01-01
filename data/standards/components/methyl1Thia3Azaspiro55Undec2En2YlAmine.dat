@@ -1,0 +1,37 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: methyl-(1-thia-3-azaspiro[5.5]undec-2-en-2-yl)amine  (C10H18N2S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        methyl1Thia3Azaspiro55Undec2En2YlAmine;
+formula     C10H18N2S;
+InChIKey    RKLUBABYJUJVIG-UHFFFAOYSA-N;
+MW          198.328;      // g/mol
+Tc          871.52;      // K
+Pc          30.057;      // bar
+omega       0.4837;      // -
+Tb          611.41;      // K
+HvapTb      58587.3;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.2204224  2169.9462  -96.5612);
+    Trange        (350.0  631.4);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1342.2449 -0.97853913 0.00027346632);
+    Trange        (350.0  611.4);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+}

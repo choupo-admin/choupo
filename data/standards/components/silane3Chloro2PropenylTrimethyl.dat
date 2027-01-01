@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: silane, (3-chloro-2-propenyl)trimethyl-  (C6H13ClSi, CAS 18187-39-8)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        silane3Chloro2PropenylTrimethyl;
+formula     C6H13ClSi;
+CAS         18187-39-8;
+InChIKey    PCULCDOARKKVRX-SNAWJCMRSA-N;
+jobackIncomplete   true;   // group atoms do not close the formula
+MW          148.705;      // g/mol 
+// no Joback value: the groups below do not cover the whole molecule
+groups
+{
+    unifac ( { group CH3; count 3; } { group CH2; count 1; } { group CH=CH; count 1; } { group Cl_C=C_; count 1; } { group Si; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group CH3; count 3; } { group CH2; count 1; } { group dCH; count 2; } { group Cl; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "[(e)-3-chloranylprop-2-enyl]-trimethyl-silane" "1-chloro-3-trimethylsilylpropene" "[(e)-3-chloroprop-2-enyl]-trimethylsilane" "(3-chloroprop-2-en-1-yl)(trimethyl)silane" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

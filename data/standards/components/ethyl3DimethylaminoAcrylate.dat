@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: ethyl 3-(dimethylamino)acrylate  (C7H13NO2, CAS 924-99-2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        ethyl3DimethylaminoAcrylate;
+formula     C7H13NO2;
+CAS         924-99-2;
+InChIKey    MVUMJYQUKKUOHO-AATRIKPKSA-N;
+MW          143.186;      // g/mol
+Tc          614.18;      // K
+Pc          29.698;      // bar
+omega       0.5245;      // -
+Tb          434.58;      // K
+HvapTb      40584.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-2.939 0.75796 -0.0004588 9.98e-08);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 2; } { group CH2; count 1; } { group CH=CH; count 1; } { group CH3N; count 1; } { group COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 1; } { group CH=CH; count 1; } { group CH3N; count 1; } { group COO; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 3; } { group CH2; count 1; } { group dCH; count 2; } { group COO; count 1; } { group N; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "ethyl (e)-3-(dimethylamino)prop-2-enoate" "ethyl trans-3-dimethylaminoacrylate" "(e)-ethyl 3-(dimethylamino)acrylate" "ethyl 3-(dimethylamino)prop-2-enoate" "ethyl 3-(n,n-dimethylamino)acrylate" "2-propenoic acid, 3-(dimethylamino)-, ethyl ester" "acrylic acid, 3-(dimethylamino)-, ethyl ester, (e)-" "3-(dimethylamino)acrylic acid ethyl ester" "ethyl (2e)-3-(dimethylamino)-2-propenoate" "ethyl (2e)-3-(dimethylamino)prop-2-enoate" "(e)-3-(dimethylamino)-2-propenoic acid ethyl ester" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -320340.0;      // J/mol ideal-gas
+    s_298     489.45;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-111310.0"; }
+}

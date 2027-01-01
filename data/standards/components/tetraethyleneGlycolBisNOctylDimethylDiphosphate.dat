@@ -1,0 +1,51 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: tetraethylene glycol bis(n-octyl) dimethyl diphosphate  (C26H56O11P2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        tetraethyleneGlycolBisNOctylDimethylDiphosphate;
+formula     C26H56O11P2;
+InChIKey    UOIXIYJBFRCBLA-UHFFFAOYSA-N;
+MW          606.671;      // g/mol
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1389.9779 -1.3036296 0.00046763575);
+    Trange        (200.0  550.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  6.6990444  0.0012061  0);
+    Trange        (200.0  550.0);
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.7779722;
+        D     -0.00037949;
+        E     0;
+        Tmin  200.0;
+        Tmax  550.0;
+    }
+}
+surfaceTension
+{
+    A     0.084284488;
+    B     0;
+    Tc    1153.85;
+    n     2.95246;
+    Tmin  200.0;
+    Tmax  550.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

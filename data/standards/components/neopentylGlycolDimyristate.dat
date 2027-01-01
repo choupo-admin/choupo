@@ -1,0 +1,73 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Neopentyl glycol dimyristate  (C33H64O4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        neopentylGlycolDimyristate;
+formula     C33H64O4;
+InChIKey    KUQVVSOOPFTSGI-UHFFFAOYSA-N;
+MW          524.871;      // g/mol
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1135.5885 -0.88474699 0.0002672513);
+    Trange        (300.0  550.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  6.6660412  0.00103745  0);
+    Trange        (300.0  550.0);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -12.934977;
+        B     2763.4214;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  300.0;
+        Tmax  550.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.662316;
+        D     -0.00067945;
+        E     0;
+        Tmin  300.0;
+        Tmax  550.0;
+    }
+}
+surfaceTension
+{
+    A     0.070570965;
+    B     0;
+    Tc    1153.85;
+    n     2.7128;
+    Tmin  300.0;
+    Tmax  550.0;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -1359179.0;      // J/mol ideal gas
+    s_298     1515.814;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+}

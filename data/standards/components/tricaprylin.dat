@@ -1,0 +1,98 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,2,3-propanetriol trioctanoate  (C27H50O6)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        tricaprylin;
+formula     C27H50O6;
+CAS         538-23-8;
+InChIKey    VLPFTAMPNXLGLX-UHFFFAOYSA-N;
+MW          470.691;      // g/mol
+Tc          836.00;      // K
+Pc          8.300;      // bar
+omega       1.9556;      // -
+Tb          732.50;      // K
+HvapTb      74391.7;      // J/mol
+Tm          282.75;      // K
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.1440296  2364.7371  -161.071);
+    Trange        (282.8  752.5);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1200.2228 -0.92231716 0.00026650562);
+    Trange        (282.8  710.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  6.1910423  0.002449478  -1.4532e-06);
+    Trange        (282.8  710.6);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -13.579768;
+        B     2935.2222;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  282.8;
+        Tmax  710.6;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -2.023452;
+        D     0.001285054;
+        E     -2.6676e-06;
+        Tmin  282.8;
+        Tmax  710.6;
+    }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (52.89 2.41036 -0.0011644 1.383e-07);
+    Trange        (200 1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -1557730.0;      // J/mol ideal-gas
+    s_298     1352.04;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group CH3; count 3; } { group CH2; count 17; } { group CH; count 1; } { group CH2COO; count 3; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 3; } { group CH2; count 17; } { group CH; count 1; } { group CH2COO; count 3; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 3; } { group CH2; count 20; } { group CH; count 1; } { group COO; count 3; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2,3-di(octanoyloxy)propyl octanoate" "trioctanoin" "glycerol tricaprylate" "glycerol trioctanoate" "trioctanoylglycerol" "caprylin" "rato" "glyceryl trioctanoate" "octanoin, tri-" "maceight" "glyceryl tricaprylate" "tricaprylic glyceride" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin measured; source "doi:10.1016/j.jct.2017.07.006"; }
+    Pc { origin measured; source "doi:10.1016/j.jct.2017.07.006"; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    Tm { origin measured; source "doi:10.1021/je900410j"; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidDensity { origin fitted; method "law fitted to published measurements"; source "doi:10.1021/acs.jced.8b01046"; }
+    liquidHeatCapacity { origin fitted; method "law fitted to published measurements"; source "doi:10.1016/j.jct.2017.07.006"; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin fitted; method "law fitted to published measurements"; source "doi:10.1016/j.jct.2017.07.006"; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-757090.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

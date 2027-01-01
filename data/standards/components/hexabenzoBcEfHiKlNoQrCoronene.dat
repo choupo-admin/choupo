@@ -1,0 +1,30 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: hexabenzo[bc,ef,hi,kl,no,qr]coronene  (C42H18, CAS 190-24-9)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        hexabenzoBcEfHiKlNoQrCoronene;
+formula     C42H18;
+CAS         190-24-9;
+InChIKey    IVJZBYVRLJZOOQ-UHFFFAOYSA-N;
+MW          522.606;      // g/mol 
+// Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-274.45 3.6672 -0.00382852 1.547e-06);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group ACH; count 18; } { group AC; count 24; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 18; } { group AC; count 24; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group dCH_ring; count 18; } { group dC_ring; count 24; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1:12,2:3,4:5,6:7,8:9,10:11-hexabenzocoronene" "hexabenzo(bc,ef,hi,kl,no,qr)coronene" "hexabenzo[bc,hi,kl,no,qr]coronene" "hexabenzo[bc:ef:hi:kl:no:qr]coronene" "1:12,4:5,6:7,8:9,10:11-hexabenzocoronene" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

@@ -1,0 +1,37 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Cholan-24-oic acid  (C24H40O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        cholan24OicAcid;
+formula     C24H40O2;
+InChIKey    RPKLZQLYODPWTM-KBMWBBLPSA-N;
+MW          360.582;      // g/mol
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  6.4615579  0.00013541  0);
+    Trange        (440.0  550.0);
+}
+surfaceTension
+{
+    A     0.053089239;
+    B     0;
+    Tc    1153.85;
+    n     2.01695;
+    Tmin  440.0;
+    Tmax  550.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-85.97079 2.3062878 -0.0014829808 3.8343175e-07);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

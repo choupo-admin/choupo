@@ -1,0 +1,39 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: N-(4-chlorophenyl)-4-(naphthalen-1-yloxy)pyrimidin-2-amine  (C20H14ClN3O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        n4Chlorophenyl4Naphthalen1YloxyPyrimidin2Amine;
+formula     C20H14ClN3O;
+InChIKey    QJIOPBBUCKKNLU-UHFFFAOYSA-N;
+MW          347.802;      // g/mol
+Tm          431.19;      // K
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1700.6219 -1.6790013 0.00059160943);
+    Trange        (431.2  550.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  6.1490439  0.00083071  0);
+    Trange        (431.2  550.0);
+}
+surfaceTension
+{
+    A     0.096999789;
+    B     0;
+    Tc    1153.85;
+    n     2.78616;
+    Tmin  431.2;
+    Tmax  550.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tm { origin measured; source "doi:10.1021/je5003626"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

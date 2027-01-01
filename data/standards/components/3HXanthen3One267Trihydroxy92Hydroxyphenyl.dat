@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3H-Xanthen-3-one, 2,6,7-trihydroxy-9-(2-hydroxyphenyl)-  (C19H12O6)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        3HXanthen3One267Trihydroxy92Hydroxyphenyl;
+formula     C19H12O6;
+InChIKey    GRWQEXZZWRVXDZ-UHFFFAOYSA-N;
+MW          336.299;      // g/mol
+surfaceTension
+{
+    A     0.21380245;
+    B     0;
+    Tc    1153.85;
+    n     4.03874;
+    Tmin  200.0;
+    Tmax  550.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+}

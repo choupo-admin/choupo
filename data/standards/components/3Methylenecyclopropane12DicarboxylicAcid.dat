@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3-methylenecyclopropane-1,2-dicarboxylic acid  (C6H6O4, CAS 499-02-5)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        3Methylenecyclopropane12DicarboxylicAcid;
+formula     C6H6O4;
+CAS         499-02-5;
+InChIKey    XZVHROKAQFFOCA-UHFFFAOYSA-N;
+MW          142.11;      // g/mol
+Tc          848.38;      // K
+Pc          44.444;      // bar
+omega       1.0546;      // -
+Tb          629.13;      // K
+HvapTb      63041.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-15.38 0.6823 -0.0005202 1.582e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH; count 2; } { group CH2=C; count 1; } { group COOH; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2=C; count 1; } { group COOH; count 2; } { group c-CH; count 2; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group dCH2; count 1; } { group CH_ring; count 2; } { group dC_ring; count 1; } { group COOH; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "3-methylidenecyclopropane-1,2-dicarboxylic acid" "3-methylene-cyclopropane-1,2-dicarboxylic acid" "3-methylenecyclopropane-trans-1,2-dicarboxylic acid" "trans-1-methylene cyclopropane-2,3-dicarboxylic acid" "3-methylene-1,2-cyclopropanedicarboxylic acid" "trans-3-methylenecyclopropane-1,2-dicarboxylic acid" "1,2-cyclopropanedicarboxylicacid, 3-methylene-, (1r,2r)-rel-" "1,2-cyclopropanedicarboxylicacid, 3-methylene-, trans- (8ci); feist's acid (6ci); 3-methylenecyclopropane-trans-1,2-dicarboxylicacid" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -731010.0;      // J/mol ideal-gas
+    s_298     337.18;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence indicative; notes "Joback runs 40-60 K high here"; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-582060.0"; }
+}

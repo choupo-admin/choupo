@@ -1,0 +1,24 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pentanoic acid, 5-sulfo-  (C5H10O5S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        pentanoicAcid5Sulfo;
+formula     C5H10O5S;
+InChIKey    WMAZPKZPRMNATL-UHFFFAOYSA-N;
+MW          182.190;      // g/mol
+Tb          712.89;      // K
+HvapTb      77187.3;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.3344456  2361.9254  -167.248);
+    Trange        (200.0  732.9);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+}

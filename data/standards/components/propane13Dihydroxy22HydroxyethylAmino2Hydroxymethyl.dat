@@ -1,0 +1,30 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: propane, 1,3-dihydroxy-2-(2-hydroxyethyl)amino-2-hydroxymethyl-  (C6H15NO4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        propane13Dihydroxy22HydroxyethylAmino2Hydroxymethyl;
+formula     C6H15NO4;
+InChIKey    OTWJRAWXTDGSDT-UHFFFAOYSA-N;
+MW          165.189;      // g/mol
+Tc          853.77;      // K
+Pc          51.461;      // bar
+omega       2.3840;      // -
+Tb          694.74;      // K
+HvapTb      41728.2;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (2.6459434  1543.6497  -110.075);
+    Trange        (200.0  714.7);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+}

@@ -21,8 +21,8 @@ propertyManifest
     pins
     {
         "chemistry/aceticAcid-dissolution.dat"  "d4ba48829ce261df83d2cfc7f7661e1cd42d3020e0c1b87a1de5a611c4e29f72";
-        "components/CH4.dat"  "043479100702ebb4d4877777dd3ec967330328fe991421dc1acc86c8cf355e05";
-        "components/ethane.dat"  "8daf258badf88e35c19b2f5aa290de83a5bd286d6135873c3c198a36f37e1af8";
+        "components/CH4.dat"  "0b9348251f0dec4f8be1e1448ba4f84de4860a61a0b5d0d4aa3405dfa4f48e0f";
+        "components/ethane.dat"  "1992b1e75c1ef23780949475409ed27b381832884d7d8810ec7da17d18ec2d43";
         "parameters/Henry/"  "relevant:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855";
         "parameters/solution/"  "relevant:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855";
     }

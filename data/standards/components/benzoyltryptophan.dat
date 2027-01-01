@@ -1,0 +1,40 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Benzoyltryptophan  (C18H16N2O3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        benzoyltryptophan;
+formula     C18H16N2O3;
+InChIKey    WPBCXLCJWLNDPV-UHFFFAOYSA-N;
+MW          308.337;      // g/mol
+Tc          635.86;      // K
+Pc          27.212;      // bar
+omega       1.4708;      // -
+Tb          505.37;      // K
+HvapTb      25421.3;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (2.3476956  1054.9805  -54.9085);
+    Trange        (200.0  525.4);
+}
+surfaceTension
+{
+    A     0.13886208;
+    B     0;
+    Tc    777.50;
+    n     2.08344;
+    Tmin  200.0;
+    Tmax  505.4;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+}

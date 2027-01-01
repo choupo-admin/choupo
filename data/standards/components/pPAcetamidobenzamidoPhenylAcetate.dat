@@ -1,0 +1,20 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: p-(p-Acetamidobenzamido)phenyl acetate  (C17H16N2O4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        pPAcetamidobenzamidoPhenylAcetate;
+formula     C17H16N2O4;
+InChIKey    MGJXRNWWFDAVMQ-UHFFFAOYSA-N;
+MW          312.325;      // g/mol
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-40.582039 1.5345316 -0.00106936 2.8767881e-07);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

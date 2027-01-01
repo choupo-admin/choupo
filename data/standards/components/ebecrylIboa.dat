@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: ebecryl iboa  (C13H20O2, CAS 5888-33-5)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        ebecrylIboa;
+formula     C13H20O2;
+CAS         5888-33-5;
+InChIKey    PSGCQDPCAWOCSH-BOURZNODSA-N;
+MW          208.301;      // g/mol
+Tc          774.93;      // K
+Pc          22.461;      // bar
+omega       0.5200;      // -
+Tb          560.83;      // K
+HvapTb      48347.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-180.22 1.98706 -0.0019601 8.121e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 3; } { group CH2; count 3; } { group CH; count 2; } { group C; count 2; } { group CH2=CH; count 1; } { group COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 3; } { group CH2=CH; count 1; } { group COO; count 1; } { group c-CH2; count 3; } { group c-CH; count 2; } { group c-C; count 2; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 3; } { group dCH2; count 1; } { group dCH; count 1; } { group CH2_ring; count 3; } { group CH_ring; count 2; } { group C_ring; count 2; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "[(1s,4s)-4,7,7-trimethyl-3-bicyclo[2.2.1]heptanyl] prop-2-enoate" "al-co-cure iba" "acrylic acid, isobornyl ester" "iboa" "light acrylate ib-xa" "sr 506 (acrylate)" "isobornyl acrylate" "(1s,4s)-1,7,7-trimethylbicyclo[2.2.1]hept-2-yl acrylate" "exo-1,7,7-trimethylbicyclo(2.2.1)hept-2-yl acrylate" "2-propenoic acid, 1,7,7-trimethylbicyclo(2.2.1)hept-2-yl ester, exo-" "2-propenoic acid, 1,7,7-trimethylbicyclo[2.2.1]hept-2-yl ester, exo-" "2-propenoic acid, (1r,2r,4r)-1,7,7-trimethylbicyclo(2.2.1)hept-2-yl ester, rel-" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -374260.0;      // J/mol ideal-gas
+    s_298     602.79;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-80950.0"; }
+}

@@ -1,0 +1,41 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: o-Benzenedisulfonyl chloride  (C6H4Cl2O4S2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        oBenzenedisulfonylChloride;
+formula     C6H4Cl2O4S2;
+InChIKey    YBGQXNZTVFEKEN-UHFFFAOYSA-N;
+MW          275.114;      // g/mol
+Tb          579.16;      // K
+HvapTb      55046.3;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.1993874  2051.644  -89.9322);
+    Trange        (380.0  599.2);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (2303.5931 -2.2550961 0.0007934134);
+    Trange        (380.0  579.2);
+}
+surfaceTension
+{
+    A     0.082352782;
+    B     0;
+    Tc    891.01;
+    n     1.30126;
+    Tmin  380.0;
+    Tmax  579.2;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

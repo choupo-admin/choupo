@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4-oxopent-2-enoic acid  (C5H6O3, CAS 2833-21-8)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        4Oxopent2EnoicAcid;
+formula     C5H6O3;
+CAS         2833-21-8;
+InChIKey    XGTKSWVCNVUVHG-UHFFFAOYSA-N;
+MW          114.1;      // g/mol
+Tc          728.05;      // K
+Pc          44.802;      // bar
+omega       0.7406;      // -
+Tb          517.54;      // K
+HvapTb      50592.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-3.88 0.52162 -0.0003859 1.1466e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH=CH; count 1; } { group CH3CO; count 1; } { group COOH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH=CH; count 1; } { group CH3CO; count 1; } { group COOH; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group dCH; count 2; } { group CdO; count 1; } { group COOH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "4-oxidanylidenepent-2-enoic acid" "3-acetylacrylic acid" "acetyl acrylic acid" "(e)-4-oxo-pent-2-enoic acid" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -492160.0;      // J/mol ideal-gas
+    s_298     424.01;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-401390.0"; }
+}

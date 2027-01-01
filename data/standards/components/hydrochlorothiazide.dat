@@ -1,0 +1,26 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: hydrochlorothiazide  (C7H8ClN3O4S2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        hydrochlorothiazide;
+formula     C7H8ClN3O4S2;
+InChIKey    JZUFKLXOESDKRF-UHFFFAOYSA-N;
+MW          297.728;      // g/mol
+Tb          657.14;      // K
+HvapTb      29260.0;      // J/mol
+Tm          544.91;      // K
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (2.1893622  1347.2693  -40.1575);
+    Trange        (544.9  677.1);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    Tm { origin measured; source "doi:10.1021/acs.jced.9b00220"; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+}

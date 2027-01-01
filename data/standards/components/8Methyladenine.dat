@@ -1,0 +1,30 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 8-methyladenine  (C6H7N5)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        8Methyladenine;
+formula     C6H7N5;
+InChIKey    ORUIZIXJCCIGAI-UHFFFAOYSA-N;
+MW          149.157;      // g/mol
+Tc          1031.16;      // K
+Pc          66.748;      // bar
+omega       0.8288;      // -
+Tb          722.92;      // K
+HvapTb      63244.8;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.8071144  2286.0538  -121.543);
+    Trange        (200.0  742.9);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+}

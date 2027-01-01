@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: allyldiethylamine  (C7H15N, CAS 5666-17-1)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        allyldiethylamine;
+formula     C7H15N;
+CAS         5666-17-1;
+InChIKey    JWAJUTZQGZBKFS-UHFFFAOYSA-N;
+MW          113.204;      // g/mol
+Tc          534.83;      // K
+Pc          29.218;      // bar
+omega       0.3877;      // -
+Tb          368.88;      // K
+HvapTb      32549.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-17.157 0.77274 -0.0004925 1.269e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 2; } { group CH2; count 2; } { group CH2=CH; count 1; } { group CH2N; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 2; } { group CH2=CH; count 1; } { group CH2N; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group CH2; count 3; } { group dCH2; count 1; } { group dCH; count 1; } { group N; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "n,n-diethylprop-2-en-1-amine" "n,n-diethylallylamine" "n-allyldiethylamine" "2-propen-1-amine, n,n-diethyl-" "allyl-diethyl-amine" "diethyl(prop-2-en-1-yl)amine" "n,n-diethyl-2-propen-1-amine" "2-propen-1-amine,n,n-diethyl-" "allylamine,n,n-diethyl- (6ci,7ci,8ci);allyldiethylamine;diethylallylamine;ethanamine,n-ethyl-n-2-propenyl-;n,n-diethylallylamine;n-allyl-n,n-diethylamine;n-allyldiethylamine;" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   5150.0;      // J/mol ideal-gas
+    s_298     440.15;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=206680.0"; }
+}

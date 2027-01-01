@@ -1,0 +1,45 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: acetic acid, 2-(4-chlorophenyl)sulfinyl-  (C8H7ClO3S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        aceticAcid24ChlorophenylSulfinyl;
+formula     C8H7ClO3S;
+InChIKey    BGQBJZGWNGYNEP-UHFFFAOYSA-N;
+MW          218.651;      // g/mol
+Tb          667.59;      // K
+HvapTb      74174.7;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.5542503  2379.9024  -144.368);
+    Trange        (200.0  687.6);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (2027.9848 -2.2889668 0.00091512392);
+    Trange        (200.0  667.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.3396374  0.00165881  0);
+    Trange        (200.0  667.6);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (19.637849 0.71638886 -0.00049607236 1.3037422e-07);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

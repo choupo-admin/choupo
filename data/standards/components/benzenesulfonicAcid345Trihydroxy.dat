@@ -1,0 +1,31 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: benzenesulfonic acid, 3,4,5-trihydroxy-  (C6H6O6S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        benzenesulfonicAcid345Trihydroxy;
+formula     C6H6O6S;
+InChIKey    VCNCOKVOWKMRGJ-UHFFFAOYSA-N;
+MW          206.168;      // g/mol
+Tb          743.90;      // K
+HvapTb      78726.7;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.2262311  2397.1232  -175.933);
+    Trange        (200.0  763.9);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (2608.5185 -3.6091041 0.0016359043);
+    Trange        (200.0  743.9);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+}

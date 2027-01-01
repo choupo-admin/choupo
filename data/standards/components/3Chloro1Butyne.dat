@@ -1,0 +1,106 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3-Chloro-1-butyne  (C4H5Cl)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        3Chloro1Butyne;
+formula     C4H5Cl;
+CAS         21020-24-6;
+InChIKey    PZFBULOUMNPBFA-UHFFFAOYSA-N;
+MW          88.534;      // g/mol
+Tc          538.77;      // K
+Pc          45.469;      // bar
+omega       0.1746;      // -
+Tb          337.28;      // K
+HvapTb      30800.5;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.1504633  1214.6901  -44.2112);
+    Trange        (200.0  357.3);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1371.6609 -1.7217421 0.00083503056);
+    Trange        (200.0  337.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.635466  0.00115202  0);
+    Trange        (200.0  337.3);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -10.927608;
+        B     925.22223;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  337.3;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.4204408;
+        D     -0.00239966;
+        E     0;
+        Tmin  200.0;
+        Tmax  337.3;
+    }
+}
+surfaceTension
+{
+    A     0.092445;
+    B     0;
+    Tc    538.77;
+    n     1.68907;
+    Tmin  200.0;
+    Tmax  337.3;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-16.987923 0.47757519 -0.00037699343 1.253837e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   112059.5;      // J/mol ideal gas
+    s_298     327.255;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group CHCl; count 1; } { group CH_C; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CHCl; count 1; } { group CHtripleC; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH; count 1; } { group tCH; count 1; } { group tC; count 1; } { group Cl; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "3-chloranylbut-1-yne" "1-butyne, 3-chloro-" "3-chlorobut-1-yne" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence project; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

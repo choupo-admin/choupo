@@ -1,0 +1,51 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,2,4-Triazole-3(2H)-thione, 4-methyl-5-phenyl-  (C9H9N3S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        124Triazole32HThione4Methyl5Phenyl;
+formula     C9H9N3S;
+InChIKey    XGLHJEZLNGXEAZ-UHFFFAOYSA-N;
+MW          191.252;      // g/mol
+Tc          1019.44;      // K
+Pc          47.107;      // bar
+omega       0.6343;      // -
+Tb          709.58;      // K
+HvapTb      50887.2;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.2859693  2038.2564  -88.2086);
+    Trange        (200.0  729.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.2979293  0.00135182  0);
+    Trange        (200.0  709.6);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -13.774681;
+        B     2857.8579;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  709.6;
+    }
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+}

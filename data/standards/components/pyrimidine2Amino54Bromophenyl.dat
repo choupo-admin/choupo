@@ -1,0 +1,30 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyrimidine, 2-amino-5-(4-bromophenyl)-  (C10H8BrN3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        pyrimidine2Amino54Bromophenyl;
+formula     C10H8BrN3;
+InChIKey    WJPSIGJRAGKCKI-UHFFFAOYSA-N;
+MW          250.099;      // g/mol
+surfaceTension
+{
+    A     0.13251956;
+    B     0;
+    Tc    1153.85;
+    n     3.00795;
+    Tmin  200.0;
+    Tmax  550.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-36.991956 0.90900822 -0.00069215559 2.0492455e-07);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

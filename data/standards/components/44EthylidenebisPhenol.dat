@@ -1,0 +1,54 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4,4'-Ethylidenebis-phenol  (C14H14O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        44EthylidenebisPhenol;
+formula     C14H14O2;
+InChIKey    HCNHNBLSNVSJTJ-UHFFFAOYSA-N;
+MW          214.264;      // g/mol
+Tc          865.80;      // K
+Pc          39.357;      // bar
+omega       0.9445;      // -
+Tb          638.73;      // K
+HvapTb      75035.2;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.7609684  2353.7726  -143.745);
+    Trange        (400.0  658.7);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1652.692 -1.5452229 0.00051495641);
+    Trange        (400.0  638.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.8384562  0.00062467  0);
+    Trange        (400.0  638.7);
+}
+surfaceTension
+{
+    A     0.060208037;
+    B     0;
+    Tc    982.66;
+    n     0.960653;
+    Tmin  400.0;
+    Tmax  638.7;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

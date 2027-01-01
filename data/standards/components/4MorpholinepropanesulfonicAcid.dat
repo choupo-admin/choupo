@@ -1,0 +1,24 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4-morpholinepropanesulfonic acid  (C7H15NO4S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        4MorpholinepropanesulfonicAcid;
+formula     C7H15NO4S;
+InChIKey    DVLFYONBTKHTER-UHFFFAOYSA-N;
+MW          209.260;      // g/mol
+Tb          701.51;      // K
+HvapTb      65968.7;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.0073198  2286.9335  -130.011);
+    Trange        (410.0  721.5);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+}

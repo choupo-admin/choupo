@@ -1,0 +1,24 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-butanone-1,1,1-d3, 3,3-dimethyl-  (C6H9D3O, CAS 54699-14-8)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        2Butanone111D333Dimethyl;
+formula     C6H9D3O;
+CAS         54699-14-8;
+InChIKey    PJGSXYOJTGTZAV-FIBGUPNXSA-N;
+jobackIncomplete   true;   // group atoms do not close the formula
+MW          103.179;      // g/mol 
+// no Joback value: the groups below do not cover the whole molecule
+groups
+{
+    unifac ( { group CH3; count 3; } { group C; count 1; } { group CH3CO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 3; } { group C; count 1; } { group CH3CO; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 4; } { group C; count 1; } { group CdO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1,1,1-trideuterio-3,3-dimethyl-butan-2-one" "1,1,1-trideuterio-3,3-dimethylbutan-2-one" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

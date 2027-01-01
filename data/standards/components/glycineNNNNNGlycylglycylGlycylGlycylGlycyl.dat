@@ -1,0 +1,30 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: glycine, N-[N-[N-[N-(N-glycylglycyl)glycyl]glycyl]glycyl]-  (C12H20N6O7)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        glycineNNNNNGlycylglycylGlycylGlycylGlycyl;
+formula     C12H20N6O7;
+InChIKey    XJFPXLWGZWAWRQ-UHFFFAOYSA-N;
+MW          360.327;      // g/mol
+Tc          673.67;      // K
+Pc          29.409;      // bar
+omega       1.8432;      // -
+Tb          546.79;      // K
+HvapTb      15548.9;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (1.4015499  717.21634  -32.959);
+    Trange        (390.0  566.8);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+}

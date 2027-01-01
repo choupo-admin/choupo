@@ -1,0 +1,47 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: N,N'-Dibutylthiourea  (C9H20N2S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        nNDibutylthiourea;
+formula     C9H20N2S;
+InChIKey    KFFQABQEJATQAT-UHFFFAOYSA-N;
+MW          188.333;      // g/mol
+Tc          745.87;      // K
+Pc          22.568;      // bar
+omega       0.6951;      // -
+Tb          554.41;      // K
+HvapTb      56953.3;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.4960887  2083.3471  -90.454);
+    Trange        (340.0  574.4);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1226.2606 -1.0476968 0.00033702382);
+    Trange        (340.0  554.4);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   17838.0;      // J/mol ideal gas
+    s_298     602.678;      // J/(mol K) absolute
+    vaporisation { dH_298 72360.0; }
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    dH_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+}

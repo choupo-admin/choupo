@@ -1,0 +1,48 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Dimethipin  (C6H10O4S2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        dimethipin;
+formula     C6H10O4S2;
+InChIKey    PHVNLLCAQHGNKU-UHFFFAOYSA-N;
+MW          210.262;      // g/mol
+Tb          711.75;      // K
+HvapTb      60620.4;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.7580313  2252.6229  -111.425);
+    Trange        (440.0  731.8);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1975.5037 -2.0367084 0.00071123445);
+    Trange        (440.0  711.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.1871779  0.00205561  0);
+    Trange        (440.0  711.8);
+}
+surfaceTension
+{
+    A     0.083144126;
+    B     0;
+    Tc    1095.01;
+    n     1.58645;
+    Tmin  440.0;
+    Tmax  711.8;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+}

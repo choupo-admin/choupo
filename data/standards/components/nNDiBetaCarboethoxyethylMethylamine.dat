@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: n,n-di-(beta-carboethoxyethyl)methylamine  (C11H21NO4, CAS 6315-60-2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        nNDiBetaCarboethoxyethylMethylamine;
+formula     C11H21NO4;
+CAS         6315-60-2;
+InChIKey    OXZUPKSEIKZASL-UHFFFAOYSA-N;
+MW          231.292;      // g/mol
+Tc          752.34;      // K
+Pc          19.475;      // bar
+omega       0.8994;      // -
+Tb          580.16;      // K
+HvapTb      56937.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (33.016 1.06316 -0.000498 4.29e-08);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 2; } { group CH2; count 4; } { group CH2COO; count 2; } { group CH3N; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 4; } { group CH2COO; count 2; } { group CH3N; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 3; } { group CH2; count 6; } { group COO; count 2; } { group N; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "ethyl 3-[(3-ethoxy-3-oxidanylidene-propyl)-methyl-amino]propanoate" "diethyl 3,3'-(methylimino)dipropionate" "ethyl 3-[(3-ethoxy-3-oxopropyl)(methyl)amino]propanoate" "beta, beta'-methyliminodipropionic acid, diethyl ester" "n,n-di-(beta-carboethoxyethyl)methanamine" "ethyl 3-[(3-ethoxy-3-oxopropyl)-methylamino]propanoate" "b-alanine,n-(3-ethoxy-3-oxopropyl)-n-methyl-, ethyl ester" "diethyl 3,3'-(methylimino)dipropanoate (non-preferred name)" "ethyl 3-[(3-ethoxy-3-oxopropyl)(methyl)amino]-propanoate" "3-[(2-ethoxycarbonyl-ethyl)-methyl-amino]-pr opionic acid ethyl ester" "3-[(2-ethoxycarbonyl-ethyl)-methyl-amino]-propanoic acid ethyl ester" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -837400.0;      // J/mol ideal-gas
+    s_298     703.12;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-468220.0"; }
+}

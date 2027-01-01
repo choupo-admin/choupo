@@ -1,0 +1,22 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Methylprednisolone aceponate  (C27H36O7)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        methylprednisoloneAceponate;
+formula     C27H36O7;
+InChIKey    DALKLAYLIPSCQL-YPYQNWSCSA-N;
+MW          472.578;      // g/mol
+Tm          131.00;      // K
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  7.0085537  -0.00053971  0);
+    Trange        (200.0  550.0);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tm { origin measured; source "doi:10.1016/j.jct.2016.08.022"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+}

@@ -1,0 +1,81 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: tetraethoxysilane  (C8H20O4Si)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        tetraethylOrthosilicate;
+formula     C8H20O4Si;
+CAS         78-10-4;
+InChIKey    BOTDANWDWHJENH-UHFFFAOYSA-N;
+MW          208.329;      // g/mol 
+// no Joback value: the groups below do not cover the whole molecule
+Tc          587.00;      // K
+Pc          20.400;      // bar
+omega       0.7302;      // -
+Tb          441.92;      // K
+HvapTb      40934.3;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.3370635  1713.5102  -46.3087);
+    Trange        (200.0  461.9);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1324.1817 -1.5040176 0.00064901469);
+    Trange        (200.0  441.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.7118547  0.00074323  0);
+    Trange        (200.0  441.9);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.179419;
+        B     1245.2827;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  441.9;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.5229592;
+        D     -0.00196649;
+        E     0;
+        Tmin  200.0;
+        Tmax  441.9;
+    }
+}
+groups
+{
+    unifac ( { group CH3; count 4; } { group CH2O; count 4; } { group Si; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group CH3; count 4; } { group CH2; count 4; } { group O; count 4; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "tetraethyl silicate" "tetraethoxysilane" "silicon ethoxide" "silicic acid (h4sio4), tetraethyl ester" "teos" "ethyl silicate" "dynasil a" "tetraethoxysilicon" "ethyl orthosilicate" "silicon tetraethoxide" "silane, tetraethoxy-" "silicic acid, tetraethyl ester" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin measured; source "doi:10.1021/je800086s"; }
+    Pc { origin measured; source "doi:10.1021/je800086s"; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin fitted; method "GRAPPA anchored to published measurements"; source "doi:10.1016/j.jct.2007.03.007 doi:10.1016/j.jct.2008.05.002 doi:10.1021/je0302248 doi:10.1021/je300076y"; }
+    liquidDensity { origin fitted; method "law fitted to published measurements"; source "doi:10.1016/j.jct.2007.03.007 doi:10.1016/j.jct.2008.05.002 doi:10.1021/je300076y"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1-(dicyclopropylmethoxy)-4-methoxybenzene  (C14H18O2, CAS 54929-11-2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        1Dicyclopropylmethoxy4Methoxybenzene;
+formula     C14H18O2;
+CAS         54929-11-2;
+InChIKey    KAUOFJVBXWEDLC-UHFFFAOYSA-N;
+MW          218.296;      // g/mol
+Tc          833.52;      // K
+Pc          24.703;      // bar
+omega       0.6320;      // -
+Tb          609.46;      // K
+HvapTb      53954.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-80.61 1.37672 -0.00092356 2.445e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH2; count 4; } { group CH; count 2; } { group ACH; count 4; } { group AC; count 2; } { group CH3O; count 1; } { group CH-O; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 4; } { group AC; count 2; } { group CH3O; count 1; } { group CH-O; count 1; } { group c-CH2; count 4; } { group c-CH; count 2; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH; count 1; } { group CH2_ring; count 4; } { group CH_ring; count 2; } { group dCH_ring; count 4; } { group dC_ring; count 2; } { group O; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1-(dicyclopropylmethoxy)-4-methoxy-benzene" "benzene, 1-(dicyclopropylmethoxy)-4-methoxy-" "benzene,4-dicyclopropylmethoxy,1-methoxy" "benzene,1-(dicyclopropylmethoxy)-4-methoxy-" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -231350.0;      // J/mol ideal-gas
+    s_298     421.24;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence indicative; notes "Joback runs 40-60 K high here"; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=78840.0"; }
+}

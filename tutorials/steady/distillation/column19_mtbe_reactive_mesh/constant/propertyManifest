@@ -21,14 +21,14 @@ propertyManifest
     pins
     {
         "chemistry/aceticAcid-dissolution.dat"  "d4ba48829ce261df83d2cfc7f7661e1cd42d3020e0c1b87a1de5a611c4e29f72";
-        "components/1Butene.dat"  "19afd7c3b9577e167e7c9b8ff6c5fb4a18bc218ca47e6f4216cc43e3bd54b680";
-        "components/cis2Butene.dat"  "24ea0b83668e128f949938bc2203e2cb97e2543bc0d841531182aaf0cb7892c7";
-        "components/isoButane.dat"  "24b9d3ebea3a2c50e1026327f73b94d0b064e7d19a12b9ded16857f1cb88136d";
-        "components/methanol.dat"  "a839408190a55d25f799bbf24bbe6f98b7fadbe390570d3223b2771b81b2ef4a";
-        "components/methylTertButylEther.dat"  "8017987aa4ac9e5a374f3c479ceb000f604669db856f4365cf2d21d6105e99d8";
-        "components/nButane.dat"  "b58c166d6392698591a8cba8b3f13483d1b11a4b8fa2d7f349ff6569ed192b45";
-        "components/propane.dat"  "9ed023ca8a2a1c545552d8aca879cdcab4c0b79860dbbc3fb8e138f2452c6918";
-        "components/trans2Butene.dat"  "98a92876fcefbb27d774a2b04183eb932cf6011cf55b96da0302ec0ecfcbf89b";
+        "components/1Butene.dat"  "6cd2d291737197214f1893d4173a5a5b5222eb46c99c61e24678826eb005e39f";
+        "components/cis2Butene.dat"  "04b0442f9d2d0f3edebd5235240e9b1e34f5d9bd4a8c32b7a161c9557bc8ff04";
+        "components/isoButane.dat"  "32e5539ff2f612ca4e6dbca0a7fb0c62892fa64d76812af3fcff8ac62214560b";
+        "components/methanol.dat"  "b2b57ca64a372a4de8475c998e9bde0a3e263f6864bf901bd1221668cc6bb3f8";
+        "components/methylTertButylEther.dat"  "80eece8db19344ecb0a9ffd693f4238373ccfe2bffcfabebe046db20d3af14b6";
+        "components/nButane.dat"  "9d56077842cbd8c65871721cbf05d08017cce38efa22cad02eaa6d87c8c786de";
+        "components/propane.dat"  "c64c2143b63e951bbf78dac0a0640e28c1822beb05364acd3cc711f1918b0de5";
+        "components/trans2Butene.dat"  "18627f3b5610b3982c82c8c1a65e7b403967d8245330ca7286223e7904bf1837";
         "parameters/Henry/"  "relevant:4d808605585ca09eeb6701b38e3ff2c4811fd67c221f9f9da2c7ab501482690d";
         "parameters/Henry/cis2Butene-methanol.dat"  "4279f3032b5ec2c63737cce741d3d67ae02b1f8ce2283721c9b92d80db58e06d";
         "parameters/UNIFAC/groups.dat"  "0eba26d4d340d6207cb1cdef2c1c0e9ea7350d4e3052244185a991ad2bf0df76";

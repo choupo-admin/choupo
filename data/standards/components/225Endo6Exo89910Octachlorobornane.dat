@@ -1,0 +1,47 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,2,5-endo,6-exo,8,9,9,10-octachlorobornane  (C10H10Cl8)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        225Endo6Exo89910Octachlorobornane;
+formula     C10H10Cl8;
+InChIKey    YNEKMCSWRMRXIR-OXYKIKQESA-N;
+MW          413.790;      // g/mol
+Tc          932.55;      // K
+Pc          21.081;      // bar
+omega       0.5865;      // -
+Tb          685.91;      // K
+HvapTb      66600.5;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.1497519  2322.5051  -125.467);
+    Trange        (400.0  705.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.9154069  0.00107767  0);
+    Trange        (400.0  685.9);
+}
+surfaceTension
+{
+    A     0.062374622;
+    B     0;
+    Tc    1055.25;
+    n     1.73039;
+    Tmin  400.0;
+    Tmax  685.9;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

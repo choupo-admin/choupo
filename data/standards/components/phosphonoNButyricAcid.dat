@@ -1,0 +1,24 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: γ-Phosphono-n-butyric acid  (C4H9O5P)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        phosphonoNButyricAcid;
+formula     C4H9O5P;
+InChIKey    UYRFPODVSLYSCO-UHFFFAOYSA-N;
+MW          168.085;      // g/mol
+Tb          707.62;      // K
+HvapTb      78515.7;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.4023749  2360.1602  -170.814);
+    Trange        (200.0  727.6);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+}

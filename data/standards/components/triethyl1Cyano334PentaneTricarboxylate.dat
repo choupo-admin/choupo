@@ -1,0 +1,38 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: triethyl 1-cyano-3,3,4-pentane-tricarboxylate  (C15H23NO6, CAS 3228-31-7)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        triethyl1Cyano334PentaneTricarboxylate;
+formula     C15H23NO6;
+CAS         3228-31-7;
+InChIKey    SIMLAXQBSRSEKJ-UHFFFAOYSA-N;
+MW          313.35;      // g/mol 
+// Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (56.325 1.33098 -0.0006524 6.11e-08);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 4; } { group CH2; count 4; } { group CH; count 1; } { group C; count 1; } { group CH2CN; count 1; } { group COO; count 3; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 4; } { group CH2; count 4; } { group CH; count 1; } { group C; count 1; } { group CH2CN; count 1; } { group COO; count 3; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 4; } { group CH2; count 5; } { group CH; count 1; } { group C; count 1; } { group COO; count 3; } { group CN; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "triethyl 4-cyano-1-methyl-butane-1,2,2-tricarboxylate" "triethyl 4-cyano-1-methylbutane-1,2,2-tricarboxylate" "5-cyano-2,3,3-pentanetricarboxylic acid, triethyl ester" "2,3,3-pentanetricarboxylicacid, 5-cyano-, 2,3,3-triethyl ester" "1,1,2-triethyl 1-(2-cyanoethyl)-2-methylethane-1,1,2-tricarboxylate" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -1153920.0;      // J/mol ideal-gas
+    s_298     851.84;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-722110.0"; }
+}

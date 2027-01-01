@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4-methyl-1-piperazinepropanamine  (C8H19N3, CAS 4572-03-6)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        4Methyl1Piperazinepropanamine;
+formula     C8H19N3;
+CAS         4572-03-6;
+InChIKey    RGUABPVONIGVAT-UHFFFAOYSA-N;
+MW          157.261;      // g/mol
+Tc          689.99;      // K
+Pc          32.840;      // bar
+omega       0.6620;      // -
+Tb          495.73;      // K
+HvapTb      48523.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-80.577 1.24132 -0.0009092 2.674e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH2; count 5; } { group CH2NH2; count 1; } { group CH3N; count 1; } { group CH2N; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 2; } { group CH2NH2; count 1; } { group CH3N; count 1; } { group CH2N; count 1; } { group c-CH2; count 3; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH2; count 3; } { group CH2_ring; count 4; } { group NH2; count 1; } { group N; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "3-(4-methylpiperazin-1-yl)propan-1-amine" "1-(3-aminopropyl)-4-methylpiperazine" "1-piperazinepropanamine, 4-methyl-" "1-methyl-4-(3'-aminopropyl)piperazine" "3-(4-methyl-1-piperazinyl)propylamine" "3-(4-methyl-piperazin-1-yl)-propylamine" "4-(3-aminopropyl)-1-methylpiperazine" "3-(4-methylpiperazin-1-yl)propylamine" "n-methyl-n'-(3-aminopropyl)piperazine" "piperazine, 1-(3-aminopropyl)-4-methyl-" "3-(4-methylpiperazinyl)propylamine" "3-(4-methylpiperazino)propylamine" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   47380.0;      // J/mol ideal-gas
+    s_298     523.4;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=360850.0"; }
+}

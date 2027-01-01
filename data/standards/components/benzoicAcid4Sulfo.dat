@@ -1,0 +1,41 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: benzoic acid, 4-sulfo-  (C7H6O5S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        benzoicAcid4Sulfo;
+formula     C7H6O5S;
+InChIKey    HWAQOZGATRIYQG-UHFFFAOYSA-N;
+MW          202.180;      // g/mol
+Tb          677.59;      // K
+HvapTb      77921.3;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.60672  2387.9744  -158.576);
+    Trange        (480.0  697.6);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (2194.0291 -2.4646783 0.00091589468);
+    Trange        (480.0  677.6);
+}
+surfaceTension
+{
+    A     0.077353784;
+    B     0;
+    Tc    1042.44;
+    n     1.46892;
+    Tmin  480.0;
+    Tmax  677.6;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

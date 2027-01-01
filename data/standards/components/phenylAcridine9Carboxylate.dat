@@ -1,0 +1,44 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Phenyl acridine-9-carboxylate  (C20H13NO2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        phenylAcridine9Carboxylate;
+formula     C20H13NO2;
+InChIKey    QIYUZWMXMSNPRG-UHFFFAOYSA-N;
+MW          299.329;      // g/mol
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.8557624  0.00101273  0);
+    Trange        (470.0  550.0);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -14.437616;
+        B     3589.7319;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  470.0;
+        Tmax  550.0;
+    }
+}
+surfaceTension
+{
+    A     0.069292916;
+    B     0;
+    Tc    1153.85;
+    n     1.89654;
+    Tmin  470.0;
+    Tmax  550.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

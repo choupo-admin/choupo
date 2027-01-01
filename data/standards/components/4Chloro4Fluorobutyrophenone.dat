@@ -1,0 +1,106 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4-Chloro-1-(4-fluorophenyl)-1-butanone  (C10H10ClFO)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        4Chloro4Fluorobutyrophenone;
+formula     C10H10ClFO;
+CAS         3874-54-2;
+InChIKey    HXAOUYGZEOZTJO-UHFFFAOYSA-N;
+MW          200.637;      // g/mol
+Tc          782.20;      // K
+Pc          28.263;      // bar
+omega       0.6362;      // -
+Tb          566.24;      // K
+HvapTb      60848.5;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.727645  2249.2434  -89.8979);
+    Trange        (200.0  586.2);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1568.3124 -1.3223146 0.00043381198);
+    Trange        (200.0  566.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.277865  0.0014526  0);
+    Trange        (200.0  566.2);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -12.756269;
+        B     2321.7424;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  566.2;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.803352;
+        D     -0.0006208;
+        E     0;
+        Tmin  200.0;
+        Tmax  566.2;
+    }
+}
+surfaceTension
+{
+    A     0.068610812;
+    B     0;
+    Tc    871.14;
+    n     1.3167;
+    Tmin  200.0;
+    Tmax  566.2;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-36.609315 1.0259462 -0.00079008724 2.4860801e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -349100.0;      // J/mol ideal-gas
+    s_298     524.75;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group CH2; count 1; } { group ACH; count 4; } { group AC; count 1; } { group CH2CO; count 1; } { group CH2Cl; count 1; } { group ACF; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 1; } { group ACH; count 4; } { group AC; count 1; } { group CH2CO; count 1; } { group CH2Cl; count 1; } { group ACF; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2; count 3; } { group dCH_ring; count 4; } { group dC_ring; count 2; } { group F; count 1; } { group Cl; count 1; } { group CdO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "4-chloranyl-1-(4-fluorophenyl)butan-1-one" "4-chloro-1-(4-fluorophenyl)butan-1-one" "1-butanone, 4-chloro-1-(4-fluorophenyl)-" "4-fluorobenzoylpropyl chloride" ".gamma.-chloro-p-fluorobutyrophenone" "p-fluorobenzoylpropyl chloride" "4-chloro-p-fluorobutyrophenone" "p-fluoro-4-chlorobutyrophenone" "3-chloro-4'-fluorobutyrophenone" "4'-fluoro-4-chlorobutyrophenone" "3-(p-fluorobenzoyl)propyl chloride" "3-(4-fluorobenzoyl)propyl chloride" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-199560.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

@@ -1,0 +1,43 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: ag-g-84225  (C6H10O4, CAS 72252-47-2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        agG84225;
+formula     C6H10O4;
+CAS         72252-47-2;
+InChIKey    WABHYJTYGYNPTR-UHFFFAOYSA-N;
+MW          146.142;      // g/mol
+Tc          740.77;      // K
+Pc          52.970;      // bar
+omega       0.8925;      // -
+Tb          532.17;      // K
+HvapTb      58178.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-106.029 1.1733 -0.0011715 4.807e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH2; count 1; } { group CH; count 1; } { group C; count 1; } { group OH; count 1; } { group FCH2O; count 3; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group CH2; count 1; } { group CH2_ring; count 3; } { group CH_ring; count 1; } { group C_ring; count 1; } { group OH; count 1; } { group O_ring; count 3; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2,6,7-trioxabicyclo[2.2.2]octan-4-ylmethanol" "2,6,7-trioxabicyclo(2.2.2)octane-4-methanol" "4-(hydroxymethyl)-2,6,7-trioxabicyclo[2.2.2]octane" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

@@ -46,7 +46,6 @@ int main(int argc, char** argv)
     ActivityModel::registerBuiltins();
 
     Database db("data");
-    Database::setSpeciesTables({ Database::predictedTable });
     const std::vector<std::string> names{ argv[2], argv[3] };
     std::vector<Component> comps;
     for (const auto& nm : names) comps.push_back(db.loadComponent(nm));

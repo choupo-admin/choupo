@@ -1,0 +1,108 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Ethyl heptafluorobutanoate  (C6H5F7O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        ethylHeptafluorobutyrate;
+formula     C6H5F7O2;
+CAS         356-27-4;
+InChIKey    JVHJRIQPDBCRRE-UHFFFAOYSA-N;
+MW          242.0928;      // g/mol
+Tc          510.37;      // K
+Pc          23.865;      // bar
+omega       0.5578;      // -
+Tb          369.83;      // K
+HvapTb      36375.3;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.1598223  1242.2266  -70.7933);
+    Trange        (200.0  389.8);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (2325.4776 -3.6822369 0.00211378);
+    Trange        (200.0  369.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.2028065  0.00170724  0);
+    Trange        (200.0  369.8);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.439043;
+        B     1296.1095;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  369.8;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.8267732;
+        D     -0.00244154;
+        E     0;
+        Tmin  200.0;
+        Tmax  369.8;
+    }
+}
+surfaceTension
+{
+    A     0.13001796;
+    B     0;
+    Tc    568.97;
+    n     2.66667;
+    Tmin  200.0;
+    Tmax  369.8;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-0.81117616 0.92671805 -0.0008101349 2.7441036e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -1889242.5;      // J/mol ideal gas
+    s_298     566.576;      // J/(mol K) absolute
+    vaporisation { dH_298 41700.0; }
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2; count 1; } { group CF3; count 1; } { group CF2; count 2; } { group COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 1; } { group CF3; count 1; } { group CF2; count 2; } { group COO; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH2; count 1; } { group C; count 3; } { group F; count 7; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "ethyl 2,2,3,3,4,4,4-heptakis(fluoranyl)butanoate" "ethyl perfluorobutyrate" "heptafluorobutyric acid ethyl ester" "butanoic acid, heptafluoro-, ethyl ester" "ethyl perfluorobutanoate" "ethyl heptafluorobutanoate" "ethyl 2,2,3,3,4,4,4-heptafluorobutanoate" "butanoic acid, 2,2,3,3,4,4,4-heptafluoro-, ethyl ester" "perfluorobutyric acid ethyl ester" "2,2,3,3,4,4,4-heptafluorobutanoic acid ethyl ester" "heptafluorobutyric acid ethyl ester; perfluorobutyric acid ethyl ester" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    dH_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

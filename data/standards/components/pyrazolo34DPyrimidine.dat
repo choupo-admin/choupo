@@ -1,0 +1,61 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Pyrazolo[3,4-d]pyrimidine  (C5H4N4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        pyrazolo34DPyrimidine;
+formula     C5H4N4;
+InChIKey    QUKPALAWEPMWOS-UHFFFAOYSA-N;
+MW          120.115;      // g/mol
+Tc          942.10;      // K
+Pc          74.961;      // bar
+omega       0.5650;      // -
+Tb          625.63;      // K
+HvapTb      58686.4;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.1702779  2214.5596  -93.8678);
+    Trange        (200.0  645.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.9688635  0.00153354  0);
+    Trange        (200.0  625.6);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -14.419386;
+        B     3271.3047;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  625.6;
+    }
+}
+surfaceTension
+{
+    A     0.092772457;
+    B     0;
+    Tc    962.51;
+    n     1.56547;
+    Tmin  200.0;
+    Tmax  625.6;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+}

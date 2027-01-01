@@ -9,7 +9,7 @@ WHAT IT CHECKS:
   (a) the four files are the ones written from the authors' CSVs (sha-256);
   (b) every pair of distinct main groups has its interaction, both ways;
   (c) from the component record to the engine's result, for ethanol + water and
-      for pyridines, amides and isocyanates: the record (reviewed or predicted)
+      for pyridines, amides and isocyanates: the record (measured or predicted)
       holds the decomposition written here by hand, and the gammas of a
       choupoProps run equal within 2e-4 those of an independent implementation
       (python package thermo 0.6.1, its own copy of the tables);
@@ -27,7 +27,7 @@ WHAT IT DOES NOT CHECK: how good the predictions are.
 
     reads: tutorials/props/compare/unifacDortmund01_ethanol_water_reduced_pressure
     reads: data/standards/parameters/UNIFAC2 data/standards/parameters/UNIFACDortmund2
-    reads: data/groupEstimative/components data/standards/components
+    reads: data/standards/components
     reads: test/excess_enthalpy_check.cpp
     reads: src/thermo/activityCoefficient/UNIFAC.cpp src/thermo/activityCoefficient/UNIFACDortmund.cpp
     reads: src/thermo/activityCoefficient/ActivityModel.H
@@ -46,7 +46,7 @@ import gatekit  # noqa: E402
 
 #  Read by name, and through the engine; the one walk is of gatekit's private copy (its g.csv).
 SCAN_ROOTS = ("src", "data/standards/parameters/UNIFAC2", "data/standards/parameters/UNIFACDortmund2",
-              "data/standards/components", "data/groupEstimative/components", "test/excess_enthalpy_check.cpp",
+              "data/standards/components", "test/excess_enthalpy_check.cpp",
               "tutorials/props/compare/unifacDortmund01_ethanol_water_reduced_pressure")
 
 NAME = "check_unifac_completed"
@@ -85,8 +85,6 @@ def gamma(model, T, a, b, x):
         (case / "constant/propertyManifest").unlink(missing_ok=True)
         d = case / "constant/thermoPhysPropDict"
         t = re.sub(r"components\s*\([^)]*\);", f"components ( {a} {b} );", d.read_text())
-        if not all((gatekit.repo / f"data/standards/components/{c}.dat").exists() for c in (a, b)):
-            t = t.replace("components ( ", "speciesTables ( predicted );\ncomponents ( ", 1)
         d.write_text(re.sub(r"model UNIFACDortmund;", f"model {model};", t))
         p = case / "system/propsDict"
         head = p.read_text()[:p.read_text().index("operations\n(")]
@@ -110,12 +108,9 @@ def gamma(model, T, a, b, x):
 
 
 def record_groups(component, key):
-    for home in ("standards", "groupEstimative"):
-        f = gatekit.repo / f"data/{home}/components/{component}.dat"
-        if f.exists():
-            u = re.search(rf"\b{key}\s*\((.*?)\)\s*;", re.sub(r"//[^\n]*", "", f.read_text()), re.S)
-            return {g: int(n) for g, n in re.findall(r"group\s+(\S+?);\s*count\s+(\d+)", u[1])} if u else {}
-    return {}
+    f = gatekit.repo / f"data/standards/components/{component}.dat"
+    u = re.search(rf"\b{key}\s*\((.*?)\)\s*;", re.sub(r"//[^\n]*", "", f.read_text()), re.S) if f.exists() else None
+    return {g: int(n) for g, n in re.findall(r"group\s+(\S+?);\s*count\s+(\d+)", u[1])} if u else {}
 
 
 def gibbs_helmholtz():

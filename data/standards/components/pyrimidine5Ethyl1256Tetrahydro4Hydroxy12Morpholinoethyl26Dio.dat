@@ -1,0 +1,37 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyrimidine, 5-ethyl-1,2,5,6-tetrahydro-4-hydroxy-1-(2-morpholinoethyl)-2,6-dioxo-5-phenyl-  (C18H23N3O4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        pyrimidine5Ethyl1256Tetrahydro4Hydroxy12Morpholinoethyl26Dio;
+formula     C18H23N3O4;
+InChIKey    KGTVUGKJYOTMDE-UHFFFAOYSA-N;
+MW          345.399;      // g/mol
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1578.717 -1.4990731 0.00054303321);
+    Trange        (200.0  550.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  6.2714116  0.00070772  0);
+    Trange        (200.0  550.0);
+}
+surfaceTension
+{
+    A     0.10910697;
+    B     0;
+    Tc    1153.85;
+    n     3.02899;
+    Tmin  200.0;
+    Tmax  550.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+}

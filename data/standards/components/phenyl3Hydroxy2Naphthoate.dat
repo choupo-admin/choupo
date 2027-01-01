@@ -1,0 +1,38 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: phenyl 3-hydroxy-2-naphthoate  (C17H12O3, CAS 7260-11-9)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        phenyl3Hydroxy2Naphthoate;
+formula     C17H12O3;
+CAS         7260-11-9;
+InChIKey    SRMZHGJLSDITLO-UHFFFAOYSA-N;
+MW          264.28;      // g/mol 
+// Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-81.03 1.4976 -0.00119484 3.743e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group ACH; count 11; } { group AC; count 4; } { group ACOH; count 1; } { group COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 11; } { group AC; count 4; } { group ACOH; count 1; } { group COO; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group dCH_ring; count 11; } { group dC_ring; count 5; } { group OH_phenol; count 1; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "phenyl 3-oxidanylnaphthalene-2-carboxylate" "phenyl 3-hydroxynaphthalene-2-carboxylate" "2-naphthalenecarboxylic acid, 3-hydroxy-, phenyl ester" "2-naphthoic acid, 3-hydroxy-, phenyl ester" "srmzhgjlsditlo-uhfffaoysa-" "2-hydroxy-3-naphthoic acid phenyl ester" "2-naphthalenecarboxylicacid, 3-hydroxy-, phenyl ester" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -236140.0;      // J/mol ideal-gas
+    s_298     568.04;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-50890.0"; }
+}

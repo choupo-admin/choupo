@@ -1,0 +1,90 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,6-Diisocyanato-hexane  (C8H12N2O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        16Diisocyanatohexane;
+formula     C8H12N2O2;
+CAS         822-06-0;
+InChIKey    RRAMGCGOFNQTLD-UHFFFAOYSA-N;
+MW          168.196;      // g/mol
+Tc          715.12;      // K
+Pc          29.601;      // bar
+omega       0.7726;      // -
+Tb          526.31;      // K
+HvapTb      58552.2;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.8607979  2134.9556  -86.5771);
+    Trange        (200.0  546.3);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1415.6022 -1.317539 0.00047294611);
+    Trange        (200.0  526.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.3382127  0.0011644  0);
+    Trange        (200.0  526.3);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.593099;
+        B     1716.6792;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  526.3;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.5510548;
+        D     -0.00126006;
+        E     0;
+        Tmin  200.0;
+        Tmax  526.3;
+    }
+}
+surfaceTension
+{
+    A     0.065191518;
+    B     0;
+    Tc    809.71;
+    n     1.33577;
+    Tmin  200.0;
+    Tmax  526.3;
+}
+groups
+{
+    unifac ( { group CH2; count 6; } { group NCO; count 2; } );   // NCO is a group of the UNIFAC2 table only
+    joback ( { group CH2; count 6; } { group dCd; count 2; } { group dO_oth; count 2; } { group Nd; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "hexamethylene diisocyanate" "1,6-hexamethylene diisocyanate" "hmdi" "hexane, 1,6-diisocyanato-" "hexane 1,6-diisocyanate" "1,6-hexylene diisocyanate" "hexamethylene-1,6-diisocyanate" "1,6-hexanediol diisocyanate" "isocyanic acid, hexamethylene ester" "tl 78" "hdi" "szesciometylenodwuizocyjanian" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

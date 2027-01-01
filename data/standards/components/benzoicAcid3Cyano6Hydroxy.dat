@@ -1,0 +1,40 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: benzoic acid, 3-cyano-6-hydroxy-  (C8H5NO3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        benzoicAcid3Cyano6Hydroxy;
+formula     C8H5NO3;
+InChIKey    XUNYRQCTAPBWCF-UHFFFAOYSA-N;
+MW          163.132;      // g/mol
+Tc          860.95;      // K
+Pc          47.107;      // bar
+omega       1.1657;      // -
+Tb          644.00;      // K
+HvapTb      65383.1;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.2726537  2210.969  -125.832);
+    Trange        (200.0  664.0);
+}
+surfaceTension
+{
+    A     0.076986598;
+    B     0;
+    Tc    990.76;
+    n     1.13684;
+    Tmin  200.0;
+    Tmax  644.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+}

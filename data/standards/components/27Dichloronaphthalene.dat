@@ -1,0 +1,101 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,7-Dichloronaphthalene  (C10H6Cl2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        27Dichloronaphthalene;
+formula     C10H6Cl2;
+CAS         2198-77-8;
+InChIKey    DWBQZSYTSNYEEJ-UHFFFAOYSA-N;
+MW          197.058;      // g/mol
+Tc          810.49;      // K
+Pc          34.359;      // bar
+omega       0.4612;      // -
+Tb          559.82;      // K
+HvapTb      52202.5;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.2661571  2086.2112  -70.1459);
+    Trange        (390.0  579.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.0537122  0.00122253  0);
+    Trange        (390.0  559.8);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.159126;
+        B     1650.4725;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  390.0;
+        Tmax  559.8;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -2.007261;
+        D     -0.00050545;
+        E     0;
+        Tmin  390.0;
+        Tmax  559.8;
+    }
+}
+surfaceTension
+{
+    A     0.058028601;
+    B     0;
+    Tc    861.26;
+    n     0.99486;
+    Tmin  390.0;
+    Tmax  559.8;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-45.352741 0.9370042 -0.00080574562 2.8028008e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   83512.0;      // J/mol ideal gas
+    s_298     397.879;      // J/(mol K) absolute
+    vaporisation { dH_298 71801.0; }
+}
+groups
+{
+    unifac ( { group ACH; count 6; } { group AC; count 2; } { group ACCl; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 6; } { group AC; count 2; } { group ACCl; count 2; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group dCH_ring; count 6; } { group dC_ring; count 4; } { group Cl; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2,7-bis(chloranyl)naphthalene" "naphthalene, 2,7-dichloro-" "naphthalene,7-dichloro-" "2,7-dichloro-naphthalene" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    dH_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

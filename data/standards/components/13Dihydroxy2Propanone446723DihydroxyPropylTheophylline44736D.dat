@@ -1,0 +1,99 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,3-Dihydroxy-2-propanone 446 7-(2,3-Dihydroxy-propyl)theophylline 447 3,6-Dihydroxy-pyridazine  (C3H6O3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        13Dihydroxy2Propanone446723DihydroxyPropylTheophylline44736D;
+formula     C3H6O3;
+InChIKey    RXKJFZQQPQGTFL-UHFFFAOYSA-N;
+MW          90.078;      // g/mol
+Tc          761.44;      // K
+Pc          63.088;      // bar
+omega       1.3615;      // -
+Tb          571.07;      // K
+HvapTb      62387.1;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.7200248  2224.145  -99.2796);
+    Trange        (350.0  591.1);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1588.2424 -1.2525823 0.00037595416);
+    Trange        (350.0  571.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.7015213  0.00197662  0);
+    Trange        (350.0  571.1);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -14.460983;
+        B     3375.1956;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  350.0;
+        Tmax  571.1;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.2574404;
+        D     -0.00041593;
+        E     0;
+        Tmin  350.0;
+        Tmax  571.1;
+    }
+}
+surfaceTension
+{
+    A     0.071988367;
+    B     0;
+    Tc    878.56;
+    n     0.834565;
+    Tmin  350.0;
+    Tmax  571.1;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (21.049009 0.33471419 -0.00017015785 2.429372e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -520548.0;      // J/mol ideal gas
+    s_298     382.718;      // J/(mol K) absolute
+    vaporisation { dH_298 79631.0; }
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    dH_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+}

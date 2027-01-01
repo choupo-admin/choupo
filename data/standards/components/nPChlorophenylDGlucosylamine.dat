@@ -1,0 +1,30 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: N-p-Chlorophenyl-D-glucosylamine-  (C12H16ClNO5)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        nPChlorophenylDGlucosylamine;
+formula     C12H16ClNO5;
+InChIKey    IMPAWVRZOFUWFL-OZRWLHRGSA-N;
+MW          289.712;      // g/mol
+surfaceTension
+{
+    A     0.23264406;
+    B     0;
+    Tc    1153.85;
+    n     4.14598;
+    Tmin  200.0;
+    Tmax  550.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (17.519543 1.1916138 -0.0007172963 1.5298736e-07);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

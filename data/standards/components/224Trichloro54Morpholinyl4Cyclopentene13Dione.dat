@@ -1,0 +1,54 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,2,4-trichloro-5-(4-morpholinyl)-4-cyclopentene-1,3-dione  (C9H8Cl3NO3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        224Trichloro54Morpholinyl4Cyclopentene13Dione;
+formula     C9H8Cl3NO3;
+InChIKey    FDLPIFAWPWLOIK-UHFFFAOYSA-N;
+MW          284.517;      // g/mol
+Tc          889.98;      // K
+Pc          35.013;      // bar
+omega       0.8015;      // -
+Tb          649.65;      // K
+HvapTb      57548.0;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.9457777  2179.6201  -96.4531);
+    Trange        (200.0  669.6);
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.8384604;
+        D     -0.00050518;
+        E     0;
+        Tmin  200.0;
+        Tmax  649.6;
+    }
+}
+surfaceTension
+{
+    A     0.08094998;
+    B     0;
+    Tc    999.46;
+    n     1.58672;
+    Tmin  200.0;
+    Tmax  649.6;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+}

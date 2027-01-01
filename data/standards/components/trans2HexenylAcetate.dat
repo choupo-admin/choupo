@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: trans-2-hexenyl acetate  (C8H14O2, CAS 2497-18-9)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        trans2HexenylAcetate;
+formula     C8H14O2;
+CAS         2497-18-9;
+InChIKey    HRHOWZHRCRZVCU-UHFFFAOYSA-N;
+MW          142.198;      // g/mol
+Tc          625.01;      // K
+Pc          26.874;      // bar
+omega       0.5134;      // -
+Tb          445.02;      // K
+HvapTb      40767.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (6.843 0.72904 -0.0004006 7.43e-08);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2; count 3; } { group CH=CH; count 1; } { group CH3COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 3; } { group CH=CH; count 1; } { group CH3COO; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group CH2; count 3; } { group dCH; count 2; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "hex-2-enyl ethanoate" "hex-2-enyl acetate" "(z)-hex-2-enyl acetate" "2-hexen-1-ol, 1-acetate" "2-hexen-1-ol, acetate, (e)-" "2-hexen-1-ol, 1-acetate, (2e)-" "2-hexen-1-ol,1-acetate, (2z)-" "2-hexen-1-ol,acetate, (2z)- (9ci); 2-hexen-1-ol, acetate, (z)-; (2z)-hexenyl acetate;(z)-1-acetoxy-2-hexene; (z)-2-hexen-1-yl acetate; cis-2-hexenyl acetate" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -408510.0;      // J/mol ideal-gas
+    s_298     512.32;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-213670.0"; }
+}

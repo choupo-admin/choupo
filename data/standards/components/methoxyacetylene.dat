@@ -1,0 +1,44 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: methoxyacetylene  (C3H4O, CAS 6443-91-0)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        methoxyacetylene;
+formula     C3H4O;
+CAS         6443-91-0;
+InChIKey    QRNDDJXJUHBGSG-UHFFFAOYSA-N;
+MW          56.064;      // g/mol
+Tc          455.01;      // K
+Pc          52.893;      // bar
+omega       0.1741;      // -
+Tb          280.78;      // K
+HvapTb      24540.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (39.44 0.13172 -2.433e-05 -1.191e-08);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3O; count 1; } { group CH_C; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3O; count 1; } { group CHtripleC; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group tCH; count 1; } { group tC; count 1; } { group O; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "methoxyethyne" "hc.equiv.coch3" "ethyne, methoxy-" "ethyne, methoxy- (9ci)" "ether,ethynyl methyl (6ci,7ci,8ci); 1-methoxyethyne; ethynyl methyl ether;methoxyacetylene; methoxyethyne" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

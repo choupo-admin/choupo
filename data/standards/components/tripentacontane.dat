@@ -1,0 +1,46 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Tripentacontane  (C53H108)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        tripentacontane;
+formula     C53H108;
+InChIKey    QRDHNELNZUIDDZ-UHFFFAOYSA-N;
+MW          745.447;      // g/mol
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  7.1715484  0.00100672  0);
+    Trange        (200.0  550.0);
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.1688492;
+        D     -0.00166304;
+        E     0;
+        Tmin  200.0;
+        Tmax  550.0;
+    }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-225.1404 5.8267192 -0.0035514901 8.6087176e-07);
+    Trange        (298.15  1000);
+}
+groups
+{
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 51; } );   // modified UNIFAC (Dortmund) groups
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

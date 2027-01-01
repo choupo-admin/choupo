@@ -1,0 +1,93 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3,6,9,12,15-pentaoxaheptadecane-1,17-diol  (C12H26O7)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        hexaethyleneGlycol;
+formula     C12H26O7;
+CAS         2615-15-8;
+InChIKey    IIRDTKBZINWQAW-UHFFFAOYSA-N;
+MW          282.333;      // g/mol
+Tc          868.00;      // K
+Tm          280.80;      // K
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1389.5611 -0.9629665 0.00021862774);
+    Trange        (280.8  550.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  6.8053038  -0.002866728  5.3292e-06);
+    Trange        (280.8  550.0);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -14.922167;
+        B     3562.7837;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  280.8;
+        Tmax  550.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.7102252;
+        D     2.171e-05;
+        E     0;
+        Tmin  280.8;
+        Tmax  550.0;
+    }
+}
+surfaceTension
+{
+    A     0.074422314;
+    B     0;
+    Tc    868.00;
+    n     1.19682;
+    Tmin  280.8;
+    Tmax  550.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (130.062 0.8958 -0.0001348 -1.228e-07);
+    Trange        (200 1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -1256570.0;      // J/mol ideal-gas
+    s_298     781.57;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group CH2; count 5; } { group CH2O; count 3; } { group C2H5O2; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 7; } { group OH_p; count 2; } { group CH2O; count 5; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2; count 12; } { group OH; count 2; } { group O; count 5; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2-[2-[2-[2-[2-(2-hydroxyethyloxy)ethoxy]ethoxy]ethoxy]ethoxy]ethanol" "hexagol" "3,6,9,12,15-pentaoxaheptadecane-1,17-diol" "hexaoxyethylene glycol" "polyoxyethylene (6)" "peg-6" "ethanol, 2,2'-(oxybis(ethyleneoxyethyleneoxy))di-" "p6g" "2-[2-(2-{2-[2-(2-hydroxyethoxy)ethoxy]ethoxy}ethoxy)ethoxy]ethan-1-ol" "2-[2-[2-[2-[2-(2-hydroxyethoxy)ethoxy]ethoxy]ethoxy]ethoxy]ethanol" "3,9,12,15-pentaoxaheptadecane-1,17-diol" "ethanol,2'-[oxybis(ethyleneoxyethyleneoxy)]di-" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin measured; source "doi:10.1016/j.fluid.2018.05.011"; }
+    Tm { origin measured; source "doi:10.1021/acs.jced.9b00140"; }
+    liquidDensity { origin fitted; method "law fitted to published measurements"; source "doi:10.1016/j.fluid.2017.01.003"; }
+    liquidHeatCapacity { origin fitted; method "law fitted to published measurements"; source "doi:10.1021/acs.jced.9b00140"; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-748480.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

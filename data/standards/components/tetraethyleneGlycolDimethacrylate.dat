@@ -1,0 +1,106 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: ((oxybis(ethane-2,1-diyl))bis(oxy))bis(ethane-2,1-diyl) bis(2-methylacrylate)  (C16H26O7)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        tetraethyleneGlycolDimethacrylate;
+formula     C16H26O7;
+CAS         109-17-1;
+InChIKey    LTHJXDSHSVNJKG-UHFFFAOYSA-N;
+MW          330.377;      // g/mol
+Tc          875.45;      // K
+Pc          13.707;      // bar
+omega       1.0690;      // -
+Tb          704.39;      // K
+HvapTb      63882.0;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.9101833  2266.8208  -123.816);
+    Trange        (280.0  724.4);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1440.9304 -1.2135724 0.00037732738);
+    Trange        (280.0  704.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  6.0410591  0.00125185  0);
+    Trange        (280.0  704.4);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -14.300746;
+        B     3114.1089;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  280.0;
+        Tmax  704.4;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.7553542;
+        D     -0.00046314;
+        E     0;
+        Tmin  280.0;
+        Tmax  704.4;
+    }
+}
+surfaceTension
+{
+    A     0.059376445;
+    B     0;
+    Tc    1083.67;
+    n     1.64926;
+    Tmin  280.0;
+    Tmax  704.4;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (8.6178975 1.6308518 -0.00093203104 1.8631722e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -1173510.0;      // J/mol ideal-gas
+    s_298     898.1;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group CH3; count 2; } { group CH2; count 5; } { group CH2=C; count 2; } { group CH2O; count 3; } { group COO; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 5; } { group CH2=C; count 2; } { group CH2O; count 3; } { group COO; count 2; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group CH2; count 8; } { group dCH2; count 2; } { group dC; count 2; } { group O; count 3; } { group COO; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2-[2-[2-[2-(2-methylprop-2-enoyloxy)ethoxy]ethoxy]ethoxy]ethyl 2-methylprop-2-enoate" "te egdma" "tetraethyleneglycol dimethacrylate" "tetraethylene glycol, dimethacrylate" "methacrylic acid, diester with tetraethylene glycol" "tgm 4" "methacrylic acid, oxybis(ethyleneoxyethylene) ester" "3,6,9-trioxaundecamethylene dimethacrylate" "2-propenoic acid, 2-methyl-, oxybis(2,1-ethanediyloxy-2,1-ethanediyl) ester" "2-propenoic acid, 2-methyl-, 3,6,9-trioxaundecane-1,11-diyl ester" "((oxybis(ethane-2,1-diyl))bis(oxy))bis(ethane-2,1-diyl) bis(2-methylacrylate)" "2-propenoic acid, 2-methyl-, 1,1'-(oxybis(2,1-ethanediyloxy-2,1-ethanediyl)) ester" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-693320.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: dimethyl 2-[(z)-2,4,4-trimethylpent-1-enyl]butanedioate  (C14H24O4, CAS 69929-08-4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        dimethyl2Z244Trimethylpent1EnylButanedioate;
+formula     C14H24O4;
+CAS         69929-08-4;
+InChIKey    QYUHOAGZCHWQNR-YFHOEESVSA-N;
+MW          256.342;      // g/mol
+Tc          826.85;      // K
+Pc          16.418;      // bar
+omega       0.7737;      // -
+Tb          636.73;      // K
+HvapTb      59926.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (0.952 1.37592 -0.0008097 1.618e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 6; } { group CH2; count 1; } { group CH; count 1; } { group C; count 1; } { group CH=C; count 1; } { group CH2COO; count 1; } { group COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 6; } { group CH2; count 1; } { group CH; count 1; } { group C; count 1; } { group CH=C; count 1; } { group CH2COO; count 1; } { group COO; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 6; } { group CH2; count 2; } { group CH; count 1; } { group C; count 1; } { group dCH; count 1; } { group dC; count 1; } { group COO; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "butanedioic acid, (2,4,4-trimethylpentyl)-, dimethyl ester, didehydro deriv." "butanedioic acid, 2-(2,4,4-trimethylpentyl)-, 1,4-dimethyl ester, didehydro deriv." );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -873450.0;      // J/mol ideal-gas
+    s_298     744.76;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence indicative; notes "Joback runs 40-60 K high here"; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-481670.0"; }
+}

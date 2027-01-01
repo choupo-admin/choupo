@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: (triisopropylsilyl)acetylene  (C11H22Si, CAS 89343-06-6)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        triisopropylsilylAcetylene;
+formula     C11H22Si;
+CAS         89343-06-6;
+InChIKey    KZGWPHUWNWRTEP-UHFFFAOYSA-N;
+jobackIncomplete   true;   // group atoms do not close the formula
+MW          182.382;      // g/mol 
+// no Joback value: the groups below do not cover the whole molecule
+groups
+{
+    unifac ( { group CH3; count 6; } { group CH; count 3; } { group CH_C; count 1; } { group Si; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group CH3; count 6; } { group CH; count 3; } { group tCH; count 1; } { group tC; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "ethynyl-tri(propan-2-yl)silane" "ethynyltriisopropylsilane" "triisopropylsilylacetylene" "(tri-iso-propylsilyl)acetylene" "ethynyl[tris(isopropyl)]silane" "ethynyl[tris(prop-2-yl)]silane" "ethynyltriisopropylsilane;ethynyltris(1-methylethyl)silane;ethynyltris(triisopropyl)silane;triisopropylacetylene;triisopropylsilylacetylene;triisopropylsilylethyne;" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

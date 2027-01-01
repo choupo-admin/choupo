@@ -1,0 +1,24 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: aniline, 2-hydroxy-5-sulpho-  (C6H7NO4S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        aniline2Hydroxy5Sulpho;
+formula     C6H7NO4S;
+InChIKey    ULUIMLJNTCECJU-UHFFFAOYSA-N;
+MW          189.185;      // g/mol
+Tb          692.89;      // K
+HvapTb      73287.9;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.3546086  2371.9349  -147.478);
+    Trange        (200.0  712.9);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+}

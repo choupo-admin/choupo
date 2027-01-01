@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3,3,14,14-tetramethoxy-2,15-dioxa-3,14-disilahexadecane  (C16H38O6Si2, CAS 122185-09-5)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        331414Tetramethoxy215Dioxa314Disilahexadecane;
+formula     C16H38O6Si2;
+CAS         122185-09-5;
+InChIKey    JFFBPULXPLWPAA-UHFFFAOYSA-N;
+jobackIncomplete   true;   // group atoms do not close the formula
+MW          382.644;      // g/mol 
+// no Joback value: the groups below do not cover the whole molecule
+groups
+{
+    unifac ( { group CH2; count 10; } { group CH3O; count 6; } { group Si; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group CH3; count 6; } { group CH2; count 10; } { group O; count 6; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "trimethoxy(10-trimethoxysilyldecyl)silane" "1,10-bis-trimethoxysilyldecane" "2,15-dioxa-3,14-disilahexadecane, 3,3,14,14-tetramethoxy-" "2,15-dioxa-3,14-disilahexadecane,3,3,14,14-tetramethoxy-" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

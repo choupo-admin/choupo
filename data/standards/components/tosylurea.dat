@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Tosylurea  (C8H10N2O3S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        tosylurea;
+formula     C8H10N2O3S;
+InChIKey    RUTYWCZSEBLPAK-UHFFFAOYSA-N;
+MW          214.239;      // g/mol
+surfaceTension
+{
+    A     0.14037547;
+    B     0;
+    Tc    1153.85;
+    n     2.94594;
+    Tmin  200.0;
+    Tmax  550.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-Naphthoic acid, 3-phosphonooxy-  (C11H9O6P)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        2NaphthoicAcid3Phosphonooxy;
+formula     C11H9O6P;
+InChIKey    ORGHMFZKTVRNLF-UHFFFAOYSA-N;
+MW          268.161;      // g/mol
+surfaceTension
+{
+    A     0.14748055;
+    B     0;
+    Tc    1153.85;
+    n     3.21091;
+    Tmin  200.0;
+    Tmax  550.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

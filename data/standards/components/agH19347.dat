@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: ag-h-19347  (C13H18O2, CAS 79637-74-4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        agH19347;
+formula     C13H18O2;
+CAS         79637-74-4;
+InChIKey    LSAQODYZOZWHRI-UHFFFAOYSA-N;
+MW          206.285;      // g/mol
+Tc          779.73;      // K
+Pc          23.338;      // bar
+omega       0.5688;      // -
+Tb          567.09;      // K
+HvapTb      50562.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-130.48 1.5541 -0.0011151 3.154e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH2; count 5; } { group CH; count 5; } { group CH2=CH; count 1; } { group COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2=CH; count 1; } { group COO; count 1; } { group c-CH2; count 5; } { group c-CH; count 5; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group dCH2; count 1; } { group dCH; count 1; } { group CH2_ring; count 5; } { group CH_ring; count 5; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2-propenoic acid,octahydro-4,7-methano-1h-inden-5-yl ester" "acrylicacid, hexahydro-4,7-methanoindan-5-yl ester (7ci,8ci); 4,7-methanoindan-5-ol,hexahydro-, acrylate (8ci); dicyclopentanyl acrylate; fa 513a; fa 513as;fancryl 513a; fancryl fa 513a; mpl 209s; tetrahydrodicyclopentadienyl acrylate;tricyclo[5.2.1.02,6]decanyl acrylate; tricyclodecanyl acrylate" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -331940.0;      // J/mol ideal-gas
+    s_298     373.47;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-9220.0"; }
+}

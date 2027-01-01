@@ -1,0 +1,37 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,6-dimethylphenanthro[1,2-b]furan-10,11-dione  (C18H12O3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        16Dimethylphenanthro12BFuran1011Dione;
+formula     C18H12O3;
+InChIKey    AIGAZQPHXLWMOJ-UHFFFAOYSA-N;
+MW          276.291;      // g/mol
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.7562028  0.00102283  0);
+    Trange        (500.0  550.0);
+}
+surfaceTension
+{
+    A     0.068953778;
+    B     0;
+    Tc    1153.85;
+    n     1.80786;
+    Tmin  500.0;
+    Tmax  550.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-81.842758 1.6361556 -0.001294651 4.1137559e-07);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

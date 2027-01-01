@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: silane[(2,3,5,6-tetramethyl-1,4-phenylene)bis(methylene)]bis[trimethyl-  (C18H34Si2, CAS 69020-17-3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        silane2356Tetramethyl14PhenyleneBisMethyleneBisTrimethyl;
+formula     C18H34Si2;
+CAS         69020-17-3;
+InChIKey    OMRSMLRLWLAUHD-UHFFFAOYSA-N;
+jobackIncomplete   true;   // group atoms do not close the formula
+MW          306.64;      // g/mol 
+// no Joback value: the groups below do not cover the whole molecule
+groups
+{
+    unifac ( { group CH3; count 6; } { group ACCH3; count 4; } { group ACCH2; count 2; } { group Si; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group CH3; count 10; } { group CH2; count 2; } { group dC_ring; count 6; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "trimethyl-[[2,3,5,6-tetramethyl-4-(trimethylsilylmethyl)phenyl]methyl]silane" "[(2,3,5,6-tetramethylbenzene-1,4-diyl)dimethanediyl]bis(trimethylsilane)" "silane, ((2,3,5,6-tetramethyl-1,4-phenylene)bis(methylene))bis(trimethyl-" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

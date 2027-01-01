@@ -1,0 +1,44 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,5-diazabicyclo[4.3.0]non-5-ene  (C7H12N2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        15Diazabicyclo430Non5Ene;
+formula     C7H12N2;
+InChIKey    SGUVLZREKBPKCE-UHFFFAOYSA-N;
+MW          124.187;      // g/mol
+Tc          743.31;      // K
+Pc          44.802;      // bar
+omega       0.4228;      // -
+Tb          498.22;      // K
+HvapTb      47781.9;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.395325  1916.3435  -61.6522);
+    Trange        (280.0  518.2);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1302.7818 -0.9921434 0.00029928288);
+    Trange        (280.0  498.2);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-22.351324 0.59526312 -0.00038506441 9.7093255e-08);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin fitted; method "law fitted to published measurements"; source "doi:10.1016/j.fluid.2015.08.008"; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

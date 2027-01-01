@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: allyl 2-chloropropanoate  (C6H9ClO2, CAS 55360-11-7)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        allyl2Chloropropanoate;
+formula     C6H9ClO2;
+CAS         55360-11-7;
+InChIKey    FDCTVCOKDZZPRP-UHFFFAOYSA-N;
+MW          148.586;      // g/mol
+Tc          617.74;      // K
+Pc          31.704;      // bar
+omega       0.4520;      // -
+Tb          428.77;      // K
+HvapTb      39684.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (31.061 0.51172 -0.0002545 2.9e-08);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2; count 1; } { group CH2=CH; count 1; } { group CHCl; count 1; } { group COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 1; } { group CH2=CH; count 1; } { group CHCl; count 1; } { group COO; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH2; count 1; } { group CH; count 1; } { group dCH2; count 1; } { group dCH; count 1; } { group Cl; count 1; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "prop-2-enyl 2-chloranylpropanoate" "propanoic acid, 2-chloro-, 2-propenyl ester" "allyl 2-chloropropionate" "allyl alpha-chloropropionate" "2-propenyl 2-chloropropanoate" "2-propynyl 2-chloropropionate" "prop-2-enyl 2-chloropropanoate" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -380040.0;      // J/mol ideal-gas
+    s_298     460.29;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-237260.0"; }
+}

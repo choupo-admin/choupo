@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Isofenphos  (C15H24NO4PS)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        isofenphos;
+formula     C15H24NO4PS;
+InChIKey    HOQADATXFBOEGG-UHFFFAOYSA-N;
+MW          345.394;      // g/mol
+Tb          692.53;      // K
+HvapTb      65708.7;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.0168704  2248.2238  -132.035);
+    Trange        (200.0  712.5);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1522.958 -1.4396469 0.00049956962);
+    Trange        (200.0  692.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  6.1193837  0.00093789  0);
+    Trange        (200.0  692.5);
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.7955538;
+        D     -0.00036641;
+        E     0;
+        Tmin  200.0;
+        Tmax  692.5;
+    }
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+}

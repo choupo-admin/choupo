@@ -15,6 +15,7 @@ name        methylPalmitate;
 reviewStatus   interim;
 reviewReason   importedFromCoolProp720_notCheckedAgainstPrimaries;
 formula     C17H34O2;
+InChIKey    FLIACVVOZYBSBS-UHFFFAOYSA-N;
 CAS         112-39-0;
 
 MW          270.4507;        // kg/kmol  [CoolProp]
@@ -89,8 +90,35 @@ liquidViscosity
     }
 }
 
+Tm          302.71;      // K
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.5260666;
+        D     -0.00125642;
+        E     0;
+        Tmin  302.7;
+        Tmax  602.4;
+    }
+}
+surfaceTension
+{
+    A     0.043507461;
+    B     0;
+    Tc    760.00;
+    n     0.961191;
+    Tmin  302.7;
+    Tmax  602.4;
+}
+
 provenance
 {
+    Tm { origin measured; source "doi:10.1021/je0499364"; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
     uniquac
     {
         origin        definition;

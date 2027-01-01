@@ -1,0 +1,78 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,1,1,3,3,3-hexafluoro-2-propanol  (C3H2F6O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        111333Hexafluoro2Propanol;
+formula     C3H2F6O;
+CAS         920-66-1;
+InChIKey    BYEAHWXPCBROCE-UHFFFAOYSA-N;
+MW          168.0384;      // g/mol
+Tc          462.96;      // K
+Pc          37.271;      // bar
+omega       0.7324;      // -
+Tb          333.08;      // K
+HvapTb      34747.9;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.3241415  1139.9378  -69.1139);
+    Trange        (280.0  353.1);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (3070.2371 -6.1491957 0.0041397329);
+    Trange        (280.0  333.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.5621938  0.00288606  0);
+    Trange        (280.0  333.1);
+}
+surfaceTension
+{
+    A     0.16304325;
+    B     0;
+    Tc    512.44;
+    n     2.8365;
+    Tmin  280.0;
+    Tmax  333.1;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (0.87248505 0.65735843 -0.00064286368 2.3704173e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -1456920.0;      // J/mol ideal-gas
+    s_298     426.67;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group CH; count 1; } { group OH; count 1; } { group CF3; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH; count 1; } { group CF3; count 2; } { group OH_s; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH; count 1; } { group C; count 2; } { group F; count 6; } { group OH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1,1,1,3,3,3-hexakis(fluoranyl)propan-2-ol" "hexafluoroisopropanol" "hfip" "hexafluoro-2-propanol" "1,1,1,3,3,3-hexafluoropropan-2-ol" "hexafluoroisopropyl alcohol" "bis(trifluoromethyl)methanol" "2h-hexafluoroisopropanol" "1,1,1,3,3,3-hexafluoroisopropanol" "2-propanol, 1,1,1,3,3,3-hexafluoro-" "1,1,1,3,3,3-hexafluoroisopropyl alcohol" "2h-hexafluoro-2-propanol" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin fitted; method "law fitted to published measurements"; source "doi:10.1021/je500455u"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence project; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-1328060.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

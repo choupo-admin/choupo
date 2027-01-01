@@ -150,8 +150,38 @@ pcsaft
     source   "Gross & Sadowski, Ind. Eng. Chem. Res. 40 (2001) 1244, Table 1";
 }
 
+InChIKey    IJDNQMDRQITEOD-UHFFFAOYSA-N;
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.47705;
+        B     816.19891;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  272.7;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.2416874;
+        D     -0.00336368;
+        E     0;
+        Tmin  200.0;
+        Tmax  272.7;
+    }
+}
+
 provenance
 {
+    liquidViscosity { origin fitted; method "law fitted to published measurements"; source "doi:10.1007/s10765-006-0053-2"; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
     uniquac
     {
         origin        definition;

@@ -1,0 +1,30 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Cyanic acid, ethylidynetri-4,1-phenylene ester  (C23H15N3O3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        cyanicAcidEthylidynetri41PhenyleneEster;
+formula     C23H15N3O3;
+InChIKey    AWWJTNMLTCVUBS-UHFFFAOYSA-N;
+MW          381.391;      // g/mol
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  6.114454  0.00127009  0);
+    Trange        (390.0  550.0);
+}
+surfaceTension
+{
+    A     0.088269525;
+    B     0;
+    Tc    1153.85;
+    n     2.13586;
+    Tmin  390.0;
+    Tmax  550.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+}

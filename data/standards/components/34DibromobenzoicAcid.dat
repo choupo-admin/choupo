@@ -1,0 +1,37 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3,4-Dibromobenzoic acid  (C7H4Br2O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        34DibromobenzoicAcid;
+formula     C7H4Br2O2;
+InChIKey    DHMPDNLGFIBQCK-UHFFFAOYSA-N;
+MW          279.915;      // g/mol
+Tc          883.27;      // K
+Pc          53.907;      // bar
+omega       0.9293;      // -
+Tb          636.96;      // K
+HvapTb      70183.2;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.6442921  2381.2663  -123.597);
+    Trange        (510.0  657.0);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (3.979515 0.64596478 -0.00054541971 1.8044025e-07);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

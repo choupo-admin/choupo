@@ -1,0 +1,106 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3-methylcyclopentadecanone  (C16H30O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        3Methylcyclopentadecanone;
+formula     C16H30O;
+CAS         541-91-3;
+InChIKey    ALHUZKCOMYUFRB-UHFFFAOYSA-N;
+MW          238.415;      // g/mol
+Tc          821.55;      // K
+Pc          19.086;      // bar
+omega       0.4730;      // -
+Tb          598.19;      // K
+HvapTb      55439.7;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.0348376  2005.9829  -100.318);
+    Trange        (200.0  618.2);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1098.958 -0.64340477 0.00015531072);
+    Trange        (200.0  598.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.680784  0.00155808  0);
+    Trange        (200.0  598.2);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -14.165016;
+        B     3259.5972;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  598.2;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.7139096;
+        D     -0.00081547;
+        E     0;
+        Tmin  200.0;
+        Tmax  598.2;
+    }
+}
+surfaceTension
+{
+    A     0.051512331;
+    B     0;
+    Tc    920.29;
+    n     1.07541;
+    Tmin  200.0;
+    Tmax  598.2;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-86.92 1.39122 -0.000266 -1.933e-07);
+    Trange        (200 1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -512390.0;      // J/mol ideal-gas
+    s_298     849.26;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2; count 12; } { group CH; count 1; } { group CH2CO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2CO; count 1; } { group c-CH2; count 12; } { group c-CH; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH2_ring; count 13; } { group CH_ring; count 1; } { group CdO_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "3-methylcyclopentadecan-1-one" "muscone" "cyclopentadecanone, 3-methyl-" "muskone" "methylexaltone" "moschus ketone" "3-methyl-1-cyclopentadecanone" "5-methyl-1-cyclopentadecanone" "3-methylcyclopentadecanone, dl-" "dl-muscone or 3-methylcyclopentadecanone" "3-methyl-cyclopentadecan-1-one" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-123200.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

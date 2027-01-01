@@ -1,0 +1,48 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: tris (1H,1H,5H-octafluoropentyl) phosphate  (C15H9F24O4P)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        tris1H1H5HOctafluoropentylPhosphate;
+formula     C15H9F24O4P;
+InChIKey    BSOLVVCARHZLMT-UHFFFAOYSA-N;
+MW          740.1684;      // g/mol
+Tb          593.94;      // K
+HvapTb      64271.5;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.0055379  1681.1381  -173.64);
+    Trange        (200.0  613.9);
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -2.2284032;
+        D     -0.00024569;
+        E     0;
+        Tmin  200.0;
+        Tmax  593.9;
+    }
+}
+surfaceTension
+{
+    A     0.035099854;
+    B     0;
+    Tc    913.76;
+    n     1.0742;
+    Tmin  200.0;
+    Tmax  593.9;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin fitted; method "law fitted to published measurements"; source "doi:10.1016/j.fluid.2017.06.026"; }
+}

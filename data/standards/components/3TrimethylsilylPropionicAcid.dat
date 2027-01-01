@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3-(trimethylsilyl)propionic acid  (C6H14O2Si, CAS 5683-30-7)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        3TrimethylsilylPropionicAcid;
+formula     C6H14O2Si;
+CAS         5683-30-7;
+InChIKey    NONFLFDSOSZQHR-UHFFFAOYSA-N;
+jobackIncomplete   true;   // group atoms do not close the formula
+MW          146.261;      // g/mol 
+// no Joback value: the groups below do not cover the whole molecule
+groups
+{
+    unifac ( { group CH3; count 3; } { group CH2; count 2; } { group COOH; count 1; } { group Si; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group CH3; count 3; } { group CH2; count 2; } { group COOH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "3-trimethylsilylpropanoic acid" "propanoic acid, 3-(trimethylsilyl)-" "3-(trimethylsilyl)propanoic acid" "propionic acid, 3-(trimethylsilyl)-" "2-silapentan-5-oic acid, 2,2-dimethyl-" "3-trimethylsilylpropanoate" "3-trimethylsilyl-propionate-2,2,3,3,-d4" "tsd" "trimethylsilyl propanoic acid" "propanoic acid,3-(trimethylsilyl)-" "3-trimethylsilylpropionic acid" "2-silapentan-5-oic acid,2-dimethyl-" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

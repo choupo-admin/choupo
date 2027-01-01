@@ -1,0 +1,94 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: sarcosine  (C3H7NO2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        sarcosine;
+formula     C3H7NO2;
+CAS         107-97-1;
+InChIKey    FSYKKLYZXJSNPZ-UHFFFAOYSA-N;
+MW          89.094;      // g/mol
+Tc          708.13;      // K
+Pc          50.730;      // bar
+omega       0.7048;      // -
+Tb          496.11;      // K
+HvapTb      58349.7;      // J/mol
+Tm          481.60;      // K
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (5.1729432  2156.1631  -78.8329);
+    Trange        (346.1  516.1);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -12.240396;
+        B     2248.7209;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  346.1;
+        Tmax  496.1;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.4315174;
+        D     -0.00112828;
+        E     0;
+        Tmin  346.1;
+        Tmax  496.1;
+    }
+}
+surfaceTension
+{
+    A     0.050883864;
+    B     0;
+    Tc    763.25;
+    n     0.741707;
+    Tmin  346.1;
+    Tmax  496.1;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (3.551 0.41582 -0.0002606 6.3e-08);
+    Trange        (200 1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -402050.0;      // J/mol ideal-gas
+    s_298     366.65;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group CH2; count 1; } { group CH3NH; count 1; } { group COOH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 1; } { group CH3NH; count 1; } { group COOH; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH2; count 1; } { group COOH; count 1; } { group NH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2-(methylamino)ethanoic acid" "n-methylglycine" "sarcosinic acid" "methylglycine" "n-methylaminoacetic acid" "sarcosin" "glycine, n-methyl-" "(methylamino)acetic acid" "(methylamino)ethanoic acid" "methylaminoacetic acid" "sargosine hydrochloride" "n-methyl glycine" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    Tm { origin measured; source "doi:10.1021/je200292z"; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-280140.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

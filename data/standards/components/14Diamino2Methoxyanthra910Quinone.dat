@@ -1,0 +1,30 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,4-diamino-2-methoxyanthra-9,10-quinone  (C15H12N2O3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        14Diamino2Methoxyanthra910Quinone;
+formula     C15H12N2O3;
+InChIKey    TUXJTJITXCHUEL-UHFFFAOYSA-N;
+MW          268.272;      // g/mol
+Tc          896.68;      // K
+Pc          32.064;      // bar
+omega       1.2827;      // -
+Tb          694.70;      // K
+HvapTb      30852.0;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (2.2048583  1448.3146  -36.1147);
+    Trange        (520.0  714.7);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+}

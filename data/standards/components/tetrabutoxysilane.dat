@@ -1,0 +1,27 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: tetrabutoxysilane  (C16H36O4Si, CAS 4766-57-8)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        tetrabutoxysilane;
+formula     C16H36O4Si;
+CAS         4766-57-8;
+InChIKey    UQMOLLPKNHFRAC-UHFFFAOYSA-N;
+jobackIncomplete   true;   // group atoms do not close the formula
+MW          320.545;      // g/mol
+Tc          682.00;      // K
+Pc          11.000;      // bar 
+// no Joback value: the groups below do not cover the whole molecule
+groups
+{
+    unifac ( { group CH3; count 4; } { group CH2; count 8; } { group CH2O; count 4; } { group Si; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group CH3; count 4; } { group CH2; count 12; } { group O; count 4; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "tetrabutyl silicate" "tetrabutyl orthosilicate" "silane, tetrabutoxy-" "butyl silicate ((buo)4si)" "silicic acid (h4sio4), tetrabutyl ester" "silicon tetrabutoxide" "tetra-n-butoxysilane" "butyl silicate" "butyl silicate ((c4h9o)4si)" "o197" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin measured; source "doi:10.1021/je800086s"; }
+    Pc { origin measured; source "doi:10.1021/je800086s"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

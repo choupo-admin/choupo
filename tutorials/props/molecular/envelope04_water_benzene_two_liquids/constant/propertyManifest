@@ -21,8 +21,8 @@ propertyManifest
     pins
     {
         "chemistry/aceticAcid-dissolution.dat"  "d4ba48829ce261df83d2cfc7f7661e1cd42d3020e0c1b87a1de5a611c4e29f72";
-        "components/benzene.dat"  "59710bb156811a2846a5378f0626b3479e6508cb83d3971eeb83823ff89b0e4a";
-        "components/water.dat"  "75def1b1aace9aab97e08dd8d8257dd6908b9844659e21f9042a8d98dcd41360";
+        "components/benzene.dat"  "1aa8dfd035c423273c40d8260a5ab2bb18d10d035ef664fb9e7b2bf5f904e8cf";
+        "components/water.dat"  "24c41a47d1ddeea12dbd4d371a871f8005bd3b8b4a1605620d3ee683f9557004";
         "parameters/Henry/"  "relevant:b3d220d66aa712a0efd31148200c2329f1f7102ee2438e13c32aad0e99a3c2c3";
         "parameters/Henry/benzene-water.dat"  "05e43d5e3c5519eb87d76a87f911fe82c098010afdf0dfed0d70fe7283e92846";
         "parameters/UNIFAC/groups.dat"  "0eba26d4d340d6207cb1cdef2c1c0e9ea7350d4e3052244185a991ad2bf0df76";

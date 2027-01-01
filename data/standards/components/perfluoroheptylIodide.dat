@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: perfluoroheptyl iodide  (C7F15I, CAS 335-58-0)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        perfluoroheptylIodide;
+formula     C7F15I;
+CAS         335-58-0;
+InChIKey    AHUMDLIBMIYQMU-UHFFFAOYSA-N;
+MW          495.9575;      // g/mol
+Tc          560.61;      // K
+Pc          16.605;      // bar
+omega       0.5640;      // -
+Tb          419.34;      // K
+HvapTb      19222.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-71.73 1.7654 -0.001887 6.993e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group I; count 1; } { group CF3; count 1; } { group CF2; count 6; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group I; count 1; } { group CF3; count 1; } { group CF2; count 6; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group C; count 7; } { group F; count 15; } { group I; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1,1,1,2,2,3,3,4,4,5,5,6,6,7,7-pentadecakis(fluoranyl)-7-iodanyl-heptane" "perfluoro-n-heptyl iodide" "1-iodopentadecafluoroheptane" "1,1,1,2,2,3,3,4,4,5,5,6,6,7,7-pentadecafluoro-7-iodoheptane" "heptane, 1,1,1,2,2,3,3,4,4,5,5,6,6,7,7-pentadecafluoro-7-iodo-" "1h,1h-perfluoroheptyl iodide; 1h,1h-tridecafluoro-1-iodoheptane" "heptane,1,1,1,2,2,3,3,4,4,5,5,6,6,7,7-pentadecafluoro-7-iodo-" "perfluoro(1-iodoheptane), 7-iodo-1,1,1,2,2,3,3,4,4,5,5,6,6,7,7-pentadecafluoroheptane" "heptane,pentadecafluoro-1-iodo- (7ci,8ci);1-iodoperfluoroheptane;pentadecafluoro-1-iodoheptane;pentadecafluoroheptyl iodide;perfluoro-1-iodoheptane;perfluoro-n-heptyl iodide;perfluoroheptyl iodide;" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -3113840.0;      // J/mol ideal-gas
+    s_298     687.67;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-2836090.0"; }
+}

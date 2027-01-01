@@ -330,7 +330,12 @@ public:
     scalar g_formation(scalar T_K, const std::string& targetPhase) const;
 
     // ---- Pure-component models ---------------------------------------------
-    bool   hasVaporPressure() const { return vp_ != nullptr; }
+    //  A volatile component whose record has no vapour pressure may be loaded (its
+    //  UNIFAC groups or its heat capacity can still be used), but it is never
+    //  taken for a non-volatile one: asking for its vapour pressure, or whether
+    //  it has one, is refused by name.
+    bool   hasVaporPressure() const { if (!vp_) refuseMissingVaporPressure_(); return vp_ != nullptr; }
+    bool   recordsVaporPressure() const { return vp_ != nullptr; }   // what the record holds, for the audit
     const VaporPressureModel& vp() const;              // .cpp (fwd-decl model)
     bool   hasCpLiquid()   const { return cpLiq_  != nullptr; }
     bool   hasCpIdealGas() const { return cpGas_  != nullptr; }
@@ -1112,6 +1117,7 @@ private:
     bool        associationFactorStated_ = false;
 
     std::unique_ptr<VaporPressureModel> vp_;
+    void refuseMissingVaporPressure_() const;   // throws for a volatile component or a dissolved gas
     std::unique_ptr<HeatCapacityModel>  cpLiq_;
     std::unique_ptr<HeatCapacityModel>  cpGas_;
     // Optional `solidHeatCapacity {}` (same factory as liquid/gas Cp).  When

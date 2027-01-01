@@ -1,0 +1,44 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: tetracyclo(6.2.1.0(2,7).0(3,5))undecane  (C11H16, CAS 1777-44-2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        tetracyclo621027035Undecane;
+formula     C11H16;
+CAS         1777-44-2;
+InChIKey    VBMPZIREYOVDPP-UHFFFAOYSA-N;
+MW          148.249;      // g/mol
+Tc          675.62;      // K
+Pc          29.377;      // bar
+omega       0.3764;      // -
+Tb          464.63;      // K
+HvapTb      38942.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-191.08 1.609 -0.001391 4.904e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH2; count 5; } { group CH; count 6; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group c-CH2; count 5; } { group c-CH; count 6; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2_ring; count 5; } { group CH_ring; count 6; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "decahydro-2,5-methanocyclopropa[a]indene" "tetracyclo[6.2.1.0(2,7).o(3,5)]undecane" "2,5-methanocycloprop[a]indene,1,1aa,1bb,2b,3,4,5b,5ab,6,6aa-decahydro- (8ci)" "2,5-methanocycloprop[a]indene,decahydro-, (1aa,1bb,2b,5b,5ab,6aa)- (9ci)" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

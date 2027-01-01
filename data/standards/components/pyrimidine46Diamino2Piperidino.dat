@@ -1,0 +1,30 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyrimidine, 4,6-diamino-2-piperidino-  (C9H15N5)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        pyrimidine46Diamino2Piperidino;
+formula     C9H15N5;
+InChIKey    VMRLTXDXQQGXMR-UHFFFAOYSA-N;
+MW          193.254;      // g/mol
+surfaceTension
+{
+    A     0.17378176;
+    B     0;
+    Tc    1153.85;
+    n     3.63167;
+    Tmin  200.0;
+    Tmax  550.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-22.128328 0.88564271 -0.00053039729 1.0895828e-07);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

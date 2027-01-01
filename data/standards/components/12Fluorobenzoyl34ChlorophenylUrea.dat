@@ -1,0 +1,30 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1-(2-fluorobenzoyl)-3-(4-chlorophenyl)urea  (C14H10ClFN2O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        12Fluorobenzoyl34ChlorophenylUrea;
+formula     C14H10ClFN2O2;
+InChIKey    LVQASSMMTYDEIC-UHFFFAOYSA-N;
+MW          292.694;      // g/mol
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1894.5507 -1.9822102 0.00072286051);
+    Trange        (470.0  550.0);
+}
+surfaceTension
+{
+    A     0.092520687;
+    B     0;
+    Tc    1153.85;
+    n     2.42982;
+    Tmin  470.0;
+    Tmax  550.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

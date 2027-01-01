@@ -1,0 +1,47 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: N,N'-Diphenylurea  (C13H12N2O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        nNDiphenylurea;
+formula     C13H12N2O;
+InChIKey    GWEHVDNNLFDJLR-UHFFFAOYSA-N;
+MW          212.252;      // g/mol
+Tc          980.65;      // K
+Pc          33.999;      // bar
+omega       0.9024;      // -
+Tb          726.90;      // K
+HvapTb      76880.0;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.2514094  2371.7933  -168.26);
+    Trange        (520.0  746.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.620157  0.0011126  0);
+    Trange        (520.0  726.9);
+}
+surfaceTension
+{
+    A     0.063493314;
+    B     0;
+    Tc    1118.30;
+    n     1.46284;
+    Tmin  520.0;
+    Tmax  726.9;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+}

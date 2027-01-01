@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: anthranol  (C14H10O, CAS 529-86-2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        anthranol;
+formula     C14H10O;
+CAS         529-86-2;
+InChIKey    AUKRYONWZHRJRE-UHFFFAOYSA-N;
+MW          194.233;      // g/mol
+Tc          932.45;      // K
+Pc          38.723;      // bar
+omega       0.7440;      // -
+Tb          670.16;      // K
+HvapTb      65990.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-101.25 1.3426 -0.00123176 4.513e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group ACH; count 9; } { group AC; count 4; } { group ACOH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 9; } { group AC; count 4; } { group ACOH; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group dCH_ring; count 9; } { group dC_ring; count 5; } { group OH_phenol; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "anthracen-9-ol" "9-anthracenol" "9-anthranol" "9-hydroxyanthracene" "anthracene, 9-hydroxy-" "anf" "9-anthrol" "9-anthrol (8ci)" "9-anthracenol (9ci)" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   97600.0;      // J/mol ideal-gas
+    s_298     397.42;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence indicative; notes "Joback runs 40-60 K high here"; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=228460.0"; }
+}

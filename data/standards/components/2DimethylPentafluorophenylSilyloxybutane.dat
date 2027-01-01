@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-dimethyl(pentafluorophenyl)silyloxybutane  (C12H15F5OSi, CAS 62394-62-1)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        2DimethylPentafluorophenylSilyloxybutane;
+formula     C12H15F5OSi;
+CAS         62394-62-1;
+InChIKey    CIZYHNJYZDXRSO-UHFFFAOYSA-N;
+jobackIncomplete   true;   // group atoms do not close the formula
+MW          298.326;      // g/mol 
+// no Joback value: the groups below do not cover the whole molecule
+groups
+{
+    unifac ( { group CH3; count 4; } { group CH2; count 1; } { group AC; count 1; } { group CH-O; count 1; } { group ACF; count 5; } { group Si; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group CH3; count 4; } { group CH2; count 1; } { group CH; count 1; } { group dC_ring; count 6; } { group F; count 5; } { group O; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "butan-2-yloxy-dimethyl-[2,3,4,5,6-pentakis(fluoranyl)phenyl]silane" "sec-butoxy(dimethyl)(2,3,4,5,6-pentafluorophenyl)silane" "silane, dimethyl(1-methylpropoxy)(pentafluorophenyl)-" "butan-2-yloxy-dimethyl-(2,3,4,5,6-pentafluorophenyl)silane" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

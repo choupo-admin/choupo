@@ -1,0 +1,108 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Allyl methyll sulfide  (C4H8S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        allylMethylSulfide;
+formula     C4H8S;
+CAS         10152-76-8;
+InChIKey    NVLPQIPTCCLBEU-UHFFFAOYSA-N;
+MW          88.168;      // g/mol
+Tc          574.28;      // K
+Pc          42.002;      // bar
+omega       0.2531;      // -
+Tb          370.93;      // K
+HvapTb      33531.5;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.1236269  1332.1224  -47.4396);
+    Trange        (200.0  390.9);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1279.0215 -1.5341871 0.00070866767);
+    Trange        (200.0  370.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.6938866  0.00127331  0);
+    Trange        (200.0  370.9);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -10.932413;
+        B     947.21191;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  370.9;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.3476958;
+        D     -0.00215611;
+        E     0;
+        Tmin  200.0;
+        Tmax  370.9;
+    }
+}
+surfaceTension
+{
+    A     0.085300869;
+    B     0;
+    Tc    574.28;
+    n     1.54076;
+    Tmin  200.0;
+    Tmax  370.9;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-10.203948 0.49174568 -0.00032029568 8.5164129e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   44463.5;      // J/mol ideal gas
+    s_298     362.625;      // J/(mol K) absolute
+    vaporisation { dH_298 35402.0; }
+}
+groups
+{
+    unifac ( { group CH2; count 1; } { group CH2=CH; count 1; } { group CH3S; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 1; } { group CH2=CH; count 1; } { group CH3S; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH2; count 1; } { group dCH2; count 1; } { group dCH; count 1; } { group S; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "3-methylsulfanylprop-1-ene" "1-propene, 3-(methylthio)-" "3-methylthio-1-propene" "allyl methyl sulphide" "sulfide, allyl methyl" "3-(methylthio)-1-propene" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    dH_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

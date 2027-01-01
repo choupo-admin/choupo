@@ -1,0 +1,45 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyrimidine, 4-amino-2-diethylaminoethylamino-6-methyl-  (C11H21N5)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        pyrimidine4Amino2Diethylaminoethylamino6Methyl;
+formula     C11H21N5;
+InChIKey    GMCWPOMYCJCLSF-UHFFFAOYSA-N;
+MW          223.324;      // g/mol
+Tb          724.33;      // K
+HvapTb      55279.9;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.357637  2041.4568  -115.287);
+    Trange        (200.0  744.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.9362714  0.00082075  0);
+    Trange        (200.0  724.3);
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.2494596;
+        D     -0.00113387;
+        E     0;
+        Tmin  200.0;
+        Tmax  724.3;
+    }
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+}

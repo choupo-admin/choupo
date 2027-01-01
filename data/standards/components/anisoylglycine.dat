@@ -1,0 +1,47 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: anisoylglycine  (C10H11NO4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        anisoylglycine;
+formula     C10H11NO4;
+InChIKey    SIEIOUWSTGWJGE-UHFFFAOYSA-N;
+MW          209.201;      // g/mol
+Tc          542.86;      // K
+Pc          34.039;      // bar
+omega       1.2055;      // -
+Tb          416.00;      // K
+HvapTb      28390.9;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.0225796  1062.1064  -63.9435);
+    Trange        (200.0  436.0);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (2023.5968 -2.6277048 0.0012709085);
+    Trange        (200.0  416.0);
+}
+surfaceTension
+{
+    A     0.12015507;
+    B     0;
+    Tc    640.00;
+    n     1.31289;
+    Tmin  200.0;
+    Tmax  416.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+}

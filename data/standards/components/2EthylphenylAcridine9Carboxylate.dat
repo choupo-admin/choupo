@@ -1,0 +1,51 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-ethylphenyl acridine-9-carboxylate  (C22H17NO2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        2EthylphenylAcridine9Carboxylate;
+formula     C22H17NO2;
+InChIKey    NRUGEMWLLRBBRT-UHFFFAOYSA-N;
+MW          327.383;      // g/mol
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1450.2938 -1.0816619 0.00030871946);
+    Trange        (400.0  550.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  6.0427997  0.00082504  0);
+    Trange        (400.0  550.0);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -15.457355;
+        B     4020.3748;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  400.0;
+        Tmax  550.0;
+    }
+}
+surfaceTension
+{
+    A     0.07109933;
+    B     0;
+    Tc    1153.85;
+    n     2.11492;
+    Tmin  400.0;
+    Tmax  550.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

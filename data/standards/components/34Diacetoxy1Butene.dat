@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3,4-diacetoxy-1-butene  (C8H12O4, CAS 18085-02-4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        34Diacetoxy1Butene;
+formula     C8H12O4;
+CAS         18085-02-4;
+InChIKey    MWWXARALRVYLAE-UHFFFAOYSA-N;
+MW          172.18;      // g/mol
+Tc          680.72;      // K
+Pc          26.958;      // bar
+omega       0.6454;      // -
+Tb          495.32;      // K
+HvapTb      47158.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (41.761 0.64014 -0.0002483 -1.33e-08);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH2; count 1; } { group CH; count 1; } { group CH2=CH; count 1; } { group CH3COO; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 1; } { group CH; count 1; } { group CH2=CH; count 1; } { group CH3COO; count 2; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group CH2; count 1; } { group CH; count 1; } { group dCH2; count 1; } { group dCH; count 1; } { group COO; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2-acetyloxybut-3-enyl ethanoate" "diacetoxybutene" "dacb" "3-butene-1,2-diol diacetate" "1-butene-3,4-diol diacetate" "1-butene-3,4-diyl diacetate" "but-3-ene-1,2-diyl diacetate" "1,2-diacetoxy-3-butene" "2-acetyloxybut-3-enyl acetate" "3-butene-1,2-diol 1,2-diacetate" "3-butene-1,2-diol,1,2-diacetate" "3-butene-1,2-diol, 1,2-diacetate" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -722860.0;      // J/mol ideal-gas
+    s_298     556.06;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-518860.0"; }
+}

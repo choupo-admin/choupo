@@ -1,0 +1,44 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Linezolid  (C16H20FN3O4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        linezolid;
+formula     C16H20FN3O4;
+InChIKey    TYZROVQLWOKYKF-ZDUSSCGKSA-N;
+MW          337.351;      // g/mol
+Tc          752.44;      // K
+Pc          22.419;      // bar
+omega       1.3146;      // -
+Tb          597.78;      // K
+HvapTb      22435.9;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (1.8951442  1088.5606  -21.65);
+    Trange        (200.0  617.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  6.4787845  0.00022921  0);
+    Trange        (200.0  597.8);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-20.515887 1.4787781 -0.00095081201 2.2597501e-07);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

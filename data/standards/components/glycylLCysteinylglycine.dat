@@ -1,0 +1,30 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: glycyl-L-cysteinylglycine  (C7H13N3O4S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        glycylLCysteinylglycine;
+formula     C7H13N3O4S;
+InChIKey    CEXINUGNTZFNRY-BYPYZUCNSA-N;
+MW          235.258;      // g/mol
+Tc          706.99;      // K
+Pc          43.283;      // bar
+omega       1.7193;      // -
+Tb          557.54;      // K
+HvapTb      32509.7;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (2.7294904  1358.1068  -58.9293);
+    Trange        (430.0  577.5);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+}

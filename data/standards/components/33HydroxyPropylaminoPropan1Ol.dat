@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3-(3-hydroxy-propylamino)-propan-1-ol  (C6H15NO2, CAS 14002-33-6)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        33HydroxyPropylaminoPropan1Ol;
+formula     C6H15NO2;
+CAS         14002-33-6;
+InChIKey    CXMYWOCYTPKBPP-UHFFFAOYSA-N;
+MW          133.191;      // g/mol
+Tc          732.42;      // K
+Pc          39.209;      // bar
+omega       1.5047;      // -
+Tb          571.41;      // K
+HvapTb      68744.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (6.806 0.718 -0.000412 9.03e-08);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH2; count 5; } { group OH; count 2; } { group CH2NH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 5; } { group OH_p; count 2; } { group CH2NH; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2; count 6; } { group OH; count 2; } { group NH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "3-(3-oxidanylpropylamino)propan-1-ol" "3,3'-azanediylbis(propan-1-ol)" "3-(3-hydroxypropylamino)propan-1-ol" "dipropanolamine" "tallow di(hydroxypropyl)amine" "propanol, iminobis-" "propanol, iminobis-, n-tallow alkyl derivs." "3,3'-iminodi-1-propanol" "3-(3-hydroxypropylamino)-1-propanol" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -418160.0;      // J/mol ideal-gas
+    s_298     532.15;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-184610.0"; }
+}

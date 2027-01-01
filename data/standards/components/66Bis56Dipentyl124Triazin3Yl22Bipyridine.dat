@@ -1,0 +1,37 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 6,6'-bis(5,6-dipentyl-1,2,4-triazin-3-yl)-2,2'-bipyridine  (C36H50N8)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        66Bis56Dipentyl124Triazin3Yl22Bipyridine;
+formula     C36H50N8;
+InChIKey    QFZLZKMBZMIWMR-UHFFFAOYSA-N;
+MW          594.852;      // g/mol
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1483.6619 -1.7912428 0.00078176876);
+    Trange        (200.0  550.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  6.958921  0.00061002  0);
+    Trange        (200.0  550.0);
+}
+surfaceTension
+{
+    A     0.1650366;
+    B     0;
+    Tc    1153.85;
+    n     5.13827;
+    Tmin  200.0;
+    Tmax  550.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

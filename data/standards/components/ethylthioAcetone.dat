@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: (ethylthio)acetone  (C5H10OS, CAS 20996-62-7)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        ethylthioAcetone;
+formula     C5H10OS;
+CAS         20996-62-7;
+InChIKey    ZKDXKBIOEVBFGV-UHFFFAOYSA-N;
+MW          118.194;      // g/mol
+Tc          639.86;      // K
+Pc          38.198;      // bar
+omega       0.4451;      // -
+Tb          436.65;      // K
+HvapTb      40287.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (25.302 0.44523 -0.0001893 1.166e-08);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2; count 1; } { group CH3CO; count 1; } { group CH2S; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 1; } { group CH3CO; count 1; } { group CH2S; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group CH2; count 2; } { group CdO; count 1; } { group S; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1-ethylsulfanylpropan-2-one" "2-propanone, 1-(ethylthio)-" "1-(ethylthio)acetone" "ethyl 2-oxopropyl sulfide" "1-(ethylthio)propan-2-one" "2-propanone,1-(ethylthio)-" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -217240.0;      // J/mol ideal-gas
+    s_298     438.86;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-104580.0"; }
+}

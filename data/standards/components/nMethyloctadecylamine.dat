@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: n-methyloctadecylamine  (C19H41N, CAS 2439-55-6)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        nMethyloctadecylamine;
+formula     C19H41N;
+CAS         2439-55-6;
+InChIKey    SZEGKVHRCLBFKJ-UHFFFAOYSA-N;
+MW          283.544;      // g/mol
+Tc          849.14;      // K
+Pc          10.899;      // bar
+omega       0.8972;      // -
+Tb          684.49;      // K
+HvapTb      64324.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-15.593 1.88504 -0.0010584 2.254e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2; count 17; } { group CH3NH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 17; } { group CH3NH; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group CH2; count 17; } { group NH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "n-methyloctadecan-1-amine" "n-methylstearylamine" "1-octadecanamine, n-methyl-" "n-methyl-n-octadecylamine" "methylstearylamine" "methyloctadecylamine" "octadecylmethylamine" "methyl-n-octadecylamine" "n-methyl-n-stearylamine" "n-stearyl-n-methylamine" "octadecylamine, n-methyl-" "n-methyloctadecanamine" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -382020.0;      // J/mol ideal-gas
+    s_298     936.76;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence indicative; notes "Joback runs 40-60 K high here"; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=198490.0"; }
+}

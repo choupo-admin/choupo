@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: n-(2-cyanoethyl)diethanolamine  (C7H14N2O2, CAS 17209-72-2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        n2CyanoethylDiethanolamine;
+formula     C7H14N2O2;
+CAS         17209-72-2;
+InChIKey    ZSIRWYMANRZZPE-UHFFFAOYSA-N;
+MW          158.201;      // g/mol
+Tc          830.60;      // K
+Pc          33.297;      // bar
+omega       1.5965;      // -
+Tb          658.64;      // K
+HvapTb      77055.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (13.416 0.7955 -0.0004994 1.228e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH2; count 4; } { group OH; count 2; } { group CH2N; count 1; } { group CH2CN; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 4; } { group OH_p; count 2; } { group CH2N; count 1; } { group CH2CN; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2; count 6; } { group OH; count 2; } { group N; count 1; } { group CN; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "3-[bis(2-hydroxyethyl)amino]propanenitrile" "propanenitrile, 3-(bis(2-hydroxyethyl)amino)-" "propionitrile, 3-(bis(2-hydroxyethyl)amino)-" "3-(bis(2-hydroxyethyl)amino)propionitrile" "propanenitrile, 3-[bis(2-hydroxyethyl)amino]-" "3-[bis(2-hydroxyethyl)amino]propionitrile" "3-(bis(2-hydroxyethyl)amino)propanenitrile" "propionitrile, 3-[bis(2-hydroxyethyl)amino]-" "propanenitrile, 3-(bis(2-hydroxyethyl)amino)- (9ci)" "3-(bis(2-hydroxyethyl)amino)propanenitrile; {3-[bis(2-hydroxyethyl)amino]propionitrile}; propanenitrile, {3-[bis(2-hydroxyethyl)amino]-}; propionitrile, {3-[bis(2-hydroxyethyl)amino]-}" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -259860.0;      // J/mol ideal-gas
+    s_298     552.62;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence indicative; notes "Joback runs 40-60 K high here"; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-21620.0"; }
+}

@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1-(4-chlorobenzoyl)-3-(4-chlorophenyl)urea  (C14H10Cl2N2O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        14Chlorobenzoyl34ChlorophenylUrea;
+formula     C14H10Cl2N2O2;
+InChIKey    JYMWRAQOZIPOQD-UHFFFAOYSA-N;
+MW          309.146;      // g/mol
+surfaceTension
+{
+    A     0.1026257;
+    B     0;
+    Tc    1153.85;
+    n     2.81167;
+    Tmin  520.0;
+    Tmax  550.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

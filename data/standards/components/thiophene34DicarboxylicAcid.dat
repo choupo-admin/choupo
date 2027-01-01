@@ -1,0 +1,38 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: thiophene-3,4-dicarboxylic acid  (C6H4O4S, CAS 4282-29-5)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        thiophene34DicarboxylicAcid;
+formula     C6H4O4S;
+CAS         4282-29-5;
+InChIKey    ZWWLLYJRPKYTDF-UHFFFAOYSA-N;
+MW          172.154;      // g/mol 
+// Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (6.19 0.61701 -0.00048978 1.513e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group COOH; count 2; } { group C4H2S; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group AC; count 2; } { group COOH; count 2; } { group AC2H2S; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group dCH_ring; count 2; } { group dC_ring; count 2; } { group COOH; count 2; } { group S_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "3,4-thiophenedicarboxylic acid" "t5sj cvq dvq[wln]" "3,4-dicarboxythiophene" "3,4-thiophenedicarboxylicacid" "wt634" "4282-29-5 thiophene-3,4-dicarboxylic acid" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -649010.0;      // J/mol ideal-gas
+    s_298     450.99;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-563400.0"; }
+}

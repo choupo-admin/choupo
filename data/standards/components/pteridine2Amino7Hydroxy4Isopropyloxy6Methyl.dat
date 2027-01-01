@@ -1,0 +1,20 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pteridine, 2-amino-7-hydroxy-4-isopropyloxy-6-methyl-  (C10H13N5O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        pteridine2Amino7Hydroxy4Isopropyloxy6Methyl;
+formula     C10H13N5O2;
+InChIKey    WTEZPJPIBUAQAE-UHFFFAOYSA-N;
+MW          235.247;      // g/mol
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-8.4123539 1.0157043 -0.00060828702 1.1846798e-07);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

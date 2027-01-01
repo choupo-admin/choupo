@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: isopropyl 10-undecenate  (C14H26O2, CAS 5459-98-3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        isopropyl10Undecenate;
+formula     C14H26O2;
+CAS         5459-98-3;
+InChIKey    SJMKHCGKNIXLKH-UHFFFAOYSA-N;
+MW          226.36;      // g/mol
+Tc          745.14;      // K
+Pc          15.911;      // bar
+omega       0.7612;      // -
+Tb          574.38;      // K
+HvapTb      53107.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (10.898 1.26494 -0.0006693 1.152e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 2; } { group CH2; count 7; } { group CH; count 1; } { group CH2=CH; count 1; } { group CH2COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 7; } { group CH; count 1; } { group CH2=CH; count 1; } { group CH2COO; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group CH2; count 8; } { group CH; count 1; } { group dCH2; count 1; } { group dCH; count 1; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "propan-2-yl undec-10-enoate" "10-undecenoic acid, 1-methylethyl ester" "isopropyl 10-undecenoate" "isopropyl undec-10-enoate" "10-undecenoic acid,1-methylethyl ester" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -529420.0;      // J/mol ideal-gas
+    s_298     738.49;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-157970.0"; }
+}

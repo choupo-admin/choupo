@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3-(trimethoxysilyl)propyl methacrylate  (C10H20O5Si, CAS 2530-85-0)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        3TrimethoxysilylPropylMethacrylate;
+formula     C10H20O5Si;
+CAS         2530-85-0;
+InChIKey    XDLMVUHYZWKMMD-UHFFFAOYSA-N;
+jobackIncomplete   true;   // group atoms do not close the formula
+MW          248.35;      // g/mol 
+// no Joback value: the groups below do not cover the whole molecule
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2; count 3; } { group CH2=C; count 1; } { group CH3O; count 3; } { group COO; count 1; } { group Si; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group CH3; count 4; } { group CH2; count 3; } { group dCH2; count 1; } { group dC; count 1; } { group O; count 3; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "3-trimethoxysilylpropyl 2-methylprop-2-enoate" "dynasylan memo" "3-methacryloxypropyltrimethoxysilane" "mops-m" "2-propenoic acid, 2-methyl-, 3-(trimethoxysilyl)propyl ester" "methacrylic acid, 3-(trimethoxysilyl)propyl ester" "methacryloxypropyltrimethoxysilane" "methacryloyloxypropyltrimethoxysilane" "silane, 3-methacryloxypropyltrimethoxy-" "trimethoxysilylpropyl methacrylate" "silane adduct, allyl methacrylate trimethoxy-" "3-trimethoxysilylpropyl methacrylate" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

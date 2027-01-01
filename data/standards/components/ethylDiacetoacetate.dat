@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: ethyl diacetoacetate  (C8H12O4, CAS 603-69-0)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        ethylDiacetoacetate;
+formula     C8H12O4;
+CAS         603-69-0;
+InChIKey    YMCDYRGMTRCAPZ-UHFFFAOYSA-N;
+MW          172.18;      // g/mol
+Tc          742.81;      // K
+Pc          29.313;      // bar
+omega       0.7870;      // -
+Tb          548.16;      // K
+HvapTb      53913.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (34.061 0.65896 -0.0002826 8.32e-09);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2; count 1; } { group CH; count 1; } { group CH3CO; count 2; } { group COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 1; } { group CH; count 1; } { group CH3CO; count 2; } { group COO; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 3; } { group CH2; count 1; } { group CH; count 1; } { group CdO; count 2; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "ethyl 2-ethanoyl-3-oxidanylidene-butanoate" "ethyl 2-acetyl-3-oxobutanoate" "ethyldiacetoacetate" "ethyl diacetylacetate" "ethyl 2-acetylacetoacetate" "ethyl diaceto acetate" "butanoic acid, 2-acetyl-3-oxo-, ethyl ester" "3-ethoxycarbonylacetylacetone" "diacetoacetic acid ethyl ester" "ethyl 2-acetyl-3-oxobutyrate" "2-acetyl-3-oxo-butyric acid ethyl ester" "n140" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -756170.0;      // J/mol ideal-gas
+    s_298     562.77;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-554170.0"; }
+}

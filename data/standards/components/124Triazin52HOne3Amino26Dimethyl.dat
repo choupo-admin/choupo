@@ -1,0 +1,48 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,2,4-Triazin-5(2H)-one, 3-amino-2,6-dimethyl-  (C5H8N4O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        124Triazin52HOne3Amino26Dimethyl;
+formula     C5H8N4O;
+InChIKey    JTLVWUCHTKGHRI-UHFFFAOYSA-N;
+MW          140.146;      // g/mol
+Tb          623.45;      // K
+HvapTb      71106.4;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.718596  2324.4149  -130.243);
+    Trange        (200.0  643.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.1608657  0.00157994  0);
+    Trange        (200.0  623.4);
+}
+surfaceTension
+{
+    A     0.098973661;
+    B     0;
+    Tc    959.15;
+    n     1.75105;
+    Tmin  200.0;
+    Tmax  623.4;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (0.9335671 0.54877626 -0.00030695823 4.8271202e-08);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

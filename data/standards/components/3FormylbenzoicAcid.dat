@@ -1,0 +1,99 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: benzoic acid, 3-formyl-  (C8H6O3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        3FormylbenzoicAcid;
+formula     C8H6O3;
+CAS         619-21-6;
+InChIKey    UHDNUPHSDMOGCR-UHFFFAOYSA-N;
+MW          150.133;      // g/mol 
+// no Joback value: the groups below do not cover the whole molecule
+Tc          843.30;      // K
+Pc          44.033;      // bar
+omega       0.8618;      // -
+Tb          610.83;      // K
+HvapTb      68850.8;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.6340979  2222.481  -130.643);
+    Trange        (450.0  630.8);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1708.7867 -1.4908775 0.00046924465);
+    Trange        (450.0  610.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.8805915  0.00198449  0);
+    Trange        (450.0  610.8);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.628873;
+        B     2560.4993;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  450.0;
+        Tmax  610.8;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.6194652;
+        D     -0.00049479;
+        E     0;
+        Tmin  450.0;
+        Tmax  610.8;
+    }
+}
+surfaceTension
+{
+    A     0.062110787;
+    B     0;
+    Tc    939.74;
+    n     0.761362;
+    Tmin  450.0;
+    Tmax  610.8;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-15.260671 0.72463324 -0.00054643352 1.6339738e-07);
+    Trange        (298.15  1000);
+}
+groups
+{
+    unifac ( { group ACH; count 4; } { group AC; count 2; } { group CHO; count 1; } { group COOH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 4; } { group AC; count 2; } { group CHO; count 1; } { group COOH; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group dCH_ring; count 4; } { group dC_ring; count 2; } { group COOH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "3-methanoylbenzoic acid" "3-carboxybenzaldehyde" "benzoic acid, 3-formyl-" "m-formyl benzoic acid" "isophthalaldehydic acid" "3-formyl-benzoic acid" "3 - carboxybenzaldehyde" "m-carboxybenzaldehyde" "uhdnuphsdmogcr-uhfffaoysa-" "3-carboxybenzaldehyde; isophthalaldehydic acid" "isophthalaldehydicacid (6ci,7ci,8ci);3-carboxybenzaldehyde;3-formylbenzoic acid;5-formylbenzoic acid;m-carboxybenzaldehyde;m-formylbenzoic acid;" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

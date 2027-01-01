@@ -1,0 +1,20 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4-Thiazolidinecarboxylic acid, 2-(4-carboxyphenyl)-  (C11H11NO4S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        4ThiazolidinecarboxylicAcid24Carboxyphenyl;
+formula     C11H11NO4S;
+InChIKey    BZUHOQLPEZFHFV-UHFFFAOYSA-N;
+MW          253.272;      // g/mol
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (2279.5572 -2.8852496 0.0013051668);
+    Trange        (200.0  550.0);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+}

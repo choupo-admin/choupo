@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: l-methioninol  (C5H13NOS, CAS 2899-37-8)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        lMethioninol;
+formula     C5H13NOS;
+CAS         2899-37-8;
+InChIKey    MIQJGZAEWQQAPN-YFKPBYRVSA-N;
+MW          135.225;      // g/mol
+Tc          743.70;      // K
+Pc          43.056;      // bar
+omega       0.9692;      // -
+Tb          547.05;      // K
+HvapTb      60473.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (28.043 0.57501 -0.000285 4.1e-08);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH2; count 3; } { group OH; count 1; } { group CHNH2; count 1; } { group CH3S; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 3; } { group OH_p; count 1; } { group CHNH2; count 1; } { group CH3S; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH2; count 3; } { group CH; count 1; } { group OH; count 1; } { group NH2; count 1; } { group S; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "(2s)-2-azanyl-4-methylsulfanyl-butan-1-ol" "(s)-(-)-methioninol" "d-(s)-(-)-methionanol" "l-(-)-methioninol" "(2s)-2-amino-4-(methylsulfanyl)butan-1-ol" "(2s)-2-amino-4-methylthiobutan-1-ol" "h-methioninol" "(s)-2-amino-4-methylmercapto-1-butanol" "l-(-)-2-amino-4-methylthio-1-butanol" "(2s)-2-amino-4-methylsulfanylbutan-1-ol" "(s)-2-amino-4-methylsulfanyl-butan-1-ol" "(s)-(-)-2-amino-4-methylthio-1-butanol" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -228380.0;      // J/mol ideal-gas
+    s_298     505.12;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-48470.0"; }
+}

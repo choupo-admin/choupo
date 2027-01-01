@@ -1,0 +1,47 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: benzo[e]pyrene  (C20H12)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        benzoEPyrene;
+formula     C20H12;
+CAS         192-97-2;
+InChIKey    TXVHTIQJNYSSKO-UHFFFAOYSA-N;
+MW          252.316;      // g/mol
+surfaceTension
+{
+    A     0.063130899;
+    B     0;
+    Tc    1153.85;
+    n     1.47476;
+    Tmin  460.0;
+    Tmax  550.0;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   294529.5;      // J/mol ideal gas
+    s_298     469.762;      // J/(mol K) absolute
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-129.61 1.7068 -0.00154668 5.576e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group ACH; count 12; } { group AC; count 8; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 12; } { group AC; count 8; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group dCH_ring; count 12; } { group dC_ring; count 8; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "benzo(e)pyrene" "1,2-benzpyrene" "4,5-benzopyrene" "4,5-benzpyrene" "1,2-benzopyrene" "9,10-benzpyrene" "benzo(l)pyrene" "b(e)p" "benz[e]pyrene" "benz(e)pyrene" "benzo[e]pyrene solution" "1,2-benzopyrene (van)" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

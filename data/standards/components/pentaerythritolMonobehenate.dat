@@ -1,0 +1,38 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pentaerythritol monobehenate  (C27H54O5, CAS 53161-46-9)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        pentaerythritolMonobehenate;
+formula     C27H54O5;
+CAS         53161-46-9;
+InChIKey    ZKIVRAADAKTRIO-UHFFFAOYSA-N;
+MW          458.724;      // g/mol 
+// Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-4.846 2.74182 -0.0016134 3.543e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2; count 23; } { group C; count 1; } { group OH; count 3; } { group CH2COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 23; } { group C; count 1; } { group OH_p; count 3; } { group CH2COO; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH2; count 24; } { group C; count 1; } { group OH; count 3; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "[2,2-bis(hydroxymethyl)-3-oxidanyl-propyl] docosanoate" "docosanoic acid, 3-hydroxy-2,2-bis(hydroxymethyl)propyl ester" "3-hydroxy-2,2-bis(hydroxymethyl)propyl docosanoate" "[3-hydroxy-2,2-bis(hydroxymethyl)propyl] docosanoate" "docosanoic acid,3-hydroxy-2,2-bis(hydroxymethyl)propyl ester" "docosanoic acid 3-hydroxy-2,2-bis(hydroxymethyl)propyl ester" "docosanoicacid, ester with pentaerythritol (7ci); pentaerythritol monobehenate" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -1383330.0;      // J/mol ideal-gas
+    s_298     1372.78;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-541530.0"; }
+}

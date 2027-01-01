@@ -1,0 +1,44 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-[4-(4-chlorophenyl)cyclohexyl]-3-chloro-1,4-naphthoquinone  (C22H18Cl2O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        244ChlorophenylCyclohexyl3Chloro14Naphthoquinone;
+formula     C22H18Cl2O2;
+InChIKey    QUUMPHYEOKHOOW-UHFFFAOYSA-N;
+MW          385.284;      // g/mol
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  6.11254  0.00086312  0);
+    Trange        (460.0  550.0);
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -2.1048812;
+        D     0.00030176;
+        E     0;
+        Tmin  460.0;
+        Tmax  550.0;
+    }
+}
+surfaceTension
+{
+    A     0.073937622;
+    B     0;
+    Tc    1153.85;
+    n     2.38116;
+    Tmin  460.0;
+    Tmax  550.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+}

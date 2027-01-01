@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: n-(tert-butyldimethylsilyl)dimethylamine  (C8H21NSi, CAS 66365-05-7)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        nTertButyldimethylsilylDimethylamine;
+formula     C8H21NSi;
+CAS         66365-05-7;
+InChIKey    AXRMDDYNVPVLLV-UHFFFAOYSA-N;
+jobackIncomplete   true;   // group atoms do not close the formula
+MW          159.348;      // g/mol 
+// no Joback value: the groups below do not cover the whole molecule
+groups
+{
+    unifac ( { group CH3; count 6; } { group C; count 1; } { group CH3N; count 1; } { group Si; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group CH3; count 7; } { group C; count 1; } { group N; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "n-[tert-butyl(dimethyl)silyl]-n-methyl-methanamine" "(ch3)3csi(ch3)2n(ch3)2" "(ch3)2(t-c4h9)sin(ch3)2" "n,n-dimethyl-tert-butyldimethylsilylamine" "n-[tert-butyl(dimethyl)silyl]-n-methylmethanamine" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

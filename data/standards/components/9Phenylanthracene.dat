@@ -1,0 +1,82 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 9-phenylanthracene  (C20H14)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        9Phenylanthracene;
+formula     C20H14;
+CAS         602-55-1;
+InChIKey    LUBXLGUQZVKOFP-UHFFFAOYSA-N;
+MW          254.332;      // g/mol
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.6569324  0.00102209  0);
+    Trange        (430.0  550.0);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -12.923666;
+        B     2926.4121;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  430.0;
+        Tmax  550.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -2.3069342;
+        D     0.00087206;
+        E     0;
+        Tmin  430.0;
+        Tmax  550.0;
+    }
+}
+surfaceTension
+{
+    A     0.060641027;
+    B     0;
+    Tc    1153.85;
+    n     1.37611;
+    Tmin  430.0;
+    Tmax  550.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-117.39 1.6196 -0.00126596 3.902e-07);
+    Trange        (200 1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   376130.0;      // J/mol ideal-gas
+    s_298     492.08;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group ACH; count 14; } { group AC; count 6; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 14; } { group AC; count 6; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group dCH_ring; count 14; } { group dC_ring; count 6; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "anthracene, 9-phenyl-" "9-phenyl-anthracene" "anthracene, 9-phenyl- (8ci)(9ci)" "9-phenylanthracene,98%;9-phenylanthracene 97%;9-phenylanthracene oekanal, 250 mg;phenylanthracene,98%;" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=536380.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

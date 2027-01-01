@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,3-dibromoadamantane  (C10H14Br2, CAS 876-53-9)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        13Dibromoadamantane;
+formula     C10H14Br2;
+CAS         876-53-9;
+InChIKey    HLWZKLMEOVIWRK-UHFFFAOYSA-N;
+MW          294.03;      // g/mol
+Tc          848.25;      // K
+Pc          40.673;      // bar
+omega       0.4881;      // -
+Tb          581.02;      // K
+HvapTb      48024.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-239.71 2.0306 -0.002287 1.0118e-06);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH2; count 6; } { group CH; count 2; } { group C; count 2; } { group Br; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group Br; count 2; } { group c-CH2; count 6; } { group c-CH; count 2; } { group c-C; count 2; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2_ring; count 6; } { group CH_ring; count 2; } { group C_ring; count 2; } { group Br; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1,3-bis(bromanyl)adamantane" "1,3-dibromo adamantane" "1,3-dibromotricyclo[3.3.1.1(3,7)]decane" "adamantane,3-dibromo-" "ambap876-53-9" "tricyclo[3.3.1.13, 1,3-dibromo-" "k566" "tricyclo[3.3.1.13,7]decane,1,3-dibromo-" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   25310.0;      // J/mol ideal-gas
+    s_298     493.44;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=213420.0"; }
+}

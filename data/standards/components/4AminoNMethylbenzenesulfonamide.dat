@@ -1,0 +1,43 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4-amino-N-methylbenzenesulfonamide  (C7H10N2O2S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        4AminoNMethylbenzenesulfonamide;
+formula     C7H10N2O2S;
+InChIKey    OISQSDKFWKJEBA-UHFFFAOYSA-N;
+MW          186.229;      // g/mol
+Tb          703.57;      // K
+HvapTb      72517.3;      // J/mol
+Tm          382.20;      // K
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.2675221  2373.5856  -146.622);
+    Trange        (382.2  723.6);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1988.3254 -2.3017262 0.00088816624);
+    Trange        (382.2  703.6);
+}
+surfaceTension
+{
+    A     0.08623665;
+    B     0;
+    Tc    1082.41;
+    n     1.79617;
+    Tmin  382.2;
+    Tmax  703.6;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    Tm { origin measured; source "doi:10.1021/je500918t"; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

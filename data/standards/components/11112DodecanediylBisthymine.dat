@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,1′-(1,12-dodecanediyl)bisthymine  (C22H34N4O4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        11112DodecanediylBisthymine;
+formula     C22H34N4O4;
+InChIKey    MOVFZNFXHHEAJB-UHFFFAOYSA-N;
+MW          418.538;      // g/mol
+surfaceTension
+{
+    A     0.14806627;
+    B     0;
+    Tc    1153.85;
+    n     4.39621;
+    Tmin  470.0;
+    Tmax  550.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

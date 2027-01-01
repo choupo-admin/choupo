@@ -1,0 +1,110 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,4-hexadienoic acid  (C6H8O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        sorbicAcid;
+formula     C6H8O2;
+CAS         110-44-1;
+InChIKey    WSWCOQWTEOXDQX-MQQKCMAXSA-N;
+MW          112.128;      // g/mol
+Tc          723.32;      // K
+Pc          39.014;      // bar
+omega       0.6080;      // -
+Tb          508.32;      // K
+HvapTb      61091.0;      // J/mol
+Tm          405.30;      // K
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (5.0675303  2074.7566  -98.4405);
+    Trange        (405.3  528.3);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1369.0406 -1.1953939 0.00038955358);
+    Trange        (405.3  508.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.7185536  0.00216251  0);
+    Trange        (405.3  508.3);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -12.357698;
+        B     2130.6792;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  405.3;
+        Tmax  508.3;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.45742;
+        D     -0.00125315;
+        E     0;
+        Tmin  405.3;
+        Tmax  508.3;
+    }
+}
+surfaceTension
+{
+    A     0.046654912;
+    B     0;
+    Tc    782.04;
+    n     0.792771;
+    Tmin  405.3;
+    Tmax  508.3;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -289725.0;      // J/mol ideal gas
+    s_298     424.427;      // J/(mol K) absolute
+    vaporisation { dH_298 74544.0; }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-26.33 0.66462 -0.0005428 1.83e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH=CH; count 2; } { group COOH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH=CH; count 2; } { group COOH; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group dCH; count 4; } { group COOH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "(2e,4e)-hexa-2,4-dienoic acid" "2,4-hexadienoic acid" "panosorb" "sorbistat" "hexadienoic acid" "2-propenylacrylic acid" "trans,trans-sorbic acid" "hexa-2,4-dienoic acid" "2e,4e-hexadienoic acid" "2,4-hexadienoic acid, (e,e)-" "(e,e)-2,4-hexadienoic acid" "alpha-trans-gamma-trans-sorbic acid" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    Tm { origin measured; source "doi:10.1016/j.jct.2015.02.004"; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    dH_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

@@ -1,0 +1,30 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3,6-Diazaoctanoic acid, 8-amino-5-methyl-4,7-dioxo-  (C7H13N3O4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        36DiazaoctanoicAcid8Amino5Methyl47Dioxo;
+formula     C7H13N3O4;
+InChIKey    UGVQELHRNUDMAA-BYPYZUCNSA-N;
+MW          203.198;      // g/mol
+Tc          694.30;      // K
+Pc          39.856;      // bar
+omega       1.6109;      // -
+Tb          545.65;      // K
+HvapTb      34216.9;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (2.8871584  1383.1004  -65.645);
+    Trange        (200.0  565.6);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+}

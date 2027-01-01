@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: ethyl n,n-dimethyloxamate  (C6H11NO3, CAS 16703-52-9)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        ethylNNDimethyloxamate;
+formula     C6H11NO3;
+CAS         16703-52-9;
+InChIKey    HMALWDVRMHVUAW-UHFFFAOYSA-N;
+MW          145.158;      // g/mol
+Tc          644.89;      // K
+Pc          33.490;      // bar
+omega       0.6455;      // -
+Tb          461.41;      // K
+HvapTb      45146.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (19.511 0.61496 -0.0003019 3.146e-08);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2; count 1; } { group COO; count 1; } { group CON_CH3_2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 1; } { group COO; count 1; } { group AM_CH3_2; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 3; } { group CH2; count 1; } { group CdO; count 1; } { group COO; count 1; } { group N; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "ethyl 2-(dimethylamino)-2-oxidanylidene-ethanoate" "ethyl nn-dimethyloxamate" "acetic acid, (dimethylamino)oxo-, ethyl ester" "n,n-dimethyl ethyl oxamate" "ethyl 2-(dimethylamino)-2-oxoacetate" "acetic acid, 2-(dimethylamino)-2-oxo-, ethyl ester" "ethyl (dimethylamino)oxoacetate" "agn-pc-0d1hxq" "ethyl (dimethylcarbamoyl)formate" "ethyl (n,n-dimethylcarbamoyl)formate" "oxamic acid, dimethyl-, ethyl ester" "acetic acid,2-(dimethylamino)-2-oxo-, ethyl ester" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -529500.0;      // J/mol ideal-gas
+    s_298     483.77;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-328870.0"; }
+}

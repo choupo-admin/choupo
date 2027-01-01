@@ -1,0 +1,26 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,4,6-pyrimidinetriamine  (C4H7N5)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        246Pyrimidinetriamine;
+formula     C4H7N5;
+InChIKey    JTTIOYHBNXDJOD-UHFFFAOYSA-N;
+MW          125.135;      // g/mol
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-1.4866091 0.39322609 -0.00021381283 2.8479338e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   211823.0;      // J/mol ideal gas
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+}

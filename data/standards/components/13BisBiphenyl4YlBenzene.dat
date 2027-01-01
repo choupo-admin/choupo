@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,3-bis(biphenyl-4-yl)benzene  (C30H22)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        13BisBiphenyl4YlBenzene;
+formula     C30H22;
+InChIKey    DTSKGGTWHPYABJ-UHFFFAOYSA-N;
+MW          382.506;      // g/mol
+surfaceTension
+{
+    A     0.069985805;
+    B     0;
+    Tc    1153.85;
+    n     2.21581;
+    Tmin  550.0;
+    Tmax  580.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+}

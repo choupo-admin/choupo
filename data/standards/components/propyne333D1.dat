@@ -1,0 +1,24 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: propyne-3,3,3-d1  (C3HD3, CAS 13025-73-5)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        propyne333D1;
+formula     C3HD3;
+CAS         13025-73-5;
+InChIKey    MWWATHDPGQKSAR-BMSJAHLVSA-N;
+jobackIncomplete   true;   // group atoms do not close the formula
+MW          43.083;      // g/mol 
+// no Joback value: the groups below do not cover the whole molecule
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH_C; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CHtripleC; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group tCH; count 1; } { group tC; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "3,3,3-trideuterioprop-1-yne" "methyl-d3-acetylene" "propyne-3,3,3-d3" "(3,3,3-2h3)prop-1-yne" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

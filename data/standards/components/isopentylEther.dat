@@ -1,0 +1,108 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: di-(3-methylbutyl) ether  (C10H22O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        isopentylEther;
+formula     C10H22O;
+CAS         544-01-4;
+InChIKey    AQZGPSLYZOOYQP-UHFFFAOYSA-N;
+MW          158.285;      // g/mol
+Tc          617.62;      // K
+Pc          21.061;      // bar
+omega       0.5083;      // -
+Tb          448.56;      // K
+HvapTb      41183.8;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.9651659  1466.317  -78.2232);
+    Trange        (200.0  468.6);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1055.5409 -1.0844253 0.00043116844);
+    Trange        (200.0  448.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.3617397  0.00148481  0);
+    Trange        (200.0  448.6);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.327158;
+        B     1289.6454;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  448.6;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.5265918;
+        D     -0.00196516;
+        E     0;
+        Tmin  200.0;
+        Tmax  448.6;
+    }
+}
+surfaceTension
+{
+    A     0.059982138;
+    B     0;
+    Tc    690.09;
+    n     1.67299;
+    Tmin  200.0;
+    Tmax  448.6;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-33.891191 1.1401347 -0.00068631846 1.6379808e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -385602.0;      // J/mol ideal gas
+    s_298     553.837;      // J/(mol K) absolute
+    vaporisation { dH_298 51593.0; }
+}
+groups
+{
+    unifac ( { group CH3; count 4; } { group CH2; count 3; } { group CH; count 2; } { group CH2O; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 4; } { group CH2; count 3; } { group CH; count 2; } { group CH2O; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 4; } { group CH2; count 4; } { group CH; count 2; } { group O; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "3-methyl-1-(3-methylbutoxy)butane" "isoamyl ether" "diisoamyl ether" "diisopentyl ether" "isoamyl oxide" "di-3-methylbutyl ether" "butane, 1,1'-oxybis[3-methyl-" "di-iso-amyl ether" "1,1'-oxybis(3-methylbutane)" "1,1'-oxylbis(3-methylbutane)" "butane, 1,1'-oxybis(3-methyl-" "butane, 1,1'-oxylbis(3-methyl-" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin fitted; method "law fitted to published measurements"; source "doi:10.1016/j.fluid.2016.02.009"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    dH_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

@@ -1,0 +1,61 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyrazole, 4-bromo-3(5)-ethyl-  (C5H7BrN2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        pyrazole4Bromo35Ethyl;
+formula     C5H7BrN2;
+InChIKey    QJIWUPJCGOTRMI-UHFFFAOYSA-N;
+MW          175.029;      // g/mol
+Tc          724.92;      // K
+Pc          55.033;      // bar
+omega       0.5252;      // -
+Tb          488.59;      // K
+HvapTb      47795.3;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.4883839  1921.471  -59.9494);
+    Trange        (200.0  508.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.9618326  0.00136574  0);
+    Trange        (200.0  488.6);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -12.449282;
+        B     2076.2734;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  488.6;
+    }
+}
+surfaceTension
+{
+    A     0.072173488;
+    B     0;
+    Tc    751.68;
+    n     1.11128;
+    Tmin  200.0;
+    Tmax  488.6;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

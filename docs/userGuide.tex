@@ -1089,9 +1089,10 @@ Components are resolved \emph{by name}, with an explicit evidence order:
 \textbf{case-local overlay $>$ standard $>$ local}.  There are exactly two
 data homes, and the distinction is deliberate:
 \begin{itemize}
-  \item \textbf{\file{data/standards/}} --- \emph{curated and public}.  The
-    committee-managed reference set of curated components; shipped in the repository,
-    every value carrying primary provenance.
+  \item \textbf{\file{data/standards/}} --- \emph{public}.  One record per
+    compound, shipped in the repository.  Each property states its origin
+    (measured, fitted, predicted) and, where it was assessed, its confidence
+    (Theory Guide, \code{sec:predicted-catalogue}).
   \item \textbf{\file{data/local/}} --- \emph{yours and private}.  A
     \emph{gitignored} working tier for data you import, license or estimate.
     The repository ships it \textbf{empty} (a \file{README} and a
@@ -1100,7 +1101,7 @@ data homes, and the distinction is deliberate:
     import digest and method --- it is never presented as equivalent to a
     standard.
 \end{itemize}
-Data is thus either curated-and-public or yours-and-private: there is no public
+Data is thus either public or yours-and-private: there is no public
 ``proposed'' middle tier (retired 2026-07).  A case-local file in
 \file{<case>/constant/components/} overlays either home and always wins
 (\S\ref{sec:build-own}).
@@ -1108,9 +1109,8 @@ Data is thus either curated-and-public or yours-and-private: there is no public
 You populate \file{data/local/} yourself --- for example with the reproducible
 ChemSep~8.3 importer (\file{bin/curate/chemsep\_to\_choupo.py}), which writes
 there.  This is why the public repository redistributes \emph{no} third-party
-property values: for coverage beyond the curated standards it ships Choupo's own
-open group-contribution estimates under \file{data/groupEstimative/} (clearly
-flagged as estimates), and you import any measured or third-party data into your
+property values: where no measurement can be published, the record holds Choupo's own
+prediction, marked as such, and you import any third-party data into your
 private \file{data/local/}.
 Imported literature constants and predictive closures stay distinguishable in
 the provenance --- an imported boiling point is not silently upgraded because

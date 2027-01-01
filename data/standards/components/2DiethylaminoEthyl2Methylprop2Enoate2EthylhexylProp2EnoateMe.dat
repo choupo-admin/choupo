@@ -1,0 +1,38 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-(diethylamino)ethyl 2-methylprop-2-enoate;2-ethylhexyl prop-2-enoate;methyl 2-methylprop-2-enoate  (C26H47NO6, CAS 67874-96-8)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        2DiethylaminoEthyl2Methylprop2Enoate2EthylhexylProp2EnoateMe;
+formula     C26H47NO6;
+CAS         67874-96-8;
+InChIKey    GZQYBVDQFLWIBO-UHFFFAOYSA-N;
+MW          469.663;      // g/mol 
+// Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (116.389 1.96674 -0.0004663 -2.148e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 7; } { group CH2; count 8; } { group CH; count 1; } { group CH2=CH; count 1; } { group CH2=C; count 2; } { group CH2N; count 1; } { group COO; count 3; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 7; } { group CH2; count 8; } { group CH; count 1; } { group CH2=CH; count 1; } { group CH2=C; count 2; } { group CH2N; count 1; } { group COO; count 3; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 7; } { group CH2; count 9; } { group CH; count 1; } { group dCH2; count 3; } { group dCH; count 1; } { group dC; count 2; } { group COO; count 3; } { group N; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2-propenoic acid, 2-methyl-, 2-(diethylamino)ethyl ester, polymer with 2-ethylhexyl 2-propenoate and methyl 2-methyl-2-propenoate" "2-diethylaminoethyl 2-methylprop-2-enoate; 2-ethylhexyl prop-2-enoate; methyl 2-methylprop-2-enoate" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -1336090.0;      // J/mol ideal-gas
+    s_298     1522.38;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-617830.0"; }
+}

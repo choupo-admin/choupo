@@ -1,0 +1,38 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: aleuritic acid  (C16H32O5, CAS 533-87-9)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        aleuriticAcid;
+formula     C16H32O5;
+CAS         533-87-9;
+InChIKey    MEHUJCGAYMDLEL-UHFFFAOYSA-N;
+MW          304.427;      // g/mol 
+// Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (5.453 1.6884 -0.0010168 2.356e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH2; count 13; } { group CH; count 2; } { group OH; count 3; } { group COOH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 13; } { group CH; count 2; } { group OH_p; count 1; } { group COOH; count 1; } { group OH_s; count 2; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2; count 13; } { group CH; count 2; } { group OH; count 3; } { group COOH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "9,10,16-tris(oxidanyl)hexadecanoic acid" "9,10,16-trihydroxyhexadecanoic acid" "alpha-aleuritic acid" "erythro-aleuritic acid" "aleuritic acid (alpha)" "synthetic aleuritic acid" "dl-erythro-aleuritic acid" "(.+/-.)-aleuritic acid" "(+-)-erythro-aleuritic acid" "hexadecanoic acid, 9,10,16-trihydroxy-, (9r,10s)-rel-" "8,9,15-trihydroxypentadecane-1-carboxylic acid" "dl-erythro-9,10,16-trihydroxyhexadecanoic acid" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -1191090.0;      // J/mol ideal-gas
+    s_298     965.97;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-675410.0"; }
+}

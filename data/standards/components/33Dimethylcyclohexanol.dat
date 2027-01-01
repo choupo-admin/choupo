@@ -1,0 +1,94 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3,3-Dimethylcyclohexanol  (C8H16O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        33Dimethylcyclohexanol;
+formula     C8H16O;
+CAS         767-12-4;
+InChIKey    DQBDGNSFXSCBJX-UHFFFAOYSA-N;
+MW          128.215;      // g/mol
+Tc          646.92;      // K
+Pc          35.558;      // bar
+omega       0.6432;      // -
+Tb          460.58;      // K
+HvapTb      50397.6;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.6819824  1762.1963  -83.7447);
+    Trange        (290.0  480.6);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1161.4705 -0.96749195 0.00031608389);
+    Trange        (290.0  460.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.9226041  0.00240801  0);
+    Trange        (290.0  460.6);
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.6540556;
+        D     -0.00127232;
+        E     0;
+        Tmin  290.0;
+        Tmax  460.6;
+    }
+}
+surfaceTension
+{
+    A     0.045375637;
+    B     0;
+    Tc    708.59;
+    n     0.930603;
+    Tmin  290.0;
+    Tmax  460.6;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-26.688327 0.85060024 -0.00053333392 1.3506642e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -342290.0;      // J/mol ideal gas
+    s_298     420.032;      // J/(mol K) absolute
+    vaporisation { dH_298 65365.0; }
+}
+groups
+{
+    unifac ( { group CH3; count 2; } { group CH2; count 4; } { group CH; count 1; } { group C; count 1; } { group OH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group c-CH2; count 4; } { group c-CH; count 1; } { group c-C; count 1; } { group OH_s; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group CH2_ring; count 4; } { group CH_ring; count 1; } { group C_ring; count 1; } { group OH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "3,3-dimethylcyclohexan-1-ol" "cyclohexanol, 3,3-dimethyl-" "agn-pc-0d1l1m" "cyclohexanol,3,3-dimethyl-" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    dH_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

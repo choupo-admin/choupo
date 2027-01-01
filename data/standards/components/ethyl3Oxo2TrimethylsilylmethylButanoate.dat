@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: ethyl 3-oxo-2-(trimethylsilylmethyl)butanoate  (C10H20O3Si, CAS 17906-77-3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        ethyl3Oxo2TrimethylsilylmethylButanoate;
+formula     C10H20O3Si;
+CAS         17906-77-3;
+InChIKey    GITWIISZAZCPJE-UHFFFAOYSA-N;
+jobackIncomplete   true;   // group atoms do not close the formula
+MW          216.352;      // g/mol 
+// no Joback value: the groups below do not cover the whole molecule
+groups
+{
+    unifac ( { group CH3; count 4; } { group CH2; count 2; } { group CH; count 1; } { group CH3CO; count 1; } { group COO; count 1; } { group Si; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group CH3; count 5; } { group CH2; count 2; } { group CH; count 1; } { group CdO; count 1; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "ethyl 3-oxidanylidene-2-(trimethylsilylmethyl)butanoate" "butanoic acid,3-oxo-2-[(trimethylsilyl)methyl]-, ethyl ester" "acetoaceticacid, 2-[(trimethylsilyl)methyl]-, ethyl ester (8ci); ethyl2-(trimethylsilylmethyl)acetoacetate" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

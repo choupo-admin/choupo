@@ -1,0 +1,37 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Methylenecitric acid  (C7H8O7)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        methylenecitricAcid;
+formula     C7H8O7;
+InChIKey    VTUSUWDRXDYPKO-UHFFFAOYSA-N;
+MW          204.134;      // g/mol
+Tc          864.22;      // K
+Pc          46.593;      // bar
+omega       2.0310;      // -
+Tb          692.93;      // K
+HvapTb      86495.3;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.7922862  2434.9513  -184.23);
+    Trange        (200.0  712.9);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (56.950791 0.60175549 -0.00030088019 3.0564892e-08);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

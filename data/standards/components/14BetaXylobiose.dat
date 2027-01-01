@@ -1,0 +1,27 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,4-.beta.-xylobiose  (C10H18O9)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        14BetaXylobiose;
+formula     C10H18O9;
+InChIKey    SQNRKWHRVIAKLP-RSZZQXBVSA-N;
+MW          282.245;      // g/mol
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (3000.1016 -5.2174914 0.0029831909);
+    Trange        (200.0  550.0);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (76.79795 1.0550045 -0.00046033235 2.1543652e-08);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

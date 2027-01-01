@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3-methylbut-2-enamide  (C5H9NO, CAS 4479-75-8)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        3Methylbut2Enamide;
+formula     C5H9NO;
+CAS         4479-75-8;
+InChIKey    WHNPOQXWAMXPTA-UHFFFAOYSA-N;
+MW          99.133;      // g/mol
+Tc          651.84;      // K
+Pc          43.226;      // bar
+omega       0.4894;      // -
+Tb          444.44;      // K
+HvapTb      44149.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-1.68 0.53264 -0.000359 9.946e-08);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 2; } { group CH=C; count 1; } { group CONH2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH=C; count 1; } { group CONH2; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group dCH; count 1; } { group dC; count 1; } { group CdO; count 1; } { group NH2; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "3-methylcrotonamide" "senecioic acid amide" "3,3-dimethylacrylamide" "2-isopropylideneacetamide" "2-butenamide, 3-methyl-" "beta,beta-dimethylacrylamide" "crotonamide, 3-methyl-" "3-methyl-2-butenamide" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -117890.0;      // J/mol ideal-gas
+    s_298     418.32;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=420.0"; }
+}

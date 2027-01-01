@@ -1,0 +1,27 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pteridine, 6-(1-ethoxycarbonyl-2-oxopropyl)-5,6-dihydro-  (C12H14N4O3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        pteridine61Ethoxycarbonyl2Oxopropyl56Dihydro;
+formula     C12H14N4O3;
+InChIKey    ZODZLCAASWHMDG-UHFFFAOYSA-N;
+MW          262.269;      // g/mol
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1810.5439 -2.1013472 0.00088989604);
+    Trange        (200.0  550.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.8865508  0.00104923  0);
+    Trange        (200.0  550.0);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+}

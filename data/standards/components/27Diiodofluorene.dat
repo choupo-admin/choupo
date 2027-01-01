@@ -1,0 +1,44 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,7-diiodofluorene  (C13H8I2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        27Diiodofluorene;
+formula     C13H8I2;
+InChIKey    YCWGCTPMBCOCLT-UHFFFAOYSA-N;
+MW          418.015;      // g/mol
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -12.45414;
+        B     2670.532;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  500.0;
+        Tmax  550.0;
+    }
+}
+surfaceTension
+{
+    A     0.083236754;
+    B     0;
+    Tc    1153.85;
+    n     1.99358;
+    Tmin  500.0;
+    Tmax  550.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-76.741492 1.4087482 -0.0012273237 4.292714e-07);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

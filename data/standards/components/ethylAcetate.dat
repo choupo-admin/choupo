@@ -186,6 +186,8 @@ hansen
     Tref  298.15 K;       // adopted: the thesis prints no temperature beside Table 2.1
 }
 
+InChIKey    XEKOWRVHYACXOJ-UHFFFAOYSA-N;
+
 provenance
 {
     hansen

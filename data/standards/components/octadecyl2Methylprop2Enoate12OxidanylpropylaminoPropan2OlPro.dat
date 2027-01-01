@@ -1,0 +1,38 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: octadecyl 2-methylprop-2-enoate;1-(2-oxidanylpropylamino)propan-2-ol;prop-2-enoic acid  (C31H61NO6, CAS 167078-18-4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        octadecyl2Methylprop2Enoate12OxidanylpropylaminoPropan2OlPro;
+formula     C31H61NO6;
+CAS         167078-18-4;
+InChIKey    VBWPAUNWCRPIPJ-UHFFFAOYSA-N;
+MW          543.83;      // g/mol 
+// Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (86.689 2.64838 -0.0009749 -4.01e-08);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 4; } { group CH2; count 18; } { group CH; count 2; } { group CH2=CH; count 1; } { group CH2=C; count 1; } { group OH; count 2; } { group CH2NH; count 1; } { group COOH; count 1; } { group COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 4; } { group CH2; count 18; } { group CH; count 2; } { group CH2=CH; count 1; } { group CH2=C; count 1; } { group CH2NH; count 1; } { group COOH; count 1; } { group COO; count 1; } { group OH_s; count 2; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 4; } { group CH2; count 19; } { group CH; count 2; } { group dCH2; count 2; } { group dCH; count 1; } { group dC; count 1; } { group OH; count 2; } { group COOH; count 1; } { group COO; count 1; } { group NH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2-propenoic acid, 2-methyl-, octadecyl ester, polymer with 2-propenoic acid, compd. with 1,1'-iminobis(2-propanol)" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -1594440.0;      // J/mol ideal-gas
+    s_298     1793.3;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-675660.0"; }
+}

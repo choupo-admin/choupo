@@ -1,0 +1,15 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Enrofloxacin  (C19H22FN3O3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        enrofloxacin;
+formula     C19H22FN3O3;
+InChIKey    SPFYMRJSYKOXGV-UHFFFAOYSA-N;
+MW          359.401;      // g/mol
+Tm          494.70;      // K
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tm { origin measured; source "doi:10.1016/j.jct.2016.10.010"; }
+}

@@ -1,0 +1,43 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: benzal glyceryl acetal  (C10H12O3, CAS 1708-39-0)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        benzalGlycerylAcetal;
+formula     C10H12O3;
+CAS         1708-39-0;
+InChIKey    AUDDNHGBAJNKEH-UHFFFAOYSA-N;
+MW          180.203;      // g/mol
+Tc          828.63;      // K
+Pc          37.823;      // bar
+omega       0.9290;      // -
+Tb          611.77;      // K
+HvapTb      65777.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-54.719 1.0081 -0.000626 1.37e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH2; count 1; } { group ACH; count 5; } { group ACCH; count 1; } { group OH; count 1; } { group CH-O; count 1; } { group FCH2O; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group CH2; count 1; } { group CH2_ring; count 1; } { group CH_ring; count 2; } { group dCH_ring; count 5; } { group dC_ring; count 1; } { group OH; count 1; } { group O_ring; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "(2-phenyl-1,3-dioxolan-4-yl)methanol" "1,2-benzylideneglycerol" "benzylidene glycerol" "4-(hydroxymethyl)-2-phenyldioxolane" "2-phenyl-m-dioxan-5-ol" "glycerol, 1,2-o-benzylidene-" "benzaldehyde, cyclic (hydroxymethyl)ethylene acetal" "2-phenyl-1,3-dioxolane-4-methanol" "1,3-dioxolane-4-methanol, 2-phenyl-" "glycerol,2-o-benzylidene-" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence indicative; notes "Joback runs 40-60 K high here"; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: triphenylcarbinol, 4,4'-diamino-  (C19H18N2O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        triphenylcarbinol44Diamino;
+formula     C19H18N2O;
+InChIKey    RPDAPRWXVMJJSE-UHFFFAOYSA-N;
+MW          290.366;      // g/mol
+surfaceTension
+{
+    A     0.12711685;
+    B     0;
+    Tc    1153.85;
+    n     3.04612;
+    Tmin  200.0;
+    Tmax  550.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: ethyl trimethylsilylacetate  (C7H16O2Si, CAS 4071-88-9)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        ethylTrimethylsilylacetate;
+formula     C7H16O2Si;
+CAS         4071-88-9;
+InChIKey    QQFBQBDINHJDMN-UHFFFAOYSA-N;
+jobackIncomplete   true;   // group atoms do not close the formula
+MW          160.288;      // g/mol 
+// no Joback value: the groups below do not cover the whole molecule
+groups
+{
+    unifac ( { group CH3; count 4; } { group CH2; count 1; } { group CH2COO; count 1; } { group Si; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group CH3; count 4; } { group CH2; count 2; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "ethyl 2-trimethylsilylethanoate" "ethyl (trimethylsilyl)acetate" "etsa" "(trimethylsilyl)acetic acid ethyl ester" "ethyl(trimethylsilyl)acetate" "ethyl 2-trimethylsilylacetate" "ethyl (2-trimethylsilyl)acetate" "ethyl ((trimethylsilyl)acetate" "ethyl 2-(trimethylsilyl)acetate" "qqfbqbdinhjdmn-uhfffaoysa-" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

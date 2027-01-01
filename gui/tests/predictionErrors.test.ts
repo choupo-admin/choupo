@@ -1,19 +1,19 @@
 // Copyright (C) 2026 Vítor Geraldes
 // SPDX-License-Identifier: GPL-3.0-or-later
-/*  Every value of a predicted record says how far to trust it: its article, the
+/*  Every value of a record says how far to trust it: its article, the
  *  measured error of its method, or that there is no validation yet. */
 import { readFileSync, readdirSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { expect, it } from "vitest";
 import { VALIDATION, checkText, trustRows } from "../src/case/predictionErrors.js";
 
-const dir = resolve(__dirname, "../../data/groupEstimative/components");
+const dir = resolve(__dirname, "../../data/standards/components");
 const rows = (f: string) => Object.fromEntries(trustRows(readFileSync(join(dir, f), "utf8")).map((r) => [r.field, r]));
 
 it("a network record: articles for what is measured, the method's error for what is predicted", () => {
   const r = rows("1Nonanol.dat");
   expect(r["Tb"]).toMatchObject({ kind: "measured", sources: ["10.1016/j.jct.2006.05.001"] });
-  expect(r["liquidDensity"]!.kind).toBe("measured");
+  expect(r["liquidDensity"]!.kind).toBe("fitted");
   expect(r["liquidDensity"]!.sources.length).toBeGreaterThan(10);
   expect(r["liquidThermalConductivity"]!.check).toMatchObject({ class: "screening", unit: "%" });
   expect(r["Tc"]!.check).toMatchObject({ method: "joback, Tb of the record", class: "Tb 400-500 K" });

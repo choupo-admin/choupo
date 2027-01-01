@@ -1,0 +1,63 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: perbromothiophene  (C4Br4S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        perbromothiophene;
+formula     C4Br4S;
+InChIKey    AVPWUAFYDNQGNZ-UHFFFAOYSA-N;
+MW          399.720;      // g/mol
+Tc          878.81;      // K
+Pc          81.603;      // bar
+omega       0.7207;      // -
+Tb          597.38;      // K
+HvapTb      53084.7;      // J/mol
+Tm          391.75;      // K
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.0792611  2135.6391  -73.1103);
+    Trange        (391.8  617.4);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -12.004073;
+        B     2259.5745;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  391.8;
+        Tmax  597.4;
+    }
+}
+surfaceTension
+{
+    A     0.093692108;
+    B     0;
+    Tc    919.05;
+    n     1.80704;
+    Tmin  391.8;
+    Tmax  597.4;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (56.826431 0.34720165 -0.00043139506 1.7596045e-07);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    Tm { origin measured; source "doi:10.1016/j.fluid.2013.11.023"; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

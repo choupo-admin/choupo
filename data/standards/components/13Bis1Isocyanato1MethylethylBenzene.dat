@@ -1,0 +1,90 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,3-bis(1-isocyanato-1-methylethyl)benzene  (C14H16N2O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        13Bis1Isocyanato1MethylethylBenzene;
+formula     C14H16N2O2;
+CAS         2778-42-9;
+InChIKey    AZYRZNIYJDKRHO-UHFFFAOYSA-N;
+MW          244.294;      // g/mol
+Tc          761.65;      // K
+Pc          23.565;      // bar
+omega       0.7437;      // -
+Tb          568.02;      // K
+HvapTb      63127.9;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.8118959  2260.2769  -97.7381);
+    Trange        (200.0  588.0);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1360.1645 -1.1318023 0.00036723155);
+    Trange        (200.0  568.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.5968639  0.00136961  0);
+    Trange        (200.0  568.0);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -12.932156;
+        B     2389.8376;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  568.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.8190492;
+        D     -0.00065124;
+        E     0;
+        Tmin  200.0;
+        Tmax  568.0;
+    }
+}
+surfaceTension
+{
+    A     0.057822014;
+    B     0;
+    Tc    873.88;
+    n     1.28819;
+    Tmin  200.0;
+    Tmax  568.0;
+}
+groups
+{
+    unifac ( { group CH3; count 4; } { group C; count 2; } { group ACH; count 4; } { group AC; count 2; } { group NCO; count 2; } );   // NCO is a group of the UNIFAC2 table only
+    joback ( { group CH3; count 4; } { group C; count 2; } { group dCd; count 2; } { group dCH_ring; count 4; } { group dC_ring; count 2; } { group dO_oth; count 2; } { group Nd; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1,3-bis(2-isocyanatopropan-2-yl)benzene" "benzene, 1,3-bis(1-isocyanato-1-methylethyl)-" "m-tetramethylxylene diisocyanate" "m-tmxdi" "1,3-bis(2-isocyanato-2-propyl)benzene" "tetramethyl-m-xylylene diisocyanate" "1,3-bis(alpha-isocyanatoisopropyl)benzene" "isocyanic acid, m-phenylenediisopropylidene ester" "alpha,alpha,alpha',alpha'-tetramethyl-m-xylylene diisocyanat" "alpha,alpha,alpha',alpha'-tetramethyl-m-phenylenedimethylene diisocyanate" "2-[3-(1-isocyanato-isopropyl)phenyl]propan-2-isocyanate" "isocyanic acid, m-phenylenediisopropylidene ester (7ci)" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

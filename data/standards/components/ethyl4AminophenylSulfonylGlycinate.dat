@@ -1,0 +1,30 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: ethyl ((4-aminophenyl)sulfonyl)glycinate  (C10H14N2O4S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        ethyl4AminophenylSulfonylGlycinate;
+formula     C10H14N2O4S;
+InChIKey    SMCOULHRCJOGCI-UHFFFAOYSA-N;
+MW          258.292;      // g/mol
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (2013.8875 -2.400043 0.00097907216);
+    Trange        (410.0  550.0);
+}
+surfaceTension
+{
+    A     0.10887336;
+    B     0;
+    Tc    1153.85;
+    n     2.60809;
+    Tmin  410.0;
+    Tmax  550.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

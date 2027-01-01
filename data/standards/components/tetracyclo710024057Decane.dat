@@ -1,0 +1,44 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: tetracyclo[7.1.0.02,4.05,7]decane  (C10H14, CAS 62279-35-0)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        tetracyclo710024057Decane;
+formula     C10H14;
+CAS         62279-35-0;
+InChIKey    DXVRHBRLEFLZRW-UHFFFAOYSA-N;
+MW          134.222;      // g/mol
+Tc          642.95;      // K
+Pc          31.776;      // bar
+omega       0.3598;      // -
+Tb          437.48;      // K
+HvapTb      36544.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-185.05 1.5236 -0.001383 5.084e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH2; count 4; } { group CH; count 6; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group c-CH2; count 4; } { group c-CH; count 6; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2_ring; count 4; } { group CH_ring; count 6; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "tetracyclo(7.1.0.02,4.05,7)decane(1alpha,2alpha,4alpha,5beta,7alpha,9alpha)-" "tetracyclo(7.1.0.02,4.05,7)decane(1alpha,2alpha,4alpha,5alpha,7alpha,9alpha)-" "tetracyclo(7.1.0.02,4.05,7)decane, (1alpha,2alpha,4beta,5alpha,7alpha,9alpha)-" "tetracyclo[7.1.0.02,4.05,7]decane(1.alpha.,2.alpha.,4.alpha.,5.alpha.,7.alpha.,9.alpha.)-" "tetracyclo[7.1.0.02,4.05,7]decane(1.alpha.,2.alpha.,4.alpha.,5.beta.,7.alpha.,9.alpha.)-" "tetracyclo[7.1.0.02,4.05,7]decane(1.alpha.,2.alpha.,4.beta.,5.alpha.,7.alpha.,9.alpha.)-" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

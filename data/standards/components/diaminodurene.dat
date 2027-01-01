@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: diaminodurene  (C10H16N2, CAS 3102-87-2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        diaminodurene;
+formula     C10H16N2;
+CAS         3102-87-2;
+InChIKey    WCZNKVPCIFMXEQ-UHFFFAOYSA-N;
+MW          164.252;      // g/mol
+Tc          854.21;      // K
+Pc          30.592;      // bar
+omega       0.7485;      // -
+Tb          625.04;      // K
+HvapTb      64722.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (44.37 0.70128 -0.000303 3.08e-08);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group ACCH3; count 4; } { group ACNH2; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACCH3; count 4; } { group ACNH2; count 2; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 4; } { group dC_ring; count 6; } { group NH2; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2,3,5,6-tetramethylbenzene-1,4-diamine" "3,6-diaminodurene" "2,3,5,6-tetramethyl-1,4-phenylenediamine" "2,3,5,6-tetramethyl-p-phenylenediamine" "4-amino-2,3,5,6-tetramethylaniline" "2,3,5,6-tetramethyl-para-phenylenediamine" "tetramethylbenzene-1,4-diamine" "2,3,5,6-tetramethyl-1,4-benzenediamine" "3,6-diamino-1,2,4,5-tetramethylbenzene" "(2,3,5,6-tetramethyl-1,4-benzenediamine" "1,4-benzenediamine,2,3,5,6-tetramethyl-" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -2970.0;      // J/mol ideal-gas
+    s_298     511.44;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence indicative; notes "Joback runs 40-60 K high here"; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=230480.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

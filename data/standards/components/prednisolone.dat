@@ -1,0 +1,40 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: prednisolone  (C21H28O5)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        prednisolone;
+formula     C21H28O5;
+InChIKey    OIGNJSKKLXVSLS-VWUMJDOOSA-N;
+MW          360.450;      // g/mol
+Tc          700.27;      // K
+Pc          22.208;      // bar
+omega       1.6944;      // -
+Tb          571.98;      // K
+HvapTb      17400.7;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (1.5622067  872.0313  -11.7214);
+    Trange        (520.0  592.0);
+}
+surfaceTension
+{
+    A     0.067705436;
+    B     0;
+    Tc    879.96;
+    n     1.55183;
+    Tmin  520.0;
+    Tmax  572.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+}

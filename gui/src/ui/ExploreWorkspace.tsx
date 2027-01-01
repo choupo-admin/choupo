@@ -86,7 +86,7 @@ import {
   shapeSteamCsv, steamViewKey, steamViews, type SteamMode,
 } from "./plotting/steamViews.js";
 import { CompoundBrowser } from "./explore/CompoundBrowser.js";
-import { predictedAmong, predictedRecord } from "../case/predictedCatalogue.js";
+import { packagedAmong, packagedRecord } from "../case/componentPackages.js";
 import {
   EXPLORER_GUIDE_CATALOGUE, componentsInSearch, exploreViewInSearch, lensInSearch, type ExploreView,
 } from "./explore/selectionLink.js";
@@ -463,22 +463,22 @@ export function ExploreWorkspace() {
   // With no case open, all three are empty → behaviour identical to the
   // standalone Explorer (mergeCatalogue returns the same CATALOGUE reference).
   const openCaseRaw = useStore((s) => s.caseFiles.rawFiles);
-  //  A compound picked from the predicted catalogue: its record travels with the
+  //  A compound the page does not carry: its record travels with the
   //  run as a component file of the case, under its own header, so every lens
   //  reads it as it reads any other.  The open case's own files win.
   const [predictedFiles, setPredictedFiles] = useState<Record<string, string>>({});
   const caseRaw = useMemo(() => Object.keys(predictedFiles).length === 0 ? openCaseRaw
     : { ...predictedFiles, ...openCaseRaw }, [openCaseRaw, predictedFiles]);
   const addPredicted = useCallback(async (name: string) => {
-    const body = await predictedRecord(name);
+    const body = await packagedRecord(name);
     setPredictedFiles((f) => ({ ...f, [`constant/components/${name}.dat`]: body }));
   }, []);
-  //  An address may name compounds of the predicted catalogue: their records are
+  //  An address may name compounds read one at a time: their records are
   //  fetched, and only a name neither catalogue holds stays refused.
   useEffect(() => {
     let live = true;
     void (async () => {
-      const found = await predictedAmong(boot.missing);
+      const found = await packagedAmong(boot.missing);
       await Promise.all(found.map(addPredicted));
       if (!live || found.length === 0) return;
       setSelected((s) => [...s, ...found.filter((n) => !s.includes(n))]);

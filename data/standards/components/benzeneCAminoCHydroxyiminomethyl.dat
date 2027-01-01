@@ -1,0 +1,31 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: benzene, C-amino-C-hydroxyiminomethyl-  (C7H8N2O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        benzeneCAminoCHydroxyiminomethyl;
+formula     C7H8N2O;
+InChIKey    MXOQNVMDKHLYCZ-UHFFFAOYSA-N;
+MW          136.154;      // g/mol
+Tb          619.62;      // K
+HvapTb      66291.1;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.5000425  2239.6558  -121.295);
+    Trange        (200.0  639.6);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1663.9891 -1.6123418 0.00058179238);
+    Trange        (200.0  619.6);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+}

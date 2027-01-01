@@ -1,0 +1,24 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: benzenesulfinic acid, 4-bromo-  (C6H5BrO2S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        benzenesulfinicAcid4Bromo;
+formula     C6H5BrO2S;
+InChIKey    QBLQHDHWTVMHRH-UHFFFAOYSA-N;
+MW          221.068;      // g/mol
+Tb          573.67;      // K
+HvapTb      61107.4;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.6634341  2236.818  -93.4336);
+    Trange        (200.0  593.7);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+}

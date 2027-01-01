@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 6-((4-(dibutylamino)phenyl)diazenyl)-[1,1'-biphenyl]-2,3',4'-tricarbonitrile  (C29H28N6)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        64DibutylaminoPhenylDiazenyl11Biphenyl234Tricarbonitrile;
+formula     C29H28N6;
+InChIKey    HAMSLYWLCPCWNZ-UHFFFAOYSA-N;
+MW          460.585;      // g/mol
+surfaceTension
+{
+    A     0.092648668;
+    B     0;
+    Tc    1153.85;
+    n     3.1256;
+    Tmin  470.0;
+    Tmax  550.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

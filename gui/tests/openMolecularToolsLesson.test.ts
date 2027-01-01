@@ -168,9 +168,9 @@ describe("open-molecular-tools: what the chapter says about Choupo is true", () 
   it("ethanol's catalogue groups are the ones ugropy's example prints", () => {
     const rec = lines("data/standards/components/ethanol.dat");
     const u = OT_CARDS.find((c) => c.id === "ugropy")!;
-    expect(rec[133]).toMatch(/CH3.*CH2.*OH/);
+    expect(rec[134]).toMatch(/CH3.*CH2.*OH/);
     expect(u.code.evidence).toContain("{'CH3': 1, 'CH2': 1, 'OH': 1}");
-    expect(rec[134]).toContain("OH_p");
+    expect(rec[135]).toContain("OH_p");
     expect(u.code.evidence).toContain("'OH (P)'");
   });
   it("the xtb row's entropy gap is the arithmetic of its two numbers", () => {
@@ -207,7 +207,7 @@ describe("open-molecular-tools: the arithmetic against the engine's golden rows"
     expect(ic * 1e47).toBeLessThan(2.0);
   });
   it("the engine's S_ig of water is the record's s_298 corrected to 101325 Pa", () => {
-    const rec = lines("data/standards/components/water.dat")[85]!;
+    const rec = lines("data/standards/components/water.dat")[86]!;
     expect(rec).toContain("s_298     188.834");
     const expected = 188.834 - R_GAS * Math.log(101325 / 1e5);
     expect(Math.abs(golden(UNIFAC_CASE, "dortmund_25C", "S_ig") - expected)).toBeLessThan(0.001);
@@ -231,7 +231,7 @@ describe("open-molecular-tools: the arithmetic against the engine's golden rows"
   });
   it("the molar mass of ethanol from its formula is the catalogue's MW", () => {
     expect(formulaMass({ C: 2, H: 6, O: 1 })).toBeCloseTo(46.069, 3);
-    expect(lines("data/standards/components/ethanol.dat")[17]).toContain("46.069");
+    expect(lines("data/standards/components/ethanol.dat")[18]).toContain("46.069");
   });
   it("the COSMO-SAC score of the witness is below 1 K and the catalogue NRTL's is above 1.5 K", () => {
     expect(golden("tutorials/props/molecular/cosmoSAC03_ethanol_water_predictive", "cosmo_score", "aad")).toBeLessThan(1.0);

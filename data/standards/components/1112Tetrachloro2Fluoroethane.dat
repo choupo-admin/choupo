@@ -1,0 +1,107 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,1,1,2-Tetrachloro-2-fluoro-ethane  (C2HCl4F)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        1112Tetrachloro2Fluoroethane;
+formula     C2HCl4F;
+CAS         354-11-0;
+InChIKey    SRCNPEKLEHSVCL-UHFFFAOYSA-N;
+MW          185.828;      // g/mol
+Tc          599.07;      // K
+Pc          40.261;      // bar
+omega       0.2716;      // -
+Tb          390.43;      // K
+HvapTb      35222.4;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.1274721  1407.617  -48.9223);
+    Trange        (200.0  410.4);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (2084.322 -1.6946603 0.00056606314);
+    Trange        (200.0  390.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.8811476  0.00089363  0);
+    Trange        (200.0  390.4);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -10.917173;
+        B     1317.422;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  390.4;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.8256184;
+        D     -0.00181668;
+        E     0;
+        Tmin  200.0;
+        Tmax  390.4;
+    }
+}
+surfaceTension
+{
+    A     0.076877952;
+    B     0;
+    Tc    600.66;
+    n     1.41066;
+    Tmin  200.0;
+    Tmax  390.4;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (65.421318 0.22808632 -0.00025914336 1.0760381e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -331313.5;      // J/mol ideal gas
+    s_298     373.264;      // J/(mol K) absolute
+    vaporisation { dH_298 41294.0; }
+}
+groups
+{
+    unifac ( { group CCl3; count 1; } { group HCClF; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group CH; count 1; } { group C; count 1; } { group F; count 1; } { group Cl; count 4; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1,1,1,2-tetrakis(chloranyl)-2-fluoranyl-ethane" "hcfc-121a" "ethane, 1,1,1,2-tetrachloro-2-fluoro-" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence project; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    dH_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

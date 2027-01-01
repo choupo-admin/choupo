@@ -1,0 +1,37 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: tetracyanomethane  (C5N4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        tetracyanomethane;
+formula     C5N4;
+InChIKey    XKGUKYPCHPHAJL-UHFFFAOYSA-N;
+MW          116.083;      // g/mol
+Tc          593.42;      // K
+Pc          31.597;      // bar
+omega       0.8473;      // -
+Tb          439.04;      // K
+HvapTb      37189.0;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.850576  1466.9319  -57.5118);
+    Trange        (200.0  459.0);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-34.279929 0.67679393 -0.00057134577 1.6996579e-07);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

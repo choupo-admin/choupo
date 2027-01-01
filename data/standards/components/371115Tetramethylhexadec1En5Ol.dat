@@ -1,0 +1,38 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3,7,11,15-tetramethylhexadec-1-en-5-ol  (C20H40O, CAS 60046-87-9)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        371115Tetramethylhexadec1En5Ol;
+formula     C20H40O;
+CAS         60046-87-9;
+InChIKey    WEINNTOCTSLDML-UHFFFAOYSA-N;
+MW          296.539;      // g/mol 
+// Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-21.402 1.9474 -0.0011335 2.515e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 5; } { group CH2; count 8; } { group CH; count 5; } { group CH2=CH; count 1; } { group OH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 5; } { group CH2; count 8; } { group CH; count 5; } { group CH2=CH; count 1; } { group OH_s; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 5; } { group CH2; count 8; } { group CH; count 5; } { group dCH2; count 1; } { group dCH; count 1; } { group OH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1-hexadecen-3-ol,3,7,11,15-tetramethyl-" "(all-rac)-isophytol;1-phyten-3-ol; 3,7,11,15-tetramethyl-1-hexadecen-3-ol" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -509330.0;      // J/mol ideal-gas
+    s_298     933.7;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=56340.0"; }
+}

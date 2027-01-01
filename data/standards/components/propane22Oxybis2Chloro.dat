@@ -1,0 +1,99 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: propane, 2,2'-oxybis[2-chloro-  (C6H12Cl2O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        propane22Oxybis2Chloro;
+formula     C6H12Cl2O;
+InChIKey    BULHJTXRZFEUDQ-UHFFFAOYSA-N;
+MW          171.061;      // g/mol
+Tc          670.43;      // K
+Pc          29.313;      // bar
+omega       0.3027;      // -
+Tb          453.38;      // K
+HvapTb      44124.2;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.1168884  1507.4102  -86.7194);
+    Trange        (300.0  473.4);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1359.4128 -0.9970619 0.00029345571);
+    Trange        (300.0  453.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.1347645  0.00135787  0);
+    Trange        (300.0  453.4);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.72952;
+        B     1643.6062;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  300.0;
+        Tmax  453.4;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.9394738;
+        D     -0.00125186;
+        E     0;
+        Tmin  300.0;
+        Tmax  453.4;
+    }
+}
+surfaceTension
+{
+    A     0.046750437;
+    B     0;
+    Tc    697.51;
+    n     1.07559;
+    Tmin  300.0;
+    Tmax  453.4;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (7.1007072 0.69946794 -0.0004300026 1.0539443e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -336569.0;      // J/mol ideal gas
+    s_298     424.161;      // J/(mol K) absolute
+    vaporisation { dH_298 44420.0; }
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin fitted; method "GRAPPA anchored to published measurements"; source "doi:10.1021/je800122x"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    dH_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+}

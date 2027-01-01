@@ -1,0 +1,107 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Octadecyl isocyanate  (C19H37NO)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        octadecylIsocyanate;
+formula     C19H37NO;
+CAS         112-96-9;
+InChIKey    QWDQYHPOSSHSAW-UHFFFAOYSA-N;
+MW          295.511;      // g/mol
+Tc          798.74;      // K
+Pc          11.352;      // bar
+omega       0.9282;      // -
+Tb          643.66;      // K
+HvapTb      66239.7;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.2206001  2127.2361  -138.964);
+    Trange        (290.0  663.7);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1123.8077 -0.9635316 0.00030756488);
+    Trange        (290.0  643.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  6.0466808  0.0011824  0);
+    Trange        (290.0  643.7);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.761116;
+        B     1998.7511;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  290.0;
+        Tmax  643.7;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.5454234;
+        D     -0.00116003;
+        E     0;
+        Tmin  290.0;
+        Tmax  643.7;
+    }
+}
+surfaceTension
+{
+    A     0.054037561;
+    B     0;
+    Tc    990.25;
+    n     1.72665;
+    Tmin  290.0;
+    Tmax  643.7;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-71.845871 2.1159512 -0.0012965855 3.1210728e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -436408.5;      // J/mol ideal gas
+    s_298     945.258;      // J/(mol K) absolute
+    vaporisation { dH_298 109089.0; }
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2; count 17; } { group NCO; count 1; } );   // NCO is a group of the UNIFAC2 table only
+    joback ( { group CH3; count 1; } { group CH2; count 17; } { group dCd; count 1; } { group dO_oth; count 1; } { group Nd; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1-isocyanatooctadecane" "octadecane, 1-isocyanato-" "stearyl isocyanate" "n-octadecyl isocyanate" "baykanol oi" "bykanol oi" "mondur o" "isocyanic acid, octadecyl ester" "tonco-70" "1-octadecyl isocyanate" "millionate o" "isocyanic acid n-octadecyl ester" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    dH_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

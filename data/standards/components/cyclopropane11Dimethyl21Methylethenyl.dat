@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: cyclopropane, 1,1-dimethyl-2-(1-methylethenyl)-  (C8H14, CAS 1121-35-3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        cyclopropane11Dimethyl21Methylethenyl;
+formula     C8H14;
+CAS         1121-35-3;
+InChIKey    DYSWOOYHJQAZIT-UHFFFAOYSA-N;
+MW          110.2;      // g/mol
+Tc          593.12;      // K
+Pc          31.668;      // bar
+omega       0.2813;      // -
+Tb          396.14;      // K
+HvapTb      33031.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-93.21 1.12908 -0.001135 4.84e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 4; } { group CH2; count 1; } { group C; count 1; } { group C=C; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 4; } { group C=C; count 1; } { group c-CH2; count 1; } { group c-C; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 4; } { group dC; count 1; } { group CH2_ring; count 1; } { group C_ring; count 1; } { group dC_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1,1-dimethyl-2-propan-2-ylidene-cyclopropane" "1,1-dimethyl-2-propan-2-ylidenecyclopropane" "1,1-dimethyl-2-(propan-2-ylidene)cyclopropane" "cyclopropane, 1,1-dimethyl-2-(1-methylethylidene)-" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -54170.0;      // J/mol ideal-gas
+    s_298     414.58;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=108650.0"; }
+}

@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: cyclotetrasiloxane, 2,4,6,8-tetramethyl-2,4,6,8-tetrakis(3-acryloxypropyl)-  (C28H48O12Si4, CAS 71550-64-6)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        cyclotetrasiloxane2468Tetramethyl2468Tetrakis3Acryloxypropyl;
+formula     C28H48O12Si4;
+CAS         71550-64-6;
+InChIKey    CUHKVBVNLQPDQC-UHFFFAOYSA-N;
+jobackIncomplete   true;   // group atoms do not close the formula
+MW          689.02;      // g/mol 
+// no Joback value: the groups below do not cover the whole molecule
+groups
+{
+    unifac ( { group CH3; count 4; } { group CH2; count 12; } { group CH2=CH; count 4; } { group COO; count 4; } { group SiO; count 4; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group CH3; count 4; } { group CH2; count 12; } { group dCH2; count 4; } { group dCH; count 4; } { group O_ring; count 4; } { group COO; count 4; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "3-[2,4,6,8-tetramethyl-4,6,8-tris(3-prop-2-enoyloxypropyl)-1,3,5,7,2,4,6,8-tetraoxatetrasilocan-2-yl]propyl prop-2-enoate" "(2,4,6,8-tetramethylcyclotetrasiloxane-2,4,6,8-tetrayl)tetrakis(propane-1,3-diyl) tetraacrylate" "2,4,6,8-tetramethyl-2,4,6,8-tetrakis(3-acryloyloxypropyl) cyclotetrasiloxane" "2-propenoic acid, 1,1',1'',1'''-((2,4,6,8-tetramethylcyclotetrasiloxane-2,4,6,8-tetrayl)tetra-3,1-propanediyl) ester" "2-propenoic acid, 1,1',1'',1'''-[(2,4,6,8-tetramethylcyclotetrasiloxane-2,4,6,8-tetrayl)tetra-3,1-propanediyl] ester" "2-propenoic acid, (2,4,6,8-tetramethylcyclotetrasiloxane-2,4,6,8-tetrayl)tetra-3,1-propanediyl ester" "2-propenoic acid,1,1',1'',1'''-[(2,4,6,8-tetramethylcyclotetrasiloxane-2,4,6,8-tetrayl)tetra-3,1-propanediyl]ester" "2-propenoicacid, (2,4,6,8-tetramethylcyclotetrasiloxane-2,4,6,8-tetrayl)tetra-3,1-propanediylester (9ci); cyclotetrasiloxane, 2-propenoic acid deriv.; 2-propenoic acid,(2,4,6,8-tetramethylcyclotetrasiloxane-2,4,6,8-tetrayl)tetrakis(3,1-propanediyl)ester" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

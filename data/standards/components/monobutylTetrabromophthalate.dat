@@ -1,0 +1,38 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: monobutyl tetrabromophthalate  (C12H10Br4O4, CAS 42597-49-9)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        monobutylTetrabromophthalate;
+formula     C12H10Br4O4;
+CAS         42597-49-9;
+InChIKey    NMYAGQGGKVRMGI-UHFFFAOYSA-N;
+MW          537.824;      // g/mol 
+// Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (92.343 0.91622 -0.0005886 1.399e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2; count 3; } { group AC; count 6; } { group COOH; count 1; } { group Br; count 4; } { group COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 3; } { group AC; count 6; } { group COOH; count 1; } { group Br; count 4; } { group COO; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH2; count 3; } { group dC_ring; count 6; } { group Br; count 4; } { group COOH; count 1; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2,3,4,5-tetrakis(bromanyl)-6-butoxycarbonyl-benzoic acid" "1,2-benzenedicarboxylic acid, 3,4,5,6-tetrabromo-, 1-butyl ester" "butyl hydrogen tetrabromophthalate" "2,3,4,5-tetrabromo-6-butoxycarbonylbenzoic acid" "1,2-benzenedicarboxylic acid, 3,4,5,6-tetrabromo-, monobutyl ester" "3,4,5,6-tetrabromo-1,2-benzenedicarboxylic acid, monobutyl ester" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -674060.0;      // J/mol ideal-gas
+    s_298     794.73;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-482580.0"; }
+}

@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: butenal  (C4H6O, CAS 15798-64-8)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        butenal;
+formula     C4H6O;
+CAS         15798-64-8;
+InChIKey    MLUCVPSAIODCQM-UHFFFAOYSA-N;
+MW          70.091;      // g/mol
+Tc          526.69;      // K
+Pc          45.902;      // bar
+omega       0.3227;      // -
+Tb          343.94;      // K
+HvapTb      31176.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-3.53 0.37832 -0.0002706 8.17e-08);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH=CH; count 1; } { group CHO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH=CH; count 1; } { group CHO; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group dCH; count 2; } { group OdCH_al; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "but-2-enal" "2-butenal, (2z)-" "agn-pc-0d5uh0" "2-butenal, (2z)- (9ci)" "2-butenal,(e)-;crotonaldehyde, (e)- (8ci);(2e)-2-butenal;(e)-2-butenal;(e)-crotonaldehyde;2(e)-butenal;topanel ca;trans-2-buten-1-al;trans-2-butenal;trans-crotonal;trans-crotonaldehyde;" "2-butenal,(z)-; crotonaldehyde, (z)- (8ci); (z)-2-butenal; (z)-crotonaldehyde; ethylene,1-formyl-2-methyl-, cis-; cis-2-butenal; cis-crotonal; cis-crotonaldehyde" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -94250.0;      // J/mol ideal-gas
+    s_298     323.88;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-36500.0"; }
+}

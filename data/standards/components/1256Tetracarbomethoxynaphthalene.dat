@@ -1,0 +1,37 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,2,5,6-tetracarbomethoxynaphthalene  (C18H16O8)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        1256Tetracarbomethoxynaphthalene;
+formula     C18H16O8;
+InChIKey    JHNDQFVIEWZLLS-UHFFFAOYSA-N;
+MW          360.318;      // g/mol
+Tc          888.92;      // K
+Pc          17.217;      // bar
+omega       1.2431;      // -
+Tb          714.30;      // K
+HvapTb      75612.9;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.3569981  2445.9762  -152.174);
+    Trange        (480.0  734.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  6.1815785  0.00086906  0);
+    Trange        (480.0  714.3);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+}

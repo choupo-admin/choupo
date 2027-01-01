@@ -1,0 +1,85 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-hydroxy-1-naphthaldehyde  (C11H8O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        2Hydroxy1Naphthaldehyde;
+formula     C11H8O2;
+CAS         708-06-5;
+InChIKey    NTCCNERMXRIPTR-UHFFFAOYSA-N;
+MW          172.183;      // g/mol 
+// no Joback value: the groups below do not cover the whole molecule
+Tc          810.65;      // K
+Pc          45.043;      // bar
+omega       0.8111;      // -
+Tb          582.11;      // K
+HvapTb      56382.6;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.2396734  2062.5943  -94.959);
+    Trange        (360.0  602.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.16309  0.00149963  0);
+    Trange        (360.0  582.1);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -12.238459;
+        B     2424.7236;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  360.0;
+        Tmax  582.1;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.964259;
+        D     0.0002208;
+        E     0;
+        Tmin  360.0;
+        Tmax  582.1;
+    }
+}
+surfaceTension
+{
+    A     0.057325789;
+    B     0;
+    Tc    895.56;
+    n     0.628613;
+    Tmin  360.0;
+    Tmax  582.1;
+}
+groups
+{
+    unifac ( { group ACH; count 6; } { group AC; count 3; } { group ACOH; count 1; } { group CHO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 6; } { group AC; count 3; } { group ACOH; count 1; } { group CHO; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group dCH_ring; count 6; } { group dC_ring; count 4; } { group OH_phenol; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2-oxidanylnaphthalene-1-carbaldehyde" "1-naphthalenecarboxaldehyde, 2-hydroxy-" "1-formyl-2-naphthol" "2-hydroxynaphthaldehyde" "1-naphthaldehyde, 2-hydroxy-" "2-hydroxy-1-napthaldehyde" "2-naphthol 1-carboxaldehyde" "2-hydroxy-1-naphthalenecarboxaldehyde" "2-hydroxy-1-naphthalaldehyde" "2-hydroxy-1-naphthylaldehyde" "2-hydroxynaphthalene-1-carbaldehyde" "beta-hydroxynaphthaldehyde" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

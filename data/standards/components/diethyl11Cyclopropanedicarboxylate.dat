@@ -1,0 +1,108 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Diethyl 1,1-cyclopropanedi-carboxylate  (C9H14O4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        diethyl11Cyclopropanedicarboxylate;
+formula     C9H14O4;
+CAS         1559-02-0;
+InChIKey    KYYUCZOHNYSLFV-UHFFFAOYSA-N;
+MW          186.207;      // g/mol
+Tc          669.24;      // K
+Pc          27.789;      // bar
+omega       0.6744;      // -
+Tb          487.97;      // K
+HvapTb      49546.7;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.5621974  1910.1807  -68.7437);
+    Trange        (200.0  508.0);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1378.5184 -1.1846306 0.00040311299);
+    Trange        (200.0  488.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.3478753  0.00139262  0);
+    Trange        (200.0  488.0);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -12.21754;
+        B     1891.2614;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  488.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.5924102;
+        D     -0.00125939;
+        E     0;
+        Tmin  200.0;
+        Tmax  488.0;
+    }
+}
+surfaceTension
+{
+    A     0.062403276;
+    B     0;
+    Tc    750.72;
+    n     1.3041;
+    Tmin  200.0;
+    Tmax  488.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (1.6504552 0.87865212 -0.0005277903 1.1721063e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -700113.0;      // J/mol ideal gas
+    s_298     567.013;      // J/(mol K) absolute
+    vaporisation { dH_298 65770.0; }
+}
+groups
+{
+    unifac ( { group CH3; count 2; } { group CH2; count 4; } { group C; count 1; } { group COO; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 2; } { group COO; count 2; } { group c-CH2; count 2; } { group c-C; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group CH2; count 2; } { group CH2_ring; count 2; } { group C_ring; count 1; } { group COO; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "diethyl cyclopropane-1,1-dicarboxylate" "1,1-diethyl cyclopropane-1,1-dicarboxylate" "diethylcyclopropan-1,1-dicarboxylat" "diethyl-1,1-cyclopropanedicarboxylate" "1,1-cyclopropanedicarboxylic acid diethyl ester" "1,1-cyclopropanedicarboxylic acid, diethyl ester" "agn-pc-0d5ugy" "diethyl 1,1-cyclopropane dicarboxyliate" "ethyl 1-(ethoxycarbonyl)cyclopropanecarboxylate" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    dH_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

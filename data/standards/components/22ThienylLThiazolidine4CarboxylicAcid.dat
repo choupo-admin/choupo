@@ -1,0 +1,54 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-(2-Thienyl)-l-thiazolidine-4-carboxylic acid  (C8H9NO2S2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        22ThienylLThiazolidine4CarboxylicAcid;
+formula     C8H9NO2S2;
+InChIKey    ZUDFHYZUQCNUJF-UHFFFAOYSA-N;
+MW          215.285;      // g/mol
+Tc          955.65;      // K
+Pc          46.466;      // bar
+omega       0.8317;      // -
+Tb          686.77;      // K
+HvapTb      69168.4;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.2316907  2331.4327  -135.083);
+    Trange        (200.0  706.8);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -15.809075;
+        B     4502.3301;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  686.8;
+    }
+}
+surfaceTension
+{
+    A     0.088699664;
+    B     0;
+    Tc    1056.57;
+    n     1.68411;
+    Tmin  200.0;
+    Tmax  686.8;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+}

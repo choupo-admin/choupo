@@ -1,0 +1,58 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: purine, 6,9-dimethyl-2-methylthio-  (C8H10N4S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        purine69Dimethyl2Methylthio;
+formula     C8H10N4S;
+InChIKey    IPTARUUTZWATJU-UHFFFAOYSA-N;
+MW          194.256;      // g/mol
+Tc          988.39;      // K
+Pc          43.974;      // bar
+omega       0.7617;      // -
+Tb          705.79;      // K
+HvapTb      56289.6;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.5894981  2176.0011  -98.6124);
+    Trange        (200.0  725.8);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1606.6612 -1.6501299 0.00060775139);
+    Trange        (200.0  705.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.4403748  0.00137704  0);
+    Trange        (200.0  705.8);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -15.924205;
+        B     3703.6902;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  705.8;
+    }
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+}

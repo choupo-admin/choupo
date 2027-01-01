@@ -1,0 +1,55 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: acetic acid, 2-(4-tert-butylphenyl)sulfonyl-  (C12H16O4S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        aceticAcid24TertButylphenylSulfonyl;
+formula     C12H16O4S;
+InChIKey    ACTDBYUMAHCONF-UHFFFAOYSA-N;
+MW          256.316;      // g/mol
+Tb          693.29;      // K
+HvapTb      60974.6;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.7796209  2149.372  -123.754);
+    Trange        (200.0  713.3);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1677.3327 -1.6183847 0.00057036229);
+    Trange        (200.0  693.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.747046  0.00118404  0);
+    Trange        (200.0  693.3);
+}
+surfaceTension
+{
+    A     0.072267852;
+    B     0;
+    Tc    1066.60;
+    n     1.668;
+    Tmin  200.0;
+    Tmax  693.3;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-0.6729853 1.1589336 -0.00072592679 1.7035606e-07);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

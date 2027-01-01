@@ -1,0 +1,44 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Efloxate  (C19H16O5)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        efloxate;
+formula     C19H16O5;
+InChIKey    ZVXBAHLOGZCFTP-UHFFFAOYSA-N;
+MW          324.332;      // g/mol
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1576.8585 -1.2844846 0.00039303453);
+    Trange        (400.0  550.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  6.0391508  0.00100823  0);
+    Trange        (400.0  550.0);
+}
+surfaceTension
+{
+    A     0.078361463;
+    B     0;
+    Tc    1153.85;
+    n     1.9955;
+    Tmin  400.0;
+    Tmax  550.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-50.965253 1.6439563 -0.0012011891 3.4868891e-07);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

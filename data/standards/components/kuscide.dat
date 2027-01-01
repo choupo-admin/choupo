@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: kuscide  (C6H11ClO4, CAS 52637-01-1)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        kuscide;
+formula     C6H11ClO4;
+CAS         52637-01-1;
+InChIKey    CAWRWIWCXWVNCB-UHFFFAOYSA-N;
+MW          182.6;      // g/mol
+Tc          719.98;      // K
+Pc          32.616;      // bar
+omega       1.0954;      // -
+Tb          547.13;      // K
+HvapTb      59831.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (66.525 0.4966 -0.0001478 -3.29e-08);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH2; count 2; } { group CH2Cl; count 1; } { group COO; count 1; } { group C2H5O2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 3; } { group OH_p; count 1; } { group CH2O; count 1; } { group CH2Cl; count 1; } { group COO; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2; count 5; } { group Cl; count 1; } { group OH; count 1; } { group O; count 1; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2-(2-hydroxyethyloxy)ethyl 2-chloranylethanoate" "2-(2-hydroxyethoxy)ethyl chloroacetate" "diethylene glycol monochloroacetate" "acetic acid, chloro-, 2-(2-hydroxyethoxy)ethyl ester" "2-(2-hydroxyethoxy)ethyl 2-chloroacetate" "acetic acid, 2-chloro-,2-(2-hydroxyethoxy)ethyl ester" "aceticacid, chloro-, 2-(2-hydroxyethoxy)ethyl ester (9ci); diethylene glycolmonochloroacetate; kuscide" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -784640.0;      // J/mol ideal-gas
+    s_298     536.58;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-564480.0"; }
+}

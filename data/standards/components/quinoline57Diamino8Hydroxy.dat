@@ -1,0 +1,20 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: quinoline, 5,7-diamino-8-hydroxy-  (C9H9N3O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        quinoline57Diamino8Hydroxy;
+formula     C9H9N3O;
+InChIKey    LZKZQHIHBPJQIL-UHFFFAOYSA-N;
+MW          175.191;      // g/mol
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.5721989  0.00105378  0);
+    Trange        (200.0  550.0);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+}

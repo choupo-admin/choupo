@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1-chloro-3,7,11-trimethyldodeca-2,6,10-triene  (C15H25Cl, CAS 67023-84-1)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        1Chloro3711Trimethyldodeca2610Triene;
+formula     C15H25Cl;
+CAS         67023-84-1;
+InChIKey    BJVUJIDTICYHLL-UHFFFAOYSA-N;
+MW          240.815;      // g/mol
+Tc          783.90;      // K
+Pc          15.697;      // bar
+omega       0.6003;      // -
+Tb          592.35;      // K
+HvapTb      53483.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-39.475 1.49538 -0.0010709 3.239e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 4; } { group CH2; count 4; } { group CH=C; count 3; } { group CH2Cl; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 4; } { group CH2; count 4; } { group CH=C; count 3; } { group CH2Cl; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 4; } { group CH2; count 5; } { group dCH; count 3; } { group dC; count 3; } { group Cl; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1-chloranyl-3,7,11-trimethyl-dodeca-2,6,10-triene" "2,6,10-dodecatriene, 1-chloro-3,7,11-trimethyl-" "2,6,10-dodecatriene, 1-chloro-3,7,11-trimethyl-, (z,e)-" "2,6,10-dodecatriene, 1-chloro-3,7,11-trimethyl-, (2e,6e)-" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -46380.0;      // J/mol ideal-gas
+    s_298     741.49;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=278500.0"; }
+}

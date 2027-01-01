@@ -1,0 +1,30 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,2-Acenaphthylenedione  (C12H6O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        12Acenaphthylenedione;
+formula     C12H6O2;
+InChIKey    AFPRJLBZLPBTPZ-UHFFFAOYSA-N;
+MW          182.178;      // g/mol
+Tc          926.57;      // K
+Pc          38.293;      // bar
+omega       0.7034;      // -
+Tb          662.36;      // K
+HvapTb      59625.1;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.9557369  2197.9232  -105.93);
+    Trange        (540.0  682.4);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+}

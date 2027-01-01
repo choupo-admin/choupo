@@ -1,0 +1,75 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: methyl Z,Z,Z,Z,Z,Z 4,7,10,13,16,19-docosahexaeneoate  (C23H34O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        methylZZZZZZ4710131619Docosahexaeneoate;
+formula     C23H34O2;
+InChIKey    VCDLWFYODNTQOT-JDPCYWKWSA-N;
+MW          342.523;      // g/mol
+Tc          602.00;      // K
+Pc          10.346;      // bar
+omega       0.8619;      // -
+Tb          485.68;      // K
+HvapTb      49499.4;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.8009952  1314.1087  -139.428);
+    Trange        (220.0  505.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  6.2234131  0.00094287  0);
+    Trange        (220.0  485.7);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.368419;
+        B     1913.1692;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  220.0;
+        Tmax  485.7;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.4921324;
+        D     -0.00118183;
+        E     0;
+        Tmin  220.0;
+        Tmax  485.7;
+    }
+}
+surfaceTension
+{
+    A     0.061645467;
+    B     0;
+    Tc    747.19;
+    n     1.14653;
+    Tmin  220.0;
+    Tmax  485.7;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

@@ -1,0 +1,46 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: cycloheptatrienyl radical  (C7H7, CAS 3551-27-7)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        cycloheptatrienylRadical;
+formula     C7H7;
+CAS         3551-27-7;
+InChIKey    WIQYRPSOJMHAHR-UHFFFAOYSA-N;
+role        gasOnly;
+MW          91.133;      // g/mol
+Tc          605.74;      // K
+Pc          44.385;      // bar
+omega       0.2181;      // -
+Tb          385.31;      // K
+HvapTb      33108.0;      // J/mol
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-52.91 0.6118 -0.00040248 9.47e-08);
+    Trange        (200 1000);
+}
+groups
+{
+    joback ( { group dCH_ring; count 7; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "cyclohepta-1,3,5-triene" "1,3,5-cycloheptatrien-7-yl" "2,4,6-cycloheptatrien-1-yl" "cyclohepta-2,4,6-trien-1-yl" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   82920.0;      // J/mol ideal-gas
+    s_298     329.66;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=132980.0"; }
+}

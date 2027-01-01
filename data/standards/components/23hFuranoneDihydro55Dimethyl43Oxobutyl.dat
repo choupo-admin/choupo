@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2(3h)-furanone, dihydro-5,5-dimethyl-4-(3-oxobutyl)-  (C10H16O3, CAS 4436-81-1)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        23hFuranoneDihydro55Dimethyl43Oxobutyl;
+formula     C10H16O3;
+CAS         4436-81-1;
+InChIKey    AWQSAIIDOMEEOD-UHFFFAOYSA-N;
+MW          184.235;      // g/mol
+Tc          740.76;      // K
+Pc          25.820;      // bar
+omega       0.6694;      // -
+Tb          542.80;      // K
+HvapTb      50460.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-67.728 1.28736 -0.0011043 4.1076e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 2; } { group CH2; count 2; } { group CH; count 1; } { group C; count 1; } { group CH3CO; count 1; } { group CH2COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 2; } { group CH3CO; count 1; } { group CH2COO; count 1; } { group c-CH; count 1; } { group c-C; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 3; } { group CH2; count 2; } { group CH2_ring; count 1; } { group CH_ring; count 1; } { group C_ring; count 1; } { group CdO; count 1; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "5,5-dimethyl-4-(3-oxidanylidenebutyl)oxolan-2-one" "5,5-dimethyl-4-(3-oxobutyl)dihydro-2(3h)-furanone" "4,5-dihydro-5,5-dimethyl-4-(3-oxobutyl)furan-2(3h)-one" "agn-pc-00n1l1" "heptanoic acid lactone derivative" "5,5-dimethyl-4-(3-oxobutyl)oxolan-2-one" "2(3h)-furanone,5-dimethyl-4-(3-oxobutyl)-" "5,5-dimethyl-4-(3-oxo-butyl)-dihydro-furan-2-one" "(r)-5,5-dimethyl-4-(3'-oxobutyl)-4,5-dihydrofuran-2(3h)-one" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -611890.0;      // J/mol ideal-gas
+    s_298     560.41;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-358420.0"; }
+}

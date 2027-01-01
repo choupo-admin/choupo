@@ -1,0 +1,108 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-Methyl-1-nonene  (C10H20)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        2Methyl1Nonene;
+formula     C10H20;
+CAS         2980-71-4;
+InChIKey    YLZQHQUVNZVGOK-UHFFFAOYSA-N;
+MW          140.270;      // g/mol
+Tc          616.68;      // K
+Pc          22.021;      // bar
+omega       0.4482;      // -
+Tb          441.39;      // K
+HvapTb      41417.5;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.0830173  1497.1123  -74.2067);
+    Trange        (210.0  461.4);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1090.415 -1.3311138 0.00060600266);
+    Trange        (210.0  441.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.2024755  0.00166157  0);
+    Trange        (210.0  441.4);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.041495;
+        B     1132.4396;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  210.0;
+        Tmax  441.4;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.4277616;
+        D     -0.00214627;
+        E     0;
+        Tmin  210.0;
+        Tmax  441.4;
+    }
+}
+surfaceTension
+{
+    A     0.067124024;
+    B     0;
+    Tc    679.06;
+    n     1.75536;
+    Tmin  210.0;
+    Tmax  441.4;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-48.307327 1.1221576 -0.00072168097 1.9124671e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -137715.5;      // J/mol ideal gas
+    s_298     539.680;      // J/(mol K) absolute
+    vaporisation { dH_298 49033.0; }
+}
+groups
+{
+    unifac ( { group CH3; count 2; } { group CH2; count 6; } { group CH2=C; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 6; } { group CH2=C; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group CH2; count 6; } { group dCH2; count 1; } { group dC; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2-methylnon-1-ene" "1-nonene, 2-methyl-" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    dH_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

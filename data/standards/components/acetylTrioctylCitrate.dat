@@ -1,0 +1,38 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: acetyl trioctyl citrate  (C32H58O8, CAS 144-15-0)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        acetylTrioctylCitrate;
+formula     C32H58O8;
+CAS         144-15-0;
+InChIKey    FRDNONBEXWDRDM-UHFFFAOYSA-N;
+MW          570.808;      // g/mol 
+// Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (45.917 2.96824 -0.00152 2.116e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 6; } { group CH2; count 15; } { group CH; count 3; } { group C; count 1; } { group CH3COO; count 1; } { group CH2COO; count 2; } { group COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 6; } { group CH2; count 15; } { group CH; count 3; } { group C; count 1; } { group CH3COO; count 1; } { group CH2COO; count 2; } { group COO; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 7; } { group CH2; count 17; } { group CH; count 3; } { group C; count 1; } { group COO; count 4; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "tris(2-ethylhexyl) 2-acetyloxypropane-1,2,3-tricarboxylate" "o-acetyl tris(2-ethylhexyl)citrate" "1,2,3-propanetricarboxylic acid, 2-(acetyloxy)-, tris(2-ethylhexyl) ester" "tris(2-ethylhexyl) 2-(acetyloxy)propane-1,2,3-tricarboxylate" "tris(2-ethylhexyl) 2-acetoxypropane-1,2,3-tricarboxylate" "2-(acetyloxy)-1,2,3-propanetricarboxylic acid, tris(2-ethylhexyl) ester" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -1997520.0;      // J/mol ideal-gas
+    s_298     1540.16;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-1027400.0"; }
+}

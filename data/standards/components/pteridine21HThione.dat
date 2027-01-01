@@ -1,0 +1,38 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Pteridine-2(1H)-thione-  (C6H4N4S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        pteridine21HThione;
+formula     C6H4N4S;
+InChIKey    DAAQPMSPBHQGQA-UHFFFAOYSA-N;
+MW          164.186;      // g/mol
+Tb          713.59;      // K
+HvapTb      54645.3;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.447284  2113.0144  -99.6175);
+    Trange        (200.0  733.6);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -15.925711;
+        B     4099.251;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  713.6;
+    }
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+}

@@ -1,0 +1,39 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3,3-bis(4-methoxy-3-methylphenyl)-1(3H)-isobenzofuranone  (C24H22O4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        33Bis4Methoxy3Methylphenyl13HIsobenzofuranone;
+formula     C24H22O4;
+InChIKey    DFVKPOAVMQSZGF-UHFFFAOYSA-N;
+MW          374.436;      // g/mol
+Tm          348.75;      // K
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1544.7501 -1.3482144 0.0004405693);
+    Trange        (348.8  550.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.9270286  0.0016086  0);
+    Trange        (348.8  550.0);
+}
+surfaceTension
+{
+    A     0.086782538;
+    B     0;
+    Tc    1153.85;
+    n     2.56907;
+    Tmin  348.8;
+    Tmax  550.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tm { origin measured; source "doi:10.1016/j.tca.2016.05.007"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin fitted; method "law fitted to published measurements"; source "doi:10.1016/j.tca.2016.05.007"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

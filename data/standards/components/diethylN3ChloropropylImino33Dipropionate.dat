@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: diethyl n-(3-chloropropyl)imino-3,3'-dipropionate  (C13H24ClNO4, CAS 53935-67-4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        diethylN3ChloropropylImino33Dipropionate;
+formula     C13H24ClNO4;
+CAS         53935-67-4;
+InChIKey    RQSSPYOYPHMNPB-UHFFFAOYSA-N;
+MW          293.788;      // g/mol
+Tc          838.61;      // K
+Pc          16.064;      // bar
+omega       1.0090;      // -
+Tb          663.35;      // K
+HvapTb      65774.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (44.089 1.25994 -0.0006272 7.57e-08);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 2; } { group CH2; count 5; } { group CH2COO; count 2; } { group CH2N; count 1; } { group CH2Cl; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 5; } { group CH2COO; count 2; } { group CH2N; count 1; } { group CH2Cl; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group CH2; count 9; } { group Cl; count 1; } { group COO; count 2; } { group N; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "ethyl 3-[3-chloranylpropyl-(3-ethoxy-3-oxidanylidene-propyl)amino]propanoate" "diethyl 3,3'-[(3-chloropropyl)imino]dipropanoate(non-preferred name)" "ethyl 3-(3-chloropropyl-(2-ethoxycarbonylethyl)amino)propanoate" "beta-alanine, n-(3-chloropropyl)-n-(3-ethoxy-3-oxopropyl)-, ethyl ester" "ethyl 3-[3-chloropropyl-(3-ethoxy-3-oxopropyl)amino]propanoate" ".beta.-alanine, n-(3-chloropropyl)-n-(3-ethoxy-3-oxopropyl)-, ethyl ester" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -894420.0;      // J/mol ideal-gas
+    s_298     814.45;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence indicative; notes "Joback runs 40-60 K high here"; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-463310.0"; }
+}

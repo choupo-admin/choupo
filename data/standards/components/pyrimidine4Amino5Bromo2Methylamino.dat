@@ -1,0 +1,31 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyrimidine, 4-amino-5-bromo-2-methylamino-  (C5H7BrN4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        pyrimidine4Amino5Bromo2Methylamino;
+formula     C5H7BrN4;
+InChIKey    ZVYGMPAVRMMGAS-UHFFFAOYSA-N;
+MW          203.043;      // g/mol
+Tb          723.39;      // K
+HvapTb      68564.3;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.9869813  2316.0255  -141.663);
+    Trange        (200.0  743.4);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-0.52588915 0.47738619 -0.00029932538 6.2416301e-08);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

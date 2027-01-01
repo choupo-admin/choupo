@@ -1,0 +1,30 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: acridine, 9-amino-  (C13H10N2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        acridine9Amino;
+formula     C13H10N2;
+InChIKey    XJGFWWJLMVZSIG-UHFFFAOYSA-N;
+MW          194.237;      // g/mol
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.4953298  0.00106015  0);
+    Trange        (520.0  550.0);
+}
+surfaceTension
+{
+    A     0.069518767;
+    B     0;
+    Tc    1153.85;
+    n     1.58116;
+    Tmin  520.0;
+    Tmax  550.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+}

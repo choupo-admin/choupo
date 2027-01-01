@@ -1,0 +1,59 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,2 -biquinoline  (C18H12N2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        22Biquinoline;
+formula     C18H12N2;
+InChIKey    WPTCSQBWLUUYDV-UHFFFAOYSA-N;
+MW          256.308;      // g/mol
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.6416758  0.00113024  0);
+    Trange        (470.0  550.0);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -13.624393;
+        B     3110.5596;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  470.0;
+        Tmax  550.0;
+    }
+}
+surfaceTension
+{
+    A     0.070846114;
+    B     0;
+    Tc    1153.85;
+    n     1.95612;
+    Tmin  470.0;
+    Tmax  550.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-103.71055 1.5655242 -0.0012587787 4.0529046e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   370675.0;      // J/mol ideal gas
+    s_298     551.703;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+}

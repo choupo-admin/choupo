@@ -1,0 +1,20 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: N-(diethylaminothiocarbonyl)-N'-phenylbenzamidine  (C18H21N3S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        nDiethylaminothiocarbonylNPhenylbenzamidine;
+formula     C18H21N3S;
+InChIKey    KQOHGHJPBQZSRO-UHFFFAOYSA-N;
+MW          311.447;      // g/mol
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1433.7733 -1.1327516 0.00033837457);
+    Trange        (400.0  550.0);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+}

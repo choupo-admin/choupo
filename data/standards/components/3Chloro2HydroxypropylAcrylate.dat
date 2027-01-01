@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3-chloro-2-hydroxypropyl acrylate  (C6H9ClO3, CAS 3326-90-7)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        3Chloro2HydroxypropylAcrylate;
+formula     C6H9ClO3;
+CAS         3326-90-7;
+InChIKey    POTYORUTRLSAGZ-UHFFFAOYSA-N;
+MW          164.585;      // g/mol
+Tc          701.00;      // K
+Pc          35.263;      // bar
+omega       0.9436;      // -
+Tb          520.95;      // K
+HvapTb      56363.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (36.352 0.5457 -0.0002849 3.88e-08);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH2; count 1; } { group CH; count 1; } { group CH2=CH; count 1; } { group OH; count 1; } { group CH2Cl; count 1; } { group COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 1; } { group CH; count 1; } { group CH2=CH; count 1; } { group CH2Cl; count 1; } { group COO; count 1; } { group OH_s; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2; count 2; } { group CH; count 1; } { group dCH2; count 1; } { group dCH; count 1; } { group Cl; count 1; } { group OH; count 1; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "(3-chloranyl-2-oxidanyl-propyl) prop-2-enoate" "2-hydroxy-3-chloropropyl acrylate" "2-propenoic acid, 3-chloro-2-hydroxypropyl ester" "(3-chloro-2-hydroxypropyl) prop-2-enoate" "2-propenoic acid,3-chloro-2-hydroxypropyl ester" "acrylicacid, 3-chloro-2-hydroxypropyl ester (7ci,8ci); 1,2-propanediol, 3-chloro-,1-acrylate (8ci); 2-hydroxy-3-chloropropyl acrylate;3-chloro-2-hydroxyprop-1-yl acrylate; 3-chloro-2-hydroxypropyl acrylate; b-hydroxy-g-chloropropyl acrylate; g-chloro-b-hydroxypropyl acrylate" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -532270.0;      // J/mol ideal-gas
+    s_298     511.18;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-374080.0"; }
+}

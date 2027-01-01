@@ -1,0 +1,92 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,2-Bis(dibromomethyl)-benzene  (C8H6Br4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        12BisDibromomethylBenzene;
+formula     C8H6Br4;
+CAS         13209-15-9;
+InChIKey    LNAOKZKISWEZNY-UHFFFAOYSA-N;
+MW          421.752;      // g/mol
+Tc          891.90;      // K
+Pc          52.663;      // bar
+omega       0.7562;      // -
+Tb          628.35;      // K
+HvapTb      63786.8;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.4634962  2354.8533  -100.096);
+    Trange        (390.0  648.4);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -13.279171;
+        B     2903.1411;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  390.0;
+        Tmax  628.4;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -2.1994742;
+        D     -0.00070219;
+        E     0;
+        Tmin  390.0;
+        Tmax  628.4;
+    }
+}
+surfaceTension
+{
+    A     0.0790708;
+    B     0;
+    Tc    966.70;
+    n     1.53735;
+    Tmin  390.0;
+    Tmax  628.4;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-3.1804885 0.85850625 -0.00075196005 2.6231003e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   111370.0;      // J/mol ideal-gas
+    s_298     540.15;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group ACH; count 4; } { group ACCH; count 2; } { group Br; count 4; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 4; } { group ACCH; count 2; } { group Br; count 4; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH; count 2; } { group dCH_ring; count 4; } { group dC_ring; count 2; } { group Br; count 4; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1,2-bis[bis(bromanyl)methyl]benzene" "alpha,alpha,alpha',alpha'-tetrabromo-o-xylene" "benzene, 1,2-bis(dibromomethyl)-" "alpha,alpha,alpha,alpha-tetrabromo-o-xylene" "o-xylene, alpha,alpha,alpha',alpha'-tetrabromo-" "o-xylylene tetrabromide" "benzene,2-bis(dibromomethyl)-" "a,a,a',a'-tetrabromo-o-xylene" "alpha,alpha,beta,beta-tetrabromo-o-xylene" ".alpha.,.alpha.',.alpha.'-tetrabromo-o-xylene" "o-xylene,.alpha.,.alpha.',.alpha.'-tetrabromo-" ".alpha.,.alpha.,.alpha.',.alpha.'-tetrabromo-o-xylene" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=171660.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

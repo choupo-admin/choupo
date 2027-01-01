@@ -1,0 +1,31 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyridine, 2-sulpho-  (C5H5NO3S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        pyridine2Sulpho;
+formula     C5H5NO3S;
+InChIKey    KZVLNAGYSAKYMG-UHFFFAOYSA-N;
+MW          159.159;      // g/mol
+Tb          574.63;      // K
+HvapTb      62087.6;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.6512877  2197.3806  -101.628);
+    Trange        (200.0  594.6);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (2022.0748 -2.1229999 0.00082592974);
+    Trange        (200.0  574.6);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+}

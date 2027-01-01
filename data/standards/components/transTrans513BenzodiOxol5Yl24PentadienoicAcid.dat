@@ -1,0 +1,37 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: trans,trans-5-(1,3-Benzodi-oxol-5-yl)-2,4-pentadienoic acid  (C12H10O4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        transTrans513BenzodiOxol5Yl24PentadienoicAcid;
+formula     C12H10O4;
+InChIKey    RHBGITBPARBDPH-ZPUQHVIOSA-N;
+MW          218.208;      // g/mol
+Tc          907.43;      // K
+Pc          33.374;      // bar
+omega       1.0122;      // -
+Tb          682.32;      // K
+HvapTb      74111.2;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.4213579  2344.9616  -151.266);
+    Trange        (490.0  702.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.5485095  0.00127065  0);
+    Trange        (490.0  682.3);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+}

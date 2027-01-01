@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: adipoin  (C6H10O2, CAS 533-60-8)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        adipoin;
+formula     C6H10O2;
+CAS         533-60-8;
+InChIKey    ODZTXUXIYGJLMC-UHFFFAOYSA-N;
+MW          114.144;      // g/mol
+Tc          728.03;      // K
+Pc          46.785;      // bar
+omega       0.7468;      // -
+Tb          516.43;      // K
+HvapTb      50305.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-26.45 0.5616 -0.00017 -3.34e-08);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH2; count 3; } { group CH; count 1; } { group OH; count 1; } { group CH2CO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2CO; count 1; } { group c-CH2; count 3; } { group c-CH; count 1; } { group OH_s; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2_ring; count 4; } { group CH_ring; count 1; } { group OH; count 1; } { group CdO_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2-oxidanylcyclohexan-1-one" "2-hydroxycyclohexan-1-one" "cyclohexanone, 2-hydroxy-" "2-hydroxycyclohexanone" "2-hydroxy-1-cyclohexanone" "cyclohexanone, 2-hydroxy-, (2r)-" "cyclohexanone, dimer" "2-hydroxy-cyclohexan-1-one" "2-hydroxy-cyclohexanone" "cyclohexanone, 2-hydroxy-, dimer" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -402780.0;      // J/mol ideal-gas
+    s_298     331.32;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-235320.0"; }
+}

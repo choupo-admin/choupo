@@ -1,0 +1,106 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Oxa-2-cycloheptadecanone  (C16H30O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        oxacycloheptadecan2One;
+formula     C16H30O2;
+CAS         109-29-5;
+InChIKey    LOKPJYNMYCVCRM-UHFFFAOYSA-N;
+MW          254.414;      // g/mol
+Tc          846.93;      // K
+Pc          19.136;      // bar
+omega       0.5381;      // -
+Tb          623.27;      // K
+HvapTb      55744.2;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.8252627  1946.3898  -113.686);
+    Trange        (200.0  643.3);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1148.854 -0.67464112 0.00016242674);
+    Trange        (200.0  623.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.7343334  0.00160276  0);
+    Trange        (200.0  623.3);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -13.325692;
+        B     3142.1567;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  623.3;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.6637896;
+        D     -0.00075957;
+        E     0;
+        Tmin  200.0;
+        Tmax  623.3;
+    }
+}
+surfaceTension
+{
+    A     0.058190647;
+    B     0;
+    Tc    958.88;
+    n     1.16087;
+    Tmin  200.0;
+    Tmax  623.3;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-103.88 1.5312 -0.0004708 -1.092e-07);
+    Trange        (200 1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -671630.0;      // J/mol ideal-gas
+    s_298     1021.69;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group CH2; count 14; } { group CH2COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2COO; count 1; } { group c-CH2; count 14; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2_ring; count 15; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1-oxacycloheptadecan-2-one" "hexadecanolide" "cyclohexadecanolide" "16-hexadecanolactone" "dihydroambrettolide" "1,16-hexadecanolide" "juniperic acid lactone" "1,16-hexadecalactone" "1,16-hexadecanolactone" "16-hydroxyhexadecanoic acid lactone" "hexadecanoic acid, 16-hydroxy-, omicron-lactone" "ambap109-29-5" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-303270.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: cyclopentane, tetrachloro-  (C5H6Cl4, CAS 59808-78-5)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        cyclopentaneTetrachloro;
+formula     C5H6Cl4;
+CAS         59808-78-5;
+InChIKey    ZFMWDTNZPKDVBU-UHFFFAOYSA-N;
+MW          207.903;      // g/mol
+Tc          692.87;      // K
+Pc          32.100;      // bar
+omega       0.3055;      // -
+Tb          464.99;      // K
+HvapTb      43594.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (7.24 0.5582 -0.000291 3.92e-08);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH2; count 1; } { group CHCl; count 4; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CHCl; count 4; } { group c-CH2; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2_ring; count 1; } { group CH_ring; count 4; } { group Cl; count 4; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1,2,3,4-tetrakis(chloranyl)cyclopentane" "tetrachlorocyclopentane" "1,2,3,4-tetrachlorocyclopentane" "cyclopentane, 1,2,3,4-tetrachloro-" "s694" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -210030.0;      // J/mol ideal-gas
+    s_298     306.95;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-43080.0"; }
+}

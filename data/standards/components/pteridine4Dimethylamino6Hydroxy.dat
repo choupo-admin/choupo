@@ -1,0 +1,20 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pteridine, 4-dimethylamino-6-hydroxy-  (C8H9N5O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        pteridine4Dimethylamino6Hydroxy;
+formula     C8H9N5O;
+InChIKey    XOCJQNIVYSFKFB-UHFFFAOYSA-N;
+MW          191.194;      // g/mol
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-12.504244 0.79346561 -0.00049786382 1.0395921e-07);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

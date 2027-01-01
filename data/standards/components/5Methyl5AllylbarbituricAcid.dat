@@ -1,0 +1,47 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 5-Methyl-5-allylbarbituric acid  (C8H10N2O3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        5Methyl5AllylbarbituricAcid;
+formula     C8H10N2O3;
+InChIKey    WMSQREUDUHHDDC-UHFFFAOYSA-N;
+MW          182.179;      // g/mol
+Tc          911.25;      // K
+Pc          42.220;      // bar
+omega       0.8057;      // -
+Tb          656.80;      // K
+HvapTb      73254.9;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.5563462  2334.6541  -143.76);
+    Trange        (200.0  676.8);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1717.1156 -1.7263343 0.0006342279);
+    Trange        (200.0  656.8);
+}
+surfaceTension
+{
+    A     0.085217806;
+    B     0;
+    Tc    1010.46;
+    n     1.51854;
+    Tmin  200.0;
+    Tmax  656.8;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+}

@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: propylsilanetriyl triacetate  (C9H16O6Si, CAS 17865-07-5)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        propylsilanetriylTriacetate;
+formula     C9H16O6Si;
+CAS         17865-07-5;
+InChIKey    DKGZKEKMWBGTIB-UHFFFAOYSA-N;
+jobackIncomplete   true;   // group atoms do not close the formula
+MW          248.306;      // g/mol 
+// no Joback value: the groups below do not cover the whole molecule
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2; count 2; } { group CH3COO; count 3; } { group Si; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group CH3; count 4; } { group CH2; count 2; } { group COO; count 3; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "[diacetyloxy(propyl)silyl] ethanoate" "n-propyltriacetoxysilane" "silanetriol, propyl-, triacetate" "silanetriol, 1-propyl-, 1,1,1-triacetate" "propyltriacetoxysilane" "[diacetyloxy(propyl)silyl] acetate" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

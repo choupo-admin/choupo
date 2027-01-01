@@ -1,0 +1,74 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,4-oxathiane 4,4-dioxide  (C4H8O3S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        thioxaneSulfone;
+formula     C4H8O3S;
+CAS         107-61-9;
+InChIKey    WWRUZECKUVNAPB-UHFFFAOYSA-N;
+MW          136.165;      // g/mol 
+// no Joback value: the groups below do not cover the whole molecule
+Tb          591.61;      // K
+HvapTb      56748.1;      // J/mol
+Tm          403.30;      // K
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.3523607  2230.863  -78.3688);
+    Trange        (403.3  611.6);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1766.0033 -1.4749073 0.00045545294);
+    Trange        (403.3  591.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.8432165  0.00181648  0);
+    Trange        (403.3  591.6);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -12.377321;
+        B     2488.8628;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  403.3;
+        Tmax  591.6;
+    }
+}
+surfaceTension
+{
+    A     0.070089898;
+    B     0;
+    Tc    910.16;
+    n     0.782538;
+    Tmin  403.3;
+    Tmax  591.6;
+}
+groups
+{
+    unifac ( { group CH2; count 1; } { group FCH2O; count 1; } { group CH2SuCH2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group c-CH2OCH2; count 1; } { group _CH2_2SU; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2_ring; count 4; } { group O_ring; count 1; } { group dO_oth; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1,4-oxathiane 4,4-dioxide" "p-thioxane sulfone" "1,4-thioxane-1,1-dioxide" "oxathiane 4,4-dioxide" "1,4-oxathiane, 4,4-dioxide" "usaf do-38" "4,4-dioxo-1,4-oxathiane" "1, 4,4-dioxide" "1,4-thioxane 1,1-dioxide" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    Tm { origin measured; source "doi:10.1016/j.tca.2005.11.024"; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

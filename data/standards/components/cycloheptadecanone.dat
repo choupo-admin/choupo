@@ -1,0 +1,92 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: cycloheptadecanone  (C17H32O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        cycloheptadecanone;
+formula     C17H32O;
+CAS         3661-77-6;
+InChIKey    KBQDZEMXPBDNGH-UHFFFAOYSA-N;
+MW          252.442;      // g/mol
+Tc          857.38;      // K
+Pc          18.871;      // bar
+omega       0.4846;      // -
+Tb          626.15;      // K
+HvapTb      54861.2;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.778269  1947.2295  -109.997);
+    Trange        (350.0  646.2);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1091.3896 -0.58141831 0.0001255825);
+    Trange        (350.0  626.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.76795  0.00158716  0);
+    Trange        (350.0  626.2);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -13.431408;
+        B     3237.4761;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  350.0;
+        Tmax  626.2;
+    }
+}
+surfaceTension
+{
+    A     0.048951093;
+    B     0;
+    Tc    963.31;
+    n     0.901083;
+    Tmin  350.0;
+    Tmax  626.2;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-104.01 1.4935 -0.000283 -2.13e-07);
+    Trange        (200 1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -525010.0;      // J/mol ideal-gas
+    s_298     970.42;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group CH2; count 15; } { group CH2CO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2CO; count 1; } { group c-CH2; count 15; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2_ring; count 16; } { group CdO_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "civetone, dihydro-" "civetone,dihydro-;dihydrocivetone;" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-131270.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

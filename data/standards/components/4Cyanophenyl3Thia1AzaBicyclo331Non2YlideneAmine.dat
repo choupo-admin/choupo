@@ -1,0 +1,46 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: (4-cyanophenyl)-[3-thia-1-aza-bicyclo[3.3.1]non-2-ylidene]amine  (C14H15N3S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        4Cyanophenyl3Thia1AzaBicyclo331Non2YlideneAmine;
+formula     C14H15N3S;
+InChIKey    KOJOGXNCWSQGBP-UHFFFAOYSA-N;
+MW          257.355;      // g/mol
+Tm          386.20;      // K
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.6736234  0.00129074  0);
+    Trange        (386.2  550.0);
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.8228264;
+        D     -0.00020263;
+        E     0;
+        Tmin  386.2;
+        Tmax  550.0;
+    }
+}
+surfaceTension
+{
+    A     0.086473082;
+    B     0;
+    Tc    1153.85;
+    n     2.33232;
+    Tmin  386.2;
+    Tmax  550.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tm { origin measured; source "doi:10.1016/j.jct.2014.06.014"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

@@ -1,0 +1,37 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,2,4-Triazin-3(2H)-one, 4,5-dihydro-5-thioxo-  (C3H3N3OS)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        124Triazin32HOne45Dihydro5Thioxo;
+formula     C3H3N3OS;
+InChIKey    NAONSCLFUDKBCA-UHFFFAOYSA-N;
+MW          129.137;      // g/mol
+Tc          1075.47;      // K
+Pc          108.733;      // bar
+omega       0.6824;      // -
+Tb          712.26;      // K
+HvapTb      56150.1;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.5512672  2174.4149  -98.9787);
+    Trange        (200.0  732.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.9132516  0.0016311  0);
+    Trange        (200.0  712.3);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+}

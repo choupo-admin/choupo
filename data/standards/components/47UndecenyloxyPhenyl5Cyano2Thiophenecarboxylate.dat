@@ -1,0 +1,58 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4-(7-undecenyloxy)phenyl 5-cyano-2-thiophenecarboxylate  (C23H27NO3S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        47UndecenyloxyPhenyl5Cyano2Thiophenecarboxylate;
+formula     C23H27NO3S;
+InChIKey    XBBZHQBJUALDCG-UHFFFAOYSA-N;
+MW          397.533;      // g/mol
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1407.9324 -1.1791246 0.00037293224);
+    Trange        (350.0  550.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  6.2980941  0.00100493  0);
+    Trange        (350.0  550.0);
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.8144004;
+        D     -0.00017038;
+        E     0;
+        Tmin  350.0;
+        Tmax  550.0;
+    }
+}
+surfaceTension
+{
+    A     0.078200671;
+    B     0;
+    Tc    1153.85;
+    n     2.42684;
+    Tmin  350.0;
+    Tmax  550.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-76.921999 2.3539743 -0.0016102887 4.3600271e-07);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

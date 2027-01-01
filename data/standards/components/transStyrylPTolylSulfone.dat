@@ -1,0 +1,51 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: trans-styryl p-tolyl sulfone  (C15H14O2S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        transStyrylPTolylSulfone;
+formula     C15H14O2S;
+InChIKey    PIALZYNUNCIZLT-VAWYXSNFSA-N;
+MW          258.335;      // g/mol
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1620.7939 -1.5299736 0.00052486354);
+    Trange        (400.0  550.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.7036121  0.00123739  0);
+    Trange        (400.0  550.0);
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.875445;
+        D     5.85e-05;
+        E     0;
+        Tmin  400.0;
+        Tmax  550.0;
+    }
+}
+surfaceTension
+{
+    A     0.079456549;
+    B     0;
+    Tc    1153.85;
+    n     2.03157;
+    Tmin  400.0;
+    Tmax  550.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

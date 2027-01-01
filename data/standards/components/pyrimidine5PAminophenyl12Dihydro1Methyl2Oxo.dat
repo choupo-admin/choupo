@@ -1,0 +1,27 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyrimidine, 5-p-aminophenyl-1,2-dihydro-1-methyl-2-oxo-  (C11H11N3O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        pyrimidine5PAminophenyl12Dihydro1Methyl2Oxo;
+formula     C11H11N3O;
+InChIKey    YLHQGVBKFZFBLV-UHFFFAOYSA-N;
+MW          201.229;      // g/mol
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.4922403  0.0013106  0);
+    Trange        (200.0  550.0);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-41.499597 1.0831549 -0.00076333304 2.0734001e-07);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

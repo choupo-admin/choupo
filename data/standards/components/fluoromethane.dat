@@ -1,0 +1,37 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: fluoromethane  (CH3F)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        fluoromethane;
+formula     CH3F;
+InChIKey    NBVXSUQYWXRMNV-UHFFFAOYSA-N;
+MW          34.0334;      // g/mol
+Tc          325.24;      // K
+Pc          54.145;      // bar
+omega       0.1367;      // -
+Tb          197.64;      // K
+HvapTb      17686.7;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.4055995  818.57178  -11.601);
+    Trange        (200.0  230.0);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1657.2902 -5.1632149 0.0052819969);
+    Trange        (200.0  230.0);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+}

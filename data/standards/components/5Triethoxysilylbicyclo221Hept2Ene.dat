@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 5-triethoxysilylbicyclo[2.2.1]hept-2-ene  (C13H24O3Si, CAS 18401-43-9)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        5Triethoxysilylbicyclo221Hept2Ene;
+formula     C13H24O3Si;
+CAS         18401-43-9;
+InChIKey    HHKDWDAAEFGBAC-UHFFFAOYSA-N;
+jobackIncomplete   true;   // group atoms do not close the formula
+MW          256.417;      // g/mol 
+// no Joback value: the groups below do not cover the whole molecule
+groups
+{
+    unifac ( { group CH3; count 3; } { group CH2; count 2; } { group CH; count 3; } { group CH=CH; count 1; } { group CH2O; count 3; } { group Si; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group CH3; count 3; } { group CH2; count 3; } { group CH2_ring; count 2; } { group CH_ring; count 3; } { group dCH_ring; count 2; } { group O; count 3; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "5-bicyclo[2.2.1]hept-2-enyl(triethoxy)silane" "5-(triethoxysilyl)-2-norbornene" "5-(triethoxysilyl)bicyclo[2.2.1]hept-2-ene" "(bicyclo[2.2.1]hept-5-en-2-yl)triethoxysilane" "silane, bicyclo(2.2.1)hept-5-en-2-yltriethoxy-" "silane, bicyclo[2.2.1]hept-5-en-2-yltriethoxy-" "5-triethoxysilylbicyclo(2.2.1)hept-2-ene" "[bicyclo[2.2.1]hept-5-en-2-yl]triethoxysilane" "bicyclo(2.2.1)hept-2-ene, 5-(triethoxysilyl)-" "bicyclo[2.2.1]hept-2-ene, 5-(triethoxysilyl)-" "bicyclo(2.2.1)hept-5-en-2-yltriethoxysilane" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

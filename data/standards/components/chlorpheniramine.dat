@@ -1,0 +1,106 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyridine, 2-[p-chloro-α-(2-dimethylaminoethyl)benzyl]-  (C16H19ClN2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        chlorpheniramine;
+formula     C16H19ClN2;
+CAS         132-22-9;
+InChIKey    SOYKEARSMXGVTM-UHFFFAOYSA-N;
+MW          274.792;      // g/mol
+Tc          881.20;      // K
+Pc          21.897;      // bar
+omega       0.7579;      // -
+Tb          662.15;      // K
+HvapTb      65198.1;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.2627662  2333.1822  -114.078);
+    Trange        (200.0  682.2);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1434.4236 -1.2080991 0.00038628175);
+    Trange        (200.0  662.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.7463014  0.00112849  0);
+    Trange        (200.0  662.2);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -15.004477;
+        B     3374.564;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  662.2;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.965315;
+        D     -0.00016125;
+        E     0;
+        Tmin  200.0;
+        Tmax  662.2;
+    }
+}
+surfaceTension
+{
+    A     0.06387926;
+    B     0;
+    Tc    1018.70;
+    n     1.64697;
+    Tmin  200.0;
+    Tmax  662.2;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-68.891004 1.5720591 -0.0011167507 3.1948013e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   167320.0;      // J/mol ideal-gas
+    s_298     612.89;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2; count 2; } { group ACH; count 4; } { group ACCH; count 1; } { group CH3N; count 1; } { group C5H4N; count 1; } { group ACCl; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 2; } { group ACH; count 7; } { group ACCH; count 1; } { group CH3N; count 1; } { group AC2HN; count 1; } { group ACCl; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group CH2; count 2; } { group CH; count 1; } { group dCH_ring; count 8; } { group dC_ring; count 3; } { group Cl; count 1; } { group N; count 1; } { group Nd_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "3-(4-chlorophenyl)-n,n-dimethyl-3-pyridin-2-yl-propan-1-amine" "chlorphenamine" "chlor-trimeton" "haynon" "teldrin" "clorfeniramina" "piriton" "chlo-amine" "aller-chlor" "chlorophenylpyridamine" "allergican" "allergisan" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=472490.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

@@ -1,0 +1,32 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 5,5-dimethylbarbituric acid  (C6H8N2O3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        55DimethylbarbituricAcid;
+formula     C6H8N2O3;
+InChIKey    LAOZSCRCYVBSJA-UHFFFAOYSA-N;
+MW          156.141;      // g/mol
+Tc          972.39;      // K
+Pc          51.832;      // bar
+omega       0.7261;      // -
+Tb          682.57;      // K
+HvapTb      71321.5;      // J/mol
+Tm          549.30;      // K
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.3129333  2320.1903  -143.9);
+    Trange        (549.3  702.6);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    Tm { origin measured; source "doi:10.1021/je1008944"; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+}

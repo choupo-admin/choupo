@@ -1,0 +1,92 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: octafluorotoluene  (C7F8)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        octafluorotoluene;
+formula     C7F8;
+CAS         434-64-0;
+InChIKey    USPWUOFNOTUBAD-UHFFFAOYSA-N;
+MW          236.0642;      // g/mol
+Tc          518.41;      // K
+Pc          25.637;      // bar
+omega       0.6062;      // -
+Tb          376.41;      // K
+HvapTb      36568.9;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.0633907  1221.2936  -75.4286);
+    Trange        (210.0  396.4);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (2424.6471 -2.9747289 0.0013913887);
+    Trange        (210.0  376.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.0966798  0.00153716  0);
+    Trange        (210.0  376.4);
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.9509834;
+        D     -0.00186018;
+        E     0;
+        Tmin  210.0;
+        Tmax  376.4;
+    }
+}
+surfaceTension
+{
+    A     0.067291859;
+    B     0;
+    Tc    579.10;
+    n     1.53025;
+    Tmin  210.0;
+    Tmax  376.4;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (58.37 0.5126 -0.000356 8.98e-08);
+    Trange        (200 1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -1586260.0;      // J/mol ideal-gas
+    s_298     506.12;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group AC; count 1; } { group ACF; count 5; } { group CF3; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group AC; count 1; } { group ACF; count 5; } { group CF3; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group C; count 1; } { group dC_ring; count 6; } { group F; count 8; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1,2,3,4,5-pentakis(fluoranyl)-6-(trifluoromethyl)benzene" "perfluorotoluene" "toluene, octafluoro-" "benzene, pentafluoro(trifluoromethyl)-" "(trifluoromethyl)pentafluorobenzene" "pentafluorobenzotrifluoride" "1,2,3,4,5-pentafluoro-6-(trifluoromethyl)benzene" "benzene, 1,2,3,4,5-pentafluoro-6-(trifluoromethyl)-" "pentafluoro-benzotrifluoride" "1,2,3,4,5-pentafluoro-6-trifluoromethyl-benzene" "2,3,4,5,6-pentafluoro-1-(trifluoromethyl)benzene" "benzene,1,2,3,4,5-pentafluoro-6-(trifluoromethyl)-" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin fitted; method "GRAPPA anchored to published measurements"; source "doi:10.1021/je050056e"; }
+    liquidDensity { origin fitted; method "law fitted to published measurements"; source "doi:10.1021/je050056e"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin fitted; method "law fitted to published measurements"; source "doi:10.1021/je060199g"; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-1483320.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

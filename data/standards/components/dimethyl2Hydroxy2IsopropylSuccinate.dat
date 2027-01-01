@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: dimethyl 2-hydroxy-2-(isopropyl)succinate  (C9H16O5, CAS 43064-52-4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        dimethyl2Hydroxy2IsopropylSuccinate;
+formula     C9H16O5;
+CAS         43064-52-4;
+InChIKey    OQIDMHZJNDYZLB-UHFFFAOYSA-N;
+MW          204.222;      // g/mol
+Tc          791.69;      // K
+Pc          26.218;      // bar
+omega       1.0972;      // -
+Tb          610.47;      // K
+HvapTb      65437.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (24.661 0.91498 -0.000482 6.29e-08);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 4; } { group CH; count 1; } { group C; count 1; } { group OH; count 1; } { group CH2COO; count 1; } { group COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 4; } { group CH; count 1; } { group C; count 1; } { group CH2COO; count 1; } { group COO; count 1; } { group OH_t; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 4; } { group CH2; count 1; } { group CH; count 1; } { group C; count 1; } { group OH; count 1; } { group COO; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "dimethyl 2-oxidanyl-2-propan-2-yl-butanedioate" "dimethyl 2-hydroxy-2-propan-2-ylbutanedioate" "butanedioic acid,2-hydroxy-2-(1-methylethyl)-, 1,4-dimethyl ester" "butanedioicacid, 2-hydroxy-2-(1-methylethyl)-, dimethyl ester (9ci)" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -1029910.0;      // J/mol ideal-gas
+    s_298     611.63;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence indicative; notes "Joback runs 40-60 K high here"; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-732260.0"; }
+}

@@ -1,0 +1,30 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-fluorenyl-2-methyl-1,3-cyclopentandione  (C19H16O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        2Fluorenyl2Methyl13Cyclopentandione;
+formula     C19H16O2;
+InChIKey    LWNOCXVIYGGRGO-UHFFFAOYSA-N;
+MW          276.335;      // g/mol
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.7928982  0.00097562  0);
+    Trange        (400.0  550.0);
+}
+surfaceTension
+{
+    A     0.068018297;
+    B     0;
+    Tc    1153.85;
+    n     1.69277;
+    Tmin  400.0;
+    Tmax  550.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

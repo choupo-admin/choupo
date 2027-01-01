@@ -1,0 +1,20 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyrimidine, 4-amino-5-carboxy-2-methyl-  (C6H7N3O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        pyrimidine4Amino5Carboxy2Methyl;
+formula     C6H7N3O2;
+InChIKey    BAHPFHNUYPSRBK-UHFFFAOYSA-N;
+MW          153.141;      // g/mol
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (1.9077004 0.59894046 -0.00036651367 7.3192207e-08);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

@@ -1,0 +1,47 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3-Oxapentanedioic acid, 2,4-diethyl-2,4-dimethyl-  (C10H18O5)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        3OxapentanedioicAcid24Diethyl24Dimethyl;
+formula     C10H18O5;
+InChIKey    JCOXHMVWMMHJJU-UHFFFAOYSA-N;
+MW          218.249;      // g/mol
+Tc          784.72;      // K
+Pc          25.533;      // bar
+omega       1.1554;      // -
+Tb          609.60;      // K
+HvapTb      81687.1;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (5.219523  2367.5718  -155.508);
+    Trange        (200.0  629.6);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1536.3541 -1.3793112 0.00047018278);
+    Trange        (200.0  609.6);
+}
+surfaceTension
+{
+    A     0.058411014;
+    B     0;
+    Tc    937.85;
+    n     1.31206;
+    Tmin  200.0;
+    Tmax  609.6;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

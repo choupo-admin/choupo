@@ -1,0 +1,75 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Daminozide  (C6H12N2O3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        daminozide;
+formula     C6H12N2O3;
+InChIKey    NOQGZXFMHARMLW-UHFFFAOYSA-N;
+MW          160.173;      // g/mol
+Tc          895.61;      // K
+Pc          37.592;      // bar
+omega       1.0932;      // -
+Tb          674.21;      // K
+HvapTb      76566.5;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.5402908  2337.0915  -158.817);
+    Trange        (200.0  694.2);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1701.27 -1.8276925 0.00070268927);
+    Trange        (200.0  674.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.3955964  0.00119709  0);
+    Trange        (200.0  674.2);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -16.313107;
+        B     4876.3232;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  674.2;
+    }
+}
+surfaceTension
+{
+    A     0.08213382;
+    B     0;
+    Tc    1037.25;
+    n     1.78933;
+    Tmin  200.0;
+    Tmax  674.2;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (15.101949 0.65257321 -0.00033181452 4.3710216e-08);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

@@ -1,0 +1,31 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-amino-6-chloropurine  (C5H4ClN5)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        2Amino6Chloropurine;
+formula     C5H4ClN5;
+InChIKey    RYYIULNRIVUMTQ-UHFFFAOYSA-N;
+MW          169.572;      // g/mol
+Tb          742.03;      // K
+HvapTb      47772.8;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (2.9600382  1925.8645  -90.1483);
+    Trange        (570.0  762.0);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (2.2094271 0.53408299 -0.00034824124 7.108798e-08);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

@@ -1,0 +1,24 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1-methyl-2-thiourea  (C2H6N2S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        1Methyl2Thiourea;
+formula     C2H6N2S;
+InChIKey    KQJQICVXLJTWQD-UHFFFAOYSA-N;
+MW          90.144;      // g/mol
+Tb          514.22;      // K
+HvapTb      57103.6;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.9251117  2145.3785  -78.1114);
+    Trange        (400.0  534.2);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+}

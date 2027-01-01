@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1-butene, 3-methyl-3-[(3-methyl-2-butenyl)oxy]-  (C10H18O, CAS 34454-77-8)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        1Butene3Methyl33Methyl2ButenylOxy;
+formula     C10H18O;
+CAS         34454-77-8;
+InChIKey    OSDSMAURJWMWHY-UHFFFAOYSA-N;
+MW          154.253;      // g/mol
+Tc          636.22;      // K
+Pc          23.181;      // bar
+omega       0.3914;      // -
+Tb          448.31;      // K
+HvapTb      38336.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-22.039 1.01638 -0.00069 1.915e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 4; } { group C; count 1; } { group CH2=CH; count 1; } { group CH=C; count 1; } { group CH2O; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 4; } { group C; count 1; } { group CH2=CH; count 1; } { group CH=C; count 1; } { group CH2O; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 4; } { group CH2; count 1; } { group C; count 1; } { group dCH2; count 1; } { group dCH; count 2; } { group dC; count 1; } { group O; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "3-methyl-1-(2-methylbut-3-en-2-yloxy)but-2-ene" "1-butene, 3-methyl-3-((3-methyl-2-butenyl)oxy)-" "1-butene, 3-methyl-3-((3-methyl-2-buten-1-yl)oxy)-" "1-butene, 3-methyl-3-[(3-methyl-2-buten-1-yl)oxy]-" "gamma,gamma-dimethylallyl alpha,alpha-dimethylallyl ether" "3-methyl-3-((3-methyl-2-butenyl)oxy)but-1-ene" "1,1-dimethyl-2-propenyl 3-methyl-2-butenyl ether" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -157840.0;      // J/mol ideal-gas
+    s_298     502.58;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=90670.0"; }
+}

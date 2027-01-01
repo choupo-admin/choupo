@@ -1,0 +1,92 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,2-Propanediol, 3-mercapto-  (C3H8O2S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        3Mercapto12Propanediol;
+formula     C3H8O2S;
+CAS         96-27-5;
+InChIKey    PJUIMOJAAPLTRJ-UHFFFAOYSA-N;
+MW          108.155;      // g/mol
+Tc          708.39;      // K
+Pc          64.000;      // bar
+omega       1.2377;      // -
+Tb          524.26;      // K
+HvapTb      60353.8;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.9794155  2156.7588  -90.6295);
+    Trange        (200.0  544.3);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1555.7521 -1.3335939 0.00044839168);
+    Trange        (200.0  524.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.8566663  0.00208319  0);
+    Trange        (200.0  524.3);
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.4056834;
+        D     -0.00031598;
+        E     0;
+        Tmin  200.0;
+        Tmax  524.3;
+    }
+}
+surfaceTension
+{
+    A     0.07315898;
+    B     0;
+    Tc    806.56;
+    n     0.841685;
+    Tmin  200.0;
+    Tmax  524.3;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (25.890631 0.38677773 -0.00017558133 1.5605926e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -376510.0;      // J/mol ideal-gas
+    s_298     427.64;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group CH2; count 1; } { group CH; count 1; } { group OH; count 2; } { group CH2SH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 1; } { group CH; count 1; } { group OH_p; count 1; } { group CH2SH; count 1; } { group OH_s; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2; count 2; } { group CH; count 1; } { group OH; count 2; } { group SH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "3-sulfanylpropane-1,2-diol" "monothioglycerol" "1-thioglycerol" "thioglycerin" "thioglycerine" "thiovanol" "thioglycerol" "alpha-thioglycerol" "glycerol-1-thiol" "1-mercaptoglycerol" "1-monothioglycerol" "alpha-thiolglycerol" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-272310.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

@@ -1,0 +1,37 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1-(5-((3-chlorophenyl)amino)-1,2,4-thiadiazol-3-yl)propan-2-ol  (C11H12ClN3OS)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        153ChlorophenylAmino124Thiadiazol3YlPropan2Ol;
+formula     C11H12ClN3OS;
+InChIKey    HISLNMGCIUVEIT-UHFFFAOYSA-N;
+MW          269.747;      // g/mol
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1723.548 -1.8203971 0.00067684003);
+    Trange        (420.0  550.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.957236  0.00094676  0);
+    Trange        (420.0  550.0);
+}
+surfaceTension
+{
+    A     0.087550617;
+    B     0;
+    Tc    1153.85;
+    n     2.52703;
+    Tmin  420.0;
+    Tmax  550.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+}

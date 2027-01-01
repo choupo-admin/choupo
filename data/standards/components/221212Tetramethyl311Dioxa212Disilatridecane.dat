@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,2,12,12-tetramethyl-3,11-dioxa-2,12-disilatridecane  (C13H32O2Si2, CAS 54494-07-4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        221212Tetramethyl311Dioxa212Disilatridecane;
+formula     C13H32O2Si2;
+CAS         54494-07-4;
+InChIKey    WYTWQDRRTMTYJO-UHFFFAOYSA-N;
+jobackIncomplete   true;   // group atoms do not close the formula
+MW          276.567;      // g/mol 
+// no Joback value: the groups below do not cover the whole molecule
+groups
+{
+    unifac ( { group CH3; count 6; } { group CH2; count 5; } { group CH2O; count 2; } { group Si; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group CH3; count 6; } { group CH2; count 7; } { group O; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "trimethyl(7-trimethylsilyloxyheptoxy)silane" "3,11-dioxa-2,12-disilatridecane, 2,2,12,12-tetramethyl-" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

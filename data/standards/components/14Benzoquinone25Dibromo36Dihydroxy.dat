@@ -1,0 +1,37 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,4-Benzoquinone, 2,5-dibromo-3-6-dihydroxy-  (C6H2Br2O4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        14Benzoquinone25Dibromo36Dihydroxy;
+formula     C6H2Br2O4;
+InChIKey    GMZWPTALVQRAFV-UHFFFAOYSA-N;
+MW          297.886;      // g/mol
+Tc          798.66;      // K
+Pc          75.352;      // bar
+omega       1.9501;      // -
+Tb          622.38;      // K
+HvapTb      57854.9;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.0942047  2142.648  -98.3145);
+    Trange        (200.0  642.4);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (2752.9664 -2.4343535 0.00081717908);
+    Trange        (200.0  622.4);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+}

@@ -1,0 +1,25 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: thymidine  (C10H14N2O5)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        thymidine;
+formula     C10H14N2O5;
+InChIKey    IQFYYKKMVGJFEH-SPDVFEMOSA-N;
+MW          242.231;      // g/mol
+Tm          460.15;      // K
+surfaceTension
+{
+    A     0.14602446;
+    B     0;
+    Tc    1153.85;
+    n     3.49204;
+    Tmin  460.1;
+    Tmax  550.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tm { origin measured; source "doi:10.1021/je049551l"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+}

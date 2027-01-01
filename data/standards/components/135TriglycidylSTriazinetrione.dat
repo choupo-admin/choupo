@@ -1,0 +1,27 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,3,5-Triglycidyl-S-triazinetrione  (C12H15N3O6)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        135TriglycidylSTriazinetrione;
+formula     C12H15N3O6;
+InChIKey    OUPZKGBUJRBPGC-UHFFFAOYSA-N;
+MW          297.267;      // g/mol
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1899.3962 -2.0593699 0.00082756403);
+    Trange        (200.0  550.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  6.0552802  0.00088311  0);
+    Trange        (200.0  550.0);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+}

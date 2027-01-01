@@ -1,0 +1,40 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3,5-dihydroxy-4-methylbenzoic acid  (C8H8O4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        35Dihydroxy4MethylbenzoicAcid;
+formula     C8H8O4;
+InChIKey    KMRRXSZDSGYLCD-UHFFFAOYSA-N;
+MW          168.148;      // g/mol
+Tc          962.60;      // K
+Pc          60.750;      // bar
+omega       1.2744;      // -
+Tb          717.27;      // K
+HvapTb      79652.6;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.3868098  2373.4675  -175.52);
+    Trange        (550.0  737.3);
+}
+surfaceTension
+{
+    A     0.069737355;
+    B     0;
+    Tc    1103.50;
+    n     1.44396;
+    Tmin  550.0;
+    Tmax  717.3;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

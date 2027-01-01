@@ -1,0 +1,24 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: S-Ethyl hydrogen methylphosphonothioate  (C3H9O2PS)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        sEthylHydrogenMethylphosphonothioate;
+formula     C3H9O2PS;
+InChIKey    KBYLMULSXZPGSY-UHFFFAOYSA-N;
+MW          140.137;      // g/mol
+Tb          579.03;      // K
+HvapTb      65351.6;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.8447668  2299.9286  -103.744);
+    Trange        (200.0  599.0);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+}

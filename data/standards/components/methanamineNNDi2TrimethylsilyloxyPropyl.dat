@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: methanamine, n,n-di((2-trimethylsilyloxy)propyl)-  (C13H33NO2Si2, CAS 81729-37-5)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        methanamineNNDi2TrimethylsilyloxyPropyl;
+formula     C13H33NO2Si2;
+CAS         81729-37-5;
+InChIKey    VOUUUAOWACSAOJ-UHFFFAOYSA-N;
+jobackIncomplete   true;   // group atoms do not close the formula
+MW          291.582;      // g/mol 
+// no Joback value: the groups below do not cover the whole molecule
+groups
+{
+    unifac ( { group CH3; count 8; } { group CH2; count 2; } { group CH-O; count 2; } { group CH3N; count 1; } { group Si; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group CH3; count 9; } { group CH2; count 2; } { group CH; count 2; } { group O; count 2; } { group N; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "n-methyl-2-trimethylsilyloxy-n-(2-trimethylsilyloxypropyl)propan-1-amine" "methanamine, n,n-di[(2-trimethylsilyloxy)propyl]-" "n-methyl-2-[(trimethylsilyl)oxy]-n-{2-[(trimethylsilyl)oxy]propyl}propan-1-amine" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

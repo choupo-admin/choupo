@@ -1,0 +1,24 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3-benzyloxy-4-methoxybenzaldehyde  (C15H14O3, CAS 6346-05-0)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        3Benzyloxy4Methoxybenzaldehyde;
+formula     C15H14O3;
+CAS         6346-05-0;
+InChIKey    VQVQZFHUXRSRBZ-UHFFFAOYSA-N;
+jobackIncomplete   true;   // group atoms do not close the formula
+MW          242.274;      // g/mol 
+// no Joback value: the groups below do not cover the whole molecule
+groups
+{
+    unifac ( { group ACH; count 8; } { group AC; count 4; } { group CHO; count 1; } { group CH3O; count 1; } { group CH2O; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 8; } { group AC; count 4; } { group CHO; count 1; } { group CH3O; count 1; } { group CH2O; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH2; count 1; } { group dCH_ring; count 8; } { group dC_ring; count 4; } { group O; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "4-methoxy-3-phenylmethoxy-benzaldehyde" "3-(benzyloxy)-4-methoxybenzaldehyde" "o-benzylisovanillin" "4-methoxy-3-phenylmethoxybenzaldehyde" "4-methoxy-3-(phenylmethoxy)benzaldehyde" "benzaldehyde, 4-methoxy-3-(phenylmethoxy)-" "benzyl iso-vanillin" "vqvqzfhuxrsrbz-uhfffaoysa-" "benzaldehyde, 3-(benzyloxy)-4-methoxy-" "benzaldehyde,4-methoxy-3-(phenylmethoxy)-" "bim-0005939.p001" "4-methoxy-3-(phenylmethoxy)-benzaldehyde" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

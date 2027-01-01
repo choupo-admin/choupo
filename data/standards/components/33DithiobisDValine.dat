@@ -1,0 +1,40 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3,3'-Dithiobis-D-valine  (C10H20N2O4S2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        33DithiobisDValine;
+formula     C10H20N2O4S2;
+InChIKey    POYPKGFSZHXASD-WDSKDSINSA-N;
+MW          296.400;      // g/mol
+Tc          919.70;      // K
+Pc          30.933;      // bar
+omega       1.5661;      // -
+Tb          730.72;      // K
+HvapTb      77209.7;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.2370064  2370.3882  -170.51);
+    Trange        (480.0  750.7);
+}
+surfaceTension
+{
+    A     0.06685329;
+    B     0;
+    Tc    1124.18;
+    n     1.96762;
+    Tmin  480.0;
+    Tmax  730.7;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+}

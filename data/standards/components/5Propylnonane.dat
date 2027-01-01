@@ -1,0 +1,108 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 5-Propylnonane  (C12H26)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        5Propylnonane;
+formula     C12H26;
+CAS         998-35-6;
+InChIKey    ISHSSTRAYNPQFX-UHFFFAOYSA-N;
+MW          170.340;      // g/mol
+Tc          636.91;      // K
+Pc          17.924;      // bar
+omega       0.5588;      // -
+Tb          472.90;      // K
+HvapTb      44763.2;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.0725217  1581.9055  -83.9238);
+    Trange        (200.0  492.9);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1042.1698 -1.1144433 0.00045390909);
+    Trange        (200.0  472.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.428606  0.00164321  0);
+    Trange        (200.0  472.9);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.456715;
+        B     1408.1555;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  472.9;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.517401;
+        D     -0.00182225;
+        E     0;
+        Tmin  200.0;
+        Tmax  472.9;
+    }
+}
+surfaceTension
+{
+    A     0.056444635;
+    B     0;
+    Tc    727.54;
+    n     1.60123;
+    Tmin  200.0;
+    Tmax  472.9;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-52.992774 1.3425722 -0.00083159052 2.0909623e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -295292.5;      // J/mol ideal gas
+    s_298     614.302;      // J/(mol K) absolute
+    vaporisation { dH_298 57392.0; }
+}
+groups
+{
+    unifac ( { group CH3; count 3; } { group CH2; count 8; } { group CH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 3; } { group CH2; count 8; } { group CH; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 3; } { group CH2; count 8; } { group CH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "nonane, 5-propyl-" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    dH_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

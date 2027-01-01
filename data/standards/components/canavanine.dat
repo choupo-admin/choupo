@@ -1,0 +1,31 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Canavanine  (C5H12N4O3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        canavanine;
+formula     C5H12N4O3;
+InChIKey    FSBIGDSBMBYOPN-VKHMYHEASA-N;
+MW          176.176;      // g/mol
+Tb          676.42;      // K
+HvapTb      84696.7;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.8423204  2419.315  -176.207);
+    Trange        (200.0  696.4);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (33.240842 0.65193633 -0.00026290894 -7.5379855e-09);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

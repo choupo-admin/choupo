@@ -1,0 +1,94 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-hydroxy-3-methoxybenzaldehyde  (C8H8O3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        3Methoxysalicylaldehyde;
+formula     C8H8O3;
+CAS         148-53-8;
+InChIKey    JJVNINGBHGBWJH-UHFFFAOYSA-N;
+MW          152.149;      // g/mol 
+// no Joback value: the groups below do not cover the whole molecule
+Tc          749.11;      // K
+Pc          46.657;      // bar
+omega       0.7793;      // -
+Tb          534.11;      // K
+HvapTb      55427.0;      // J/mol
+Tm          313.60;      // K
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.5958887  2076.099  -81.8182);
+    Trange        (313.6  554.1);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1557.5934 -1.2040672 0.00036168678);
+    Trange        (313.6  534.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.0745046  0.00156842  0);
+    Trange        (313.6  534.1);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -12.245741;
+        B     2202.3528;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  313.6;
+        Tmax  534.1;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.7187362;
+        D     -0.00028464;
+        E     0;
+        Tmin  313.6;
+        Tmax  534.1;
+    }
+}
+surfaceTension
+{
+    A     0.062197169;
+    B     0;
+    Tc    821.71;
+    n     0.740462;
+    Tmin  313.6;
+    Tmax  534.1;
+}
+groups
+{
+    unifac ( { group ACH; count 3; } { group AC; count 2; } { group ACOH; count 1; } { group CHO; count 1; } { group CH3O; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 3; } { group AC; count 2; } { group ACOH; count 1; } { group CHO; count 1; } { group CH3O; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group dCH_ring; count 3; } { group dC_ring; count 3; } { group OH_phenol; count 1; } { group O; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "3-methoxy-2-oxidanyl-benzaldehyde" "o-vanillin" "2-hydroxy-3-methoxybenzaldehyde" "6-formylguaiacol" "2-vanillin" "benzaldehyde, 2-hydroxy-3-methoxy-" "o-vanilline" "2-hydroxy-m-anisaldehyde" "m-anisaldehyde, 2-hydroxy-" "orthovanilline" "6-formyl-2-methoxyphenol" "3-methoxy-2-hydroxybenzaldehyde" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    Tm { origin measured; source "doi:10.1016/j.fluid.2004.12.012"; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

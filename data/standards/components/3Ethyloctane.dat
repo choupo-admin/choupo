@@ -1,0 +1,106 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3-Ethyloctane  (C10H22)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        3Ethyloctane;
+formula     C10H22;
+CAS         5881-17-4;
+InChIKey    OEYGTUAKNZFCDJ-UHFFFAOYSA-N;
+MW          142.286;      // g/mol
+Tc          605.57;      // K
+Pc          21.236;      // bar
+omega       0.4666;      // -
+Tb          436.29;      // K
+HvapTb      40015.7;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.9115674  1389.322  -80.5878);
+    Trange        (210.0  456.3);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1043.1573 -1.1664037 0.00049653339);
+    Trange        (210.0  436.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.2383732  0.00167098  0);
+    Trange        (210.0  436.3);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.143415;
+        B     1192.3084;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  210.0;
+        Tmax  436.3;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.5209146;
+        D     -0.00194652;
+        E     0;
+        Tmin  210.0;
+        Tmax  436.3;
+    }
+}
+surfaceTension
+{
+    A     0.059353376;
+    B     0;
+    Tc    671.22;
+    n     1.57539;
+    Tmin  210.0;
+    Tmax  436.3;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-7.884 0.95976 -0.0005234 1.073e-07);
+    Trange        (200 1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -255010.0;      // J/mol ideal-gas
+    s_298     536.0;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group CH3; count 3; } { group CH2; count 6; } { group CH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 3; } { group CH2; count 6; } { group CH; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 3; } { group CH2; count 6; } { group CH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "octane, 3-ethyl-" "3-ethyl octane" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=30880.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

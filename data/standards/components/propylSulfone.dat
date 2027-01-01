@@ -1,0 +1,93 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: di-propyl sulfone  (C6H14O2S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        propylSulfone;
+formula     C6H14O2S;
+CAS         598-03-8;
+InChIKey    JEXYCADTAFPULN-UHFFFAOYSA-N;
+MW          150.236;      // g/mol 
+// no Joback value: the groups below do not cover the whole molecule
+Tb          524.14;      // K
+HvapTb      53203.6;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.6233031  2107.7929  -67.6658);
+    Trange        (310.0  544.1);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1358.4011 -1.1966722 0.00040019447);
+    Trange        (310.0  524.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.1137737  0.00173192  0);
+    Trange        (310.0  524.1);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -12.849628;
+        B     2205.9631;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  310.0;
+        Tmax  524.1;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.4888464;
+        D     -0.00121928;
+        E     0;
+        Tmin  310.0;
+        Tmax  524.1;
+    }
+}
+surfaceTension
+{
+    A     0.057278666;
+    B     0;
+    Tc    806.36;
+    n     1.21425;
+    Tmin  310.0;
+    Tmax  524.1;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (10.025868 0.70046875 -0.00037135295 6.4980193e-08);
+    Trange        (298.15  1000);
+}
+groups
+{
+    unifac ( { group CH3; count 2; } { group CH2; count 2; } { group CH2SuCH2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 2; } { group _CH2_2SU; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group CH2; count 4; } { group dO_oth; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1-propylsulfonylpropane" "dipropyl sulfone" "propane, 1,1'-sulfonylbis-" "dipropyl sulphone" "di-n-propyl sulfone" "(propylsulfonyl)propane" "propyl sulfone (8ci)" "propane,1'-sulfonylbis-" "1-(propylsulfonyl)propane" "propane,1,1'-sulfonylbis-" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

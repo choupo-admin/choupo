@@ -1,0 +1,30 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,4-bis-(octylamino)-9,10-anthraquinone  (C30H42N2O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        14BisOctylamino910Anthraquinone;
+formula     C30H42N2O2;
+InChIKey    KMXFRCYPNDOWHZ-UHFFFAOYSA-N;
+MW          462.678;      // g/mol
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  6.7938427  0.00018467  0);
+    Trange        (390.0  550.0);
+}
+surfaceTension
+{
+    A     0.093519761;
+    B     0;
+    Tc    1153.85;
+    n     3.47222;
+    Tmin  390.0;
+    Tmax  550.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

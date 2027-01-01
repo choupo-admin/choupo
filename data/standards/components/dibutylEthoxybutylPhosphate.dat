@@ -1,0 +1,83 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Dibutyl ethoxybutyl phosphate  (C14H31O5P)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        dibutylEthoxybutylPhosphate;
+formula     C14H31O5P;
+InChIKey    XGWQSRFFKSAKGU-UHFFFAOYSA-N;
+MW          310.371;      // g/mol
+Tb          611.10;      // K
+HvapTb      63508.6;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.4623271  2235.888  -109.397);
+    Trange        (200.0  631.1);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1289.8097 -1.1163002 0.00036953001);
+    Trange        (200.0  611.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  6.0364445  0.00099943  0);
+    Trange        (200.0  611.1);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -12.207707;
+        B     2048.5281;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  611.1;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.668608;
+        D     -0.00100055;
+        E     0;
+        Tmin  200.0;
+        Tmax  611.1;
+    }
+}
+surfaceTension
+{
+    A     0.05538353;
+    B     0;
+    Tc    940.15;
+    n     1.69989;
+    Tmin  200.0;
+    Tmax  611.1;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (14.203142 1.4492436 -0.00072726273 1.0837869e-07);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence project; }
+}

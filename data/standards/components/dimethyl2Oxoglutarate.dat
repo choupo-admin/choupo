@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: dimethyl 2-oxoglutarate  (C7H10O5, CAS 13192-04-6)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        dimethyl2Oxoglutarate;
+formula     C7H10O5;
+CAS         13192-04-6;
+InChIKey    TXIXSLPEABAEHP-UHFFFAOYSA-N;
+MW          174.152;      // g/mol
+Tc          719.12;      // K
+Pc          30.289;      // bar
+omega       0.7962;      // -
+Tb          530.07;      // K
+HvapTb      52736.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (54.702 0.53124 -0.0001491 -5.114e-08);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 2; } { group CH2CO; count 1; } { group CH2COO; count 1; } { group COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2CO; count 1; } { group CH2COO; count 1; } { group COO; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group CH2; count 2; } { group CdO; count 1; } { group COO; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "dimethyl 2-oxidanylidenepentanedioate" "dimethyl " "a-ketoglutarate" "dimethyl 2-oxopentanedioate" "dimethyl 2-ketoglutarate" "2-oxopentanedioic acid, dimethyl ether" "dimethyl-alpha-ketoglutarate" "2-oxoglutaric acid dimethyl ester" "2-ketoglutaric acid dimethyl ester" "2-oxopentanedioic acid dimethyl ester" "glutaric acid, 2-oxo-, dimethyl ester" "pentanedioic acid, 2-oxo-, dimethyl ester" "pentanedioic acid,2-oxo-, 1,5-dimethyl ester" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -934950.0;      // J/mol ideal-gas
+    s_298     557.93;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-741600.0"; }
+}

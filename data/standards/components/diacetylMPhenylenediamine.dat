@@ -1,0 +1,44 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Diacetyl-m-phenylenediamine  (C10H12N2O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        diacetylMPhenylenediamine;
+formula     C10H12N2O2;
+InChIKey    UQVKNKXDSWRQJE-UHFFFAOYSA-N;
+MW          192.218;      // g/mol
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1879.002 -2.1662406 0.00084908855);
+    Trange        (470.0  550.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.6552009  0.00090445  0);
+    Trange        (470.0  550.0);
+}
+surfaceTension
+{
+    A     0.094163679;
+    B     0;
+    Tc    1153.85;
+    n     2.18971;
+    Tmin  470.0;
+    Tmax  550.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-22.796301 0.92009171 -0.00061363439 1.5628157e-07);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: brn 2660504  (C17H18F3N, CAS 62064-66-8)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        brn2660504;
+formula     C17H18F3N;
+CAS         62064-66-8;
+InChIKey    FSLXHGVLOIOQJK-UHFFFAOYSA-N;
+MW          293.332;      // g/mol
+Tc          903.75;      // K
+Pc          18.937;      // bar
+omega       0.8097;      // -
+Tb          691.21;      // K
+HvapTb      60951.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-75.168 1.64482 -0.00116916 3.159e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group ACH; count 9; } { group AC; count 1; } { group ACCH2; count 2; } { group CHNH; count 1; } { group CF3; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH; count 1; } { group ACH; count 9; } { group AC; count 2; } { group ACCH2; count 1; } { group CH2NH; count 1; } { group CF3; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH2; count 2; } { group CH; count 1; } { group C; count 1; } { group dCH_ring; count 9; } { group dC_ring; count 3; } { group F; count 3; } { group NH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "n-(phenylmethyl)-1-[3-(trifluoromethyl)phenyl]propan-2-amine" "n-benzyl-alpha-methyl-m-trifluoromethylphenethylamine" "phenethylamine, n-benzyl-alpha-methyl-m-trifluoromethyl-" "agn-pc-03vh0w" "n-benzyl-1-[3-(trifluoromethyl)phenyl]propan-2-amine" "n-benzyl-alpha-methyl-m-trifluoromethyl phenethylamine" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -481510.0;      // J/mol ideal-gas
+    s_298     686.55;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence indicative; notes "Joback runs 40-60 K high here"; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-187190.0"; }
+}

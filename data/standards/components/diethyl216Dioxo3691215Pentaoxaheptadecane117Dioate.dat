@@ -1,0 +1,51 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: diethyl 2,16-dioxo-3,6,9,12,15-pentaoxaheptadecane-1,17-dioate  (C16H26O11)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        diethyl216Dioxo3691215Pentaoxaheptadecane117Dioate;
+formula     C16H26O11;
+InChIKey    ZGOFFYHWTWZWLV-UHFFFAOYSA-N;
+MW          394.373;      // g/mol
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1625.0138 -1.5289188 0.00053342395);
+    Trange        (320.0  550.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  6.2609077  0.00126876  0);
+    Trange        (320.0  550.0);
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.7496232;
+        D     -0.00022199;
+        E     0;
+        Tmin  320.0;
+        Tmax  550.0;
+    }
+}
+surfaceTension
+{
+    A     0.079226038;
+    B     0;
+    Tc    1153.85;
+    n     2.14562;
+    Tmin  320.0;
+    Tmax  550.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+}

@@ -1,0 +1,30 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1-benzoyl-3-(4-chlorophenyl)urea  (C14H11ClN2O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        1Benzoyl34ChlorophenylUrea;
+formula     C14H11ClN2O2;
+InChIKey    MQYMKWNLXXZZBH-UHFFFAOYSA-N;
+MW          274.704;      // g/mol
+surfaceTension
+{
+    A     0.091180805;
+    B     0;
+    Tc    1153.85;
+    n     2.41445;
+    Tmin  510.0;
+    Tmax  550.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-38.548219 1.2164025 -0.00090582356 2.6451373e-07);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

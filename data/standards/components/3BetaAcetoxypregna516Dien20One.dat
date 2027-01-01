@@ -1,0 +1,47 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3.beta.-acetoxypregna-5,16-dien-20-one  (C23H32O3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        3BetaAcetoxypregna516Dien20One;
+formula     C23H32O3;
+InChIKey    MZWRIOUCMXPLKV-RFOVXIPZSA-N;
+MW          356.506;      // g/mol
+Tc          902.76;      // K
+Pc          14.272;      // bar
+omega       0.8896;      // -
+Tb          711.96;      // K
+HvapTb      69578.8;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.0457088  2276.3812  -148.498);
+    Trange        (430.0  732.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  6.2189128  0.0006116  0);
+    Trange        (430.0  712.0);
+}
+surfaceTension
+{
+    A     0.04727557;
+    B     0;
+    Tc    1095.32;
+    n     1.41171;
+    Tmin  430.0;
+    Tmax  712.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

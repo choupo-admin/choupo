@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1-naphthalenecarboxylic acid, 3,4-dihydro-  (C11H10O2, CAS 3333-23-1)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        1NaphthalenecarboxylicAcid34Dihydro;
+formula     C11H10O2;
+CAS         3333-23-1;
+InChIKey    JNPFDSPGHQBUPF-UHFFFAOYSA-N;
+MW          174.199;      // g/mol
+Tc          891.58;      // K
+Pc          36.290;      // bar
+omega       0.7919;      // -
+Tb          648.27;      // K
+HvapTb      61530.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-61.34 1.0135 -0.0007608 2.252e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH2; count 1; } { group CH=C; count 1; } { group ACH; count 4; } { group AC; count 1; } { group ACCH2; count 1; } { group COOH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH=C; count 1; } { group ACH; count 4; } { group AC; count 2; } { group COOH; count 1; } { group c-CH2; count 2; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2_ring; count 2; } { group dCH_ring; count 5; } { group dC_ring; count 3; } { group COOH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "3,4-dihydronaphthalene-1-carboxylic acid" "3,4-dihydro-.alpha.-naphthoic acid" "3,4-dihydro-1-naphthoicacid" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -262290.0;      // J/mol ideal-gas
+    s_298     453.49;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence indicative; notes "Joback runs 40-60 K high here"; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-122700.0"; }
+}

@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: (trimethylsilyl)acetic acid  (C5H12O2Si, CAS 2345-38-2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        trimethylsilylAceticAcid;
+formula     C5H12O2Si;
+CAS         2345-38-2;
+InChIKey    JDMMZVAKMAONFU-UHFFFAOYSA-N;
+jobackIncomplete   true;   // group atoms do not close the formula
+MW          132.234;      // g/mol 
+// no Joback value: the groups below do not cover the whole molecule
+groups
+{
+    unifac ( { group CH3; count 3; } { group CH2; count 1; } { group COOH; count 1; } { group Si; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group CH3; count 3; } { group CH2; count 1; } { group COOH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2-trimethylsilylethanoic acid" "acetic acid, (trimethylsilyl)-" "trimethylsilylacetic acid" "2-trimethylsilylacetic acid" "acetic acid, 2-(trimethylsilyl)-" "(trimethylsilyl)acetate" "2-(trimethylsilyl)acetic acid" "jdmmzvakmaonfu-uhfffaoysa-" "aceticacid, (trimethylsilyl)- (7ci,8ci,9ci);(trimethylsilyl)acetic acid;" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

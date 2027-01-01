@@ -1,0 +1,30 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: alanine, 3-triazolyl-  (C5H8N4O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        alanine3Triazolyl;
+formula     C5H8N4O2;
+InChIKey    YCHNJQXUYMPHNB-BYPYZUCNSA-N;
+MW          156.145;      // g/mol
+Tc          1019.67;      // K
+Pc          64.308;      // bar
+omega       1.1398;      // -
+Tb          746.35;      // K
+HvapTb      60925.4;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.5395251  2185.8624  -127.793);
+    Trange        (200.0  766.3);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+}

@@ -1,0 +1,106 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: methane, N-cyanomethylmethylamino-  (C4H8N2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        dimethylaminoAcetonitrile;
+formula     C4H8N2;
+CAS         926-64-7;
+InChIKey    PLXBWEPPAAQASG-UHFFFAOYSA-N;
+MW          84.122;      // g/mol
+Tc          594.99;      // K
+Pc          37.684;      // bar
+omega       0.4281;      // -
+Tb          405.02;      // K
+HvapTb      37955.2;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.3569173  1566.5859  -44.9868);
+    Trange        (200.0  425.0);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1236.4529 -1.3593313 0.00057873473);
+    Trange        (200.0  405.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.7491736  0.00138216  0);
+    Trange        (200.0  405.0);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.338212;
+        B     1237.9171;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  405.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.2137814;
+        D     -0.00201638;
+        E     0;
+        Tmin  200.0;
+        Tmax  405.0;
+    }
+}
+surfaceTension
+{
+    A     0.076165819;
+    B     0;
+    Tc    623.11;
+    n     1.3467;
+    Tmin  200.0;
+    Tmax  405.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-15.990005 0.5432103 -0.00033810739 7.8871491e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   106520.0;      // J/mol ideal-gas
+    s_298     333.99;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH3N; count 1; } { group CH2CN; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH3N; count 1; } { group CH2CN; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group CH2; count 1; } { group N; count 1; } { group CN; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2-(dimethylamino)ethanenitrile" "dimethylaminoacetonitrile" "acetonitrile, (dimethylamino)-" "n-(cyanomethyl)dimethylamine" "n,n-dimethylglycinonitrile" "2-dimethylaminoacetonitrile" "glycinonitrile, n,n-dimethyl-" "dimethylcyanocacetamide" "glycinonitrile,n-dimethyl-" "(dimethylamino)acetonitrile hcl" "dimethyylaminoacetonitrile" "(dimethylamino)acetonitrile monohydrochloride" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=226760.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

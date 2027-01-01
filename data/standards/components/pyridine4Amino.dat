@@ -1,0 +1,41 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyridine, 4-amino-  (C5H6N2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        pyridine4Amino;
+formula     C5H6N2;
+InChIKey    NUKYPUAOHBNCPY-UHFFFAOYSA-N;
+MW          94.117;      // g/mol
+Tb          591.79;      // K
+HvapTb      67669.0;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.8395383  2315.17  -112.842);
+    Trange        (440.0  611.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.6999174  0.0017845  0);
+    Trange        (440.0  591.8);
+}
+surfaceTension
+{
+    A     0.066998517;
+    B     0;
+    Tc    910.45;
+    n     0.761131;
+    Tmin  440.0;
+    Tmax  591.8;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

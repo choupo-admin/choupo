@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3,6-Diazaoctane-4,5-dithione, 1,8-dihydroxy-  (C6H12N2O2S2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        36Diazaoctane45Dithione18Dihydroxy;
+formula     C6H12N2O2S2;
+InChIKey    POHRRIXAXBVBFW-UHFFFAOYSA-N;
+MW          208.294;      // g/mol
+surfaceTension
+{
+    A     0.2087389;
+    B     0;
+    Tc    1153.85;
+    n     3.89682;
+    Tmin  200.0;
+    Tmax  550.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

@@ -7,7 +7,7 @@ An INDEX: the names themselves are in one file per family (each under 30 000 byt
 free assistant can read it whole).  Open ONLY the file the question needs and search it.
 The engine finds a record by its name, and you never copy a parameter value.
 
-* A component name that is not in `catalogue-components.md` is not in the standard catalogue (a predicted record may exist: `speciesTables ( predicted );`, docs/ai/components.md): say so and
+* A component name that is not in `catalogue-components.md` is not a reviewed compound.  Search `data/standards/componentIndex.tsv`: it may have a record of predicted values (docs/ai/components.md).  If not, say so and
   follow the brief's section 6.  Names are case-sensitive.
 * A pair `a-b` is ONE record, listed once, in the file of its model.  Search for BOTH
   component names before saying a pair is missing.  In a case the entry is `a-b { }`.
@@ -17,7 +17,7 @@ The engine finds a record by its name, and you never copy a parameter value.
 
 | Question | File (a full link) | Holds |
 |---|---|---|
-| Components and aliases | [`catalogue-components.md`](https://github.com/choupo-admin/choupo/blob/main/docs/ai/catalogue-components.md) | every component name (case-sensitive), its formula, `*` when it has no UNIFAC groups, and the aliases |
+| Components and aliases | [`catalogue-components.md`](https://github.com/choupo-admin/choupo/blob/main/docs/ai/catalogue-components.md) | every reviewed component name (case-sensitive), its formula, `*` when it has no UNIFAC groups, and the aliases |
 | NRTL pairs | [`catalogue-nrtl.md`](https://github.com/choupo-admin/choupo/blob/main/docs/ai/catalogue-nrtl.md) | binary pairs of `model NRTL;` |
 | Wilson pairs | [`catalogue-wilson.md`](https://github.com/choupo-admin/choupo/blob/main/docs/ai/catalogue-wilson.md) | binary pairs of `model Wilson;` (one liquid phase only) |
 | UNIQUAC pairs | [`catalogue-uniquac.md`](https://github.com/choupo-admin/choupo/blob/main/docs/ai/catalogue-uniquac.md) | binary pairs of `model UNIQUAC;` |
@@ -25,5 +25,5 @@ The engine finds a record by its name, and you never copy a parameter value.
 | Aqueous species and electrolyte parameters | [`catalogue-electrolytes.md`](https://github.com/choupo-admin/choupo/blob/main/docs/ai/catalogue-electrolytes.md) | ions and dissolved neutrals, eNRTL, Pitzer, Edwards-Pitzer, solution records (pack `electrolytes`) |
 | Equations of state and design names | [`catalogue-eos.md`](https://github.com/choupo-admin/choupo/blob/main/docs/ai/catalogue-eos.md) | SRK, Peng-Robinson and Lee-Kesler-Ploecker kij, reference (Helmholtz) equations, utilities, materials, packings, membranes, adsorbents |
 
-Counts: 691 components (250 without UNIFAC groups), 251 aqueous species.
+Counts: 691 reviewed components (228 without UNIFAC groups), 251 aqueous species.
 Pairs: NRTL 794; UNIQUAC 379; Wilson 790; Henry constants (solute-solvent) 488; SRK kij 1; Peng-Robinson kij 1; Lee-Kesler-Ploecker kij 131; eNRTL (cation-anion) 48; Solution records (solute-solvent) 30.

@@ -1,0 +1,31 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Butanesulfinic acid  (C4H10O2S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        butanesulfinicAcid;
+formula     C4H10O2S;
+InChIKey    DCBILZQETXFXAY-UHFFFAOYSA-N;
+MW          122.182;      // g/mol
+Tb          510.46;      // K
+HvapTb      57160.3;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.9685125  2149.503  -77.3402);
+    Trange        (200.0  530.5);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1467.9251 -1.2794832 0.00043768754);
+    Trange        (200.0  510.5);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+}

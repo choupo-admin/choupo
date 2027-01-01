@@ -1,0 +1,108 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-[2-[2-(octyloxy)ethoxy]ethoxy]ethanol  (C14H30O4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        octyltriglycol;
+formula     C14H30O4;
+CAS         19327-38-9;
+InChIKey    XIVLVYLYOMHUGB-UHFFFAOYSA-N;
+MW          262.390;      // g/mol
+Tc          762.95;      // K
+Pc          15.735;      // bar
+omega       1.2233;      // -
+Tb          615.82;      // K
+HvapTb      63025.3;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.3516893  2175.8187  -115.173);
+    Trange        (260.0  635.8);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1208.9739 -0.91985348 0.00027080605);
+    Trange        (260.0  615.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  6.4574496  -0.001568576  4.0764e-06);
+    Trange        (260.0  615.8);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -13.476252;
+        B     2707.9756;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  260.0;
+        Tmax  615.8;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.6292988;
+        D     -0.00064606;
+        E     0;
+        Tmin  260.0;
+        Tmax  615.8;
+    }
+}
+surfaceTension
+{
+    A     0.055899615;
+    B     0;
+    Tc    947.42;
+    n     1.44522;
+    Tmin  260.0;
+    Tmax  615.8;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-13.935858 1.5571439 -0.00086705276 1.7332384e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -850621.0;      // J/mol ideal gas
+    s_298     842.202;      // J/(mol K) absolute
+    vaporisation { dH_298 99234.0; }
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2; count 9; } { group CH2O; count 2; } { group C2H5O2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 10; } { group OH_p; count 1; } { group CH2O; count 3; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH2; count 13; } { group OH; count 1; } { group O; count 3; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2-[2-(2-octoxyethoxy)ethoxy]ethanol" "triethylene glycol monooctyl ether" "octyl triethylene glycol ether" "c8e3" "triethylene glycol monooctyl ether solution" "triethyleneglycol monooctyl ether 1 mm solution" "2-[2-(2-octyloxyethoxy)ethoxy]ethan-1-ol" "(ooe)3e" "n-octyl(oxyethylene)(3)ethanol" "ethanol, 2-(2-(2-(octyloxy)ethoxy)ethoxy)-" "aduxol hex03;c8e3;triethylene glycol mono-n-octyl ether;triethylene glycol monooctylether;triethylene glycol octyl ether;" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin fitted; method "law fitted to published measurements"; source "doi:10.1021/acs.jced.5b00051"; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    dH_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

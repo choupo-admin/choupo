@@ -1,0 +1,54 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,4-anthraquinone  (C14H8O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        14Anthraquinone;
+formula     C14H8O2;
+InChIKey    LSOTZYUVGZKSHR-UHFFFAOYSA-N;
+MW          208.216;      // g/mol
+Tc          948.55;      // K
+Pc          33.724;      // bar
+omega       0.7352;      // -
+Tb          687.75;      // K
+HvapTb      62836.7;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.9604516  2253.9052  -117.827);
+    Trange        (510.0  707.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.2991825  0.00143346  0);
+    Trange        (510.0  687.8);
+}
+surfaceTension
+{
+    A     0.058239073;
+    B     0;
+    Tc    1058.08;
+    n     0.93535;
+    Tmin  510.0;
+    Tmax  687.8;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-69.499282 1.2121551 -0.00099973154 3.3077792e-07);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

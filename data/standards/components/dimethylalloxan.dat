@@ -1,0 +1,44 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Dimethylalloxan  (C6H6N2O4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        dimethylalloxan;
+formula     C6H6N2O4;
+InChIKey    KUCNNTLJQCDKEI-UHFFFAOYSA-N;
+MW          170.124;      // g/mol
+Tc          846.05;      // K
+Pc          46.277;      // bar
+omega       0.8693;      // -
+Tb          611.37;      // K
+HvapTb      62257.9;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.4109136  2230.4652  -105.045);
+    Trange        (530.0  631.4);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.271519;
+        B     1904.3552;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  530.0;
+        Tmax  611.4;
+    }
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+}

@@ -1,0 +1,45 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Acetamide, 2-(benzoyloxy)-N-[2-hydroxy-1,1-bis(hydroxymethyl)ethyl]-  (C13H17NO6)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        acetamide2BenzoyloxyN2Hydroxy11BisHydroxymethylEthyl;
+formula     C13H17NO6;
+InChIKey    MSMHOCZOEWMZOH-UHFFFAOYSA-N;
+MW          283.280;      // g/mol
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (2393.9087 -3.5991539 0.0018510458);
+    Trange        (200.0  550.0);
+}
+surfaceTension
+{
+    A     0.26467557;
+    B     0;
+    Tc    1153.85;
+    n     4.3791;
+    Tmin  200.0;
+    Tmax  550.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (10.316939 1.2073015 -0.00072162633 1.5077051e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -1008476.5;      // J/mol ideal gas
+    s_298     719.779;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+}

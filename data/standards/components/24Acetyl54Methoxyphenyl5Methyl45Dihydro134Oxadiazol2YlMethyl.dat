@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-((4-acetyl-5-(4-methoxyphenyl)-5-methyl-4,5-dihydro-1,3,4-oxadiazol-2-yl)methylthio)-3-o-tolylquinazolin-4(3H)-one  (C28H26N4O4S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        24Acetyl54Methoxyphenyl5Methyl45Dihydro134Oxadiazol2YlMethyl;
+formula     C28H26N4O4S;
+InChIKey    CACMNGAVFRIFEO-UHFFFAOYSA-N;
+MW          514.600;      // g/mol
+surfaceTension
+{
+    A     0.17250262;
+    B     0;
+    Tc    1153.85;
+    n     4.4467;
+    Tmin  200.0;
+    Tmax  550.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+}

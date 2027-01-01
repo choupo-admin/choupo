@@ -1,0 +1,106 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-chloro-2-methylbutane  (C5H11Cl)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        2Chloro2Methylbutane;
+formula     C5H11Cl;
+CAS         594-36-5;
+InChIKey    CRNIHJHMEQZAAS-UHFFFAOYSA-N;
+MW          106.593;      // g/mol
+Tc          545.63;      // K
+Pc          33.960;      // bar
+omega       0.2248;      // -
+Tb          356.58;      // K
+HvapTb      31779.7;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.9420766  1186.8409  -55.0681);
+    Trange        (210.0  376.6);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1206.2086 -1.3064713 0.00055690579);
+    Trange        (210.0  356.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.745185  0.00153888  0);
+    Trange        (210.0  356.6);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -10.702726;
+        B     961.25934;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  210.0;
+        Tmax  356.6;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.6757312;
+        D     -0.00206024;
+        E     0;
+        Tmin  210.0;
+        Tmax  356.6;
+    }
+}
+surfaceTension
+{
+    A     0.068366194;
+    B     0;
+    Tc    548.58;
+    n     1.43382;
+    Tmin  210.0;
+    Tmax  356.6;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-13.239 0.61146 -0.0004404 1.292e-07);
+    Trange        (200 1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -171020.0;      // J/mol ideal-gas
+    s_298     345.31;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group CH3; count 3; } { group CH2; count 1; } { group CCl; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 3; } { group CH2; count 1; } { group CCl; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 3; } { group CH2; count 1; } { group C; count 1; } { group Cl; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2-chloranyl-2-methyl-butane" "tert-amyl chloride" "tert-pentyl chloride" "butane, 2-chloro-2-methyl-" "2-methyl-2-chlorobutane" "1,1-dimethylpropyl chloride" "tertiary pentyl chloride" "t-pentyl chloride" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-17870.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

@@ -1,0 +1,44 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyrimidine, 5-butyl-4,6-dihydroxy-  (C8H12N2O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        pyrimidine5Butyl46Dihydroxy;
+formula     C8H12N2O2;
+InChIKey    HRZKELYGCGVSLJ-UHFFFAOYSA-N;
+MW          168.196;      // g/mol
+Tc          945.20;      // K
+Pc          54.465;      // bar
+omega       1.0242;      // -
+Tb          689.45;      // K
+HvapTb      71542.2;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.3120977  2358.9617  -141.669);
+    Trange        (200.0  709.5);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -16.540424;
+        B     4211.6069;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  689.5;
+    }
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+}

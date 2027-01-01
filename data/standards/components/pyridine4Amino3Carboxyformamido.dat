@@ -1,0 +1,35 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyridine, 4-amino-3-carboxyformamido-  (C7H7N3O3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        pyridine4Amino3Carboxyformamido;
+formula     C7H7N3O3;
+InChIKey    FMQMOKQLMRYORB-UHFFFAOYSA-N;
+MW          181.151;      // g/mol
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (2450.7924 -3.5964074 0.0018168766);
+    Trange        (200.0  550.0);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (7.9717734 0.57705994 -0.0003530624 6.8735256e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -333959.5;      // J/mol ideal gas
+    s_298     441.336;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+}

@@ -1,0 +1,69 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pentafluoroethanesulfinyl chloride  (C2ClF5OS)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        pentafluoroethanesulfinylChloride;
+formula     C2ClF5OS;
+InChIKey    RZLULIUCEPJQNF-UHFFFAOYSA-N;
+MW          202.521;      // g/mol
+Tb          332.46;      // K
+HvapTb      30195.1;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.117988  1185.0998  -44.2733);
+    Trange        (200.0  352.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.8098179  0.00162367  0);
+    Trange        (200.0  332.5);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.108992;
+        B     1203.8004;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  332.5;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.7631844;
+        D     -0.00261483;
+        E     0;
+        Tmin  200.0;
+        Tmax  332.5;
+    }
+}
+surfaceTension
+{
+    A     0.17758986;
+    B     0;
+    Tc    511.48;
+    n     2.56354;
+    Tmin  200.0;
+    Tmax  332.5;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

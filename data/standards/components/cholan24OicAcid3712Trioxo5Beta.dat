@@ -1,0 +1,38 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: cholan-24-oic acid, 3,7,12-trioxo-, (5.beta.)-  (C24H34O5, CAS 81-23-2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        cholan24OicAcid3712Trioxo5Beta;
+formula     C24H34O5;
+CAS         81-23-2;
+InChIKey    OHXPGWPVLFPUSM-UHFFFAOYSA-N;
+MW          402.531;      // g/mol 
+// Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-215.458 2.89556 -0.0021734 7.22e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 3; } { group CH2; count 6; } { group CH; count 6; } { group C; count 2; } { group CH2CO; count 3; } { group COOH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 3; } { group CH2; count 2; } { group CH; count 1; } { group CH2CO; count 3; } { group COOH; count 1; } { group c-CH2; count 4; } { group c-CH; count 5; } { group c-C; count 2; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 3; } { group CH2; count 2; } { group CH; count 1; } { group CH2_ring; count 7; } { group CH_ring; count 5; } { group C_ring; count 2; } { group CdO_ring; count 3; } { group COOH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "4-[10,13-dimethyl-3,7,12-tris(oxidanylidene)-1,2,4,5,6,8,9,11,14,15,16,17-dodecahydrocyclopenta[a]phenanthren-17-yl]pentanoic acid" "4-(10,13-dimethyl-3,7,12-trioxoperhydrocyclopenta[a]phenanthren-17-yl)pentanoic acid" "agn-pc-00hpql" "3,7,12-trioxocholan-24-oic acid" "(5beta,14beta,17alpha)-3,7,12-trioxocholan-24-oic acid" "(4r)-4-[(5r,8s,9r,10s,13r,14s,17r)-10,13-dimethyl-3,7,12-trioxo-1,2,4,5,6,8,9,11,14,15,16,17-dodecahydrocyclopenta[a]phenanthren-17-yl]pentanoic acid" "4-(10,13-dimethyl-3,7,12-trioxo-1,2,4,5,6,8,9,11,14,15,16,17-dodecahydrocyclopenta[a]phenanthren-17-yl)pentanoic acid" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -1077480.0;      // J/mol ideal-gas
+    s_298     648.62;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-414530.0"; }
+}

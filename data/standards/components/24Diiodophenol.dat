@@ -1,0 +1,71 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,4-Diiodophenol  (C6H4I2O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        24Diiodophenol;
+formula     C6H4I2O;
+InChIKey    DAHRRUMUNVQEOB-UHFFFAOYSA-N;
+MW          345.905;      // g/mol
+Tc          927.41;      // K
+Pc          53.047;      // bar
+omega       0.5141;      // -
+Tb          625.42;      // K
+HvapTb      60493.2;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.2738537  2255.0889  -97.0659);
+    Trange        (350.0  645.4);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -12.239565;
+        B     2572.6521;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  350.0;
+        Tmax  625.4;
+    }
+}
+surfaceTension
+{
+    A     0.084825699;
+    B     0;
+    Tc    962.18;
+    n     1.30929;
+    Tmin  350.0;
+    Tmax  625.4;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-4.8062701 0.67327037 -0.00059742898 2.0994209e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   95138.0;      // J/mol ideal gas
+    s_298     410.390;      // J/(mol K) absolute
+    vaporisation { dH_298 79554.0; }
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    dH_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+}

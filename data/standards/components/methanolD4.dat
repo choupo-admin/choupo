@@ -1,0 +1,24 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: methanol-d4  (CD4O, CAS 811-98-3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        methanolD4;
+formula     CD4O;
+CAS         811-98-3;
+InChIKey    OKKJLVBELUTLKV-MZCSYVLQSA-N;
+jobackIncomplete   true;   // group atoms do not close the formula
+MW          36.0664;      // g/mol 
+// no Joback value: the groups below do not cover the whole molecule
+groups
+{
+    unifac ( { group CH3OH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3OH; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group OH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "trideuterio(deuteriooxy)methane" "tetradeuteromethanol" "methanol-12c,d4" "methyl-d3 alcohol d" "methyl-12c-d3 alcohol-d" "methyl alcohol-d4" "methan-d3-ol-d" "perdeuteromethanol" "deuterated methanol" "(2h4)methanol" "methanol-d4 >99.8 atom % d 0.03% tms" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,4-piperazinedipropionitrile  (C10H16N4, CAS 4159-11-9)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        14Piperazinedipropionitrile;
+formula     C10H16N4;
+CAS         4159-11-9;
+InChIKey    QXQYJEMSNUMUPO-UHFFFAOYSA-N;
+MW          192.266;      // g/mol
+Tc          883.25;      // K
+Pc          23.935;      // bar
+omega       0.9280;      // -
+Tb          673.12;      // K
+HvapTb      63290.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-54.886 1.239 -0.0009126 2.676e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH2; count 4; } { group CH2N; count 2; } { group CH2CN; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 2; } { group CH2N; count 2; } { group CH2CN; count 2; } { group c-CH2; count 2; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2; count 4; } { group CH2_ring; count 4; } { group N; count 2; } { group CN; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "3-[4-(2-cyanoethyl)piperazin-1-yl]propanenitrile" "1,4-piperazinedipropanenitrile" "1,4-bis(2-cyanoethyl)piperazine" "bis(cyanoethyl)piperazine" "3-[4-(2-cyano-ethyl)-piperazin-1-yl]-propionitrile" "piperazine-1,4-dipropiononitrile" "3,3'-piperazine-1,4-diyldipropanenitrile" "3,3'-piperazine-1,4-diylbis(propionitrile)" "3-[4-(2-cyanoethyl)piperazinyl]propanenitrile" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   302070.0;      // J/mol ideal-gas
+    s_298     561.91;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence indicative; notes "Joback runs 40-60 K high here"; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=577600.0"; }
+}

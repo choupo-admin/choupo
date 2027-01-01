@@ -1,0 +1,24 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: aniline, 3-sulphamoyl-  (C6H8N2O2S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        aniline3Sulphamoyl;
+formula     C6H8N2O2S;
+InChIKey    JPVKCHIPRSQDKL-UHFFFAOYSA-N;
+MW          172.202;      // g/mol
+Tb          696.14;      // K
+HvapTb      76406.5;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.4643092  2413.8053  -154.752);
+    Trange        (200.0  716.1);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+}

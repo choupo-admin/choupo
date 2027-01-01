@@ -1,0 +1,30 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: quinazoline, 5-fluoro-3,4-dihydro-4-hydroxy-  (C8H7FN2O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        quinazoline5Fluoro34Dihydro4Hydroxy;
+formula     C8H7FN2O;
+InChIKey    VBPXEKJPOHSJCA-UHFFFAOYSA-N;
+MW          166.155;      // g/mol
+Tc          865.89;      // K
+Pc          49.524;      // bar
+omega       1.0251;      // -
+Tb          635.49;      // K
+HvapTb      59345.2;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.1028003  2186.9461  -101.714);
+    Trange        (200.0  655.5);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+}

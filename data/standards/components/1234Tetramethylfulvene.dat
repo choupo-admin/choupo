@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,2,3,4-tetramethylfulvene  (C10H14, CAS 76089-59-3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        1234Tetramethylfulvene;
+formula     C10H14;
+CAS         76089-59-3;
+InChIKey    RYLMKTLFCIGRQD-UHFFFAOYSA-N;
+MW          134.222;      // g/mol
+Tc          666.36;      // K
+Pc          26.735;      // bar
+omega       0.4140;      // -
+Tb          465.75;      // K
+HvapTb      41811.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (22.42 0.64458 -0.000317 5.52e-08);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 4; } { group CH2=C; count 1; } { group C=C; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 4; } { group CH2=C; count 1; } { group C=C; count 2; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 4; } { group dCH2; count 1; } { group dC_ring; count 5; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1,2,3,4-tetramethyl-5-methylidene-cyclopenta-1,3-diene" "1,2,3,4-tetramethyl-5-methylene-1,3-cyclopentadiene" "1,2,3,4-tetramethyl-5-methylidenecyclopenta-1,3-diene" "1,3-cyclopentadiene, 1,2,3,4-tetramethyl-5-methylene-" "rylmktlfcigrqd-uhfffaoysa-" "1,3-cyclopentadiene,1,2,3,4-tetramethyl-5-methylene-" "1,2,3,4-tetramethylfulvene;2,3,4,5-tetramethylfulvene; tetramethylfulvene" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -14990.0;      // J/mol ideal-gas
+    s_298     411.87;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=152060.0"; }
+}

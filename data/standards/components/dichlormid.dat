@@ -1,0 +1,106 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: N,N-diallyl-2,2-dichloroacetamide  (C8H11Cl2NO)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        dichlormid;
+formula     C8H11Cl2NO;
+CAS         37764-25-3;
+InChIKey    YRMLFORXOOIJDR-UHFFFAOYSA-N;
+MW          208.082;      // g/mol
+Tc          755.44;      // K
+Pc          27.498;      // bar
+omega       0.6268;      // -
+Tb          547.23;      // K
+HvapTb      57618.0;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.64077  2137.7009  -86.0305);
+    Trange        (250.0  567.2);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1459.7329 -1.0718819 0.00031232889);
+    Trange        (250.0  547.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.4068964  0.00112928  0);
+    Trange        (250.0  547.2);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -12.455779;
+        B     2065.4795;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  250.0;
+        Tmax  547.2;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.6375694;
+        D     -0.00121018;
+        E     0;
+        Tmin  250.0;
+        Tmax  547.2;
+    }
+}
+surfaceTension
+{
+    A     0.059179286;
+    B     0;
+    Tc    841.90;
+    n     1.21981;
+    Tmin  250.0;
+    Tmax  547.2;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (10.402 0.8392 -0.0005951 1.6466e-07);
+    Trange        (200 1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -39400.0;      // J/mol ideal-gas
+    s_298     558.51;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group CH2=CH; count 2; } { group CHCl2; count 1; } { group CON_CH2_2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2=CH; count 2; } { group CHCl2; count 1; } { group AM_CH2_2; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2; count 2; } { group CH; count 1; } { group dCH2; count 2; } { group dCH; count 2; } { group Cl; count 2; } { group CdO; count 1; } { group N; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2,2-bis(chloranyl)-n,n-bis(prop-2-enyl)ethanamide" "n,n-diallyldichloroacetamide" "dichloromid" "n,n-diallyl-2,2-dichloroacetamide" "acetamide, 2,2-dichloro-n,n-di-2-propenyl-" "acetamide, n,n-diallyl-2,2-dichloro-" "n,n-diallyl-2,3-dichloroacetamide" "2,2-dichloro-n,n-di-2-propenylacetamide" "2,2-dichloro-n,n-bis(prop-2-enyl)acetamide" "acetamide, 2,2-dichloro-n,n-di-2-propen-1-yl-" "yrmlforxooijdr-uhfffaoysa-" "2,2-dichloro-n,n-diprop-2-enylacetamide" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=147720.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

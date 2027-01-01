@@ -1,0 +1,89 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: (R)-menthofuran  (C10H14O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        rMenthofuran;
+formula     C10H14O;
+InChIKey    YGWKXXYGDYYFJU-SSDOTTSWSA-N;
+MW          150.221;      // g/mol
+Tc          695.69;      // K
+Pc          31.140;      // bar
+omega       0.4400;      // -
+Tb          482.44;      // K
+HvapTb      46132.9;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.537199  1983.375  -44.7514);
+    Trange        (280.0  502.4);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1280.3794 -1.0884959 0.00036034893);
+    Trange        (280.0  482.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.0894145  0.00157319  0);
+    Trange        (280.0  482.4);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -12.319565;
+        B     1959.8379;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  280.0;
+        Tmax  482.4;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.7118446;
+        D     -0.00103747;
+        E     0;
+        Tmin  280.0;
+        Tmax  482.4;
+    }
+}
+surfaceTension
+{
+    A     0.054291386;
+    B     0;
+    Tc    742.21;
+    n     1.07641;
+    Tmin  280.0;
+    Tmax  482.4;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-43.096808 0.98784587 -0.00068958772 1.9825155e-07);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin fitted; method "GRAPPA anchored to published measurements"; source "doi:10.1016/j.jct.2016.03.020"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

@@ -1,0 +1,106 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3-oxabicyclo[3.2.2]nonane  (C8H14O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        3Oxabicyclo322Nonane;
+formula     C8H14O;
+CAS         283-27-2;
+InChIKey    SVSOGVQZYJCDKO-UHFFFAOYSA-N;
+MW          126.199;      // g/mol
+Tc          663.21;      // K
+Pc          36.290;      // bar
+omega       0.3194;      // -
+Tb          441.72;      // K
+HvapTb      40059.8;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.0379697  1516.0844  -65.727);
+    Trange        (300.0  461.7);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1258.2589 -1.103209 0.00037653792);
+    Trange        (300.0  441.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.8424809  0.00162479  0);
+    Trange        (300.0  441.7);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.737627;
+        B     1619.2334;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  300.0;
+        Tmax  441.7;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.6029042;
+        D     -0.00167589;
+        E     0;
+        Tmin  300.0;
+        Tmax  441.7;
+    }
+}
+surfaceTension
+{
+    A     0.060013707;
+    B     0;
+    Tc    679.56;
+    n     1.16488;
+    Tmin  300.0;
+    Tmax  441.7;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-102.91 1.0338 -0.0006987 1.842e-07);
+    Trange        (200 1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -213330.0;      // J/mol ideal-gas
+    s_298     295.55;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group CH2; count 5; } { group CH; count 2; } { group FCH2O; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group c-CH2OCH2; count 1; } { group c-CH2; count 4; } { group c-CH; count 2; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2_ring; count 6; } { group CH_ring; count 2; } { group O_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "3-oxabicyclo[3.2.2]nonane" "3-oxabicyclo(3,2,2)nonane" "3-oxabicyclo[3.2.2]nonane(6ci,8ci,9ci)" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=15560.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

@@ -1,0 +1,30 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: phenol, 2,4,6-tris(hydroxymethyl)-  (C9H12O4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        phenol246TrisHydroxymethyl;
+formula     C9H12O4;
+InChIKey    LSYXXLMBRSSBGS-UHFFFAOYSA-N;
+MW          184.191;      // g/mol
+surfaceTension
+{
+    A     0.13621474;
+    B     0;
+    Tc    1153.85;
+    n     2.95943;
+    Tmin  200.0;
+    Tmax  550.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-0.47755944 0.88987197 -0.00056100691 1.3390857e-07);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

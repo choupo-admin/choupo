@@ -1,0 +1,92 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: α,α-Diphenyl-2-piperidinemethanol  (C18H21NO)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        pipradrol;
+formula     C18H21NO;
+CAS         467-60-7;
+InChIKey    XSWHNYGMWWVAIE-UHFFFAOYSA-N;
+MW          267.372;      // g/mol
+Tc          915.40;      // K
+Pc          26.488;      // bar
+omega       1.0366;      // -
+Tb          700.99;      // K
+HvapTb      63125.0;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.8630341  2217.3984  -126.135);
+    Trange        (380.0  721.0);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1452.9894 -1.2122849 0.00036672646);
+    Trange        (380.0  701.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.9439293  0.00079442  0);
+    Trange        (380.0  701.0);
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.8850724;
+        D     -5.63e-06;
+        E     0;
+        Tmin  380.0;
+        Tmax  701.0;
+    }
+}
+surfaceTension
+{
+    A     0.055095426;
+    B     0;
+    Tc    1078.45;
+    n     1.33757;
+    Tmin  380.0;
+    Tmax  701.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-74.422548 1.5235001 -0.0010885847 3.1576966e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -10640.0;      // J/mol ideal-gas
+    s_298     619.6;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group CH2; count 3; } { group CH; count 1; } { group C; count 1; } { group ACH; count 10; } { group AC; count 2; } { group OH; count 1; } { group CH2NH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group C; count 1; } { group ACH; count 10; } { group AC; count 2; } { group CH2NH; count 1; } { group c-CH2; count 3; } { group c-CH; count 1; } { group OH_t; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group C; count 1; } { group CH2_ring; count 4; } { group CH_ring; count 1; } { group dCH_ring; count 10; } { group dC_ring; count 2; } { group OH; count 1; } { group NH_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "diphenyl(piperidin-2-yl)methanol" "alertol" "detaril" "pipralon" "piridrol" "pyridrol" "pyridrole" "alpha-pipradol" "pipradrolo [dcit]" "pipradrol [inn:ban]" "pipradrolum [inn-latin]" "alpha-(2-piperidyl)benzhydrol" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=303680.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

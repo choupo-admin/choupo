@@ -1,0 +1,30 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4-Biphenylcarboxylic acid, perfluoro-  (C13HF9O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        4BiphenylcarboxylicAcidPerfluoro;
+formula     C13HF9O2;
+InChIKey    RMPNRFOZSAGLQT-UHFFFAOYSA-N;
+MW          360.1346;      // g/mol
+Tc          758.28;      // K
+Pc          19.407;      // bar
+omega       1.2768;      // -
+Tb          606.17;      // K
+HvapTb      63689.8;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.4159831  2148.3339  -119.051);
+    Trange        (200.0  626.2);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+}

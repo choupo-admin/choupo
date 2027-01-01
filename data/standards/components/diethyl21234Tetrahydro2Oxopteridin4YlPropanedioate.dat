@@ -1,0 +1,27 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Diethyl 2-(1,2,3,4-tetrahydro-2-oxopteridin-4-yl)propanedioate  (C13H16N4O5)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        diethyl21234Tetrahydro2Oxopteridin4YlPropanedioate;
+formula     C13H16N4O5;
+InChIKey    VCWFXAWMHCDDQZ-UHFFFAOYSA-N;
+MW          308.294;      // g/mol
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1935.0087 -2.4242293 0.0010881705);
+    Trange        (200.0  550.0);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (9.78596 1.1578079 -0.0006763569 1.2523993e-07);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

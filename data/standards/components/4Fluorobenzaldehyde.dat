@@ -1,0 +1,99 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4-Fluorobenzaldehyde  (C7H5FO)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        4Fluorobenzaldehyde;
+formula     C7H5FO;
+CAS         459-57-4;
+InChIKey    UOQXIWFBQSVDPP-UHFFFAOYSA-N;
+MW          124.114;      // g/mol 
+// no Joback value: the groups below do not cover the whole molecule
+Tc          675.56;      // K
+Pc          41.893;      // bar
+omega       0.4527;      // -
+Tb          458.27;      // K
+HvapTb      44686.0;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.3937641  1732.4306  -63.4592);
+    Trange        (270.0  478.3);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1587.605 -1.496664 0.00054318717);
+    Trange        (270.0  458.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.7831112  0.0014582  0);
+    Trange        (270.0  458.3);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.056454;
+        B     1378.5186;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  270.0;
+        Tmax  458.3;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.6715684;
+        D     -0.00092528;
+        E     0;
+        Tmin  270.0;
+        Tmax  458.3;
+    }
+}
+surfaceTension
+{
+    A     0.06898049;
+    B     0;
+    Tc    705.02;
+    n     1.03635;
+    Tmin  270.0;
+    Tmax  458.3;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-35.470489 0.68989274 -0.00057869395 1.9582472e-07);
+    Trange        (298.15  1000);
+}
+groups
+{
+    unifac ( { group ACH; count 4; } { group AC; count 1; } { group CHO; count 1; } { group ACF; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 4; } { group AC; count 1; } { group CHO; count 1; } { group ACF; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group dCH_ring; count 4; } { group dC_ring; count 2; } { group F; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "4-fluoranylbenzaldehyde" "p-fluorobenzaldehyde" "benzaldehyde, 4-fluoro-" "p-fluorbenzaldehyde" "4-fluoro-benzaldehyde" "fluorobenzaldehyde(4-)" "benzaldehyde, p-fluoro-" "pfad" "4-fluorobenzal dehyde" "para fluoro benzaldehyde" "4-fluorbenzaldehyde" "p-fluoro benzaldehyde" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

@@ -1,0 +1,108 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Cyclobutanecarboxylic acid  (C5H8O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        cyclobutanecarboxylicAcid;
+formula     C5H8O2;
+CAS         3721-95-7;
+InChIKey    TXWOGHSRPAYOML-UHFFFAOYSA-N;
+MW          100.117;      // g/mol
+Tc          686.29;      // K
+Pc          47.301;      // bar
+omega       0.5588;      // -
+Tb          471.03;      // K
+HvapTb      51899.0;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.8898622  1952.3923  -71.2903);
+    Trange        (270.0  491.0);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1380.5361 -1.0859898 0.0003394332);
+    Trange        (270.0  471.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.4729724  0.00227924  0);
+    Trange        (270.0  471.0);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.646914;
+        B     1875.7688;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  270.0;
+        Tmax  471.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.6144238;
+        D     -0.00124181;
+        E     0;
+        Tmin  270.0;
+        Tmax  471.0;
+    }
+}
+surfaceTension
+{
+    A     0.052605387;
+    B     0;
+    Tc    724.66;
+    n     0.873069;
+    Tmin  270.0;
+    Tmax  471.0;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -354572.5;      // J/mol ideal gas
+    s_298     402.665;      // J/(mol K) absolute
+    vaporisation { dH_298 66541.0; }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-52.42 0.6709 -0.0004946 1.457e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH2; count 3; } { group CH; count 1; } { group COOH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group COOH; count 1; } { group c-CH2; count 3; } { group c-CH; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2_ring; count 3; } { group CH_ring; count 1; } { group COOH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "cyclobutylcarboxylic acid" "cyclo-butyl formic acid" "cyclobutancecarboxylic acid" "cyclobutane carboxylic acid" "cyclobutancarbons&#xe4;ure" "cyclobutance carboxylic acid" "wt579" "3721-95-7 cyclobutanecarboxylic acid" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    dH_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

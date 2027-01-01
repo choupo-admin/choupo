@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3-iodo-1,2-propanediol  (C3H7IO2, CAS 554-10-9)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        3Iodo12Propanediol;
+formula     C3H7IO2;
+CAS         554-10-9;
+InChIKey    GLJRUXJFSCIQFV-UHFFFAOYSA-N;
+MW          201.9915;      // g/mol
+Tc          734.79;      // K
+Pc          56.026;      // bar
+omega       1.1899;      // -
+Tb          545.30;      // K
+HvapTb      64615.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (20.752 0.4017 -0.0002848 8.35e-08);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH2; count 2; } { group CH; count 1; } { group OH; count 2; } { group I; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 2; } { group CH; count 1; } { group OH_p; count 1; } { group I; count 1; } { group OH_s; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2; count 2; } { group CH; count 1; } { group I; count 1; } { group OH; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "3-iodanylpropane-1,2-diol" "glyceryl iodide" "3-iodopropane-1,2-diol" "1,2-propanediol, 3-iodo-" "glycerol alpha-iodohydrin" "3-indo-1,2-propanediol" "glycerol alpha-monoiodohydrin" "dl-glycerol iodohydrin" "glycerol " "a-iodohydrin" "1-iodo-2,3-propanediol" "glycerol " "a-monoiodohydrin" "dl-1-deoxy-1-iodoglycerol" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -338120.0;      // J/mol ideal-gas
+    s_298     420.72;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-243580.0"; }
+}

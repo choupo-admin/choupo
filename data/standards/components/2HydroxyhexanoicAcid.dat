@@ -1,0 +1,94 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-Hydroxyhexanoic acid  (C6H12O3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        2HydroxyhexanoicAcid;
+formula     C6H12O3;
+CAS         6064-63-7;
+InChIKey    NYHNVHGFPZAZGA-UHFFFAOYSA-N;
+MW          132.159;      // g/mol
+Tc          674.47;      // K
+Pc          38.819;      // bar
+omega       1.1809;      // -
+Tb          511.38;      // K
+HvapTb      62744.3;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (5.1202285  2087.2002  -103.282);
+    Trange        (340.0  531.4);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1367.8439 -1.1859841 0.00039010161);
+    Trange        (340.0  511.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.9459869  0.00222133  0);
+    Trange        (340.0  511.4);
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.4493568;
+        D     -0.00125426;
+        E     0;
+        Tmin  340.0;
+        Tmax  511.4;
+    }
+}
+surfaceTension
+{
+    A     0.048915538;
+    B     0;
+    Tc    786.73;
+    n     0.914125;
+    Tmin  340.0;
+    Tmax  511.4;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (5.9750617 0.66246529 -0.00037133395 7.369041e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -677534.5;      // J/mol ideal gas
+    s_298     498.964;      // J/(mol K) absolute
+    vaporisation { dH_298 87222.0; }
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2; count 3; } { group CH; count 1; } { group OH; count 1; } { group COOH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 3; } { group CH; count 1; } { group COOH; count 1; } { group OH_s; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH2; count 3; } { group CH; count 1; } { group OH; count 1; } { group COOH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2-oxidanylhexanoic acid" "2-hydroxycaproic acid" "dl-2-hydroxycaproic acid" "dl-2-hydroxyhexanoic acid" "dl-alpha-hydroxycaproic acid" "2-hydroxy-hexanoic acid" "dl-2-hydroxy caproic acid" "2-hydroxyhexanoate" "hydroxycaproate" "hydroxyhexanoate" "2-hydroxycaproate" "dl-hydroxycaproate" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    dH_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

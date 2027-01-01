@@ -1,0 +1,24 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-(Methylamino)-ethanesulfonic acid  (C3H9NO3S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        2MethylaminoEthanesulfonicAcid;
+formula     C3H9NO3S;
+InChIKey    SUZRRICLUFMAQD-UHFFFAOYSA-N;
+MW          139.169;      // g/mol
+Tb          646.72;      // K
+HvapTb      71606.5;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.5987268  2359.0111  -133.115);
+    Trange        (520.0  666.7);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+}

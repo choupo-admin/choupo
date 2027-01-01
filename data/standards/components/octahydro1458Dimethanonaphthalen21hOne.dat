@@ -1,0 +1,44 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: octahydro-1,4:5,8-dimethanonaphthalen-2(1h)-one  (C12H16O, CAS 40488-88-8)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        octahydro1458Dimethanonaphthalen21hOne;
+formula     C12H16O;
+CAS         40488-88-8;
+InChIKey    DZOQLUIQIYIEIC-UHFFFAOYSA-N;
+MW          176.259;      // g/mol
+Tc          791.16;      // K
+Pc          28.263;      // bar
+omega       0.5000;      // -
+Tb          559.60;      // K
+HvapTb      45587.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-160.68 1.5261 -0.001155 3.594e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH2; count 4; } { group CH; count 6; } { group CH2CO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2CO; count 1; } { group c-CH2; count 4; } { group c-CH; count 6; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2_ring; count 5; } { group CH_ring; count 6; } { group CdO_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1,4:5,8-dimethanonaphthalen-2(1h)-one, octahydro-, (1alpha,4alpha,4abeta,5beta,8beta,8abeta)-" "1,4:5,8-dimethanonaphthalen-2(1h)-one, octahydro-, (1.alpha.,4.alpha.,4a.beta.,5.beta.,8.beta.,8a.beta)-" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

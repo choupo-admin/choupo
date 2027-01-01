@@ -1,0 +1,89 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Tetraethylene glycol monostearate  (C26H52O6)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        polyoxyethylene4Monostearate;
+formula     C26H52O6;
+CAS         106-07-0;
+InChIKey    SBKDIDITONHJHI-UHFFFAOYSA-N;
+MW          460.696;      // g/mol
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1219.0577 -0.91346099 0.00026624234);
+    Trange        (320.0  550.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  6.5507845  0.00108428  0);
+    Trange        (320.0  550.0);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -13.254045;
+        B     2959.8115;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  320.0;
+        Tmax  550.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.6357692;
+        D     -0.00056344;
+        E     0;
+        Tmin  320.0;
+        Tmax  550.0;
+    }
+}
+surfaceTension
+{
+    A     0.075925804;
+    B     0;
+    Tc    1153.85;
+    n     2.55449;
+    Tmin  320.0;
+    Tmax  550.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (86.454 2.26342 -0.0009934 8.65e-08);
+    Trange        (200 1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -1446140.0;      // J/mol ideal-gas
+    s_298     1304.75;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2; count 19; } { group CH2COO; count 1; } { group CH2O; count 2; } { group C2H5O2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 20; } { group OH_p; count 1; } { group CH2COO; count 1; } { group CH2O; count 3; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH2; count 24; } { group OH; count 1; } { group O; count 3; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2-[2-[2-(2-hydroxyethyloxy)ethoxy]ethoxy]ethyl octadecanoate" "2-(2-(2-(2-hydroxyethoxy)ethoxy)ethoxy)ethyl stearate" "octadecanoic acid, 2-[2-[2-(2-hydroxyethoxy)ethoxy]ethoxy]ethyl ester" "peg-4 stearate" "2-(2-(2-(2-hydroxyethoxy)ethoxy)ethoxy)ethyl octadecanoate" "2-[2-[2-(2-hydroxyethoxy)ethoxy]ethoxy]ethyl octadecanoate" "octadecanoic acid, 2-(2-(2-(2-hydroxyethoxy)ethoxy)ethoxy)ethyl ester" "polyethylene glycol 200 monostearate" "octadecanoic acid,2-[2-[2-(2-hydroxyethoxy)ethoxy]ethoxy]ethyl ester" "octadecanoic acid 2-[2-[2-(2-hydroxyethoxy)ethoxy]ethoxy]ethyl ester" "stearicacid, 2-[2-[2-(2-hydroxyethoxy)ethoxy]ethoxy]ethyl ester (8ci); tetraethyleneglycol, monostearate (8ci); awiwol as 4; tetraethylene glycolmonooctadecanoate, octadecanoate" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-594150.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

@@ -1,0 +1,31 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-chloroethylphosphonic acid  (C2H6ClO3P)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        2ChloroethylphosphonicAcid;
+formula     C2H6ClO3P;
+InChIKey    UDPGUMQDCGORJQ-UHFFFAOYSA-N;
+MW          144.491;      // g/mol
+Tb          634.08;      // K
+HvapTb      68549.3;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.5160432  2284.2513  -127.626);
+    Trange        (350.0  654.1);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1898.4369 -1.7687023 0.00059519913);
+    Trange        (350.0  634.1);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+}

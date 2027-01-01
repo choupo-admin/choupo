@@ -1,0 +1,110 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4-(2,4-dichlorophenoxy)butanoic acid  (C10H10Cl2O3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        butoxone;
+formula     C10H10Cl2O3;
+CAS         94-82-6;
+InChIKey    YIVXMZJTEQBPQO-UHFFFAOYSA-N;
+MW          249.087;      // g/mol
+Tc          830.35;      // K
+Pc          28.323;      // bar
+omega       0.9911;      // -
+Tb          629.85;      // K
+HvapTb      73832.4;      // J/mol
+Tm          393.20;      // K
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.8614837  2425.4166  -130.354);
+    Trange        (393.2  649.8);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1709.276 -1.5304499 0.00049530754);
+    Trange        (393.2  629.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.5471338  0.00145741  0);
+    Trange        (393.2  629.8);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -14.810308;
+        B     3702.6807;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  393.2;
+        Tmax  629.8;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.732511;
+        D     -0.00053535;
+        E     0;
+        Tmin  393.2;
+        Tmax  629.8;
+    }
+}
+surfaceTension
+{
+    A     0.061160391;
+    B     0;
+    Tc    968.99;
+    n     1.30824;
+    Tmin  393.2;
+    Tmax  629.8;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (5.9299261 0.97138997 -0.00068411403 1.9081922e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -528521.0;      // J/mol ideal gas
+    s_298     596.871;      // J/(mol K) absolute
+    vaporisation { dH_298 109338.0; }
+}
+groups
+{
+    unifac ( { group CH2; count 2; } { group ACH; count 3; } { group AC; count 1; } { group CH2O; count 1; } { group COOH; count 1; } { group ACCl; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 2; } { group ACH; count 3; } { group AC; count 1; } { group CH2O; count 1; } { group COOH; count 1; } { group ACCl; count 2; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2; count 3; } { group dCH_ring; count 3; } { group dC_ring; count 3; } { group Cl; count 2; } { group O; count 1; } { group COOH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "4-[2,4-bis(chloranyl)phenoxy]butanoic acid" "4-(2,4-dichlorophenoxy)butanoic acid" "4-(2,4-dichlorophenoxy)butyric acid" "butyrac" "2,4-db" "2,4-d butyric acid" "legumex d" "buratal" "butirex" "butormone" "butoxon" "butoxone amine" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    Tm { origin measured; source "doi:10.1021/je049626l"; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    dH_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

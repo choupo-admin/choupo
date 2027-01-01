@@ -53,6 +53,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from record_reader import Block, PROPERTY_BLOCKS, laws_of, parse_file   # noqa: E402
+import catalogue
 from debt_registry import LAWS_WITHOUT_CHECK, LAWS_WITHOUT_CHECK_DEBT   # noqa: E402  ONE home
 from debt_registry import RECORDS_NOT_LOADABLE, RECORDS_NOT_LOADABLE_DEBT   # noqa: E402
 
@@ -84,10 +85,29 @@ def carries_check(block):
     return False
 
 
+def stated(record):
+    """The properties of a record whose provenance entry states a confidence, or a fit to a set of
+    published measurements named there: neither has a source that prints a value of the law."""
+    if record not in _STATED:
+        f = catalogue.path(record)
+        e = catalogue.entries(f.read_text(encoding="utf-8", errors="replace")) if f.exists() else {}
+        _STATED[record] = {k for k, v in e.items()
+                           if "confidence" in v or "published measurements" in v.get("method", "")}
+    return _STATED[record]
+
+
+def predicted(record):
+    """True for a record made by the prediction methods (its molar mass is the sum of its formula)."""
+    return catalogue.predicted(catalogue.path(record).read_text(encoding="utf-8", errors="replace"))
+
+
+_STATED = {}
+
+
 def main():
     fails = []
     #  1. `preferred`, read from the records' shape.
-    for f in sorted((ROOT / "data/standards/components").glob("*.dat")):
+    for f in catalogue.paths():
         rec = parse_file(f)
         for prop in PROPERTY_BLOCKS:
             blk = rec.get(prop)
@@ -124,6 +144,8 @@ def main():
             continue
         c = line.split("\t")
         status = c[4] if len(c) > 4 else ""
+        if status == "notLoaded" and "no 'vaporPressure' block" in c[-1] and predicted(c[0]):
+            continue        # a predicted record with that gap: the engine says so, by name, when a case asks
         if status == "notLoaded":
             not_loaded += 1
             #  A RECORD THE ENGINE CANNOT LOAD TAKES ITS CHECKS OUT OF THE GATE
@@ -144,6 +166,10 @@ def main():
             #  in data/standards/, C6mimNTf2's viscosity): it is not counted.
             continue
         elif status == "nocheck":
+            #  A predicted law has no source that prints a value: its provenance
+            #  entry states a confidence instead, and check_predicted_catalogue holds it.
+            if c[1] in stated(c[0]):
+                continue
             nocheck[c[1]] = nocheck.get(c[1], 0) + 1
         elif status in ("checked", "evaluated"):
             rel, tol = float(c[8]), float(c[9])
@@ -171,6 +197,8 @@ def main():
             if not abs(diff) <= tol:
                 fails.append(f"{c[0]}: {c[2]} derived through the vaporisation datum is {c[7]},"
                              f" the source prints {c[6]}: off by {diff:+.4g}, beyond {tol:g}")
+        elif status == "notEvaluable" and c[1] == "vaporisation" and "dH_298" in stated(c[0]):
+            continue        # predicted: no source printed the sum it would be checked against
         elif status in ("notEvaluable", "unreadable"):
             fails.append(f"{c[0]}: {c[1]} law `{c[2]}`: {status} -- {c[-1]}")
     for rec, name in sorted(set(KNOWN_OPEN_DATUM) - open_seen):

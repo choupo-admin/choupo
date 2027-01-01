@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: diethyl perfluoroadipate  (C10H10F8O4, CAS 376-50-1)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        diethylPerfluoroadipate;
+formula     C10H10F8O4;
+CAS         376-50-1;
+InChIKey    UBMQHNSEGKYMTP-UHFFFAOYSA-N;
+MW          346.17;      // g/mol
+Tc          678.90;      // K
+Pc          16.633;      // bar
+omega       0.8363;      // -
+Tb          526.08;      // K
+HvapTb      40948.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-4.548 1.44184 -0.0011494 3.26e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 2; } { group CH2; count 2; } { group CF2; count 4; } { group COO; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 2; } { group CF2; count 4; } { group COO; count 2; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group CH2; count 2; } { group C; count 4; } { group F; count 8; } { group COO; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "diethyl 2,2,3,3,4,4,5,5-octakis(fluoranyl)hexanedioate" "diethyl octafluoroadipate" "diethyl octafluorohexanedioate" "hexanedioic acid, octafluoro-, diethyl ester" "hexanedioic acid, 2,2,3,3,4,4,5,5-octafluoro-, 1,6-diethyl ester" "diethyl 2,2,3,3,4,4,5,5-octafluorohexanedioate" "hexanedioic acid,2,2,3,3,4,4,5,5-octafluoro-, 1,6-diethyl ester" "hexanedioic acid,octafluoro-, diethyl ester (6ci,7ci,8ci,9ci); diethyl octafluoroadipate; diethylperfluoroadipate" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -2488170.0;      // J/mol ideal-gas
+    s_298     746.2;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-2134540.0"; }
+}

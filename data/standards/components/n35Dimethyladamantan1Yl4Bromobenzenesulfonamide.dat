@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: N-(3,5-dimethyladamantan-1-yl)-4-bromobenzenesulfonamide  (C18H24BrNO2S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        n35Dimethyladamantan1Yl4Bromobenzenesulfonamide;
+formula     C18H24BrNO2S;
+InChIKey    IGXRSMAUOKZUKQ-UHFFFAOYSA-N;
+MW          398.359;      // g/mol
+surfaceTension
+{
+    A     0.070413522;
+    B     0;
+    Tc    1153.85;
+    n     2.33486;
+    Tmin  450.0;
+    Tmax  550.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+}

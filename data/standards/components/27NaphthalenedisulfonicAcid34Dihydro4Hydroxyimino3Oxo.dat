@@ -1,0 +1,20 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,7-Naphthalenedisulfonic acid, 3,4-dihydro-4-hydroxyimino-3-oxo-  (C10H7NO8S2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        27NaphthalenedisulfonicAcid34Dihydro4Hydroxyimino3Oxo;
+formula     C10H7NO8S2;
+InChIKey    LCPJYACVLLZXPZ-UHFFFAOYSA-N;
+MW          333.285;      // g/mol
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (3105.3563 -4.9180021 0.0026275532);
+    Trange        (200.0  550.0);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+}

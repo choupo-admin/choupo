@@ -1,0 +1,62 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: tri-2-tolyl phosphate  (C21H21O4P)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        tri2TolylPhosphate;
+formula     C21H21O4P;
+InChIKey    YSMRWXYRXBRSND-UHFFFAOYSA-N;
+MW          368.369;      // g/mol
+Tb          691.63;      // K
+HvapTb      65827.4;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.1053639  2338.1991  -121.287);
+    Trange        (290.0  711.6);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1514.2253 -1.298421 0.00040971328);
+    Trange        (290.0  691.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  6.1146543  0.00096258  0);
+    Trange        (290.0  691.6);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -15.723881;
+        B     3924.8979;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  290.0;
+        Tmax  691.6;
+    }
+}
+surfaceTension
+{
+    A     0.062127224;
+    B     0;
+    Tc    1064.04;
+    n     1.62048;
+    Tmin  290.0;
+    Tmax  691.6;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

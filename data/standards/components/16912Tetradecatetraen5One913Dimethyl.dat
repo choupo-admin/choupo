@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,6,9,12-tetradecatetraen-5-one, 9,13-dimethyl-  (C16H24O, CAS 72927-82-3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        16912Tetradecatetraen5One913Dimethyl;
+formula     C16H24O;
+CAS         72927-82-3;
+InChIKey    CDQMGJIMWCZPBY-UHFFFAOYSA-N;
+MW          232.367;      // g/mol
+Tc          821.43;      // K
+Pc          16.220;      // bar
+omega       0.7133;      // -
+Tb          628.47;      // K
+HvapTb      57320.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-49.216 1.53566 -0.0011068 3.3336e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 3; } { group CH2; count 3; } { group CH2=CH; count 1; } { group CH=CH; count 1; } { group CH=C; count 2; } { group CH2CO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 3; } { group CH2; count 3; } { group CH2=CH; count 1; } { group CH=CH; count 1; } { group CH=C; count 2; } { group CH2CO; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 3; } { group CH2; count 4; } { group dCH2; count 1; } { group dCH; count 5; } { group dC; count 2; } { group CdO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "9,13-dimethyltetradeca-1,6,9,12-tetraen-5-one" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -28640.0;      // J/mol ideal-gas
+    s_298     773.27;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence indicative; notes "Joback runs 40-60 K high here"; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=266320.0"; }
+}

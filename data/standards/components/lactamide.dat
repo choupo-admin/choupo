@@ -1,0 +1,106 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Lactamide  (C3H7NO2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        lactamide;
+formula     C3H7NO2;
+CAS         2043-43-8;
+InChIKey    SXQFCVDSOLSHOQ-UHFFFAOYSA-N;
+MW          89.094;      // g/mol
+Tc          770.55;      // K
+Pc          60.467;      // bar
+omega       0.9439;      // -
+Tb          552.64;      // K
+HvapTb      65491.3;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (5.0576249  2278.5527  -101.61);
+    Trange        (350.0  572.6);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1658.6461 -1.5618753 0.00054091879);
+    Trange        (350.0  552.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.6446415  0.00191856  0);
+    Trange        (350.0  552.6);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -15.599373;
+        B     4077.7;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  350.0;
+        Tmax  552.6;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.2726382;
+        D     -0.00074754;
+        E     0;
+        Tmin  350.0;
+        Tmax  552.6;
+    }
+}
+surfaceTension
+{
+    A     0.064649872;
+    B     0;
+    Tc    850.21;
+    n     0.680214;
+    Tmin  350.0;
+    Tmax  552.6;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (17.62 0.36262 -0.0001977 3.576e-08);
+    Trange        (200 1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -341550.0;      // J/mol ideal-gas
+    s_298     392.51;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH; count 1; } { group OH; count 1; } { group CONH2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH; count 1; } { group OH_s; count 1; } { group CONH2; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH; count 1; } { group OH; count 1; } { group CdO; count 1; } { group NH2; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2-oxidanylpropanamide" "2-hydroxypropanamide" "dl-lactamide" "propanamide, 2-hydroxy-" "2-hydroxypropionamide" "lactic amide" "lactic acid amide" "dl-lactic acid amide" "alpha-hydroxypropionamide" "(2s)-2-hydroxypropanamide" ".alpha.-hydroxypropionamide" "(r)-lactamide" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-227350.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

@@ -1,0 +1,48 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: dibutyl phosphate  (C8H19O4P)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        dibutylPhosphate;
+formula     C8H19O4P;
+InChIKey    JYFHYPJRHGVZDY-UHFFFAOYSA-N;
+MW          210.210;      // g/mol
+Tb          549.69;      // K
+HvapTb      62207.0;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.8644382  2195.2475  -97.8697);
+    Trange        (200.0  569.7);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1375.014 -1.2006253 0.0004068928);
+    Trange        (200.0  549.7);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (25.71553 0.79732764 -0.00035963475 3.3129133e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -700562.5;      // J/mol ideal gas
+    s_298     571.412;      // J/(mol K) absolute
+    vaporisation { dH_298 81706.0; }
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    dH_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+}

@@ -1,0 +1,83 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: ethyl fluorosulfonate  (C2H5FO3S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        ethylFluorosulfonate;
+formula     C2H5FO3S;
+InChIKey    KRRYGFCJUCTWMH-UHFFFAOYSA-N;
+MW          128.117;      // g/mol
+Tb          375.43;      // K
+HvapTb      35016.3;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.3454311  1451.2987  -41.0063);
+    Trange        (200.0  395.4);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1955.9719 -2.4048039 0.0011309793);
+    Trange        (200.0  375.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.8810054  0.00109001  0);
+    Trange        (200.0  375.4);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.130142;
+        B     1235.3191;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  375.4;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.50328;
+        D     -0.0016229;
+        E     0;
+        Tmin  200.0;
+        Tmax  375.4;
+    }
+}
+surfaceTension
+{
+    A     0.081224611;
+    B     0;
+    Tc    577.58;
+    n     1.39395;
+    Tmin  200.0;
+    Tmax  375.4;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (47.092344 0.23436308 -8.6315225e-05 -8.5588306e-09);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

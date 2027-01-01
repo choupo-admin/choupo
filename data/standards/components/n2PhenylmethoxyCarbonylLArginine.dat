@@ -1,0 +1,41 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: N2-[(Phenylmethoxy) carbonyl]-L-arginine  (C14H20N4O4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        n2PhenylmethoxyCarbonylLArginine;
+formula     C14H20N4O4;
+InChIKey    SJSSFUMSAFMFNM-NSHDSACASA-N;
+MW          308.338;      // g/mol
+Tb          520.15;      // K
+HvapTb      42885.0;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.3017063  1312.1395  -122.052);
+    Trange        (450.0  540.2);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (2075.1025 -2.7080659 0.001178332);
+    Trange        (450.0  520.2);
+}
+surfaceTension
+{
+    A     0.08568592;
+    B     0;
+    Tc    800.24;
+    n     1.45061;
+    Tmin  450.0;
+    Tmax  520.2;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+}

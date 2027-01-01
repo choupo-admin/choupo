@@ -15,7 +15,7 @@
   denser (Pecar and Dolecek 2005, 0.1 MPa: the method is 1.76 % low on
   average at 298.15 K, 2.06 % at 323.15 K; about -1 cm3/mol of excess volume
   at x = 0.4 that no leaf can supply).  The pilot SCORES 298.15 and
-  323.15 K and REPORTS 348.15 K, where the ethanol leaf (-1.9 %) is the
+  323.15 K and REPORTS the hottest set, where the ethanol leaf (-1.9 %) is the
   error (thresholds note 3.2 and DEV.md 4c C378).
 
   The flowsheet of every liquid-density demonstration: feed (1 kg/s) ->

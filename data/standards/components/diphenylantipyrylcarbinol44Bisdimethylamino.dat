@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: diphenylantipyrylcarbinol, 4,4'-bisdimethylamino-  (C28H32N4O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        diphenylantipyrylcarbinol44Bisdimethylamino;
+formula     C28H32N4O2;
+InChIKey    ZXGDQOJRQLRPQQ-UHFFFAOYSA-N;
+MW          456.590;      // g/mol
+surfaceTension
+{
+    A     0.17640033;
+    B     0;
+    Tc    1153.85;
+    n     4.65091;
+    Tmin  200.0;
+    Tmax  550.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

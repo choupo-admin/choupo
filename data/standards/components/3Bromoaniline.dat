@@ -1,0 +1,106 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: aniline, 3-bromo-  (C6H6BrN)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        3Bromoaniline;
+formula     C6H6BrN;
+CAS         591-19-5;
+InChIKey    DHYHYLGCQVVLOQ-UHFFFAOYSA-N;
+MW          172.025;      // g/mol
+Tc          778.92;      // K
+Pc          54.707;      // bar
+omega       0.4924;      // -
+Tb          521.67;      // K
+HvapTb      52822.8;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.5967512  2078.9172  -68.8463);
+    Trange        (300.0  541.7);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (2000.5011 -1.7226893 0.00056756326);
+    Trange        (300.0  521.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.8708393  0.00161161  0);
+    Trange        (300.0  521.7);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -12.229731;
+        B     2157.6587;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  300.0;
+        Tmax  521.7;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.9491588;
+        D     -0.00025176;
+        E     0;
+        Tmin  300.0;
+        Tmax  521.7;
+    }
+}
+surfaceTension
+{
+    A     0.06741136;
+    B     0;
+    Tc    802.57;
+    n     0.780317;
+    Tmin  300.0;
+    Tmax  521.7;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-23.076677 0.5901429 -0.00046225217 1.4612174e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   118010.0;      // J/mol ideal-gas
+    s_298     379.77;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group ACH; count 4; } { group AC; count 1; } { group ACNH2; count 1; } { group Br; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 4; } { group AC; count 1; } { group ACNH2; count 1; } { group Br; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group dCH_ring; count 4; } { group dC_ring; count 2; } { group Br; count 1; } { group NH2; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "3-bromanylaniline" "m-bromoaniline" "benzenamine, 3-bromo-" "aniline, m-bromo-" "3-bromobenzenamine" "m-aminobromobenzene" "3-bromophenylamine" "bromoaniline(3-)" "3-bromo-benzenamine" "1-amino-3-bromobenzene" "3-bromo aniline" "3-bromo-phenylamine" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=183190.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

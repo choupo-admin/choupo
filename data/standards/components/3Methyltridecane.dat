@@ -1,0 +1,108 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3-methyltridecane  (C14H30)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        3Methyltridecane;
+formula     C14H30;
+CAS         6418-41-3;
+InChIKey    NLHRRMKILFRDGV-UHFFFAOYSA-N;
+MW          198.394;      // g/mol
+Tc          680.70;      // K
+Pc          15.331;      // bar
+omega       0.6432;      // -
+Tb          518.47;      // K
+HvapTb      50154.8;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.1185235  1735.6423  -96.4602);
+    Trange        (200.0  538.5);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1036.0614 -1.0317202 0.00039165336);
+    Trange        (200.0  518.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.6095851  0.00150493  0);
+    Trange        (200.0  518.5);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.767086;
+        B     1645.2371;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  518.5;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.5197498;
+        D     -0.00165816;
+        E     0;
+        Tmin  200.0;
+        Tmax  518.5;
+    }
+}
+surfaceTension
+{
+    A     0.053397588;
+    B     0;
+    Tc    797.65;
+    n     1.57984;
+    Tmin  200.0;
+    Tmax  518.5;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-62.009416 1.5769053 -0.0009739713 2.4335421e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -336154.5;      // J/mol ideal gas
+    s_298     694.186;      // J/(mol K) absolute
+    vaporisation { dH_298 69260.0; }
+}
+groups
+{
+    unifac ( { group CH3; count 3; } { group CH2; count 10; } { group CH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 3; } { group CH2; count 10; } { group CH; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 3; } { group CH2; count 10; } { group CH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "tridecane, 3-methyl-" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    dH_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

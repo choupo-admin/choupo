@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: methyl 6-octadecenoate  (C19H36O2, CAS 2777-58-4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        methyl6Octadecenoate;
+formula     C19H36O2;
+CAS         2777-58-4;
+InChIKey    QRTVDKVXAFJVRU-BUHFOSPRSA-N;
+MW          296.495;      // g/mol
+Tc          867.19;      // K
+Pc          11.223;      // bar
+omega       0.8865;      // -
+Tb          696.70;      // K
+HvapTb      65253.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-3.156 1.77404 -0.000999 2.052e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 2; } { group CH2; count 13; } { group CH=CH; count 1; } { group CH2COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 13; } { group CH=CH; count 1; } { group CH2COO; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group CH2; count 14; } { group dCH; count 2; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "methyl (e)-octadec-6-enoate" "6-octadecenoic acid, methyl ester" "methyl octadec-6-enoate" "methyl petroselaidate" "methyl trans-6-octadecenoate" "petroselaidic acid methyl ester" "trans-6-octadecenoic acid methyl ester" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -635550.0;      // J/mol ideal-gas
+    s_298     940.8;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence indicative; notes "Joback runs 40-60 K high here"; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-121050.0"; }
+}

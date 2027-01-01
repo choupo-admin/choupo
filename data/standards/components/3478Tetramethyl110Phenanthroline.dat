@@ -1,0 +1,44 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3,4,7,8-Tetramethyl-1,10-phenanthroline  (C16H16N2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        3478Tetramethyl110Phenanthroline;
+formula     C16H16N2;
+InChIKey    NPAXPTHCUCUHPT-UHFFFAOYSA-N;
+MW          236.318;      // g/mol
+Tc          995.41;      // K
+Pc          24.851;      // bar
+omega       0.7988;      // -
+Tb          744.78;      // K
+HvapTb      63443.3;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.7201182  2309.3961  -123.04);
+    Trange        (200.0  764.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.7130873  0.00095579  0);
+    Trange        (200.0  744.8);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-89.030063 1.5801945 -0.0011739749 3.5186676e-07);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

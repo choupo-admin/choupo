@@ -1,0 +1,92 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,1,1,2,2,3,3,4,4-nonafluorohexan-5-one  (C6H3F9O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        111223344Nonafluorohexan5One;
+formula     C6H3F9O;
+InChIKey    LPPFRPMJUNOKRS-UHFFFAOYSA-N;
+MW          262.0746;      // g/mol
+Tc          498.97;      // K
+Pc          21.980;      // bar
+omega       0.4757;      // -
+Tb          359.00;      // K
+HvapTb      34227.0;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.9918242  1145.4012  -71.6474);
+    Trange        (250.0  379.0);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (2499.177 -3.9370719 0.0022180464);
+    Trange        (250.0  359.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.1836312  0.0018078  0);
+    Trange        (250.0  359.0);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.390238;
+        B     1281.074;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  250.0;
+        Tmax  359.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.9263392;
+        D     -0.00246679;
+        E     0;
+        Tmin  250.0;
+        Tmax  359.0;
+    }
+}
+surfaceTension
+{
+    A     0.095912813;
+    B     0;
+    Tc    498.97;
+    n     1.94615;
+    Tmin  250.0;
+    Tmax  359.0;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -2073213.0;      // J/mol ideal gas
+    s_298     574.005;      // J/(mol K) absolute
+    vaporisation { dH_298 40628.0; }
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin measured; source "doi:10.1021/je020210m"; }
+    Pc { origin measured; source "doi:10.1021/je020210m"; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin fitted; method "GRAPPA anchored to published measurements"; source "doi:10.1021/je020210m"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    dH_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+}

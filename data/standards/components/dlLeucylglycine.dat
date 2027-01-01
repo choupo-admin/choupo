@@ -1,0 +1,66 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: DL-Leucylglycine  (C8H16N2O3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        dlLeucylglycine;
+formula     C8H16N2O3;
+CAS         615-82-7;
+InChIKey    LESXFEZIFXFIQR-UHFFFAOYSA-N;
+MW          188.227;      // g/mol
+Tc          808.17;      // K
+Pc          32.728;      // bar
+omega       1.2511;      // -
+Tb          623.52;      // K
+HvapTb      55331.9;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.8120276  1948.8774  -111.509);
+    Trange        (510.0  643.5);
+}
+surfaceTension
+{
+    A     0.055223247;
+    B     0;
+    Tc    959.26;
+    n     1.22755;
+    Tmin  510.0;
+    Tmax  623.5;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (6.3878232 0.87036555 -0.00046445732 7.579685e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -659310.5;      // J/mol ideal gas
+    s_298     593.227;      // J/(mol K) absolute
+    vaporisation { dH_298 112261.0; }
+}
+groups
+{
+    unifac ( { group CH3; count 2; } { group CH2; count 1; } { group CH; count 1; } { group CHNH2; count 1; } { group COOH; count 1; } { group CONHCH2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 1; } { group CH; count 1; } { group CHNH2; count 1; } { group COOH; count 1; } { group CONHCH2; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group CH2; count 2; } { group CH; count 2; } { group CdO; count 1; } { group COOH; count 1; } { group NH2; count 1; } { group NH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2-[(2-azanyl-4-methyl-pentanoyl)amino]ethanoic acid" "d-leucylglycine" "leu-gly" "n-dl-leucylglycine" "leucylglycine" "d-leu-gly" "2-[(2-amino-4-methylpentanoyl)amino]acetic acid" "l-leucyglycine" "h-dl-leu-gly-oh" "dl-leu-gly" "glycine, n-dl-leucyl-" "(2-amino-4-methylpentanamido)acetic acid" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    dH_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

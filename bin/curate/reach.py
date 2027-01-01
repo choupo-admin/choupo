@@ -215,6 +215,7 @@ class CaseTexts:
 
     def __init__(self, root: Path, cases, normalise=None):
         self.raw, self._files, self._stripped = {}, {}, {}
+        self._tokens = None
         self.normalise = normalise
         for c in cases:
             fs = []
@@ -249,7 +250,20 @@ class CaseTexts:
             self._stripped[c] = "\n".join(parts)
         return self._stripped[c]
 
+    def _having(self, word):
+        """The cases whose raw text holds `word` between word boundaries, from one
+        index of every token: the same answer as the pattern, for a diff of
+        thousands of records.  Only for a word made of word characters."""
+        if self._tokens is None:
+            self._tokens = {}
+            for c, t in self.raw.items():
+                for w in set(re.findall(r"\w+", t)):
+                    self._tokens.setdefault(w, set()).add(c)
+        return self._tokens.get(word, set())
+
     def naming(self, *words, stripped=False):
+        if words and not stripped and all(re.fullmatch(r"\w+", w) for w in words):
+            return set.intersection(*(self._having(w) for w in words))
         pats = [re.compile(r"\b" + re.escape(w) + r"\b") for w in words]
         out = {c for c, t in self.raw.items() if all(p.search(t) for p in pats)}
         if stripped:
@@ -342,6 +356,7 @@ def reach(root: Path, base: str, files, git=None, curate_module=None,
         return ks
 
     cases, gui, fast, full, why = set(), [], [], [], []
+    pins = None
     lesson_text = None
     for f in files:
         p = Path(f)
@@ -431,8 +446,14 @@ def reach(root: Path, base: str, files, git=None, curate_module=None,
                     _m = importlib.util.module_from_spec(_sp)
                     _sp.loader.exec_module(_m)
                     sys.modules["case_records"] = _m
-                pinned = sys.modules["case_records"].cases_pinning(
-                    root, f[len("data/standards/"):])
+                records = sys.modules["case_records"]
+                sub = f[len("data/standards/"):]
+                if "-" in p.stem:          # a pair: the relevant-set rule reads the cases' dicts
+                    pinned = records.cases_pinning(root, sub)
+                else:
+                    if pins is None:
+                        pins = records.pin_index(root)
+                    pinned = pins.get(sub, [])
             except Exception:
                 pinned = []
             if pinned:

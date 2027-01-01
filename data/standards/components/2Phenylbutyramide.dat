@@ -1,0 +1,106 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: α-Ethylbenzeneacetamide  (C10H13NO)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        2Phenylbutyramide;
+formula     C10H13NO;
+CAS         90-26-6;
+InChIKey    UNFGQCCHVMMMRF-UHFFFAOYSA-N;
+MW          163.220;      // g/mol
+Tc          802.23;      // K
+Pc          33.841;      // bar
+omega       0.6660;      // -
+Tb          575.41;      // K
+HvapTb      65428.8;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.8420568  2266.0884  -106.86);
+    Trange        (360.0  595.4);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1431.3162 -1.2463143 0.00040295585);
+    Trange        (360.0  575.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.2389471  0.00154868  0);
+    Trange        (360.0  575.4);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -14.737631;
+        B     3360.7903;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  360.0;
+        Tmax  575.4;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.6967102;
+        D     -0.00044739;
+        E     0;
+        Tmin  360.0;
+        Tmax  575.4;
+    }
+}
+surfaceTension
+{
+    A     0.054637638;
+    B     0;
+    Tc    885.25;
+    n     0.875287;
+    Tmin  360.0;
+    Tmax  575.4;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-38.221651 0.94159036 -0.00065361827 1.8253585e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -97270.0;      // J/mol ideal-gas
+    s_298     507.87;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2; count 1; } { group ACH; count 5; } { group ACCH; count 1; } { group CONH2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 1; } { group ACH; count 5; } { group ACCH; count 1; } { group CONH2; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH2; count 1; } { group CH; count 1; } { group dCH_ring; count 5; } { group dC_ring; count 1; } { group CdO; count 1; } { group NH2; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2-phenylbutanamide" "normosterolo" "phenetamide" "eusterol" "geriapan" "geristerol" "hyposterol" "lipilisol" "nivonorm" "phenetamid" "phenexan" "redusterol" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=80820.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

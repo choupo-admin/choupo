@@ -1,0 +1,106 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: trans-2-Methyl-2-butenoic acid  (C5H8O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        tiglicAcid;
+formula     C5H8O2;
+CAS         80-59-1;
+InChIKey    UIERETOOQGIECD-ONEGZZNKSA-N;
+MW          100.117;      // g/mol
+Tc          679.99;      // K
+Pc          41.516;      // bar
+omega       0.5636;      // -
+Tb          471.83;      // K
+HvapTb      54979.4;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (5.0759331  1992.8705  -78.7783);
+    Trange        (340.0  491.8);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1348.8189 -1.1635487 0.0003850201);
+    Trange        (340.0  471.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.6026822  0.00216675  0);
+    Trange        (340.0  471.8);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.728606;
+        B     1738.5314;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  340.0;
+        Tmax  471.8;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.4663816;
+        D     -0.00142877;
+        E     0;
+        Tmin  340.0;
+        Tmax  471.8;
+    }
+}
+surfaceTension
+{
+    A     0.048162886;
+    B     0;
+    Tc    725.90;
+    n     0.880276;
+    Tmin  340.0;
+    Tmax  471.8;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-4.9612894 0.51161601 -0.00032960339 8.4160317e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -389370.0;      // J/mol ideal-gas
+    s_298     393.15;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group CH3; count 2; } { group CH=C; count 1; } { group COOH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH=C; count 1; } { group COOH; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group dCH; count 1; } { group dC; count 1; } { group COOH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "(e)-2-methylbut-2-enoic acid" "tiglinic acid" "cevadic acid" "trans-2,3-dimethylacrylic acid" "trans-2-methyl-2-butenoic acid" "2-methyl-2-butenoic acid" "2-methylbut-2-enoic acid" "trans-2-methylcrotonic acid" "(e)-2,3-dimethylacrylic acid" "(e)-2-methylcrotonic acid" "crotonic acid, 2-methyl-, (e)-" "tiglate" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-281020.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

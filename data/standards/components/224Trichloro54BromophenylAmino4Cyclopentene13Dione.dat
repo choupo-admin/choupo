@@ -1,0 +1,30 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,2,4-trichloro-5-[(4-bromophenyl)amino]-4-cyclopentene-1,3-dione  (C11H5BrCl3NO2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        224Trichloro54BromophenylAmino4Cyclopentene13Dione;
+formula     C11H5BrCl3NO2;
+InChIKey    FIUIFWCIDASZDI-UHFFFAOYSA-N;
+MW          369.420;      // g/mol
+Tc          941.85;      // K
+Pc          35.179;      // bar
+omega       1.0282;      // -
+Tb          707.00;      // K
+HvapTb      67584.0;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.1161544  2392.3417  -124.986);
+    Trange        (200.0  727.0);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+}

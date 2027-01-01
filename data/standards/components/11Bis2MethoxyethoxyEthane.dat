@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,1-bis(2-methoxyethoxy)ethane  (C8H18O4, CAS 10143-67-6)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        11Bis2MethoxyethoxyEthane;
+formula     C8H18O4;
+CAS         10143-67-6;
+InChIKey    QAFHKXJNUMPEMF-UHFFFAOYSA-N;
+MW          178.228;      // g/mol
+Tc          639.54;      // K
+Pc          23.888;      // bar
+omega       0.6748;      // -
+Tb          471.88;      // K
+HvapTb      42654.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (95.934 0.51696 2.94e-05 -1.357e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2; count 2; } { group CH; count 1; } { group CH3O; count 2; } { group CH2O; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 2; } { group CH; count 1; } { group CH3O; count 2; } { group CH2O; count 2; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 3; } { group CH2; count 4; } { group CH; count 1; } { group O; count 4; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "6-methyl-2,5,7,10-tetraoxaundecane" "1,1-di-(2-methoxyethoxy)ethane" "2,5,7,10-tetraoxaundecane, 6-methyl-" "acetaldehyde, bis(2-methoxyethyl) acetal" "2,5,7,10-tetraoxaundecane,6-methyl-" "1,1-di(2-methoxy ethoxy)ethane" "acetaldehyde,bis(2-methoxyethyl) acetal (8ci); 1,1-bis(2-methoxyethoxy)ethane;1,1-di(2-methoxyethoxy)ethane" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -742610.0;      // J/mol ideal-gas
+    s_298     503.19;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-405960.0"; }
+}

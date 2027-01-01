@@ -1,0 +1,51 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: phenol, 4-mesyl-  (C7H8O3S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        phenol4Mesyl;
+formula     C7H8O3S;
+InChIKey    KECCFSZFXLAGJS-UHFFFAOYSA-N;
+MW          172.198;      // g/mol
+Tb          666.91;      // K
+HvapTb      69683.6;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.3726887  2330.2955  -133.289);
+    Trange        (200.0  686.9);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1914.2332 -1.9984029 0.00075341788);
+    Trange        (200.0  666.9);
+}
+surfaceTension
+{
+    A     0.090959883;
+    B     0;
+    Tc    1026.01;
+    n     1.43304;
+    Tmin  200.0;
+    Tmax  666.9;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -407577.0;      // J/mol ideal gas
+    s_298     416.158;      // J/(mol K) absolute
+    vaporisation { dH_298 103681.0; }
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    dH_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+}

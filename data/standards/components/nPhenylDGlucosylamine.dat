@@ -1,0 +1,30 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: N-Phenyl-D-glucosylamine  (C12H17NO5)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        nPhenylDGlucosylamine;
+formula     C12H17NO5;
+InChIKey    LKZGXPMJCWRGTC-OZRWLHRGSA-N;
+MW          255.270;      // g/mol
+surfaceTension
+{
+    A     0.19674884;
+    B     0;
+    Tc    1153.85;
+    n     3.68763;
+    Tmin  200.0;
+    Tmax  550.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (3.3822812 1.1765642 -0.00070275204 1.4904182e-07);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

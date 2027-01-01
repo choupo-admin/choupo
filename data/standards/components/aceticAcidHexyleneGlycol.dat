@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: acetic acid, hexylene glycol  (C10H18O4, CAS 1637-24-7)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        aceticAcidHexyleneGlycol;
+formula     C10H18O4;
+CAS         1637-24-7;
+InChIKey    PTPLKZHLDXVIBT-UHFFFAOYSA-N;
+MW          202.25;      // g/mol
+Tc          729.50;      // K
+Pc          21.816;      // bar
+omega       0.6623;      // -
+Tb          541.17;      // K
+HvapTb      50984.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (18.461 0.976 -0.000506 6.5e-08);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 3; } { group CH2; count 1; } { group CH; count 1; } { group C; count 1; } { group CH3COO; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 3; } { group CH2; count 1; } { group CH; count 1; } { group C; count 1; } { group CH3COO; count 2; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 5; } { group CH2; count 1; } { group CH; count 1; } { group C; count 1; } { group COO; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "(4-acetyloxy-4-methyl-pentan-2-yl) ethanoate" "2-methyl-2,4-pentanediol diacetate" "2-methylpentane-2,4-diyl diacetate" "2,4-pentanediol, 2-methyl-, diacetate" "2,4-pentanediol, 2-methyl-, 2,4-diacetate" "acetic acid, 2-methyl-2,4-pentanediol diester" "2, 2-methyl-, diacetate" "acetic acid,4-pentanediol diester" "2-methyl-2,4-pentanediol, diacetate" "(4-acetyloxy-4-methylpentan-2-yl) acetate" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -898320.0;      // J/mol ideal-gas
+    s_298     599.69;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-587020.0"; }
+}

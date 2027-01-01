@@ -1,0 +1,32 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Sulfasalazine  (C18H14N4O5S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        sulfasalazine;
+formula     C18H14N4O5S;
+InChIKey    NCEXYHBECQHGNR-UHFFFAOYSA-N;
+MW          398.393;      // g/mol
+Tm          493.15;      // K
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (2484.4412 -3.6357437 0.0016848529);
+    Trange        (493.1  550.0);
+}
+surfaceTension
+{
+    A     0.19542006;
+    B     0;
+    Tc    1153.85;
+    n     4.22456;
+    Tmin  493.1;
+    Tmax  550.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tm { origin measured; source "doi:10.1021/acs.jced.6b00497"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

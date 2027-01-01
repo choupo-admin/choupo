@@ -1,0 +1,47 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 17.alpha.-acetoxy-6.alpha.-methylprogesterone  (C24H34O4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        17AlphaAcetoxy6AlphaMethylprogesterone;
+formula     C24H34O4;
+InChIKey    PSGAAPLEWMOORI-PEINSRQWSA-N;
+MW          386.532;      // g/mol
+Tc          908.35;      // K
+Pc          13.546;      // bar
+omega       0.9448;      // -
+Tb          723.21;      // K
+HvapTb      52483.6;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.137553  1871.3516  -125.686);
+    Trange        (460.0  743.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  6.4421158  0.00028513  0);
+    Trange        (460.0  723.2);
+}
+surfaceTension
+{
+    A     0.047857797;
+    B     0;
+    Tc    1112.63;
+    n     1.53605;
+    Tmin  460.0;
+    Tmax  723.2;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+}

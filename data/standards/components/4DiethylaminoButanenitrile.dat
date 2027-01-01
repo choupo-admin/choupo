@@ -1,0 +1,106 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: propane, 1-cyano-3-diethylamino-  (C8H16N2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        4DiethylaminoButanenitrile;
+formula     C8H16N2;
+CAS         5336-75-4;
+InChIKey    NUVVGLXJJPTXRJ-UHFFFAOYSA-N;
+MW          140.230;      // g/mol
+Tc          674.72;      // K
+Pc          24.678;      // bar
+omega       0.6278;      // -
+Tb          493.07;      // K
+HvapTb      48918.5;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.5437807  1959.4903  -61.2845);
+    Trange        (200.0  513.1);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1178.227 -1.1193913 0.00041243394);
+    Trange        (200.0  493.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.2683999  0.00139419  0);
+    Trange        (200.0  493.1);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -12.287902;
+        B     1808.2117;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  493.1;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.4381186;
+        D     -0.00151372;
+        E     0;
+        Tmin  200.0;
+        Tmax  493.1;
+    }
+}
+surfaceTension
+{
+    A     0.062570688;
+    B     0;
+    Tc    758.58;
+    n     1.46021;
+    Tmin  200.0;
+    Tmax  493.1;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (1.925 0.82254 -0.000493 1.151e-07);
+    Trange        (200 1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   23960.0;      // J/mol ideal-gas
+    s_298     489.8;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group CH3; count 2; } { group CH2; count 3; } { group CH2N; count 1; } { group CH2CN; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 3; } { group CH2N; count 1; } { group CH2CN; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group CH2; count 5; } { group N; count 1; } { group CN; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "4-diethylaminobutyronitrile" "gamma-diethylaminobutyronitrile" "butanenitrile,4-(diethylamino)-" "butanenitrile, 4-(diethylamino)-" "4-(diethylamino)butyronitrile" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=260440.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

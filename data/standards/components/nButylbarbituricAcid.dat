@@ -1,0 +1,47 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: n-Butylbarbituric acid  (C8H12N2O3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        nButylbarbituricAcid;
+formula     C8H12N2O3;
+InChIKey    HTKIZIQFMHVTRJ-UHFFFAOYSA-N;
+MW          184.195;      // g/mol
+Tc          907.27;      // K
+Pc          37.823;      // bar
+omega       0.8799;      // -
+Tb          665.65;      // K
+HvapTb      73113.5;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.4993524  2342.8489  -144.283);
+    Trange        (490.0  685.7);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1612.8873 -1.4854885 0.00047701623);
+    Trange        (490.0  665.7);
+}
+surfaceTension
+{
+    A     0.060956031;
+    B     0;
+    Tc    1024.08;
+    n     1.23889;
+    Tmin  490.0;
+    Tmax  665.7;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+}

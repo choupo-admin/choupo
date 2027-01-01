@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,2-bis(chloromethyl)-1-propanol  (C5H10Cl2O, CAS 5355-54-4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        22BisChloromethyl1Propanol;
+formula     C5H10Cl2O;
+CAS         5355-54-4;
+InChIKey    DOANJBQUOFJQHC-UHFFFAOYSA-N;
+MW          157.034;      // g/mol
+Tc          662.92;      // K
+Pc          36.246;      // bar
+omega       0.7309;      // -
+Tb          477.81;      // K
+HvapTb      50877.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (4.943 0.65222 -0.0004912 1.48e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2; count 1; } { group C; count 1; } { group OH; count 1; } { group CH2Cl; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 1; } { group C; count 1; } { group OH_p; count 1; } { group CH2Cl; count 2; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH2; count 3; } { group C; count 1; } { group Cl; count 2; } { group OH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "3-chloranyl-2-(chloromethyl)-2-methyl-propan-1-ol" "3-chloro-2-(chloromethyl)-2-methylpropan-1-ol" "1-propanol, 3-chloro-2-(chloromethyl)-2-methyl-" "1-propanol,3-chloro-2-(chloromethyl)-2-methyl-" "1-propanol,2,2-bis(chloromethyl)- (7ci,8ci); 2,2-bis(chloromethyl)-1-propanol" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -338990.0;      // J/mol ideal-gas
+    s_298     429.62;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-166620.0"; }
+}

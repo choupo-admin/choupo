@@ -1,0 +1,38 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Bromophos-ethyl  (C10H12BrCl2O3PS)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        bromophosEthyl;
+formula     C10H12BrCl2O3PS;
+InChIKey    KWGUFOITWDSNQY-UHFFFAOYSA-N;
+MW          394.041;      // g/mol
+Tb          656.59;      // K
+HvapTb      58016.8;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.7836012  2030.4086  -119.145);
+    Trange        (200.0  676.6);
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -2.034545;
+        D     -0.00047425;
+        E     0;
+        Tmin  200.0;
+        Tmax  656.6;
+    }
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+}

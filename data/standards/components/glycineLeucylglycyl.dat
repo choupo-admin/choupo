@@ -1,0 +1,30 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: glycine, leucylglycyl-  (C10H19N3O4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        glycineLeucylglycyl;
+formula     C10H19N3O4;
+InChIKey    VWHGTYCRDRBSFI-ZETCQYMHSA-N;
+MW          245.279;      // g/mol
+Tc          550.99;      // K
+Pc          28.781;      // bar
+omega       1.6193;      // -
+Tb          441.25;      // K
+HvapTb      27940.3;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (2.9178156  1131.3636  -52.7465);
+    Trange        (200.0  461.3);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+}

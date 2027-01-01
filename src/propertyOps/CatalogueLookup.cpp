@@ -13,6 +13,7 @@ License
 /* SPDX-License-Identifier: GPL-3.0-or-later */
 
 #include "CatalogueLookup.H"
+#include "thermo/ComponentIndex.H"
 #include "thermo/Database.H"
 #include "thermo/PairSets.H"
 #include "thermo/ThermoPackage.H"
@@ -163,7 +164,7 @@ struct Card
 
 struct Paths
 {
-    fs::path standards, local, lake;
+    fs::path standards, local;
 };
 
 Paths catalogue(const Database* db, const char* op)
@@ -174,7 +175,6 @@ Paths catalogue(const Database* db, const char* op)
     const fs::path root = db->root();
     p.standards = root / "standards";
     p.local     = root / "local";
-    p.lake      = root / "groupEstimative";
     if (!fs::is_directory(p.standards / "components")
         || !fs::is_directory(p.standards / "parameters"))
         throw std::runtime_error(std::string(op) + ": this is a question ABOUT the"
@@ -235,64 +235,13 @@ Provenance provenanceOf(const Paths& P)
     return r;
 }
 
-//  First word after `CAS` in the head of a component record.
-std::string casOfFile(const fs::path& f)
-{
-    std::ifstream in(f);
-    std::string line;
-    for (int i = 0; i < 80 && std::getline(in, line); ++i)
-    {
-        if (line.compare(0, 3, "CAS") == 0 && line.size() > 3
-            && std::isspace(static_cast<unsigned char>(line[3])))
-        {
-            std::string w;
-            for (std::size_t k = 4; k < line.size(); ++k)
-            {
-                const char c = line[k];
-                if (c == ';' || std::isspace(static_cast<unsigned char>(c)))
-                { if (!w.empty()) break; else continue; }
-                w += c;
-            }
-            return w;
-        }
-    }
-    return {};
-}
-
-std::vector<std::string> csvFields(const std::string& line)
-{
-    std::vector<std::string> f;
-    std::string cur;
-    bool q = false;
-    for (std::size_t i = 0; i < line.size(); ++i)
-    {
-        const char c = line[i];
-        if (q)
-        {
-            if (c == '"')
-            {
-                if (i + 1 < line.size() && line[i + 1] == '"') { cur += '"'; ++i; }
-                else q = false;
-            }
-            else cur += c;
-        }
-        else if (c == '"') q = true;
-        else if (c == ',') { f.push_back(cur); cur.clear(); }
-        else cur += c;
-    }
-    f.push_back(cur);
-    return f;
-}
-
 std::string unifacGroups(const DictPtr& d, std::vector<std::string>* names = nullptr);
 
 struct Comp
 {
-    enum Kind { Catalogue, Lake, Unknown } kind = Unknown;
+    enum Kind { Catalogue, Unknown } kind = Unknown;
     std::string query, stem, how;           // how: name | alias | CAS
     fs::path    file;                        // catalogue record
-    // lake row
-    std::map<std::string, std::string> row;
 };
 
 Comp resolveComponent(const Paths& P, const Database* db, const std::string& tok)
@@ -308,66 +257,19 @@ Comp resolveComponent(const Paths& P, const Database* db, const std::string& tok
     if (canon != tok && fs::exists(comps / (canon + ".dat")))
     { c.kind = Comp::Catalogue; c.stem = canon; c.how = "alias"; c.file = comps / (canon + ".dat"); return c; }
 
-    if (looksLikeCAS(tok))
-        for (const auto& e : fs::directory_iterator(comps))
-            if (e.path().extension() == ".dat" && casOfFile(e.path()) == tok)
-            { c.kind = Comp::Catalogue; c.stem = e.path().stem().string(); c.how = "CAS"; c.file = e.path(); return c; }
-
-    //  The estimate lake, by its own file stem (the sanitised name).
-    if (fs::exists(P.lake / "components" / (tok + ".dat")))
+    //  The index: an EXACT match on a CAS number, or a case-insensitive one on
+    //  a name, the title or an alias -- never on similarity.
+    const std::string t = lower(tok);
+    const bool cas = looksLikeCAS(tok);
+    const std::string dataRoot = P.standards.parent_path().string();
+    for (const auto& r : componentIndex(dataRoot))
     {
-        try
-        {
-            auto d = Dictionary::fromFile((P.lake / "components" / (tok + ".dat")).string());
-            c.kind = Comp::Lake; c.how = "name"; c.stem = tok;
-            c.row["name"]    = tok;
-            c.row["CAS"]     = d->found("CAS") ? d->lookupWordOrDefault("CAS", "") : "";
-            c.row["formula"] = d->found("formula") ? d->lookupWordOrDefault("formula", "") : "";
-            c.row["unifac"]  = unifacGroups(d);
-            for (auto kv : { std::make_pair("Tc", "Tc_K"), std::make_pair("Pc", "Pc_Pa"),
-                             std::make_pair("omega", "omega"), std::make_pair("Tb", "Tb_K"),
-                             std::make_pair("standardThermochemistry", "Hf_ig_Jmol"),
-                             std::make_pair("idealGasHeatCapacity", "Cpig_a") })
-                if (d->found(kv.first)) c.row[kv.second] = "y";   // presence only
-            return c;
-        }
-        catch (const std::exception&) { /* fall through to the table */ }
-    }
-
-    //  The estimate lake: an EXACT (case-insensitive) match on a declared
-    //  name, CAS or alias column of the row -- never on similarity.
-    const fs::path csv = P.lake / "compounds.csv";
-    if (fs::exists(csv))
-    {
-        std::ifstream in(csv);
-        std::string line;
-        std::getline(in, line);
-        const auto head = csvFields(line);
-        const std::string t = lower(tok);
-        while (std::getline(in, line))
-        {
-            //  cheap pre-filter: the token must occur in the row at all
-            if (lower(line).find(t) == std::string::npos) continue;
-            const auto f = csvFields(line);
-            if (f.size() < head.size() - 1) continue;
-            std::map<std::string, std::string> row;
-            for (std::size_t i = 0; i < head.size() && i < f.size(); ++i) row[head[i]] = f[i];
-            bool hit = lower(row["name"]) == t || lower(row["CAS"]) == t
-                    || lower(row["display_name"]) == t;
-            if (!hit)
-            {
-                std::stringstream al(row["aliases"]);
-                std::string a;
-                while (std::getline(al, a, '|'))
-                    if (lower(a) == t) { hit = true; break; }
-            }
-            if (hit)
-            {
-                c.kind = Comp::Lake; c.how = looksLikeCAS(tok) ? "CAS" : "name";
-                c.stem = row["name"]; c.row = row;
-                return c;
-            }
-        }
+        bool hit = cas ? r.cas == tok : lower(r.name) == t || lower(r.title) == t;
+        for (std::size_t i = 0; !hit && !cas && i < r.aliases.size(); ++i) hit = lower(r.aliases[i]) == t;
+        if (!hit) continue;
+        c.kind = Comp::Catalogue; c.stem = r.name; c.how = cas ? "CAS" : lower(r.name) == t ? "name" : "alias";
+        c.file = comps / (r.name + ".dat");
+        return c;
     }
     return c;
 }
@@ -704,8 +606,7 @@ int PairLookup::run(const DictPtr& dict, const ThermoPackage&, int verbosity)
             std::string why;
             for (const Comp* c : { &a, &b })
             {
-                if (c->kind == Comp::Unknown) why += " " + c->query + ": not in the catalogue or the estimate lake.";
-                else if (c->kind == Comp::Lake) why += " " + c->query + ": only in the group-estimate lake, not a curated component.";
+                if (c->kind == Comp::Unknown) why += " " + c->query + ": not in the catalogue.";
             }
             if (why.empty() && (sa.empty() || sb.empty())) why = " A component has no UNIFAC groups.";
             if (why.empty() && !miss.empty()) why = " A group is not in the UNIFAC table.";
@@ -772,6 +673,22 @@ int ComponentLookup::run(const DictPtr& dict, const ThermoPackage&, int verbosit
         (jb ? have : lack) += " groups.joback";
         card.add(0, have + " );");
         card.add(0, lack + " );");
+        //  How sure each value is, where its provenance entry says.
+        std::map<int, std::pair<std::string, std::string>> sure;
+        if (prov)
+            for (const auto& k : prov->keys())
+                if (std::holds_alternative<DictPtr>(prov->entryValue(k)) && prov->subDict(k)->found("confidence"))
+                {
+                    const std::string w = prov->subDict(k)->lookupWord("confidence");
+                    auto& e = sure[Database::confidenceRank(w)];
+                    e.first = w; e.second += " " + k;
+                }
+        for (const auto& [rank, e] : sure) {
+            std::string key = e.first; key[0] = static_cast<char>(std::toupper(static_cast<unsigned char>(key[0])));
+            card.add(0, "  confidence" + key + " (" + e.second + " );");
+        }
+        if (!sure.empty())
+            card.add(0, "  note \"project: errors within the project tolerance. screening, indicative: a first look, not a design. A case chooses with acceptedConfidence.\";");
         if (d->found("vaporPressure"))
         {
             auto v = d->subDict("vaporPressure");
@@ -786,28 +703,11 @@ int ComponentLookup::run(const DictPtr& dict, const ThermoPackage&, int verbosit
         if (!ug.empty()) card.add(1, "  groups { unifac \"" + clean(ug, 100) + "\"; }");
         card.add(0, "  say \"Values are in the record; this card lists what exists, never the numbers. Use the name in components ( ... ).\";");
     }
-    else if (c.kind == Comp::Lake)
-    {
-        tier = "estimateLake";
-        const auto& r = c.row;
-        auto get = [&](const char* k) { auto it = r.find(k); return it == r.end() ? std::string() : it->second; };
-        card.add(0, "  tier estimateLake;");
-        card.add(0, "  identity { name \"" + clean(get("name"), 50) + "\"; CAS " + (get("CAS").empty() ? std::string("undeclared") : get("CAS"))
-                    + "; formula " + (get("formula").empty() ? std::string("undeclared") : clean(get("formula"), 30)) + "; }");
-        card.add(0, "  say \"Predicted catalogue, NOT reviewed: every property number is an estimate ("
-                    + std::string(get("anchor_method") == "network" ? "trained network" : "Joback / Lee-Kesler")
-                    + ") unless its record says measured, and is not given here. A case reads it by name only after declaring speciesTables ( predicted ); for screening, not for a final design.\";");
-        if (!get("unifac").empty()) card.add(1, "  groups { unifac \"" + clean(get("unifac"), 100) + "\"; }");
-        std::string have = "  estimated (";
-        for (const char* k : { "Tc_K", "Pc_Pa", "omega", "Tb_K", "Hf_ig_Jmol", "Cpig_a" })
-            if (!get(k).empty()) have += std::string(" ") + k;
-        card.add(2, have + " );");
-    }
     else
     {
         tier = "none";
         card.add(0, "  tier none;");
-        card.add(0, "  say \"I do not have this compound: not in the catalogue (name, alias or CAS) and not in the estimate lake. No number is offered.\";");
+        card.add(0, "  say \"I do not have this compound: not in the catalogue (name, alias or CAS). No number is offered.\";");
         card.add(1, "  bring \"Tc, Pc, omega and vapour pressure from a source you cite, as a case-local constant/components/<name>.dat, or an estimateComponent run from its groups: docs/ai/curation-protocol.md.\";");
     }
     card.add(0, "}");

@@ -1,0 +1,108 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: aniline, 2-methylthio-  (C7H9NS)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        2MethylthioAniline;
+formula     C7H9NS;
+CAS         2987-53-3;
+InChIKey    WBRPQQSADOCKCH-UHFFFAOYSA-N;
+MW          139.216;      // g/mol
+Tc          782.40;      // K
+Pc          44.444;      // bar
+omega       0.4822;      // -
+Tb          531.50;      // K
+HvapTb      52321.7;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.4818786  2070.9998  -68.8233);
+    Trange        (200.0  551.5);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1511.925 -1.3484439 0.00046714139);
+    Trange        (200.0  531.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.0550708  0.00153858  0);
+    Trange        (200.0  531.5);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -13.14546;
+        B     2467.9788;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  531.5;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.7297932;
+        D     -0.00025499;
+        E     0;
+        Tmin  200.0;
+        Tmax  531.5;
+    }
+}
+surfaceTension
+{
+    A     0.067803369;
+    B     0;
+    Tc    817.69;
+    n     0.880021;
+    Tmin  200.0;
+    Tmax  531.5;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-24.39676 0.72908303 -0.0005099684 1.419239e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   98989.0;      // J/mol ideal gas
+    s_298     384.192;      // J/(mol K) absolute
+    vaporisation { dH_298 68556.0; }
+}
+groups
+{
+    unifac ( { group ACH; count 4; } { group AC; count 1; } { group ACNH2; count 1; } { group CH3S; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 4; } { group AC; count 1; } { group ACNH2; count 1; } { group CH3S; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group dCH_ring; count 4; } { group dC_ring; count 2; } { group NH2; count 1; } { group S; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2-methylsulfanylaniline" "2-aminothioanisole" "o-aminothioanisole" "2-(methylmercapto)aniline" "2-methylmercaptoaniline" "o-thioanisidine" "2-amino thioanisole" "o-(methylthio)aniline" "2-(methylsulfanyl)aniline" "2-aminothioanisol" "2-(methylthio)aniline 96%" "(2-methylsulfanyl-phenyl)-amine" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    dH_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

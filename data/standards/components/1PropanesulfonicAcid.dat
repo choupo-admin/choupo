@@ -1,0 +1,31 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1-Propanesulfonic acid  (C3H8O3S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        1PropanesulfonicAcid;
+formula     C3H8O3S;
+InChIKey    KCXFHTAICRTXLI-UHFFFAOYSA-N;
+MW          124.154;      // g/mol
+Tb          585.91;      // K
+HvapTb      65172.8;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.7555909  2275.1129  -106.922);
+    Trange        (290.0  605.9);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1697.0516 -1.5982772 0.00055687184);
+    Trange        (290.0  585.9);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+}

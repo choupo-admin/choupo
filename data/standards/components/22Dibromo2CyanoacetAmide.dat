@@ -1,0 +1,57 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,2-Dibromo-2-cyanoacet-amide  (C3H2Br2N2O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        22Dibromo2CyanoacetAmide;
+formula     C3H2Br2N2O;
+InChIKey    UUIVKBHZENILKB-UHFFFAOYSA-N;
+MW          241.870;      // g/mol
+Tc          826.54;      // K
+Pc          63.592;      // bar
+omega       0.8261;      // -
+Tb          581.09;      // K
+HvapTb      58825.7;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.4990141  2218.6905  -87.3103);
+    Trange        (400.0  601.1);
+}
+surfaceTension
+{
+    A     0.075394507;
+    B     0;
+    Tc    893.98;
+    n     0.843152;
+    Tmin  400.0;
+    Tmax  581.1;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (34.098486 0.352067 -0.00026656214 6.8570374e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   15198.5;      // J/mol ideal gas
+    s_298     408.299;      // J/(mol K) absolute
+    vaporisation { dH_298 89775.0; }
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    dH_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+}

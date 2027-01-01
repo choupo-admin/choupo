@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3-chloropivalic acid  (C5H9ClO2, CAS 13511-38-1)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        3ChloropivalicAcid;
+formula     C5H9ClO2;
+CAS         13511-38-1;
+InChIKey    YBJGQSNSAWZZHL-UHFFFAOYSA-N;
+MW          136.575;      // g/mol
+Tc          703.47;      // K
+Pc          37.777;      // bar
+omega       0.5861;      // -
+Tb          493.71;      // K
+HvapTb      46977.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-8.639 0.66224 -0.000513 1.572e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 2; } { group C; count 1; } { group COOH; count 1; } { group CH2Cl; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group C; count 1; } { group COOH; count 1; } { group CH2Cl; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group CH2; count 1; } { group C; count 1; } { group Cl; count 1; } { group COOH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "3-chloranyl-2,2-dimethyl-propanoic acid" "3-chloro-2,2-dimethylpropionic acid" "chloropivalic acid" "propanoic acid, 3-chloro-2,2-dimethyl-" "chlorotrimethylacetic acid" "3-chloro-2,2-dimethylpropanoic acid" "propionic acid, 3-chloro-2,2-dimethyl-" "a-chloropivalic acid" "beta-chloropivalic acid" ".beta.-chloropivalic acid" "3-chloro-2,2-dimethylpropaneoic acid" "propanoic acid,3-chloro-2,2-dimethyl-" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -521290.0;      // J/mol ideal-gas
+    s_298     398.44;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-361780.0"; }
+}

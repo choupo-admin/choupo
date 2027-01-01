@@ -1,0 +1,54 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Proline, 1-[N -(trifluoroacetyl)-(l)-leucyl]methyl ester  (C14H21F3N2O4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        proline1NTrifluoroacetylLLeucylMethylEster;
+formula     C14H21F3N2O4;
+InChIKey    NJKAGNAUZZQVKS-UWVGGRQHSA-N;
+MW          338.326;      // g/mol
+Tc          864.69;      // K
+Pc          18.692;      // bar
+omega       1.2345;      // -
+Tb          690.55;      // K
+HvapTb      66218.7;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.0053116  2205.4095  -139.14);
+    Trange        (200.0  710.5);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1655.9868 -1.5242868 0.00051848844);
+    Trange        (200.0  690.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  6.1358844  0.00097536  0);
+    Trange        (200.0  690.5);
+}
+surfaceTension
+{
+    A     0.06515268;
+    B     0;
+    Tc    1062.38;
+    n     1.75014;
+    Tmin  200.0;
+    Tmax  690.5;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+}

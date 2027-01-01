@@ -1,0 +1,106 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: ethyl perfluorooctanoate  (C10H5F15O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        ethylPerfluorooctanoate;
+formula     C10H5F15O2;
+CAS         3108-24-5;
+InChIKey    JTOFFHFAQBLPTM-UHFFFAOYSA-N;
+MW          442.1240;      // g/mol
+Tc          563.77;      // K
+Pc          13.566;      // bar
+omega       0.7682;      // -
+Tb          440.57;      // K
+HvapTb      43597.6;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.1563961  1468.423  -86.789);
+    Trange        (290.0  460.6);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (2094.5632 -1.7829006 0.00059588035);
+    Trange        (290.0  440.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.8964005  0.0011285  0);
+    Trange        (290.0  440.6);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.8852;
+        B     1727.1088;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  290.0;
+        Tmax  440.6;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -2.2423134;
+        D     -0.00113253;
+        E     0;
+        Tmin  290.0;
+        Tmax  440.6;
+    }
+}
+surfaceTension
+{
+    A     0.044456927;
+    B     0;
+    Tc    677.80;
+    n     1.42576;
+    Tmin  290.0;
+    Tmax  440.6;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-60.739 1.95662 -0.0018742 6.38e-07);
+    Trange        (200 1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -3569910.0;      // J/mol ideal-gas
+    s_298     800.19;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2; count 1; } { group CF3; count 1; } { group CF2; count 6; } { group COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 1; } { group CF3; count 1; } { group CF2; count 6; } { group COO; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH2; count 1; } { group C; count 7; } { group F; count 15; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "ethyl 2,2,3,3,4,4,5,5,6,6,7,7,8,8,8-pentadecakis(fluoranyl)octanoate" "ethyl perfluorocaprylate" "ethyl 2,2,3,3,4,4,5,5,6,6,7,7,8,8,8-pentadecafluorooctanoate" "octanoic acid, 2,2,3,3,4,4,5,5,6,6,7,7,8,8,8-pentadecafluoro-, ethyl ester" "ethyl perfluorooctanonate" "octanoic acid, pentadecafluoro-, ethyl ester" "2,2,3,3,4,4,5,5,6,6,7,7,8,8,8-pentadecafluoro-octanoic acid ethyl ester" "octanoic acid,2,2,3,3,4,4,5,5,6,6,7,7,8,8,8-pentadecafluoro-, ethyl ester" "octanoicacid, pentadecafluoro-, ethyl ester (6ci,7ci,8ci,9ci);ethyl pentadecafluorooctanoate;ethyl perfluorooctanoate;" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-3179320.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

@@ -1,0 +1,54 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4,4′-dihydroxy-α-methylstilbene  (C15H14O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        44DihydroxyMethylstilbene;
+formula     C15H14O2;
+InChIKey    PMNXCGMIMVLCRP-UHFFFAOYSA-N;
+MW          226.275;      // g/mol
+Tc          905.03;      // K
+Pc          37.135;      // bar
+omega       0.9628;      // -
+Tb          671.78;      // K
+HvapTb      74486.5;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.5084036  2351.6592  -149.504);
+    Trange        (470.0  691.8);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1722.1801 -1.6482699 0.00054627077);
+    Trange        (470.0  671.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.8513216  0.00071401  0);
+    Trange        (470.0  671.8);
+}
+surfaceTension
+{
+    A     0.06396773;
+    B     0;
+    Tc    1033.51;
+    n     1.10159;
+    Tmin  470.0;
+    Tmax  671.8;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

@@ -1,0 +1,45 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyrimidine-2,4(1H,3H)-dithione, 1-methyl-  (C5H6N2S2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        pyrimidine241H3HDithione1Methyl;
+formula     C5H6N2S2;
+InChIKey    BCFZTQWXIRAAFQ-UHFFFAOYSA-N;
+MW          158.237;      // g/mol
+Tb          633.79;      // K
+HvapTb      58045.2;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.0733434  2192.0783  -94.8812);
+    Trange        (200.0  653.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.021609  0.00157643  0);
+    Trange        (200.0  633.8);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -13.491323;
+        B     2752.7976;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  633.8;
+    }
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+}

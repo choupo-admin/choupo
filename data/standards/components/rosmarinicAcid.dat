@@ -1,0 +1,32 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: rosmarinic acid  (C18H16O8)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        rosmarinicAcid;
+formula     C18H16O8;
+InChIKey    DOUMFZQKYFQNTF-WUTVXBCWSA-N;
+MW          360.318;      // g/mol
+Tm          434.11;      // K
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (2854.3533 -4.7191359 0.0024251477);
+    Trange        (434.1  550.0);
+}
+surfaceTension
+{
+    A     0.20057598;
+    B     0;
+    Tc    1153.85;
+    n     3.88753;
+    Tmin  434.1;
+    Tmax  550.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tm { origin measured; source "doi:10.1021/acs.jced.6b00008"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

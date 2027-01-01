@@ -17,6 +17,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
+import catalogue
 import chemsep_to_choupo as c   # noqa: E402
 
 DIR = c.ROOT / 'data' / 'standards' / 'components'
@@ -30,7 +31,7 @@ HDR_NEW = ('  Critical constants and Psat (Antoine, eqno 10) are source data.\n'
            "  The vapour pressure is the database's own, not an estimate.\n")
 
 n = 0
-for f in sorted(DIR.glob('*.dat')):
+for f in catalogue.paths():
     t = f.read_text()
     if not STALE.search(t) or not re.search(r'^vaporPressure\n\{\n    model\s+Antoine;', t, re.M):
         continue

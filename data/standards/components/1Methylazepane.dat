@@ -1,0 +1,106 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: azepine, hexahydro-N-methyl-  (C7H15N)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        1Methylazepane;
+formula     C7H15N;
+CAS         7500-14-3;
+InChIKey    ZKUKXSWKWGHYKJ-UHFFFAOYSA-N;
+MW          113.204;      // g/mol
+Tc          611.34;      // K
+Pc          36.554;      // bar
+omega       0.3069;      // -
+Tb          405.65;      // K
+HvapTb      35277.3;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.7351839  1242.0549  -72.6071);
+    Trange        (200.0  425.6);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1161.1235 -1.2503243 0.000523445);
+    Trange        (200.0  405.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.788071  0.00186851  0);
+    Trange        (200.0  405.6);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.195749;
+        B     1288.2275;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  405.6;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.491442;
+        D     -0.00200805;
+        E     0;
+        Tmin  200.0;
+        Tmax  405.6;
+    }
+}
+surfaceTension
+{
+    A     0.070956496;
+    B     0;
+    Tc    624.07;
+    n     1.39078;
+    Tmin  200.0;
+    Tmax  405.6;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-25.639302 0.699431 -0.0004350373 1.0771774e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -45620.0;      // J/mol ideal-gas
+    s_298     456.61;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group CH2; count 6; } { group CH3N; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3N; count 1; } { group c-CH2; count 6; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH2_ring; count 6; } { group N; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1h-azepine, hexahydro-1-methyl-" "hexahydro-1-methyl-1h-azepine" "n-methyl hexamethylene imine" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=151000.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

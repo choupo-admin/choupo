@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-isopropyl-n,2,3-trimethylbutyramide  (C10H21NO, CAS 51115-67-4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        2IsopropylN23Trimethylbutyramide;
+formula     C10H21NO;
+CAS         51115-67-4;
+InChIKey    RWAXQWRDVUOOGG-UHFFFAOYSA-N;
+MW          171.284;      // g/mol
+Tc          721.58;      // K
+Pc          23.406;      // bar
+omega       0.6126;      // -
+Tb          528.33;      // K
+HvapTb      48964.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-27.89 1.13972 -0.0007283 1.8016e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 5; } { group CH; count 2; } { group C; count 1; } { group CONHCH3; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 5; } { group CH; count 2; } { group C; count 1; } { group CONHCH3; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 6; } { group CH; count 2; } { group C; count 1; } { group CdO; count 1; } { group NH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "n,2,3-trimethyl-2-propan-2-yl-butanamide" "n,2,3-trimethyl-2-isopropylbutamide" "2-isopropyl-n,2,3-trimethylbutanamide" "n,2,3-trimethyl-2-propan-2-ylbutanamide" "trimethyl isopropyl butanamide" "methyl diisopropyl propionamide" "ws-23" "n,2,3-trimethyl-2-isopropylbutanamide" "2-isopropyl-2,3,n-trimethyl-butyramide" "n,2,3-trimethyl-2-(1-methylethyl)butanamide" "butanamide, n,2,3-trimethyl-2-(1-methylethyl)-" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -328150.0;      // J/mol ideal-gas
+    s_298     554.96;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-8250.0"; }
+}

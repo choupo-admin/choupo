@@ -1,0 +1,54 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: N-[(Phenylmethoxy) carbonyl]-L-aspartic acid  (C12H13NO6)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        nPhenylmethoxyCarbonylLAsparticAcid;
+formula     C12H13NO6;
+InChIKey    XYXYXSKSTZAEJW-VIFPVBQESA-N;
+MW          267.237;      // g/mol
+Tc          611.13;      // K
+Pc          29.698;      // bar
+omega       1.5942;      // -
+Tb          487.67;      // K
+HvapTb      44488.0;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.5191784  1263.3665  -128.091);
+    Trange        (400.0  507.7);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1909.9584 -2.0590601 0.00079463159);
+    Trange        (400.0  487.7);
+}
+surfaceTension
+{
+    A     0.068501861;
+    B     0;
+    Tc    750.26;
+    n     0.96872;
+    Tmin  400.0;
+    Tmax  487.7;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (12.605633 1.02344 -0.00063562556 1.3936422e-07);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

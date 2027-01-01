@@ -1,0 +1,20 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: purine, 1,6-dihydro-6-imino-1-methyl-  (C6H7N5)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        purine16Dihydro6Imino1Methyl;
+formula     C6H7N5;
+InChIKey    SATCOUWSAZBIJO-UHFFFAOYSA-N;
+MW          149.157;      // g/mol
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-14.67967 0.63959526 -0.00040434296 8.4395097e-08);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-(perfluoro-9-methyldecyl)ethyl methacrylate  (C17H9F23O2, CAS 74256-14-7)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        2Perfluoro9MethyldecylEthylMethacrylate;
+formula     C17H9F23O2;
+CAS         74256-14-7;
+InChIKey    PVMWMBHAEVDBQR-UHFFFAOYSA-N;
+MW          682.2203;      // g/mol
+Tc          724.40;      // K
+Pc          7.614;      // bar
+omega       0.7087;      // -
+Tb          591.02;      // K
+HvapTb      27206.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-118.948 3.19912 -0.0030986 1.0729e-06);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2; count 2; } { group CH2=C; count 1; } { group CF3; count 2; } { group CF2; count 8; } { group CF; count 1; } { group COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 2; } { group CH2=C; count 1; } { group CF3; count 2; } { group CF2; count 8; } { group CF; count 1; } { group COO; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH2; count 2; } { group C; count 11; } { group dCH2; count 1; } { group dC; count 1; } { group F; count 23; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "[3,3,4,4,5,5,6,6,7,7,8,8,9,9,10,10,11,12,12,12-icosakis(fluoranyl)-11-(trifluoromethyl)dodecyl] 2-methylprop-2-enoate" "(3,3,4,4,5,5,6,6,7,7,8,8,9,9,10,10,11,12,12,12-eicosafluoro-11-trifluoromethyl)-dodecyl methacrylate;2-(perfluoro-9-methyldecyl)ethyl methacrylate;3,3,4,4,5,5,6,6,7,7,8,8,9,9,10,10,11,12,12,12-icosafluoro-11-(trifluoromethyl)dodecyl methacrylate;eicosafluoro-11-(trifluoromethyl)dodecyl  methacrylate, 96%;2-(perfluoro-9-methyldecyl)ethyl methacrylate 97%;2-(perfluoro-9-methyldecyl)ethylmethacrylate97%" "[3,3,4,4,5,5,6,6,7,7,8,8,9,9,10,10,11,12,12,12-icosafluoro-11-(trifluoromethyl)dodecyl] 2-methylprop-2-enoate" "2-methyl-2-propenoic acid [3,3,4,4,5,5,6,6,7,7,8,8,9,9,10,10,11,12,12,12-eicosafluoro-11-(trifluoromethyl)dodecyl] ester" "2-propenoic acid,2-methyl-,3,3,4,4,5,5,6,6,7,7,8,8,9,9,10,10,11,12,12,12-eicosafluoro-11-(trifluoromethyl)dodecylester" "3,3,4,4,5,5,6,6,7,7,8,8,9,9,10,10,11,12,12,12-icosafluoro-11-(trifluoromethyl)dodecyl 2-methylprop-2-enoate" "3,3,4,4,5,5,6,6,7,7,8,8,9,9,10,10,11,12,12,12-icosafluoro-11-(trifluoromethyl)dodecyl methacrylate" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -5202630.0;      // J/mol ideal-gas
+    s_298     1162.21;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-4588210.0"; }
+}

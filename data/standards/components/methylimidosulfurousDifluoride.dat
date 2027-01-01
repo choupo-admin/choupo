@@ -1,0 +1,62 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: methylimidosulfurous difluoride  (CH3F2NS)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        methylimidosulfurousDifluoride;
+formula     CH3F2NS;
+InChIKey    NMNSZWXIEHDZQK-UHFFFAOYSA-N;
+MW          99.098;      // g/mol
+Tb          292.05;      // K
+HvapTb      25569.4;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.1139491  1077.8541  -29.6877);
+    Trange        (200.0  312.1);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -10.757526;
+        B     810.67816;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  292.1;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.4052234;
+        D     -0.00257908;
+        E     0;
+        Tmin  200.0;
+        Tmax  292.1;
+    }
+}
+surfaceTension
+{
+    A     0.16806001;
+    B     0;
+    Tc    449.31;
+    n     1.95115;
+    Tmin  200.0;
+    Tmax  292.1;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

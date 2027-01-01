@@ -1,0 +1,30 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,2,4,5-benzenetetracarboxylic 1,2:4,5-dianhydride  (C10H2O6)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        1245Benzenetetracarboxylic1245Dianhydride;
+formula     C10H2O6;
+InChIKey    ANSXAPJVJOKRDJ-UHFFFAOYSA-N;
+MW          218.120;      // g/mol
+Tc          899.79;      // K
+Pc          39.755;      // bar
+omega       1.1081;      // -
+Tb          676.03;      // K
+HvapTb      71859.7;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.4079538  2359.6313  -140.023);
+    Trange        (560.0  696.0);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+}

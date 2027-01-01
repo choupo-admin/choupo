@@ -1,0 +1,47 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: L-alanyl-L-alanine  (C6H12N2O3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        lAlanylLAlanine;
+formula     C6H12N2O3;
+InChIKey    DEFJQIDDEAULHB-IMJSIDKUSA-N;
+MW          160.173;      // g/mol
+Tc          771.38;      // K
+Pc          41.303;      // bar
+omega       1.1645;      // -
+Tb          581.62;      // K
+HvapTb      63979.2;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.5946744  2131.6942  -117.098);
+    Trange        (530.0  601.6);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1650.6043 -1.5403243 0.00050460589);
+    Trange        (530.0  581.6);
+}
+surfaceTension
+{
+    A     0.049601295;
+    B     0;
+    Tc    894.81;
+    n     0.732165;
+    Tmin  530.0;
+    Tmax  581.6;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+}

@@ -1,0 +1,37 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: cyclohexanecarboxylic acid, 3,4,5-trihydroxy-  (C7H12O5)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        cyclohexanecarboxylicAcid345Trihydroxy;
+formula     C7H12O5;
+InChIKey    SOWVWGZSLABJMC-UHFFFAOYSA-N;
+MW          176.168;      // g/mol
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (2092.4727 -2.5303919 0.0011057347);
+    Trange        (200.0  550.0);
+}
+surfaceTension
+{
+    A     0.13254152;
+    B     0;
+    Tc    1153.85;
+    n     2.64285;
+    Tmin  200.0;
+    Tmax  550.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (28.199593 0.72380434 -0.00037952593 5.8803433e-08);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

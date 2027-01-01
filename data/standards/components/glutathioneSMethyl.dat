@@ -1,0 +1,30 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: glutathione, S-methyl-  (C11H19N3O6S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        glutathioneSMethyl;
+formula     C11H19N3O6S;
+InChIKey    QTQDDTSVRVWHMO-BQBZGAKWSA-N;
+MW          321.348;      // g/mol
+Tc          788.33;      // K
+Pc          29.092;      // bar
+omega       1.9206;      // -
+Tb          643.17;      // K
+HvapTb      35249.4;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (2.4716037  1366.1613  -89.1503);
+    Trange        (200.0  663.2);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+}

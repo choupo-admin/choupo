@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-chloroethyl vinyl sulfide  (C4H7ClS, CAS 81142-02-1)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        2ChloroethylVinylSulfide;
+formula     C4H7ClS;
+CAS         81142-02-1;
+InChIKey    KCCNHHACDJEDCX-UHFFFAOYSA-N;
+MW          122.61;      // g/mol
+Tc          598.51;      // K
+Pc          40.058;      // bar
+omega       0.3080;      // -
+Tb          394.01;      // K
+HvapTb      35030.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (28.752 0.36499 -0.0001969 3.52e-08);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH2=CH; count 1; } { group CH2Cl; count 1; } { group CH2S; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2=CH; count 1; } { group CH2Cl; count 1; } { group CH2S; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2; count 2; } { group dCH2; count 1; } { group dCH; count 1; } { group Cl; count 1; } { group S; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1-chloranyl-2-ethenylsulfanyl-ethane" "ethene, [(2-chloroethyl)thio]-" "ethene, ((2-chloroethyl)thio)-" "2-chloroethylvinyl sulfide" "ethene,[(2-chloroethyl)thio]-" "1-chloro-2-ethenylsulfanylethane" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   25670.0;      // J/mol ideal-gas
+    s_298     402.03;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=91830.0"; }
+}

@@ -1,0 +1,38 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: cyclopropyldiphenylmethanol  (C16H16O, CAS 5785-66-0)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        cyclopropyldiphenylmethanol;
+formula     C16H16O;
+CAS         5785-66-0;
+InChIKey    MFKPHBJFWOOEDT-UHFFFAOYSA-N;
+MW          224.303;      // g/mol 
+// Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-148.89 1.6767 -0.0013314 4.112e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH2; count 2; } { group CH; count 1; } { group C; count 1; } { group ACH; count 10; } { group AC; count 2; } { group OH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group C; count 1; } { group ACH; count 10; } { group AC; count 2; } { group c-CH2; count 2; } { group c-CH; count 1; } { group OH_t; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group C; count 1; } { group CH2_ring; count 2; } { group CH_ring; count 1; } { group dCH_ring; count 10; } { group dC_ring; count 2; } { group OH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "cyclopropyl(diphenyl)methanol" "cyclopropyldiphenylcarbinol" "cyclopropyl diphenyl carbinol" "methanol, cyclopropyldiphenyl-" "alpha-cyclopropylbenzhydrylic alcohol" "diphenyl cyclopropyl carbinol" "alpha-cyclopropyl-alpha-phenylbenzyl alcohol" "benzyl alcohol, alpha-cyclopropyl-alpha-phenyl-" "benzenemethanol, alpha-cyclopropyl-alpha-phenyl-" "cyclopropyldiphenylmethan-1-ol" "benzenemethanol, a-cyclopropyl-a-phenyl-" ".alpha.-cyclopropyl-.alpha.-phenylbenzyl alcohol" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   11310.0;      // J/mol ideal-gas
+    s_298     488.15;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=235430.0"; }
+}

@@ -1,0 +1,34 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Mefluidide  (C11H13F3N2O3S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        mefluidide;
+formula     C11H13F3N2O3S;
+InChIKey    OKIBNKKYNPBDRS-UHFFFAOYSA-N;
+MW          310.290;      // g/mol
+Tb          647.16;      // K
+HvapTb      68817.6;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.4285138  2279.138  -131.846);
+    Trange        (200.0  667.2);
+}
+surfaceTension
+{
+    A     0.074445384;
+    B     0;
+    Tc    995.63;
+    n     1.52319;
+    Tmin  200.0;
+    Tmax  647.2;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+}

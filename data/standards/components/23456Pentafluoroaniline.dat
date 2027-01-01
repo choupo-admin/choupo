@@ -1,0 +1,78 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pentafluoroaniline  (C6H2F5N)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        23456Pentafluoroaniline;
+formula     C6H2F5N;
+CAS         771-60-8;
+InChIKey    NOXLGCOSAFGMDV-UHFFFAOYSA-N;
+MW          183.0810;      // g/mol
+Tc          558.80;      // K
+Pc          34.359;      // bar
+omega       0.6654;      // -
+Tb          400.31;      // K
+HvapTb      38962.7;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.1900501  1378.635  -70.8358);
+    Trange        (310.0  420.3);
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.8708436;
+        D     -0.00122527;
+        E     0;
+        Tmin  310.0;
+        Tmax  400.3;
+    }
+}
+surfaceTension
+{
+    A     0.071769646;
+    B     0;
+    Tc    615.86;
+    n     1.31927;
+    Tmin  310.0;
+    Tmax  400.3;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (71.97 0.3183 -0.000124 2e-10);
+    Trange        (200 1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -934750.0;      // J/mol ideal-gas
+    s_298     462.54;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group ACNH2; count 1; } { group ACF; count 5; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACNH2; count 1; } { group ACF; count 5; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group dC_ring; count 6; } { group F; count 5; } { group NH2; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2,3,4,5,6-pentakis(fluoranyl)aniline" "pentafluoroaniline" "pentafluorophenylamine" "benzenamine, 2,3,4,5,6-pentafluoro-" "2,3,4,5,6-pentafluorobenzenamine" "aminopentafluorobenzene" "aniline, 2,3,4,5,6-pentafluoro-" "2,3,4,5,6-pentafluorophenylamine" "perfluoroaniline" "pentafluoroaniline 99%" "2,4,5,6-pentafluoroaniline" "aniline,3,4,5,6-pentafluoro-" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-843700.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

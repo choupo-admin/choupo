@@ -1,0 +1,38 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-(3-(2,5-dihydroxyphenyl)-1-oxopropyl)cyclopentanone  (C14H16O4, CAS 50714-97-1)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        2325Dihydroxyphenyl1OxopropylCyclopentanone;
+formula     C14H16O4;
+CAS         50714-97-1;
+InChIKey    GUWNWVMZYFPNSS-UHFFFAOYSA-N;
+MW          248.278;      // g/mol 
+// Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-78.278 1.4995 -0.00114642 3.6456e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH2; count 2; } { group CH; count 1; } { group ACH; count 3; } { group ACCH2; count 1; } { group ACOH; count 2; } { group CH2CO; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 3; } { group ACCH2; count 1; } { group ACOH; count 2; } { group CH2CO; count 2; } { group c-CH2; count 2; } { group c-CH; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2; count 2; } { group CH2_ring; count 3; } { group CH_ring; count 1; } { group dCH_ring; count 3; } { group dC_ring; count 3; } { group OH_phenol; count 2; } { group CdO; count 1; } { group CdO_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2-[3-[2,5-bis(oxidanyl)phenyl]propanoyl]cyclopentan-1-one" "cyclopentanone, 2-(3-(2,5-dihydroxyphenyl)-1-oxopropyl)-" "cyclopentanone, 2-[3-(2,5-dihydroxyphenyl)-1-oxopropyl]-" "2-[3-(2,5-dihydroxyphenyl)propanoyl]cyclopentan-1-one" "2-(3-(2,5-dihydroxyphenyl)-1-oxopropyl)cyclopentan-1-one" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -640180.0;      // J/mol ideal-gas
+    s_298     545.34;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-344790.0"; }
+}

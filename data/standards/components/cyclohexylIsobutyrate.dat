@@ -1,0 +1,108 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: cyclohexyl isobutyrate  (C10H18O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        cyclohexylIsobutyrate;
+formula     C10H18O2;
+CAS         1129-47-1;
+InChIKey    IYYXBWAISHVFEX-UHFFFAOYSA-N;
+MW          170.252;      // g/mol
+Tc          679.18;      // K
+Pc          26.031;      // bar
+omega       0.4791;      // -
+Tb          481.87;      // K
+HvapTb      45463.1;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.1560661  1684.277  -76.0507);
+    Trange        (200.0  501.9);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1212.4624 -0.99054324 0.00032396867);
+    Trange        (200.0  481.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.2413406  0.00150414  0);
+    Trange        (200.0  481.9);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -12.00978;
+        B     1790.6277;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  481.9;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.6536912;
+        D     -0.00142659;
+        E     0;
+        Tmin  200.0;
+        Tmax  481.9;
+    }
+}
+surfaceTension
+{
+    A     0.058954646;
+    B     0;
+    Tc    741.33;
+    n     1.34698;
+    Tmin  200.0;
+    Tmax  481.9;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-24.687434 0.99263389 -0.00061964294 1.5318014e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -532573.0;      // J/mol ideal gas
+    s_298     515.020;      // J/(mol K) absolute
+    vaporisation { dH_298 58108.3; }
+}
+groups
+{
+    unifac ( { group CH3; count 2; } { group CH2; count 5; } { group CH; count 2; } { group COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH; count 1; } { group COO; count 1; } { group c-CH2; count 5; } { group c-CH; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group CH; count 1; } { group CH2_ring; count 5; } { group CH_ring; count 1; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "cyclohexyl 2-methylpropanoate" "propanoic acid, 2-methyl-, cyclohexyl ester" "cyclohexyl iso-butyrate" "propanoic acid,2-methyl-, cyclohexyl ester" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    dH_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

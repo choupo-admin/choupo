@@ -66,6 +66,10 @@ import re
 import subprocess
 import sys
 from pathlib import Path
+import os
+
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "curate"))
+import catalogue  # noqa: E402
 sys.path.insert(0, str(Path(__file__).resolve().parent / "curate"))
 from ai_links import GITHUB_AI  # noqa: E402
 import records_reference  # noqa: E402
@@ -180,7 +184,7 @@ def _classify(c: dict) -> str:
 
 def render_components_md() -> str:
     comps = sorted(
-        (parse_component(p) for p in COMP_DIR.glob("*.dat")),
+        (parse_component(p) for p in catalogue.reviewed()),
         key=lambda c: c["name"].lower(),
     )
 
@@ -212,7 +216,10 @@ def render_components_md() -> str:
         "<!-- AUTO-GENERATED below this line by bin/regen-llm-docs. -->",
         "<!-- Edit the .dat files in data/standards/components/, then re-run. -->",
         "",
-        f"## Components ({len(comps)} entries)",
+        f"## Components ({len(comps)} reviewed entries)",
+        "",
+        "Only the reviewed records are listed.  The others hold predicted values;",
+        "find them in `data/standards/componentIndex.tsv`.",
         "",
     ]
 

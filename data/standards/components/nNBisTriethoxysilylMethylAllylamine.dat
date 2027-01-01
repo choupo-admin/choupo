@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: n,n-bis((triethoxysilyl)methyl)allylamine  (C17H39NO6Si2, CAS 26868-19-9)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        nNBisTriethoxysilylMethylAllylamine;
+formula     C17H39NO6Si2;
+CAS         26868-19-9;
+InChIKey    JKIXQFFUDBSKMM-UHFFFAOYSA-N;
+jobackIncomplete   true;   // group atoms do not close the formula
+MW          409.67;      // g/mol 
+// no Joback value: the groups below do not cover the whole molecule
+groups
+{
+    unifac ( { group CH3; count 6; } { group CH2; count 2; } { group CH2=CH; count 1; } { group CH2O; count 6; } { group CH2N; count 1; } { group Si; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group CH3; count 6; } { group CH2; count 9; } { group dCH2; count 1; } { group dCH; count 1; } { group O; count 6; } { group N; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "n,n-bis(triethoxysilylmethyl)prop-2-en-1-amine" "2-propen-1-amine, n,n-bis((triethoxysilyl)methyl)-" "2-propen-1-amine, n,n-bis[(triethoxysilyl)methyl]-" "n,n-bis[(triethoxysilyl)methyl]prop-2-en-1-amine" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

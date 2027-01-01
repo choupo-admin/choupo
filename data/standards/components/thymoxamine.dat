@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: thymoxamine  (C16H25NO3, CAS 54-32-0)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        thymoxamine;
+formula     C16H25NO3;
+CAS         54-32-0;
+InChIKey    VRYMTAVOXVTQEF-UHFFFAOYSA-N;
+MW          279.38;      // g/mol
+Tc          895.81;      // K
+Pc          16.338;      // bar
+omega       0.8994;      // -
+Tb          699.94;      // K
+HvapTb      66944.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (35.872 1.27832 -0.00058688 5.5e-08);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 3; } { group CH2; count 1; } { group ACH; count 2; } { group AC; count 2; } { group ACCH3; count 1; } { group ACCH; count 1; } { group CH3COO; count 1; } { group CH2O; count 1; } { group CH3N; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 3; } { group CH2; count 1; } { group ACH; count 2; } { group AC; count 2; } { group ACCH3; count 1; } { group ACCH; count 1; } { group CH3COO; count 1; } { group CH2O; count 1; } { group CH3N; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 6; } { group CH2; count 2; } { group CH; count 1; } { group dCH_ring; count 2; } { group dC_ring; count 4; } { group O; count 1; } { group COO; count 1; } { group N; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "[4-[2-(dimethylamino)ethoxy]-2-methyl-5-propan-2-yl-phenyl] ethanoate" "moxisylyte" "acetoxythymoxamine" "timoxamina" "arlytene" "moxisylyt" "sympal" "moxilite" "opilon" "moxisylytum [inn-latin]" "phenol, 4-(2-(dimethylamino)ethoxy)-2-methyl-5-(1-methylethyl)-, acetate (ester)" "carvacrol, 5-(2-(dimethylamino)ethoxy)-, acetate (ester)" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -558700.0;      // J/mol ideal-gas
+    s_298     723.42;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence indicative; notes "Joback runs 40-60 K high here"; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-139670.0"; }
+}

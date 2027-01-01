@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: methyl cis-9-hexadecenoate  (C17H32O2, CAS 10030-74-7)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        methylCis9Hexadecenoate;
+formula     C17H32O2;
+CAS         10030-74-7;
+InChIKey    IZFGRAGOVZCUFB-UHFFFAOYSA-N;
+MW          268.441;      // g/mol
+Tc          820.64;      // K
+Pc          12.819;      // bar
+omega       0.8642;      // -
+Tb          650.94;      // K
+HvapTb      60801.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-1.338 1.58404 -0.0008902 1.814e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 2; } { group CH2; count 11; } { group CH=CH; count 1; } { group CH2COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 11; } { group CH=CH; count 1; } { group CH2COO; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group CH2; count 12; } { group dCH; count 2; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "methyl hexadec-9-enoate" "methyl (e)-hexadec-9-enoate" "palmitelaidic acid methyl ester" "9-hexadecenoic acid methyl ester" "9-hexadecenoic acid, methyl ester" "methyl trans-9-hexadecenoate;methyl palmitelaidate;c16:1 (trans-9) methyl ester;delta 9 trans hexadecenoic acid methyl ester;palmitelaidic acid methyl ester;trans-9-hexadecenoic acid-methyl ester;methyl palmitelaidate, standard for gc;palmitelaidic acid methyl ester 99%" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -594270.0;      // J/mol ideal-gas
+    s_298     862.89;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence indicative; notes "Joback runs 40-60 K high here"; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-137890.0"; }
+}

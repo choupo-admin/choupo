@@ -172,3 +172,5 @@ groups
 {
     unifacDortmund ( { group CH2=CH; count 1; } { group CHtripleC; count 1; } );   // from column modfac of data/groupEstimative/compounds.csv; the atoms add up to the formula
 }
+
+InChIKey    WFYPICNXBKQZGB-UHFFFAOYSA-N;

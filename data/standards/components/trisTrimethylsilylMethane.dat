@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: tris(trimethylsilyl)methane  (C10H28Si3, CAS 1068-69-5)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        trisTrimethylsilylMethane;
+formula     C10H28Si3;
+CAS         1068-69-5;
+InChIKey    BNZSPXKCIAAEJK-UHFFFAOYSA-N;
+jobackIncomplete   true;   // group atoms do not close the formula
+MW          232.589;      // g/mol 
+// no Joback value: the groups below do not cover the whole molecule
+groups
+{
+    unifac ( { group CH3; count 9; } { group CH; count 1; } { group Si; count 3; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group CH3; count 9; } { group CH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "bis(trimethylsilyl)methyl-trimethyl-silane" "silane, methylidynetris[trimethyl-" "agn-pc-04xn8f" "bis(trimethylsilyl)methyl-trimethylsilane" "2,4-disilapentane,2,2,4,4-tetramethyl-3-(trimethylsilyl)- (6ci,7ci,8ci);silane,methylidynetris[trimethyl- (9ci);methylidynetris[trimethylsilane];silane,1,1',1''-methylidynetris[1,1,1-trimethyl-;" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

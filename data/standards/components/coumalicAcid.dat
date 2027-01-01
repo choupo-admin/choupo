@@ -1,0 +1,92 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2H-Pyran-5-carboxylic acid, 2-oxo-  (C6H4O4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        coumalicAcid;
+formula     C6H4O4;
+CAS         500-05-0;
+InChIKey    ORGPJDKNYMVLFL-UHFFFAOYSA-N;
+MW          140.094;      // g/mol
+Tc          834.51;      // K
+Pc          47.236;      // bar
+omega       0.8205;      // -
+Tb          598.09;      // K
+HvapTb      69792.0;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.8305949  2284.2719  -124.652);
+    Trange        (200.0  618.1);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1897.6619 -1.8682462 0.00068669573);
+    Trange        (200.0  598.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.7791759  0.00202882  0);
+    Trange        (200.0  598.1);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.764966;
+        B     2562.9578;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  598.1;
+    }
+}
+surfaceTension
+{
+    A     0.078479918;
+    B     0;
+    Tc    920.14;
+    n     1.02704;
+    Tmin  200.0;
+    Tmax  598.1;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (11.661339 0.46093231 -0.00032763255 8.7424917e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -643650.0;      // J/mol ideal-gas
+    s_298     385.23;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group CH=CH; count 1; } { group CH=C; count 1; } { group COOH; count 1; } { group COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH=CH; count 1; } { group CH=C; count 1; } { group COOH; count 1; } { group COO; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group dCH_ring; count 3; } { group dC_ring; count 1; } { group COOH; count 1; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "6-oxidanylidenepyran-3-carboxylic acid" "2-oxo-2h-pyran-5-carboxylic acid" "cumalic acid" "2h-pyran-5-carboxylic acid, 2-oxo-" "2-oxopyran-5-carboxylic acid" ".alpha.-pyrone-5-carboxylic acid" "2-pyrone-5-carboxylic acid" "6-oxopyran-3-carboxylic acid" "alpha-pyrone-5-carboxylic acid" "5-carboxy-2-pyrone" "6-oxo-pyran-3-carboxylic acid" "2h-pyran-5-carboxylicacid, 2-oxo-" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-547990.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

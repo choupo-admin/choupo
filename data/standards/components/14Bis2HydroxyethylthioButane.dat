@@ -1,0 +1,38 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,4-bis(2-hydroxyethylthio)butane  (C8H18O2S2, CAS 7425-93-6)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        14Bis2HydroxyethylthioButane;
+formula     C8H18O2S2;
+CAS         7425-93-6;
+InChIKey    FORJWQPDKXQQOG-UHFFFAOYSA-N;
+MW          210.35;      // g/mol 
+// Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (45.398 0.82058 -0.0003918 4.84e-08);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH2; count 6; } { group OH; count 2; } { group CH2S; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 6; } { group OH_p; count 2; } { group CH2S; count 2; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2; count 8; } { group OH; count 2; } { group S; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2-[4-(2-hydroxyethylsulfanyl)butylsulfanyl]ethanol" "ethanol, 2,2'-[1,4-butanediylbis(thio)]bis-" "2-[4-(2-hydroxyethylthio)butylthio]ethan-1-ol" "1,4-bis(2-hydroxyethyl thio)butane" "2,2'-(butane-1,4-diylbis(thio))bisethanol" "2,2'-(butane-1,4-diyldisulfanediyl)diethanol" "ethanol,2,2'-[1,4-butanediylbis(thio)]bis-" "2,2'-(tetramethylenedithio)diethanol;ethanol,2,2'-(tetramethylenedithio)di- (6ci,7ci,8ci);1,4-bis(2-hydroxyethylthio)butane;" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -429170.0;      // J/mol ideal-gas
+    s_298     692.19;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-190920.0"; }
+}

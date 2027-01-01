@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1-(1-ethoxyethoxy)propane  (C7H16O2, CAS 20680-10-8)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        11EthoxyethoxyPropane;
+formula     C7H16O2;
+CAS         20680-10-8;
+InChIKey    XKPTXCDASJWOLK-UHFFFAOYSA-N;
+MW          132.203;      // g/mol
+Tc          572.80;      // K
+Pc          27.240;      // bar
+omega       0.4703;      // -
+Tb          404.16;      // K
+HvapTb      35608.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (45.843 0.54836 -0.0001382 -3.8e-08);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 3; } { group CH2; count 1; } { group CH; count 1; } { group CH2O; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 3; } { group CH2; count 1; } { group CH; count 1; } { group CH2O; count 2; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 3; } { group CH2; count 3; } { group CH; count 1; } { group O; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "propane, 1-(1-ethoxyethoxy)-" "acetaldehyde ethyl propyl acetal" "propane,1-(1-ethoxyethoxy)-" "1-ethoxy-1-propoxyethane" "acetaldehyde, ethyl propyl acetal" "acetaldehyde,ethyl propyl acetal (8ci); ethane, 1-ethoxy-1-propoxy- (8ci);1-ethoxy-1-propoxyethane" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -457530.0;      // J/mol ideal-gas
+    s_298     441.69;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-204380.0"; }
+}

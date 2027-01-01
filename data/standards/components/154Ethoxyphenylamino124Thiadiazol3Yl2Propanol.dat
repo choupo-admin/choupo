@@ -1,0 +1,45 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1-[5-(4-ethoxyphenylamino)-1,2,4-thiadiazol-3-yl]-2-propanol  (C13H17N3O2S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        154Ethoxyphenylamino124Thiadiazol3Yl2Propanol;
+formula     C13H17N3O2S;
+InChIKey    DIEJCAGSCUPUSC-UHFFFAOYSA-N;
+MW          279.358;      // g/mol
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1670.4937 -1.8066962 0.00068902826);
+    Trange        (390.0  550.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  6.1407346  0.00073701  0);
+    Trange        (390.0  550.0);
+}
+surfaceTension
+{
+    A     0.093442532;
+    B     0;
+    Tc    1153.85;
+    n     2.67066;
+    Tmin  390.0;
+    Tmax  550.0;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -112303.0;      // J/mol ideal gas
+    s_298     659.545;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+}

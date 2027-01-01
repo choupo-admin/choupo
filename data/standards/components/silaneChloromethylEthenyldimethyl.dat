@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: silane, (chloromethyl)ethenyldimethyl-  (C5H11ClSi, CAS 16709-86-7)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        silaneChloromethylEthenyldimethyl;
+formula     C5H11ClSi;
+CAS         16709-86-7;
+InChIKey    SZZZMXFBEKWPBU-UHFFFAOYSA-N;
+jobackIncomplete   true;   // group atoms do not close the formula
+MW          134.678;      // g/mol 
+// no Joback value: the groups below do not cover the whole molecule
+groups
+{
+    unifac ( { group CH3; count 2; } { group CH2=CH; count 1; } { group CH2Cl; count 1; } { group Si; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group CH3; count 2; } { group CH2; count 1; } { group dCH2; count 1; } { group dCH; count 1; } { group Cl; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "chloromethyl-ethenyl-dimethyl-silane" "(chloromethyl)dimethylvinylsilane" "(chloromethyl)(dimethyl)vinylsilane" "chloromethyldimethylvinyl silane" "(chloromethyl)ethenyldimethylsilane" "silane, (chloromethyl)dimethylvinyl-" "vinyl(chloromethyl)dimethylsilane" "chloromethyl-ethenyl-dimethylsilane" "(chloromethyl)(ethenyl)dimethylsilane" "silane,(chloromethyl)ethenyldimethyl-" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

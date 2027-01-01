@@ -1,0 +1,51 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-propargyloxane  (C8H12O2, CAS 6089-04-9)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        2Propargyloxane;
+formula     C8H12O2;
+CAS         6089-04-9;
+InChIKey    HQAXHIGPGBPPFU-UHFFFAOYSA-N;
+MW          140.182;      // g/mol
+Tc          656.94;      // K
+Pc          36.334;      // bar
+omega       0.3589;      // -
+Tb          441.68;      // K
+HvapTb      40609.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-13.389 0.7258 -0.00036343 4.849e-08);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH2; count 3; } { group CH; count 1; } { group CH2O; count 1; } { group FCH2O; count 1; } { group CH_C; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group CH2; count 1; } { group tCH; count 1; } { group tC; count 1; } { group CH2_ring; count 4; } { group CH_ring; count 1; } { group O; count 1; } { group O_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2-prop-2-ynoxyoxane" "tetrahydro-2-(2-propynyloxy)-2h-pyran" "2-(2-propynyloxy)tetrahydropyran" "2-(propargyloxy)tetrahydropyran" "propargyl alcohol tetrahydropyranyl ether" "2h-pyran, tetrahydro-2-(2-propynyloxy)-" "propargyl 2-tetrahydropyranyl ether" "2-propynyl 2-pyranyl ether" "3-(2'-tetrahydropyranyloxy)propyne" "1-(2'-tetrahydropyranyloxy)-2-propyne" "2-(prop-2-yn-1-yloxy)tetrahydro-2h-pyran" "2-prop-2-ynoxy-tetrahydro-pyran" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -126450.0;      // J/mol ideal-gas
+    s_298     366.58;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=72880.0"; }
+}

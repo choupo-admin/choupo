@@ -1,0 +1,30 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Deacetylaspidospermine  (C20H28N2O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        deacetylaspidospermine;
+formula     C20H28N2O;
+InChIKey    NGBPTTMEDUDCAG-UHFFFAOYSA-N;
+MW          312.457;      // g/mol
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  6.1132662  0.00063422  0);
+    Trange        (200.0  550.0);
+}
+surfaceTension
+{
+    A     0.073311073;
+    B     0;
+    Tc    1153.85;
+    n     2.34996;
+    Tmin  200.0;
+    Tmax  550.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

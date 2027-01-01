@@ -1,0 +1,54 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: .beta.-carotene  (C40H56)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        betaCarotene;
+formula     C40H56;
+CAS         7235-40-7;
+InChIKey    OENHQHLEOONYIE-JLTXGRSLSA-N;
+MW          536.888;      // g/mol
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  6.856757  0.00013681  0);
+    Trange        (460.0  550.0);
+}
+surfaceTension
+{
+    A     0.064881993;
+    B     0;
+    Tc    1153.85;
+    n     2.70382;
+    Tmin  460.0;
+    Tmax  550.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-318.31 4.4616 -0.0038492 1.4226e-06);
+    Trange        (200 1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   355690.0;      // J/mol ideal-gas
+    s_298     1616.86;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group CH3; count 10; } { group CH2; count 6; } { group C; count 2; } { group CH=CH; count 5; } { group CH=C; count 4; } { group C=C; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 10; } { group CH=CH; count 5; } { group CH=C; count 4; } { group C=C; count 2; } { group c-CH2; count 6; } { group c-C; count 2; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 10; } { group dCH; count 14; } { group dC; count 4; } { group CH2_ring; count 6; } { group C_ring; count 2; } { group dC_ring; count 4; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1,3,3-trimethyl-2-[(1e,3e,5e,7e,9e,11e,13e,15e,17e)-3,7,12,16-tetramethyl-18-(2,6,6-trimethylcyclohexen-1-yl)octadeca-1,3,5,7,9,11,13,15,17-nonaenyl]cyclohexene" "beta carotene" "beta,beta-carotene" "solatene" "provitamin a" "carotaben" "all-trans-beta-carotene" "betacarotene" "provatene" "serlabo" "food orange 5" "kpmk" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=1033020.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4-(Benzylamino)benzenesul-fonamide  (C13H14N2O2S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        4BenzylaminoBenzenesulFonamide;
+formula     C13H14N2O2S;
+InChIKey    HLIBJQGJVDHCNB-UHFFFAOYSA-N;
+MW          262.327;      // g/mol
+surfaceTension
+{
+    A     0.10477862;
+    B     0;
+    Tc    1153.85;
+    n     2.65717;
+    Tmin  450.0;
+    Tmax  550.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

@@ -1,0 +1,44 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: N ,N ′-1,2-ethanediylbis(hexadecanamide)  (C34H68N2O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        nN12EthanediylbisHexadecanamide;
+formula     C34H68N2O2;
+InChIKey    UAXZKOFYXXDTFH-UHFFFAOYSA-N;
+MW          536.930;      // g/mol
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  6.9550121  0.00060927  0);
+    Trange        (330.0  550.0);
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -0.9855428;
+        D     -0.00188796;
+        E     0;
+        Tmin  330.0;
+        Tmax  550.0;
+    }
+}
+surfaceTension
+{
+    A     0.12343069;
+    B     0;
+    Tc    1153.85;
+    n     4.24666;
+    Tmin  330.0;
+    Tmax  550.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

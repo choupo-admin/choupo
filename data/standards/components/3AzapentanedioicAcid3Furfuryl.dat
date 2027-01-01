@@ -1,0 +1,54 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3-Azapentanedioic acid, 3-furfuryl-  (C9H11NO5)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        3AzapentanedioicAcid3Furfuryl;
+formula     C9H11NO5;
+InChIKey    NJOHLYZGKSJHFJ-UHFFFAOYSA-N;
+MW          213.189;      // g/mol
+Tc          835.43;      // K
+Pc          36.955;      // bar
+omega       1.3986;      // -
+Tb          648.29;      // K
+HvapTb      79697.3;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.8805965  2399.2501  -156.126);
+    Trange        (200.0  668.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.5408174  0.00136667  0);
+    Trange        (200.0  648.3);
+}
+surfaceTension
+{
+    A     0.083823398;
+    B     0;
+    Tc    997.37;
+    n     1.66936;
+    Tmin  200.0;
+    Tmax  648.3;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (17.634526 0.82997586 -0.00049235786 9.8271523e-08);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

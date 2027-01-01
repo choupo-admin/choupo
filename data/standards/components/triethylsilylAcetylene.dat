@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: (triethylsilyl)acetylene  (C8H16Si, CAS 1777-03-3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        triethylsilylAcetylene;
+formula     C8H16Si;
+CAS         1777-03-3;
+InChIKey    FWSPXZXVNVQHIF-UHFFFAOYSA-N;
+jobackIncomplete   true;   // group atoms do not close the formula
+MW          140.301;      // g/mol 
+// no Joback value: the groups below do not cover the whole molecule
+groups
+{
+    unifac ( { group CH3; count 3; } { group CH2; count 3; } { group CH_C; count 1; } { group Si; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group CH3; count 3; } { group CH2; count 3; } { group tCH; count 1; } { group tC; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "triethyl(ethynyl)silane" "ethynyltriethylsilane" "triethylsilyl acetylene" "triethylethynylsilane" "silane, triethylethynyl-" "(triethylsilyl)acetylene;(triethylsilyl)ethyne;triethylethynylsilane;" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

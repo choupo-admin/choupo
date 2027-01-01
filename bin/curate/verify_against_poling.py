@@ -63,6 +63,10 @@ import subprocess
 import sys
 import tempfile
 from pathlib import Path
+import os
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import catalogue  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
 COMPONENTS = ROOT / "data/standards/components"
@@ -294,7 +298,7 @@ def read_catalogue():
     loader.  Only top-level `key value;` lines are read -- everything compared
     here lives at that level."""
     out = {}
-    for f in sorted(COMPONENTS.glob("*.dat")):
+    for f in catalogue.paths():
         txt = f.read_text(encoding="utf-8", errors="replace")
         #  strip block and line comments so a commented-out value is not read
         txt = re.sub(r"/\*.*?\*/", "", txt, flags=re.S)

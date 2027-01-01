@@ -1,0 +1,38 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Iodofenphos  (C8H8Cl2IO3PS)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        iodofenphos;
+formula     C8H8Cl2IO3PS;
+InChIKey    LFVLUOAHQIVABZ-UHFFFAOYSA-N;
+MW          412.987;      // g/mol
+Tb          605.10;      // K
+HvapTb      52712.6;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.7838601  1898.242  -102.676);
+    Trange        (200.0  625.1);
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -2.0172736;
+        D     -0.00060842;
+        E     0;
+        Tmin  200.0;
+        Tmax  605.1;
+    }
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+}

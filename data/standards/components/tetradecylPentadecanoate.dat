@@ -1,0 +1,80 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: tetradecyl pentadecanoate  (C29H58O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        tetradecylPentadecanoate;
+formula     C29H58O2;
+InChIKey    WTXDKRNIBJMBHS-UHFFFAOYSA-N;
+MW          438.781;      // g/mol
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1108.8894 -0.93314472 0.00029831607);
+    Trange        (320.0  550.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  6.4796521  0.00118125  0);
+    Trange        (320.0  550.0);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -12.159473;
+        B     2416.7349;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  320.0;
+        Tmax  550.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.5477342;
+        D     -0.00100409;
+        E     0;
+        Tmin  320.0;
+        Tmax  550.0;
+    }
+}
+surfaceTension
+{
+    A     0.070775701;
+    B     0;
+    Tc    1153.85;
+    n     2.75761;
+    Tmin  320.0;
+    Tmax  550.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-103.16502 3.1484321 -0.0019043155 4.5284876e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -952845.0;      // J/mol ideal gas
+    s_298     1339.186;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+}

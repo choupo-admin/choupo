@@ -1,0 +1,108 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3-Nonenoic acid  (C9H16O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        3NonenoicAcid;
+formula     C9H16O2;
+CAS         4124-88-3;
+InChIKey    ZBPYTVBKHKUNHG-UHFFFAOYSA-N;
+MW          156.225;      // g/mol
+Tc          710.03;      // K
+Pc          26.543;      // bar
+omega       0.7976;      // -
+Tb          528.58;      // K
+HvapTb      61932.0;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.9791675  2136.359  -99.0288);
+    Trange        (270.0  548.6);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1237.2614 -1.159295 0.00041059509);
+    Trange        (270.0  528.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.1646206  0.00199682  0);
+    Trange        (270.0  528.6);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -12.259441;
+        B     2066.0964;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  270.0;
+        Tmax  528.6;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.4253532;
+        D     -0.00150634;
+        E     0;
+        Tmin  270.0;
+        Tmax  528.6;
+    }
+}
+surfaceTension
+{
+    A     0.051510618;
+    B     0;
+    Tc    813.20;
+    n     1.22734;
+    Tmin  270.0;
+    Tmax  528.6;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-22.097031 0.9495027 -0.00059471902 1.4754273e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -459883.5;      // J/mol ideal gas
+    s_298     563.734;      // J/(mol K) absolute
+    vaporisation { dH_298 85689.0; }
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2; count 5; } { group CH=CH; count 1; } { group COOH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 5; } { group CH=CH; count 1; } { group COOH; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH2; count 5; } { group dCH; count 2; } { group COOH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "non-3-enoic acid" "3-nonenic acid" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    dH_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

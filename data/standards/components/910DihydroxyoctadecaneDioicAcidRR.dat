@@ -1,0 +1,51 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 9,10-Dihydroxyoctadecane-dioic acid, (R*,R*)-(±)-  (C18H34O6)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        910DihydroxyoctadecaneDioicAcidRR;
+formula     C18H34O6;
+InChIKey    NQBSWIGTUPEPIH-HZPDHXFCSA-N;
+MW          346.464;      // g/mol
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1777.6946 -2.2860961 0.00098907574);
+    Trange        (400.0  550.0);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -22.090446;
+        B     7815.2891;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  400.0;
+        Tmax  550.0;
+    }
+}
+surfaceTension
+{
+    A     0.12218302;
+    B     0;
+    Tc    1153.85;
+    n     3.44241;
+    Tmin  400.0;
+    Tmax  550.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-9.8697858 1.9285886 -0.0010896368 2.1957939e-07);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

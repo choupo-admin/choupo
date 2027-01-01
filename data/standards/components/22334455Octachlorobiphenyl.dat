@@ -1,0 +1,61 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,2ʹ,3,3ʹ,4,4ʹ,5,5ʹ-Octachlorobiphenyl  (C12H2Cl8)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        22334455Octachlorobiphenyl;
+formula     C12H2Cl8;
+CAS         35694-08-7;
+InChIKey    DTMRKGRREZAYAP-UHFFFAOYSA-N;
+MW          429.748;      // g/mol
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -2.1012946;
+        D     -0.00047327;
+        E     0;
+        Tmin  200.0;
+        Tmax  550.0;
+    }
+}
+surfaceTension
+{
+    A     0.11650154;
+    B     0;
+    Tc    1153.85;
+    n     3.39068;
+    Tmin  200.0;
+    Tmax  550.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (45.400424 1.2164819 -0.0011979976 4.4943334e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -35630.0;      // J/mol ideal-gas
+    s_298     628.59;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group ACH; count 2; } { group AC; count 2; } { group ACCl; count 8; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 2; } { group AC; count 2; } { group ACCl; count 8; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group dCH_ring; count 2; } { group dC_ring; count 10; } { group Cl; count 8; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1,2,3,4-tetrakis(chloranyl)-5-[2,3,4,5-tetrakis(chloranyl)phenyl]benzene" "1,1'-biphenyl, 2,2',3,3',4,4',5,5'-octachloro-" "2,3,4,5,2',3',4',5'-octachlorobiphenyl" "2,2',3,3',4,4',5,5'-octachloro-1,1'-biphenyl" "1,1'-biphenyl,ar,ar,ar,ar,ar',ar',ar',ar'-octachloro-" "1,2,3,4-tetrachloro-5-(2,3,4,5-tetrachlorophenyl)benzene" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=102500.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

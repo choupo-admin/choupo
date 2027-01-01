@@ -1,0 +1,30 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: quinazoline-2,4(1H,3H)-dione, 1-methyl-  (C9H8N2O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        quinazoline241H3HDione1Methyl;
+formula     C9H8N2O2;
+InChIKey    RWFOOMQYIRITHL-UHFFFAOYSA-N;
+MW          176.175;      // g/mol
+Tc          1018.64;      // K
+Pc          52.207;      // bar
+omega       0.8779;      // -
+Tb          731.02;      // K
+HvapTb      62881.0;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.7285496  2254.9354  -125.314);
+    Trange        (200.0  751.0);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+}

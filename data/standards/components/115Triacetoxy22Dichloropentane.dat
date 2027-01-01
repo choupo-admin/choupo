@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,1,5-triacetoxy-2,2-dichloropentane  (C11H16Cl2O6, CAS 141942-61-2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        115Triacetoxy22Dichloropentane;
+formula     C11H16Cl2O6;
+CAS         141942-61-2;
+InChIKey    UVIFLOGGDCXBEL-UHFFFAOYSA-N;
+MW          315.143;      // g/mol
+Tc          895.20;      // K
+Pc          18.805;      // bar
+omega       0.9670;      // -
+Tb          697.13;      // K
+HvapTb      69387.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (68.743 1.02976 -0.0005066 3.78e-08);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH2; count 3; } { group CH; count 1; } { group CH3COO; count 3; } { group CCl2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 3; } { group CH; count 1; } { group CH3COO; count 3; } { group CCl2; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 3; } { group CH2; count 3; } { group CH; count 1; } { group C; count 1; } { group Cl; count 2; } { group COO; count 3; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "[5,5-diacetyloxy-4,4-bis(chloranyl)pentyl] ethanoate" "(5,5-diacetyloxy-4,4-dichloropentyl) acetate" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -1267720.0;      // J/mol ideal-gas
+    s_298     756.77;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence indicative; notes "Joback runs 40-60 K high here"; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-912830.0"; }
+}

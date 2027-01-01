@@ -26,6 +26,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "bin" / "curate"))
 import record_psat  # noqa: E402
+import catalogue
 
 ATM = 101325.0
 TOL = 0.05
@@ -122,7 +123,7 @@ def self_test(records):
 
 
 def main():
-    records = {p.stem: p.read_text(encoding="utf-8") for p in (ROOT / "data/standards/components").glob("*.dat")}
+    records = {p.stem: p.read_text(encoding="utf-8") for p in catalogue.paths()}
     if "--list" in sys.argv[1:]:
         for name, text in sorted(records.items()):
             miss = psat_at_tb(text)

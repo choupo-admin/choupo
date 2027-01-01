@@ -1,0 +1,24 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: m-Ethylaniline sulfonic acid  (C8H11NO3S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        mEthylanilineSulfonicAcid;
+formula     C8H11NO3S;
+InChIKey    QTSJQJPGWKWILA-UHFFFAOYSA-N;
+MW          201.240;      // g/mol
+Tb          661.12;      // K
+HvapTb      74928.1;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.5918776  2348.8794  -148.95);
+    Trange        (570.0  681.1);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+}

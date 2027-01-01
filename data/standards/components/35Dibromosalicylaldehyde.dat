@@ -1,0 +1,85 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3,5-Dibromo-2-hydroxybenz-aldehyde  (C7H4Br2O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        35Dibromosalicylaldehyde;
+formula     C7H4Br2O2;
+CAS         90-59-5;
+InChIKey    JHZOXYGFQMROFJ-UHFFFAOYSA-N;
+MW          279.915;      // g/mol 
+// no Joback value: the groups below do not cover the whole molecule
+Tc          808.51;      // K
+Pc          66.314;      // bar
+omega       0.9559;      // -
+Tb          577.40;      // K
+HvapTb      54719.7;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.2537902  2104.9628  -81.8905);
+    Trange        (360.0  597.4);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (2617.2143 -1.8519988 0.00050808787);
+    Trange        (360.0  577.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.9486869  0.00162524  0);
+    Trange        (360.0  577.4);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.695048;
+        B     2151.4307;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  360.0;
+        Tmax  577.4;
+    }
+}
+surfaceTension
+{
+    A     0.073880552;
+    B     0;
+    Tc    888.31;
+    n     1.06147;
+    Tmin  360.0;
+    Tmax  577.4;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (4.1239128 0.66940378 -0.0005652104 1.8698757e-07);
+    Trange        (298.15  1000);
+}
+groups
+{
+    unifac ( { group ACH; count 2; } { group AC; count 3; } { group ACOH; count 1; } { group CHO; count 1; } { group Br; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 2; } { group AC; count 3; } { group ACOH; count 1; } { group CHO; count 1; } { group Br; count 2; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group dCH_ring; count 2; } { group dC_ring; count 4; } { group Br; count 2; } { group OH_phenol; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "3,5-bis(bromanyl)-2-oxidanyl-benzaldehyde" "3,5-dibromo-2-hydroxybenzaldehyde" "dalyde" "3,5-dibromosalicylaldeyde" "2-hydroxy-3,5-dibromobenzaldehyde" "benzaldehyde, 3,5-dibromo-2-hydroxy-" "salicylaldehyde, 3,5-dibromo-" "3,5-dibromosilicylaldehyde" "salicylaldehyde, 3,5-dibromo- (6ci,7ci,8ci)" "3,5-dibromsalicylaldehyd" "salicylaldehyde,5-dibromo-" "3,5-dibromosalicyladehyde" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

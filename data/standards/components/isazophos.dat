@@ -1,0 +1,41 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Isazophos  (C9H17ClN3O3PS)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        isazophos;
+formula     C9H17ClN3O3PS;
+InChIKey    XRHGWAGWAHHFLF-UHFFFAOYSA-N;
+MW          313.737;      // g/mol
+Tb          505.03;      // K
+HvapTb      39862.6;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.5790329  1564.1037  -67.3149);
+    Trange        (200.0  525.0);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1688.4575 -1.6940586 0.00064953903);
+    Trange        (200.0  505.0);
+}
+surfaceTension
+{
+    A     0.073608723;
+    B     0;
+    Tc    776.97;
+    n     1.50019;
+    Tmin  200.0;
+    Tmax  505.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

@@ -1,0 +1,24 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: propanoic acid, 3-sulfo-  (C3H6O5S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        propanoicAcid3Sulfo;
+formula     C3H6O5S;
+InChIKey    OURSFPZPOXNNKX-UHFFFAOYSA-N;
+MW          154.136;      // g/mol
+Tb          694.16;      // K
+HvapTb      75928.7;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.4243063  2372.1063  -157.316);
+    Trange        (200.0  714.2);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+}

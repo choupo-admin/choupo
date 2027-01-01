@@ -1,0 +1,43 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: N-(2-chloro-3-pyridinyl)benzenesulfonamide  (C11H9ClN2O2S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        n2Chloro3PyridinylBenzenesulfonamide;
+formula     C11H9ClN2O2S;
+InChIKey    YWIHZYXECGNFTQ-UHFFFAOYSA-N;
+MW          268.715;      // g/mol
+Tb          746.03;      // K
+HvapTb      64784.9;      // J/mol
+Tm          426.20;      // K
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.7191745  2268.0132  -135.275);
+    Trange        (426.2  766.0);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1896.8329 -1.9231553 0.00065997969);
+    Trange        (426.2  746.0);
+}
+surfaceTension
+{
+    A     0.076035519;
+    B     0;
+    Tc    1147.74;
+    n     2.09516;
+    Tmin  426.2;
+    Tmax  746.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    Tm { origin measured; source "doi:10.1021/je500918t"; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

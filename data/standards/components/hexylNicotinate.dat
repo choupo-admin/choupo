@@ -1,0 +1,94 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Hexyl nicotinate  (C12H17NO2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        hexylNicotinate;
+formula     C12H17NO2;
+CAS         23597-82-2;
+InChIKey    RVYGVBZGSFLJKH-UHFFFAOYSA-N;
+MW          207.273;      // g/mol
+Tc          794.78;      // K
+Pc          24.195;      // bar
+omega       0.7389;      // -
+Tb          591.16;      // K
+HvapTb      58733.9;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.3674398  2167.1354  -94.3062);
+    Trange        (200.0  611.2);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1349.1725 -1.1828993 0.00039771685);
+    Trange        (200.0  591.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.4707223  0.00140341  0);
+    Trange        (200.0  591.2);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -13.180664;
+        B     2467.8254;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  591.2;
+    }
+}
+surfaceTension
+{
+    A     0.063385486;
+    B     0;
+    Tc    909.48;
+    n     1.50539;
+    Tmin  200.0;
+    Tmax  591.2;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -326588.0;      // J/mol ideal gas
+    s_298     589.185;      // J/(mol K) absolute
+    vaporisation { dH_298 78338.0; }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-6.455 1.04388 -0.00057486 1.018e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2; count 5; } { group C5H4N; count 1; } { group COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 5; } { group ACH; count 2; } { group AC; count 1; } { group AC2H2N; count 1; } { group COO; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH2; count 5; } { group dCH_ring; count 4; } { group dC_ring; count 1; } { group COO; count 1; } { group Nd_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "hexyl pyridine-3-carboxylate" "hexyl nicotinoate" "3-pyridinecarboxylic acid, hexyl ester" "nicotherm" "nicotinic acid, hexyl ester" "n-hexyl nicotinoate" "auxiliary substrate, 1a" "nicotinsaeure-n-hexylester" "nicotinic acid hexyl ester" "hexyl 3-pyridinecarboxylate" "nicotinic acid n-hexyl ester" "rvygvbzgsfljkh-uhfffaoysa-" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    dH_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

@@ -1,0 +1,51 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyrazolo[3,4-d]pyrimidine, 1,6-dimethyl-4-methylamino-  (C8H11N5)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        pyrazolo34DPyrimidine16Dimethyl4Methylamino;
+formula     C8H11N5;
+InChIKey    ZPDDPGKEOLNDEZ-UHFFFAOYSA-N;
+MW          177.211;      // g/mol
+Tc          865.71;      // K
+Pc          43.742;      // bar
+omega       0.8659;      // -
+Tb          627.69;      // K
+HvapTb      56797.8;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.0348654  2155.9095  -92.6086);
+    Trange        (200.0  647.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.3942848  0.0014626  0);
+    Trange        (200.0  627.7);
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.5576532;
+        D     -0.00060794;
+        E     0;
+        Tmin  200.0;
+        Tmax  627.7;
+    }
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+}

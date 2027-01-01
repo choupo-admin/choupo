@@ -1,0 +1,38 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: (4-aminophenyl)phenylmethanol  (C13H13NO, CAS 25782-57-4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        4AminophenylPhenylmethanol;
+formula     C13H13NO;
+CAS         25782-57-4;
+InChIKey    MLALGQXFSSDNGB-UHFFFAOYSA-N;
+MW          199.253;      // g/mol 
+// Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-52.34 1.1233 -0.00075576 1.899e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group ACH; count 9; } { group AC; count 1; } { group ACCH; count 1; } { group OH; count 1; } { group ACNH2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 9; } { group AC; count 1; } { group ACCH; count 1; } { group ACNH2; count 1; } { group OH_s; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH; count 1; } { group dCH_ring; count 9; } { group dC_ring; count 3; } { group OH; count 1; } { group NH2; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "(4-aminophenyl)-phenyl-methanol" "(4-aminophenyl)(phenyl)methanol" "agn-pc-00mzkc" "(4-aminophenyl)-phenylmethanol" "benzenemethanol,4-amino-a-phenyl-" "(s)-(4-aminophenyl)-phenylmethanol" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   26220.0;      // J/mol ideal-gas
+    s_298     536.33;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=200960.0"; }
+}

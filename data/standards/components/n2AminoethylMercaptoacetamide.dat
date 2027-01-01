@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: n-(2-aminoethyl) mercaptoacetamide  (C4H10N2OS, CAS 62-47-5)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        n2AminoethylMercaptoacetamide;
+formula     C4H10N2OS;
+CAS         62-47-5;
+InChIKey    TZUUVDLWMJGBND-UHFFFAOYSA-N;
+MW          134.197;      // g/mol
+Tc          750.09;      // K
+Pc          50.658;      // bar
+omega       0.7643;      // -
+Tb          530.55;      // K
+HvapTb      55058.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (26.783 0.5212 -0.0002895 5.446e-08);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH2NH2; count 1; } { group CH2SH; count 1; } { group CONHCH2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2NH2; count 1; } { group CH2SH; count 1; } { group CONHCH2; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2; count 3; } { group CdO; count 1; } { group NH2; count 1; } { group NH; count 1; } { group SH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "n-(2-azanylethyl)-2-sulfanyl-ethanamide" "n-(2-aminoethyl)-2-sulfanylacetamide" "acetamide, n-(2-aminoethyl)-2-mercapto-" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -112730.0;      // J/mol ideal-gas
+    s_298     493.31;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=39110.0"; }
+}

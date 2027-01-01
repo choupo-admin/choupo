@@ -1,0 +1,44 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: l-Proline, 1-[(benzoyloxy)acetyl]-  (C14H15NO5)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        lProline1BenzoyloxyAcetyl;
+formula     C14H15NO5;
+InChIKey    GZXGHZDSFNQRKK-NSHDSACASA-N;
+MW          277.276;      // g/mol
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1764.7467 -1.848193 0.00072298051);
+    Trange        (200.0  550.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.8378083  0.00113129  0);
+    Trange        (200.0  550.0);
+}
+surfaceTension
+{
+    A     0.10309441;
+    B     0;
+    Tc    1153.85;
+    n     2.63515;
+    Tmin  200.0;
+    Tmax  550.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-11.43489 1.1633803 -0.00076712953 1.9113777e-07);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

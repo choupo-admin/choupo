@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: dimethyl tartarate  (C6H10O6, CAS 117356-23-7)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        dimethylTartarate;
+formula     C6H10O6;
+CAS         117356-23-7;
+InChIKey    PVRATXCXJDHJJN-UHFFFAOYSA-N;
+MW          178.14;      // g/mol
+Tc          810.75;      // K
+Pc          39.856;      // bar
+omega       1.6031;      // -
+Tb          636.80;      // K
+HvapTb      76346.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (55.47 0.54404 -0.0001806 -3.54e-08);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 2; } { group CH; count 2; } { group OH; count 2; } { group COO; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH; count 2; } { group COO; count 2; } { group OH_s; count 2; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group CH; count 2; } { group OH; count 2; } { group COO; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "dimethyl 2,3-bis(oxidanyl)butanedioate" "dimethyl 2,3-dihydroxysuccinate" "d(-)-dimethyl d-tartrate" "dimethyl 2,3-dihydroxybutanedioate" "tartaric acid, dimethyl ester, (+)-" "butanedioic acid, 2,3-dihydroxy-, dimethyl ester" "butanedioic acid, 2,3-dihydroxy- [r-(r*,r*)]-, dimethyl ester" "(+)-dimethyl-l-tartrate" "dimethyl (2r,3r)-2,3-dihydroxybutanedioate" "dl-dimethyl tartarate" "l-dimethyl tartrate" "tartaric acid, methyl ester" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -1116750.0;      // J/mol ideal-gas
+    s_298     575.0;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence indicative; notes "Joback runs 40-60 K high here"; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-899620.0"; }
+}

@@ -1,0 +1,72 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4-octyloxy-N -benzylidene aniline  (C21H27NO)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        4OctyloxyNBenzylideneAniline;
+formula     C21H27NO;
+InChIKey    PCIRWMGICDCKBV-UHFFFAOYSA-N;
+MW          309.453;      // g/mol
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1304.5623 -1.0470518 0.00032022709);
+    Trange        (350.0  550.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  6.0130783  0.00102848  0);
+    Trange        (350.0  550.0);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -14.525499;
+        B     3294.0879;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  350.0;
+        Tmax  550.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.8836716;
+        D     -0.00014682;
+        E     0;
+        Tmin  350.0;
+        Tmax  550.0;
+    }
+}
+surfaceTension
+{
+    A     0.067327369;
+    B     0;
+    Tc    1153.85;
+    n     2.11846;
+    Tmin  350.0;
+    Tmax  550.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-96.651336 2.0519068 -0.0014291472 4.040633e-07);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

@@ -1,0 +1,54 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 5,6-dihydro-6-methyluracil  (C5H8N2O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        56Dihydro6Methyluracil;
+formula     C5H8N2O2;
+InChIKey    XQLIRTZXJDEQAO-UHFFFAOYSA-N;
+MW          128.131;      // g/mol
+Tc          949.61;      // K
+Pc          53.047;      // bar
+omega       0.5923;      // -
+Tb          650.24;      // K
+HvapTb      69175.7;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.3791584  2238.1905  -138.476);
+    Trange        (460.0  670.2);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1739.1084 -1.7451233 0.00060343549);
+    Trange        (460.0  650.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.9588967  0.00171831  0);
+    Trange        (460.0  650.2);
+}
+surfaceTension
+{
+    A     0.069369783;
+    B     0;
+    Tc    1000.38;
+    n     1.17699;
+    Tmin  460.0;
+    Tmax  650.2;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+}

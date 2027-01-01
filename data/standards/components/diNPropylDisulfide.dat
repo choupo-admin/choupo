@@ -99,8 +99,20 @@ uniquac
     q   5.0064;
 }
 
+InChIKey    ALVPFGSHPUPROW-UHFFFAOYSA-N;
+surfaceTension
+{
+    A     0.062844862;
+    B     0;
+    Tc    710.46;
+    n     1.36884;
+    Tmin  200.0;
+    Tmax  461.8;
+}
+
 provenance
 {
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
     uniquac
     {
         origin        predicted;

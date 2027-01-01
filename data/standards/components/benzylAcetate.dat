@@ -1,0 +1,98 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: benzyl ethanoate  (C9H10O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        benzylAcetate;
+formula     C9H10O2;
+CAS         140-11-4;
+InChIKey    QUKGYYKBILRGFE-UHFFFAOYSA-N;
+MW          150.177;      // g/mol
+Tc          697.61;      // K
+Pc          32.803;      // bar
+omega       0.4878;      // -
+Tb          486.25;      // K
+HvapTb      48967.8;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.5958909  1947.6767  -61.9357);
+    Trange        (230.0  506.2);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1109.4177 0.42705839 -0.00209881);
+    Trange        (230.0  486.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.1173955  0.00137519  0);
+    Trange        (230.0  486.2);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.816186;
+        B     1675.0124;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  230.0;
+        Tmax  486.2;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.6945176;
+        D     -0.00088927;
+        E     0;
+        Tmin  230.0;
+        Tmax  486.2;
+    }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-27.442658 0.78478972 -0.00056470574 1.649675e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -308918.5;      // J/mol ideal gas
+    s_298     438.694;      // J/(mol K) absolute
+    vaporisation { dH_298 59405.1; }
+}
+groups
+{
+    unifac ( { group ACH; count 5; } { group ACCH2; count 1; } { group CH3COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 5; } { group ACCH2; count 1; } { group CH3COO; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH2; count 1; } { group dCH_ring; count 5; } { group dC_ring; count 1; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "(phenylmethyl) ethanoate" "acetic acid, phenylmethyl ester" "acetic acid benzyl ester" "benzyl ethanoate" "phenylmethyl acetate" "acetic acid, benzyl ester" "alpha-acetoxytoluene" "phenylmethyl ethanoate" "benzyl acetate (natural)" "acetic acid phenylmethyl ester" "benzyl-acetate" "(acetoxymethyl)benzene" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin measured; source "doi:10.1021/je050527x"; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin fitted; method "GRAPPA anchored to published measurements"; source "doi:10.1021/je050527x"; }
+    liquidDensity { origin fitted; method "law fitted to published measurements"; source "doi:10.1016/j.fluid.2016.04.004 doi:10.1021/je050170x doi:10.1021/je050527x doi:10.1021/je060139a doi:10.1021/je201009c doi:10.1021/je700150e"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin fitted; method "law fitted to published measurements"; source "doi:10.1021/je050170x doi:10.1021/je201009c"; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    dH_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

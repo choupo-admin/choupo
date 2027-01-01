@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: dodeca-8,10-dienyl acetate  (C14H24O2, CAS 53880-51-6)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        dodeca810DienylAcetate;
+formula     C14H24O2;
+CAS         53880-51-6;
+InChIKey    NTKDSWPSEFZZOZ-UHFFFAOYSA-N;
+MW          224.344;      // g/mol
+Tc          764.23;      // K
+Pc          16.619;      // bar
+omega       0.7530;      // -
+Tb          586.46;      // K
+HvapTb      54081.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-12.793 1.31904 -0.0008108 1.931e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2; count 7; } { group CH=CH; count 2; } { group CH3COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 7; } { group CH=CH; count 2; } { group CH3COO; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group CH2; count 7; } { group dCH; count 4; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "dodeca-8,10-dienyl ethanoate" "(8e,10e)-dodeca-8,10-dien-1-yl acetate" "(8e,10z)-dodeca-8,10-dien-1-yl acetate" "8,10-dodecadien-1-ol,acetate, (8e,10e)-" "8,10-dodecadien-1-ol, 1-acetate, (8e,10e)-" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -415130.0;      // J/mol ideal-gas
+    s_298     739.46;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-82930.0"; }
+}

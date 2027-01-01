@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1-morpholinopropan-2-amine  (C7H16N2O, CAS 50998-05-5)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        1Morpholinopropan2Amine;
+formula     C7H16N2O;
+CAS         50998-05-5;
+InChIKey    SWZKXIPDGAAYKE-UHFFFAOYSA-N;
+MW          144.218;      // g/mol
+Tc          701.93;      // K
+Pc          37.963;      // bar
+omega       0.5719;      // -
+Tb          491.19;      // K
+HvapTb      48548.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-58.459 1.01572 -0.0006851 1.79e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2; count 3; } { group FCH2O; count 1; } { group CHNH2; count 1; } { group CH2N; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group c-CH2OCH2; count 1; } { group CHNH2; count 1; } { group CH2N; count 1; } { group c-CH2; count 2; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH2; count 1; } { group CH; count 1; } { group CH2_ring; count 4; } { group O_ring; count 1; } { group NH2; count 1; } { group N; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1-morpholin-4-ylpropan-2-amine" "1-(morpholin-4-yl)propan-2-amine" "1-methyl-2-morpholin-4-ylethylamine" "1-methyl-2-morpholin-4-yl-ethylamine" "4-(2-aminopropyl)morpholine" "1-morpholin-4-ylprop-2-ylamine" "4-morpholineethanamine,a-methyl-" "1-(4-morpholinyl)-2-propanamine" "4-morpholineethanamine, alpha-methyl-" "4-morpholineethanamine, .alpha.-methyl-" "morpholine,4-(2-aminopropyl)- (6ci,7ci); 1-morpholinopropan-2-amine;2-amino-1-morpholinopropane; n-(2-aminopropyl)morpholine;[1-methyl-2-(morpholin-4-yl)ethyl]amine; a-methyl-4-morpholineethanamine" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -142950.0;      // J/mol ideal-gas
+    s_298     427.45;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=140990.0"; }
+}

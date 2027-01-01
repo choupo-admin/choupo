@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: (-)-lavandulol  (C10H18O, CAS 498-16-8)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        lavandulol;
+formula     C10H18O;
+CAS         498-16-8;
+InChIKey    CZVXBFUKBZRMKR-JTQLQIEISA-N;
+MW          154.253;      // g/mol
+Tc          697.15;      // K
+Pc          25.663;      // bar
+omega       0.8042;      // -
+Tb          520.74;      // K
+HvapTb      53593.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-19.148 0.99356 -0.0006651 1.855e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 3; } { group CH2; count 2; } { group CH; count 1; } { group CH2=C; count 1; } { group CH=C; count 1; } { group OH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 3; } { group CH2; count 2; } { group CH; count 1; } { group CH2=C; count 1; } { group CH=C; count 1; } { group OH_p; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 3; } { group CH2; count 2; } { group CH; count 1; } { group dCH2; count 1; } { group dCH; count 1; } { group dC; count 2; } { group OH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "(2r)-5-methyl-2-prop-1-en-2-yl-hex-4-en-1-ol" "(r)-(-)-lavandulol" "(r)-lavandulol" "(r)-5-methyl-2-(1-methylethenyl)-4-hexen-1-ol" "lavandulol" "4-hexen-1-ol, 5-methyl-2-(1-methylethenyl)-, (r)-" "(-)-2-isopropenyl-5-methyl-4-hexen-1-ol" "(2r)-5-methyl-2-(1-methylethenyl)hex-4-en-1-ol" "(2r)-5-methyl-2-(prop-1-en-2-yl)hex-4-en-1-ol" "4-hexen-1-ol, 5-methyl-2-(1-methylethenyl)-, (theta)-" "lavandulol (6ci)" "(2r)-5-methyl-2-prop-1-en-2-ylhex-4-en-1-ol" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -184170.0;      // J/mol ideal-gas
+    s_298     567.38;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=45020.0"; }
+}

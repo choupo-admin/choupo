@@ -1,0 +1,47 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 5-Amino-1H-imidazole-4-carboxamide  (C4H6N4O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        5Amino1HImidazole4Carboxamide;
+formula     C4H6N4O;
+InChIKey    DVNYTAVYBRSTGK-UHFFFAOYSA-N;
+MW          126.119;      // g/mol
+Tc          1018.40;      // K
+Pc          76.410;      // bar
+omega       0.9053;      // -
+Tb          715.76;      // K
+HvapTb      77138.9;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.3719673  2423.9947  -160.596);
+    Trange        (450.0  735.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.1623778  0.00141394  0);
+    Trange        (450.0  715.8);
+}
+surfaceTension
+{
+    A     0.11319215;
+    B     0;
+    Tc    1101.17;
+    n     2.36721;
+    Tmin  450.0;
+    Tmax  715.8;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+}

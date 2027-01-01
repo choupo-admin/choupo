@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3-[3-(3-methoxypropoxy)propoxy]prop-1-ene  (C10H20O3, CAS 67815-92-3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        333MethoxypropoxyPropoxyProp1Ene;
+formula     C10H20O3;
+CAS         67815-92-3;
+InChIKey    SUYJKSCZQUDNKH-UHFFFAOYSA-N;
+MW          188.267;      // g/mol
+Tc          657.84;      // K
+Pc          20.908;      // bar
+omega       0.7010;      // -
+Tb          492.34;      // K
+HvapTb      44414.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (67.307 0.74422 -0.0002101 -3.92e-08);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH2; count 5; } { group CH2=CH; count 1; } { group CH3O; count 1; } { group CH2O; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 5; } { group CH2=CH; count 1; } { group CH3O; count 1; } { group CH2O; count 2; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH2; count 7; } { group dCH2; count 1; } { group dCH; count 1; } { group O; count 3; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1-methoxy-3-(3-prop-2-enoxypropoxy)propane" "1-propene, 3-(3-(3-methoxypropoxy)propoxy)-" "1-propene, 3-[3-(3-methoxypropoxy)propoxy]-" "dipropylene glycol, monomethyl, monoallyl ether" "dipropylene glycol monomethyl monoallyl ether" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -520960.0;      // J/mol ideal-gas
+    s_298     574.74;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-193840.0"; }
+}

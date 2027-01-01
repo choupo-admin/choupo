@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-methylisoborneol  (C11H20O, CAS 2371-42-8)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        2Methylisoborneol;
+formula     C11H20O;
+CAS         2371-42-8;
+InChIKey    LFYXNXGVLGKVCJ-UHFFFAOYSA-N;
+MW          168.28;      // g/mol
+Tc          758.55;      // K
+Pc          29.926;      // bar
+omega       0.7065;      // -
+Tb          552.59;      // K
+HvapTb      52686.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-245.52 2.19778 -0.002486 1.1358e-06);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 4; } { group CH2; count 3; } { group CH; count 1; } { group C; count 3; } { group OH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 4; } { group c-CH2; count 3; } { group c-CH; count 1; } { group c-C; count 3; } { group OH_t; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 4; } { group CH2_ring; count 3; } { group CH_ring; count 1; } { group C_ring; count 3; } { group OH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "3,4,7,7-tetramethylbicyclo[2.2.1]heptan-3-ol" "2-bornanol, 2-methyl-" "1,2,7,7-tetramethylbicyclo[2.2.1]heptan-2-ol" "bicyclo(2.2.1)heptan-2-ol, 1,2,7,7-tetramethyl-, exo-" "2-methyl-2-bornanol" "bicyclo[2.2.1]heptan-2-ol, 1,2,7,7-tetramethyl-, (1s,2r,4s)-" "bicyclo[2.2.1]heptan-2-ol, 1,2,7,7-tetramethyl-" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -278120.0;      // J/mol ideal-gas
+    s_298     598.62;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-17570.0"; }
+}

@@ -1,0 +1,101 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: anthracene, 1-amino-  (C14H11N)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        1Aminoanthracene;
+formula     C14H11N;
+CAS         610-49-1;
+InChIKey    YUENFNPLGJCNRB-UHFFFAOYSA-N;
+MW          193.249;      // g/mol
+Tc          966.10;      // K
+Pc          34.039;      // bar
+omega       0.6833;      // -
+Tb          694.53;      // K
+HvapTb      57642.0;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.6663791  2146.8941  -108.052);
+    Trange        (200.0  714.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.3803214  0.00124174  0);
+    Trange        (200.0  694.5);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -13.054192;
+        B     2945.2085;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  694.5;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -2.0740716;
+        D     0.00051868;
+        E     0;
+        Tmin  200.0;
+        Tmax  694.5;
+    }
+}
+surfaceTension
+{
+    A     0.066937889;
+    B     0;
+    Tc    1068.51;
+    n     1.08967;
+    Tmin  200.0;
+    Tmax  694.5;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-82.826208 1.2578774 -0.0010013102 3.2331317e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   217528.0;      // J/mol ideal gas
+    s_298     421.058;      // J/(mol K) absolute
+    vaporisation { dH_298 96279.0; }
+}
+groups
+{
+    unifac ( { group ACH; count 9; } { group AC; count 4; } { group ACNH2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 9; } { group AC; count 4; } { group ACNH2; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group dCH_ring; count 9; } { group dC_ring; count 5; } { group NH2; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "anthracen-1-amine" "1-anthramine" "1-anthracenamine" "1-anthracylamine" "1-anthrylamine" "anthracene, amino-" "anthracen-1-ylamine" "alpha-aminoanthracene" "aminoanthracene" "anthracene, 1-amino-" "anthrylamine" "1-anthramine (6ci,7ci,8ci)" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    dH_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

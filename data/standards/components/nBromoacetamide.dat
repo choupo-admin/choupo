@@ -1,0 +1,54 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: N-Bromoacetamide  (C2H4BrNO)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        nBromoacetamide;
+formula     C2H4BrNO;
+InChIKey    VBTQNRFWXBXZQR-UHFFFAOYSA-N;
+MW          137.964;      // g/mol
+Tc          733.27;      // K
+Pc          62.491;      // bar
+omega       0.5181;      // -
+Tb          488.78;      // K
+HvapTb      50734.5;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.7116334  1996.4477  -64.5359);
+    Trange        (380.0  508.8);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.812632;
+        B     2015.9341;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  380.0;
+        Tmax  488.8;
+    }
+}
+surfaceTension
+{
+    A     0.053926755;
+    B     0;
+    Tc    751.97;
+    n     0.593506;
+    Tmin  380.0;
+    Tmax  488.8;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

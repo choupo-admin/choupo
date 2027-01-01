@@ -1,0 +1,48 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1-Piperazinecarbodithioic acid  (C5H10N2S2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        1PiperazinecarbodithioicAcid;
+formula     C5H10N2S2;
+InChIKey    IDIICHZCEIGXGB-UHFFFAOYSA-N;
+MW          162.269;      // g/mol
+Tb          604.07;      // K
+HvapTb      60739.2;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.4145564  2235.6305  -96.9881);
+    Trange        (200.0  624.1);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -13.894611;
+        B     3272.2678;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  604.1;
+    }
+}
+surfaceTension
+{
+    A     0.070936776;
+    B     0;
+    Tc    929.33;
+    n     1.05494;
+    Tmin  200.0;
+    Tmax  604.1;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

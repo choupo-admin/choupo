@@ -1,0 +1,63 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-benzoxazolethiol  (C7H5NOS)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        2Benzoxazolethiol;
+formula     C7H5NOS;
+InChIKey    FLFWJIBUZQARMD-UHFFFAOYSA-N;
+MW          151.183;      // g/mol
+Tc          888.24;      // K
+Pc          56.194;      // bar
+omega       0.4918;      // -
+Tb          593.59;      // K
+HvapTb      55128.8;      // J/mol
+Tm          468.25;      // K
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.1452048  2096.7055  -87.0764);
+    Trange        (468.2  613.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.0289021  0.00136963  0);
+    Trange        (468.2  593.6);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -13.014132;
+        B     2488.3718;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  468.2;
+        Tmax  593.6;
+    }
+}
+surfaceTension
+{
+    A     0.057884309;
+    B     0;
+    Tc    913.21;
+    n     0.908355;
+    Tmin  468.2;
+    Tmax  593.6;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    Tm { origin measured; source "doi:10.1016/j.jct.2008.02.018"; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

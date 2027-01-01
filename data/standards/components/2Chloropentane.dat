@@ -1,0 +1,108 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-chloropentane  (C5H11Cl)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        2Chloropentane;
+formula     C5H11Cl;
+CAS         625-29-6;
+InChIKey    NFRKUDYZEVQXTE-UHFFFAOYSA-N;
+MW          106.593;      // g/mol
+Tc          552.48;      // K
+Pc          33.529;      // bar
+omega       0.2850;      // -
+Tb          367.41;      // K
+HvapTb      33471.1;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.0144348  1240.7502  -57.8934);
+    Trange        (200.0  387.4);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1206.914 -1.3254111 0.00057107109);
+    Trange        (200.0  367.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.8440716  0.001274  0);
+    Trange        (200.0  367.4);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -10.806356;
+        B     945.62909;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  367.4;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.532648;
+        D     -0.0021848;
+        E     0;
+        Tmin  200.0;
+        Tmax  367.4;
+    }
+}
+surfaceTension
+{
+    A     0.073063366;
+    B     0;
+    Tc    565.24;
+    n     1.51946;
+    Tmin  200.0;
+    Tmax  367.4;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-14.152185 0.5969277 -0.00038571924 1.0429139e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -184421.0;      // J/mol ideal gas
+    s_298     391.245;      // J/(mol K) absolute
+    vaporisation { dH_298 36580.8; }
+}
+groups
+{
+    unifac ( { group CH3; count 2; } { group CH2; count 2; } { group CHCl; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 2; } { group CHCl; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group CH2; count 2; } { group CH; count 1; } { group Cl; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2-chloranylpentane" "pentane, 2-chloro-" "1-methylbutyl chloride" "2-chloro-pentane" "sec-amyl chloride" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence project; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    dH_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

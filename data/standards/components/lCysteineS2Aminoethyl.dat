@@ -1,0 +1,44 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: L-Cysteine, S-(2-aminoethyl)-  (C5H12N2O2S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        lCysteineS2Aminoethyl;
+formula     C5H12N2O2S;
+InChIKey    GHSJKUNUIHUPDF-BYPYZUCNSA-N;
+MW          164.223;      // g/mol
+Tc          840.16;      // K
+Pc          46.277;      // bar
+omega       1.1063;      // -
+Tb          625.09;      // K
+HvapTb      74261.1;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.8621355  2375.8139  -135.883);
+    Trange        (200.0  645.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.3722726  0.00146082  0);
+    Trange        (200.0  625.1);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (26.330771 0.65400784 -0.00029934509 2.1831096e-08);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

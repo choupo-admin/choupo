@@ -1,0 +1,101 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,4-Dibromopentane  (C5H10Br2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        24Dibromopentane;
+formula     C5H10Br2;
+CAS         19398-53-9;
+InChIKey    KUZOHDYKJXNCSI-UHFFFAOYSA-N;
+MW          229.943;      // g/mol
+Tc          678.61;      // K
+Pc          41.947;      // bar
+omega       0.4331;      // -
+Tb          458.35;      // K
+HvapTb      43841.6;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.3928113  1765.6826  -55.8784);
+    Trange        (200.0  478.4);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (2179.6582 -1.5024364 0.00042919443);
+    Trange        (200.0  458.4);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.667931;
+        B     1688.9143;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  458.4;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -2.0926306;
+        D     -0.00116807;
+        E     0;
+        Tmin  200.0;
+        Tmax  458.4;
+    }
+}
+surfaceTension
+{
+    A     0.067201356;
+    B     0;
+    Tc    705.15;
+    n     1.19738;
+    Tmin  200.0;
+    Tmax  458.4;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-4.3630799 0.6322754 -0.00043465012 1.2472682e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -126847.5;      // J/mol ideal gas
+    s_298     444.661;      // J/(mol K) absolute
+    vaporisation { dH_298 50998.0; }
+}
+groups
+{
+    unifac ( { group CH3; count 2; } { group CH2; count 1; } { group CH; count 2; } { group Br; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 1; } { group CH; count 2; } { group Br; count 2; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group CH2; count 1; } { group CH; count 2; } { group Br; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2,4-bis(bromanyl)pentane" "pentane, 2,4-dibromo-" "meso-2,4-dibromopentane" "pentane, 2,4-dibromo-," "pentane, 2,4-dibromo-, (r*,r*)-( )-" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence project; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    dH_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

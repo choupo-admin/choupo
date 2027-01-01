@@ -1,0 +1,47 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: acetic acid, 2-(3-carboxyphenyl)thio-  (C9H8O4S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        aceticAcid23CarboxyphenylThio;
+formula     C9H8O4S;
+InChIKey    VJVWEEPBMVCKCV-UHFFFAOYSA-N;
+MW          212.219;      // g/mol
+Tc          919.39;      // K
+Pc          40.518;      // bar
+omega       1.2711;      // -
+Tb          701.44;      // K
+HvapTb      81959.9;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.6054136  2431.5675  -172.802);
+    Trange        (200.0  721.4);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (12.314289 0.80007537 -0.00053909218 1.3541519e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -629905.5;      // J/mol ideal gas
+    s_298     525.835;      // J/(mol K) absolute
+    vaporisation { dH_298 137469.0; }
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    dH_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+}

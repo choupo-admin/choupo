@@ -1,0 +1,106 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-methylaziridine  (C3H7N)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        2Methylaziridine;
+formula     C3H7N;
+CAS         75-55-8;
+InChIKey    OZDGMOYKSFPLSE-UHFFFAOYSA-N;
+MW          57.096;      // g/mol
+Tc          512.76;      // K
+Pc          54.788;      // bar
+omega       0.2447;      // -
+Tb          322.60;      // K
+HvapTb      32095.8;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.2442535  1115.2078  -59.4859);
+    Trange        (290.0  342.6);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1247.2738 -1.7654386 0.00091551292);
+    Trange        (290.0  322.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.3903338  0.0018081  0);
+    Trange        (290.0  322.6);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.384773;
+        B     1078.2802;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  290.0;
+        Tmax  322.6;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.40735;
+        D     -0.00170945;
+        E     0;
+        Tmin  290.0;
+        Tmax  322.6;
+    }
+}
+surfaceTension
+{
+    A     0.062202518;
+    B     0;
+    Tc    512.76;
+    n     1.14823;
+    Tmin  290.0;
+    Tmax  322.6;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   97302.0;      // J/mol ideal gas
+    s_298     284.208;      // J/(mol K) absolute
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-33.16 0.42632 -0.000299 9.09e-08);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH; count 1; } { group CH2NH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2NH; count 1; } { group c-CH; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH2_ring; count 1; } { group CH_ring; count 1; } { group NH_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "propyleneimine" "aziridine, 2-methyl-" "methylaziridine" "propylenimine" "1,2-propylenimine" "2-methylethylenimine" "propylene imine" "methylethylenimine" "1,2-propyleneimine" "2-methylazacyclopropane" "2-methyl aziridine" "propyleneimine, inhibited" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin fitted; method "law fitted to published measurements"; source "doi:10.1016/j.fluid.2012.11.018"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

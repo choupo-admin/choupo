@@ -1,0 +1,106 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Allidochlor  (C8H12ClNO)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        allidochlor;
+formula     C8H12ClNO;
+CAS         93-71-0;
+InChIKey    MDBGGTQNNUOQRC-UHFFFAOYSA-N;
+MW          173.640;      // g/mol
+Tc          737.01;      // K
+Pc          28.354;      // bar
+omega       0.5995;      // -
+Tb          530.25;      // K
+HvapTb      56372.0;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.6854619  2091.2151  -83.389);
+    Trange        (200.0  550.3);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1375.8165 -1.1226057 0.00036210038);
+    Trange        (200.0  530.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.3162251  0.00121984  0);
+    Trange        (200.0  530.3);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -12.223655;
+        B     1905.4899;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  530.3;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.5010794;
+        D     -0.00137113;
+        E     0;
+        Tmin  200.0;
+        Tmax  530.3;
+    }
+}
+surfaceTension
+{
+    A     0.06486829;
+    B     0;
+    Tc    815.78;
+    n     1.3271;
+    Tmin  200.0;
+    Tmax  530.3;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-0.807 0.8265 -0.0005715 1.5616e-07);
+    Trange        (200 1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -18380.0;      // J/mol ideal-gas
+    s_298     534.61;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group CH2=CH; count 2; } { group CH2Cl; count 1; } { group CON_CH2_2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2=CH; count 2; } { group CH2Cl; count 1; } { group AM_CH2_2; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2; count 3; } { group dCH2; count 2; } { group dCH; count 2; } { group Cl; count 1; } { group CdO; count 1; } { group N; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2-chloranyl-n,n-bis(prop-2-enyl)ethanamide" "cdaa" "alidochlor" "alidochlore" "n,n-diallyl-2-chloroacetamide" "cdaat" "rantox t" "allidochlor [iso]" "2-chloro-n,n-diallylacetamide" "diallylchloroacetamide" "randox" "acetamide, n,n-diallyl-2-chloro-" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=162090.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

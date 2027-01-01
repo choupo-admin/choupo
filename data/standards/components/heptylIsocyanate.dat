@@ -1,0 +1,107 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: heptyl isocyanate  (C8H15NO)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        heptylIsocyanate;
+formula     C8H15NO;
+CAS         4747-81-3;
+InChIKey    RFXBSYPBSRSQDU-UHFFFAOYSA-N;
+MW          141.214;      // g/mol
+Tc          634.60;      // K
+Pc          27.354;      // bar
+omega       0.5789;      // -
+Tb          456.33;      // K
+HvapTb      45765.4;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.4968782  1757.0801  -65.1014);
+    Trange        (200.0  476.3);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1246.7885 -1.3920475 0.00058978695);
+    Trange        (200.0  456.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.1841876  0.00133993  0);
+    Trange        (200.0  456.3);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.180309;
+        B     1275.7911;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  456.3;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.4463306;
+        D     -0.00188427;
+        E     0;
+        Tmin  200.0;
+        Tmax  456.3;
+    }
+}
+surfaceTension
+{
+    A     0.07125856;
+    B     0;
+    Tc    702.05;
+    n     1.69803;
+    Tmin  200.0;
+    Tmax  456.3;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-25.466641 0.9143279 -0.00056825164 1.3770258e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -212962.5;      // J/mol ideal gas
+    s_298     521.599;      // J/(mol K) absolute
+    vaporisation { dH_298 54658.0; }
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2; count 6; } { group NCO; count 1; } );   // NCO is a group of the UNIFAC2 table only
+    joback ( { group CH3; count 1; } { group CH2; count 6; } { group dCd; count 1; } { group dO_oth; count 1; } { group Nd; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1-isocyanatoheptane" "n-heptyl isocyanate" "n-heptyl isocyanate;" "isocyanic acid heptyl ester" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    dH_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

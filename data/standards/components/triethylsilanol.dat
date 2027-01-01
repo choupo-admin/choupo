@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: triethylsilanol  (C6H16OSi, CAS 597-52-4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        triethylsilanol;
+formula     C6H16OSi;
+CAS         597-52-4;
+InChIKey    WVMSIBFANXCZKT-UHFFFAOYSA-N;
+jobackIncomplete   true;   // group atoms do not close the formula
+MW          132.278;      // g/mol 
+// no Joback value: the groups below do not cover the whole molecule
+groups
+{
+    unifac ( { group CH3; count 3; } { group CH2; count 3; } { group OH; count 1; } { group Si; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group CH3; count 3; } { group CH2; count 3; } { group OH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "triethyl(oxidanyl)silane" "silanol, triethyl-" "hydroxytriethylsilane" "triethyl(hydroxy)silane" "silanol, 1,1,1-triethyl-" "agn-pc-0cvd9g" "silanol,triethyl- (6ci,7ci,8ci,9ci);hydroxytriethylsilane;triethylhydroxysilane;triethylsilanol;triethylsilyl hydroxide;" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: ethyl 3-(trimethylsilyl)propiolate  (C8H14O2Si, CAS 16205-84-8)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        ethyl3TrimethylsilylPropiolate;
+formula     C8H14O2Si;
+CAS         16205-84-8;
+InChIKey    QRBKPHYAIRLCLK-UHFFFAOYSA-N;
+jobackIncomplete   true;   // group atoms do not close the formula
+MW          170.283;      // g/mol 
+// no Joback value: the groups below do not cover the whole molecule
+groups
+{
+    unifac ( { group CH3; count 4; } { group CH2; count 1; } { group C_C; count 1; } { group COO; count 1; } { group Si; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group CH3; count 4; } { group CH2; count 1; } { group tC; count 2; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "ethyl 3-trimethylsilylprop-2-ynoate" "ethyl 3-(trimethylsilyl)-2-propynoate" "ethyl 3-(trimethylsilyl)propynoate" "2-propynoic acid, 3-(trimethylsilyl)-, ethyl ester" "2-propynoic acid,3-(trimethylsilyl)-, ethyl ester" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

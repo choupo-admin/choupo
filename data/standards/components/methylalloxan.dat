@@ -1,0 +1,37 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Methylalloxan  (C5H4N2O4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        methylalloxan;
+formula     C5H4N2O4;
+InChIKey    MYANJNWISKAXRA-UHFFFAOYSA-N;
+MW          156.097;      // g/mol
+Tc          946.31;      // K
+Pc          57.219;      // bar
+omega       0.8575;      // -
+Tb          673.06;      // K
+HvapTb      64423.6;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.0255827  2175.376  -131.903);
+    Trange        (430.0  693.1);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (25.3404 0.35529217 -0.00020052786 2.7235892e-08);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

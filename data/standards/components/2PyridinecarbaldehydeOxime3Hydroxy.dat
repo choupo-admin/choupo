@@ -1,0 +1,54 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-Pyridinecarbaldehyde oxime, 3-hydroxy-  (C6H6N2O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        2PyridinecarbaldehydeOxime3Hydroxy;
+formula     C6H6N2O2;
+InChIKey    JUOUALUXPLOLFO-UHFFFAOYSA-N;
+MW          138.126;      // g/mol
+Tc          708.72;      // K
+Pc          56.874;      // bar
+omega       1.1229;      // -
+Tb          521.60;      // K
+HvapTb      57028.6;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.7820764  2083.6739  -85.3546);
+    Trange        (200.0  541.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.9930678  0.00190191  0);
+    Trange        (200.0  521.6);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-4.2283829 0.58134075 -0.00038794206 9.3992425e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -8912.5;      // J/mol ideal gas
+    s_298     381.545;      // J/(mol K) absolute
+    vaporisation { dH_298 91729.0; }
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    dH_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+}

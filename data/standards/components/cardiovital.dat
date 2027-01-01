@@ -1,0 +1,106 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: N,N,N',N'-Tetraethyl-1,2-benzenedicarboxamide  (C16H24N2O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        cardiovital;
+formula     C16H24N2O2;
+CAS         83-81-8;
+InChIKey    OPTBBAGXQYOFTL-UHFFFAOYSA-N;
+MW          276.380;      // g/mol
+Tc          846.75;      // K
+Pc          18.643;      // bar
+omega       1.0362;      // -
+Tb          664.41;      // K
+HvapTb      72675.3;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.5775797  2430.6304  -132.758);
+    Trange        (310.0  684.4);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1344.6523 -1.0902625 0.00033012084);
+    Trange        (310.0  664.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.7887907  0.00123819  0);
+    Trange        (310.0  664.4);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -15.054578;
+        B     3474.105;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  310.0;
+        Tmax  664.4;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.7377716;
+        D     -0.00057052;
+        E     0;
+        Tmin  310.0;
+        Tmax  664.4;
+    }
+}
+surfaceTension
+{
+    A     0.057908333;
+    B     0;
+    Tc    1022.17;
+    n     1.64254;
+    Tmin  310.0;
+    Tmax  664.4;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-37.926 1.57728 -0.00099856 2.3652e-07);
+    Trange        (200 1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -238610.0;      // J/mol ideal-gas
+    s_298     752.2;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group CH3; count 4; } { group ACH; count 4; } { group AC; count 2; } { group CON_CH2_2; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 4; } { group ACH; count 4; } { group AC; count 2; } { group AM_CH2_2; count 2; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 4; } { group CH2; count 4; } { group dCH_ring; count 4; } { group dC_ring; count 2; } { group CdO; count 2; } { group N; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "n1,n1,n2,n2-tetraethylbenzene-1,2-dicarboxamide" "analetil" "geastigmol" "geastimol" "neospiran" "unispiran" "neo-cardiamine" "phthalethamide" "coretonin" "tetraethylbis(phthalamide)" "o-phthalic acid bis(diethylamide)" "o-phthalylbis(diethylamide)" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=150340.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

@@ -1,0 +1,37 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: tribenzo(a,e,i)cyclododecene, 5,6,11,12,17,18-hexadehydro-  (C24H12, CAS 5385-26-2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        tribenzoAEICyclododecene5611121718Hexadehydro;
+formula     C24H12;
+CAS         5385-26-2;
+InChIKey    FYTAWGCRZIWNOV-UHFFFAOYSA-N;
+MW          300.36;      // g/mol 
+// Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-65.89 1.6254 -0.00131266 4.3034e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group ACH; count 12; } { group AC; count 6; } { group C_C; count 3; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 12; } { group AC; count 6; } { group CtripleC; count 3; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group tC; count 6; } { group dCH_ring; count 12; } { group dC_ring; count 6; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   1065010.0;      // J/mol ideal-gas
+    s_298     560.65;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=1172700.0"; }
+}

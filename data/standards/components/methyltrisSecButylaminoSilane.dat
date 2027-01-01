@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: methyltris(sec-butylamino)silane  (C13H33N3Si, CAS 37697-65-7)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        methyltrisSecButylaminoSilane;
+formula     C13H33N3Si;
+CAS         37697-65-7;
+InChIKey    OGVVDLMGEQARAV-UHFFFAOYSA-N;
+jobackIncomplete   true;   // group atoms do not close the formula
+MW          259.513;      // g/mol 
+// no Joback value: the groups below do not cover the whole molecule
+groups
+{
+    unifac ( { group CH3; count 7; } { group CH2; count 3; } { group CHNH; count 3; } { group Si; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group CH3; count 7; } { group CH2; count 3; } { group CH; count 3; } { group NH; count 3; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "n-[bis(butan-2-ylamino)-methyl-silyl]butan-2-amine" "silanetriamine, 1-methyl-n,n',n''-tris(1-methylpropyl)-" "1-methyl-n,n,n-tris(1-methylpropyl)silanetriamine" "n,n',n''-tri(butan-2-yl)-1-methylsilanetriamine" "n-[bis(butan-2-ylamino)-methylsilyl]butan-2-amine" "1-methyl-n,n',n''-tris(1-methylpropyl)silanetriamine" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

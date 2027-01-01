@@ -1,0 +1,37 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Ftorafur  (C8H9FN2O3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        ftorafur;
+formula     C8H9FN2O3;
+InChIKey    WFWLQNSHRPWKFK-UHFFFAOYSA-N;
+MW          200.169;      // g/mol
+Tc          930.20;      // K
+Pc          50.514;      // bar
+omega       0.9261;      // -
+Tb          673.38;      // K
+HvapTb      60729.1;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.9518426  2225.9382  -109.296);
+    Trange        (200.0  693.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.3214765  0.00152961  0);
+    Trange        (200.0  673.4);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+}

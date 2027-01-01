@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: cyclaprop  (C13H18O2, CAS 17511-60-3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        cyclaprop;
+formula     C13H18O2;
+CAS         17511-60-3;
+InChIKey    BLBJUGKATXCWET-UHFFFAOYSA-N;
+MW          206.285;      // g/mol
+Tc          779.84;      // K
+Pc          23.203;      // bar
+omega       0.5922;      // -
+Tb          569.57;      // K
+HvapTb      51524.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-119.709 1.51812 -0.00107948 3.022e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2; count 3; } { group CH; count 5; } { group CH=CH; count 1; } { group CH2COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH=CH; count 1; } { group CH2COO; count 1; } { group c-CH2; count 3; } { group c-CH; count 5; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH2; count 1; } { group CH2_ring; count 3; } { group CH_ring; count 5; } { group dCH_ring; count 2; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "tricyclodecenyl propionate" "4,7-methano-1h-inden-6-ol, 3a,4,5,6,7,7a-hexahydro-, propanoate" "hexahydro-4,7-methanoinden-5(or 6)-yl propionate" "tricyclo(5.2.1.02,6)dec-3-en-8-yl propionate" "3a,4,5,6,7,7a-hexahydro-4,7-methano-1h-inden-6-yl propionate" "4,7-methanoinden-6-ol, 3a,4,5,6,7,7a-hexahydro-, propionate" "4,7-methanoinden-6-ol, 3a,4,5,6,7,7a-hexahydro-, propionate(8ci)" "3a,4,5,6,7,7a-hexahydro-4,7-methanoindene-6-carboxylic acid ethyl ester" "4,7-methano-1h-inden-6-ol, 3a,4,5,6,7,7a-hexahydro-, 6-propanoate" "4,7-methanoindene-6-carboxylic acid, 3a,4,5,6,7,7a-hexahydro-, ethyl ester" "agn-pc-00hril" "3a,4,5,6,7,7a-hexahydro-1h-4,7-methanoinden-6-yl propanoate" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -399590.0;      // J/mol ideal-gas
+    s_298     340.7;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-67100.0"; }
+}

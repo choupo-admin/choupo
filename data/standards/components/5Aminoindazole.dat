@@ -1,0 +1,61 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 5-aminoindazole  (C7H7N3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        5Aminoindazole;
+formula     C7H7N3;
+InChIKey    XBTOSRUBOXQWBO-UHFFFAOYSA-N;
+MW          133.154;      // g/mol
+Tc          1035.63;      // K
+Pc          58.539;      // bar
+omega       0.6456;      // -
+Tb          710.95;      // K
+HvapTb      68134.0;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.0588501  2333.1423  -135.307);
+    Trange        (440.0  730.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.1616063  0.00141654  0);
+    Trange        (440.0  710.9);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -15.710213;
+        B     4233.7324;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  440.0;
+        Tmax  710.9;
+    }
+}
+surfaceTension
+{
+    A     0.080458541;
+    B     0;
+    Tc    1093.76;
+    n     1.56112;
+    Tmin  440.0;
+    Tmax  710.9;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+}

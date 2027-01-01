@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: tetrahydrocarvone  (C10H18O, CAS 499-70-7)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        tetrahydrocarvone;
+formula     C10H18O;
+CAS         499-70-7;
+InChIKey    GCRTVIUGJCJVDD-UHFFFAOYSA-N;
+MW          154.253;      // g/mol
+Tc          728.97;      // K
+Pc          25.951;      // bar
+omega       0.4122;      // -
+Tb          510.66;      // K
+HvapTb      41833.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-31.12 0.88706 -0.000305 -2.43e-08);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 3; } { group CH2; count 2; } { group CH; count 3; } { group CH2CO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 3; } { group CH; count 1; } { group CH2CO; count 1; } { group c-CH2; count 2; } { group c-CH; count 2; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 3; } { group CH; count 1; } { group CH2_ring; count 3; } { group CH_ring; count 2; } { group CdO_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2-methyl-5-propan-2-yl-cyclohexan-1-one" "cyclohexanone, 2-methyl-5-(1-methylethyl)-" "2-methyl-5-(1-methylethyl)cyclohexanone" "p-menthan-2-one" "2-methyl-5-propan-2-ylcyclohexan-1-one" "cyclohexanone, 2-methyl-5-(1-methylethyl)-, trans-" "p-menthan-2-one, (4r)-" "carvomenthone" "p-menthan-2-one, trans-" "5-isopropyl-2-methyl-cyclohexanone" "5-isopropyl-2-methylcyclohexanone, trans-" "2-methyl-5-(propan-2-yl)cyclohexan-1-one" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -358730.0;      // J/mol ideal-gas
+    s_298     384.35;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-74970.0"; }
+}

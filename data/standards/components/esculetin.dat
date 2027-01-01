@@ -1,0 +1,64 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 6,7-dihydroxycoumarin  (C9H6O4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        esculetin;
+formula     C9H6O4;
+CAS         305-01-1;
+InChIKey    ILEDWLMCKZNDJK-UHFFFAOYSA-N;
+MW          178.143;      // g/mol
+Tc          934.17;      // K
+Pc          60.186;      // bar
+omega       1.0703;      // -
+Tb          680.97;      // K
+HvapTb      66919.7;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.1609767  2290.5683  -129.721);
+    Trange        (510.0  701.0);
+}
+surfaceTension
+{
+    A     0.067489998;
+    B     0;
+    Tc    1047.64;
+    n     1.06224;
+    Tmin  510.0;
+    Tmax  681.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-7.8114608 0.78847016 -0.00058810461 1.7090959e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -518850.0;      // J/mol ideal-gas
+    s_298     393.0;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group CH=CH; count 1; } { group ACH; count 2; } { group AC; count 2; } { group ACOH; count 2; } { group COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH=CH; count 1; } { group ACH; count 2; } { group AC; count 2; } { group ACOH; count 2; } { group COO; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group dCH_ring; count 4; } { group dC_ring; count 4; } { group OH_phenol; count 2; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "6,7-bis(oxidanyl)chromen-2-one" "6,7-dihydroxycoumarin" "cichorigenin" "aesculetin" "cichoriin aglucon" "esculatin" "esculetol" "esculin aglucon" "esculin aglycon" "cichoriin aglycon" "6,7-dihydroxy-2h-chromen-2-one" "2h-1-benzopyran-2-one, 6,7-dihydroxy-" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-381410.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

@@ -317,7 +317,9 @@ blocks nested one level deeper —
 value it derives, and the form the Explorer's component inspector was taught to
 read on 2026-09-03.  Recounted at both depths:
 
-**census: 2522 direct + 7688 per-value = 10210 across 4478 files**
+**census: 2522 direct + 7688 per-value = 10210 across 44849 files**
+
+(the files grew on 2027-01-01, when the predicted compounds joined `data/standards/components/`: their entries state `origin` and, apart from it, `confidence`, and are held by `check_predicted_catalogue`;)
 
 (recounted 2026-12-26, C1073: the closed Pitzer set `parameters/Pitzer/UsgsPitzer2025/`, 91 records (its pairs, theta, psi and set.dat), each stating `origin fitted` once in its provenance block, the USGS pitzer.dat values: +91 direct, +0 per-value, +91 files; and, before it,
 

@@ -1,0 +1,41 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 5-aminotetrazole  (CH3N5)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        5Aminotetrazole;
+formula     CH3N5;
+InChIKey    ULRPISSMEBPJLN-UHFFFAOYSA-N;
+MW          85.070;      // g/mol
+Tb          692.90;      // K
+HvapTb      75130.1;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.4585691  2425.7667  -148.129);
+    Trange        (480.0  712.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.7398446  0.00157283  0);
+    Trange        (480.0  692.9);
+}
+surfaceTension
+{
+    A     0.087725074;
+    B     0;
+    Tc    1065.99;
+    n     1.72405;
+    Tmin  480.0;
+    Tmax  692.9;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+}

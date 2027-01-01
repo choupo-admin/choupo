@@ -1,0 +1,92 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Tribromochloromethane  (CBr3Cl)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        tribromochloromethane;
+formula     CBr3Cl;
+CAS         594-15-0;
+InChIKey    GKXZMEXQUWZGJK-UHFFFAOYSA-N;
+MW          287.173;      // g/mol
+Tc          678.62;      // K
+Pc          79.012;      // bar
+omega       0.3920;      // -
+Tb          431.49;      // K
+HvapTb      38371.6;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.1338241  1583.0355  -48.0164);
+    Trange        (200.0  451.5);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (3323.59 -2.0676184 0.00054470826);
+    Trange        (200.0  431.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.5942851  0.00117162  0);
+    Trange        (200.0  431.5);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -10.284837;
+        B     1270.4343;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  431.5;
+    }
+}
+surfaceTension
+{
+    A     0.10183349;
+    B     0;
+    Tc    678.62;
+    n     1.52964;
+    Tmin  200.0;
+    Tmax  431.5;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (83.714365 0.065184817 -0.00018693064 9.8918202e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -9470.0;      // J/mol ideal-gas
+    s_298     342.63;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group Br; count 3; } { group CCl; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CCl; count 1; } { group Br; count 3; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group C; count 1; } { group Cl; count 1; } { group Br; count 3; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "tris(bromanyl)-chloranyl-methane" "tribromo(chloro)methane" "methane, tribromochloro-" "chlorotribromomethane" "chlorotribromomethane;tribromochloromethane" "methane,tribromochloro- (6ci,7ci,8ci,9ci)" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-8590.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

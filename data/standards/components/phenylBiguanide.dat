@@ -1,0 +1,34 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Phenyl biguanide  (C8H11N5)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        phenylBiguanide;
+formula     C8H11N5;
+InChIKey    CUQCMXFWIMOWRP-UHFFFAOYSA-N;
+MW          177.211;      // g/mol
+Tb          727.20;      // K
+HvapTb      82201.2;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.4229661  2403.142  -183.161);
+    Trange        (420.0  747.2);
+}
+surfaceTension
+{
+    A     0.11420926;
+    B     0;
+    Tc    1118.76;
+    n     2.34597;
+    Tmin  420.0;
+    Tmax  727.2;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+}

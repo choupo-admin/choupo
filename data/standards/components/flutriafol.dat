@@ -1,0 +1,37 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: flutriafol  (C16H13F2N3O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        flutriafol;
+formula     C16H13F2N3O;
+InChIKey    JWUCHKBSVLQQCO-UHFFFAOYSA-N;
+MW          301.296;      // g/mol
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1718.774 -1.7502606 0.00063619553);
+    Trange        (400.0  550.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  6.0676137  0.00080196  0);
+    Trange        (400.0  550.0);
+}
+surfaceTension
+{
+    A     0.086577402;
+    B     0;
+    Tc    1153.85;
+    n     2.52956;
+    Tmin  400.0;
+    Tmax  550.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+}

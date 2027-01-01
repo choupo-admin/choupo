@@ -1,0 +1,108 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,7-Dibromoheptane  (C7H14Br2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        17Dibromoheptane;
+formula     C7H14Br2;
+CAS         4549-31-9;
+InChIKey    LVWSZGCVEZRFBT-UHFFFAOYSA-N;
+MW          257.997;      // g/mol
+Tc          745.19;      // K
+Pc          32.579;      // bar
+omega       0.6035;      // -
+Tb          530.64;      // K
+HvapTb      53039.7;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.4748547  2029.9897  -76.4146);
+    Trange        (320.0  550.6);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1948.2162 -1.3872629 0.0003897407);
+    Trange        (320.0  530.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.2008027  0.0012489  0);
+    Trange        (320.0  530.6);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.994549;
+        B     1962.6296;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  320.0;
+        Tmax  530.6;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -2.0513832;
+        D     -0.00083929;
+        E     0;
+        Tmin  320.0;
+        Tmax  530.6;
+    }
+}
+surfaceTension
+{
+    A     0.057964746;
+    B     0;
+    Tc    816.37;
+    n     1.10506;
+    Tmin  320.0;
+    Tmax  530.6;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-13.368354 0.84437582 -0.00056104991 1.5410561e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -150300.0;      // J/mol ideal gas
+    s_298     541.055;      // J/(mol K) absolute
+    vaporisation { dH_298 66648.0; }
+}
+groups
+{
+    unifac ( { group CH2; count 7; } { group Br; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 7; } { group Br; count 2; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2; count 7; } { group Br; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1,7-bis(bromanyl)heptane" "heptamethylene dibromide" "heptane, 1,7-dibromo-" "heptane,7-dibromo-" "lvwszgcvezrfbt-uhfffaoysa-" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence project; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    dH_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

@@ -1,0 +1,20 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: quinoline, 8-hydroxy-7-phenylazo-5-sulpho-  (C15H11N3O4S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        quinoline8Hydroxy7Phenylazo5Sulpho;
+formula     C15H11N3O4S;
+InChIKey    ALLVQAUCOIUTQK-UHFFFAOYSA-N;
+MW          329.330;      // g/mol
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1955.7874 -2.1343145 0.00086199854);
+    Trange        (200.0  550.0);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+}

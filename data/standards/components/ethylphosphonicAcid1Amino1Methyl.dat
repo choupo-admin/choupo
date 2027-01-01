@@ -1,0 +1,24 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: ethylphosphonic acid, 1-amino-1-methyl-  (C3H10NO3P)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        ethylphosphonicAcid1Amino1Methyl;
+formula     C3H10NO3P;
+InChIKey    DYGRPJWAYXRMQZ-UHFFFAOYSA-N;
+MW          139.091;      // g/mol
+Tb          616.56;      // K
+HvapTb      72584.9;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.8451672  2348.2735  -131.326);
+    Trange        (200.0  636.6);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+}

@@ -1,0 +1,20 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pteridine, 2-acetamido-7-hydroxy-  (C8H7N5O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        pteridine2Acetamido7Hydroxy;
+formula     C8H7N5O2;
+InChIKey    AWDHIKKEIUTTRF-UHFFFAOYSA-N;
+MW          205.177;      // g/mol
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-1.5538445 0.71760659 -0.00045200107 9.0190204e-08);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

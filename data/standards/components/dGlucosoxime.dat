@@ -1,0 +1,27 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: d-Glucosoxime  (C6H13NO6)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        dGlucosoxime;
+formula     C6H13NO6;
+InChIKey    FQDOAQMGAIINEJ-SLPGGIOYSA-N;
+MW          195.171;      // g/mol
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (2561.7057 -3.9303643 0.0019223112);
+    Trange        (420.0  550.0);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (58.759959 0.68821092 -0.00026421952 -1.0816216e-08);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

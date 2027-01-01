@@ -1,0 +1,37 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1H-Naphtho[1,2-d]imidazol-2(3H)-one, 6,7,8,9-tetrahydro-  (C11H12N2O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        1HNaphtho12DImidazol23HOne6789Tetrahydro;
+formula     C11H12N2O;
+InChIKey    KNVWPYOMROHSRU-UHFFFAOYSA-N;
+MW          188.230;      // g/mol
+Tc          975.74;      // K
+Pc          49.177;      // bar
+omega       0.8855;      // -
+Tb          703.77;      // K
+HvapTb      69511.6;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.1620172  2356.4855  -136.8);
+    Trange        (200.0  723.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.4745703  0.00118685  0);
+    Trange        (200.0  703.8);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+}

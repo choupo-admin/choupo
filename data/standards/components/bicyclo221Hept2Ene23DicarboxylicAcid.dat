@@ -1,0 +1,54 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Bicyclo[2.2.1]hept-2-ene-2,3-dicarboxylic acid  (C9H10O4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        bicyclo221Hept2Ene23DicarboxylicAcid;
+formula     C9H10O4;
+InChIKey    DVWBKCSKPCZFDE-UHFFFAOYSA-N;
+MW          182.175;      // g/mol
+Tc          841.55;      // K
+Pc          38.435;      // bar
+omega       1.1798;      // -
+Tb          638.38;      // K
+HvapTb      74159.4;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.7414256  2359.4575  -140.153);
+    Trange        (200.0  658.4);
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.5698574;
+        D     -0.00079668;
+        E     0;
+        Tmin  200.0;
+        Tmax  638.4;
+    }
+}
+surfaceTension
+{
+    A     0.063811296;
+    B     0;
+    Tc    982.12;
+    n     1.13216;
+    Tmin  200.0;
+    Tmax  638.4;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+}

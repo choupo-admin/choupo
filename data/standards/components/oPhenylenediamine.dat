@@ -1,0 +1,108 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,2-benzenediamine  (C6H8N2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        oPhenylenediamine;
+formula     C6H8N2;
+CAS         95-54-5;
+InChIKey    GEYOCULIXLDCMW-UHFFFAOYSA-N;
+MW          108.144;      // g/mol
+Tc          780.46;      // K
+Pc          53.749;      // bar
+omega       0.5462;      // -
+Tb          529.19;      // K
+HvapTb      56628.5;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.7352859  2117.7989  -81.4137);
+    Trange        (380.0  549.2);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1630.8036 -1.8252628 0.00072023845);
+    Trange        (380.0  529.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.9084102  0.00176351  0);
+    Trange        (380.0  529.2);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -14.321324;
+        B     3218.4829;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  380.0;
+        Tmax  529.2;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.483645;
+        D     -0.0002217;
+        E     0;
+        Tmin  380.0;
+        Tmax  529.2;
+    }
+}
+surfaceTension
+{
+    A     0.069674738;
+    B     0;
+    Tc    814.14;
+    n     0.674201;
+    Tmin  380.0;
+    Tmax  529.2;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-27.463294 0.63236838 -0.00043950843 1.2017512e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   79184.5;      // J/mol ideal gas
+    s_298     319.724;      // J/(mol K) absolute
+    vaporisation { dH_298 70178.0; }
+}
+groups
+{
+    unifac ( { group ACH; count 4; } { group ACNH2; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 4; } { group ACNH2; count 2; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group dCH_ring; count 4; } { group dC_ring; count 2; } { group NH2; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "benzene-1,2-diamine" "1,2-benzenediamine" "1,2-phenylenediamine" "1,2-diaminobenzene" "2-aminoaniline" "orthamine" "o-benzenediamine" "o-diaminobenzene" "opda" "o-phenylene diamine" "poda" "c.i. oxidation base 16" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    dH_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

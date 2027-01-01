@@ -1,0 +1,24 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: p-Cyanobenzenesulfonamide  (C7H6N2O2S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        pCyanobenzenesulfonamide;
+formula     C7H6N2O2S;
+InChIKey    UZECCNDOASGYNH-UHFFFAOYSA-N;
+MW          182.197;      // g/mol
+Tb          737.71;      // K
+HvapTb      65105.2;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.7721732  2270.2377  -134.958);
+    Trange        (200.0  757.7);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+}

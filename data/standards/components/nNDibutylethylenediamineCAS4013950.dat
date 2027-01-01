@@ -1,0 +1,108 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: ethane, 1,2-bisbutylamino-  (C10H24N2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        nNDibutylethylenediamineCAS4013950;
+formula     C10H24N2;
+CAS         4013-95-0;
+InChIKey    YRGVKPIUZUOJSJ-UHFFFAOYSA-N;
+MW          172.316;      // g/mol
+Tc          665.09;      // K
+Pc          21.593;      // bar
+omega       0.8099;      // -
+Tb          503.62;      // K
+HvapTb      48989.2;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.1250761  1681.9756  -95.3131);
+    Trange        (200.0  523.6);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1147.2518 -1.2015943 0.00047681625);
+    Trange        (200.0  503.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.5848885  0.00141246  0);
+    Trange        (200.0  503.6);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -12.716057;
+        B     2011.8541;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  503.6;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.6170882;
+        D     -0.00093444;
+        E     0;
+        Tmin  200.0;
+        Tmax  503.6;
+    }
+}
+surfaceTension
+{
+    A     0.050028779;
+    B     0;
+    Tc    774.80;
+    n     1.16543;
+    Tmin  200.0;
+    Tmax  503.6;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -148853.5;      // J/mol ideal gas
+    s_298     629.080;      // J/(mol K) absolute
+    vaporisation { dH_298 66372.0; }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-8.622 1.10624 -0.0006174 1.288e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 2; } { group CH2; count 6; } { group CH2NH; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 6; } { group CH2NH; count 2; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group CH2; count 8; } { group NH; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "n,n'-dibutylethane-1,2-diamine" "1,2-ethanediamine, n,n'-dibutyl-" "1,2-ethanediamine, n1,n2-dibutyl-" "butyl[2-(butylamino)ethyl]amine" "n,n'-di-n-butyl-ethylenediamine" "n ,n'-dibutylethylenediamine" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    dH_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

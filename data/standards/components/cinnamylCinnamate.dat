@@ -1,0 +1,108 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Cinnamyl cinnamate  (C18H16O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        cinnamylCinnamate;
+formula     C18H16O2;
+CAS         122-69-0;
+InChIKey    NQBWNECTZUOWID-UHFFFAOYSA-N;
+MW          264.324;      // g/mol
+Tc          879.34;      // K
+Pc          21.139;      // bar
+omega       0.7494;      // -
+Tb          661.83;      // K
+HvapTb      63153.9;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.0761459  2199.9883  -121.347);
+    Trange        (320.0  681.8);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1434.5812 -1.1321446 0.00033512845);
+    Trange        (320.0  661.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.7331925  0.00123584  0);
+    Trange        (320.0  661.8);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -13.844343;
+        B     3129.688;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  320.0;
+        Tmax  661.8;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -2.0190468;
+        D     0.00032359;
+        E     0;
+        Tmin  320.0;
+        Tmax  661.8;
+    }
+}
+surfaceTension
+{
+    A     0.059756096;
+    B     0;
+    Tc    1018.20;
+    n     1.10159;
+    Tmin  320.0;
+    Tmax  661.8;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-82.321551 1.5904222 -0.0012095972 3.7430482e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -24327.5;      // J/mol ideal gas
+    s_298     673.135;      // J/(mol K) absolute
+    vaporisation { dH_298 104028.0; }
+}
+groups
+{
+    unifac ( { group CH2; count 1; } { group CH=CH; count 2; } { group ACH; count 10; } { group AC; count 2; } { group COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 1; } { group CH=CH; count 2; } { group ACH; count 10; } { group AC; count 2; } { group COO; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2; count 1; } { group dCH; count 4; } { group dCH_ring; count 10; } { group dC_ring; count 2; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "3-phenylprop-2-enyl 3-phenylprop-2-enoate" "cinnamic acid cinnamyl ester" "2-propenoic acid, 3-phenyl-, 3-phenyl-2-propen-1-yl ester" "3-phenyl-2-propen-1-yl 3-phenylacrylate" "2-propenoic acid, 3-phenyl-, (2e)-3-phenyl-2-propenyl ester, (2e)-" "2-propenoicacid, 3-phenyl-, 3-phenyl-2-propenyl ester (9ci);cinnamic acid, cinnamyl ester(7ci,8ci);styracin (6ci);cinnamyl alcohol, cinnamate (8ci);phenylallyl cinnamate;2-propenoic acid,3-phenyl-, 3-phenyl-2-propen-1-yl ester;" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    dH_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

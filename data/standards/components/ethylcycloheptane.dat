@@ -1,0 +1,108 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Ethylcycloheptane  (C9H18)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        ethylcycloheptane;
+formula     C9H18;
+CAS         13151-55-8;
+InChIKey    ITZHTNFXLDFAPB-UHFFFAOYSA-N;
+MW          126.243;      // g/mol
+Tc          638.81;      // K
+Pc          29.155;      // bar
+omega       0.2897;      // -
+Tb          430.85;      // K
+HvapTb      38146.6;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.8108563  1348.8997  -76.352);
+    Trange        (250.0  450.8);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1115.5945 -1.193448 0.00048554931);
+    Trange        (250.0  430.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.8672685  0.00195854  0);
+    Trange        (250.0  430.8);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.252318;
+        B     1322.4662;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  250.0;
+        Tmax  430.8;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.562851;
+        D     -0.00201915;
+        E     0;
+        Tmin  250.0;
+        Tmax  430.8;
+    }
+}
+surfaceTension
+{
+    A     0.062926481;
+    B     0;
+    Tc    662.84;
+    n     1.43717;
+    Tmin  250.0;
+    Tmax  430.8;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-37.470256 0.86044617 -0.00055674202 1.4895856e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -177839.0;      // J/mol ideal gas
+    s_298     410.221;      // J/(mol K) absolute
+    vaporisation { dH_298 45750.0; }
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2; count 7; } { group CH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 1; } { group c-CH2; count 6; } { group c-CH; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH2; count 1; } { group CH2_ring; count 6; } { group CH_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "cycloheptane, ethyl-" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    dH_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

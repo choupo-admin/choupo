@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: (aminopropyl)dimethylethoxysilane  (C7H19NOSi, CAS 18306-79-1)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        aminopropylDimethylethoxysilane;
+formula     C7H19NOSi;
+CAS         18306-79-1;
+InChIKey    GLISOBUNKGBQCL-UHFFFAOYSA-N;
+jobackIncomplete   true;   // group atoms do not close the formula
+MW          161.32;      // g/mol 
+// no Joback value: the groups below do not cover the whole molecule
+groups
+{
+    unifac ( { group CH3; count 3; } { group CH2; count 2; } { group CH2O; count 1; } { group CH2NH2; count 1; } { group Si; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group CH3; count 3; } { group CH2; count 4; } { group O; count 1; } { group NH2; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "3-[ethoxy(dimethyl)silyl]propan-1-amine" "3-(ethoxydimethylsilyl)propylamine" "1-propanamine, 3-(ethoxydimethylsilyl)-" "3-aminopropyldimethylethoxysilane" "3-aminopropyldimethyl ethoxysilane" "(3-aminopropyl)dimethylethoxysilane" "3-(ethoxydimethylsilyl)propyl-amine" "3-(ethoxydimethylsilyl)propan-1-amine" "1-propanamine,3-(ethoxydimethylsilyl)-" "3-[ethoxy(dimethyl)silyl]-1-propanamine" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

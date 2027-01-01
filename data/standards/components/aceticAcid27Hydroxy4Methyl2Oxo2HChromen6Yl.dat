@@ -1,0 +1,37 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: acetic acid, 2-(7-hydroxy-4-methyl-2-oxo-2H-chromen-6-yl)-  (C12H10O5)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        aceticAcid27Hydroxy4Methyl2Oxo2HChromen6Yl;
+formula     C12H10O5;
+InChIKey    CLGAYWFZPYWBLU-UHFFFAOYSA-N;
+MW          234.207;      // g/mol
+Tc          938.88;      // K
+Pc          35.986;      // bar
+omega       1.3791;      // -
+Tb          728.50;      // K
+HvapTb      77309.4;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.3067637  2431.2144  -163.237);
+    Trange        (200.0  748.5);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-10.107357 1.0789454 -0.00076195414 2.0863245e-07);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

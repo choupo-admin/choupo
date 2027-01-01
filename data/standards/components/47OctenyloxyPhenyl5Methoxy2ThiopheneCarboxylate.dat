@@ -1,0 +1,51 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4-(7-octenyloxy)phenyl 5-methoxy-2-thiophene carboxylate  (C20H24O4S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        47OctenyloxyPhenyl5Methoxy2ThiopheneCarboxylate;
+formula     C20H24O4S;
+InChIKey    NRLZQTGIRACDSQ-UHFFFAOYSA-N;
+MW          360.468;      // g/mol
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1453.5297 -1.2320111 0.00039426538);
+    Trange        (340.0  550.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  6.1681217  0.00106591  0);
+    Trange        (340.0  550.0);
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.8604902;
+        D     -6.154e-05;
+        E     0;
+        Tmin  340.0;
+        Tmax  550.0;
+    }
+}
+surfaceTension
+{
+    A     0.075251;
+    B     0;
+    Tc    1153.85;
+    n     2.2382;
+    Tmin  340.0;
+    Tmax  550.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

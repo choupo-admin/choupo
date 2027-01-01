@@ -1,0 +1,38 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pentacyclo(10.4.4.44,9.06,22.015,19-)tetracosa-2,4,6,8,10,12,14,16,17,19,21,23-dodecane  (C24H16, CAS 43012-17-5)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        pentacyclo1044449062201519Tetracosa24681012141617192123Dodec;
+formula     C24H16;
+CAS         43012-17-5;
+InChIKey    JHRGAKPDZXLBNT-UHFFFAOYSA-N;
+MW          304.392;      // g/mol 
+// Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-138.17 1.9364 -0.00155324 4.94e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH=CH; count 2; } { group ACH; count 12; } { group AC; count 8; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH=CH; count 2; } { group ACH; count 12; } { group AC; count 8; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group dCH_ring; count 16; } { group dC_ring; count 8; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "pentacyclo[10.4.4.44,9.06,22.015,19-]tetracosa-2,4,6,8,10,12,14,16,17,19,21,23-dodecane" "pentacyclo[10.4.4.44,9.06,22.015,19]tetracosa-2,4,6,8,10,12,14,16,17,19,21,23-dodecaene" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   473170.0;      // J/mol ideal-gas
+    s_298     532.82;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=667080.0"; }
+}

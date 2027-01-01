@@ -41,6 +41,8 @@ of the tree.  Idempotent: an already-conformant file is never rewritten.
 import re
 import sys
 from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import catalogue  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
 HENRY = ROOT / "data" / "standards" / "parameters" / "Henry"
@@ -235,7 +237,7 @@ def unnamed_gas_keys(gas_keys):
     """
     if not COMPONENTS.is_dir():
         return sorted(gas_keys)
-    names = {p.stem for p in COMPONENTS.glob("*.dat")}
+    names = {p.stem for p in catalogue.paths()}
     return sorted(k for k in gas_keys if k not in names)
 
 

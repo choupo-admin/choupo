@@ -1,0 +1,24 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: hydrazine, (2-sulpho)phenyl-  (C6H8N2O3S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        hydrazine2SulphoPhenyl;
+formula     C6H8N2O3S;
+InChIKey    NNUQEZBWGDSLCX-UHFFFAOYSA-N;
+MW          188.201;      // g/mol
+Tb          698.27;      // K
+HvapTb      72171.7;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.2664781  2348.0161  -147.189);
+    Trange        (200.0  718.3);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+}

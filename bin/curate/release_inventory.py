@@ -24,8 +24,10 @@ Usage:  bin/curate/release_inventory.py            # writes generated/releaseInv
             # its tag and is immutable (check_release_identity recounts it).
 """
 import json
-import re, re, subprocess, sys
+import re, subprocess, sys
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 ROOT = Path(__file__).resolve().parents[2]
 STD = ROOT / "data" / "standards"
@@ -210,22 +212,20 @@ PROPERTIES = {"Tb", "Tm", "Tc", "Pc", "omega", "HvapTb", "vaporPressure", "liqui
               "standardThermochemistry"}
 
 
-def predicted_keys() -> list:
-    """The top-level keys of each predicted record that holds a property, plus `unifac` when its groups block has that list."""
+def component_keys() -> list:
+    """The top-level keys of each component record, plus `unifac` when its groups block has that list."""
     out = []
-    for path in sorted((ROOT / "data/groupEstimative/components").glob("*.dat")):
+    for path in sorted((STD / "components").glob("*.dat")):
         text = path.read_text(encoding="utf-8")
         keys = set(re.findall(r"^(\w+)", text, re.M))
         if re.search(r"^\s+unifac\s*\(", text, re.M):
             keys.add("unifac")
-        #  a record with an identity and no property is not counted: nothing can be computed from it
-        if keys & PROPERTIES:
-            out.append(keys)
+        out.append(keys)
     return out
 
 
 def build() -> dict:
-    PREDICTED = predicted_keys()
+    KEYS = component_keys()
     tutorials = count_runnable_cases()
     regression = len(list((ROOT / "tutorials").rglob("expected")))
     #  THE IDENTITY IS THE TREE'S OWN, never borrowed.  The dev artefact names
@@ -243,10 +243,10 @@ def build() -> dict:
         "latestRelease": release_id(),
         "latestReleasedAt": released_at(),
         "catalogue": {
-            "components":        count_dat("components"),
-            #  the predicted catalogue (data/groupEstimative), a tier of its own
-            "predictedComponents":      len(PREDICTED),
-            "predictedForDistillation": sum(1 for keys in PREDICTED if DISTILLATION <= keys),
+            "components":        len(KEYS),
+            #  the page counts only these: a record with groups alone gives activity coefficients, no property
+            "componentsWithProperties": sum(1 for keys in KEYS if keys & PROPERTIES),
+            "componentsForDistillation": sum(1 for keys in KEYS if DISTILLATION <= keys),
             "aqueousSpecies":    count_model_species(),
             "nrtlPairs":         count_dat("parameters/NRTL"),
             "wilsonPairs":       count_dat("parameters/Wilson"),

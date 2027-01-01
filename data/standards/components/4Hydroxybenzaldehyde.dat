@@ -1,0 +1,101 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4-hydroxybenzaldehyde  (C7H6O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        4Hydroxybenzaldehyde;
+formula     C7H6O2;
+CAS         123-08-0;
+InChIKey    RGHHSNMVTDWUBI-UHFFFAOYSA-N;
+MW          122.123;      // g/mol 
+// no Joback value: the groups below do not cover the whole molecule
+Tc          801.25;      // K
+Pc          56.026;      // bar
+omega       0.6385;      // -
+Tb          551.09;      // K
+HvapTb      61408.8;      // J/mol
+Tm          390.20;      // K
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.7653196  2144.8681  -100.446);
+    Trange        (390.2  571.1);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1603.4578 -1.2432174 0.00036659618);
+    Trange        (390.2  551.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.7969609  0.00188553  0);
+    Trange        (390.2  551.1);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.880178;
+        B     2548.5779;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  390.2;
+        Tmax  551.1;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.7061318;
+        D     -6.846e-05;
+        E     0;
+        Tmin  390.2;
+        Tmax  551.1;
+    }
+}
+surfaceTension
+{
+    A     0.05882625;
+    B     0;
+    Tc    847.83;
+    n     0.39017;
+    Tmin  390.2;
+    Tmax  551.1;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-22.314568 0.66317853 -0.00050623117 1.5607367e-07);
+    Trange        (298.15  1000);
+}
+groups
+{
+    unifac ( { group ACH; count 4; } { group AC; count 1; } { group ACOH; count 1; } { group CHO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 4; } { group AC; count 1; } { group ACOH; count 1; } { group CHO; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group dCH_ring; count 4; } { group dC_ring; count 2; } { group OH_phenol; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "4-oxidanylbenzaldehyde" "p-hydroxybenzaldehyde" "p-formylphenol" "4-formylphenol" "benzaldehyde, 4-hydroxy-" "p-oxybenzaldehyde" "benzaldehyde, p-hydroxy-" "parahydroxybenzaldehyde" "4-hydroxy-benzaldehyde" "usaf m-6" "benzaldehyde, 4-hydroxy-, homopolymer" "para-hydroxybenzaldehyde" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    Tm { origin measured; source "doi:10.1021/acs.jced.7b00227"; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

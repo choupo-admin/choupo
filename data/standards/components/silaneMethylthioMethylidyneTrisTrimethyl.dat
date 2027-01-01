@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: silane, [(methylthio)methylidyne]tris[trimethyl-  (C11H30SSi3, CAS 31704-09-3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        silaneMethylthioMethylidyneTrisTrimethyl;
+formula     C11H30SSi3;
+CAS         31704-09-3;
+InChIKey    MVZAKYSSGMIRSP-UHFFFAOYSA-N;
+jobackIncomplete   true;   // group atoms do not close the formula
+MW          278.676;      // g/mol 
+// no Joback value: the groups below do not cover the whole molecule
+groups
+{
+    unifac ( { group CH3; count 9; } { group C; count 1; } { group Si; count 3; } { group CH3S; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group CH3; count 10; } { group C; count 1; } { group S; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "trimethyl-[methylsulfanyl-bis(trimethylsilyl)methyl]silane" "silane, ((methylthio)methylidyne)tris(trimethyl-" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

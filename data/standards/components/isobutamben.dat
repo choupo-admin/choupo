@@ -1,0 +1,108 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4-aminobenzoic acid, 2-methylpropyl ester  (C11H15NO2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        isobutamben;
+formula     C11H15NO2;
+CAS         94-14-4;
+InChIKey    PUYOAVGNCWPANW-UHFFFAOYSA-N;
+MW          193.246;      // g/mol
+Tc          806.91;      // K
+Pc          28.054;      // bar
+omega       0.7388;      // -
+Tb          593.45;      // K
+HvapTb      63567.7;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.6536086  2291.3894  -100.458);
+    Trange        (340.0  613.5);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1430.0553 -1.226705 0.00039209413);
+    Trange        (340.0  593.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.3985925  0.00151881  0);
+    Trange        (340.0  593.5);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -14.353344;
+        B     3136.3835;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  340.0;
+        Tmax  593.5;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.7170182;
+        D     -0.00045289;
+        E     0;
+        Tmin  340.0;
+        Tmax  593.5;
+    }
+}
+surfaceTension
+{
+    A     0.057541253;
+    B     0;
+    Tc    913.01;
+    n     1.0915;
+    Tmin  340.0;
+    Tmax  593.5;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -355693.0;      // J/mol ideal gas
+    s_298     506.972;      // J/(mol K) absolute
+    vaporisation { dH_298 85595.0; }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (3.501 0.92344 -0.00049076 7.37e-08);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 2; } { group CH2; count 1; } { group CH; count 1; } { group ACH; count 4; } { group AC; count 1; } { group ACNH2; count 1; } { group COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 1; } { group CH; count 1; } { group ACH; count 4; } { group AC; count 1; } { group ACNH2; count 1; } { group COO; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group CH2; count 1; } { group CH; count 1; } { group dCH_ring; count 4; } { group dC_ring; count 2; } { group COO; count 1; } { group NH2; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2-methylpropyl 4-azanylbenzoate" "isobutyl 4-aminobenzoate" "isocaine" "isobutyl p-aminobenzoate" "isobutylcaine" "benzamelid" "cicloforme" "cyclocaine" "cyclogesin" "isobutyl keloform" "cycloform" "2-methylpropyl 4-aminobenzoate" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    dH_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

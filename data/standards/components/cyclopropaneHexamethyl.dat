@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: cyclopropane, hexamethyl-  (C9H18, CAS 2570-81-2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        cyclopropaneHexamethyl;
+formula     C9H18;
+CAS         2570-81-2;
+InChIKey    LYCXQUUVVUQJKZ-UHFFFAOYSA-N;
+MW          126.243;      // g/mol
+Tc          603.93;      // K
+Pc          28.203;      // bar
+omega       0.2420;      // -
+Tb          403.64;      // K
+HvapTb      31470.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-193.63 1.83252 -0.002173 1.0328e-06);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 6; } { group C; count 3; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 6; } { group c-C; count 3; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 6; } { group C_ring; count 3; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1,1,2,2,3,3-hexamethylcyclopropane" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -151250.0;      // J/mol ideal-gas
+    s_298     540.17;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=53760.0"; }
+}

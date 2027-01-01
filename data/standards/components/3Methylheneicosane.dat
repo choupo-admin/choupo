@@ -1,0 +1,98 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3-methylheneicosane  (C22H46)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        3Methylheneicosane;
+formula     C22H46;
+CAS         6418-47-9;
+InChIKey    OSJUENOXPFOHLF-UHFFFAOYSA-N;
+MW          310.610;      // g/mol
+Tc          794.31;      // K
+Pc          9.062;      // bar
+omega       0.7873;      // -
+Tb          643.24;      // K
+HvapTb      64058.9;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.015389  1988.095  -147.417);
+    Trange        (200.0  663.2);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1052.3374 -0.96339187 0.00033045771);
+    Trange        (200.0  643.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  6.1341638  0.0012771  0);
+    Trange        (200.0  643.2);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -12.716761;
+        B     2342.5291;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  643.2;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.5032372;
+        D     -0.00131694;
+        E     0;
+        Tmin  200.0;
+        Tmax  643.2;
+    }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-95.503793 2.4493043 -0.0015031653 3.7018467e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -501046.0;      // J/mol ideal gas
+    s_298     1005.159;      // J/(mol K) absolute
+    vaporisation { dH_298 108597.0; }
+}
+groups
+{
+    unifac ( { group CH3; count 3; } { group CH2; count 18; } { group CH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 3; } { group CH2; count 18; } { group CH; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 3; } { group CH2; count 18; } { group CH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "3-methylhenicosane" "heneicosane, 3-methyl-" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    dH_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

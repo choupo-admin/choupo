@@ -1,0 +1,108 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1-pentadecene  (C15H30)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        1Pentadecene;
+formula     C15H30;
+CAS         13360-61-7;
+InChIKey    PJLHTVIBELQURV-UHFFFAOYSA-N;
+MW          210.405;      // g/mol
+Tc          703.73;      // K
+Pc          14.612;      // bar
+omega       0.6911;      // -
+Tb          541.55;      // K
+HvapTb      53516.6;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.1490431  1801.1002  -106.852);
+    Trange        (270.0  561.6);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1051.7175 -1.0425198 0.00038447578);
+    Trange        (270.0  541.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.6932606  0.00143557  0);
+    Trange        (270.0  541.6);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.74641;
+        B     1679.692;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  270.0;
+        Tmax  541.6;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.4691354;
+        D     -0.00163598;
+        E     0;
+        Tmin  270.0;
+        Tmax  541.6;
+    }
+}
+surfaceTension
+{
+    A     0.051197215;
+    B     0;
+    Tc    833.16;
+    n     1.52859;
+    Tmin  270.0;
+    Tmax  541.6;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-68.68049 1.6538069 -0.0010438447 2.6829971e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -227108.0;      // J/mol ideal gas
+    s_298     734.674;      // J/(mol K) absolute
+    vaporisation { dH_298 83759.8; }
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2; count 12; } { group CH2=CH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 12; } { group CH2=CH; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH2; count 12; } { group dCH2; count 1; } { group dCH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "pentadec-1-ene" "pentadecene,1-" "pentadecene" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence project; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    dH_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

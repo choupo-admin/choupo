@@ -1,0 +1,24 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pteridine, 2-amino-6-cyano-7-hydroxy-4-isopropyloxy-  (C10H10N6O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        pteridine2Amino6Cyano7Hydroxy4Isopropyloxy;
+formula     C10H10N6O2;
+InChIKey    BASHCXYOEMSCFB-UHFFFAOYSA-N;
+MW          246.230;      // g/mol
+Tb          488.08;      // K
+HvapTb      21327.5;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (2.2022256  1031.7041  -18.3769);
+    Trange        (200.0  508.1);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+}

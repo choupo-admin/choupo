@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: ethyl (r)-4-chloro-3-hydroxybutyrate  (C6H11ClO3, CAS 90866-33-4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        ethylR4Chloro3Hydroxybutyrate;
+formula     C6H11ClO3;
+CAS         90866-33-4;
+InChIKey    ZAJNMXDBJKCCAT-RXMQYKEDSA-N;
+MW          166.601;      // g/mol
+Tc          701.04;      // K
+Pc          33.567;      // bar
+omega       0.9683;      // -
+Tb          524.27;      // K
+HvapTb      57033.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (39.343 0.56572 -0.000262 2.14e-08);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2; count 1; } { group CH; count 1; } { group OH; count 1; } { group CH2COO; count 1; } { group CH2Cl; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 1; } { group CH; count 1; } { group CH2COO; count 1; } { group CH2Cl; count 1; } { group OH_s; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH2; count 3; } { group CH; count 1; } { group Cl; count 1; } { group OH; count 1; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "ethyl (3r)-4-chloranyl-3-oxidanyl-butanoate" "ethyl (r)-(+)-4-chloro-3-hydroxybutyrate" "(r)-ethyl 4-chloro-3-hydroxybutanoate" "ethyl (3r)-4-chloro-3-hydroxybutanoate" "(r)-4-chloro-3-hydroxybutyric acid ethyl ester" "(s)-4-chloro-3-hydroxy-butyric acid ethyl ester" "(r)-4-chloro-3-hydroxy-n-butyric acid ethyl ester" "n108" "(r)-(+)-ethyl-4-chloro-3-hydroxybutyrate" "(r)-(+)-ethyl-4-chloro 3-hydroxybutanoate" "4-chloro-3-hydroxybutyric acid ethyl ester;(r)-methyl 4-chloro-3-hydroxybutanoate" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -657700.0;      // J/mol ideal-gas
+    s_298     515.78;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-461920.0"; }
+}

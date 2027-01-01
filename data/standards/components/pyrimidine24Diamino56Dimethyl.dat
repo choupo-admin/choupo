@@ -1,0 +1,38 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyrimidine, 2,4-diamino-5,6-dimethyl-  (C6H10N4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        pyrimidine24Diamino56Dimethyl;
+formula     C6H10N4;
+InChIKey    YKPZOMSDVTWDSE-UHFFFAOYSA-N;
+MW          138.174;      // g/mol
+Tb          730.19;      // K
+HvapTb      81273.8;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.4165455  2443.5064  -176.213);
+    Trange        (200.0  750.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.4361697  0.00084734  0);
+    Trange        (200.0  730.2);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-13.920258 0.6002715 -0.00036193143 7.4202558e-08);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

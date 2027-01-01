@@ -1,0 +1,85 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Tricyclo[8.2.2.24,7]hexadecane  (C16H28)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        dodecahydro22Paracyclophane;
+formula     C16H28;
+CAS         283-68-1;
+InChIKey    NJKSNKVRWTTWPA-UHFFFAOYSA-N;
+MW          220.400;      // g/mol
+Tc          815.23;      // K
+Pc          20.254;      // bar
+omega       0.4279;      // -
+Tb          585.66;      // K
+HvapTb      53177.3;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.9659745  1936.6781  -96.6287);
+    Trange        (200.0  605.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.4579004  0.00145427  0);
+    Trange        (200.0  585.7);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -13.754658;
+        B     2805.2136;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  585.7;
+    }
+}
+surfaceTension
+{
+    A     0.052045111;
+    B     0;
+    Tc    901.01;
+    n     1.24068;
+    Tmin  200.0;
+    Tmax  585.7;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-192.29 1.8828 -0.001127 2.396e-07);
+    Trange        (200 1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -218630.0;      // J/mol ideal-gas
+    s_298     605.55;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group CH2; count 12; } { group CH; count 4; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group c-CH2; count 12; } { group c-CH; count 4; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2_ring; count 12; } { group CH_ring; count 4; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "tricyclo[8.2.2.24,7]hexadecane" "tricyclo(8.2.2.24,7)-hexadecane" "tricyclo[8.2.2.24,7]-hexadecane" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=173680.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

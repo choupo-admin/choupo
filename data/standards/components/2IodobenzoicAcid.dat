@@ -1,0 +1,75 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-iodobenzoic acid  (C7H5IO2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        2IodobenzoicAcid;
+formula     C7H5IO2;
+CAS         88-67-5;
+InChIKey    CJNZAXGUTKBIHP-UHFFFAOYSA-N;
+MW          248.019;      // g/mol
+Tc          872.13;      // K
+Pc          44.033;      // bar
+omega       0.6758;      // -
+Tb          614.37;      // K
+HvapTb      67562.8;      // J/mol
+Tm          434.50;      // K
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.623684  2280.907  -120.452);
+    Trange        (434.5  634.4);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (2300.6037 -1.7856323 0.00051483321);
+    Trange        (434.5  614.4);
+}
+surfaceTension
+{
+    A     0.063492144;
+    B     0;
+    Tc    945.19;
+    n     0.980266;
+    Tmin  434.5;
+    Tmax  614.4;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-10.254225 0.6792857 -0.00055102312 1.7829766e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -194598.0;      // J/mol ideal gas
+    s_298     399.237;      // J/(mol K) absolute
+    vaporisation { dH_298 87609.0; }
+}
+groups
+{
+    unifac ( { group ACH; count 4; } { group AC; count 2; } { group COOH; count 1; } { group I; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 4; } { group AC; count 2; } { group COOH; count 1; } { group I; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group dCH_ring; count 4; } { group dC_ring; count 2; } { group I; count 1; } { group COOH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2-iodanylbenzoic acid" "o-iodobenzoic acid" "benzoic acid, 2-iodo-" "benzoic acid, o-iodo-" "2-iodo-benzoic acid" "benzoic acid, iodo-" "2-(iodo-(125)i)-benzoic acid" "progonasyl" "iodobenzoic acid" "o-jod-benzoesaeure" "2-jod-benzoesaeure" "2-iodo benzoic acid" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    Tm { origin measured; source "doi:10.1016/j.fluid.2015.10.001"; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    dH_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

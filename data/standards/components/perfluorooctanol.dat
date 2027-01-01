@@ -1,0 +1,101 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,2,3,3,4,4,5,5,6,6,7,7,8,8,8-pentadecafluoro-1-octanol  (C8H3F15O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        perfluorooctanol;
+formula     C8H3F15O;
+CAS         307-30-2;
+InChIKey    PJDOLCGOTSNFJM-UHFFFAOYSA-N;
+MW          400.0870;      // g/mol
+Tc          563.26;      // K
+Pc          16.852;      // bar
+omega       0.9770;      // -
+Tb          442.61;      // K
+HvapTb      47477.7;      // J/mol
+Tm          318.20;      // K
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.3029154  1458.6985  -103.153);
+    Trange        (318.2  462.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.7180419  0.00157674  0);
+    Trange        (318.2  442.6);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -13.758444;
+        B     2626.9077;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  318.2;
+        Tmax  442.6;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -2.2694214;
+        D     -0.00081763;
+        E     0;
+        Tmin  318.2;
+        Tmax  442.6;
+    }
+}
+surfaceTension
+{
+    A     0.042156006;
+    B     0;
+    Tc    680.93;
+    n     1.1564;
+    Tmin  318.2;
+    Tmax  442.6;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-79.039 1.8554 -0.0018904 6.811e-07);
+    Trange        (200 1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -3363580.0;      // J/mol ideal-gas
+    s_298     721.89;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group CH2; count 1; } { group OH; count 1; } { group CF3; count 1; } { group CF2; count 6; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 1; } { group OH_p; count 1; } { group CF3; count 1; } { group CF2; count 6; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2; count 1; } { group C; count 7; } { group F; count 15; } { group OH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2,2,3,3,4,4,5,5,6,6,7,7,8,8,8-pentadecakis(fluoranyl)octan-1-ol" "1h,1h-perfluoro-1-octanol" "1h,1h-pentadecafluoro-1-octanol" "2,2,3,3,4,4,5,5,6,6,7,7,8,8,8-pentadecafluoro-1-octanol" "1h,1h-perfluorooctan-1-ol" "1-octanol, 2,2,3,3,4,4,5,5,6,6,7,7,8,8,8-pentadecafluoro-" "2,2,3,3,4,4,5,5,6,6,7,7,8,8,8-pentadecafluorooctan-1-ol" "1h,1h-perfluorooctanol" "pentadecafluoro-1-octanol" "1h,1h-perfluorooctane-1-ol" "1-octanol,2,2,3,3,4,4,5,5,6,6,7,7,8,8,8-pentadecafluoro-" "2,2,3,3,4,4,5,5,6,6,7,7,8,8,8-pentadecafluorooctyl alcohol" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    Tm { origin measured; source "doi:10.1016/j.jct.2012.03.027"; }
+    vaporPressure { origin fitted; method "GRAPPA anchored to published measurements"; source "doi:10.1016/j.jct.2012.03.027"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-3022610.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

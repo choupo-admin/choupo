@@ -1,0 +1,54 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-Aminoterephthalic acid  (C8H7NO4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        2AminoterephthalicAcid;
+formula     C8H7NO4;
+CAS         10312-55-7;
+InChIKey    GPNNOCMCNFXRAO-UHFFFAOYSA-N;
+MW          181.147;      // g/mol
+Tc          951.93;      // K
+Pc          47.562;      // bar
+omega       1.3699;      // -
+Tb          726.08;      // K
+HvapTb      81164.7;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.4128388  2415.259  -178.046);
+    Trange        (600.0  746.1);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (6.0 0.7294 -0.00049712 1.267e-07);
+    Trange        (200 1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -661610.0;      // J/mol ideal-gas
+    s_298     506.71;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group ACH; count 3; } { group AC; count 2; } { group ACNH2; count 1; } { group COOH; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 3; } { group AC; count 2; } { group ACNH2; count 1; } { group COOH; count 2; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group dCH_ring; count 3; } { group dC_ring; count 3; } { group COOH; count 2; } { group NH2; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2-azanylterephthalic acid" "2-aminobenzene-1,4-dicarboxylic acid" "2-aminoterephthalic" "2,5-dicarboxyaniline" "aminoterephthalic acid;" "12t" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-511740.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

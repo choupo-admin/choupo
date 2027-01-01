@@ -1,0 +1,51 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pteridine, 4-amino-2-methoxy-6,7-dimethyl-  (C9H11N5O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        pteridine4Amino2Methoxy67Dimethyl;
+formula     C9H11N5O;
+InChIKey    GSVGKJGWSKSVIX-UHFFFAOYSA-N;
+MW          205.221;      // g/mol
+Tc          990.97;      // K
+Pc          43.169;      // bar
+omega       1.0066;      // -
+Tb          732.13;      // K
+HvapTb      52177.4;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.2319452  2047.0519  -97.6224);
+    Trange        (200.0  752.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.6163356  0.00126078  0);
+    Trange        (200.0  732.1);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -17.372744;
+        B     4443.125;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  732.1;
+    }
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+}

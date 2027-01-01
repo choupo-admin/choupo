@@ -1,0 +1,44 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: quinoxaline, 2,3-diamino-  (C8H8N4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        quinoxaline23Diamino;
+formula     C8H8N4;
+InChIKey    LUDZVVVPVCUUBP-UHFFFAOYSA-N;
+MW          160.180;      // g/mol
+Tc          970.49;      // K
+Pc          57.046;      // bar
+omega       0.8434;      // -
+Tb          688.99;      // K
+HvapTb      58394.6;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.742282  2172.9653  -107.453);
+    Trange        (200.0  709.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.3617573  0.00133718  0);
+    Trange        (200.0  689.0);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-31.253135 0.78858005 -0.00054877405 1.4241081e-07);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

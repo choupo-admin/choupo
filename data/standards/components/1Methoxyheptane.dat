@@ -1,0 +1,107 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1-methoxyheptane  (C8H18O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        1Methoxyheptane;
+formula     C8H18O;
+CAS         629-32-3;
+InChIKey    GTQXEQRIVGXSAE-UHFFFAOYSA-N;
+MW          130.231;      // g/mol
+Tc          593.19;      // K
+Pc          24.925;      // bar
+omega       0.4763;      // -
+Tb          422.21;      // K
+HvapTb      39250.4;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.0319651  1409.527  -72.1299);
+    Trange        (220.0  442.2);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1070.5474 -1.125987 0.00045729014);
+    Trange        (220.0  422.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.1145761  0.00164507  0);
+    Trange        (220.0  422.2);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.244287;
+        B     1191.5029;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  220.0;
+        Tmax  422.2;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.3766714;
+        D     -0.00221853;
+        E     0;
+        Tmin  220.0;
+        Tmax  422.2;
+    }
+}
+surfaceTension
+{
+    A     0.072093776;
+    B     0;
+    Tc    649.56;
+    n     1.7559;
+    Tmin  220.0;
+    Tmax  422.2;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-25.627865 0.92517823 -0.0005559543 1.3257292e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -321389.0;      // J/mol ideal gas
+    s_298     507.547;      // J/(mol K) absolute
+    vaporisation { dH_298 46956.8; }
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2; count 6; } { group CH3O; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 6; } { group CH3O; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group CH2; count 6; } { group O; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin fitted; method "law fitted to published measurements"; source "doi:10.1021/acs.jced.5b00838"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence project; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    dH_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

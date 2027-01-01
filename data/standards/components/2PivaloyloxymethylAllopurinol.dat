@@ -1,0 +1,37 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-Pivaloyloxymethyl allopurinol  (C11H14N4O3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        2PivaloyloxymethylAllopurinol;
+formula     C11H14N4O3;
+InChIKey    WLATWLPHXIPYFO-UHFFFAOYSA-N;
+MW          250.258;      // g/mol
+Tc          975.34;      // K
+Pc          38.579;      // bar
+omega       1.1852;      // -
+Tb          740.11;      // K
+HvapTb      52867.3;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.22185  2051.7212  -102.159);
+    Trange        (200.0  760.1);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1653.5888 -1.7072181 0.00062528357);
+    Trange        (200.0  740.1);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+}

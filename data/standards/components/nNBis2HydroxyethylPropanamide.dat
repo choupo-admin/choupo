@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: n,n-bis(2-hydroxyethyl)propanamide  (C7H15NO3, CAS 69278-65-5)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        nNBis2HydroxyethylPropanamide;
+formula     C7H15NO3;
+CAS         69278-65-5;
+InChIKey    SYPHJTHTISZWPX-UHFFFAOYSA-N;
+MW          161.201;      // g/mol
+Tc          775.02;      // K
+Pc          36.955;      // bar
+omega       1.5844;      // -
+Tb          610.43;      // K
+HvapTb      73323.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (3.775 0.83272 -0.0005117 1.2006e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2; count 3; } { group OH; count 2; } { group CON_CH2_2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 3; } { group OH_p; count 2; } { group AM_CH2_2; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH2; count 5; } { group OH; count 2; } { group CdO; count 1; } { group N; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "(c8-c18) fatty acids, diethanolamide" "amides, c8-18, n,n-bis(hydroxyethyl)" "n,n-bis(hydroxyethyl)c8-18 amides" "amides, c8-18,n,n-bis(hydroxyethyl)" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -537320.0;      // J/mol ideal-gas
+    s_298     573.21;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence indicative; notes "Joback runs 40-60 K high here"; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-283720.0"; }
+}

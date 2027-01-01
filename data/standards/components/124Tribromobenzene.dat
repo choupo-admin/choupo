@@ -1,0 +1,96 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,2,4-tribromobenzene  (C6H3Br3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        124Tribromobenzene;
+formula     C6H3Br3;
+CAS         615-54-3;
+InChIKey    FWAJPSIPOULHHH-UHFFFAOYSA-N;
+MW          314.802;      // g/mol
+Tc          807.35;      // K
+Pc          60.467;      // bar
+omega       0.5764;      // -
+Tb          545.85;      // K
+HvapTb      50840.9;      // J/mol
+Tm          317.00;      // K
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.3075293  2076.3131  -63.1944);
+    Trange        (317.0  565.9);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (3059.678 -2.2435324 0.00064363808);
+    Trange        (317.0  545.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.7536658  0.00155544  0);
+    Trange        (317.0  545.9);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.289316;
+        B     1774.5304;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  317.0;
+        Tmax  545.9;
+    }
+}
+surfaceTension
+{
+    A     0.085631855;
+    B     0;
+    Tc    839.78;
+    n     1.4952;
+    Tmin  317.0;
+    Tmax  545.9;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-6.3066838 0.5614165 -0.00053671456 1.994353e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   145628.0;      // J/mol ideal gas
+    s_298     337.960;      // J/(mol K) absolute
+    vaporisation { dH_298 61638.0; }
+}
+groups
+{
+    unifac ( { group ACH; count 3; } { group AC; count 3; } { group Br; count 3; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 3; } { group AC; count 3; } { group Br; count 3; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group dCH_ring; count 3; } { group dC_ring; count 3; } { group Br; count 3; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1,2,4-tris(bromanyl)benzene" "benzene, 1,2,4-tribromo-" "benzene,2,4-tribromo-" "benzene,1,2,4-tribromo-" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    Tm { origin measured; source "doi:10.1021/je0342724"; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    dH_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

@@ -1326,9 +1326,9 @@
     "databank": [
       {
         "key": "components",
-        "name": "Pure-component property records",
+        "name": "Components, one record each: measured, fitted and predicted properties, each with its origin and confidence",
         "source": "data/standards/components/",
-        "count": 691,
+        "count": 41061,
         "since": "Choupo-2612"
       },
       {
@@ -1455,13 +1455,6 @@
         "name": "Plant utility services",
         "source": "data/standards/utilities/",
         "count": 10,
-        "since": "Choupo-2612"
-      },
-      {
-        "key": "groupEstimative",
-        "name": "Choupo's own open predictions (neural networks and Joback groups), flagged as predictions; read only when the case declares speciesTables ( predicted )",
-        "source": "data/groupEstimative/",
-        "count": 41896,
         "since": "Choupo-2612"
       }
     ]

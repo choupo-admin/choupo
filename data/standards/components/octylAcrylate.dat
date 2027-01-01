@@ -1,0 +1,108 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Octyl acrylate  (C11H20O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        octylAcrylate;
+formula     C11H20O2;
+CAS         2499-59-4;
+InChIKey    ANISOHQJBAQUQP-UHFFFAOYSA-N;
+MW          184.279;      // g/mol
+Tc          678.03;      // K
+Pc          20.163;      // bar
+omega       0.6685;      // -
+Tb          506.64;      // K
+HvapTb      51037.3;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.4186153  1875.0124  -81.7435);
+    Trange        (200.0  526.6);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1184.0068 -1.1107277 0.00040351362);
+    Trange        (200.0  506.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.4604886  0.00141405  0);
+    Trange        (200.0  506.6);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.787727;
+        B     1663.705;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  506.6;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.4964504;
+        D     -0.00159213;
+        E     0;
+        Tmin  200.0;
+        Tmax  506.6;
+    }
+}
+surfaceTension
+{
+    A     0.059637025;
+    B     0;
+    Tc    779.44;
+    n     1.56227;
+    Tmin  200.0;
+    Tmax  506.6;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-30.718948 1.1741288 -0.00073093931 1.8016946e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -465635.0;      // J/mol ideal gas
+    s_298     630.929;      // J/(mol K) absolute
+    vaporisation { dH_298 65075.0; }
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2; count 7; } { group CH2=CH; count 1; } { group COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 7; } { group CH2=CH; count 1; } { group COO; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH2; count 7; } { group dCH2; count 1; } { group dCH; count 1; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "octyl prop-2-enoate" "2-propenoic acid, octyl ester" "acrylic acid, octyl ester" "n-octyl acrylate" "acrylic acid octyl ester" "acrylic acid, octyl ester (8ci)" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    dH_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

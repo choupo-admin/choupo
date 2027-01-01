@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-chloroethoxytrimethylsilane  (C5H13ClOSi, CAS 18157-17-0)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        2Chloroethoxytrimethylsilane;
+formula     C5H13ClOSi;
+CAS         18157-17-0;
+InChIKey    SJIIMFTWFNLSKY-UHFFFAOYSA-N;
+jobackIncomplete   true;   // group atoms do not close the formula
+MW          152.693;      // g/mol 
+// no Joback value: the groups below do not cover the whole molecule
+groups
+{
+    unifac ( { group CH3; count 3; } { group CH2O; count 1; } { group CH2Cl; count 1; } { group Si; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group CH3; count 3; } { group CH2; count 2; } { group Cl; count 1; } { group O; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2-chloroethyloxy(trimethyl)silane" "(2-chloroethoxy)(trimethyl)silane" "chloroethoxy(trimethyl)silane" "2-chloroethoxy(trimethyl)silane" "silane,(2-chloroethoxy)trimethyl-" "silane, (2-chloroethoxy)trimethyl-" "silane,(2-chloroethoxy),trimethyl" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

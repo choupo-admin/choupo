@@ -1,0 +1,30 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-[(1-Naphthylamino)-carbonyl] benzoic  acid  (C18H13NO3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        21NaphthylaminoCarbonylBenzoicAcid;
+formula     C18H13NO3;
+InChIKey    JXTHEWSKYLZVJC-UHFFFAOYSA-N;
+MW          291.306;      // g/mol
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  6.0324826  0.00059507  0);
+    Trange        (460.0  550.0);
+}
+surfaceTension
+{
+    A     0.094133468;
+    B     0;
+    Tc    1153.85;
+    n     2.57743;
+    Tmin  460.0;
+    Tmax  550.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

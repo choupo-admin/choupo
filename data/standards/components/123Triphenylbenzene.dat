@@ -1,0 +1,44 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,2,3-triphenylbenzene  (C24H18)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        123Triphenylbenzene;
+formula     C24H18;
+InChIKey    CHBDXRNMDNRJJC-UHFFFAOYSA-N;
+MW          306.408;      // g/mol
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.9492291  0.00080981  0);
+    Trange        (370.0  550.0);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -13.85707;
+        B     3428.4207;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  370.0;
+        Tmax  550.0;
+    }
+}
+surfaceTension
+{
+    A     0.066462142;
+    B     0;
+    Tc    1153.85;
+    n     1.72;
+    Tmin  370.0;
+    Tmax  550.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

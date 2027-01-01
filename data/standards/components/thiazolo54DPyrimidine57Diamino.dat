@@ -1,0 +1,20 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: thiazolo[5,4-d]pyrimidine, 5,7-diamino-  (C5H5N5S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        thiazolo54DPyrimidine57Diamino;
+formula     C5H5N5S;
+InChIKey    RYLXJQSLYDDFSW-UHFFFAOYSA-N;
+MW          167.190;      // g/mol
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (4.7104617 0.51138527 -0.00030398178 4.8106771e-08);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

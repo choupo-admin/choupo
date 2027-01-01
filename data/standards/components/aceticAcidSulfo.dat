@@ -1,0 +1,34 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: acetic acid, sulfo-  (C2H4O5S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        aceticAcidSulfo;
+formula     C2H4O5S;
+InChIKey    AGGIJOLULBJGTQ-UHFFFAOYSA-N;
+MW          140.109;      // g/mol
+Tb          660.29;      // K
+HvapTb      73177.6;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.5630322  2368.9608  -140.474);
+    Trange        (360.0  680.3);
+}
+surfaceTension
+{
+    A     0.084700238;
+    B     0;
+    Tc    1015.83;
+    n     1.20209;
+    Tmin  360.0;
+    Tmax  660.3;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

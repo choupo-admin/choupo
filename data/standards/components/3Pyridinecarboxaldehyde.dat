@@ -1,0 +1,78 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyridine, 3-formyl-  (C6H5NO)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        3Pyridinecarboxaldehyde;
+formula     C6H5NO;
+CAS         500-22-1;
+InChIKey    QJZUKDFHGGYHMC-UHFFFAOYSA-N;
+MW          107.112;      // g/mol 
+// no Joback value: the groups below do not cover the whole molecule
+Tc          731.29;      // K
+Pc          51.906;      // bar
+omega       0.4440;      // -
+Tb          486.66;      // K
+HvapTb      48288.5;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.4768729  1877.1785  -66.8227);
+    Trange        (200.0  506.7);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1518.5651 -1.3552254 0.00047568757);
+    Trange        (200.0  486.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.7279613  0.00149037  0);
+    Trange        (200.0  486.7);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.249936;
+        B     1616.6489;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  486.7;
+    }
+}
+surfaceTension
+{
+    A     0.07081249;
+    B     0;
+    Tc    748.71;
+    n     0.825066;
+    Tmin  200.0;
+    Tmax  486.7;
+}
+groups
+{
+    unifac ( { group CHO; count 1; } { group C5H4N; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 2; } { group AC; count 1; } { group CHO; count 1; } { group AC2H2N; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group dCH_ring; count 4; } { group dC_ring; count 1; } { group Nd_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "pyridine-3-carbaldehyde" "nicotinaldehyde" "3-pyridinaldehyde" "3-pyridylaldehyde" "pyridine-3-aldehyde" "3-pyridylcarboxaldehyde" "3-formylpyridine" "rowalind" "nicotinealdehyde" "nicotinic aldehyde" "3-pyridinealdehyde" "3-pyridenecarboxaldehyde" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

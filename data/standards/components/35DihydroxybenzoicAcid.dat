@@ -1,0 +1,66 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3,5-dihydroxybenzoic acid  (C7H6O4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        35DihydroxybenzoicAcid;
+formula     C7H6O4;
+CAS         99-10-5;
+InChIKey    UYEMGAFJOZZIFP-UHFFFAOYSA-N;
+MW          154.121;      // g/mol
+Tc          925.57;      // K
+Pc          72.802;      // bar
+omega       1.2293;      // -
+Tb          679.29;      // K
+HvapTb      83685.4;      // J/mol
+Tm          508.30;      // K
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.7305843  2356.6545  -180.518);
+    Trange        (508.3  699.3);
+}
+surfaceTension
+{
+    A     0.083756589;
+    B     0;
+    Tc    1045.07;
+    n     1.33756;
+    Tmin  508.3;
+    Tmax  679.3;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-50.62 0.9499 -0.00097352 3.918e-07);
+    Trange        (200 1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -656170.0;      // J/mol ideal-gas
+    s_298     428.31;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group ACH; count 3; } { group AC; count 1; } { group ACOH; count 2; } { group COOH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 3; } { group AC; count 1; } { group ACOH; count 2; } { group COOH; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group dCH_ring; count 3; } { group dC_ring; count 3; } { group OH_phenol; count 2; } { group COOH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "3,5-bis(oxidanyl)benzoic acid" "alpha-resorcylic acid" "5-carboxyresorcinol" "benzoic acid, 3,5-dihydroxy-" ".alpha.-resorcylic acid" "3,5-dihydroxy-benzoic acid" "34d" "dohba" "3,5-dihydroxybenzoicacid" "a-resor-cylic acid" "alpha-resorcylic acid<!--" "3,5-dihydroxy benzoic acid" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    Tm { origin measured; source "doi:10.1021/je900777q"; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-532680.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

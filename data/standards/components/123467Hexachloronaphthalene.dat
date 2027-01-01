@@ -1,0 +1,68 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,2,3,4,6,7-hexachloronaphthalene  (C10H2Cl6)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        123467Hexachloronaphthalene;
+formula     C10H2Cl6;
+CAS         103426-96-6;
+InChIKey    ZRNSVEOEIWQEMU-UHFFFAOYSA-N;
+MW          334.826;      // g/mol
+Tc          946.38;      // K
+Pc          27.297;      // bar
+omega       0.7052;      // -
+Tb          694.13;      // K
+HvapTb      57758.3;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.7200739  2203.3523  -100.931);
+    Trange        (200.0  714.1);
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -2.1223016;
+        D     -0.00049462;
+        E     0;
+        Tmin  200.0;
+        Tmax  694.1;
+    }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (19.421151 1.0223544 -0.00099994848 3.7533505e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   14610.0;      // J/mol ideal-gas
+    s_298     493.71;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group ACH; count 2; } { group AC; count 2; } { group ACCl; count 6; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 2; } { group AC; count 2; } { group ACCl; count 6; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group dCH_ring; count 2; } { group dC_ring; count 8; } { group Cl; count 6; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1,2,3,4,6,7-hexakis(chloranyl)naphthalene" "naphthalene, 1,2,3,4,6,7-hexachloro" "naphthalene,1,2,3,4,6,7-hexachloro-" "naphthalene, 1,2,3,4,6,7-hexachloro-" "1,2,3,4,6,7-hexachloronaphthalene;pcn 66" "1,2,3,4,6,7-hexachloronaphthalene (pcn 66) (pcncomparisn)" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=123020.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

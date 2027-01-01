@@ -1,0 +1,31 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4-Chlorophenylmethylphosphinic acid  (C7H8ClO2P)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        4ChlorophenylmethylphosphinicAcid;
+formula     C7H8ClO2P;
+InChIKey    LEWGCHNUCZAXGJ-UHFFFAOYSA-N;
+MW          190.563;      // g/mol
+Tb          674.18;      // K
+HvapTb      68018.3;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.2630445  2318.7004  -129.538);
+    Trange        (200.0  694.2);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1765.0767 -1.7607263 0.00063988318);
+    Trange        (200.0  674.2);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+}

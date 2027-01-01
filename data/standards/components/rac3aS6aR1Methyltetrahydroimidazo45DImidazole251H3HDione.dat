@@ -1,0 +1,32 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: rac-(3aS,6aR)-1-methyltetrahydroimidazo[4,5-d]imidazole-2,5(1H,3H)-dione  (C5H8N4O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        rac3aS6aR1Methyltetrahydroimidazo45DImidazole251H3HDione;
+formula     C5H8N4O2;
+InChIKey    FSEXTLBCZZWLNH-STHAYSLISA-N;
+MW          156.145;      // g/mol
+Tc          727.40;      // K
+Pc          62.000;      // bar
+omega       0.8533;      // -
+Tb          514.31;      // K
+HvapTb      23613.9;      // J/mol
+Tm          534.65;      // K
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (2.1981041  1030.7656  -44.1493);
+    Trange        (364.3  534.3);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    Tm { origin measured; source "doi:10.1016/j.tca.2015.09.023 doi:10.1021/acs.jced.8b00105"; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+}

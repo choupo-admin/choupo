@@ -1,0 +1,54 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Benzo[g]chrysene  (C22H14)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        benzoATriphenylene;
+formula     C22H14;
+CAS         196-78-1;
+InChIKey    JZOIZKBKSZMVRV-UHFFFAOYSA-N;
+MW          278.354;      // g/mol
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.8433928  0.00073468  0);
+    Trange        (390.0  550.0);
+}
+surfaceTension
+{
+    A     0.067645885;
+    B     0;
+    Tc    1153.85;
+    n     1.72888;
+    Tmin  390.0;
+    Tmax  550.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-139.64318 1.8924377 -0.0015741837 5.3134198e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   468990.0;      // J/mol ideal-gas
+    s_298     452.44;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group ACH; count 14; } { group AC; count 8; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 14; } { group AC; count 8; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group dCH_ring; count 14; } { group dC_ring; count 8; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "benzo(g)chrysene" "naphthophenanthrene" "benzo[g]chrysene" "benzochrysene" "1,2,3,4-dibenzphenanthrene" "1,2,3,4-dibenzophenanthrene" "1,2:3,4:7,8-tribenznaphthalene" "1,2,3,4-dibenzphenanthrene;1,2:3,4-dibenzophenanthrene; 1,2:3,4:7,8-tribenznaphthalene;benzo[a]triphenylene" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=644480.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

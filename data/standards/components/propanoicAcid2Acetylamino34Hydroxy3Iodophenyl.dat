@@ -1,0 +1,45 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: propanoic acid, 2-acetylamino-3-(4-hydroxy-3-iodophenyl)-  (C11H12INO4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        propanoicAcid2Acetylamino34Hydroxy3Iodophenyl;
+formula     C11H12INO4;
+InChIKey    IVMIEKMLDYZRFB-UHFFFAOYSA-N;
+MW          349.124;      // g/mol
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (2438.729 -3.215259 0.0014998407);
+    Trange        (200.0  550.0);
+}
+surfaceTension
+{
+    A     0.14474802;
+    B     0;
+    Tc    1153.85;
+    n     3.19381;
+    Tmin  200.0;
+    Tmax  550.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (4.5560063 1.0599058 -0.00070906698 1.7920114e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -590593.5;      // J/mol ideal gas
+    s_298     641.613;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+}

@@ -1,0 +1,106 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3-Ethyl-1,2-dimethylbenzene  (C10H14)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        1Ethyl23Dimethylbenzene;
+formula     C10H14;
+CAS         933-98-2;
+InChIKey    QUBBAXISAHIDNM-UHFFFAOYSA-N;
+MW          134.222;      // g/mol
+Tc          668.65;      // K
+Pc          28.384;      // bar
+omega       0.3887;      // -
+Tb          462.46;      // K
+HvapTb      44920.3;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.3907006  1752.6377  -62.7693);
+    Trange        (230.0  482.5);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1179.0836 -1.0493795 0.00036711889);
+    Trange        (230.0  462.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.0642983  0.00147103  0);
+    Trange        (230.0  462.5);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.164942;
+        B     1341.6523;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  230.0;
+        Tmax  462.5;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.6916474;
+        D     -0.00118968;
+        E     0;
+        Tmin  230.0;
+        Tmax  462.5;
+    }
+}
+surfaceTension
+{
+    A     0.054386116;
+    B     0;
+    Tc    711.48;
+    n     1.0902;
+    Tmin  230.0;
+    Tmax  462.5;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-54.2275 0.98446112 -0.0007079436 2.1249764e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -36140.0;      // J/mol ideal-gas
+    s_298     426.76;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group ACH; count 3; } { group ACCH3; count 2; } { group ACCH2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group ACH; count 3; } { group ACCH3; count 2; } { group ACCH2; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 3; } { group CH2; count 1; } { group dCH_ring; count 3; } { group dC_ring; count 3; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1-ethyl-2,3-dimethyl-benzene" "3-ethyl-o-xylene" "benzene, 1-ethyl-2,3-dimethyl-" "ethylxylene" "benzene, ethyldimethyl-" "o-xylene, 3-ethyl-" "1,2-dimethyl-3-ethylbenzene" "ethyldimethylbenzene" "2,3-dimethylethylbenzene" "xylene,ethyl- (7ci,8ci); dimethylethylbenzene; ethyldimethylbenzene; ethylxylene" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=126470.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

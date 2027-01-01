@@ -1,0 +1,94 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-Bromohexanoic acid, (±)-  (C6H11BrO2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        2BromohexanoicAcid;
+formula     C6H11BrO2;
+CAS         616-05-7;
+InChIKey    HZTPKMIMXLTOSK-UHFFFAOYSA-N;
+MW          195.056;      // g/mol
+Tc          724.64;      // K
+Pc          37.730;      // bar
+omega       0.7916;      // -
+Tb          525.41;      // K
+HvapTb      59565.2;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.9697885  2186.3648  -84.9678);
+    Trange        (280.0  545.4);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1743.4323 -1.3615926 0.00041643431);
+    Trange        (280.0  525.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.018393  0.00188172  0);
+    Trange        (280.0  525.4);
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.8121252;
+        D     -0.00097024;
+        E     0;
+        Tmin  280.0;
+        Tmax  525.4;
+    }
+}
+surfaceTension
+{
+    A     0.054877919;
+    B     0;
+    Tc    808.32;
+    n     1.06562;
+    Tmin  280.0;
+    Tmax  525.4;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (4.4910464 0.66814368 -0.00041436161 9.9870924e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -501144.5;      // J/mol ideal gas
+    s_298     505.114;      // J/(mol K) absolute
+    vaporisation { dH_298 77341.0; }
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2; count 3; } { group CH; count 1; } { group COOH; count 1; } { group Br; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 3; } { group CH; count 1; } { group COOH; count 1; } { group Br; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH2; count 3; } { group CH; count 1; } { group Br; count 1; } { group COOH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2-bromanylhexanoic acid" "2-bromocaproic acid" "hexanoic acid, 2-bromo-" "dl-2-bromohexanoic acid" ".alpha.-bromo-n-caproic acid" "alpha-bromo-n-caproic acid" "2-bromo-hexanoic acid" "alpha-bromocaproic acid" "alpha-bromohexanoic acid" "a-bromo-n-caproic acid" ".alpha.-bromocaproic acid" ".alpha.-bromohexanoic acid" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    dH_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

@@ -1,0 +1,51 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2h-pyran, 2-(11-dodecynyloxy)tetrahydro-  (C17H30O2, CAS 71084-07-6)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        2hPyran211DodecynyloxyTetrahydro;
+formula     C17H30O2;
+CAS         71084-07-6;
+InChIKey    OFKZWVVQWWNQOU-UHFFFAOYSA-N;
+MW          266.425;      // g/mol
+Tc          838.09;      // K
+Pc          15.710;      // bar
+omega       0.7730;      // -
+Tb          647.60;      // K
+HvapTb      60643.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-21.57 1.5808 -0.00085303 1.5559e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH2; count 12; } { group CH; count 1; } { group CH2O; count 1; } { group FCH2O; count 1; } { group CH_C; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group CH2; count 10; } { group tCH; count 1; } { group tC; count 1; } { group CH2_ring; count 4; } { group CH_ring; count 1; } { group O; count 1; } { group O_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2-dodec-11-ynoxyoxane" "2-(dodec-11-yn-1-yloxy)tetrahydro-2h-pyran" "2h-pyran, 2-((11-dodecynyl)oxy)tetrahydro-" "2h-pyran, 2-(11-dodecyn-1-yloxy)tetrahydro-" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -312210.0;      // J/mol ideal-gas
+    s_298     717.15;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence indicative; notes "Joback runs 40-60 K high here"; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=148660.0"; }
+}

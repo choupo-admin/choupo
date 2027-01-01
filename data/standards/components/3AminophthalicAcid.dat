@@ -1,0 +1,38 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3-aminophthalic acid  (C8H7NO4, CAS 5434-20-8)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        3AminophthalicAcid;
+formula     C8H7NO4;
+CAS         5434-20-8;
+InChIKey    WGLQHUKCXBXUDV-UHFFFAOYSA-N;
+MW          181.147;      // g/mol 
+// Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (6.0 0.7294 -0.00049712 1.267e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group ACH; count 3; } { group AC; count 2; } { group ACNH2; count 1; } { group COOH; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 3; } { group AC; count 2; } { group ACNH2; count 1; } { group COOH; count 2; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group dCH_ring; count 3; } { group dC_ring; count 3; } { group COOH; count 2; } { group NH2; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "3-azanylphthalic acid" "3-amino-1,2-benzenedicarboxylic acid" "3-amino-phthalic acid" "phthalic acid, 3-amino-" "1,2-benzenedicarboxylic acid, 3-amino-" "3-amino-1,2-benzenedicarboxylicacid" "3-aminobenzene-1,2-dicarboxylic acid" "3-aminophthalicacid" "1,2-benzenedicarboxylic acid, amino-" "1,2-benzenedicarboxylic acid,3-amino-" "1,2-benzenedicarboxylic acid, diisooctyl ester_gurudeeban & satyavani" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -661610.0;      // J/mol ideal-gas
+    s_298     506.71;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-511740.0"; }
+}

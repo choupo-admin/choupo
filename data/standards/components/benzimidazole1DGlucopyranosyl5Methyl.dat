@@ -1,0 +1,20 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: benzimidazole, 1-β-D-glucopyranosyl-5-methyl-  (C14H18N2O5)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        benzimidazole1DGlucopyranosyl5Methyl;
+formula     C14H18N2O5;
+InChIKey    YWLOUJJAGYCAQJ-RKQHYHRCSA-N;
+MW          294.307;      // g/mol
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-4.3659803 1.4240954 -0.00087360792 1.9136847e-07);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

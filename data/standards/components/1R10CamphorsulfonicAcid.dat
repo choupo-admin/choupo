@@ -1,0 +1,24 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: (1R)-(-)-10-camphorsulfonic acid  (C10H16O4S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        1R10CamphorsulfonicAcid;
+formula     C10H16O4S;
+InChIKey    MIOPJNTWMNEORI-XVKPBYJWSA-N;
+MW          232.294;      // g/mol
+Tb          713.05;      // K
+HvapTb      41757.4;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (2.728997  1728.7918  -78.2316);
+    Trange        (480.0  733.1);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+}

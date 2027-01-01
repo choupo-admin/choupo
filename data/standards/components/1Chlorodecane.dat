@@ -1,0 +1,108 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1-chlorodecane  (C10H21Cl)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        1Chlorodecane;
+formula     C10H21Cl;
+CAS         1002-69-3;
+InChIKey    ZTEHOZMYMCEYRM-UHFFFAOYSA-N;
+MW          176.728;      // g/mol
+Tc          680.37;      // K
+Pc          20.382;      // bar
+omega       0.5552;      // -
+Tb          499.37;      // K
+HvapTb      48890.2;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.2853833  1788.5345  -81.4581);
+    Trange        (250.0  519.4);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1081.7292 -0.67372023 -0.00017691401);
+    Trange        (250.0  499.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.4850185  0.000828964  9.194e-07);
+    Trange        (250.0  499.4);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.588135;
+        B     1581.9302;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  250.0;
+        Tmax  499.4;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.5693734;
+        D     -0.00151993;
+        E     0;
+        Tmin  250.0;
+        Tmax  499.4;
+    }
+}
+surfaceTension
+{
+    A     0.053881515;
+    B     0;
+    Tc    768.27;
+    n     1.35531;
+    Tmin  250.0;
+    Tmax  499.4;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-35.019961 1.1374574 -0.00071318457 1.825585e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -275414.0;      // J/mol ideal gas
+    s_298     590.389;      // J/(mol K) absolute
+    vaporisation { dH_298 64823.4; }
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2; count 8; } { group CH2Cl; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 8; } { group CH2Cl; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH2; count 9; } { group Cl; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1-chloranyldecane" "decyl chloride" "decane, 1-chloro-" "n-decyl chloride" "decane, chloro-" "chlorodecane" "decyl chloride (mixed isomers)" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin fitted; method "law fitted to published measurements"; source "doi:10.1021/je700325c"; }
+    liquidHeatCapacity { origin fitted; method "law fitted to published measurements"; source "doi:10.1021/je049652j"; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence project; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    dH_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

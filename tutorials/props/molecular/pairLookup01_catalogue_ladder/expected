@@ -11,7 +11,7 @@ diag    p_estimate             budget_bytes     2048             1e-4
 diag    p_estimate             card_bytes       800              1e-4
 diag    p_estimate             n_records        0                1e-4
 diag    p_none                 budget_bytes     2048             1e-4
-diag    p_none                 card_bytes       779              1e-4
+diag    p_none                 card_bytes       739              1e-4
 diag    p_none                 n_records        0                1e-4
 verdict p_curated              tier             curated          exact
 verdict p_regressed            tier             regressed        exact

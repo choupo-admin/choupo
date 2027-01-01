@@ -1,0 +1,48 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: acetic acid, 2-(4-bromophenyl)sulfonyl-  (C8H7BrO4S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        aceticAcid24BromophenylSulfonyl;
+formula     C8H7BrO4S;
+InChIKey    WPKAKCLFPYNNLQ-UHFFFAOYSA-N;
+MW          279.104;      // g/mol
+Tb          727.36;      // K
+HvapTb      65367.5;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.8163549  2250.014  -136.906);
+    Trange        (200.0  747.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.3885296  0.00192758  0);
+    Trange        (200.0  727.4);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (34.251937 0.69101971 -0.00046158499 1.1147203e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -568491.0;      // J/mol ideal gas
+    s_298     499.654;      // J/(mol K) absolute
+    vaporisation { dH_298 128347.0; }
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    dH_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+}

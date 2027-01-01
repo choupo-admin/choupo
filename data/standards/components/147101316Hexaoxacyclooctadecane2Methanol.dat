@@ -1,0 +1,37 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,4,7,10,13,16-hexaoxacyclooctadecane-2-methanol  (C13H26O7, CAS 70069-04-4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        147101316Hexaoxacyclooctadecane2Methanol;
+formula     C13H26O7;
+CAS         70069-04-4;
+InChIKey    HFRGASADQCZXHH-UHFFFAOYSA-N;
+MW          294.344;      // g/mol 
+// Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-26.769 1.2617 -0.0001546 -2.481e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH2; count 6; } { group CH; count 1; } { group OH; count 1; } { group FCH2O; count 6; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group CH2; count 1; } { group CH2_ring; count 11; } { group CH_ring; count 1; } { group OH; count 1; } { group O_ring; count 6; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1,4,7,10,13,16-hexaoxacyclooctadec-2-ylmethanol" "18-crown-6-methanol" "2-hydroxymethyl-18-crown-6" "hfrgasadqczxhh-uhfffaoysa-" "2-(hydroxymethyl)-18-crown 6-ether" "(2,5,8,11,14,17-hexaoxacyclooctadecyl)methan-1-ol" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -1275480.0;      // J/mol ideal-gas
+    s_298     613.97;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-715710.0"; }
+}

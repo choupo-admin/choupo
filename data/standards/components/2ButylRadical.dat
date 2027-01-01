@@ -1,0 +1,46 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-butyl radical  (C4H9, CAS 2348-55-2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        2ButylRadical;
+formula     C4H9;
+CAS         2348-55-2;
+InChIKey    ULOIAOPTGWSNHU-UHFFFAOYSA-N;
+role        gasOnly;
+MW          57.116;      // g/mol
+Tc          459.35;      // K
+Pc          40.261;      // bar
+omega       0.1996;      // -
+Tb          293.20;      // K
+HvapTb      24477.0;      // J/mol
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-7.839 0.39384 -0.0002357 6.01e-08);
+    Trange        (200 1000);
+}
+groups
+{
+    joback ( { group CH3; count 2; } { group CH2; count 1; } { group dCH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "butane" "1-methyl-propyl" "sec-c4h9" "butan-2-yl" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -67280.0;      // J/mol ideal-gas
+    s_298     308.52;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=22910.0"; }
+}

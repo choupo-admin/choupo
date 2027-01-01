@@ -1,0 +1,30 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: benzoic acid, 2-(3,4-dihydroxyphenylazo)-  (C13H10N2O4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        benzoicAcid234Dihydroxyphenylazo;
+formula     C13H10N2O4;
+InChIKey    FNRADYCBUIAYNE-UHFFFAOYSA-N;
+MW          258.233;      // g/mol
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1993.4625 -2.3755587 0.0010265375);
+    Trange        (200.0  550.0);
+}
+surfaceTension
+{
+    A     0.1331516;
+    B     0;
+    Tc    1153.85;
+    n     3.00569;
+    Tmin  200.0;
+    Tmax  550.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

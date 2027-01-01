@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-methyl-2-nonyl-4-pentenal  (C15H28O, CAS 72928-37-1)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        2Methyl2Nonyl4Pentenal;
+formula     C15H28O;
+CAS         72928-37-1;
+InChIKey    QTIKGKCZYJBNMQ-OAHLLOKOSA-N;
+MW          224.388;      // g/mol
+Tc          759.22;      // K
+Pc          15.710;      // bar
+omega       0.7482;      // -
+Tb          584.91;      // K
+HvapTb      53738.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-26.811 1.50914 -0.0009799 2.545e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 2; } { group CH2; count 9; } { group C; count 1; } { group CH2=CH; count 1; } { group CHO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 9; } { group C; count 1; } { group CH2=CH; count 1; } { group CHO; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group CH2; count 9; } { group C; count 1; } { group dCH2; count 1; } { group dCH; count 1; } { group OdCH_al; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "(2s)-2-methyl-2-prop-2-enyl-undecanal" "undecanal, 2-methyl-2-(2-propenyl)-" "undecanal, 2-methyl-2-(2-propen-1-yl)-" "(2s)-2-methyl-2-prop-2-enylundecanal" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -321830.0;      // J/mol ideal-gas
+    s_298     715.46;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=66580.0"; }
+}

@@ -1,0 +1,20 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: [1,1'-Biphenyl]-4,4'-disulfonic acid  (C12H10O6S2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        11Biphenyl44DisulfonicAcid;
+formula     C12H10O6S2;
+InChIKey    ABSXMLODUTXQDJ-UHFFFAOYSA-N;
+MW          314.326;      // g/mol
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (2431.8454 -3.1934462 0.0014223998);
+    Trange        (350.0  550.0);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+}

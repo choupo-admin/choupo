@@ -1,0 +1,30 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: quinoline, 2,4-dihydroxy-  (C9H7NO2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        quinoline24Dihydroxy;
+formula     C9H7NO2;
+InChIKey    HDHQZCHIXUUSMK-UHFFFAOYSA-N;
+MW          161.160;      // g/mol
+Tc          898.41;      // K
+Pc          68.641;      // bar
+omega       0.9225;      // -
+Tb          637.29;      // K
+HvapTb      66771.6;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.3907228  2239.1159  -126.663);
+    Trange        (490.0  657.3);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+}

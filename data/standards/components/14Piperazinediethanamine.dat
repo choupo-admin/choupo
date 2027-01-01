@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,4-piperazinediethanamine  (C8H20N4, CAS 6531-38-0)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        14Piperazinediethanamine;
+formula     C8H20N4;
+CAS         6531-38-0;
+InChIKey    PAOXFRSJRCGJLV-UHFFFAOYSA-N;
+MW          172.276;      // g/mol
+Tc          772.23;      // K
+Pc          35.096;      // bar
+omega       0.8628;      // -
+Tb          568.26;      // K
+HvapTb      59164.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-74.086 1.3032 -0.0009526 2.784e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH2; count 4; } { group CH2NH2; count 2; } { group CH2N; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 2; } { group CH2NH2; count 2; } { group CH2N; count 2; } { group c-CH2; count 2; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2; count 4; } { group CH2_ring; count 4; } { group NH2; count 2; } { group N; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2-[4-(2-azanylethyl)piperazin-1-yl]ethanamine" "piperazine-1,4-diethylamine" "2-[4-(2-amino-ethyl)-piperazin-1-yl]-ethylamine" "n,n'-di-(2-aminoethyl)piperazine" "n,n'-bis(2-aminoethyl)piperazine" "2-[4-(2-aminoethyl)-1-piperazinyl]ethanamine" "2-[4-(2-aminoethyl)piperazin-1-yl]ethanamine" "2-[4-(2-amino-ethyl)-piperazin-1-yl]-ethylaminetetrahydrochloride" "piperazine,1,4-bis(2-aminoethyl)- (7ci,8ci);1,4-bis(2-aminoethyl)-1,4-diazacyclohexane;1,4-bis(2-aminoethyl)piperazine;1,4-piperazinediethylamine;n,n'-bis(2-aminoethyl)piperazine;[2-[4-(2-aminoethyl)piperazin-1-yl]ethyl]amine;" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   81170.0;      // J/mol ideal-gas
+    s_298     574.99;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=427300.0"; }
+}

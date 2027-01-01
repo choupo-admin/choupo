@@ -1,0 +1,30 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,7-Naphthalenediol, 1-(5-(1-methylpiperidin-2-yl)-2-pyridylazol)-  (C21H22N4O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        27Naphthalenediol151Methylpiperidin2Yl2Pyridylazol;
+formula     C21H22N4O2;
+InChIKey    PHPZXKMLZVNFDB-UHFFFAOYSA-N;
+MW          362.433;      // g/mol
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1659.4396 -1.7137398 0.00066310827);
+    Trange        (200.0  550.0);
+}
+surfaceTension
+{
+    A     0.12459873;
+    B     0;
+    Tc    1153.85;
+    n     3.39418;
+    Tmin  200.0;
+    Tmax  550.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

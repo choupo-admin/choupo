@@ -1,0 +1,45 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-azabicyclo(2.2.1)heptane, 2-hydroxy-  (C6H10NO, CAS 85689-01-6)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        2Azabicyclo221Heptane2Hydroxy;
+formula     C6H10NO;
+CAS         85689-01-6;
+InChIKey    MQKQSJNURLJIDY-UHFFFAOYSA-N;
+MW          112.152;      // g/mol
+Tc          527.05;      // K
+Pc          49.384;      // bar
+omega       0.4371;      // -
+Tb          351.60;      // K
+HvapTb      36581.0;      // J/mol
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-127.33 1.1222 -0.0010503 3.87e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    joback ( { group CH2_ring; count 4; } { group CH_ring; count 2; } { group dO_oth; count 1; } { group N; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "3-$l^{1}-oxidanyl-3-azabicyclo[2.2.1]heptane" "2-azabicyclo[2.2.1]heptane, 2-hydroxy-" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -145840.0;      // J/mol ideal-gas
+    s_298     284.8;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=33470.0"; }
+}

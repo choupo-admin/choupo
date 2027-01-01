@@ -109,6 +109,8 @@ import subprocess
 import sys
 import tempfile
 from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import catalogue  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
 BUILD = ROOT / "build" / "linux64Gcc"
@@ -172,7 +174,7 @@ def main() -> int:
 
     # ---- (f) the subject is recomputed here, from the data ---------------
     pcs = {}
-    for p in sorted(COMP.glob("*.dat")):
+    for p in catalogue.paths():
         t = p.read_text(errors="ignore")
         m = re.search(r"\bunifac\s*\((.*?)\)\s*;", t, re.S)
         if m:

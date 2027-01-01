@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: chloromethyltrimethoxysilane  (C4H11ClO3Si, CAS 5926-26-1)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        chloromethyltrimethoxysilane;
+formula     C4H11ClO3Si;
+CAS         5926-26-1;
+InChIKey    FPOSCXQHGOVVPD-UHFFFAOYSA-N;
+jobackIncomplete   true;   // group atoms do not close the formula
+MW          170.664;      // g/mol 
+// no Joback value: the groups below do not cover the whole molecule
+groups
+{
+    unifac ( { group CH3O; count 3; } { group CH2Cl; count 1; } { group Si; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group CH3; count 3; } { group CH2; count 1; } { group Cl; count 1; } { group O; count 3; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "chloromethyl(trimethoxy)silane" "chloromethyl-trimethoxysilane" "silane, chloromethyl-trimethoxy-" "(chloromethyl)trimethoxysilane" "(trimethoxychloromethyl)silane" "chloromethyl trimethoxysilane" "silane,(chloromethyl)trimethoxy-" "(chloromethyl)trimethoxysilane;chloro(trimethoxysilyl)methane; trimethoxy(chloromethyl)silane" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

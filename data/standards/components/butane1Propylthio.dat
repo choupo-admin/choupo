@@ -1,0 +1,106 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: butyl propyl sulfide  (C7H16S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        butane1Propylthio;
+formula     C7H16S;
+CAS         1613-46-3;
+InChIKey    ZBRWJPVULTZZCE-UHFFFAOYSA-N;
+MW          132.265;      // g/mol
+Tc          627.00;      // K
+Pc          28.505;      // bar
+omega       0.4191;      // -
+Tb          436.25;      // K
+HvapTb      39886.4;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.1163082  1543.4895  -60.7587);
+    Trange        (200.0  456.2);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1165.0625 -1.2439051 0.00051202874);
+    Trange        (200.0  436.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.1174078  0.00144137  0);
+    Trange        (200.0  436.2);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.184875;
+        B     1220.5645;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  436.2;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.5062236;
+        D     -0.00177887;
+        E     0;
+        Tmin  200.0;
+        Tmax  436.2;
+    }
+}
+surfaceTension
+{
+    A     0.066637192;
+    B     0;
+    Tc    671.15;
+    n     1.55459;
+    Tmin  200.0;
+    Tmax  436.2;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (16.125 0.66323 -0.0003168 4.45e-08);
+    Trange        (200 1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -145940.0;      // J/mol ideal-gas
+    s_298     490.07;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group CH3; count 2; } { group CH2; count 4; } { group CH2S; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 4; } { group CH2S; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group CH2; count 5; } { group S; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1-propylsulfanylbutane" "sulfide, butyl propyl" "n-butyl-n-propyl sulfide" "propyl butyl sulfide" "4-thiaoctane" "butyl propyl sulfide" "n-butyl n-propyl sulfide" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=41180.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

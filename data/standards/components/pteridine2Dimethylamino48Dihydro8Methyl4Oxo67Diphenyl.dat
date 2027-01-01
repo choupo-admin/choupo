@@ -1,0 +1,58 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pteridine, 2-dimethylamino-4,8-dihydro-8-methyl-4-oxo-6,7-diphenyl-  (C21H19N5O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        pteridine2Dimethylamino48Dihydro8Methyl4Oxo67Diphenyl;
+formula     C21H19N5O;
+InChIKey    NIFDQMYBRSVHDS-UHFFFAOYSA-N;
+MW          357.417;      // g/mol
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1583.8971 -1.5358516 0.00056563563);
+    Trange        (200.0  550.0);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -16.624981;
+        B     4383.5288;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  550.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.9026462;
+        D     3.936e-05;
+        E     0;
+        Tmin  200.0;
+        Tmax  550.0;
+    }
+}
+surfaceTension
+{
+    A     0.10968739;
+    B     0;
+    Tc    1153.85;
+    n     3.19237;
+    Tmin  200.0;
+    Tmax  550.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

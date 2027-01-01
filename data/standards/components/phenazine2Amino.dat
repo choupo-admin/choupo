@@ -1,0 +1,51 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: phenazine, 2-amino-  (C12H9N3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        phenazine2Amino;
+formula     C12H9N3;
+InChIKey    RHQTYDDJBYBCQV-UHFFFAOYSA-N;
+MW          195.225;      // g/mol
+Tc          962.96;      // K
+Pc          43.283;      // bar
+omega       0.8033;      // -
+Tb          692.63;      // K
+HvapTb      59680.9;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.790969  2204.9941  -110.108);
+    Trange        (200.0  712.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.4660683  0.00123461  0);
+    Trange        (200.0  692.6);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -14.974949;
+        B     3624.8413;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  692.6;
+    }
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+}

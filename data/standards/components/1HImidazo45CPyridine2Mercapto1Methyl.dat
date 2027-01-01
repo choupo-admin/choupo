@@ -1,0 +1,51 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1H-Imidazo[4,5-c]pyridine, 2-mercapto-1-methyl-  (C7H7N3S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        1HImidazo45CPyridine2Mercapto1Methyl;
+formula     C7H7N3S;
+InChIKey    GCYONDMJGUUSSV-UHFFFAOYSA-N;
+MW          165.214;      // g/mol
+Tc          1052.62;      // K
+Pc          54.788;      // bar
+omega       0.6023;      // -
+Tb          720.40;      // K
+HvapTb      54819.9;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.4261148  2120.3665  -100.481);
+    Trange        (200.0  740.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.2132985  0.00140824  0);
+    Trange        (200.0  720.4);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -14.88382;
+        B     3451.6882;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  720.4;
+    }
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+}

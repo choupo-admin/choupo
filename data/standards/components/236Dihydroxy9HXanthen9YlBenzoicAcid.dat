@@ -1,0 +1,30 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-(3,6-Dihydroxy-9H-xanthen-9-yl)benzoic acid  (C20H14O5)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        236Dihydroxy9HXanthen9YlBenzoicAcid;
+formula     C20H14O5;
+InChIKey    MURGITYSBWUQTI-UHFFFAOYSA-N;
+MW          334.327;      // g/mol
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (2372.5245 -3.2469605 0.0014702283);
+    Trange        (400.0  550.0);
+}
+surfaceTension
+{
+    A     0.171195;
+    B     0;
+    Tc    1153.85;
+    n     3.70218;
+    Tmin  400.0;
+    Tmax  550.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

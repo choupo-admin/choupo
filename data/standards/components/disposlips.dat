@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: disposlips  (C6H9ClO2, CAS 9003-22-9)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        disposlips;
+formula     C6H9ClO2;
+CAS         9003-22-9;
+InChIKey    HGAZMNJKRQFZKS-UHFFFAOYSA-N;
+MW          148.586;      // g/mol
+Tc          622.69;      // K
+Pc          29.861;      // bar
+omega       0.3730;      // -
+Tb          427.29;      // K
+HvapTb      39696.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (70.57 0.27962 0.0001406 -1.703e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH2=CH; count 2; } { group CH3COO; count 1; } { group Cl_C=C_; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2=CH; count 2; } { group CH3COO; count 1; } { group Cl_C=C_; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group dCH2; count 2; } { group dCH; count 2; } { group Cl; count 1; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "chloranylethene;ethenyl ethanoate" "pevikon" "sconatex" "flovic" "vinyon" "tygon" "rhodopas ax" "hostalit pvp" "pliovac ao" "pliovic ao" "bakelite vlfv" "bakelite vmcc" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -360950.0;      // J/mol ideal-gas
+    s_298     572.89;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-251740.0"; }
+}

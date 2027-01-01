@@ -1,0 +1,34 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4-(Acetylamino)benzenesulfo-nyl chloride  (C8H8ClNO3S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        4AcetylaminoBenzenesulfoNylChloride;
+formula     C8H8ClNO3S;
+InChIKey    OSZFJGLXXUAMEJ-UHFFFAOYSA-N;
+MW          233.666;      // g/mol
+Tb          642.38;      // K
+HvapTb      64986.8;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.3528488  2297.2528  -113.923);
+    Trange        (430.0  662.4);
+}
+surfaceTension
+{
+    A     0.077601796;
+    B     0;
+    Tc    988.27;
+    n     1.33458;
+    Tmin  430.0;
+    Tmax  642.4;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+}

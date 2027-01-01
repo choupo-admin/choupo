@@ -1,0 +1,85 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,2,3,3,4,4,5,5-Octafluoro-1,6-hexanediol  (C6H6F8O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        22334455Octafluoro16Hexanediol;
+formula     C6H6F8O2;
+CAS         355-74-8;
+InChIKey    NHEKBXPLFJSSBZ-UHFFFAOYSA-N;
+MW          262.0992;      // g/mol
+Tc          647.05;      // K
+Pc          27.877;      // bar
+omega       1.3207;      // -
+Tb          507.34;      // K
+HvapTb      59212.9;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.7143625  1845.0976  -115.484);
+    Trange        (350.0  527.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.5818498  0.00184084  0);
+    Trange        (350.0  507.3);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -19.372358;
+        B     5304.4482;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  350.0;
+        Tmax  507.3;
+    }
+}
+surfaceTension
+{
+    A     0.050828646;
+    B     0;
+    Tc    780.52;
+    n     1.00762;
+    Tmin  350.0;
+    Tmax  507.3;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-41.148 1.2394 -0.0011818 4.122e-07);
+    Trange        (200 1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -2075510.0;      // J/mol ideal-gas
+    s_298     589.59;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group CH2; count 2; } { group OH; count 2; } { group CF2; count 4; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 2; } { group OH_p; count 2; } { group CF2; count 4; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2; count 2; } { group C; count 4; } { group F; count 8; } { group OH; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2,2,3,3,4,4,5,5-octakis(fluoranyl)hexane-1,6-diol" "2,2,3,3,4,4,5,5-octafluorohexane-1,6-diol" "1,6-dihydroxy-2,2,3,3,4,4,5,5-octafluorohexane" "1,6-hexanediol, 2,2,3,3,4,4,5,5-octafluoro-" "nhekbxplfjssbz-uhfffaoysa-" "2,2,3,3,4,4,5,5-octafluorohexan-1,6-diol" "2,2,3,3,4,4,5,5octafluoro-1,6-hexanediol" "1,6-dihydroxy-2,2,3,3,4,4,5,5-octafluorohexane;2,2,3,3,4,4,5,5-octafluoro-1,6-hexanediol;2,2,3,3,4,4,5,5-octafluorohexanediol;a 7412;c 6di0l;2,2,3,3,4,4,5,5-octafluorohexane-1,6-diol;1,6-hexanediol, 2,2,3,3,4,4,5,5-octafluoro-;" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-1821120.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

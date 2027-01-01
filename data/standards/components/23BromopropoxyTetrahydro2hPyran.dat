@@ -1,0 +1,51 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-(3-bromopropoxy)tetrahydro-2h-pyran  (C8H15BrO2, CAS 33821-94-2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        23BromopropoxyTetrahydro2hPyran;
+formula     C8H15BrO2;
+CAS         33821-94-2;
+InChIKey    HJNHUFQGDJLQRS-UHFFFAOYSA-N;
+MW          223.11;      // g/mol
+Tc          733.89;      // K
+Pc          33.106;      // bar
+omega       0.5567;      // -
+Tb          517.72;      // K
+HvapTb      47186.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-18.977 0.8579 -0.0004389 6.42e-08);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH2; count 5; } { group CH; count 1; } { group CH2O; count 1; } { group FCH2O; count 1; } { group Br; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group CH2; count 3; } { group CH2_ring; count 4; } { group CH_ring; count 1; } { group Br; count 1; } { group O; count 1; } { group O_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2-(3-bromanylpropoxy)oxane" "2-(3-bromopropoxy)oxane" "2-(3-bromopropoxy)-tetrahydro-2h-pyran" "1-bromo-3-(tetrahydropyranyloxy)propane" "2-(3-bromo-propoxy)-tetrahydro-pyran" "2-(3-bromopropoxy)tetrahydropyran" "1-(2h-3,4,5,6-tetrahydropyran-2-yloxy)-3-bromopropane" "pyran,2-(3-bromopropoxy)tetrahydro- (6ci);1-bromo-3-(tetrahydropyran-2-yloxy)propane;2-(3-bromopropoxy)oxane;2-(3-bromopropoxy)tetrahydropyran;3-(tetrahydropyran-2-yloxy)-1-bromopropane;3-(tetrahydropyran-2-yloxy)propyl bromide;3-(tetrahydropyranyloxy)propylbromide;3-bromo-1-(2-tetrahydropyranyloxy)propane;3-bromopropyl tetrahydropyran-2-ylether;" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -392020.0;      // J/mol ideal-gas
+    s_298     448.13;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-135870.0"; }
+}

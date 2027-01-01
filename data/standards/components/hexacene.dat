@@ -1,0 +1,36 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Hexacene  (C26H16)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        hexacene;
+formula     C26H16;
+CAS         258-31-1;
+InChIKey    QSQIGGCOCHABAP-UHFFFAOYSA-N;
+MW          328.414;      // g/mol
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-169.61882 2.2869851 -0.0019060969 6.4356241e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   566030.0;      // J/mol ideal-gas
+    s_298     493.19;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group ACH; count 16; } { group AC; count 10; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 16; } { group AC; count 10; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group dCH_ring; count 16; } { group dC_ring; count 10; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=775180.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

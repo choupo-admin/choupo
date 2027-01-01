@@ -1,0 +1,47 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 5,5,8,8,16,16,19,19-octamethylcyclodocosane-1,12-dione  (C30H56O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        558816161919Octamethylcyclodocosane112Dione;
+formula     C30H56O2;
+InChIKey    XNAMFSGZVGWZSH-UHFFFAOYSA-N;
+MW          448.776;      // g/mol
+Tc          939.08;      // K
+Pc          8.953;      // bar
+omega       0.6416;      // -
+Tb          749.65;      // K
+HvapTb      61790.8;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.5420119  2177.4045  -133.919);
+    Trange        (450.0  769.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  6.7140062  0.00031797  0);
+    Trange        (450.0  749.6);
+}
+surfaceTension
+{
+    A     0.043129232;
+    B     0;
+    Tc    1153.31;
+    n     1.80275;
+    Tmin  450.0;
+    Tmax  749.6;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

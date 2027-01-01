@@ -28,7 +28,7 @@ BUCKETS = [   # (key, label, predicate on the repo-relative path) -- first match
     ("engineCpp",  "engine C++ (src/)",                    lambda p: p.startswith("src/")),
     ("gui",        "browser GUI (TypeScript/React)",       lambda p: p.startswith("gui/")),
     ("tutorials",  "tutorial cases (dictionaries)",        lambda p: p.startswith("tutorials/")),
-    ("groupEstimates", "group-contribution estimate records", lambda p: p.startswith("data/groupEstimative/")),
+    ("groupEstimates", "group lists and estimate tables", lambda p: p.startswith("data/groupEstimative/")),
     ("curatedData", "curated data records (data/standards)", lambda p: p.startswith("data/standards/")),
     ("otherData",  "other data files",                     lambda p: p.startswith("data/")),
     ("tools",      "gates and curation tools",             lambda p: p.startswith("bin/curate/")),
@@ -56,7 +56,6 @@ def count():
     files = subprocess.run(["git", "-C", str(ROOT), "ls-files", "-z"],
                            capture_output=True, check=True).stdout.split(b"\0")
     out = {k: {"label": lab, "files": 0, "lines": 0} for k, lab, _ in BUCKETS}
-    gc_components = 0
     for f in files:
         if not f:
             continue
@@ -67,14 +66,11 @@ def count():
         key = next(k for k, _, pred in BUCKETS if pred(rel))
         out[key]["files"] += 1
         out[key]["lines"] += n
-        if rel.startswith("data/groupEstimative/components/") and rel.endswith(".dat"):
-            gc_components += 1
     total_files = sum(v["files"] for v in out.values())
     total_lines = sum(v["lines"] for v in out.values())
     return {"definition": "every line (comments and blanks included) of every "
                           "git-tracked UTF-8 text file",
-            "totalFiles": total_files, "totalLines": total_lines,
-            "groupEstimateCompounds": gc_components, "buckets": out}
+            "totalFiles": total_files, "totalLines": total_lines, "buckets": out}
 
 
 def main():
@@ -85,8 +81,7 @@ def main():
     for k, v in sorted(c["buckets"].items(), key=lambda kv: -kv[1]["lines"]):
         print(f"{v['label']:42s} {v['files']:7,d} files {v['lines']:11,d} lines")
     print(f"{'TOTAL':42s} {c['totalFiles']:7,d} files {c['totalLines']:11,d} lines")
-    print(f"line_count: OK -- {c['definition']}; {c['groupEstimateCompounds']:,d} "
-          "group-contribution estimate compounds among the data.")
+    print(f"line_count: OK -- {c['definition']}.")
     return 0
 
 

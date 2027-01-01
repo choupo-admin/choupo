@@ -1,0 +1,106 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: hexyl methyl sulfide  (C7H16S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        sulfideHexylMethyl;
+formula     C7H16S;
+CAS         20291-60-5;
+InChIKey    LZRXQHHKXDXOIC-UHFFFAOYSA-N;
+MW          132.265;      // g/mol
+Tc          636.44;      // K
+Pc          28.505;      // bar
+omega       0.4191;      // -
+Tb          442.82;      // K
+HvapTb      41501.0;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.231176  1615.0778  -60.5944);
+    Trange        (220.0  462.8);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1165.011 -1.223932 0.00049336612);
+    Trange        (220.0  442.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.1015352  0.00147  0);
+    Trange        (220.0  442.8);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.243876;
+        B     1274.6465;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  220.0;
+        Tmax  442.8;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.5023796;
+        D     -0.00177902;
+        E     0;
+        Tmin  220.0;
+        Tmax  442.8;
+    }
+}
+surfaceTension
+{
+    A     0.063828605;
+    B     0;
+    Tc    681.26;
+    n     1.47471;
+    Tmin  220.0;
+    Tmax  442.8;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (16.125 0.66323 -0.0003168 4.45e-08);
+    Trange        (200 1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -145940.0;      // J/mol ideal-gas
+    s_298     490.07;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2; count 5; } { group CH3S; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 5; } { group CH3S; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group CH2; count 5; } { group S; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1-methylsulfanylhexane" "hexane, 1-(methylthio)-" "n-hexyl methyl sulfide" "1-(methylsulfanyl)hexane" "sulfide,hexyl methyl (6ci,7ci,8ci); 1-(methylthio)hexane; 2-thiaoctane; hexyl methylsulfide" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=41180.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

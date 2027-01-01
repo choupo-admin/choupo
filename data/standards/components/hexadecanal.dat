@@ -1,0 +1,108 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Hexadecanal  (C16H32O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        hexadecanal;
+formula     C16H32O;
+CAS         629-80-1;
+InChIKey    NIOYUNMRJMEDGI-UHFFFAOYSA-N;
+MW          240.431;      // g/mol
+Tc          746.80;      // K
+Pc          13.923;      // bar
+omega       0.8788;      // -
+Tb          589.44;      // K
+HvapTb      61464.7;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.3184266  2012.7872  -122.725);
+    Trange        (310.0  609.4);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1081.8468 -0.92984263 0.000300009);
+    Trange        (310.0  589.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.8288655  0.00142372  0);
+    Trange        (310.0  589.4);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -12.331159;
+        B     2152.7817;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  310.0;
+        Tmax  589.4;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.4711948;
+        D     -0.00131306;
+        E     0;
+        Tmin  310.0;
+        Tmax  589.4;
+    }
+}
+surfaceTension
+{
+    A     0.049661253;
+    B     0;
+    Tc    906.82;
+    n     1.42643;
+    Tmin  310.0;
+    Tmax  589.4;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-61.890896 1.7758195 -0.0010953225 2.7004972e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -457937.0;      // J/mol ideal gas
+    s_298     812.810;      // J/(mol K) absolute
+    vaporisation { dH_298 111310.6; }
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2; count 14; } { group CHO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 14; } { group CHO; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH2; count 14; } { group OdCH_al; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "palmitaldehyde" "n-hexadecanal" "palmitoyl aldehyde" "palmitoyl" "ply" "hexadecanaldehyde" "1-hexadecanal" "palmitic aldehyde" "palmityl aldehyde" "16-hexadecanal" "hexadecyl aldehyde" "pl3" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence project; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    dH_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

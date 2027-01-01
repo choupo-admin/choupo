@@ -1,0 +1,30 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: cinnoline, 3-amino-7-chloro-  (C8H6ClN3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        cinnoline3Amino7Chloro;
+formula     C8H6ClN3;
+InChIKey    RZWVKWGSUMYFNO-UHFFFAOYSA-N;
+MW          179.607;      // g/mol
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.3545639  0.00134345  0);
+    Trange        (200.0  550.0);
+}
+surfaceTension
+{
+    A     0.11595773;
+    B     0;
+    Tc    1153.85;
+    n     2.67313;
+    Tmin  200.0;
+    Tmax  550.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+}

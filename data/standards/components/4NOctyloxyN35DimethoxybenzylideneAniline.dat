@@ -1,0 +1,51 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4-n-octyloxy-N -(3,5-dimethoxybenzylidene)aniline  (C23H31NO3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        4NOctyloxyN35DimethoxybenzylideneAniline;
+formula     C23H31NO3;
+InChIKey    ASJJQIIMYWXCGR-UHFFFAOYSA-N;
+MW          369.505;      // g/mol
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1374.1606 -1.1403466 0.00036055589);
+    Trange        (320.0  550.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  6.2565818  0.00092036  0);
+    Trange        (320.0  550.0);
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.8243242;
+        D     -0.00013414;
+        E     0;
+        Tmin  320.0;
+        Tmax  550.0;
+    }
+}
+surfaceTension
+{
+    A     0.076713753;
+    B     0;
+    Tc    1153.85;
+    n     2.37195;
+    Tmin  320.0;
+    Tmax  550.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+}

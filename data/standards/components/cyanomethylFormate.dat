@@ -1,0 +1,24 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: cyanomethyl formate  (C3H3NO2, CAS 150760-95-5)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        cyanomethylFormate;
+formula     C3H3NO2;
+CAS         150760-95-5;
+InChIKey    ZFLAEHBSVFWEHW-UHFFFAOYSA-N;
+jobackIncomplete   true;   // group atoms do not close the formula
+MW          85.062;      // g/mol 
+// no Joback value: the groups below do not cover the whole molecule
+groups
+{
+    unifac ( { group HCOO; count 1; } { group CH2CN; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group HCOO; count 1; } { group CH2CN; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2; count 1; } { group CN; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "cyanomethyl methanoate" "(formyloxy)acetonitrile" "acetonitrile,2-(formyloxy)-" "formic acid cyanomethyl ester" "acetonitrile,(formyloxy)- (9ci);cyanomethyl formate;o-formylhydroxyacetonitrile;" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

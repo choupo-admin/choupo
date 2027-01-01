@@ -1,0 +1,51 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: tridemorph  (C19H39NO, CAS 24602-86-6)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        tridemorph;
+formula     C19H39NO;
+CAS         24602-86-6;
+InChIKey    YTOPFCCWCSOHFV-UHFFFAOYSA-N;
+MW          297.527;      // g/mol
+Tc          859.10;      // K
+Pc          11.842;      // bar
+omega       0.8435;      // -
+Tb          684.32;      // K
+HvapTb      64389.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-62.298 2.03496 -0.0011805 2.549e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 3; } { group CH2; count 13; } { group CH; count 1; } { group CH-O; count 1; } { group CH2N; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group CH3; count 3; } { group CH2; count 12; } { group CH2_ring; count 2; } { group CH_ring; count 2; } { group O_ring; count 1; } { group N; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2,6-dimethyl-4-tridecyl-morpholine" "2,6-dimethyl-4-tridecylmorpholine" "calixin" "calixine" "tridemorphe" "tridemorpn" "kalinin" "kalixin" "f 220 (fungicide)" "tridemorph [iso]" "basf 220f" "morpholine, 2,6-dimethyl-4-tridecyl-" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -459820.0;      // J/mol ideal-gas
+    s_298     768.08;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence indicative; notes "Joback runs 40-60 K high here"; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=162600.0"; }
+}

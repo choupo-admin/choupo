@@ -1,0 +1,108 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1-ethylthiooctane  (C10H22S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        3Thiaundecane;
+formula     C10H22S;
+CAS         3698-94-0;
+InChIKey    WAITXWGCJQLPGH-UHFFFAOYSA-N;
+MW          174.346;      // g/mol
+Tc          687.21;      // K
+Pc          21.414;      // bar
+omega       0.5645;      // -
+Tb          503.05;      // K
+HvapTb      48889.3;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.3223535  1846.4815  -75.2881);
+    Trange        (200.0  523.0);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1126.8984 -1.0744501 0.00039584243);
+    Trange        (200.0  503.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.451824  0.00132538  0);
+    Trange        (200.0  503.0);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.660809;
+        B     1574.7491;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  503.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.5481952;
+        D     -0.00151114;
+        E     0;
+        Tmin  200.0;
+        Tmax  503.0;
+    }
+}
+surfaceTension
+{
+    A     0.057677994;
+    B     0;
+    Tc    773.92;
+    n     1.5047;
+    Tmin  200.0;
+    Tmax  503.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-32.536322 1.1505996 -0.00069424208 1.6566047e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -208860.5;      // J/mol ideal gas
+    s_298     607.391;      // J/(mol K) absolute
+    vaporisation { dH_298 63269.3; }
+}
+groups
+{
+    unifac ( { group CH3; count 2; } { group CH2; count 7; } { group CH2S; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 7; } { group CH2S; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group CH2; count 8; } { group S; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1-ethylsulfanyloctane" "ethyl octyl sulfide" "octane, 1-(ethylthio)-" "ethyl n-octyl sulfide" "1-(ethylsulfanyl)octane" "ethyl 1-octyl sulfide;3-thiaundecane;sulfide,ethyl octyl (6ci,7ci,8ci);ethyl octylsulfide;" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence project; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    dH_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: heptyl trichloroacetate  (C9H15Cl3O2, CAS 65611-31-6)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        heptylTrichloroacetate;
+formula     C9H15Cl3O2;
+CAS         65611-31-6;
+InChIKey    RESXQXYZQVQEDT-UHFFFAOYSA-N;
+MW          261.567;      // g/mol
+Tc          769.27;      // K
+Pc          21.256;      // bar
+omega       0.6737;      // -
+Tb          572.80;      // K
+HvapTb      54894.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (34.316 0.95022 -0.0006042 1.377e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2; count 6; } { group CCl3; count 1; } { group COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 6; } { group CCl3; count 1; } { group COO; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH2; count 6; } { group C; count 1; } { group Cl; count 3; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "heptyl 2,2,2-tris(chloranyl)ethanoate" "trichloroacetic acid, heptyl ester" "acetic acid, trichloro-, heptyl ester" "heptyl 2,2,2-trichloroacetate" "acetic acid,2,2,2-trichloro-, heptyl ester" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -602340.0;      // J/mol ideal-gas
+    s_298     619.25;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-318420.0"; }
+}

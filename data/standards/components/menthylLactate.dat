@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: (-)-menthyl lactate  (C13H24O3, CAS 17162-29-7)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        menthylLactate;
+formula     C13H24O3;
+CAS         17162-29-7;
+InChIKey    UJNOLBSYLSYIBM-UHFFFAOYSA-N;
+MW          228.332;      // g/mol
+Tc          847.46;      // K
+Pc          20.401;      // bar
+omega       0.9769;      // -
+Tb          656.77;      // K
+HvapTb      67653.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-35.32 1.29898 -0.0005958 4.84e-08);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 4; } { group CH2; count 3; } { group CH; count 5; } { group OH; count 1; } { group COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 4; } { group CH; count 2; } { group COO; count 1; } { group c-CH2; count 3; } { group c-CH; count 3; } { group OH_s; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 4; } { group CH; count 2; } { group CH2_ring; count 3; } { group CH_ring; count 3; } { group OH; count 1; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "(5-methyl-2-propan-2-yl-cyclohexyl) 2-oxidanylpropanoate" "propanoic acid, 2-hydroxy-, 5-methyl-2-(1-methylethyl)cyclohexyl ester" "l-menthyl lactate" "5-methyl-2-(propan-2-yl)cyclohexyl 2-hydroxypropanoate" "agn-pc-02lt6u" "(r)-2-hydroxypropionic acid (1r,2s,5r)-2-isopropyl-5-methylcyclohexyl ester" "p972" "5-methyl-2-(1-methylethyl)cyclohexyl lactate" "2-isopropyl-5-methylcyclohexyl 2-hydroxypropanoate" "(5-methyl-2-propan-2-ylcyclohexyl) 2-hydroxypropanoate" "propanoicacid, 2-hydroxy-, 5-methyl-2-(1-methylethyl)cyclohexyl ester, [1r-[1a(r*),2b,5a]]-;l-menthyl d-lactate;propanoic acid,2-hydroxy-, (1r,2s,5r)-5-methyl-2-(1-methylethyl)cyclohexyl ester, (2r)-;" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -778080.0;      // J/mol ideal-gas
+    s_298     630.28;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence indicative; notes "Joback runs 40-60 K high here"; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-384460.0"; }
+}

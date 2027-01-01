@@ -1,0 +1,65 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4,4'-Diaminodiphenyl sulfide  (C12H12N2S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        44DiaminodiphenylSulfide;
+formula     C12H12N2S;
+InChIKey    ICNFHJVPAJKPHW-UHFFFAOYSA-N;
+MW          216.302;      // g/mol
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1720.7407 -1.8281852 0.00068791974);
+    Trange        (390.0  550.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.6263501  0.00123081  0);
+    Trange        (390.0  550.0);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -15.61454;
+        B     4111.2773;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  390.0;
+        Tmax  550.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.7456556;
+        D     5.778e-05;
+        E     0;
+        Tmin  390.0;
+        Tmax  550.0;
+    }
+}
+surfaceTension
+{
+    A     0.091616276;
+    B     0;
+    Tc    1153.85;
+    n     2.01138;
+    Tmin  390.0;
+    Tmax  550.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

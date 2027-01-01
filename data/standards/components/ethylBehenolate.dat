@@ -1,0 +1,93 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Ethyl behenolate  (C24H44O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        ethylBehenolate;
+formula     C24H44O2;
+InChIKey    JFBRKLUCEMPETI-UHFFFAOYSA-N;
+MW          364.614;      // g/mol
+Tb          678.48;      // K
+HvapTb      75466.6;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.449455  2306.0303  -159.54);
+    Trange        (290.0  698.5);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1146.7238 -0.96422005 0.00030062686);
+    Trange        (290.0  678.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  6.2581306  0.00120727  0);
+    Trange        (290.0  678.5);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -12.412577;
+        B     2389.7947;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  290.0;
+        Tmax  678.5;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.5697602;
+        D     -0.00097974;
+        E     0;
+        Tmin  290.0;
+        Tmax  678.5;
+    }
+}
+surfaceTension
+{
+    A     0.05556086;
+    B     0;
+    Tc    1043.81;
+    n     1.86661;
+    Tmin  290.0;
+    Tmax  678.5;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-87.78833 2.5572898 -0.0015933172 3.9503329e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -571391.5;      // J/mol ideal gas
+    s_298     1124.006;      // J/(mol K) absolute
+    vaporisation { dH_298 119289.0; }
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    dH_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+}

@@ -1,0 +1,41 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 5,5-dimethyl-1,3,2-dioxaphosphorinane-2-(2,4,6- tribromophenoxy)-2-oxide  (C11H12Br3O4P)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        55Dimethyl132Dioxaphosphorinane2246Tribromophenoxy2Oxide;
+formula     C11H12Br3O4P;
+InChIKey    TXHWISIMJBPMFN-UHFFFAOYSA-N;
+MW          478.899;      // g/mol
+Tb          726.86;      // K
+HvapTb      69579.1;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.0750823  2407.2527  -135.302);
+    Trange        (200.0  746.9);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (42.834759 0.92449097 -0.00059092553 1.3802423e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -437563.5;      // J/mol ideal gas
+    s_298     538.607;      // J/(mol K) absolute
+    vaporisation { dH_298 99808.0; }
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    dH_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+}

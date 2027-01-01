@@ -21,8 +21,8 @@ propertyManifest
     pins
     {
         "chemistry/aceticAcid-dissolution.dat"  "d4ba48829ce261df83d2cfc7f7661e1cd42d3020e0c1b87a1de5a611c4e29f72";
-        "components/acetonitrile.dat"  "396664ac2069c1e359d22fc234e52d426e80ae3780714a482d60c5268fc6e380";
-        "components/water.dat"  "75def1b1aace9aab97e08dd8d8257dd6908b9844659e21f9042a8d98dcd41360";
+        "components/acetonitrile.dat"  "4e1a07267ea9a16c8e60dfd1b41b157164752ff7591d31f9e53d78c1d1e1d454";
+        "components/water.dat"  "24c41a47d1ddeea12dbd4d371a871f8005bd3b8b4a1605620d3ee683f9557004";
         "parameters/Henry/"  "relevant:34c3f7d37f4eba0e73433ee8f06d9433d80c98ecd707aab3c0529848f20c03e1";
         "parameters/Henry/acetonitrile-water.dat"  "a270074b50da8899cadd417065bac24a83aad33f6853fc8eab8d81eb431da359";
         "parameters/NRTL/acetonitrile-water.dat"  "49773e8fa6968181d5092bcb374f3a7af4dbe0211c7209e3f1c5f7e5c7e813f3";

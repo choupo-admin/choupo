@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pivalolactone  (C5H8O2, CAS 1955-45-9)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        pivalolactone;
+formula     C5H8O2;
+CAS         1955-45-9;
+InChIKey    ULKFLOVGORAZDI-UHFFFAOYSA-N;
+MW          100.117;      // g/mol
+Tc          565.38;      // K
+Pc          42.002;      // bar
+omega       0.3536;      // -
+Tb          374.93;      // K
+HvapTb      32721.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-71.36 0.87644 -0.0009528 4.184e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 2; } { group CH2; count 1; } { group C; count 1; } { group COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group COO; count 1; } { group c-CH2; count 1; } { group c-C; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group CH2_ring; count 1; } { group C_ring; count 1; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "3,3-dimethyloxetan-2-one" "2-oxetanone, 3,3-dimethyl-" "pivalic acid lactone" "3,3-dimethyl-2-oxetanone" "dimethyl propiolactone" "3,3-dimethyl-2-oxethanone" "3,3-dimethyl-beta-propiolactone" "alpha,alpha-dimethyl-beta-propiolactone" ".alpha.,.alpha.-dimethyl-.beta.-propiolactone" "propanoic acid, 3-hydroxy-2,2-dimethyl-, beta-lactone" "a," "a-dimethylpropiolactone" "3,3-dimethyl-oxetan-2-one" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -369610.0;      // J/mol ideal-gas
+    s_298     361.39;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-251790.0"; }
+}

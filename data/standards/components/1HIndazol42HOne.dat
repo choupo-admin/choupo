@@ -1,0 +1,44 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1H-Indazol-4(2H)-one  (C7H6N2O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        1HIndazol42HOne;
+formula     C7H6N2O;
+InChIKey    FYKGXYNPTUSSHT-UHFFFAOYSA-N;
+MW          134.138;      // g/mol
+Tc          987.85;      // K
+Pc          56.874;      // bar
+omega       0.6009;      // -
+Tb          674.05;      // K
+HvapTb      64252.2;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.1104869  2280.9579  -118.36);
+    Trange        (200.0  694.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.0761312  0.00143428  0);
+    Trange        (200.0  674.0);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-24.314506 0.65784731 -0.00048373577 1.3765155e-07);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

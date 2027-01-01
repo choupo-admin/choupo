@@ -1,0 +1,47 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,4,8,11-tetrathiacyclohexadecane  (C12H24S4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        14811Tetrathiacyclohexadecane;
+formula     C12H24S4;
+InChIKey    VFUZMIIWDVOMHI-UHFFFAOYSA-N;
+MW          296.564;      // g/mol
+Tc          1018.80;      // K
+Pc          27.527;      // bar
+omega       0.3708;      // -
+Tb          703.84;      // K
+HvapTb      68567.7;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.1459058  2370.9514  -131.176);
+    Trange        (340.0  723.8);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1431.6489 -1.0250433 0.00027743453);
+    Trange        (340.0  703.8);
+}
+surfaceTension
+{
+    A     0.066717379;
+    B     0;
+    Tc    1082.84;
+    n     1.50794;
+    Tmin  340.0;
+    Tmax  703.8;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

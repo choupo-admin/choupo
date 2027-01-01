@@ -1,0 +1,40 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,4,6-Tribromoresorcinol  (C6H3Br3O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        246Tribromoresorcinol;
+formula     C6H3Br3O2;
+InChIKey    YADZSMVDNYXOOB-UHFFFAOYSA-N;
+MW          346.800;      // g/mol
+Tc          925.43;      // K
+Pc          102.444;      // bar
+omega       1.2022;      // -
+Tb          664.13;      // K
+HvapTb      67509.8;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.3640528  2375.8894  -118.99);
+    Trange        (390.0  684.1);
+}
+surfaceTension
+{
+    A     0.080982812;
+    B     0;
+    Tc    1021.73;
+    n     1.48998;
+    Tmin  390.0;
+    Tmax  664.1;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

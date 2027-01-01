@@ -1,0 +1,38 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Chlorpyrifos oxon  (C9H11Cl3NO4P)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        chlorpyrifosOxon;
+formula     C9H11Cl3NO4P;
+InChIKey    OTMOUPHCTWPNSL-UHFFFAOYSA-N;
+MW          334.514;      // g/mol
+Tb          653.00;      // K
+HvapTb      61816.3;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.093159  2206.3746  -113.209);
+    Trange        (200.0  673.0);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1795.0983 -1.6603745 0.00057260728);
+    Trange        (200.0  653.0);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (68.407014 0.794736 -0.00042147027 6.0695462e-08);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

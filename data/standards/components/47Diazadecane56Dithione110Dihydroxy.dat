@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4,7-Diazadecane-5,6-dithione, 1,10-dihydroxy-  (C8H16N2O2S2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        47Diazadecane56Dithione110Dihydroxy;
+formula     C8H16N2O2S2;
+InChIKey    RRQWEOOPKBIXGL-UHFFFAOYSA-N;
+MW          236.348;      // g/mol
+surfaceTension
+{
+    A     0.20493961;
+    B     0;
+    Tc    1153.85;
+    n     4.07865;
+    Tmin  200.0;
+    Tmax  550.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

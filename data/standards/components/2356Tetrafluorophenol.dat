@@ -1,0 +1,99 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,3,5,6-Tetrafluorophenol  (C6H2F4O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        2356Tetrafluorophenol;
+formula     C6H2F4O;
+CAS         769-39-1;
+InChIKey    PBYIIRLNRCVTMQ-UHFFFAOYSA-N;
+MW          166.073;      // g/mol
+Tc          614.35;      // K
+Pc          42.220;      // bar
+omega       0.6617;      // -
+Tb          433.11;      // K
+HvapTb      45752.9;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.4825943  1573.1497  -81.7118);
+    Trange        (200.0  453.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.8830224  0.00161054  0);
+    Trange        (200.0  433.1);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -12.639374;
+        B     2142.8967;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  433.1;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.8908066;
+        D     -0.00101352;
+        E     0;
+        Tmin  200.0;
+        Tmax  433.1;
+    }
+}
+surfaceTension
+{
+    A     0.082328497;
+    B     0;
+    Tc    666.32;
+    n     1.52024;
+    Tmin  200.0;
+    Tmax  433.1;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-33.877455 0.85055503 -0.00081868406 3.0139714e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -926800.0;      // J/mol ideal-gas
+    s_298     418.05;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group ACH; count 1; } { group ACOH; count 1; } { group ACF; count 4; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 1; } { group ACOH; count 1; } { group ACF; count 4; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group dCH_ring; count 1; } { group dC_ring; count 5; } { group F; count 4; } { group OH_phenol; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2,3,5,6-tetrakis(fluoranyl)phenol" "2,3,5,6-tetrafluoro phenol" "phenol, 2,3,5,6-tetrafluoro-" "2,3,5,6-tetrafluor-phenol" "pbyiirlnrcvtmq-uhfffaoysa-" "q730" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-850700.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

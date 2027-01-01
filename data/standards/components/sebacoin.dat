@@ -1,0 +1,106 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-Hydroxycyclodecanone  (C10H18O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        sebacoin;
+formula     C10H18O2;
+CAS         96-00-4;
+InChIKey    DFGQDTZCEYGOTO-UHFFFAOYSA-N;
+MW          170.252;      // g/mol
+Tc          744.08;      // K
+Pc          32.803;      // bar
+omega       0.8074;      // -
+Tb          546.14;      // K
+HvapTb      56252.5;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.5737427  2118.231  -82.4318);
+    Trange        (320.0  566.1);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1225.2273 -0.7518502 0.0001863711);
+    Trange        (320.0  546.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.2780836  0.00185169  0);
+    Trange        (320.0  546.1);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -15.457532;
+        B     3811.999;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  320.0;
+        Tmax  546.1;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.6249292;
+        D     -0.00086719;
+        E     0;
+        Tmin  320.0;
+        Tmax  546.1;
+    }
+}
+surfaceTension
+{
+    A     0.049304691;
+    B     0;
+    Tc    840.22;
+    n     0.739329;
+    Tmin  320.0;
+    Tmax  546.1;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-27.567956 1.1084541 -0.00069194268 1.7105315e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -509980.0;      // J/mol ideal-gas
+    s_298     566.82;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group CH2; count 7; } { group CH; count 1; } { group OH; count 1; } { group CH2CO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2CO; count 1; } { group c-CH2; count 7; } { group c-CH; count 1; } { group OH_s; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2_ring; count 8; } { group CH_ring; count 1; } { group OH; count 1; } { group CdO_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2-oxidanylcyclodecan-1-one" "2-hydroxycyclodecanone" "cyclodecanone, 2-hydroxy-" "sebacoin [mi]" "1-cyclodecanol-2-one" "sebacoin, (+/-)-" "2-hydroxy-1-cyclodecanone" "2-hydroxycyclodecan-1-one" "2-hydroxy-cyclodecan-1-one" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-250040.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

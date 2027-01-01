@@ -1,0 +1,99 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,4,6,7-tetrachloronaphthalene  (C10H4Cl4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        1467Tetrachloronaphthalene;
+formula     C10H4Cl4;
+CAS         55720-43-9;
+InChIKey    VJZRCIYSYVGDMU-UHFFFAOYSA-N;
+MW          265.942;      // g/mol
+Tc          863.62;      // K
+Pc          30.524;      // bar
+omega       0.5822;      // -
+Tb          615.92;      // K
+HvapTb      53645.9;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.954057  2110.521  -81.3852);
+    Trange        (200.0  635.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.2499528  0.00106736  0);
+    Trange        (200.0  615.9);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.599998;
+        B     2044.7322;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  615.9;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -2.1316202;
+        D     -0.00040594;
+        E     0;
+        Tmin  200.0;
+        Tmax  615.9;
+    }
+}
+surfaceTension
+{
+    A     0.070765846;
+    B     0;
+    Tc    947.57;
+    n     1.40481;
+    Tmin  200.0;
+    Tmax  615.9;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-19.532133 1.006852 -0.00091700669 3.3063721e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   69030.0;      // J/mol ideal-gas
+    s_298     439.21;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group ACH; count 4; } { group AC; count 2; } { group ACCl; count 4; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 4; } { group AC; count 2; } { group ACCl; count 4; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group dCH_ring; count 4; } { group dC_ring; count 6; } { group Cl; count 4; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1,4,6,7-tetrakis(chloranyl)naphthalene" "naphthalene, 1,4,6,7-tetrachloro-" "naphthalene,1,4,6,7-tetrachloro-" "1,4,6,7-tetrachloronaphthalene;pcn 47" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=166140.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

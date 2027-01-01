@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: tetra-tert-butyltetrahedrane  (C20H36, CAS 66809-06-1)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        tetraTertButyltetrahedrane;
+formula     C20H36;
+CAS         66809-06-1;
+InChIKey    XMHGFBLEMNQVKR-UHFFFAOYSA-N;
+MW          276.508;      // g/mol
+Tc          859.38;      // K
+Pc          14.240;      // bar
+omega       0.4430;      // -
+Tb          639.44;      // K
+HvapTb      48896.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-432.33 4.04904 -0.004719 2.1256e-06);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 12; } { group C; count 8; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 12; } { group C; count 4; } { group c-C; count 4; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 12; } { group C; count 4; } { group C_ring; count 4; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "tricyclo[1.1.0.02,4]butane,tetrakis(t-butyl)" "tetrakis(t-butyl)tricyclo[1.1.0.0(2,4)]butane" "1,2,3,4-tetra-tert-butyltricyclo[1.1.0.0(2,4)]butane" "tetrakis(1,1-dimethylethyl)tricyclo[1.1.0.0(2,4)]butane" "tricyclo[1.1.0.02,4]butane,tetrakis(1,1-dimethylethyl)-" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -201310.0;      // J/mol ideal-gas
+    s_298     644.9;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence indicative; notes "Joback runs 40-60 K high here"; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=341960.0"; }
+}

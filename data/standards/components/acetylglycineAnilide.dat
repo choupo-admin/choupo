@@ -1,0 +1,44 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: acetylglycine anilide  (C10H12N2O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        acetylglycineAnilide;
+formula     C10H12N2O2;
+InChIKey    WTMBVEKOTAHGAB-UHFFFAOYSA-N;
+MW          192.218;      // g/mol
+Tc          975.89;      // K
+Pc          34.807;      // bar
+omega       1.0098;      // -
+Tb          731.55;      // K
+HvapTb      72840.1;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.0747853  2328.9033  -159.202);
+    Trange        (200.0  751.5);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1789.4279 -2.02018 0.00079276426);
+    Trange        (200.0  731.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.5912441  0.00107834  0);
+    Trange        (200.0  731.5);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+}

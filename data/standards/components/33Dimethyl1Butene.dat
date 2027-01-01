@@ -1,0 +1,106 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3,3-dimethyl-1-butene  (C6H12)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        33Dimethyl1Butene;
+formula     C6H12;
+CAS         558-37-2;
+InChIKey    PKXHXOTZMFCXSH-UHFFFAOYSA-N;
+MW          84.162;      // g/mol
+Tc          477.40;      // K
+Pc          33.297;      // bar
+omega       0.2468;      // -
+Tb          314.49;      // K
+HvapTb      27988.7;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.9362479  1045.1497  -48.5826);
+    Trange        (200.0  334.5);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1105.3311 -1.8174953 0.0011003173);
+    Trange        (200.0  314.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.573877  0.00215386  0);
+    Trange        (200.0  314.5);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -10.968647;
+        B     842.71387;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  314.5;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.4559484;
+        D     -0.00287043;
+        E     0;
+        Tmin  200.0;
+        Tmax  314.5;
+    }
+}
+surfaceTension
+{
+    A     0.096638361;
+    B     0;
+    Tc    477.40;
+    n     1.88546;
+    Tmin  200.0;
+    Tmax  314.5;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-30.03 0.67966 -0.0004973 1.495e-07);
+    Trange        (200 1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -50490.0;      // J/mol ideal-gas
+    s_298     346.24;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group CH3; count 3; } { group C; count 1; } { group CH2=CH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 3; } { group C; count 1; } { group CH2=CH; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 3; } { group C; count 1; } { group dCH2; count 1; } { group dCH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "3,3-dimethylbut-1-ene" "1-butene, 3,3-dimethyl-" "neohexene" "tert-butylethene" "tert-butylethylene" "tert-hexene" "trimethylvinylmethane" "3,3-dimethylbutene" "2,2-dimethyl-3-butene" "3,3-dimethyl-2-butenyl" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin measured; source "doi:10.1021/je0341357"; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=90320.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

@@ -1,0 +1,108 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1-propoxy-2-ethoxyethane  (C7H16O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        propane12Ethoxyethoxy;
+formula     C7H16O2;
+CAS         18854-31-4;
+InChIKey    MZBACIJSSOHXQA-UHFFFAOYSA-N;
+MW          132.203;      // g/mol
+Tc          584.59;      // K
+Pc          27.014;      // bar
+omega       0.5031;      // -
+Tb          415.30;      // K
+HvapTb      38584.6;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.0787777  1419.6879  -66.7403);
+    Trange        (200.0  435.3);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1195.5061 -1.3697529 0.0006005826);
+    Trange        (200.0  415.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.2226757  0.00138713  0);
+    Trange        (200.0  415.3);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.489227;
+        B     1285.1543;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  415.3;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.392217;
+        D     -0.0020373;
+        E     0;
+        Tmin  200.0;
+        Tmax  415.3;
+    }
+}
+surfaceTension
+{
+    A     0.070268864;
+    B     0;
+    Tc    638.92;
+    n     1.67524;
+    Tmin  200.0;
+    Tmax  415.3;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-9.3059279 0.81004341 -0.00046240201 9.9080352e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -442543.5;      // J/mol ideal gas
+    s_298     491.037;      // J/(mol K) absolute
+    vaporisation { dH_298 45117.9; }
+}
+groups
+{
+    unifac ( { group CH3; count 2; } { group CH2; count 3; } { group CH2O; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 3; } { group CH2O; count 2; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group CH2; count 5; } { group O; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1-(2-ethoxyethoxy)propane" "agn-pc-01xr31" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    dH_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

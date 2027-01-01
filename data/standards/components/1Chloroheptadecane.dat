@@ -1,0 +1,108 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1-chloroheptadecane  (C17H35Cl)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        1Chloroheptadecane;
+formula     C17H35Cl;
+CAS         62016-75-5;
+InChIKey    FGIOHOBVUCNHBY-UHFFFAOYSA-N;
+MW          274.917;      // g/mol
+Tc          776.54;      // K
+Pc          11.998;      // bar
+omega       0.8061;      // -
+Tb          615.50;      // K
+HvapTb      62364.9;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.2143892  2059.9794  -126.044);
+    Trange        (200.0  635.5);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1109.6352 -0.94395622 0.00030788686);
+    Trange        (200.0  615.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.952938  0.00126065  0);
+    Trange        (200.0  615.5);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -12.226907;
+        B     2140.4023;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  615.5;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.5661288;
+        D     -0.00116076;
+        E     0;
+        Tmin  200.0;
+        Tmax  615.5;
+    }
+}
+surfaceTension
+{
+    A     0.05660654;
+    B     0;
+    Tc    946.93;
+    n     1.67043;
+    Tmin  200.0;
+    Tmax  615.5;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-64.435255 1.9036157 -0.0011777827 2.9382356e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -415953.5;      // J/mol ideal gas
+    s_298     862.314;      // J/(mol K) absolute
+    vaporisation { dH_298 118356.5; }
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2; count 15; } { group CH2Cl; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 15; } { group CH2Cl; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH2; count 16; } { group Cl; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1-chloranylheptadecane" "heptadecyl chloride" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence project; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    dH_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

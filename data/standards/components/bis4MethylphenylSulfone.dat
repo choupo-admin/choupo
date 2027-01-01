@@ -1,0 +1,86 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Bis(4-methylphenyl) sulfone  (C14H14O2S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        bis4MethylphenylSulfone;
+formula     C14H14O2S;
+InChIKey    WEAYCYAIVOIUMG-UHFFFAOYSA-N;
+MW          246.324;      // g/mol
+Tb          668.76;      // K
+HvapTb      62350.2;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.0401603  2235.1924  -114.729);
+    Trange        (430.0  688.8);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1580.6727 -1.4166237 0.00045105469);
+    Trange        (430.0  668.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.4828057  0.00141844  0);
+    Trange        (430.0  668.8);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -13.723681;
+        B     2990.1187;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  430.0;
+        Tmax  668.8;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.9356288;
+        D     -0.00017326;
+        E     0;
+        Tmin  430.0;
+        Tmax  668.8;
+    }
+}
+surfaceTension
+{
+    A     0.058097643;
+    B     0;
+    Tc    1028.86;
+    n     1.4097;
+    Tmin  430.0;
+    Tmax  668.8;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -170585.5;      // J/mol ideal gas
+    s_298     524.020;      // J/(mol K) absolute
+    vaporisation { dH_298 112929.0; }
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    dH_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+}

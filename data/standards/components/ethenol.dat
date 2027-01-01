@@ -1,0 +1,108 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: C2H4O  (C2H4O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        ethenol;
+formula     C2H4O;
+CAS         9002-89-5;
+InChIKey    IMROMDMJAWUWLK-UHFFFAOYSA-N;
+MW          44.053;      // g/mol
+Tc          464.24;      // K
+Pc          61.418;      // bar
+omega       0.5308;      // -
+Tb          310.67;      // K
+HvapTb      31145.0;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.4699051  1182.3481  -45.8181);
+    Trange        (200.0  330.7);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1241.6917 -1.5681527 0.00077213025);
+    Trange        (200.0  310.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  3.8856726  0.00278628  0);
+    Trange        (200.0  310.7);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.877173;
+        B     1330.7629;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  310.7;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.3811638;
+        D     -0.00122581;
+        E     0;
+        Tmin  200.0;
+        Tmax  310.7;
+    }
+}
+surfaceTension
+{
+    A     0.068492838;
+    B     0;
+    Tc    477.95;
+    n     1.13601;
+    Tmin  200.0;
+    Tmax  310.7;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-2.7221183 0.23579261 -0.00016157921 4.6479833e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -119959.5;      // J/mol ideal gas
+    s_298     252.492;      // J/(mol K) absolute
+    vaporisation { dH_298 41909.0; }
+}
+groups
+{
+    unifac ( { group CH2=CH; count 1; } { group OH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2=CH; count 1; } { group OH_s; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group dCH2; count 1; } { group dCH; count 1; } { group OH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "polyvinyl alcohol" "hydroxyethene" "hydroxyethylene" "vinyl alcohol" "elvanol" "ethenol, homopolymer" "polyviol" "alkenols" "enol" "enols" "vinylalcohol" "alkotex" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    dH_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

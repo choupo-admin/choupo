@@ -1,0 +1,38 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: urea, O-cyclohexyl-  (C7H14N2O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        ureaOCyclohexyl;
+formula     C7H14N2O;
+InChIKey    DNCUQLUKVHRSHU-UHFFFAOYSA-N;
+MW          142.202;      // g/mol
+Tb          531.15;      // K
+HvapTb      57177.0;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.7588594  2134.1443  -82.153);
+    Trange        (200.0  551.1);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1416.9294 -1.1003291 0.00034081168);
+    Trange        (200.0  531.1);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-14.156597 0.77144407 -0.00045286775 9.6006357e-08);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

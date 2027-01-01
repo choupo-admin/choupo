@@ -1,0 +1,41 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-Sulfobenzoic acid  (C7H6O5S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        2SulfobenzoicAcid;
+formula     C7H6O5S;
+InChIKey    ZMPRRFPMMJQXPP-UHFFFAOYSA-N;
+MW          202.180;      // g/mol
+Tb          655.98;      // K
+HvapTb      76049.1;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.6597291  2346.3381  -151.825);
+    Trange        (420.0  676.0);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (2134.4454 -2.3227277 0.00085946336);
+    Trange        (420.0  656.0);
+}
+surfaceTension
+{
+    A     0.077296111;
+    B     0;
+    Tc    1009.20;
+    n     1.40422;
+    Tmin  420.0;
+    Tmax  656.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

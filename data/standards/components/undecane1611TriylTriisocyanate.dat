@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: undecane-1,6,11-triyl triisocyanate  (C14H21N3O3, CAS 70198-24-2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        undecane1611TriylTriisocyanate;
+formula     C14H21N3O3;
+CAS         70198-24-2;
+InChIKey    VAGFVLBAZGSOAC-UHFFFAOYSA-N;
+MW          279.34;      // g/mol 
+// Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
+groups
+{
+    unifac ( { group CH2; count 10; } { group CH; count 1; } { group NCO; count 3; } );   // NCO is a group of the UNIFAC2 table only
+    joback ( { group CH2; count 10; } { group CH; count 1; } { group dCd; count 3; } { group dO_oth; count 3; } { group Nd; count 3; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1,6,11-triisocyanatoundecane" "undecane, 1,6,11-triisocyanato-" );
+// formation datum unavailable (element entropy missing): dHf_298=-353800.0 dGf_298=None
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

@@ -1,0 +1,51 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: m-Acetylaminoazobenzene  (C14H13N3O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        mAcetylaminoazobenzene;
+formula     C14H13N3O;
+InChIKey    RSXZTAVEWMLATR-UHFFFAOYSA-N;
+MW          239.278;      // g/mol
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1558.6246 -1.3663971 0.0004417311);
+    Trange        (410.0  550.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.6381114  0.00127712  0);
+    Trange        (410.0  550.0);
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.8381714;
+        D     -1.793e-05;
+        E     0;
+        Tmin  410.0;
+        Tmax  550.0;
+    }
+}
+surfaceTension
+{
+    A     0.080752486;
+    B     0;
+    Tc    1153.85;
+    n     2.01057;
+    Tmin  410.0;
+    Tmax  550.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

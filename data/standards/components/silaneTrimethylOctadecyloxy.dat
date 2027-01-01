@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: silane, trimethyl(octadecyloxy)-  (C21H46OSi, CAS 18748-98-6)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        silaneTrimethylOctadecyloxy;
+formula     C21H46OSi;
+CAS         18748-98-6;
+InChIKey    GVPDNFYOFKBFEN-UHFFFAOYSA-N;
+jobackIncomplete   true;   // group atoms do not close the formula
+MW          342.683;      // g/mol 
+// no Joback value: the groups below do not cover the whole molecule
+groups
+{
+    unifac ( { group CH3; count 4; } { group CH2; count 16; } { group CH2O; count 1; } { group Si; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group CH3; count 4; } { group CH2; count 17; } { group O; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "trimethyl(octadecoxy)silane" "trimethyl(octadecyloxy)silane" "1-trimethylsilyloxyoctadecane" "silane,trimethyl(octadecyloxy)-" "1-(trimethylsilyloxy)octadecane;1-octadecyl trimethylsilyl ether; silcare 1m71; stearyloxytrimethylsilane;trimethyl(stearyloxy)silane" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

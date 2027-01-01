@@ -1,0 +1,37 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Dipentaerythritol  (C10H22O7)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        dipentaerythritol;
+formula     C10H22O7;
+CAS         126-58-9;
+InChIKey    TXBCBTDQIULDIA-UHFFFAOYSA-N;
+MW          254.279;      // g/mol
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (2.098 1.3462 -0.0009352 2.556e-07);
+    Trange        (200 1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -1312830.0;      // J/mol ideal-gas
+    s_298     784.36;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group CH2; count 7; } { group C; count 2; } { group OH; count 6; } { group CH2O; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 7; } { group C; count 2; } { group OH_p; count 6; } { group CH2O; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2; count 8; } { group C; count 2; } { group OH; count 6; } { group O; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2-[[2,2-bis(hydroxymethyl)-3-oxidanyl-propoxy]methyl]-2-(hydroxymethyl)propane-1,3-diol" "dipentek" "bis(pentaerythritol)" "1,3-propanediol, 2,2'-[oxybis(methylene)]bis[2-(hydroxymethyl)-" "1,3-propanediol, 2,2'-(oxybis-(methylene)" "2,2,2',2'-tetrakis(hydroxymethyl)-3,3'-oxydipropan-1-ol" "2,2'-(oxybis(methylene))bis(2-(hydroxymethyl)propane-1,3-diol)" "1,3-propanediol, 2,2'-(oxybis(methylene))bis(2-(hydroxymethyl)-" "2,2'-[oxybis(methylene)]bis[2-(hydroxymethyl)propane-1,3-diol]" "dipentaerythritol (8ci)" "txbcbtdqiuldia-uhfffaoysa-" "o505" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-886920.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

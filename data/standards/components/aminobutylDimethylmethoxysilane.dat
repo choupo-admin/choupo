@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: (aminobutyl)dimethylmethoxysilane  (C7H19NOSi, CAS 3663-43-2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        aminobutylDimethylmethoxysilane;
+formula     C7H19NOSi;
+CAS         3663-43-2;
+InChIKey    YQHDQYPKFWETPO-UHFFFAOYSA-N;
+jobackIncomplete   true;   // group atoms do not close the formula
+MW          161.32;      // g/mol 
+// no Joback value: the groups below do not cover the whole molecule
+groups
+{
+    unifac ( { group CH3; count 2; } { group CH2; count 3; } { group CH3O; count 1; } { group CH2NH2; count 1; } { group Si; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group CH3; count 3; } { group CH2; count 4; } { group O; count 1; } { group NH2; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "4-[methoxy(dimethyl)silyl]butan-1-amine" "1-butanamine, 4-(methoxydimethylsilyl)-" "4-aminobutyldimethyl methoxysilane" "1-butanamine,4-(methoxydimethylsilyl)-" "4-aminobutyldimethylmethoxysilane" "butylamine,4-(methoxydimethylsilyl)- (7ci,8ci);(4-aminobutyl)dimethylmethoxysilane;(4-aminobutyl)methoxydimethylsilane;4-(methoxydimethylsilyl)butylamine;" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

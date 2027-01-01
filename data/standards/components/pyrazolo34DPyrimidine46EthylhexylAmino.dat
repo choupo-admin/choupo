@@ -1,0 +1,44 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyrazolo[3,4-d]pyrimidine, 4-(6-ethylhexyl)amino-  (C13H21N5)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        pyrazolo34DPyrimidine46EthylhexylAmino;
+formula     C13H21N5;
+InChIKey    ASPPEEBPWWXYPQ-UHFFFAOYSA-N;
+MW          247.346;      // g/mol
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1483.4752 -1.6231518 0.00065688668);
+    Trange        (200.0  550.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.9402967  0.00101476  0);
+    Trange        (200.0  550.0);
+}
+surfaceTension
+{
+    A     0.10049491;
+    B     0;
+    Tc    1153.85;
+    n     3.0757;
+    Tmin  200.0;
+    Tmax  550.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-43.097644 1.3688109 -0.00084584654 1.9068603e-07);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

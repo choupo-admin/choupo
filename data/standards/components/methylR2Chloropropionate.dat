@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: methyl (r)-(+)-2-chloropropionate  (C4H7ClO2, CAS 77287-29-7)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        methylR2Chloropropionate;
+formula     C4H7ClO2;
+CAS         77287-29-7;
+InChIKey    JLEJCNOTNLZCHQ-GSVOUGTGSA-N;
+MW          122.548;      // g/mol
+Tc          574.09;      // K
+Pc          37.823;      // bar
+omega       0.3777;      // -
+Tb          386.33;      // K
+HvapTb      35902.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (35.87 0.34174 -0.0001228 -1.22e-08);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 2; } { group CHCl; count 1; } { group COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CHCl; count 1; } { group COO; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group CH; count 1; } { group Cl; count 1; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "methyl (2r)-2-chloranylpropanoate" "(r)-(+)-2-chloropropionic acid methyl ester" "(r)-2-chloropropanoic acid methyl ester" "(r)-(+)-methyl (r)-2-chloropropionate" "methyl (r)-2-chloropropionate" "methyl(r)-(+)-2-chloropropionate" "(r)-methyl 2-chloropropanoate" "methyl (2r)-2-chloropropanoate" "methyl (r)-()-2-chloropropionate" "(+)-methyl (r)-2-chloropropionate" "(r)-methyl 2-chloro-propionate" "(2r)-2-chloropropanoic acid methyl ester" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -464190.0;      // J/mol ideal-gas
+    s_298     386.99;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-341940.0"; }
+}

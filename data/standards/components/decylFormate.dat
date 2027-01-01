@@ -1,0 +1,108 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Decyl formate  (C11H22O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        decylFormate;
+formula     C11H22O2;
+CAS         5451-52-5;
+InChIKey    BCLJZFLDSCTULJ-UHFFFAOYSA-N;
+MW          186.295;      // g/mol
+Tc          674.39;      // K
+Pc          20.199;      // bar
+omega       0.7382;      // -
+Tb          508.63;      // K
+HvapTb      52812.5;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.5053483  1898.758  -86.6487);
+    Trange        (200.0  528.6);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1157.3192 -1.0552631 0.00037451878);
+    Trange        (200.0  508.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.5186406  0.00133913  0);
+    Trange        (200.0  508.6);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.705185;
+        B     1653.3883;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  508.6;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.4968154;
+        D     -0.00152638;
+        E     0;
+        Tmin  200.0;
+        Tmax  508.6;
+    }
+}
+surfaceTension
+{
+    A     0.058113197;
+    B     0;
+    Tc    782.51;
+    n     1.48623;
+    Tmin  200.0;
+    Tmax  508.6;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-28.308832 1.2056186 -0.0007260413 1.7057881e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -546191.0;      // J/mol ideal gas
+    s_298     652.314;      // J/(mol K) absolute
+    vaporisation { dH_298 68410.0; }
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2; count 9; } { group HCOO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 9; } { group HCOO; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH2; count 9; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "decyl methanoate" "formic acid, decyl ester" "n-decyl methanoate" "n-decyl formate" "formic acid, decylester" "formic acid decyl ester" "we(10:0/1:0)" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence project; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    dH_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

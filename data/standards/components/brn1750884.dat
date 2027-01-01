@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: brn 1750884  (C10H24N2O2, CAS 3065-46-1)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        brn1750884;
+formula     C10H24N2O2;
+CAS         3065-46-1;
+InChIKey    DMNIJELRGYXPHM-UHFFFAOYSA-N;
+MW          204.314;      // g/mol
+Tc          658.34;      // K
+Pc          20.364;      // bar
+omega       0.7680;      // -
+Tb          498.12;      // K
+HvapTb      46760.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (23.416 1.07528 -0.0005234 7.3e-08);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 2; } { group CH2; count 4; } { group CH2O; count 2; } { group CH3N; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 4; } { group CH2O; count 2; } { group CH3N; count 2; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 4; } { group CH2; count 6; } { group O; count 2; } { group N; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2-[2-[2-(dimethylamino)ethoxy]ethoxy]-n,n-dimethyl-ethanamine" "ethane, bis(2-dimethylaminoethoxy)" "ethanamine, 2,2'-(1,2-ethanediylbis(oxy))bis(n,n-dimethyl-" "ethanamine, 2,2'-[1,2-ethanediylbis(oxy)]bis[n,n-dimethyl-" "bim-0020404.p001" "(2-{2-[2-(dimethylamino)ethoxy]ethoxy}ethyl)dimethylamine" "2,2'-[ethane-1,2-diylbis(oxy)]bis(n,n-dimethylethanamine)" "2-[2-(2-dimethylaminoethyloxy)ethoxy]-n,n-dimethylethanamine" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -379110.0;      // J/mol ideal-gas
+    s_298     600.23;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=44880.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

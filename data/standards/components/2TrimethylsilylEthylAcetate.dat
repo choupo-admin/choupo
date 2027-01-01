@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-(trimethylsilyl)ethyl acetate  (C7H16O2Si, CAS 16046-10-9)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        2TrimethylsilylEthylAcetate;
+formula     C7H16O2Si;
+CAS         16046-10-9;
+InChIKey    LZQFCHRCTZAAER-UHFFFAOYSA-N;
+jobackIncomplete   true;   // group atoms do not close the formula
+MW          160.288;      // g/mol 
+// no Joback value: the groups below do not cover the whole molecule
+groups
+{
+    unifac ( { group CH3; count 3; } { group CH2; count 2; } { group CH3COO; count 1; } { group Si; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group CH3; count 4; } { group CH2; count 2; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2-trimethylsilylethyl ethanoate" "ethanol, 2-(trimethylsilyl)-, acetate" "ethanol, 2-(trimethylsilyl)-, 1-acetate" "2-trimethylsilylethyl acetate" "2-acetoxyethyltrimethylsilane" "acetic acid 2-trimethylsilanyl-ethyl ester" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

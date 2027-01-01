@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-amino-3,4,6-trichlorophenol  (C6H4Cl3NO, CAS 6358-15-2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        2Amino346Trichlorophenol;
+formula     C6H4Cl3NO;
+CAS         6358-15-2;
+InChIKey    QQDKXJSYZGJGKJ-UHFFFAOYSA-N;
+MW          212.454;      // g/mol
+Tc          903.80;      // K
+Pc          50.086;      // bar
+omega       0.8075;      // -
+Tb          643.94;      // K
+HvapTb      70022.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (42.67 0.5533 -0.00049364 1.821e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group ACH; count 1; } { group ACOH; count 1; } { group ACNH2; count 1; } { group ACCl; count 3; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 1; } { group ACOH; count 1; } { group ACNH2; count 1; } { group ACCl; count 3; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group dCH_ring; count 1; } { group dC_ring; count 5; } { group Cl; count 3; } { group OH_phenol; count 1; } { group NH2; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2-azanyl-3,4,6-tris(chloranyl)phenol" "phenol, 2-amino-3,4,6-trichloro-" "2-amino-3,6-trichlorophenol" "phenol,2-amino-3,4,6-trichloro-" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -155790.0;      // J/mol ideal-gas
+    s_298     443.11;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence indicative; notes "Joback runs 40-60 K high here"; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-40800.0"; }
+}

@@ -1,0 +1,40 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: dl-Tryptophan  (C11H12N2O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        dlTryptophan;
+formula     C11H12N2O2;
+InChIKey    QIVBCDIJIAJPQS-UHFFFAOYSA-N;
+MW          204.229;      // g/mol
+Tc          960.62;      // K
+Pc          39.308;      // bar
+omega       1.1582;      // -
+Tb          726.08;      // K
+HvapTb      78111.8;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.3078503  2391.5117  -170.192);
+    Trange        (200.0  746.1);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -215390.0;      // J/mol ideal gas
+    s_298     544.322;      // J/(mol K) absolute
+    vaporisation { dH_298 125060.0; }
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    dH_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+}

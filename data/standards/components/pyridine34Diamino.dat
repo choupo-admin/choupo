@@ -1,0 +1,48 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyridine, 3,4-diamino-  (C5H7N3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        pyridine34Diamino;
+formula     C5H7N3;
+InChIKey    OYTKINVCDFNREN-UHFFFAOYSA-N;
+MW          109.132;      // g/mol
+Tb          631.15;      // K
+HvapTb      72626.3;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.7606774  2374.1626  -131.845);
+    Trange        (500.0  651.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.0034819  0.0015168  0);
+    Trange        (500.0  631.1);
+}
+surfaceTension
+{
+    A     0.080616455;
+    B     0;
+    Tc    971.00;
+    n     1.13778;
+    Tmin  500.0;
+    Tmax  631.1;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-15.183677 0.47907075 -0.00031375513 7.5329499e-08);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

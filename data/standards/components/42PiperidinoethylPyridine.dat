@@ -1,0 +1,106 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyridine, 4-(piperidinoethyl)-  (C12H18N2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        42PiperidinoethylPyridine;
+formula     C12H18N2;
+CAS         13450-67-4;
+InChIKey    ICBUOQBBEUSCAJ-UHFFFAOYSA-N;
+MW          190.290;      // g/mol
+Tc          807.98;      // K
+Pc          29.959;      // bar
+omega       0.5719;      // -
+Tb          576.09;      // K
+HvapTb      54580.8;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.2204694  2067.9061  -85.4519);
+    Trange        (200.0  596.1);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1289.7066 -1.0661041 0.00034336039);
+    Trange        (200.0  576.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.4220431  0.00141399  0);
+    Trange        (200.0  576.1);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -13.395674;
+        B     2628.0347;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  576.1;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.7423258;
+        D     -0.00062421;
+        E     0;
+        Tmin  200.0;
+        Tmax  576.1;
+    }
+}
+surfaceTension
+{
+    A     0.061496712;
+    B     0;
+    Tc    886.29;
+    n     1.20595;
+    Tmin  200.0;
+    Tmax  576.1;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-51.098193 1.1616312 -0.00077843454 2.0803113e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   126660.0;      // J/mol ideal-gas
+    s_298     537.72;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group CH2; count 6; } { group CH2N; count 1; } { group C5H4N; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 1; } { group ACH; count 2; } { group ACCH2; count 1; } { group CH2N; count 1; } { group AC2H2N; count 1; } { group c-CH2; count 4; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2; count 2; } { group CH2_ring; count 5; } { group dCH_ring; count 4; } { group dC_ring; count 1; } { group N; count 1; } { group Nd_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "4-(2-piperidin-1-ylethyl)pyridine" "4-(beta-piperidinoethyl)pyridine" "4-(2-(piperidyl)ethyl)pyridine" "pyridine, 4-(2-piperidinoethyl)-" "4-[2-(piperidin-1-yl)ethyl]pyridine" "pyridine, 4-(2-(1-piperidinyl)ethyl)-" "pyridine, 4-[2-(1-piperidinyl)ethyl]-" "4-(2-(piperidin-1-yl)ethyl)pyridine" "1-(2-(4-pyridinyl)ethyl)piperidine" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=394660.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

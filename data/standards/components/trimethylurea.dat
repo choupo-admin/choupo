@@ -1,0 +1,106 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: N,N,N'-trimethylurea  (C4H10N2O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        trimethylurea;
+formula     C4H10N2O;
+CAS         632-14-4;
+InChIKey    COSWCAGTKRUTQV-UHFFFAOYSA-N;
+MW          102.137;      // g/mol
+Tc          726.19;      // K
+Pc          42.831;      // bar
+omega       0.5481;      // -
+Tb          501.22;      // K
+HvapTb      47566.1;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.0649663  1666.1259  -90.7723);
+    Trange        (350.0  521.2);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1315.5604 -1.0910056 0.00034648007);
+    Trange        (350.0  501.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.7763466  0.00176731  0);
+    Trange        (350.0  501.2);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -12.659493;
+        B     2132.2368;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  350.0;
+        Tmax  501.2;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.2847534;
+        D     -0.00148513;
+        E     0;
+        Tmin  350.0;
+        Tmax  501.2;
+    }
+}
+surfaceTension
+{
+    A     0.055192786;
+    B     0;
+    Tc    771.11;
+    n     0.923393;
+    Tmin  350.0;
+    Tmax  501.2;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-0.020988576 0.50250048 -0.00026670992 4.3248028e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -117470.0;      // J/mol ideal-gas
+    s_298     395.25;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group CH3NH; count 1; } { group CON_CH3_2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3NH; count 1; } { group AM_CH3_2; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 3; } { group CdO; count 1; } { group NH; count 1; } { group N; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1,1,3-trimethylurea" "n,n,n'-trimethylurea" "urea, trimethyl-" "n,n'-dimethyl-n-methylurea" "n,n',n'-trimethylurea" "trimethylharnstoff [german]" "urea, n,n,n'-trimethyl-" "urea, 1,1,3-trimethyl-" "trimethylharnstoff" "1,3-trimethylurea" "n,n'-trimethylurea" "urea,1,3-trimethyl-" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=54050.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

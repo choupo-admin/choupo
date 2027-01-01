@@ -1,0 +1,37 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: dimethyl 2,3,4-tri-o-acetylhexopyranosiduronate  (C14H20O10, CAS 35785-35-4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        dimethyl234TriOAcetylhexopyranosiduronate;
+formula     C14H20O10;
+CAS         35785-35-4;
+InChIKey    WQZLHCDEZYULJJ-UHFFFAOYSA-N;
+MW          348.304;      // g/mol 
+// Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (92.77 1.0646 -9.39e-05 -2.397e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH; count 4; } { group CH3COO; count 3; } { group CH3O; count 1; } { group CH-O; count 1; } { group COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group CH3; count 5; } { group CH_ring; count 5; } { group O; count 1; } { group O_ring; count 1; } { group COO; count 4; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "methyl 3,4,5-triacetyloxy-6-methoxy-oxane-2-carboxylate" "agn-pc-00ivdw" "alpha-d-galactopyranosiduronic acid, methyl methyl ester, triacetate" "methyl 3,4,5-triacetyloxy-6-methoxyoxane-2-carboxylate" "methyl(methyl 2,3,4-tri-o-acetyl-beta-d-glucopyranosid)uronate" ".alpha.-d-galactopyranosiduronic acid,methyl methyl ester,triacetate" "methyl(methyl 2,3,4-tri-o-acetyl-.alpha.-d-mannopyranoside)uronate" "methyl (2s,3r,4s,5r,6s)-3,4,5-triacetyloxy-6-methoxyoxane-2-carboxylate" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -1892670.0;      // J/mol ideal-gas
+    s_298     666.49;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-1371990.0"; }
+}

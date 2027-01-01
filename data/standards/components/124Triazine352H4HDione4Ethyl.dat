@@ -1,0 +1,20 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,2,4-Triazine-3,5(2H,4H)-dione, 4-ethyl-  (C5H7N3O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        124Triazine352H4HDione4Ethyl;
+formula     C5H7N3O2;
+InChIKey    KQTUTBMZVOWQPV-UHFFFAOYSA-N;
+MW          141.130;      // g/mol
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (8.7307306 0.53757846 -0.00030350831 4.8829074e-08);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

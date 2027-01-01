@@ -1,0 +1,37 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3-methyl-1,1,2,2-tetracyanocyclohex-4-ene  (C11H8N4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        3Methyl1122Tetracyanocyclohex4Ene;
+formula     C11H8N4;
+InChIKey    VQCBYCIFFNDHIQ-UHFFFAOYSA-N;
+MW          196.213;      // g/mol
+Tc          789.22;      // K
+Pc          22.483;      // bar
+omega       0.9462;      // -
+Tb          605.40;      // K
+HvapTb      39082.1;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.017716  1628.7717  -64.6346);
+    Trange        (200.0  625.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.3917601  0.00149402  0);
+    Trange        (200.0  605.4);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+}

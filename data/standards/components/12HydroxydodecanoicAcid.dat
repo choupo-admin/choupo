@@ -1,0 +1,38 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 12-hydroxydodecanoic acid  (C12H24O3, CAS 505-95-3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        12HydroxydodecanoicAcid;
+formula     C12H24O3;
+CAS         505-95-3;
+InChIKey    ZDHCZVWCTKTBRY-UHFFFAOYSA-N;
+MW          216.321;      // g/mol 
+// Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (1.871 1.2286 -0.000732 1.694e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH2; count 11; } { group OH; count 1; } { group COOH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 11; } { group OH_p; count 1; } { group COOH; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2; count 11; } { group OH; count 1; } { group COOH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "12-oxidanyldodecanoic acid" "12-hydroxylauric acid" "omega-hydroxydodecanoic acid" "12-hydroxy-dodecanoic acid" "dodecanoic acid, 12-hydroxy-" "12-hydroxydodecanoate" "omega-hydroxydodecanoate" "12h" "12-hydroxylaurate" "omega-oh lauric acid" "12-hydroxy lauric acid" "omega hydroxy dodecanoate" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -793510.0;      // J/mol ideal-gas
+    s_298     727.44;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-430570.0"; }
+}

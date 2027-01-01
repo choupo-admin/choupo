@@ -1,0 +1,24 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: methanesulfonic acid, α-hydroxy-α-(6-methyl-2-pyridyl)-  (C7H9NO4S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        methanesulfonicAcidHydroxy6Methyl2Pyridyl;
+formula     C7H9NO4S;
+InChIKey    ZSPWGKQKQVEVJO-UHFFFAOYSA-N;
+MW          203.212;      // g/mol
+Tb          734.30;      // K
+HvapTb      66156.6;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.8233049  2274.0656  -138.62);
+    Trange        (200.0  754.3);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+}

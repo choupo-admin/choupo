@@ -1,0 +1,38 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: (z)-octadec-9-en-1-amine;octadecyl 2-methylprop-2-enoate;prop-2-enoic acid  (C43H83NO4, CAS 167078-20-8)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        zOctadec9En1AmineOctadecyl2Methylprop2EnoateProp2EnoicAcid;
+formula     C43H83NO4;
+CAS         167078-20-8;
+InChIKey    WMZRSTFCRPCCQD-MEILSSRFSA-N;
+MW          678.14;      // g/mol 
+// Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (62.082 3.71426 -0.0016391 1.32e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 3; } { group CH2; count 31; } { group CH2=CH; count 1; } { group CH=CH; count 1; } { group CH2=C; count 1; } { group CH2NH2; count 1; } { group COOH; count 1; } { group COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 3; } { group CH2; count 31; } { group CH2=CH; count 1; } { group CH=CH; count 1; } { group CH2=C; count 1; } { group CH2NH2; count 1; } { group COOH; count 1; } { group COO; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 3; } { group CH2; count 32; } { group dCH2; count 2; } { group dCH; count 3; } { group dC; count 1; } { group COOH; count 1; } { group COO; count 1; } { group NH2; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2-propenoic acid, 2-methyl-, octadecyl ester, polymer with 2-propenoic acid, compd. with (9z)-9-octadecen-1-amine" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -1429560.0;      // J/mol ideal-gas
+    s_298     2182.36;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-238820.0"; }
+}

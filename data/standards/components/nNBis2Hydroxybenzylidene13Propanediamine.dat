@@ -1,0 +1,51 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: N,N'-bis(2-hydroxybenzylidene)-1,3-propanediamine  (C17H18N2O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        nNBis2Hydroxybenzylidene13Propanediamine;
+formula     C17H18N2O2;
+InChIKey    KLDZYURQCUYZBL-UHFFFAOYSA-N;
+MW          282.343;      // g/mol
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1538.8276 -1.39366 0.00045987284);
+    Trange        (430.0  550.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.9327952  0.00099386  0);
+    Trange        (430.0  550.0);
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.7669502;
+        D     -0.00012694;
+        E     0;
+        Tmin  430.0;
+        Tmax  550.0;
+    }
+}
+surfaceTension
+{
+    A     0.076326797;
+    B     0;
+    Tc    1153.85;
+    n     2.01117;
+    Tmin  430.0;
+    Tmax  550.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

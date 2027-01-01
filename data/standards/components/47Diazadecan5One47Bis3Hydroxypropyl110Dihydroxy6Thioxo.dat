@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4,7-Diazadecan-5-one, 4,7-bis(3-hydroxypropyl)-1,10-dihydroxy-6-thioxo-  (C14H28N2O5S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        47Diazadecan5One47Bis3Hydroxypropyl110Dihydroxy6Thioxo;
+formula     C14H28N2O5S;
+InChIKey    ILJZKEHOGIUQBQ-UHFFFAOYSA-N;
+MW          336.447;      // g/mol
+surfaceTension
+{
+    A     0.31598664;
+    B     0;
+    Tc    1153.85;
+    n     5.25562;
+    Tmin  200.0;
+    Tmax  550.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+}

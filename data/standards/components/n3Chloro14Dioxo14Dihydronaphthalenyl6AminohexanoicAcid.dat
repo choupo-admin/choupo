@@ -1,0 +1,58 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: N-(3-chloro-1,4-dioxo-1,4-dihydronaphthalenyl)-6-aminohexanoic acid  (C16H16ClNO4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        n3Chloro14Dioxo14Dihydronaphthalenyl6AminohexanoicAcid;
+formula     C16H16ClNO4;
+InChIKey    WUGRHAUOXYTNOA-UHFFFAOYSA-N;
+MW          321.757;      // g/mol
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1724.767 -1.7677274 0.00064730025);
+    Trange        (390.0  550.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  6.2217515  0.00055419  0);
+    Trange        (390.0  550.0);
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.4469068;
+        D     -0.00080966;
+        E     0;
+        Tmin  390.0;
+        Tmax  550.0;
+    }
+}
+surfaceTension
+{
+    A     0.0966823;
+    B     0;
+    Tc    1153.85;
+    n     2.80447;
+    Tmin  390.0;
+    Tmax  550.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-24.993291 1.4577483 -0.0010106043 2.7334895e-07);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

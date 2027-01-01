@@ -1,0 +1,64 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: aconitic acid  (C6H6O6)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        1Propene123TricarboxylicAcid;
+formula     C6H6O6;
+CAS         4023-65-8;
+InChIKey    GTZCVFVGUGFEME-UHFFFAOYSA-N;
+MW          174.108;      // g/mol
+Tc          853.84;      // K
+Pc          46.277;      // bar
+omega       1.5554;      // -
+Tb          662.68;      // K
+HvapTb      84239.3;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.9037084  2394.3342  -173.844);
+    Trange        (470.0  682.7);
+}
+surfaceTension
+{
+    A     0.069112942;
+    B     0;
+    Tc    1019.51;
+    n     1.23322;
+    Tmin  470.0;
+    Tmax  662.7;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (45.858716 0.49037243 -0.00026298739 3.5564818e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -1110550.0;      // J/mol ideal-gas
+    s_298     538.36;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group CH2; count 1; } { group CH=C; count 1; } { group COOH; count 3; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 1; } { group CH=C; count 1; } { group COOH; count 3; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2; count 1; } { group dCH; count 1; } { group dC; count 1; } { group COOH; count 3; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "prop-1-ene-1,2,3-tricarboxylic acid" "(1z)-1-propene-1,2,3-tricarboxylic acid" "1-propene-1,2,3-tricarboxylic acid, (1e)-" "1-propene-1,2,3-tricarboxylic acid, (1z)-" "trans-aconitic acid, reag" "trans-aconitic acid, 85%" "propene-trans-1,2,3-tricarboxylic acid" "1-propene-1,2,3-tricarboxylicacid, (1e)-" "1-propene-1,2,3-tricarboxylicacid, (e)- (8ci);aconitic acid, trans- (6ci);(1e)-prop-1-ene-1,2,3-tricarboxylic acid;(e)-1-propene-1,2,3-tricarboxylicacid;(e)-aconitic acid;trans-1-propene-1,2,3-tricarboxylic acid;" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-960420.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

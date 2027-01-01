@@ -1,0 +1,64 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: L-γ-Carboxyglutamic acid  (C6H9NO6)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        gCarboxyglutamicAcid;
+formula     C6H9NO6;
+CAS         53861-57-7;
+InChIKey    UHBYWPGGCSDKFX-VKHMYHEASA-N;
+MW          191.139;      // g/mol
+Tc          861.36;      // K
+Pc          47.301;      // bar
+omega       1.7777;      // -
+Tb          678.90;      // K
+HvapTb      87072.6;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.8994076  2426.9179  -182.974);
+    Trange        (450.0  698.9);
+}
+surfaceTension
+{
+    A     0.081872881;
+    B     0;
+    Tc    1044.46;
+    n     1.54848;
+    Tmin  450.0;
+    Tmax  678.9;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (53.773128 0.57267885 -0.00025118611 6.2054298e-09);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -1194750.0;      // J/mol ideal-gas
+    s_298     581.65;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group CH2; count 1; } { group CH; count 1; } { group CHNH2; count 1; } { group COOH; count 3; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 1; } { group CH; count 1; } { group CHNH2; count 1; } { group COOH; count 3; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2; count 1; } { group CH; count 2; } { group COOH; count 3; } { group NH2; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "(3s)-3-azanylpropane-1,1,3-tricarboxylic acid" "gamma-carboxy-glutamic acid" "gamma-carboxyglutamic acid" "(3s)-3-aminopropane-1,1,3-tricarboxylic acid" "l-gla-oh" "h-l-gla-oh" "gamma-carboxy-l-glutamic acid" "gamma-carboxy-glutamic acid zwitterion" "(3s)-3-amino-1,1,3-propanetricarboxylic acid" "(s)-3-aminopropane-1,1,3-tricarboxylic acid" "1,1,3-propanetricarboxylicacid, 3-amino-, (3s)-" "1,1,3-propanetricarboxylicacid, 3-amino-, (r)-; d-g-carboxyglutamic acid; g-carboxy-d-glutamic acid" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-970520.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

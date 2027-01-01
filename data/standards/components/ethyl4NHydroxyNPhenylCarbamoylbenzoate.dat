@@ -1,0 +1,68 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Ethyl 4-(N-hydroxy-N-phenyl)carbamoylbenzoate  (C16H15NO4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        ethyl4NHydroxyNPhenylCarbamoylbenzoate;
+formula     C16H15NO4;
+InChIKey    ZAUOPTFNNGTMFK-UHFFFAOYSA-N;
+MW          285.299;      // g/mol
+Tc          876.37;      // K
+Pc          26.325;      // bar
+omega       1.4091;      // -
+Tb          694.58;      // K
+HvapTb      72846.7;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.3802246  2426.2748  -139.938);
+    Trange        (200.0  714.6);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1585.2195 -1.3961852 0.0004584947);
+    Trange        (200.0  694.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.7270565  0.00128845  0);
+    Trange        (200.0  694.6);
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.8836012;
+        D     -0.00010894;
+        E     0;
+        Tmin  200.0;
+        Tmax  694.6;
+    }
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -347550.5;      // J/mol ideal gas
+    s_298     616.772;      // J/(mol K) absolute
+    vaporisation { dH_298 133868.0; }
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    dH_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+}

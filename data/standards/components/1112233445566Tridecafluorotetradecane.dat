@@ -1,0 +1,75 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,1,1,2,2,3,3,4,4,5,5,6,6-tridecafluorotetradecane  (C14H17F13)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        1112233445566Tridecafluorotetradecane;
+formula     C14H17F13;
+InChIKey    WRYIIOKOQSICTB-UHFFFAOYSA-N;
+MW          432.2692;      // g/mol
+Tc          626.82;      // K
+Pc          10.871;      // bar
+omega       0.7440;      // -
+Tb          497.59;      // K
+HvapTb      48843.0;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.2012366  1708.2755  -90.421);
+    Trange        (270.0  517.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  6.0332222  0.00099615  0);
+    Trange        (270.0  497.6);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.667845;
+        B     1691.3684;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  270.0;
+        Tmax  497.6;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -2.2421624;
+        D     -0.00064793;
+        E     0;
+        Tmin  270.0;
+        Tmax  497.6;
+    }
+}
+surfaceTension
+{
+    A     0.038425845;
+    B     0;
+    Tc    765.52;
+    n     1.14262;
+    Tmin  270.0;
+    Tmax  497.6;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

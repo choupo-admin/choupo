@@ -1,0 +1,27 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-Pyrazinecarbaldehyde, 3-amino-4,5-dihydro-5-oxo-  (C5H5N3O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        2Pyrazinecarbaldehyde3Amino45Dihydro5Oxo;
+formula     C5H5N3O2;
+InChIKey    LZGYKPDLRMBIKV-UHFFFAOYSA-N;
+MW          139.114;      // g/mol
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.1947331  0.00144627  0);
+    Trange        (200.0  550.0);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (6.4385595 0.47692143 -0.00029249681 5.5553182e-08);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

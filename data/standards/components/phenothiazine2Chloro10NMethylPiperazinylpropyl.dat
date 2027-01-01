@@ -1,0 +1,51 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: phenothiazine, 2-chloro-10-(N-methyl)piperazinylpropyl-  (C20H24ClN3S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        phenothiazine2Chloro10NMethylPiperazinylpropyl;
+formula     C20H24ClN3S;
+InChIKey    WIKYUJGCLQQFNW-UHFFFAOYSA-N;
+MW          373.943;      // g/mol
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1448.4001 -1.1740747 0.0003747471);
+    Trange        (200.0  550.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  6.1547785  0.00086063  0);
+    Trange        (200.0  550.0);
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.9880936;
+        D     -3.397e-05;
+        E     0;
+        Tmin  200.0;
+        Tmax  550.0;
+    }
+}
+surfaceTension
+{
+    A     0.09279147;
+    B     0;
+    Tc    1153.85;
+    n     2.987;
+    Tmin  200.0;
+    Tmax  550.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

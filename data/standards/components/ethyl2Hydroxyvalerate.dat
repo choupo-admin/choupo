@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: ethyl 2-hydroxyvalerate  (C7H14O3, CAS 6938-26-7)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        ethyl2Hydroxyvalerate;
+formula     C7H14O3;
+CAS         6938-26-7;
+InChIKey    MQGTZMCASHTGBJ-UHFFFAOYSA-N;
+MW          146.186;      // g/mol
+Tc          679.88;      // K
+Pc          31.385;      // bar
+omega       0.9507;      // -
+Tb          509.72;      // K
+HvapTb      54874.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (25.543 0.65394 -0.000296 2.43e-08);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 2; } { group CH2; count 3; } { group CH; count 1; } { group OH; count 1; } { group COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 3; } { group CH; count 1; } { group COO; count 1; } { group OH_s; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group CH2; count 3; } { group CH; count 1; } { group OH; count 1; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "ethyl 2-oxidanylpentanoate" "ethyl 2-hydroxypentanoate" "dl-2-hydroxypentanoic acid ethyl ester" "dl-alpha-hydroxyvaleric acid ethyl ester" "ethyl dl-2-hydroxyvalerate" "ethyl dl -2-hydroxyvalerate" "ethyl (+/-)-2-hydroxyvalerate" "2-hydroxyvaleric acid ethyl ester" "2-hydroxypentanoic acid ethyl ester" "dl -2-hydroxypentanoic acid ethyl ester" "pentanoic acid, 2-hydroxy-, ethyl ester" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -662600.0;      // J/mol ideal-gas
+    s_298     521.31;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-441570.0"; }
+}

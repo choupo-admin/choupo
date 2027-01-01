@@ -1,0 +1,47 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,1':4',1'':4'',1''':4''',1''''-quinquephenyl  (C30H22)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        pQuinquephenyl;
+formula     C30H22;
+CAS         3073-05-0;
+InChIKey    OMCUOJTVNIHQTI-UHFFFAOYSA-N;
+MW          382.506;      // g/mol
+surfaceTension
+{
+    A     0.044397288;
+    B     0;
+    Tc    1153.85;
+    n     1.63579;
+    Tmin  700.0;
+    Tmax  730.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-151.01 2.2808 -0.00156308 3.986e-07);
+    Trange        (200 1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   485710.0;      // J/mol ideal-gas
+    s_298     773.96;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group ACH; count 22; } { group AC; count 8; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 22; } { group AC; count 8; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group dCH_ring; count 22; } { group dC_ring; count 8; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1,4-bis(4-phenylphenyl)benzene" "1,1':4',1'':4'',1''':4''',1''''-quinquephenyl" "p-pentaphenyl" "1-phenyl-4-[4-(4-phenylphenyl)phenyl]benzene" "1,1'':4'',1''':4''',1''''-quinquephenyl" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=734880.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

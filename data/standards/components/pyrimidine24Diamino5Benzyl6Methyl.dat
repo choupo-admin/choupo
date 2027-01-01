@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyrimidine, 2,4-diamino-5-benzyl-6-methyl-  (C12H14N4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        pyrimidine24Diamino5Benzyl6Methyl;
+formula     C12H14N4;
+InChIKey    XUVFLMZAMCGKSH-UHFFFAOYSA-N;
+MW          214.272;      // g/mol
+surfaceTension
+{
+    A     0.14988702;
+    B     0;
+    Tc    1153.85;
+    n     3.43523;
+    Tmin  200.0;
+    Tmax  550.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+}

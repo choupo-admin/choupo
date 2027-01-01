@@ -1,0 +1,106 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,3,6-trifluoroaniline  (C6H4F3N)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        236Trifluoroaniline;
+formula     C6H4F3N;
+CAS         67815-56-9;
+InChIKey    RGUGZPYYMOAJLO-UHFFFAOYSA-N;
+MW          147.099;      // g/mol
+Tc          625.43;      // K
+Pc          39.755;      // bar
+omega       0.5417;      // -
+Tb          433.67;      // K
+HvapTb      42719.5;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.3438607  1586.1806  -68.0355);
+    Trange        (200.0  453.7);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1860.3589 -1.8042492 0.00068806624);
+    Trange        (200.0  433.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.892451  0.00144923  0);
+    Trange        (200.0  433.7);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.959294;
+        B     1764.7115;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  433.7;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.7765624;
+        D     -0.00100798;
+        E     0;
+        Tmin  200.0;
+        Tmax  433.7;
+    }
+}
+surfaceTension
+{
+    A     0.07904943;
+    B     0;
+    Tc    667.19;
+    n     1.35188;
+    Tmin  200.0;
+    Tmax  433.7;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (31.19 0.4137 -0.00022528 3.88e-08);
+    Trange        (200 1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -519590.0;      // J/mol ideal-gas
+    s_298     411.48;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group ACH; count 2; } { group ACNH2; count 1; } { group ACF; count 3; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 2; } { group ACNH2; count 1; } { group ACF; count 3; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group dCH_ring; count 2; } { group dC_ring; count 4; } { group F; count 3; } { group NH2; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2,3,6-tris(fluoranyl)aniline" "2,3,6-trifluorophenylamine" "benzenamine, 2,3,6-trifluoro-" "2,3,6-trifluoro-phenylamine" "benzenamine, 2,3,6-trifluoro- (9ci)" "s985" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-434820.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

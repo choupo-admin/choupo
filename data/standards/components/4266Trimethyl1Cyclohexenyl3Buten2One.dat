@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4-(2,6,6-trimethyl-1-cyclohexenyl)-3-buten-2-one  (C13H20O, CAS 79-77-6)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        4266Trimethyl1Cyclohexenyl3Buten2One;
+formula     C13H20O;
+CAS         79-77-6;
+InChIKey    PSQYTAPXSHCGMF-UHFFFAOYSA-N;
+MW          192.302;      // g/mol
+Tc          803.16;      // K
+Pc          22.784;      // bar
+omega       0.5551;      // -
+Tb          583.98;      // K
+HvapTb      52130.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-94.97 1.46988 -0.0012153 4.4386e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 3; } { group CH2; count 3; } { group C; count 1; } { group CH=CH; count 1; } { group CH3CO; count 1; } { group C=C; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 3; } { group CH=CH; count 1; } { group CH3CO; count 1; } { group C=C; count 1; } { group c-CH2; count 3; } { group c-C; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 4; } { group dCH; count 2; } { group CH2_ring; count 3; } { group C_ring; count 1; } { group dC_ring; count 2; } { group CdO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "4-(2,6,6-trimethylcyclohexen-1-yl)but-3-en-2-one" "beta-jonone" "beta-irisone" "(z)-4-(2,6,6-trimethyl-1-cyclohexen-1-yl)-3-buten-2-one" "agn-pc-00s3g5" "3-buten-2-one, 4-(2,6,6-trimethyl-1-cyclohexen-1-yl)-, (3e)-" "3-buten-2-one, 4-(2,2,6-trimethylcyclohexenyl)-" "4-(2,6,6-trimethyl-cyclohex-1-enyl)-but-3-en-2-one" "3-buten-2-one,4-(2,6,6-trimethyl-1-cyclohexen-1-yl)-, (3z)-" "3-buten-2-one,4-(2,6,6-trimethyl-1-cyclohexen-1-yl)-, (z)-; (z)-b-ionone; cis-b-ionone" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -202610.0;      // J/mol ideal-gas
+    s_298     671.81;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=39540.0"; }
+}

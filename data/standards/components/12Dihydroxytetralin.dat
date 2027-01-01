@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,2-dihydroxytetralin  (C10H12O2, CAS 14211-53-1)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        12Dihydroxytetralin;
+formula     C10H12O2;
+CAS         14211-53-1;
+InChIKey    KMQJJAOZMONGLS-UHFFFAOYSA-N;
+MW          164.204;      // g/mol
+Tc          851.12;      // K
+Pc          41.303;      // bar
+omega       1.3063;      // -
+Tb          650.76;      // K
+HvapTb      73926.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-64.65 0.9982 -0.00066356 1.692e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH2; count 1; } { group CH; count 1; } { group ACH; count 4; } { group ACCH2; count 1; } { group ACCH; count 1; } { group OH; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 4; } { group AC; count 2; } { group c-CH2; count 2; } { group c-CH; count 2; } { group OH_s; count 2; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2_ring; count 2; } { group CH_ring; count 2; } { group dCH_ring; count 4; } { group dC_ring; count 2; } { group OH; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1,2,3,4-tetrahydronaphthalene-1,2-diol" "trans-tetralin-1,2-diol" "1,2-naphthalenediol, 1,2,3,4-tetrahydro-, trans-" "cis-tetralin-1,2-diol" "1,2,3,4-tetrahydro-1,2-naphthalenediol" "1,2-naphthalenediol, 1,2,3,4-tetrahydro-, cis-" "1,2-naphthalenediol, 1,2,3,4-tetrahydro-" "1,2-dihydroxy-1,2,3,4-tetrahydronaphthalene" "trans-1,2,3,4-tetrahydro-1,2-naphthalenediol" "1,2-naphthalenediol, 1,2,3,4-tetrahydro-, (1r-cis)-" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -282830.0;      // J/mol ideal-gas
+    s_298     422.0;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence indicative; notes "Joback runs 40-60 K high here"; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-96600.0"; }
+}

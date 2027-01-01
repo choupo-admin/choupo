@@ -31,6 +31,7 @@
 
 name        phenylalanine;
 formula     C9H11NO2;
+InChIKey    COLNVLDHVKWLRT-QMMMGPOBSA-N;
 MW          165.192;            // kg/kmol
 
 reviewStatus interim;          // transcribed; not yet read back by a curator
@@ -53,8 +54,15 @@ solidHeatCapacity
     check         { T 298.15 K; value 201.7 J/mol/K; tolerance 0.00025; }   // printed there
 }
 
+groups
+{
+    unifac ( { group ACH; count 5; } { group ACCH2; count 1; } { group CHNH2; count 1; } { group COOH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 5; } { group ACCH2; count 1; } { group CHNH2; count 1; } { group COOH; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2; count 1; } { group CH; count 1; } { group dCH_ring; count 5; } { group dC_ring; count 1; } { group COOH; count 1; } { group NH2; count 1; } );   // the fragmentation (RDKit, from SMILES) of the molecule
+}
 provenance
 {
+    groups { origin definition; method "groups cut from the molecular structure"; }
     dHf_298
     {
         origin        literature;

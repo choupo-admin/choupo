@@ -1,0 +1,24 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: (1-aminoethyl)phosphonic acid  (C2H8NO3P)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        1AminoethylPhosphonicAcid;
+formula     C2H8NO3P;
+InChIKey    UIQSKEDQPSEGAU-UHFFFAOYSA-N;
+MW          125.064;      // g/mol
+Tb          640.19;      // K
+HvapTb      72814.8;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.6716127  2345.9481  -137.404);
+    Trange        (200.0  660.2);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+}

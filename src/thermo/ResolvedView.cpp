@@ -740,11 +740,12 @@ void print(std::ostream& os, const std::string& title, const ThermoPackage& pkg,
         for (std::size_t i = 0; i < n; ++i)
         {
             const Component& c = pkg.comp(i);
-            if (!c.hasVaporPressure()) { d.push_back(c.name() + (c.isGasOnly()      // C458
+            if (!c.recordsVaporPressure()) { d.push_back(c.name() + (c.isGasOnly()      // C458
                 ? " [vaporPressure]: none (gas-only: a non-condensable, K = ThermoPackage::kNoLiquidK)"
                 : c.isGasData()
                 ? " [vaporPressure]: none (gasData: ideal-gas data only, no liquid model -- a liquid property of it is refused by name)"
-                : " [vaporPressure]: none (nonvolatile)")); continue; }
+                : c.isNonvolatile() ? " [vaporPressure]: none (nonvolatile)"
+                : " [vaporPressure]: none in the record (a step that asks for it is refused by name)")); continue; }
             d.push_back(lawText(c, "vaporPressure"));
             if (!otherLaws(c, "vaporPressure").empty()) d.push_back(otherLaws(c, "vaporPressure"));
             vpTypes.insert(c.lawChoice("vaporPressure").type);

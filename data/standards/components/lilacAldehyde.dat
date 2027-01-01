@@ -1,0 +1,51 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: lilac aldehyde  (C10H16O2, CAS 81967-88-6)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        lilacAldehyde;
+formula     C10H16O2;
+CAS         81967-88-6;
+InChIKey    YPZQHCLBLRWNMJ-LPEHRKFASA-N;
+MW          168.236;      // g/mol
+Tc          721.72;      // K
+Pc          28.566;      // bar
+omega       0.5115;      // -
+Tb          511.10;      // K
+HvapTb      46823.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-86.69 1.30834 -0.00113 4.232e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 2; } { group CH2; count 2; } { group CH; count 1; } { group C; count 1; } { group CH2=CH; count 1; } { group CHO; count 1; } { group CH-O; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group CH3; count 2; } { group CH; count 1; } { group dCH2; count 1; } { group dCH; count 1; } { group CH2_ring; count 2; } { group CH_ring; count 1; } { group C_ring; count 1; } { group O_ring; count 1; } { group OdCH_al; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "(2r)-2-[(2s,5s)-5-ethenyl-5-methyl-oxolan-2-yl]propanal" "(2r)-2-[(2s,5s)-5-vinyl-5-methyl-oxolan-2-yl]propanal" "(2r,2's,5's)-lilac aldehyde" "lilac aldehyde, (2r,2's,5's)-" "(2r)-2-[(2s,5s)-5-ethenyl-5-methyloxolan-2-yl]propanal" "(2r)-2-[(2s,5s)-5-ethenyl-5-methyltetrahydrofuran-2-yl]propanal" "(2r)-2-[(2s,5s)-5-methyl-5-vinyltetrahydrofuran-2-yl]propanal" "2-furanacetaldehyde, 5-ethenyltetrahydro-alpha,5-dimethyl-, (2s-(2alpha(s*),5beta))-" "2-furanacetaldehyde, 5-ethenyltetrahydro-alpha,5-dimethyl-, (alphar,2s,5s)-" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -291780.0;      // J/mol ideal-gas
+    s_298     475.48;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-43570.0"; }
+}

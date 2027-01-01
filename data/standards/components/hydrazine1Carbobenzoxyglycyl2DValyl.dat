@@ -1,0 +1,30 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: hydrazine, 1-carbobenzoxyglycyl-2-(D-valyl)-  (C15H22N4O4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        hydrazine1Carbobenzoxyglycyl2DValyl;
+formula     C15H22N4O4;
+InChIKey    LOWQTTGBZQUIDP-CYBMUJFWSA-N;
+MW          322.365;      // g/mol
+Tc          436.73;      // K
+Pc          23.025;      // bar
+omega       1.5696;      // -
+Tb          353.07;      // K
+HvapTb      20746.1;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (2.7229985  849.3761  -40.485);
+    Trange        (200.0  373.1);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+}

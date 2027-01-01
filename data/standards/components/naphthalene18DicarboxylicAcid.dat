@@ -1,0 +1,66 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,8-Naphthalenedicarboxylic acid  (C12H8O4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        naphthalene18DicarboxylicAcid;
+formula     C12H8O4;
+CAS         518-05-8;
+InChIKey    HRRDCWDFRIJIQZ-UHFFFAOYSA-N;
+MW          216.192;      // g/mol
+Tc          966.58;      // K
+Pc          36.910;      // bar
+omega       1.3000;      // -
+Tb          743.62;      // K
+HvapTb      76830.6;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.1653583  2384.1177  -170.464);
+    Trange        (540.0  763.6);
+}
+surfaceTension
+{
+    A     0.061437003;
+    B     0;
+    Tc    1144.03;
+    n     1.5496;
+    Tmin  540.0;
+    Tmax  743.6;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -587896.0;      // J/mol ideal gas
+    s_298     474.634;      // J/(mol K) absolute
+    vaporisation { dH_298 129769.0; }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-35.57 1.0438 -0.00080804 2.444e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group ACH; count 6; } { group AC; count 4; } { group COOH; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 6; } { group AC; count 4; } { group COOH; count 2; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group dCH_ring; count 6; } { group dC_ring; count 4; } { group COOH; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1,8-naphthalenedicarboxylic acid" "naphthalic acid" "1,8-naphthalic acid" "1,8-naphthalenedicarboxylicacid" "1209-84-3 (potassium)" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    dH_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

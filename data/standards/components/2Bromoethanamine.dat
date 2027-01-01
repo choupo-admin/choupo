@@ -1,0 +1,94 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: ethane, 1-amino-2-bromo-  (C2H6BrN)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        2Bromoethanamine;
+formula     C2H6BrN;
+CAS         107-09-5;
+InChIKey    IZQAUUVBKYXMET-UHFFFAOYSA-N;
+MW          123.981;      // g/mol
+Tc          617.47;      // K
+Pc          60.655;      // bar
+omega       0.4033;      // -
+Tb          402.02;      // K
+HvapTb      39354.9;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.436953  1543.7942  -53.6276);
+    Trange        (200.0  422.0);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.226294;
+        B     1429.1304;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  402.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.7263236;
+        D     -0.00077582;
+        E     0;
+        Tmin  200.0;
+        Tmax  402.0;
+    }
+}
+surfaceTension
+{
+    A     0.068106761;
+    B     0;
+    Tc    618.49;
+    n     0.766445;
+    Tmin  200.0;
+    Tmax  402.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (3.7668654 0.33721626 -0.00020777773 4.9547314e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -29864.0;      // J/mol ideal gas
+    s_298     328.631;      // J/(mol K) absolute
+    vaporisation { dH_298 45404.0; }
+}
+groups
+{
+    unifac ( { group CH2; count 1; } { group CH2NH2; count 1; } { group Br; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 1; } { group CH2NH2; count 1; } { group Br; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2; count 2; } { group Br; count 1; } { group NH2; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2-bromanylethanamine" "ethanamine, 2-bromo-" "2-bromoethylamine" "beta-bromoethylamine" "ethylamine, 2-bromo-" "2-aminoethyl bromide" "2-bromoethan-1-amine hydrobromide" "2-bromoethyl-amine" "bromoethanamine" "agn-pc-0cvo0q" "2576-47-8 (hydrobromide)" "2-aminoethyl hydrobromide" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    dH_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

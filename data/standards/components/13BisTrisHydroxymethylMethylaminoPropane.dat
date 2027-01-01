@@ -1,0 +1,30 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,3-bis[tris(hydroxymethyl)methylamino]propane  (C11H26N2O6)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        13BisTrisHydroxymethylMethylaminoPropane;
+formula     C11H26N2O6;
+InChIKey    HHKZCCWKTZRCCL-UHFFFAOYSA-N;
+MW          282.337;      // g/mol
+Tc          903.25;      // K
+Pc          36.377;      // bar
+omega       1.3719;      // -
+Tb          699.97;      // K
+HvapTb      21390.3;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (1.4827282  956.65945  -52.2683);
+    Trange        (480.0  720.0);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+}

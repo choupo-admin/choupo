@@ -1,0 +1,37 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-isopropylphenyl acridine-9-carboxylate  (C23H19NO2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        2IsopropylphenylAcridine9Carboxylate;
+formula     C23H19NO2;
+InChIKey    GIXFJLNGSRAYQR-UHFFFAOYSA-N;
+MW          341.410;      // g/mol
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1437.8614 -1.0630479 0.0003013041);
+    Trange        (400.0  550.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  6.1400094  0.00067972  0);
+    Trange        (400.0  550.0);
+}
+surfaceTension
+{
+    A     0.069313522;
+    B     0;
+    Tc    1153.85;
+    n     2.12306;
+    Tmin  400.0;
+    Tmax  550.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

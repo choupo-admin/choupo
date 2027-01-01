@@ -1,0 +1,75 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: (N -sulfinyl)-trifluoromethylamine  (CF3NOS)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        nSulfinylTrifluoromethylamine;
+formula     CF3NOS;
+InChIKey    WUMAKTHBJWMOCW-UHFFFAOYSA-N;
+MW          131.071;      // g/mol
+Tc          416.89;      // K
+Pc          48.834;      // bar
+omega       0.4130;      // -
+Tb          276.85;      // K
+HvapTb      24022.6;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.0509221  999.51931  -29.7595);
+    Trange        (200.0  296.8);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (2687.5048 -5.7706369 0.0043618692);
+    Trange        (200.0  276.8);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -10.673506;
+        B     776.69147;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  276.8;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.444921;
+        D     -0.0028882;
+        E     0;
+        Tmin  200.0;
+        Tmax  276.8;
+    }
+}
+surfaceTension
+{
+    A     0.21334894;
+    B     0;
+    Tc    425.92;
+    n     2.42011;
+    Tmin  200.0;
+    Tmax  276.8;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+}

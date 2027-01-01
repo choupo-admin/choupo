@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: beta-dimethylaminoisopropyl chloride  (C5H12ClN, CAS 108-14-5)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        betaDimethylaminoisopropylChloride;
+formula     C5H12ClN;
+CAS         108-14-5;
+InChIKey    GYXWNSDLDXGMGU-UHFFFAOYSA-N;
+MW          121.608;      // g/mol
+Tc          538.97;      // K
+Pc          33.451;      // bar
+omega       0.3404;      // -
+Tb          363.43;      // K
+HvapTb      32764.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-1.139 0.61546 -0.0003844 9.42e-08);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 2; } { group CH2; count 1; } { group CH3N; count 1; } { group CHCl; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 1; } { group CH3N; count 1; } { group CHCl; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 3; } { group CH2; count 1; } { group CH; count 1; } { group Cl; count 1; } { group N; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2-chloranyl-n,n-dimethyl-propan-1-amine" "2-chloro-n,n-dimethylpropan-1-amine" "2-chloropropyldimethylamine" "propylamine, 2-chloro-n,n-dimethyl-" "(2-chloropropyl)dimethylamine" "2-chloro-n,n-dimethylpropylamine" "n,n-dimethyl-2-chloropropylamine" "2-chloro-n,n-dimethyl propylamine" "1-propanamine, 2-chloro-n,n-dimethyl-" "2-dimethylaminoisopropyl chloride hydrochloride" "1-propanamine,2-chloro-n,n-dimethyl-" "2-chloro-n,n-dimethyl-1-propylamine" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -100020.0;      // J/mol ideal-gas
+    s_298     390.74;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=87630.0"; }
+}

@@ -1,0 +1,89 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,1,1-trifluoroazomethane  (C2H3F3N2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        111Trifluoroazomethane;
+formula     C2H3F3N2;
+InChIKey    VAZQAOKQZRYCIN-UHFFFAOYSA-N;
+MW          112.0552;      // g/mol
+Tc          401.78;      // K
+Pc          31.280;      // bar
+omega       0.3157;      // -
+Tb          270.95;      // K
+HvapTb      23218.1;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.9776015  954.99713  -30.5129);
+    Trange        (200.0  291.0);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (2169.3837 -5.0244864 0.0040323673);
+    Trange        (200.0  271.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.7333204  0.00139971  0);
+    Trange        (200.0  271.0);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.06674;
+        B     775.27777;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  271.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.2939028;
+        D     -0.00343061;
+        E     0;
+        Tmin  200.0;
+        Tmax  271.0;
+    }
+}
+surfaceTension
+{
+    A     0.28470483;
+    B     0;
+    Tc    416.85;
+    n     2.63628;
+    Tmin  200.0;
+    Tmax  271.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-1.6670269 0.39298557 -0.00031348916 9.423274e-08);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

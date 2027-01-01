@@ -1,0 +1,92 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Pyrogallol triacetate  (C12H12O6)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        acetpyrogall;
+formula     C12H12O6;
+CAS         525-52-0;
+InChIKey    AQGLTPNHAAVOKN-UHFFFAOYSA-N;
+MW          252.222;      // g/mol
+Tc          743.82;      // K
+Pc          23.703;      // bar
+omega       0.9514;      // -
+Tb          568.76;      // K
+HvapTb      67096.4;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (5.120853  2414.9977  -96.6281);
+    Trange        (440.0  588.8);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1611.5309 -1.4213559 0.00045648627);
+    Trange        (440.0  568.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.614723  0.00148432  0);
+    Trange        (440.0  568.8);
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.7926338;
+        D     -0.00020951;
+        E     0;
+        Tmin  440.0;
+        Tmax  568.8;
+    }
+}
+surfaceTension
+{
+    A     0.055505015;
+    B     0;
+    Tc    875.01;
+    n     0.946846;
+    Tmin  440.0;
+    Tmax  568.8;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (7.1837998 1.0732321 -0.00070063061 1.7071248e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -1029260.0;      // J/mol ideal-gas
+    s_298     658.52;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group ACH; count 3; } { group AC; count 3; } { group CH3COO; count 3; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 3; } { group AC; count 3; } { group CH3COO; count 3; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 3; } { group dCH_ring; count 3; } { group dC_ring; count 3; } { group COO; count 3; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "(2,3-diacetyloxyphenyl) ethanoate" "pyrogallol triacetate" "lenigallol" "pyracetol" "triacetylpyrogallol" "1,2,3-benzenetriol, triacetate" "1,2,3-triacetoxybenzene" "1,2,3-benzenetriol, 1,2,3-triacetate" "pyrogallol, triacetate" "1,3-benzenetriol, triacetate" "2,6-diacetyloxyphenyl acetate" "pyrogallol, triacetate (8ci)" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-787800.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

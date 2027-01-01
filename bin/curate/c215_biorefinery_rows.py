@@ -42,6 +42,9 @@ import tempfile
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import catalogue  # noqa: E402
+
 ROOT = Path(__file__).resolve().parents[2]
 CASE = ROOT / "tutorials/props/gibbs/landscape06_nitrogen_fixation_routes"
 RECORDS = ROOT / "data/standards/components"
@@ -62,7 +65,7 @@ SPECIES = {
 }
 BURNT = {"CO2": (1, 0, 2, "idealGas"), "water": (0, 2, 1, "pureLiquid"), "O2": (0, 0, 2, "idealGas")}
 HAND = {"lacticAcid": (3, 6, 3), "succinicAcid": (4, 6, 4)}
-# No component record under any of these names (or a synonym) in data/standards/components.
+# No measured heat of formation in data/standards/components (a record, where there is one, holds a prediction).
 FORMULAS = {
     "cellulose": (6, 10, 5), "xylose": (5, 10, 5), "hydroxymethylfurfural": (6, 6, 3), "levulinicAcid": (5, 8, 3),
     "sorbitol": (6, 14, 6), "triolein": (57, 104, 6), "ligninUnit": (10, 12, 3), "formicAcid": (1, 2, 2),
@@ -200,8 +203,9 @@ def equilibrium(job):
 
 def build():
     for n in FORMULAS:
-        if (RECORDS / (n + ".dat")).exists():
-            sys.exit("%s has a component record now: give it a heat and rewrite section 8" % n)
+        f = RECORDS / (n + ".dat")
+        if f.exists() and not catalogue.predicted(f.read_text(encoding="utf-8")):
+            sys.exit("%s has a reviewed record now: give it a heat and rewrite section 8" % n)
     dH, dG = heats()
     rows, formation = species_rows(dH)
     _, refusal = props(["lacticAcid", "CO2", "water", "O2"], ["{ name x; type reactionGibbs; reactions ( x ); phases { lacticAcid pureSolid; } temperatures ( 298.15 ); output { file x.csv; } }"], {"x": {"lacticAcid": -1}})

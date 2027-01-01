@@ -1,0 +1,61 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: oxamic acid  (C2H3NO3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        oxamicAcid;
+formula     C2H3NO3;
+CAS         471-47-6;
+InChIKey    SOWBFZRMHSNYGE-UHFFFAOYSA-N;
+MW          89.050;      // g/mol
+Tc          777.20;      // K
+Pc          69.329;      // bar
+omega       0.8396;      // -
+Tb          544.40;      // K
+HvapTb      61606.5;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.9674754  2267.3947  -87.4238);
+    Trange        (490.0  564.4);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1982.9424 -1.9351146 0.00066740569);
+    Trange        (490.0  544.4);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (28.62497 0.18112894 -7.2899945e-05 -4.9894224e-09);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -513670.0;      // J/mol ideal-gas
+    s_298     365.33;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group COOH; count 1; } { group CONH2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group COOH; count 1; } { group CONH2; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CdO; count 1; } { group COOH; count 1; } { group NH2; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2-azanyl-2-oxidanylidene-ethanoic acid" "oxamate" "acetic acid, aminooxo-" "aminooxoacetic acid" "oxalic acid monoamide" "oxalamic acid" "oxamidic acid" "amino(oxo)acetic acid" "glycine, 2-oxo-" "oxamate (repellent)" "glyoxylic acid, amino-" "formic acid, carbamoyl-" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-440420.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

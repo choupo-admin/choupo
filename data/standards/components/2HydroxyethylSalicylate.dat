@@ -1,0 +1,94 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-Hydroxyethyl salicylate  (C9H10O4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        2HydroxyethylSalicylate;
+formula     C9H10O4;
+CAS         87-28-5;
+InChIKey    LVYLCBNXHHHPSB-UHFFFAOYSA-N;
+MW          182.175;      // g/mol
+Tc          768.53;      // K
+Pc          44.150;      // bar
+omega       1.2927;      // -
+Tb          584.53;      // K
+HvapTb      62059.1;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.6057824  2230.4398  -99.6616);
+    Trange        (200.0  604.5);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1568.5596 -1.2601954 0.00039582369);
+    Trange        (200.0  584.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.3107385  0.0016277  0);
+    Trange        (200.0  584.5);
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.7295684;
+        D     -0.00013758;
+        E     0;
+        Tmin  200.0;
+        Tmax  584.5;
+    }
+}
+surfaceTension
+{
+    A     0.067849594;
+    B     0;
+    Tc    899.28;
+    n     1.03307;
+    Tmin  200.0;
+    Tmax  584.5;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -639169.0;      // J/mol ideal gas
+    s_298     496.955;      // J/(mol K) absolute
+    vaporisation { dH_298 89393.0; }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-17.418 0.9137 -0.00068916 2.072e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH2; count 2; } { group ACH; count 4; } { group AC; count 1; } { group OH; count 1; } { group ACOH; count 1; } { group COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 2; } { group ACH; count 4; } { group AC; count 1; } { group OH_p; count 1; } { group ACOH; count 1; } { group COO; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2; count 2; } { group dCH_ring; count 4; } { group dC_ring; count 2; } { group OH; count 1; } { group OH_phenol; count 1; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2-hydroxyethyl 2-oxidanylbenzoate" "2-hydroxyethyl 2-hydroxybenzoate" "espirosal" "ethylene glycol monosalicylate" "glycol monosalicylate" "rheumacyl" "sarocol" "spirosal" "glysal" "glycol salicylate" "ethylene glycol salicylate" "monoglycol salicylate" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    dH_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

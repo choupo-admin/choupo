@@ -1,0 +1,57 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 5-Chloro-N-(3,4-dichlorophenyl)-2-hydroxy-benzamide  (C13H8Cl3NO2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        5ChloroN34Dichlorophenyl2HydroxyBenzamide;
+formula     C13H8Cl3NO2;
+InChIKey    RSJBLPJKXGNMFW-UHFFFAOYSA-N;
+MW          316.562;      // g/mol
+Tc          970.83;      // K
+Pc          33.220;      // bar
+omega       1.1910;      // -
+Tb          744.05;      // K
+HvapTb      76095.0;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.2177442  2471.0622  -157.385);
+    Trange        (530.0  764.1);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1902.5231 -1.7838287 0.00056600071);
+    Trange        (530.0  744.1);
+}
+surfaceTension
+{
+    A     0.06160396;
+    B     0;
+    Tc    1144.70;
+    n     1.84608;
+    Tmin  530.0;
+    Tmax  744.1;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -159288.5;      // J/mol ideal gas
+    s_298     581.644;      // J/(mol K) absolute
+    vaporisation { dH_298 141786.0; }
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    dH_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+}

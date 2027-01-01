@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1-(isopentyloxy)ethylene  (C7H14O, CAS 39782-38-2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        1IsopentyloxyEthylene;
+formula     C7H14O;
+CAS         39782-38-2;
+InChIKey    QIUCYKBVFAPWRR-UHFFFAOYSA-N;
+MW          114.188;      // g/mol
+Tc          550.15;      // K
+Pc          28.999;      // bar
+omega       0.3721;      // -
+Tb          378.42;      // K
+HvapTb      32528.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (17.352 0.59154 -0.0002721 3.42e-08);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 2; } { group CH2; count 1; } { group CH; count 1; } { group CH2=CH; count 1; } { group CH2O; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 1; } { group CH; count 1; } { group CH2=CH; count 1; } { group CH2O; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group CH2; count 2; } { group CH; count 1; } { group dCH2; count 1; } { group dCH; count 1; } { group O; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1-ethenoxy-3-methyl-butane" "butane, 1-(ethenyloxy)-3-methyl-" "vinylisopentyl ether" "1-ethenoxy-3-methylbutane" "1-(ethenyloxy)-3-methylbutane" "butane,1-(ethenyloxy)-3-methyl-" "ether,isopentyl vinyl (6ci,7ci); isoamyl vinyl ether; isopentyl vinyl ether" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -199880.0;      // J/mol ideal-gas
+    s_298     425.81;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-11540.0"; }
+}

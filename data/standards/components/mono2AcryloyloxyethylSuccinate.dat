@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: mono(2-acryloyloxyethyl) succinate  (C9H12O6, CAS 50940-49-3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        mono2AcryloyloxyethylSuccinate;
+formula     C9H12O6;
+CAS         50940-49-3;
+InChIKey    UZDMJPAQQFSMMV-UHFFFAOYSA-N;
+MW          216.189;      // g/mol
+Tc          858.31;      // K
+Pc          26.543;      // bar
+omega       1.1409;      // -
+Tb          664.15;      // K
+HvapTb      66936.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (47.134 0.78 -0.0003721 2.71e-08);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH2; count 3; } { group CH2=CH; count 1; } { group CH2COO; count 1; } { group COOH; count 1; } { group COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 3; } { group CH2=CH; count 1; } { group CH2COO; count 1; } { group COOH; count 1; } { group COO; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2; count 4; } { group dCH2; count 1; } { group dCH; count 1; } { group COOH; count 1; } { group COO; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "4-oxidanylidene-4-(2-prop-2-enoyloxyethoxy)butanoic acid" "mono-2-(acryloyloxy)ethyl succinate" "2-(acryloyloxy)ethyl hydrogen succinate" "butanedioic acid, mono(2-((1-oxo-2-propenyl)oxy)ethyl) ester" "butanedioic acid, mono[2-[(1-oxo-2-propenyl)oxy]ethyl] ester" "butanedioic acid, 1-(2-((1-oxo-2-propen-1-yl)oxy)ethyl) ester" "butanedioic acid, 1-[2-[(1-oxo-2-propen-1-yl)oxy]ethyl] ester" "succinic acid monoacryloyloxyethyl ester" "succinic acid mono(2-acryloyloxyethyl) ester" "4-[2-(acryloyloxy)ethoxy]-4-oxobutanoic acid" "4-oxo-4-(2-prop-2-enoyloxyethoxy)butanoic acid" "butanedioic acid,1-[2-[(1-oxo-2-propen-1-yl)oxy]ethyl] ester" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -1088490.0;      // J/mol ideal-gas
+    s_298     657.67;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence indicative; notes "Joback runs 40-60 K high here"; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-851910.0"; }
+}

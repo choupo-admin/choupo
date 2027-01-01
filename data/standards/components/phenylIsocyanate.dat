@@ -1,0 +1,97 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: phenyl isocyanate  (C7H5NO)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        phenylIsocyanate;
+formula     C7H5NO;
+CAS         103-71-9;
+InChIKey    DGTNSSLYPYDJGL-UHFFFAOYSA-N;
+MW          119.123;      // g/mol
+Tc          656.90;      // K
+Pc          40.000;      // bar
+omega       0.3527;      // -
+Tb          437.35;      // K
+HvapTb      42287.2;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.3668765  1647.0431  -59.689);
+    Trange        (200.0  457.4);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1520.3167 -1.6282416 0.00067165085);
+    Trange        (200.0  437.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.8381811  0.00121736  0);
+    Trange        (200.0  437.4);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -10.967832;
+        B     1211.3225;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  437.4;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.603413;
+        D     -0.00119005;
+        E     0;
+        Tmin  200.0;
+        Tmax  437.4;
+    }
+}
+surfaceTension
+{
+    A     0.076813142;
+    B     0;
+    Tc    656.90;
+    n     1.23466;
+    Tmin  200.0;
+    Tmax  437.4;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-32.015866 0.65923141 -0.00052206184 1.6450171e-07);
+    Trange        (298.15  1000);
+}
+groups
+{
+    unifac ( { group ACH; count 5; } { group AC; count 1; } { group NCO; count 1; } );   // NCO is a group of the UNIFAC2 table only
+    joback ( { group dCd; count 1; } { group dCH_ring; count 5; } { group dC_ring; count 1; } { group dO_oth; count 1; } { group Nd; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "isocyanatobenzene" "benzene, isocyanato-" "phenylcarbimide" "carbanil" "phenyl carbonimide" "isocyanic acid, phenyl ester" "mondur p" "isocyanatobenzol" "phnco" "isocyanic acid phenyl ester" "phenylisocyanate" "fenylisokyanat" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin measured; source "doi:10.1021/je060269j"; }
+    Pc { origin measured; source "doi:10.1021/je060269j"; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin fitted; method "GRAPPA anchored to published measurements"; source "doi:10.1021/je060269j"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

@@ -1,0 +1,51 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Cyprozine  (C9H14ClN5)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        cyprozine;
+formula     C9H14ClN5;
+InChIKey    OOHIAOSLOGDBCE-UHFFFAOYSA-N;
+MW          227.696;      // g/mol
+Tc          911.01;      // K
+Pc          26.930;      // bar
+omega       0.8180;      // -
+Tb          679.27;      // K
+HvapTb      56698.2;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.6593096  2079.7309  -110.042);
+    Trange        (200.0  699.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.6925023  0.00116304  0);
+    Trange        (200.0  679.3);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -18.204779;
+        B     4877.1797;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  679.3;
+    }
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+}

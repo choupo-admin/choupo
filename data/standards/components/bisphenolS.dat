@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: bisphenol S  (C12H10O4S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        bisphenolS;
+formula     C12H10O4S;
+InChIKey    VPWNQTHUCYMVMZ-UHFFFAOYSA-N;
+MW          250.268;      // g/mol
+surfaceTension
+{
+    A     0.11542979;
+    B     0;
+    Tc    1153.85;
+    n     2.47036;
+    Tmin  520.0;
+    Tmax  550.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+}

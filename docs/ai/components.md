@@ -93,18 +93,22 @@ it back and, when `./choupoBatch` is built, runs both and compares the results.
 Tc, Pc, vapour pressure are not in a mechanism and are not written; a gas
 species is written `role gasOnly;` (a radical or atom) or `role gasData;` (a closed-shell molecule), both below, a solid `role nonvolatile;`.
 
-**A compound absent from `data/standards/`: the predicted catalogue.**  About 41 000
-more compounds have a record in `data/groupEstimative/components/`, with constants
-estimated from the structure.  A case reads them only when it says so:
+**Predicted values.**  Every compound (about 41 000) has one record in
+`data/standards/components/`; no case has to ask for it.  In each record the
+`provenance` entry of a property states its `origin` (`measured`, `fitted`,
+`literature`, `derived`, `predictive`) and, independently, its `confidence`
+(`project`, `screening`, `indicative`; absent = not assessed).  A case may refuse the
+less certain values, at the top of `constant/thermoPhysPropDict`:
 
 ```
-components    ( ethanol 2Methoxypyridine );
-speciesTables ( predicted );
+acceptedConfidence project;    // or screening; default: indicative (all are used)
 ```
 
-The case, `data/standards/` and `data/local/` come first.  The run prints
-`[predicted]`; tell the user, and use the result for screening only.  A property
-absent from the record is one the prediction is not trusted for: do not invent it.
+The run prints `[predicted]` with the component, its predicted properties and their
+confidence: tell the user, and use `screening` or `indicative` values for a first look
+only.  A property absent from the record is one the prediction is not trusted for: do
+not invent it.  To find a compound, search `data/standards/componentIndex.tsv` (name,
+formula, CAS, InChIKey, aliases); never list the folder.
 
 **A radical is NOT a component (DEV.md 4c C458, 2026-11-21).**  This list holds
 substances a process handles as a pure phase (a liquid, a solid, a stable gas:
@@ -183,7 +187,10 @@ level up.)
 <!-- AUTO-GENERATED below this line by bin/regen-llm-docs. -->
 <!-- Edit the .dat files in data/standards/components/, then re-run. -->
 
-## Components (691 entries)
+## Components (691 reviewed entries)
+
+Only the reviewed records are listed.  The others hold predicted values;
+find them in `data/standards/componentIndex.tsv`.
 
 ### Volatile (curated for VLE)
 
@@ -213,14 +220,14 @@ level up.)
 | `14Dioxane` | 88.10513 | (volatile) | 353-528 | ✓ | ✓ | ✓ | — | — | — | ✓ | μ_L |
 | `16Hexanediol` | 118.1760 | fit | 523-740 | ✓ | ✓ | ✓ | — | — | — | ✓ |   |
 | `1Butanamine` | 73.1390 | (volatile) | ✓ | ✓ | ✓ | ✓ | — | — | — | ✓ |   |
-| `1Butene` | 56.1063 | (volatile) | 189-411 | ✓ | ✓ | ✓ | — | — | — | ✓ |   |
+| `1Butene` | 56.1063 | (volatile) | 189-411 | ✓ | ✓ | ✓ | — | — | — | ✓ | μ_L |
 | `1Chlorobutane` | 92.5660 | fit | 278-352 | ✓ | ✓ | ✓ | — | — | — | ✓ | μ_L |
 | `1Decanol` | 158.2850 | fit | 469-503 | ✓ | ✓ | ✓ | — | — | — | ✓ | μ_L |
 | `1Heptanol` | 116.2013 | (volatile) | 380-563 | ✓ | ✓ | ✓ | — | — | — | ✓ | μ_L |
 | `1Heptene` | 98.18607 | (volatile) | 324-477 | ✓ | ✓ | ✓ | — | — | — | ✓ | μ_L |
 | `1Hexanol` | 102.1748 | (volatile) | 369-550 | ✓ | ✓ | ✓ | — | — | — | ✓ | μ_L |
 | `1Hexene` | 84.15948 | (volatile) | 303-445 | ✓ | ✓ | ✓ | — | — | — | ✓ | μ_L |
-| `1HPerfluorooctane` | 420.0620 | fit | 288-333 | ✓ | ✓ | ✓ | — | — | — | ✓ |   |
+| `1HPerfluorooctane` | 420.0620 | fit | 288-333 | ✓ | ✓ | ✓ | — | — | — | ✓ | μ_L |
 | `1Methoxy2Propanol` | 90.1220 | fit | 331-579 | ✓ | ✓ | ✓ | — | — | — | ✓ |   |
 | `1Methoxy2PropylAcetate` | 132.1590 | fit | 318-419 | ✓ | ✓ | ✓ | — | — | — | ✓ |   |
 | `1Methyl1Ethylcyclopentane` | 112.2126 | (volatile) | 350-520 | ✓ | ✓ | ✓ | — | — | — | ✓ | μ_L |
@@ -270,7 +277,7 @@ level up.)
 | `25Dinitrotoluene` | 182.1335 | (volatile) | 489-711 | ✓ | ✓ | ✓ | — | — | — | ✓ | μ_L |
 | `26Dimethylpyridine` | 107.1560 | (volatile) | ✓ | ✓ | ✓ | ✓ | — | — | — | ✓ |   |
 | `26Dinitrotoluene` | 182.1335 | (volatile) | ✓ | ✓ | ✓ | ✓ | — | — | — | ✓ | μ_L |
-| `2Amino2Methyl1Propanol` | 89.1380 | fit | 293-452 | ✓ | ✓ | ✓ | — | — | — | ✓ |   |
+| `2Amino2Methyl1Propanol` | 89.1380 | fit | 293-452 | ✓ | ✓ | ✓ | — | — | — | ✓ | μ_L |
 | `2Butanamine` | 73.1390 | (volatile) | ✓ | ✓ | ✓ | ✓ | — | — | — | ✓ |   |
 | `2Butanol` | 74.1216 | (volatile) | 323-477 | ✓ | ✓ | ✓ | — | — | — | ✓ | μ_L |
 | `2Butoxyethanol` | 118.1760 | fit | 407-442 | ✓ | ✓ | ✓ | — | — | — | ✓ | μ_L |
@@ -284,7 +291,7 @@ level up.)
 | `2Ethylthiophene` | 112.1900 | fit | 292-410 | ✓ | ✓ | ✓ | — | — | — | ✓ | μ_L |
 | `2Heptanone` | 114.1855 | (volatile) | 367-550 | ✓ | ✓ | ✓ | — | — | — | ✓ | μ_L |
 | `2Hexanone` | 100.1589 | (volatile) | 354-525 | ✓ | ✓ | ✓ | — | — | — | ✓ | μ_L |
-| `2Methoxy2MethylHeptane` | 144.2545 | (volatile) | 313-618 | ✓ | — | ✓ | — | — | — | — |   |
+| `2Methoxy2MethylHeptane` | 144.2545 | (volatile) | 313-618 | ✓ | — | ✓ | — | — | — | — | μ_L |
 | `2Methoxyethanol` | 76.0950 | fit | 336-417 | ✓ | ✓ | ✓ | — | — | — | ✓ |   |
 | `2Methyl1Butanol` | 88.14818 | (volatile) | 346-515 | ✓ | ✓ | ✓ | — | — | — | ✓ | μ_L |
 | `2Methyl1Butene` | 70.1329 | (volatile) | 280-413 | ✓ | ✓ | ✓ | — | — | — | ✓ | μ_L |
@@ -296,7 +303,7 @@ level up.)
 | `2Methyl2Heptanol` | 130.2279 | (volatile) | 327-637 | ✓ | — | ✓ | — | — | — | — |   |
 | `2Methyl2Propanol` | 74.1216 | (volatile) | 304-452 | ✓ | ✓ | ✓ | — | — | — | ✓ | μ_L |
 | `2Methyl3Ethylpentane` | 114.2285 | (volatile) | 343-503 | ✓ | ✓ | ✓ | — | — | — | ✓ | μ_L |
-| `2Methylfuran` | 82.1020 | fit | 285-508 | ✓ | ✓ | ✓ | — | — | — | ✓ |   |
+| `2Methylfuran` | 82.1020 | fit | 285-508 | ✓ | ✓ | ✓ | — | — | — | ✓ | μ_L |
 | `2Methylheptane` | 114.2285 | (volatile) | 337-503 | ✓ | ✓ | ✓ | — | — | — | ✓ | μ_L |
 | `2Methylhexane` | 100.202 | (volatile) | 318-473 | ✓ | ✓ | ✓ | — | — | — | ✓ | μ_L |
 | `2Methylindene` | 130.1864 | (volatile) | 439-620 | ✓ | ✓ | ✓ | — | — | — | ✓ |   |
@@ -304,7 +311,7 @@ level up.)
 | `2Methylnonane` | 142.2817 | (volatile) | 375-545 | ✓ | ✓ | ✓ | — | — | — | ✓ | μ_L |
 | `2Methyloctane` | 128.2551 | (volatile) | 354-521 | ✓ | ✓ | ✓ | — | — | — | ✓ | μ_L |
 | `2Methylpropanal` | 72.10572 | (volatile) | 309-444 | ✓ | ✓ | ✓ | — | — | — | ✓ | μ_L |
-| `2MethylpropanoicAcid` | 88.1060 | (volatile) | ✓ | ✓ | ✓ | — | — | — | — | ✓ |   |
+| `2MethylpropanoicAcid` | 88.1060 | (volatile) | ✓ | ✓ | ✓ | ✓ | — | — | — | ✓ |   |
 | `2Methylpyridine` | 93.1290 | (volatile) | ✓ | ✓ | ✓ | ✓ | — | — | — | ✓ |   |
 | `2Methyltetrahydrofuran` | 86.1340 | fit | 279-508 | ✓ | ✓ | ✓ | — | — | — | ✓ |   |
 | `2Nitropropane` | 89.09318 | (volatile) | 363-529 | ✓ | ✓ | ✓ | — | — | — | ✓ | μ_L |
@@ -370,10 +377,10 @@ level up.)
 | `bromine` | 159.808 | (volatile) | ✓ | ✓ | ✓ | ✓ | — | — | — | ✓ | μ_L |
 | `bromobenzene` | 157.0079 | (volatile) | 403-603 | ✓ | ✓ | ✓ | — | — | — | ✓ | μ_L |
 | `butanal` | 72.10572 | (volatile) | 313-461 | ✓ | ✓ | ✓ | — | — | — | ✓ | μ_L |
-| `butylEthylEther` | 102.1770 | (volatile) | ✓ | ✓ | ✓ | — | — | — | — | ✓ |   |
+| `butylEthylEther` | 102.1770 | (volatile) | ✓ | ✓ | ✓ | ✓ | — | — | — | ✓ |   |
 | `butylVinylEther` | 100.1589 | (volatile) | 331-480 | ✓ | ✓ | ✓ | — | — | — | ✓ | μ_L |
 | `carbonTetrachloride` | 153.8227 | (volatile) | 337-498 | ✓ | ✓ | ✓ | — | — | — | ✓ | μ_L |
-| `carbonylSulfide` | 60.0751 | (volatile) | 170-371 | ✓ | ✓ | — | — | — | — | ✓ |   |
+| `carbonylSulfide` | 60.0751 | (volatile) | 170-371 | ✓ | ✓ | — | — | — | — | ✓ | μ_L |
 | `chloroform` | 119.3776 | (volatile) | 322-481 | ✓ | ✓ | ✓ | — | — | — | ✓ | μ_L |
 | `chrysene` | 228.2879 | (volatile) | 598-867 | ✓ | ✓ | ✓ | — | — | — | ✓ | μ_L |
 | `cis12Dimethylcyclohexane` | 112.2126 | (volatile) | 364-526 | ✓ | ✓ | ✓ | — | — | — | ✓ | μ_L |
@@ -381,7 +388,7 @@ level up.)
 | `cis13Dimethylcyclohexane` | 112.2126 | (volatile) | 356-529 | ✓ | ✓ | ✓ | — | — | — | ✓ | μ_L |
 | `cis13Dimethylcyclopentane` | 98.18607 | (volatile) | 332-486 | ✓ | ✓ | ✓ | — | — | — | ✓ | μ_L |
 | `cis14Dimethylcyclohexane` | 112.2126 | (volatile) | 359-533 | ✓ | ✓ | ✓ | — | — | — | ✓ | μ_L |
-| `cis2Butene` | 56.1063 | (volatile) | 196-427 | ✓ | ✓ | ✓ | — | — | — | ✓ |   |
+| `cis2Butene` | 56.1063 | (volatile) | 196-427 | ✓ | ✓ | ✓ | — | — | — | ✓ | μ_L |
 | `cis2Hexene` | 84.15948 | (volatile) | 311-452 | ✓ | ✓ | ✓ | — | — | — | ✓ | μ_L |
 | `cis2Pentene` | 70.1329 | (volatile) | 286-419 | ✓ | ✓ | ✓ | — | — | — | ✓ | μ_L |
 | `cisDecahydronaphthalene` | 138.2499 | (volatile) | 425-628 | ✓ | ✓ | ✓ | — | — | — | ✓ | μ_L |
@@ -390,7 +397,7 @@ level up.)
 | `compB` | 50.0 | (volatile) | 300-400 | ✓ | ✓ | — | — | — | — | ✓ |   |
 | `compC` | 50.0 | (volatile) | 300-400 | ✓ | ✓ | — | — | — | — | ✓ |   |
 | `cumene` | 120.1916 | (volatile) | 380-562 | ✓ | ✓ | ✓ | — | — | — | ✓ | μ_L |
-| `cumeneHydroperoxide` | 152.1904 | (volatile) | 368-494 | ✓ | ✓ | ✓ | — | — | — | ✓ |   |
+| `cumeneHydroperoxide` | 152.1904 | (volatile) | 368-494 | ✓ | ✓ | ✓ | — | — | — | ✓ | μ_L |
 | `cyclobutane` | 56.10632 | (volatile) | ✓ | ✓ | ✓ | ✓ | — | — | — | ✓ |   |
 | `cyclohexane` | 84.1595 | (volatile) | 280-543 | ✓ | ✓ | ✓ | — | — | — | ✓ | μ_L |
 | `cyclohexanol` | 100.1589 | fit | 299-434 | ✓ | ✓ | ✓ | — | — | — | ✓ | μ_L |
@@ -399,10 +406,10 @@ level up.)
 | `cyclopentane` | 70.1329 | (volatile) | 230-501 | ✓ | ✓ | ✓ | — | — | — | ✓ | μ_L |
 | `cyclopentanol` | 86.1340 | fit | 280-413 | ✓ | ✓ | ✓ | — | — | — | ✓ | μ_L |
 | `cyclopentanone` | 84.1180 | fit | 292-403 | ✓ | ✓ | ✓ | — | — | — | ✓ |   |
-| `cyclopentylMethylEther` | 100.1610 | (volatile) | ✓ | ✓ | ✓ | — | — | — | — | ✓ |   |
-| `cyclopropane` | 42.0810 | (volatile) | 274-391 | ✓ | ✓ | ✓ | — | — | — | ✓ |   |
+| `cyclopentylMethylEther` | 100.1610 | (volatile) | ✓ | ✓ | ✓ | ✓ | — | — | — | ✓ |   |
+| `cyclopropane` | 42.0810 | (volatile) | 274-391 | ✓ | ✓ | ✓ | — | — | — | ✓ | μ_L |
 | `D2` | 4.0282 | (volatile) | 19-38 | ✓ | ✓ | ✓ | — | — | — | — |   |
-| `diButylCarbonate` | 174.2374 | fit | 287-478 | ✓ | — | ✓ | — | — | — | ✓ |   |
+| `diButylCarbonate` | 174.2374 | fit | 287-478 | ✓ | — | ✓ | — | — | — | ✓ | μ_L |
 | `dichloroacetaldehyde` | 112.9427 | (volatile) | 339-489 | ✓ | ✓ | ✓ | — | — | — | ✓ | μ_L |
 | `dichloroacetylChloride` | 147.3877 | (volatile) | 361-515 | ✓ | ✓ | ✓ | — | — | — | ✓ | μ_L |
 | `Dichloroethane` | 98.9590 | (volatile) | 253-550 | ✓ | ✓ | — | — | — | — | ✓ | μ_L |
@@ -448,7 +455,7 @@ level up.)
 | `ethanol` | 46.069 | (volatile) | 273-369 | ✓ | ✓ | ✓ | — | — | — | ✓ | φ_WC, μ_L |
 | `ethylAcetate` | 88.106 | (volatile) | 266-373 | ✓ | ✓ | ✓ | — | — | — | ✓ | μ_L |
 | `ethylacetylene` | 54.09044 | (volatile) | 264-394 | ✓ | ✓ | ✓ | — | — | — | ✓ | μ_L |
-| `ethylAcrylate` | 100.1170 | (volatile) | ✓ | ✓ | ✓ | — | — | — | — | ✓ |   |
+| `ethylAcrylate` | 100.1170 | (volatile) | ✓ | ✓ | ✓ | ✓ | — | — | — | ✓ |   |
 | `ethylamine` | 45.08368 | (volatile) | 275-404 | ✓ | ✓ | ✓ | — | — | — | ✓ | μ_L |
 | `ethylBenzene` | 106.1650 | (volatile) | 278-605 | ✓ | ✓ | ✓ | — | — | — | ✓ | μ_L |
 | `ethylButanoate` | 116.1600 | fit | 349-433 | ✓ | ✓ | ✓ | — | — | — | ✓ | μ_L |
@@ -460,7 +467,7 @@ level up.)
 | `ethyleneCarbonate` | 88.06207 | (volatile) | 492-701 | ✓ | ✓ | ✓ | — | — | — | ✓ | μ_L |
 | `ethylenediamine` | 60.09832 | (volatile) | 356-528 | ✓ | ✓ | ✓ | — | — | — | ✓ | μ_L |
 | `ethyleneGlycol` | 62.06784 | (volatile) | 433-647 | ✓ | ✓ | ✓ | — | — | — | ✓ | μ_L |
-| `ethyleneOxide` | 44.0526 | (volatile) | 211-460 | ✓ | ✓ | ✓ | — | — | — | ✓ |   |
+| `ethyleneOxide` | 44.0526 | (volatile) | 211-460 | ✓ | ✓ | ✓ | — | — | — | ✓ | μ_L |
 | `ethylFormate` | 74.07854 | (volatile) | 310-453 | ✓ | ✓ | ✓ | — | — | — | ✓ | μ_L |
 | `ethylHexanoate` | 144.2140 | fit | 253-462 | ✓ | ✓ | ✓ | — | — | — | ✓ |   |
 | `ethylLactate` | 118.1320 | fit | 275-426 | ✓ | ✓ | ✓ | — | — | — | ✓ | μ_L |
@@ -476,30 +483,30 @@ level up.)
 | `fluorine` | 37.9968 | (volatile) | 65-142 | ✓ | ✓ | ✓ | — | — | — | — |   |
 | `fluorobenzene` | 96.1040 | (volatile) | ✓ | ✓ | ✓ | ✓ | — | — | — | ✓ |   |
 | `fluoroethane` | 48.0600 | fit | 231-372 | ✓ | ✓ | ✓ | — | — | — | ✓ | μ_L |
-| `furan` | 68.0750 | fit | 284-304 | ✓ | ✓ | ✓ | — | — | — | ✓ |   |
+| `furan` | 68.0750 | fit | 284-304 | ✓ | ✓ | ✓ | — | — | — | ✓ | μ_L |
 | `furfural` | 96.08406 | fit | 277-430 | ✓ | ✓ | ✓ | — | — | — | ✓ | μ_L |
 | `glycerol` | 92.09382 | fit | 304-563 | ✓ | ✓ | ✓ | — | — | — | ✓ |   |
 | `H2` | 2.016 | (volatile) | 14-25 | ✓ | — | ✓ | — | — | — | ✓ | Σv_F |
 | `H2O2` | 34.0147 | (volatile) | 330-446 | ✓ | — | ✓ | — | — | — | ✓ |   |
-| `HCHO` | 30.026 | (volatile) | 230-300 | ✓ | — | ✓ | — | — | — | ✓ |   |
-| `HCN` | 27.026 | (volatile) | 260-330 | ✓ | — | ✓ | — | — | — | ✓ |   |
+| `HCHO` | 30.026 | (volatile) | 230-300 | ✓ | — | ✓ | — | — | — | ✓ | μ_L |
+| `HCN` | 27.026 | (volatile) | 260-330 | ✓ | — | ✓ | — | — | — | ✓ | μ_L |
 | `He` | 4.0026 | (volatile) | 2-5 | ✓ | — | ✓ | — | — | — | ✓ |   |
 | `heavyWater` | 20.027508 | (volatile) | ✓ | ✓ | ✓ | — | — | — | — | ✓ |   |
 | `heptanal` | 114.1855 | (volatile) | 364-535 | ✓ | ✓ | ✓ | — | — | — | ✓ | μ_L |
 | `hexafluorobenzene` | 186.0540 | fit | 288-333 | ✓ | ✓ | ✓ | — | — | — | ✓ |   |
-| `hexamethyldisiloxane` | 162.3775 | (volatile) | 233-508 | ✓ | ✓ | — | — | — | — | ✓ |   |
+| `hexamethyldisiloxane` | 162.3775 | (volatile) | 233-508 | ✓ | ✓ | — | — | — | — | ✓ | μ_L |
 | `hexanal` | 100.1589 | (volatile) | 352-512 | ✓ | ✓ | ✓ | — | — | — | ✓ | μ_L |
-| `hfe143m` | 100.0400 | (volatile) | 240-370 | ✓ | ✓ | ✓ | — | — | — | ✓ |   |
+| `hfe143m` | 100.0400 | (volatile) | 240-370 | ✓ | ✓ | ✓ | — | — | — | ✓ | μ_L |
 | `hydrogenIodide` | 127.9124 | (volatile) | ✓ | ✓ | ✓ | ✓ | — | — | — | ✓ | μ_L |
 | `indane` | 118.1757 | (volatile) | 412-612 | ✓ | ✓ | ✓ | — | — | — | ✓ | μ_L |
 | `indene` | 116.1598 | (volatile) | 413-600 | ✓ | ✓ | ✓ | — | — | — | ✓ | μ_L |
 | `iodobenzene` | 204.0084 | (volatile) | 433-645 | ✓ | ✓ | ✓ | — | — | — | ✓ | μ_L |
-| `isoButane` | 58.1222 | (volatile) | 184-400 | ✓ | ✓ | ✓ | — | — | — | ✓ |   |
-| `isoButene` | 56.1063 | (volatile) | 188-410 | ✓ | ✓ | ✓ | — | — | — | ✓ |   |
+| `isoButane` | 58.1222 | (volatile) | 184-400 | ✓ | ✓ | ✓ | — | — | — | ✓ | μ_L |
+| `isoButene` | 56.1063 | (volatile) | 188-410 | ✓ | ✓ | ✓ | — | — | — | ✓ | μ_L |
 | `isobutylAcetate` | 116.1583 | (volatile) | 337-503 | ✓ | ✓ | ✓ | — | — | — | ✓ | μ_L |
 | `isobutylbenzene` | 134.2182 | (volatile) | 390-582 | ✓ | ✓ | ✓ | — | — | — | ✓ | μ_L |
 | `isobutylMercaptan` | 90.18719 | (volatile) | 338-500 | ✓ | ✓ | ✓ | — | — | — | ✓ | μ_L |
-| `isohexane` | 86.1754 | (volatile) | 224-488 | ✓ | ✓ | ✓ | — | — | — | ✓ |   |
+| `isohexane` | 86.1754 | (volatile) | 224-488 | ✓ | ✓ | ✓ | — | — | — | ✓ | μ_L |
 | `isopentane` | 72.1488 | (volatile) | 207-451 | ✓ | ✓ | ✓ | — | — | — | ✓ | μ_L |
 | `isopentylAcetate` | 130.1870 | fit | 368-416 | ✓ | ✓ | ✓ | — | — | — | ✓ | μ_L |
 | `isoprene` | 68.11702 | (volatile) | 293-428 | ✓ | ✓ | ✓ | — | — | — | ✓ | μ_L |
@@ -507,14 +514,14 @@ level up.)
 | `isopropylAcetate` | 102.1317 | (volatile) | 312-462 | ✓ | ✓ | ✓ | — | — | — | ✓ | μ_L |
 | `isopropylButylEther` | 116.2013 | (volatile) | ✓ | ✓ | ✓ | ✓ | — | — | — | ✓ | μ_L |
 | `isopropylcyclopentane` | 112.2126 | (volatile) | 363-530 | ✓ | ✓ | ✓ | — | — | — | ✓ | μ_L |
-| `isopropylMercaptan` | 76.16061 | (volatile) | 169-458 | ✓ | ✓ | ✓ | — | — | — | ✓ |   |
+| `isopropylMercaptan` | 76.16061 | (volatile) | 169-458 | ✓ | ✓ | ✓ | — | — | — | ✓ | μ_L |
 | `krypton` | 83.7980 | (volatile) | 116-205 | ✓ | ✓ | — | — | — | — | — |   |
 | `maleicAcid` | 116.0722 | (volatile) | ✓ | ✓ | ✓ | ✓ | — | — | — | ✓ | μ_L |
 | `maleicAnhydride` | 98.05688 | (volatile) | ✓ | ✓ | ✓ | ✓ | — | — | — | ✓ | μ_L |
 | `mCresol` | 108.1378 | (volatile) | 425-635 | ✓ | ✓ | ✓ | — | — | — | ✓ | μ_L |
 | `mCymene` | 134.2182 | (volatile) | 400-580 | ✓ | ✓ | ✓ | — | — | — | ✓ | μ_L |
-| `MD3M` | 384.8390 | (volatile) | 283-615 | ✓ | ✓ | — | — | — | — | ✓ |   |
-| `MD4M` | 458.9933 | (volatile) | 294-640 | ✓ | ✓ | — | — | — | — | ✓ |   |
+| `MD3M` | 384.8390 | (volatile) | 283-615 | ✓ | ✓ | — | — | — | — | ✓ | μ_L |
+| `MD4M` | 458.9933 | (volatile) | 294-640 | ✓ | ✓ | — | — | — | — | ✓ | μ_L |
 | `mDichlorobenzene` | 147.002 | (volatile) | 414-615 | ✓ | ✓ | ✓ | — | — | — | ✓ | μ_L |
 | `mDiethylbenzene` | 134.2182 | (volatile) | 399-588 | ✓ | ✓ | ✓ | — | — | — | ✓ | μ_L |
 | `MDM` | 236.5315 | (volatile) | 254-554 | ✓ | ✓ | — | — | — | — | ✓ |   |
@@ -522,8 +529,8 @@ level up.)
 | `methacrylicAcid` | 86.08924 | (volatile) | ✓ | ✓ | ✓ | ✓ | — | — | — | ✓ | μ_L |
 | `methacrylonitrile` | 67.0892 | (volatile) | 337-487 | ✓ | ✓ | ✓ | — | — | — | ✓ | μ_L |
 | `methanol` | 32.042 | (volatile) | 288-356 | ✓ | ✓ | ✓ | — | — | — | ✓ | φ_WC, μ_L |
-| `methylAcetate` | 74.079 | (volatile) | 250-351 | ✓ | ✓ | ✓ | — | — | — | ✓ |   |
-| `methylAcrylate` | 86.0900 | (volatile) | ✓ | ✓ | ✓ | — | — | — | — | ✓ |   |
+| `methylAcetate` | 74.079 | (volatile) | 250-351 | ✓ | ✓ | ✓ | — | — | — | ✓ | μ_L |
+| `methylAcrylate` | 86.0900 | (volatile) | ✓ | ✓ | ✓ | ✓ | — | — | — | ✓ |   |
 | `methylal` | 76.09442 | (volatile) | 293-431 | ✓ | ✓ | ✓ | — | — | — | ✓ | μ_L |
 | `methylamine` | 31.0571 | (volatile) | 259-379 | ✓ | ✓ | ✓ | — | — | — | ✓ | μ_L |
 | `methylButanoate` | 102.1330 | fit | 274-413 | ✓ | ✓ | ✓ | — | — | — | ✓ |   |
@@ -533,7 +540,7 @@ level up.)
 | `methylDecanoate` | 186.2950 | fit | 273-433 | ✓ | ✓ | ✓ | — | — | — | ✓ | μ_L |
 | `methylDiEthanolAmine` | 119.1622 | fit | 410-543 | ✓ | — | ✓ | — | — | — | ✓ | μ_L |
 | `methylethanolamine` | 75.10966 | fit | 275-451 | ✓ | — | ✓ | — | — | — | ✓ | μ_L |
-| `methylEthylCarbonate` | 104.1045 | (volatile) | ✓ | ✓ | — | ✓ | — | — | — | — |   |
+| `methylEthylCarbonate` | 104.1045 | (volatile) | ✓ | ✓ | — | ✓ | — | — | — | — | μ_L |
 | `methylEthylEther` | 60.09502 | (volatile) | 265-394 | ✓ | ✓ | ✓ | — | — | — | ✓ | μ_L |
 | `methylEthylKetone` | 72.10572 | (volatile) | 326-480 | ✓ | ✓ | ✓ | — | — | — | ✓ | μ_L |
 | `methylEthylSulfide` | 76.16061 | (volatile) | 321-475 | ✓ | ✓ | ✓ | — | — | — | ✓ | μ_L |
@@ -555,10 +562,10 @@ level up.)
 | `methylNPropylEther` | 74.1216 | (volatile) | 284-422 | ✓ | ✓ | ✓ | — | — | — | ✓ | μ_L |
 | `methylNPropylSulfide` | 90.18719 | (volatile) | 332-480 | ✓ | ✓ | ✓ | — | — | — | ✓ | μ_L |
 | `methylOctanoate` | 158.2410 | fit | 283-433 | ✓ | ✓ | ✓ | — | — | — | ✓ | μ_L |
-| `methylOleate` | 296.4879 | (volatile) | 352-766 | ✓ | ✓ | ✓ | — | — | — | ✓ |   |
+| `methylOleate` | 296.4879 | (volatile) | 352-766 | ✓ | ✓ | ✓ | — | — | — | ✓ | μ_L |
 | `methylPalmitate` | 270.4507 | (volatile) | 340-740 | ✓ | ✓ | ✓ | — | — | — | ✓ | μ_L |
 | `methylPentanoate` | 116.1600 | fit | 275-417 | ✓ | ✓ | ✓ | — | — | — | ✓ | μ_L |
-| `methylPhenylCarbonate` | 152.1473 | (volatile) | 393-705 | ✓ | — | ✓ | — | — | — | ✓ |   |
+| `methylPhenylCarbonate` | 152.1473 | (volatile) | 393-705 | ✓ | — | ✓ | — | — | — | ✓ | μ_L |
 | `methylPropionate` | 88.10513 | (volatile) | 322-476 | ✓ | ✓ | ✓ | — | — | — | ✓ | μ_L |
 | `methylStearate` | 298.5038 | (volatile) | 349-760 | ✓ | ✓ | ✓ | — | — | — | ✓ | μ_L |
 | `methylTButylSulfide` | 104.2138 | (volatile) | 351-510 | ✓ | ✓ | ✓ | — | — | — | ✓ | μ_L |
@@ -576,8 +583,8 @@ level up.)
 | `nAminoethylEthanolamine` | 104.1509 | fit | 323-374 | ✓ | ✓ | ✓ | — | — | — | ✓ | μ_L |
 | `nAminoethylPiperazine` | 129.2034 | fit | 296-495 | ✓ | ✓ | ✓ | — | — | — | ✓ | μ_L |
 | `naphthalene` | 128.1705 | (volatile) | 453-673 | ✓ | ✓ | ✓ | — | — | — | ✓ | μ_L |
-| `nButane` | 58.123 | (volatile) | 273-425 | ✓ | ✓ | ✓ | — | — | — | ✓ |   |
-| `nButanol` | 74.122 | (volatile) | 295-392 | ✓ | ✓ | ✓ | — | — | — | ✓ |   |
+| `nButane` | 58.123 | (volatile) | 273-425 | ✓ | ✓ | ✓ | — | — | — | ✓ | μ_L |
+| `nButanol` | 74.122 | (volatile) | 295-392 | ✓ | ✓ | ✓ | — | — | — | ✓ | μ_L |
 | `nButylAcetate` | 116.1583 | (volatile) | 349-516 | ✓ | ✓ | ✓ | — | — | — | ✓ | μ_L |
 | `nButylbenzene` | 134.2182 | (volatile) | 400-585 | ✓ | ✓ | ✓ | — | — | — | ✓ | μ_L |
 | `nButylButanoate` | 144.2140 | fit | 406-457 | ✓ | ✓ | ✓ | — | — | — | ✓ | μ_L |
@@ -588,10 +595,10 @@ level up.)
 | `nButyricAcid` | 88.10513 | (volatile) | 375-561 | ✓ | ✓ | ✓ | — | — | — | ✓ | μ_L |
 | `nDecane` | 142.2817 | (volatile) | 278-605 | ✓ | ✓ | ✓ | — | — | — | ✓ | μ_L |
 | `nDocosane` | 310.6006 | (volatile) | 490-713 | ✓ | ✓ | ✓ | — | — | — | ✓ | μ_L |
-| `nDodecane` | 170.3348 | (volatile) | 296-645 | ✓ | ✓ | ✓ | — | — | — | ✓ |   |
+| `nDodecane` | 170.3348 | (volatile) | 296-645 | ✓ | ✓ | ✓ | — | — | — | ✓ | μ_L |
 | `nEicosane` | 282.5475 | (volatile) | ✓ | ✓ | — | ✓ | — | — | — | ✓ | μ_L |
 | `neon` | 20.1790 | (volatile) | 25-44 | ✓ | ✓ | ✓ | — | — | — | — |   |
-| `neopentane` | 72.1488 | (volatile) | 257-425 | ✓ | ✓ | ✓ | — | — | — | ✓ |   |
+| `neopentane` | 72.1488 | (volatile) | 257-425 | ✓ | ✓ | ✓ | — | — | — | ✓ | μ_L |
 | `nHeneicosane` | 296.5741 | (volatile) | 485-705 | ✓ | ✓ | ✓ | — | — | — | ✓ | μ_L |
 | `nHeptacosane` | 380.7336 | (volatile) | 514-727 | ✓ | ✓ | ✓ | — | — | — | ✓ | μ_L |
 | `nHeptadecane` | 240.4677 | (volatile) | 448-650 | ✓ | ✓ | ✓ | — | — | — | ✓ | μ_L |
@@ -616,11 +623,11 @@ level up.)
 | `NO2` | 46.006 | (volatile) | 250-294 | ✓ | — | ✓ | — | — | — | ✓ |   |
 | `nOctacosane` | 394.7601 | (volatile) | 508-753 | ✓ | ✓ | ✓ | — | — | — | ✓ | μ_L |
 | `nOctadecane` | 254.4943 | (volatile) | 450-653 | ✓ | ✓ | ✓ | — | — | — | ✓ | μ_L |
-| `nOctane` | 114.231 | (volatile) | 326-399 | ✓ | ✓ | ✓ | — | — | — | ✓ |   |
-| `novec649` | 316.0438 | (volatile) | 199-433 | ✓ | ✓ | ✓ | — | — | — | ✓ |   |
+| `nOctane` | 114.231 | (volatile) | 326-399 | ✓ | ✓ | ✓ | — | — | — | ✓ | μ_L |
+| `novec649` | 316.0438 | (volatile) | 199-433 | ✓ | ✓ | ✓ | — | — | — | ✓ | μ_L |
 | `nPentacosane` | 352.6804 | (volatile) | 503-735 | ✓ | ✓ | ✓ | — | — | — | ✓ | μ_L |
 | `nPentadecane` | 212.4146 | (volatile) | 434-633 | ✓ | ✓ | ✓ | — | — | — | ✓ | μ_L |
-| `nPentane` | 72.1488 | (volatile) | 211-460 | ✓ | ✓ | ✓ | — | — | — | ✓ |   |
+| `nPentane` | 72.1488 | (volatile) | 211-460 | ✓ | ✓ | ✓ | — | — | — | ✓ | μ_L |
 | `nPentylAcetate` | 130.1849 | fit | 274-422 | ✓ | ✓ | ✓ | — | — | — | ✓ | μ_L |
 | `nPropylAcetate` | 102.1317 | (volatile) | 331-493 | ✓ | ✓ | ✓ | — | — | — | ✓ | μ_L |
 | `nPropylbenzene` | 120.1916 | (volatile) | 383-565 | ✓ | ✓ | ✓ | — | — | — | ✓ | μ_L |
@@ -668,35 +675,35 @@ level up.)
 | `pPhenylenediamine` | 108.1411 | (volatile) | 490-715 | ✓ | ✓ | ✓ | — | — | — | ✓ | μ_L |
 | `propadiene` | 40.06386 | (volatile) | 237-353 | ✓ | ✓ | ✓ | — | — | — | ✓ | μ_L |
 | `propanal` | 58.07914 | (volatile) | 297-434 | ✓ | ✓ | ✓ | — | — | — | ✓ | μ_L |
-| `propane` | 44.096 | (volatile) | 231-321 | ✓ | ✓ | ✓ | — | — | — | ✓ |   |
+| `propane` | 44.096 | (volatile) | 231-321 | ✓ | ✓ | ✓ | — | — | — | ✓ | μ_L |
 | `propionicAcid` | 74.07854 | (volatile) | 362-527 | ✓ | ✓ | ✓ | — | — | — | ✓ | μ_L |
 | `propionitrile` | 55.0785 | (volatile) | 342-504 | ✓ | ✓ | ✓ | — | — | — | ✓ | μ_L |
-| `propylene` | 42.081 | (volatile) | 165-242 | ✓ | — | ✓ | — | — | — | ✓ |   |
+| `propylene` | 42.081 | (volatile) | 165-242 | ✓ | — | ✓ | — | — | — | ✓ | μ_L |
 | `propyleneCarbonate` | 102.0886 | fit | 278-515 | ✓ | ✓ | ✓ | — | — | — | ✓ | μ_L |
-| `propyne` | 40.065 | (volatile) | 274-395 | ✓ | ✓ | ✓ | — | — | — | ✓ |   |
+| `propyne` | 40.065 | (volatile) | 274-395 | ✓ | ✓ | ✓ | — | — | — | ✓ | μ_L |
 | `pToluicAcid` | 136.1479 | (volatile) | 470-689 | ✓ | ✓ | ✓ | — | — | — | ✓ | μ_L |
 | `pXylene` | 106.1650 | (volatile) | 287-604 | ✓ | ✓ | ✓ | — | — | — | ✓ | μ_L |
 | `pyrene` | 202.2506 | fit | 298-668 | ✓ | ✓ | ✓ | — | — | — | ✓ | μ_L |
 | `pyridine` | 79.0999 | (volatile) | 373-555 | ✓ | ✓ | ✓ | — | — | — | ✓ | μ_L |
-| `pyrrole` | 67.0910 | fit | 338-402 | ✓ | ✓ | ✓ | — | — | — | ✓ |   |
+| `pyrrole` | 67.0910 | fit | 338-402 | ✓ | ✓ | ✓ | — | — | — | ✓ | μ_L |
 | `pyrrolidine` | 71.1230 | (volatile) | ✓ | ✓ | ✓ | ✓ | — | — | — | ✓ |   |
-| `R11` | 137.3680 | (volatile) | 212-462 | ✓ | ✓ | ✓ | — | — | — | ✓ |   |
-| `R113` | 187.3750 | (volatile) | 237-477 | ✓ | ✓ | ✓ | — | — | — | ✓ |   |
-| `R12` | 120.9130 | (volatile) | 173-377 | ✓ | ✓ | ✓ | — | — | — | ✓ |   |
-| `R1234yf` | 114.0416 | (volatile) | 220-360 | ✓ | ✓ | ✓ | — | — | — | ✓ |   |
-| `R1234zeE` | 114.0416 | (volatile) | 172-375 | ✓ | ✓ | ✓ | — | — | — | ✓ |   |
-| `R1234zeZ` | 114.0416 | (volatile) | 274-415 | ✓ | ✓ | ✓ | — | — | — | ✓ |   |
-| `R134a` | 102.0320 | (volatile) | 170-367 | ✓ | ✓ | ✓ | — | — | — | ✓ |   |
-| `R13I1` | 195.9104 | (volatile) | 178-389 | ✓ | ✓ | ✓ | — | — | — | ✓ |   |
-| `R143a` | 84.0410 | (volatile) | 162-339 | ✓ | ✓ | ✓ | — | — | — | ✓ |   |
-| `R21` | 102.9227 | (volatile) | 204-444 | ✓ | ✓ | ✓ | — | — | — | ✓ |   |
-| `R218` | 188.0193 | (volatile) | 155-338 | ✓ | ✓ | ✓ | — | — | — | ✓ |   |
-| `R22` | 86.4680 | (volatile) | 166-362 | ✓ | ✓ | ✓ | — | — | — | ✓ |   |
-| `R236EA` | 152.0384 | (volatile) | 244-404 | ✓ | ✓ | ✓ | — | — | — | ✓ |   |
-| `R245fa` | 134.0479 | (volatile) | 192-418 | ✓ | ✓ | ✓ | — | — | — | ✓ |   |
-| `R32` | 52.0240 | (volatile) | 158-344 | ✓ | ✓ | ✓ | — | — | — | ✓ |   |
-| `R365MFC` | 148.0745 | (volatile) | 240-451 | ✓ | ✓ | ✓ | — | — | — | ✓ |   |
-| `RC318` | 200.0312 | (volatile) | 234-381 | ✓ | ✓ | ✓ | — | — | — | ✓ |   |
+| `R11` | 137.3680 | (volatile) | 212-462 | ✓ | ✓ | ✓ | — | — | — | ✓ | μ_L |
+| `R113` | 187.3750 | (volatile) | 237-477 | ✓ | ✓ | ✓ | — | — | — | ✓ | μ_L |
+| `R12` | 120.9130 | (volatile) | 173-377 | ✓ | ✓ | ✓ | — | — | — | ✓ | μ_L |
+| `R1234yf` | 114.0416 | (volatile) | 220-360 | ✓ | ✓ | ✓ | — | — | — | ✓ | μ_L |
+| `R1234zeE` | 114.0416 | (volatile) | 172-375 | ✓ | ✓ | ✓ | — | — | — | ✓ | μ_L |
+| `R1234zeZ` | 114.0416 | (volatile) | 274-415 | ✓ | ✓ | ✓ | — | — | — | ✓ | μ_L |
+| `R134a` | 102.0320 | (volatile) | 170-367 | ✓ | ✓ | ✓ | — | — | — | ✓ | μ_L |
+| `R13I1` | 195.9104 | (volatile) | 178-389 | ✓ | ✓ | ✓ | — | — | — | ✓ | μ_L |
+| `R143a` | 84.0410 | (volatile) | 162-339 | ✓ | ✓ | ✓ | — | — | — | ✓ | μ_L |
+| `R21` | 102.9227 | (volatile) | 204-444 | ✓ | ✓ | ✓ | — | — | — | ✓ | μ_L |
+| `R218` | 188.0193 | (volatile) | 155-338 | ✓ | ✓ | ✓ | — | — | — | ✓ | μ_L |
+| `R22` | 86.4680 | (volatile) | 166-362 | ✓ | ✓ | ✓ | — | — | — | ✓ | μ_L |
+| `R236EA` | 152.0384 | (volatile) | 244-404 | ✓ | ✓ | ✓ | — | — | — | ✓ | μ_L |
+| `R245fa` | 134.0479 | (volatile) | 192-418 | ✓ | ✓ | ✓ | — | — | — | ✓ | μ_L |
+| `R32` | 52.0240 | (volatile) | 158-344 | ✓ | ✓ | ✓ | — | — | — | ✓ | μ_L |
+| `R365MFC` | 148.0745 | (volatile) | 240-451 | ✓ | ✓ | ✓ | — | — | — | ✓ | μ_L |
+| `RC318` | 200.0312 | (volatile) | 234-381 | ✓ | ✓ | ✓ | — | — | — | ✓ | μ_L |
 | `salicylicAcid` | 138.1207 | (volatile) | 445-662 | ✓ | ✓ | ✓ | — | — | — | ✓ | μ_L |
 | `secButylbenzene` | 134.2182 | (volatile) | 400-591 | ✓ | ✓ | ✓ | — | — | — | ✓ |   |
 | `secButylMercaptan` | 90.18719 | (volatile) | 332-490 | ✓ | ✓ | ✓ | — | — | — | ✓ | μ_L |
@@ -722,7 +729,7 @@ level up.)
 | `trans13Dimethylcyclohexane` | 112.2126 | (volatile) | 361-532 | ✓ | ✓ | ✓ | — | — | — | ✓ | μ_L |
 | `trans13Dimethylcyclopentane` | 98.18607 | (volatile) | ✓ | ✓ | ✓ | ✓ | — | — | — | ✓ | μ_L |
 | `trans14Dimethylcyclohexane` | 112.2126 | (volatile) | 355-530 | ✓ | ✓ | ✓ | — | — | — | ✓ | μ_L |
-| `trans2Butene` | 56.1063 | (volatile) | 193-420 | ✓ | ✓ | ✓ | — | — | — | ✓ |   |
+| `trans2Butene` | 56.1063 | (volatile) | 193-420 | ✓ | ✓ | ✓ | — | — | — | ✓ | μ_L |
 | `trans2Hexene` | 84.15948 | (volatile) | 308-451 | ✓ | ✓ | ✓ | — | — | — | ✓ | μ_L |
 | `trans2Pentene` | 70.1329 | (volatile) | 285-420 | ✓ | ✓ | ✓ | — | — | — | ✓ | μ_L |
 | `transDecahydronaphthalene` | 138.2499 | (volatile) | 413-617 | ✓ | ✓ | ✓ | — | — | — | ✓ | μ_L |
@@ -1424,6 +1431,8 @@ A component name is resolved EXACT-FIRST against the table above; on a miss, the
 | `chlorine` | `Cl2` |
 | `ethene` | `ethylene` |
 | `ethyne` | `acetylene` |
+| `hmimNTf2` | `C6mimNTf2` |
+| `hmimTf2N` | `C6mimNTf2` |
 | `hydrogen` | `H2` |
 | `hydrogenPeroxide` | `H2O2` |
 | `methane` | `CH4` |

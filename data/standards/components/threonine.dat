@@ -31,6 +31,7 @@
 
 name        threonine;
 formula     C4H9NO3;
+InChIKey    AYFVYJQAPQTCCC-GBXIJSLDSA-N;
 MW          119.120;            // kg/kmol
 
 reviewStatus interim;          // transcribed; not yet read back by a curator
@@ -53,8 +54,15 @@ solidHeatCapacity
     check         { T 298.15 K; value 156.6 J/mol/K; tolerance 0.00032; }   // printed there
 }
 
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH; count 1; } { group OH; count 1; } { group CHNH2; count 1; } { group COOH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH; count 1; } { group CHNH2; count 1; } { group COOH; count 1; } { group OH_s; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH; count 2; } { group OH; count 1; } { group COOH; count 1; } { group NH2; count 1; } );   // the fragmentation (RDKit, from SMILES) of the molecule
+}
 provenance
 {
+    groups { origin definition; method "groups cut from the molecular structure"; }
     dHf_298
     {
         origin        literature;

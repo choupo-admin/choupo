@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3-(pyridin-4-yl)propanoic acid  (C8H9NO2, CAS 6318-43-0)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        3Pyridin4YlPropanoicAcid;
+formula     C8H9NO2;
+CAS         6318-43-0;
+InChIKey    WSXGQYDHJZKQQB-UHFFFAOYSA-N;
+MW          151.165;      // g/mol
+Tc          844.35;      // K
+Pc          40.829;      // bar
+omega       0.7887;      // -
+Tb          608.53;      // K
+HvapTb      59052.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-23.628 0.76946 -0.00052446 1.393e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH2; count 2; } { group C5H4N; count 1; } { group COOH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 1; } { group ACH; count 2; } { group ACCH2; count 1; } { group AC2H2N; count 1; } { group COOH; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2; count 2; } { group dCH_ring; count 4; } { group dC_ring; count 1; } { group COOH; count 1; } { group Nd_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "3-pyridin-4-ylpropanoic acid" "3-pyridin-4-yl-propionic acid" "4-pyridinepropanoic acid" "4-pyridinepropionic acid" "3-(4-pyridinyl)propanoic acid" "3-(4-pyridyl)propanoic acid" "4-(2-carboxyethyl)pyridine" "3-(pyridin-4-yl)propionic acid" "(e)-pyridin-4-yl-acrylic acid" "xiz" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -289400.0;      // J/mol ideal-gas
+    s_298     427.02;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence indicative; notes "Joback runs 40-60 K high here"; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-137970.0"; }
+}

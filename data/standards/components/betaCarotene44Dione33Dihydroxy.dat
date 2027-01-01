@@ -1,0 +1,30 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: .beta.-carotene-4,4'-dione, 3,3'-dihydroxy-  (C40H52O4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        betaCarotene44Dione33Dihydroxy;
+formula     C40H52O4;
+InChIKey    MQZIGYBFDRPAKN-QISQUURKSA-N;
+MW          596.852;      // g/mol
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  7.3950053  -0.00092262  0);
+    Trange        (200.0  550.0);
+}
+surfaceTension
+{
+    A     0.16801265;
+    B     0;
+    Tc    1153.85;
+    n     4.75187;
+    Tmin  200.0;
+    Tmax  550.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+}

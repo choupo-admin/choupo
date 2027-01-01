@@ -1,0 +1,99 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-Cyclopentene-1-tridecanoic acid, (S)-  (C18H32O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        2Cyclopentene1TridecanoicAcidS;
+formula     C18H32O2;
+InChIKey    XMVQWNRDPAAMJB-QGZVFWFLSA-N;
+MW          280.452;      // g/mol
+Tc          813.99;      // K
+Pc          14.337;      // bar
+omega       1.0471;      // -
+Tb          651.53;      // K
+HvapTb      75546.4;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.5884775  2259.2419  -158.546);
+    Trange        (350.0  671.5);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1221.6014 -1.0003423 0.00030354279);
+    Trange        (350.0  651.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.9511067  0.00127748  0);
+    Trange        (350.0  651.5);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -14.236633;
+        B     3369.2236;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  350.0;
+        Tmax  651.5;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.4744186;
+        D     -0.00111082;
+        E     0;
+        Tmin  350.0;
+        Tmax  651.5;
+    }
+}
+surfaceTension
+{
+    A     0.051976326;
+    B     0;
+    Tc    1002.36;
+    n     1.46493;
+    Tmin  350.0;
+    Tmax  651.5;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-59.809734 1.8178803 -0.0011432729 2.8672278e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -580992.0;      // J/mol ideal gas
+    s_298     858.158;      // J/(mol K) absolute
+    vaporisation { dH_298 134199.0; }
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    dH_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+}

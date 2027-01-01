@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 11-chloroundecanoic acid  (C11H21ClO2, CAS 1860-44-2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        11ChloroundecanoicAcid;
+formula     C11H21ClO2;
+CAS         1860-44-2;
+InChIKey    GVZXFVFTBUYBJD-UHFFFAOYSA-N;
+MW          220.737;      // g/mol
+Tc          818.10;      // K
+Pc          20.254;      // bar
+omega       0.9750;      // -
+Tb          634.22;      // K
+HvapTb      61629.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (10.38 1.1064 -0.0006676 1.567e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH2; count 9; } { group COOH; count 1; } { group CH2Cl; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 9; } { group COOH; count 1; } { group CH2Cl; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2; count 10; } { group Cl; count 1; } { group COOH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "11-chloranylundecanoic acid" "undecanoic acid, 11-chloro-" "11-chloroundecanoicacid" "kyselina 11-chlorundekanova" "undecanoic acid,11-chloro-" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -636380.0;      // J/mol ideal-gas
+    s_298     671.03;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence indicative; notes "Joback runs 40-60 K high here"; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-314100.0"; }
+}

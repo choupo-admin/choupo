@@ -1,0 +1,108 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3-methylheptadecane  (C18H38)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        3Methylheptadecane;
+formula     C18H38;
+CAS         6418-44-6;
+InChIKey    HPDKJRSKBCPMIY-UHFFFAOYSA-N;
+MW          254.502;      // g/mol
+Tc          739.23;      // K
+Pc          11.585;      // bar
+omega       0.7656;      // -
+Tb          585.07;      // K
+HvapTb      58048.2;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.1025558  1894.8552  -122.555);
+    Trange        (200.0  605.1);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1038.57 -0.96858929 0.00034251205);
+    Trange        (200.0  585.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.9101284  0.00135085  0);
+    Trange        (200.0  585.1);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -12.34833;
+        B     2046.4731;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  585.1;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.513915;
+        D     -0.00143725;
+        E     0;
+        Tmin  200.0;
+        Tmax  585.1;
+    }
+}
+surfaceTension
+{
+    A     0.052703404;
+    B     0;
+    Tc    900.11;
+    n     1.68114;
+    Tmin  200.0;
+    Tmax  585.1;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-78.759128 2.0131372 -0.0012386032 3.0678644e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -418658.5;      // J/mol ideal gas
+    s_298     849.547;      // J/(mol K) absolute
+    vaporisation { dH_298 88755.0; }
+}
+groups
+{
+    unifac ( { group CH3; count 3; } { group CH2; count 14; } { group CH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 3; } { group CH2; count 14; } { group CH; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 3; } { group CH2; count 14; } { group CH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "heptadecane, 3-methyl-" "15-methylheptadecane;3-methylheptadecane;" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    dH_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

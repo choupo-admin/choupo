@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: (trimethylsilyl)acetonitrile  (C5H11NSi, CAS 18293-53-3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        trimethylsilylAcetonitrile;
+formula     C5H11NSi;
+CAS         18293-53-3;
+InChIKey    WJKMUGYQMMXILX-UHFFFAOYSA-N;
+jobackIncomplete   true;   // group atoms do not close the formula
+MW          113.235;      // g/mol 
+// no Joback value: the groups below do not cover the whole molecule
+groups
+{
+    unifac ( { group CH3; count 3; } { group CH2CN; count 1; } { group Si; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group CH3; count 3; } { group CH2; count 1; } { group CN; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2-trimethylsilylethanenitrile" "tmsan" "(cyanomethyl)trimethylsilane" "2-trimethylsilylacetonitrile" "trimethylsilylacetonitrile" "acetonitrile,2-(trimethylsilyl)-" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

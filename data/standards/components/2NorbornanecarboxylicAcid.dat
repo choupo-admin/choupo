@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-norbornanecarboxylic acid  (C8H12O2, CAS 824-62-4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        2NorbornanecarboxylicAcid;
+formula     C8H12O2;
+CAS         824-62-4;
+InChIKey    JESWDXIHOJGWBP-UHFFFAOYSA-N;
+MW          140.182;      // g/mol
+Tc          762.29;      // K
+Pc          36.955;      // bar
+omega       0.6443;      // -
+Tb          541.23;      // K
+HvapTb      50255.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-99.45 1.0803 -0.0008226 2.525e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH2; count 4; } { group CH; count 3; } { group COOH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group COOH; count 1; } { group c-CH2; count 4; } { group c-CH; count 3; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2_ring; count 4; } { group CH_ring; count 3; } { group COOH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "bicyclo[2.2.1]heptane-3-carboxylic acid" "bicyclo[2.2.1]heptane-2-carboxylic acid" "norbornane-2-carboxylic acid" "bicyclo(2.2.1)heptane-2-carboxylic acid" "2-norbornanecarboxylic acid, endo-" "bicyclo(2.2.1)heptane-2-carboxylic acid, endo-" "bicyclo[2.2.1]heptane-2-carboxylic acid, endo-" "(1s,2s,4s)-bicyclo[2.2.1]heptane-2-carboxylic acid" "bicyclo[2.2.1]heptane-2-carboxylic acid, (1s,2s,4s)-" "agn-pc-00h0r9" "bicyclo[2.2.1]heptane-2-carboxylicacid" "2-norbornanecarboxylicacid (6ci,7ci,8ci);2-norcamphanecarboxylic acid (4ci);" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -439620.0;      // J/mol ideal-gas
+    s_298     317.78;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-225740.0"; }
+}

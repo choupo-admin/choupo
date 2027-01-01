@@ -1,0 +1,30 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: tetramantane  (C22H28)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        tetramantane;
+formula     C22H28;
+InChIKey    YOKBFUOPNPIXQC-UHFFFAOYSA-N;
+MW          292.466;      // g/mol
+Tc          915.70;      // K
+Pc          17.955;      // bar
+omega       0.6796;      // -
+Tb          691.77;      // K
+HvapTb      39255.1;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (2.3082668  1237.3509  -154.385);
+    Trange        (530.0  711.8);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+}

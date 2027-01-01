@@ -1,0 +1,108 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,1,2,2,3-pentachloropropane  (C3H3Cl5)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        11223Pentachloropropane;
+formula     C3H3Cl5;
+CAS         16714-68-4;
+InChIKey    IYFMQUDCYNWFTL-UHFFFAOYSA-N;
+MW          216.307;      // g/mol
+Tc          712.82;      // K
+Pc          36.115;      // bar
+omega       0.3190;      // -
+Tb          474.92;      // K
+HvapTb      45191.3;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.4059613  1850.0934  -54.47);
+    Trange        (200.0  494.9);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1858.1281 -0.98953119 0.00022587354);
+    Trange        (200.0  474.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.1155986  0.00093484  0);
+    Trange        (200.0  474.9);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.722565;
+        B     1852.5959;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  474.9;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.9027078;
+        D     -0.00112376;
+        E     0;
+        Tmin  200.0;
+        Tmax  474.9;
+    }
+}
+surfaceTension
+{
+    A     0.058921119;
+    B     0;
+    Tc    730.65;
+    n     0.90832;
+    Tmin  200.0;
+    Tmax  474.9;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (71.01028 0.30656671 -0.00026004621 9.1204789e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -170328.5;      // J/mol ideal gas
+    s_298     432.182;      // J/(mol K) absolute
+    vaporisation { dH_298 49166.0; }
+}
+groups
+{
+    unifac ( { group CH2Cl; count 1; } { group CHCl2; count 1; } { group CCl2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2Cl; count 1; } { group CHCl2; count 1; } { group CCl2; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2; count 1; } { group CH; count 1; } { group C; count 1; } { group Cl; count 5; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1,1,2,2,3-pentakis(chloranyl)propane" "propane, 1,1,2,2,3-pentachloro-" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    dH_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

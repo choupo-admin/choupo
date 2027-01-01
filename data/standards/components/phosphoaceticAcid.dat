@@ -1,0 +1,34 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Phosphoacetic acid  (C2H5O5P)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        phosphoaceticAcid;
+formula     C2H5O5P;
+InChIKey    XUYJLQHKOGNDPB-UHFFFAOYSA-N;
+MW          140.031;      // g/mol
+Tb          709.45;      // K
+HvapTb      72546.9;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.2061342  2343.4704  -151.536);
+    Trange        (200.0  729.5);
+}
+surfaceTension
+{
+    A     0.1005928;
+    B     0;
+    Tc    1091.46;
+    n     1.72554;
+    Tmin  200.0;
+    Tmax  709.5;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

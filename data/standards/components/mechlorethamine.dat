@@ -1,0 +1,106 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: ethane, 1-chloro-2-(N-chloroethylmethyl)amino-  (C5H11Cl2N)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        mechlorethamine;
+formula     C5H11Cl2N;
+CAS         51-75-2;
+InChIKey    HAWPXGHAZFHHAD-UHFFFAOYSA-N;
+MW          156.050;      // g/mol
+Tc          672.15;      // K
+Pc          31.776;      // bar
+omega       0.4300;      // -
+Tb          464.35;      // K
+HvapTb      45011.2;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.4915911  1845.5401  -52.9432);
+    Trange        (220.0  484.4);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1418.7217 -1.0759809 0.00033086962);
+    Trange        (220.0  464.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.1907596  0.00107193  0);
+    Trange        (220.0  464.4);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -12.115893;
+        B     1785.168;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  220.0;
+        Tmax  464.4;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.6212592;
+        D     -0.00127029;
+        E     0;
+        Tmin  220.0;
+        Tmax  464.4;
+    }
+}
+surfaceTension
+{
+    A     0.061418645;
+    B     0;
+    Tc    714.39;
+    n     1.09682;
+    Tmin  220.0;
+    Tmax  464.4;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (4.0180963 0.6497427 -0.00039393766 9.2877443e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -110480.0;      // J/mol ideal-gas
+    s_298     433.69;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group CH2; count 2; } { group CH3N; count 1; } { group CH2Cl; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 2; } { group CH3N; count 1; } { group CH2Cl; count 2; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH2; count 4; } { group Cl; count 2; } { group N; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2-chloranyl-n-(2-chloroethyl)-n-methyl-ethanamine" "chlormethine" "nitrogen mustard" "chlorethazine" "mustargen" "mustine" "caryolysine" "embichin" "bis(2-chloroethyl)methylamine" "nitrogranulogen" "cloramin" "dichloren" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=78140.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

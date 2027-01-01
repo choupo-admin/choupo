@@ -1,0 +1,15 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: cytarabine  (C9H13N3O5)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        cytarabine;
+formula     C9H13N3O5;
+InChIKey    UHDGCWIWMRVCDJ-CCXZUQQUSA-N;
+MW          243.219;      // g/mol
+Tm          489.91;      // K
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tm { origin measured; source "doi:10.1016/j.fluid.2017.04.021"; }
+}

@@ -1,0 +1,106 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,2,3,4-tetrafluorobenzene  (C6H2F4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        1234Tetrafluorobenzene;
+formula     C6H2F4;
+CAS         551-62-2;
+InChIKey    SOZFIIXUNAKEJP-UHFFFAOYSA-N;
+MW          150.0756;      // g/mol
+Tc          531.87;      // K
+Pc          35.096;      // bar
+omega       0.4223;      // -
+Tb          363.77;      // K
+HvapTb      34788.7;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.0962989  1218.533  -65.8833);
+    Trange        (240.0  383.8);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (2178.3664 -3.0333904 0.001557554);
+    Trange        (240.0  363.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.7699654  0.00147734  0);
+    Trange        (240.0  363.8);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.227381;
+        B     1295.1116;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  240.0;
+        Tmax  363.8;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.7261274;
+        D     -0.00195308;
+        E     0;
+        Tmin  240.0;
+        Tmax  363.8;
+    }
+}
+surfaceTension
+{
+    A     0.10949907;
+    B     0;
+    Tc    559.65;
+    n     1.95312;
+    Tmin  240.0;
+    Tmax  363.8;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-49.384478 0.82460661 -0.00081383497 3.08094e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -749490.0;      // J/mol ideal-gas
+    s_298     391.58;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group ACH; count 2; } { group ACF; count 4; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 2; } { group ACF; count 4; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group dCH_ring; count 2; } { group dC_ring; count 4; } { group F; count 4; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1,2,3,4-tetrakis(fluoranyl)benzene" "tetrafluorobenzene" "benzene, 1,2,3,4-tetrafluoro-" "1,2,3,4-tetrafluoro-benzene" "551-62-2 1,2,3,4-tetrafluorobenzene" "benzene, tetrafluoro-" "1,3,4-tetrafluorobenzene" "2,4,5-tetrafluorobenzene" "benzene,2,3,4-tetrafluoro-" "wt412" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin fitted; method "law fitted to published measurements"; source "doi:10.1021/je8006474"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-696080.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

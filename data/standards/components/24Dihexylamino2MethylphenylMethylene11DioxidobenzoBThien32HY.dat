@@ -1,0 +1,37 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: ([2-[[4-(dihexylamino)-2-methylphenyl]methylene]-1,1-dioxidobenzo[b]thien-3(2H)-ylidene]propanedinitrile)  (C31H37N3O2S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        24Dihexylamino2MethylphenylMethylene11DioxidobenzoBThien32HY;
+formula     C31H37N3O2S;
+InChIKey    ZRLYFONGBAKSBB-OFWBYEQRSA-N;
+MW          515.716;      // g/mol
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1505.9558 -1.4604323 0.00053790538);
+    Trange        (200.0  550.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  6.6717663  0.00063513  0);
+    Trange        (200.0  550.0);
+}
+surfaceTension
+{
+    A     0.12593673;
+    B     0;
+    Tc    1153.85;
+    n     3.8254;
+    Tmin  200.0;
+    Tmax  550.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

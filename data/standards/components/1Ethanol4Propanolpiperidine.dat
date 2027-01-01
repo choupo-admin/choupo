@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1-ethanol-4-propanolpiperidine  (C10H21NO2, CAS 19780-85-9)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        1Ethanol4Propanolpiperidine;
+formula     C10H21NO2;
+CAS         19780-85-9;
+InChIKey    QCZXNEGHMZUDNS-UHFFFAOYSA-N;
+MW          187.283;      // g/mol
+Tc          813.13;      // K
+Pc          30.323;      // bar
+omega       1.4379;      // -
+Tb          640.48;      // K
+HvapTb      73512.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-66.795 1.2774 -0.000821 2.043e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH2; count 8; } { group CH; count 1; } { group OH; count 2; } { group CH2N; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 5; } { group OH_p; count 2; } { group CH2N; count 1; } { group c-CH2; count 3; } { group c-CH; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2; count 5; } { group CH2_ring; count 4; } { group CH_ring; count 1; } { group OH; count 2; } { group N; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "3-[1-(2-hydroxyethyl)piperidin-4-yl]propan-1-ol" "4-piperidinepropanol, 1-(2-hydroxyethyl)-" "1-(2-hydroxyethyl)-4-(3-hydroxypropyl)piperidine" "n-(2-hydroxyethyl)-4-(3-hydroxypropyl)piperidine" "n-(.beta.-hydroxyethyl)-4-(.gamma.-hydroxypropyl)piperidine" "4-(hydroxypropyl)piperidine-1-ethanol" "1-(2-hydroxyethyl)piperidine-4-propanol" "4-piperidinepropanol,1-(2-hydroxyethyl)-" "3-[1-(2-hydroxyethyl)-4-piperidinyl]-1-propanol" "n-(beta-hydroxyethyl)-4-(gamma-hydroxypropyl)piperidine" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -426180.0;      // J/mol ideal-gas
+    s_298     612.96;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence indicative; notes "Joback runs 40-60 K high here"; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-92990.0"; }
+}

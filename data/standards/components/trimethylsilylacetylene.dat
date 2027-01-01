@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: trimethylsilylacetylene  (C5H10Si, CAS 1066-54-2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        trimethylsilylacetylene;
+formula     C5H10Si;
+CAS         1066-54-2;
+InChIKey    CWMFRHBXRUITQE-UHFFFAOYSA-N;
+jobackIncomplete   true;   // group atoms do not close the formula
+MW          98.22;      // g/mol 
+// no Joback value: the groups below do not cover the whole molecule
+groups
+{
+    unifac ( { group CH3; count 3; } { group CH_C; count 1; } { group Si; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group CH3; count 3; } { group tCH; count 1; } { group tC; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "ethynyl(trimethyl)silane" "ethynyltrimethylsilane" "(trimethylsilyl)acetylene" "silane, ethynyltrimethyl-" "ethynyl-trimethyl-silane" "trimethylsilyl acetylene" "ethynyltrimethyl silane" "trimethylsilyl-acetylene" "tms acetylene" "agn-pc-0d7cfa" "silane, ethynyltrimethyl-;" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

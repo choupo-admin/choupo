@@ -284,6 +284,16 @@ def pinned_case_dirs(root=None):
             yield m.parent.parent
 
 
+def pin_index(root):
+    """{record name: [case directories whose manifest pins it by name]}, read once:
+    for a caller that asks about many records (reach.py on a diff of thousands)."""
+    root, out = Path(root), {}
+    for m in manifests(root):
+        for sub in read_manifest(m)["pins"]:
+            out.setdefault(sub, []).append(str(m.parent.parent.relative_to(root)))
+    return {k: sorted(v) for k, v in out.items()}
+
+
 def cases_pinning(root, sub):
     """Case directories (relative to root) whose manifest pins `sub` by name, or
     pins the registry directory `sub` lives in (a `relevant:` set line) AND names

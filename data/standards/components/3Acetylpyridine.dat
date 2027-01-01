@@ -1,0 +1,92 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3-acetylpyridine  (C7H7NO)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        3Acetylpyridine;
+formula     C7H7NO;
+CAS         350-03-8;
+InChIKey    WEGYGNROSJDEIW-UHFFFAOYSA-N;
+MW          121.139;      // g/mol
+Tc          751.56;      // K
+Pc          44.742;      // bar
+omega       0.4637;      // -
+Tb          508.30;      // K
+HvapTb      52013.1;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.6675304  2066.747  -64.9648);
+    Trange        (290.0  528.3);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1461.7832 -1.2974762 0.00044047179);
+    Trange        (290.0  508.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.8591782  0.00152101  0);
+    Trange        (290.0  508.3);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.604105;
+        B     1757.2852;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  290.0;
+        Tmax  508.3;
+    }
+}
+surfaceTension
+{
+    A     0.063895428;
+    B     0;
+    Tc    782.00;
+    n     0.903782;
+    Tmin  290.0;
+    Tmax  508.3;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-27.370421 0.65544897 -0.00048527967 1.438478e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -31070.0;      // J/mol ideal-gas
+    s_298     361.64;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group CH3CO; count 1; } { group C5H4N; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 2; } { group AC; count 1; } { group CH3CO; count 1; } { group AC2H2N; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group dCH_ring; count 4; } { group dC_ring; count 1; } { group CdO; count 1; } { group Nd_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1-pyridin-3-ylethanone" "3-acetopyridine" "ethanone, 1-(3-pyridinyl)-" "methyl 3-pyridyl ketone" "1-(3-pyridinyl)ethanone" "ketone, methyl 3-pyridyl" "3-pyridyl methyl ketone" "beta-acetylpyridine" "1-(pyridin-3-yl)ethanone" "methyl pyridyl ketone" "pyridine, 3-acetyl-" "1-(pyridin-3-yl)ethan-1-one" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=68600.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

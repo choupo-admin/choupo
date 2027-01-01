@@ -41,6 +41,8 @@ import re
 import sys
 from collections import Counter
 from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import catalogue  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
 COMP = ROOT / "data" / "standards" / "components"
@@ -680,7 +682,7 @@ def derive_all(chem):
     table = group_table()
     sm = smiles_by_cas(chem)
     res = {}
-    for p in sorted(COMP.glob("*.dat")):
+    for p in catalogue.paths():
         r = record_info(p)
         out = {"rec": r, "smiles": sm.get(r["cas"]), "groups": None, "why": None}
         if not r["cas"] or r["cas"] not in sm:

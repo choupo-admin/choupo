@@ -1,0 +1,38 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: decyl 2-methylprop-2-enoate;2-[di(propan-2-yl)amino]ethyl 2-methylprop-2-enoate  (C26H49NO4, CAS 30398-61-9)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        decyl2Methylprop2Enoate2DiPropan2YlAminoEthyl2Methylprop2Eno;
+formula     C26H49NO4;
+CAS         30398-61-9;
+InChIKey    DVWIKDCYRKRCQU-UHFFFAOYSA-N;
+MW          439.681;      // g/mol 
+// Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (51.471 2.25364 -0.000956 4.16e-08);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 7; } { group CH2; count 10; } { group CH; count 2; } { group CH2=C; count 2; } { group CH2N; count 1; } { group COO; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 7; } { group CH2; count 10; } { group CH; count 2; } { group CH2=C; count 2; } { group CH2N; count 1; } { group COO; count 2; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 7; } { group CH2; count 11; } { group CH; count 2; } { group dCH2; count 2; } { group dC; count 2; } { group COO; count 2; } { group N; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2-(dipropan-2-ylamino)ethyl 2-methylprop-2-enoate- decyl 2-methylprop-2-enoate(1:1)" "2-propenoic acid, 2-methyl-, 2-(bis(1-methylethyl)amino)ethyl ester, polymer with decyl 2-methyl-2-propenoate" "2-(dipropan-2-ylamino)ethyl 2-methylprop-2-enoate - decyl 2-methylprop-2-enoate (1:1)" "decyl 2-methylprop-2-enoate; 2-[di(propan-2-yl)amino]ethyl 2-methylprop-2-enoate" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -1037900.0;      // J/mol ideal-gas
+    s_298     1358.51;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-292980.0"; }
+}

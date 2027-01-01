@@ -1,0 +1,43 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-isobutyl-4-methyl-1,3-dioxolane  (C8H16O2, CAS 18433-93-7)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        2Isobutyl4Methyl13Dioxolane;
+formula     C8H16O2;
+CAS         18433-93-7;
+InChIKey    PDVLTWPJDBXATJ-UHFFFAOYSA-N;
+MW          144.214;      // g/mol
+Tc          643.98;      // K
+Pc          29.250;      // bar
+omega       0.4153;      // -
+Tb          446.71;      // K
+HvapTb      41982.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-25.969 0.86896 -0.0004588 7.74e-08);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 3; } { group CH2; count 1; } { group CH; count 2; } { group CH-O; count 1; } { group FCH2O; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group CH3; count 3; } { group CH2; count 1; } { group CH; count 1; } { group CH2_ring; count 1; } { group CH_ring; count 2; } { group O_ring; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "4-methyl-2-(2-methylpropyl)-1,3-dioxolane" "1,3-dioxolane, 4-methyl-2-(2-methylpropyl)-" "1,3-dioxolane, 4-methyl-2-(2-methylpropyl), cis" "iso-valeraldehyde propyleneglycol acetal 2" "isovaleraldehyde propylene glycol acetal" "iso-valeraldehyde propyleneglycol acetal 1" "1,3-dioxolane, 4-methyl-2-(2-methylpropyl), trans" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

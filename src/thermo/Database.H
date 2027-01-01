@@ -100,6 +100,7 @@ private:
 class Database
 {
     static std::vector<std::string>& tables_() { static std::vector<std::string> t; return t; }
+    static int& accepted_() { static int a = 2; return a; }
 public:
     explicit Database(const std::string& explicitRoot = "");
 
@@ -142,14 +143,25 @@ public:
     static void setSpeciesTables(const std::vector<std::string>& t) { tables_() = t; }
     static const std::vector<std::string>& speciesTables() { return tables_(); }
 
-    //  `speciesTables ( predicted );` names the PREDICTED catalogue,
-    //  data/groupEstimative/components/.  Read only when the case declares it,
-    //  after components/ and after data/local/.
-    static constexpr const char* predictedTable = "predicted";
+    //  HOW SURE A VALUE MUST BE (Vitor, 2027-01-01): one record per compound,
+    //  and each property's provenance entry states two INDEPENDENT things:
+    //  `origin`, how the number was produced, and `confidence`, how far it may
+    //  be trusted:
+    //      project | screening | indicative
+    //  (project: errors within the project tolerance, for a prediction on
+    //  compounds kept out of its fit).  A measurement may be poor and say
+    //  `confidence screening;` too.  A value with no `confidence` has not been
+    //  assessed: it is used, and its origin is what the record says of it.  `acceptedConfidence project;` at the top of a
+    //  thermoPhysPropDict makes every property below that level absent from
+    //  this case; without the key all are accepted and announced.  Set once by
+    //  the builder; read where a record is loaded.
+    static int  confidenceRank(const std::string& word);          // 0 = project; throws on an unknown word
+    static void setAcceptedConfidence(const std::string& word) { accepted_() = confidenceRank(word); }
+    static int  acceptedConfidence() { return accepted_(); }
+
     static std::filesystem::path tableHome(const std::filesystem::path& root, const std::string& table)
     {
-        return table == predictedTable ? root / "groupEstimative" / "components"
-                                       : root / "standards" / "thermoTables" / table;
+        return root / "standards" / "thermoTables" / table;
     }
 
     // Resolved component dictionary after an optional case-local `overlayOf`

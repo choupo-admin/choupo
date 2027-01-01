@@ -1,0 +1,24 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: N-Methylthiosemicarbazide  (C2H7N3S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        nMethylthiosemicarbazide;
+formula     C2H7N3S;
+InChIKey    JQPZTRBYIRCNAP-UHFFFAOYSA-N;
+MW          105.159;      // g/mol
+Tb          565.44;      // K
+HvapTb      65576.0;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.9461633  2278.283  -104.289);
+    Trange        (410.0  585.4);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+}

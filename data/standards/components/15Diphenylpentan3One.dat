@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,5-diphenylpentan-3-one  (C17H18O, CAS 5396-91-8)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        15Diphenylpentan3One;
+formula     C17H18O;
+CAS         5396-91-8;
+InChIKey    JENANTGGBLOTIB-UHFFFAOYSA-N;
+MW          238.33;      // g/mol
+Tc          927.61;      // K
+Pc          22.145;      // bar
+omega       0.7509;      // -
+Tb          695.79;      // K
+HvapTb      64734.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-73.016 1.433 -0.0009447 2.3306e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH2; count 1; } { group ACH; count 10; } { group ACCH2; count 2; } { group CH2CO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 1; } { group ACH; count 10; } { group ACCH2; count 2; } { group CH2CO; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2; count 4; } { group dCH_ring; count 10; } { group dC_ring; count 2; } { group CdO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "diphenethyl ketone" "1,5-diphenyl-3-pentanone" "dibenzylacetone" "3-pentanone,5-diphenyl-" "1,5-diphenyl-pentan-3-one" "3-pentanone, 1,5-diphenyl-" "3-pentanone, 1,5-diphenyl-;1,5-diphenylpentan-3-one;diphenethyl ketone;dibenzylacetone;" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -33730.0;      // J/mol ideal-gas
+    s_298     632.05;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence indicative; notes "Joback runs 40-60 K high here"; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=188160.0"; }
+}

@@ -1,0 +1,38 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3-methyl-1-(2,4,6-trimethoxy-3,5-dimethylphenyl)butan-1-one  (C16H24O4, CAS 3567-96-2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        3Methyl1246Trimethoxy35DimethylphenylButan1One;
+formula     C16H24O4;
+CAS         3567-96-2;
+InChIKey    PYUCCSKQLHUKCA-UHFFFAOYSA-N;
+MW          280.364;      // g/mol 
+// Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (108.111 0.93584 -0.0001941 -9.374e-08);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 2; } { group CH; count 1; } { group AC; count 4; } { group ACCH3; count 2; } { group CH2CO; count 1; } { group CH3O; count 3; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH; count 1; } { group AC; count 4; } { group ACCH3; count 2; } { group CH2CO; count 1; } { group CH3O; count 3; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 7; } { group CH2; count 1; } { group CH; count 1; } { group dC_ring; count 6; } { group O; count 3; } { group CdO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "3-methyl-1-(2,4,6-trimethoxy-3,5-dimethyl-phenyl)butan-1-one" "torquatone" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -708910.0;      // J/mol ideal-gas
+    s_298     692.95;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-298260.0"; }
+}

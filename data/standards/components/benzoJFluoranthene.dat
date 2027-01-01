@@ -1,0 +1,61 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: benzo[ j]fluoranthene  (C20H12)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        benzoJFluoranthene;
+formula     C20H12;
+CAS         205-82-3;
+InChIKey    KHNYNFUTFKJLDD-UHFFFAOYSA-N;
+MW          252.316;      // g/mol
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -2.3095568;
+        D     0.00086849;
+        E     0;
+        Tmin  440.0;
+        Tmax  550.0;
+    }
+}
+surfaceTension
+{
+    A     0.064524791;
+    B     0;
+    Tc    1153.85;
+    n     1.50605;
+    Tmin  440.0;
+    Tmax  550.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-129.61 1.7068 -0.00154668 5.576e-07);
+    Trange        (200 1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   464810.0;      // J/mol ideal-gas
+    s_298     372.06;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group ACH; count 12; } { group AC; count 8; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 12; } { group AC; count 8; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group dCH_ring; count 12; } { group dC_ring; count 8; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "benzo(j)fluoranthene" "benz(j)fluoranthene" "benzo(l)fluoranthene" "benzo[l]fluoranthene" "dibenzo(a,jk)fluorene" "7,8-benzofluoranthene" "10,11-benzfluoranthene" "b(j)f" "10,11-benzofluoranthene" "benzo-12,13-fluoranthene" "benzo[j]fluoranthene (purity)" "benzo(j)fluoranthene [polycyclic aromatic compounds]" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=621880.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

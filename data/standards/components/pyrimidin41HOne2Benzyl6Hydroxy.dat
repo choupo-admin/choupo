@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyrimidin-4(1H)-one, 2-benzyl-6-hydroxy-  (C11H10N2O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        pyrimidin41HOne2Benzyl6Hydroxy;
+formula     C11H10N2O2;
+InChIKey    GOLXNPRSAZFLNL-UHFFFAOYSA-N;
+MW          202.213;      // g/mol
+surfaceTension
+{
+    A     0.099243089;
+    B     0;
+    Tc    1153.85;
+    n     2.50548;
+    Tmin  200.0;
+    Tmax  550.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+}

@@ -1,0 +1,38 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4-(hexyloxy)phenyl 4-(decyloxy)benzoate  (C29H42O4, CAS 68162-09-4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        4HexyloxyPhenyl4DecyloxyBenzoate;
+formula     C29H42O4;
+CAS         68162-09-4;
+InChIKey    JBMARNOUPBCWIL-UHFFFAOYSA-N;
+MW          454.651;      // g/mol 
+// Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (13.724 2.30084 -0.00116552 1.684e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 2; } { group CH2; count 12; } { group ACH; count 8; } { group AC; count 4; } { group CH2O; count 2; } { group COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 12; } { group ACH; count 8; } { group AC; count 4; } { group CH2O; count 2; } { group COO; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group CH2; count 14; } { group dCH_ring; count 8; } { group dC_ring; count 4; } { group O; count 2; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "(4-hexoxyphenyl) 4-decoxybenzoate" "4-(n-decyloxy)benzoic acid,4-(n-hexyloxy)phenyl ether" "4-n-hexoxyphenyl-4'-n-decyloxybenzoate" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -773490.0;      // J/mol ideal-gas
+    s_298     1134.27;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-121510.0"; }
+}

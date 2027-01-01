@@ -1,0 +1,54 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Perfluoro-N -(4-methylcyclohexyl)piperidine  (C12F23N)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        perfluoroN4MethylcyclohexylPiperidine;
+formula     C12F23N;
+InChIKey    WDWGWHKCNGASHA-UHFFFAOYSA-N;
+MW          595.1023;      // g/mol
+Tc          585.13;      // K
+Pc          12.710;      // bar
+omega       0.8431;      // -
+Tb          463.44;      // K
+HvapTb      43375.9;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.9081491  1443.6561  -93.5049);
+    Trange        (300.0  483.4);
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -2.2704652;
+        D     -0.00117209;
+        E     0;
+        Tmin  300.0;
+        Tmax  463.4;
+    }
+}
+surfaceTension
+{
+    A     0.04514311;
+    B     0;
+    Tc    712.99;
+    n     1.49001;
+    Tmin  300.0;
+    Tmax  463.4;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

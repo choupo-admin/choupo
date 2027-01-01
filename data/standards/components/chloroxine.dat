@@ -1,0 +1,89 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 5,7-dichloro-8-hydroxyquinoline  (C9H5Cl2NO)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        chloroxine;
+formula     C9H5Cl2NO;
+CAS         773-76-2;
+InChIKey    WDFKMLRRRCGAKS-UHFFFAOYSA-N;
+MW          214.045;      // g/mol
+Tc          880.37;      // K
+Pc          46.913;      // bar
+omega       0.7667;      // -
+Tb          626.28;      // K
+HvapTb      60470.6;      // J/mol
+Tm          452.15;      // K
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.2692324  2257.2244  -96.8492);
+    Trange        (452.1  646.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.2187606  0.00130992  0);
+    Trange        (452.1  626.3);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -12.959307;
+        B     2684.9507;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  452.1;
+        Tmax  626.3;
+    }
+}
+surfaceTension
+{
+    A     0.05883605;
+    B     0;
+    Tc    963.50;
+    n     1.09647;
+    Tmin  452.1;
+    Tmax  626.3;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-19.699925 0.88911917 -0.00073004561 2.3654538e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -27756.0;      // J/mol ideal gas
+    s_298     444.574;      // J/(mol K) absolute
+    vaporisation { dH_298 85251.0; }
+}
+groups
+{
+    unifac ( { group ACH; count 1; } { group ACOH; count 1; } { group C5H3N; count 1; } { group ACCl; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 3; } { group AC; count 1; } { group ACOH; count 1; } { group AC2HN; count 1; } { group ACCl; count 2; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group dCH_ring; count 4; } { group dC_ring; count 5; } { group Cl; count 2; } { group OH_phenol; count 1; } { group Nd_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "5,7-bis(chloranyl)quinolin-8-ol" "5,7-dichloro-8-hydroxyquinoline" "5,7-dichloroquinolin-8-ol" "capitrol" "chlorquinol" "5,7-dichloro-8-quinolinol" "endiaron" "quixalin" "dichloroxin" "dikhloroskin" "clofuzid" "quinolor" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    Tm { origin measured; source "doi:10.1021/acs.jced.9b00028"; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    dH_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

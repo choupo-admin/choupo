@@ -1,0 +1,31 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: bis-(2,4,4-trimethylpentyl) phosphinic acid  (C16H35O2P)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        bis244TrimethylpentylPhosphinicAcid;
+formula     C16H35O2P;
+InChIKey    QUXFOKCUIZCKGS-UHFFFAOYSA-N;
+MW          290.428;      // g/mol
+Tb          642.01;      // K
+HvapTb      60202.6;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.9675875  2057.4082  -122.709);
+    Trange        (200.0  662.0);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1169.1223 -0.88499075 0.0002612513);
+    Trange        (200.0  642.0);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin fitted; method "law fitted to published measurements"; source "doi:10.1016/j.jct.2004.12.001"; }
+}

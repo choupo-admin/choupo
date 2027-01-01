@@ -1,0 +1,20 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: N,N'-Diacetyl-4,4'-diaminobi-phenyl  (C16H16N2O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        nNDiacetyl44DiaminobiPhenyl;
+formula     C16H16N2O2;
+InChIKey    CZVHCFKUXGRABC-UHFFFAOYSA-N;
+MW          268.316;      // g/mol
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-58.767626 1.457314 -0.0010410001 2.939041e-07);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

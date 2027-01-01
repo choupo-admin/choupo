@@ -1,0 +1,37 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3,4-Dihydro-6,7-dimethoxy-1(2H)-isoquinolinone  (C11H13NO3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        34Dihydro67Dimethoxy12HIsoquinolinone;
+formula     C11H13NO3;
+InChIKey    MQKFSXLBPPCAGR-UHFFFAOYSA-N;
+MW          207.229;      // g/mol
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1644.4427 -1.5425979 0.00052047777);
+    Trange        (450.0  550.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.5751702  0.0011827  0);
+    Trange        (450.0  550.0);
+}
+surfaceTension
+{
+    A     0.084745507;
+    B     0;
+    Tc    1153.85;
+    n     2.17496;
+    Tmin  450.0;
+    Tmax  550.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+}

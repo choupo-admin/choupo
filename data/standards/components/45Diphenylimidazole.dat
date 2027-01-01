@@ -1,0 +1,63 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4,5-diphenylimidazole  (C15H12N2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        45Diphenylimidazole;
+formula     C15H12N2;
+InChIKey    CPHGOBGXZQKCKI-UHFFFAOYSA-N;
+MW          220.275;      // g/mol
+Tc          951.50;      // K
+Pc          33.999;      // bar
+omega       0.6788;      // -
+Tb          683.62;      // K
+HvapTb      49310.3;      // J/mol
+Tm          504.95;      // K
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.2937418  1961.5996  -87.0294);
+    Trange        (504.9  703.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.4852429  0.00124278  0);
+    Trange        (504.9  683.6);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -13.707159;
+        B     3030.3633;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  504.9;
+        Tmax  683.6;
+    }
+}
+surfaceTension
+{
+    A     0.055273252;
+    B     0;
+    Tc    1051.72;
+    n     1.18766;
+    Tmin  504.9;
+    Tmax  683.6;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    Tm { origin measured; source "doi:10.1016/j.tca.2007.02.005 doi:10.1016/j.tca.2012.04.032 doi:10.1021/je049907t"; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+}

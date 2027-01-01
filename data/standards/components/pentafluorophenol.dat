@@ -1,0 +1,85 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pentafluorophenol  (C6HF5O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        pentafluorophenol;
+formula     C6HF5O;
+CAS         771-61-9;
+InChIKey    XBNGYFFABRKICK-UHFFFAOYSA-N;
+MW          184.0650;      // g/mol
+Tc          581.43;      // K
+Pc          39.111;      // bar
+omega       0.7256;      // -
+Tb          416.41;      // K
+HvapTb      43663.0;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.3748437  1451.3424  -84.2298);
+    Trange        (310.0  436.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.9604564  0.00156472  0);
+    Trange        (310.0  416.4);
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.929218;
+        D     -0.0011217;
+        E     0;
+        Tmin  310.0;
+        Tmax  416.4;
+    }
+}
+surfaceTension
+{
+    A     0.070965179;
+    B     0;
+    Tc    640.63;
+    n     1.38638;
+    Tmin  310.0;
+    Tmax  416.4;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (42.26 0.4705 -0.000404 1.472e-07);
+    Trange        (200 1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -1134380.0;      // J/mol ideal-gas
+    s_298     443.58;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group ACOH; count 1; } { group ACF; count 5; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACOH; count 1; } { group ACF; count 5; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group dC_ring; count 6; } { group F; count 5; } { group OH_phenol; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2,3,4,5,6-pentakis(fluoranyl)phenol" "2,3,4,5,6-pentafluorophenol" "phenol, pentafluoro-" "2,3,4,5,6-pentafluoro-phenol" "phenol, 2,3,4,5,6-pentafluoro-" "hopfp" "perfluorophenol" "xbngyffabrkick-uhfffaoysa-" "4615-85-4 (potassium salt)" "2,3,4,5,6-pentafluorohydroxybenzene" "i552" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-1055140.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

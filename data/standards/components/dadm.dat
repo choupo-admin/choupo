@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: dadm  (C6H10O4, CAS 19895-66-0)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        dadm;
+formula     C6H10O4;
+CAS         19895-66-0;
+InChIKey    PICUSLXKOFIWAJ-UHFFFAOYSA-N;
+MW          146.142;      // g/mol
+Tc          866.57;      // K
+Pc          57.742;      // bar
+omega       2.2849;      // -
+Tb          697.84;      // K
+HvapTb      93710.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (9.87 0.6814 -0.000481 1.368e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH; count 2; } { group CH2=C; count 2; } { group OH; count 4; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH; count 2; } { group CH2=C; count 2; } { group OH_s; count 2; } { group OH_t; count 2; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH; count 2; } { group dCH2; count 2; } { group dC; count 2; } { group OH; count 4; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "hexa-1,5-diene-2,3,4,5-tetrol" "1,2:5,6-dianhydromannitol" "1,2:5,6-diepoxy-d-mannitol" "1,2:5,6-dianhydro-d-mannitol" "1:2:5:6-dianhydro-d-mannitol" "mannitol, 1,2:5,6-dianhydro-, d-" "1,6-dideoxyhexa-1,5-dienitol" "d-mannitol, 1,2:5,6-dianhydro- (9ci)" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -555370.0;      // J/mol ideal-gas
+    s_298     556.68;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence indicative; notes "Joback runs 40-60 K high here"; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-393940.0"; }
+}

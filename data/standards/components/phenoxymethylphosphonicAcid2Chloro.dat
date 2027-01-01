@@ -1,0 +1,31 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: phenoxymethylphosphonic acid, 2-chloro-  (C7H8ClO4P)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        phenoxymethylphosphonicAcid2Chloro;
+formula     C7H8ClO4P;
+InChIKey    SVZBGEGZZCYDKW-UHFFFAOYSA-N;
+MW          222.561;      // g/mol
+Tb          730.76;      // K
+HvapTb      71494.7;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.0700745  2362.137  -149.573);
+    Trange        (200.0  750.8);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1928.6645 -2.0153946 0.00074679548);
+    Trange        (200.0  730.8);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+}

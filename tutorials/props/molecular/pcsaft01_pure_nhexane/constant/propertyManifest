@@ -21,7 +21,7 @@ propertyManifest
     pins
     {
         "chemistry/aceticAcid-dissolution.dat"  "d4ba48829ce261df83d2cfc7f7661e1cd42d3020e0c1b87a1de5a611c4e29f72";
-        "components/nHexane.dat"  "f45add506781ad9c3858755da807a69ff3cf2cd50461c9242eb15e255935e01f";
+        "components/nHexane.dat"  "2c3a5f9f081352f631dc88a0ddfba06476cc6e418f5648100dbfc85576a21145";
         "parameters/Henry/"  "relevant:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855";
         "parameters/solution/"  "relevant:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855";
     }

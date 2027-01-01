@@ -141,7 +141,7 @@ how close does a component Choupo has never curated, priced by a model that saw 
 
 WHAT IS BEING TESTED, and it is a stack of three things at once -- said up front, because a single number that agrees can hide two errors that cancel:
 
-1. ISOPROPANOL IS A LAKE ESTIMATE. It is NOT in data/standards/. The record in this case's constant/components/ came from data/groupEstimative/, where every NUMBER is a Joback / Lee-Kesler estimate from the molecular structure -- including Tb, Tc, Pc, omega and hence the whole Ambrose-Walton vapour pressure. Its estimated Tb is 359.98 K; the measured normal boiling point Luyben quotes is 355.4 K. The pure component is already 4.6 K out before any mixture model is asked anything. 2. UNIFAC IS PREDICTIVE. No pair was fitted, because Choupo ships no UNIQUAC or NRTL pair for IPA-water and inventing one would convert `unsourced` into `falsely sourced`. gamma comes from the groups. 3. WATER IS CURATED. It is the one leg of the three that rests on reviewed data, which is what makes the comparison legible at all.
+1. ISOPROPANOL IS AN ESTIMATE HERE, on purpose. The record in this case's constant/components/ replaces the catalogue's: every NUMBER in it is a Joback / Lee-Kesler estimate from the molecular structure -- including Tb, Tc, Pc, omega and hence the whole Ambrose-Walton vapour pressure. Its estimated Tb is 359.98 K; the measured normal boiling point Luyben quotes is 355.4 K. The pure component is already 4.6 K out before any mixture model is asked anything. 2. UNIFAC IS PREDICTIVE. No pair was fitted, because Choupo ships no UNIQUAC or NRTL pair for IPA-water and inventing one would convert `unsourced` into `falsely sourced`. gamma comes from the groups. 3. WATER IS CURATED. It is the one leg of the three that rests on reviewed data, which is what makes the comparison legible at all.
 
 THE COMPARISON POINTS: W. L. Luyben, "Design and Control of the Acetone Process via Dehydrogenation of 2-Propanol", Ind. Eng. Chem. Res. 50 (2011) 1206-1218, DOI 10.1021/ie901923a. He states the IPA/water azeotrope as 67.32 mol \% IPA at 353.4 K and 1 atm, and normal boiling points IPA 355.4 K, water 373 K. Those numbers come out of his UNIQUAC model, fitted to VLE data neither this case nor its components have ever seen -- so for the predictive route here they are an INDEPENDENT target.
 
@@ -6202,15 +6202,15 @@ WHAT THIS DOES NOT SAY. It does not say the constants are right outside the wind
 \begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
   \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (0.0,-0.0) {\textbf{c\_name}\\[-1pt]{\tiny componentLookup}};
   \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (3.6,-0.0) {\textbf{c\_cas}\\[-1pt]{\tiny componentLookup}};
-  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (7.2,-0.0) {\textbf{c\_lake}\\[-1pt]{\tiny componentLookup}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (7.2,-0.0) {\textbf{c\_pred}\\[-1pt]{\tiny componentLookup}};
   \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (0.0,-1.3) {\textbf{c\_none}\\[-1pt]{\tiny componentLookup}};
 \end{tikzpicture}
 \end{tutscheme}
-\tutwhat{componentLookup: a catalogue record by name and by CAS, a group-estimate-lake compound, and an unknown}
+\tutwhat{componentLookup: a catalogue record by name and by CAS, a compound of predicted values, and an unknown}
 \begin{tutnarrative}
 WHAT IT IS. "Does Choupo have this compound, and what does its record carry?" as ONE operation with a fixed byte budget (2048 bytes) and the same evidence-card format as pairLookup (DEV.md 4c C227, slice a). The query resolves by RECORD -- a catalogue file name, a declared alias or a CAS -- never by name similarity. Four operations:
 
-c\_name ethanol the catalogue record, by name c\_cas 64-17-5 the SAME record, by CAS c\_lake 1Pentadecanol only in the group-estimate lake: identity and UNIFAC groups, NO values, "not reviewed" c\_none unobtainium "I do not have this compound"
+c\_name ethanol the catalogue record, by name c\_cas 64-17-5 the SAME record, by CAS c\_pred 1Pentadecanol a record of predicted values: the card says how sure each one is, and prints none c\_none unobtainium "I do not have this compound"
 
 The card lists which properties the record has and which it lacks; it never prints the values (they are in the record, and a case uses the name). Pinned: the tier word of each card and its byte count. The thermoPhysPropDict is a placeholder the bench requires; no op reads it.
 
@@ -6220,13 +6220,13 @@ The card lists which properties the record has and which it lacks; it never prin
 \goldrow{diag}{c\_name}{card\_bytes}{807}
 \goldrow{diag}{c\_cas}{budget\_bytes}{2048}
 \goldrow{diag}{c\_cas}{card\_bytes}{806}
-\goldrow{diag}{c\_lake}{budget\_bytes}{2048}
-\goldrow{diag}{c\_lake}{card\_bytes}{659}
+\goldrow{diag}{c\_pred}{budget\_bytes}{2048}
+\goldrow{diag}{c\_pred}{card\_bytes}{1174}
 \goldrow{diag}{c\_none}{budget\_bytes}{2048}
-\goldrow{diag}{c\_none}{card\_bytes}{535}
+\goldrow{diag}{c\_none}{card\_bytes}{506}
 \goldrow{verdict}{c\_name}{tier}{catalogue}
 \goldrow{verdict}{c\_cas}{tier}{catalogue}
-\goldrow{verdict}{c\_lake}{tier}{estimateLake}
+\goldrow{verdict}{c\_pred}{tier}{catalogue}
 \goldrow{verdict}{c\_none}{tier}{none}
 \end{tutgolden}
 
@@ -6795,7 +6795,7 @@ Nothing here is validated against measurement: every number is the engine's own 
 \begin{tutnarrative}
 WHAT IT IS. The student's FIRST question about a binary -- "what does Choupo have for this pair?" -- asked as ONE operation that answers in a fixed byte budget (2048 bytes of card text, held by check\_lookup\_budget) with an EVIDENCE CARD, never a number invented to fill a gap. The four operations walk the honesty ladder (DEV.md 4c C227, slice a):
 
-p\_curated ethanol + water a catalogue pair record: the paste-ready source entry, validity, provenance p\_regressed acetone + ethanol Choupo's own regression (fittedInCase, interim) with its held-out verdict p\_estimate acetone + cyclo- no pair record, both carry UNIFAC hexane groups: SAID to be an estimate, with the measured warning (DEV.md C219) p\_none 1Pentadecanol + a component only in the group- water estimate lake: "I do not have this pair"
+p\_curated ethanol + water a catalogue pair record: the paste-ready source entry, validity, provenance p\_regressed acetone + ethanol Choupo's own regression (fittedInCase, interim) with its held-out verdict p\_estimate acetone + cyclo- no pair record, both carry UNIFAC hexane groups: SAID to be an estimate, with the measured warning (DEV.md C219) p\_none acetoneOxime + no pair record, and one of the two has no water UNIFAC groups: "I do not have this pair"
 
 HOW IT READS. The operations read the INSTALLATION catalogue (a question about the catalogue), never the case's own constant/. The card carries what the records carry today; what the C16 chain will add (laboratories, archive sha256, extraction filter, fit AAD) is listed under announcedAbsent and never filled. The rung "servable from the measurement archive but not yet fitted" is slice (b) and the card says it does not exist yet. Pinned: the TIER WORD of each card and its byte count; the numbers a card quotes live in the records, which have their own gates. The thermoPhysPropDict is a placeholder the bench requires; no op reads it.
 
@@ -6811,7 +6811,7 @@ HOW IT READS. The operations read the INSTALLATION catalogue (a question about t
 \goldrow{diag}{p\_estimate}{card\_bytes}{800}
 \goldrow{diag}{p\_estimate}{n\_records}{0}
 \goldrow{diag}{p\_none}{budget\_bytes}{2048}
-\goldrow{diag}{p\_none}{card\_bytes}{779}
+\goldrow{diag}{p\_none}{card\_bytes}{739}
 \goldrow{diag}{p\_none}{n\_records}{0}
 \goldrow{verdict}{p\_curated}{tier}{curated}
 \goldrow{verdict}{p\_regressed}{tier}{regressed}

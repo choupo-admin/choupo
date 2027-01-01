@@ -1,0 +1,30 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3,8-Diazadecanedioic acid, 3,8-bis(carboxymethyl)-  (C12H20N2O8)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        38DiazadecanedioicAcid38BisCarboxymethyl;
+formula     C12H20N2O8;
+InChIKey    ZIMXAFGAUMQPMG-UHFFFAOYSA-N;
+MW          320.298;      // g/mol
+Tc          911.12;      // K
+Pc          24.556;      // bar
+omega       1.7789;      // -
+Tb          743.88;      // K
+HvapTb      92912.8;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.695964  2508.2695  -209.098);
+    Trange        (200.0  763.9);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+}

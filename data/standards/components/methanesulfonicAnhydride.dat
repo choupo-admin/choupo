@@ -1,0 +1,48 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Methanesulfonic anhydride  (C2H6O5S2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        methanesulfonicAnhydride;
+formula     C2H6O5S2;
+InChIKey    IZDROVVXIHRYMH-UHFFFAOYSA-N;
+MW          174.185;      // g/mol
+Tb          572.74;      // K
+HvapTb      53983.8;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.2353522  2081.1975  -80.6928);
+    Trange        (350.0  592.7);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -13.45825;
+        B     3055.0601;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  350.0;
+        Tmax  572.7;
+    }
+}
+surfaceTension
+{
+    A     0.076081698;
+    B     0;
+    Tc    881.14;
+    n     0.946316;
+    Tmin  350.0;
+    Tmax  572.7;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+}

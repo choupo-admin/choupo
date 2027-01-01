@@ -1,0 +1,92 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Ecgonine methyl ester  (C10H17NO3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        methylEcgonine;
+formula     C10H17NO3;
+CAS         7143-09-1;
+InChIKey    QIQNNBXHAYSQRY-UYXSQOIJSA-N;
+MW          199.250;      // g/mol
+Tc          759.44;      // K
+Pc          28.781;      // bar
+omega       1.0297;      // -
+Tb          577.87;      // K
+HvapTb      56139.0;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.2791399  2079.7188  -91.2113);
+    Trange        (200.0  597.9);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1430.9134 -1.0687377 0.00031696286);
+    Trange        (200.0  577.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.504883  0.0013128  0);
+    Trange        (200.0  577.9);
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.7413224;
+        D     -0.00045043;
+        E     0;
+        Tmin  200.0;
+        Tmax  577.9;
+    }
+}
+surfaceTension
+{
+    A     0.0622362;
+    B     0;
+    Tc    889.04;
+    n     1.23463;
+    Tmin  200.0;
+    Tmax  577.9;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-9.3447433 0.96197124 -0.00057366622 1.2568769e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -552950.0;      // J/mol ideal-gas
+    s_298     418.44;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2; count 3; } { group CH; count 4; } { group OH; count 1; } { group CH3N; count 1; } { group COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH3N; count 1; } { group COO; count 1; } { group c-CH2; count 3; } { group c-CH; count 4; } { group OH_s; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group CH2_ring; count 3; } { group CH_ring; count 4; } { group OH; count 1; } { group COO; count 1; } { group N; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "methyl (1s,3s,4r,5r)-8-methyl-3-oxidanyl-8-azabicyclo[3.2.1]octane-4-carboxylate" "ecgonine methyl ester" "8-azabicyclo(3.2.1)octane-2-carboxylic acid, 3-hydroxy-8-methyl-, methyl ester, (1r,2r,3s,5s)-" "8-azabicyclo(3.2.1)octane-2-carboxylic acid, 3-hydroxy-8-methyl-, methyl ester, (1r-(exo,exo))-" "methyl(1r,2r,3s,5s)-3-hydroxy-8-methyl-8-azabicyclo[3.2.1]octane-2-carboxylate" "ecgonine methylester" "8-azabicyclo[3.2.1]octane-2-carboxylic acid, 3-hydroxy-8-methyl-, methyl ester, (1r,2r,3s,5s)-" "8-azabicyclo[3.2.1]octane-2-carboxylic acid, 3-hydroxy-8-methyl-, methyl ester, [1r-(exo,exo)]-" "methyl (1r,2r,3s,5s)-3-hydroxy-8-methyl-8-azabicyclo[3.2.1]octane-2-carboxylate" "(1r,2r,3s,5s)-2-(methoxycarbonyl)tropan-3-ol" "3-hydroxy-8-methyl-8-aza-bicyclo[3.2.1]octane-2-carboxylic acid methyl ester" "methyl (1s,3s,4r,5r)-3-hydroxy-8-methyl-8-azabicyclo[3.2.1]octane-4-carboxylate" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-209110.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

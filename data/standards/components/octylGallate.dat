@@ -1,0 +1,71 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: benzoic acid, 3,4,5-trihydroxy-, octyl ester  (C15H22O5)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        octylGallate;
+formula     C15H22O5;
+CAS         1034-01-1;
+InChIKey    NRPKURNSADTHLJ-UHFFFAOYSA-N;
+MW          282.336;      // g/mol
+Tc          930.90;      // K
+Pc          28.444;      // bar
+omega       1.5348;      // -
+Tb          741.49;      // K
+HvapTb      70917.2;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.9451184  2303.3936  -156.782);
+    Trange        (420.0  761.5);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1621.2482 -1.6939606 0.00059573455);
+    Trange        (420.0  741.5);
+}
+surfaceTension
+{
+    A     0.066225077;
+    B     0;
+    Tc    1140.75;
+    n     2.0144;
+    Tmin  420.0;
+    Tmax  741.5;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-46.003 1.75892 -0.00149788 5.35e-07);
+    Trange        (200 1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -965610.0;      // J/mol ideal-gas
+    s_298     764.55;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2; count 7; } { group ACH; count 2; } { group AC; count 1; } { group ACOH; count 3; } { group COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 7; } { group ACH; count 2; } { group AC; count 1; } { group ACOH; count 3; } { group COO; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH2; count 7; } { group dCH_ring; count 2; } { group dC_ring; count 4; } { group OH_phenol; count 3; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "octyl 3,4,5-tris(oxidanyl)benzoate" "n-octyl gallate" "octyl 3,4,5-trihydroxybenzoate" "progallin o" "stabilizer ga 8" "gallic acid, octyl ester" "gallic acid n-octyl ester" "benzoic acid, 3,4,5-trihydroxy-, octyl ester" "ga 8 (van)" "e311" "n-octyl ester of 3,4,5-trihydroxybenzoic acid" "n-octylgallate" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-586400.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

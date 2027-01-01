@@ -1,0 +1,22 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: N-dodecyllactosylamine  (C24H47NO10)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        nDodecyllactosylamine;
+formula     C24H47NO10;
+InChIKey    OCWUFGSMJWMRQY-UVNVCAEZSA-N;
+MW          509.637;      // g/mol
+Tm          398.65;      // K
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (22.894282 2.5814381 -0.0013529604 2.193755e-07);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tm { origin measured; source "doi:10.1021/acs.jced.5b01057"; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

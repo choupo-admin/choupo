@@ -1,0 +1,51 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3-ethyl-2-methyl-2-(3-methylbutyl)oxazolidine  (C11H23NO, CAS 143860-04-2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        3Ethyl2Methyl23MethylbutylOxazolidine;
+formula     C11H23NO;
+CAS         143860-04-2;
+InChIKey    LIKGLDATLCWEDN-UHFFFAOYSA-N;
+MW          185.311;      // g/mol
+Tc          691.18;      // K
+Pc          23.181;      // bar
+omega       0.5508;      // -
+Tb          501.48;      // K
+HvapTb      45179.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-107.517 1.60888 -0.0013829 5.153e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 4; } { group CH2; count 3; } { group CH; count 1; } { group C; count 1; } { group FCH2O; count 1; } { group CH2N; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group CH3; count 4; } { group CH2; count 3; } { group CH; count 1; } { group CH2_ring; count 2; } { group C_ring; count 1; } { group O_ring; count 1; } { group N; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "3-ethyl-2-methyl-2-(3-methylbutyl)-1,3-oxazolidine" "oxazolidine, 3-ethyl-2-methyl-2-(3-methylbutyl)-" "oxazolidine,3-ethyl-2-methyl-2-(3-methylbutyl)-" "agn-pc-00q3sh" "3-ethyl-2-methyl-2-(3-methylbutyl)-1,3-oxazolidine;zoldine ms-plus" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -258240.0;      // J/mol ideal-gas
+    s_298     538.91;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=107120.0"; }
+}

@@ -1,0 +1,37 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: phenothiazine, 10-[2-(N-methyl)piperidinyl]ethyl-2-methylthio-  (C21H26N2S2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        phenothiazine102NMethylPiperidinylEthyl2Methylthio;
+formula     C21H26N2S2;
+InChIKey    KLBQZWRITKRQQV-UHFFFAOYSA-N;
+MW          370.573;      // g/mol
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1415.153 -1.1152028 0.00034790168);
+    Trange        (200.0  550.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  6.1907132  0.00079515  0);
+    Trange        (200.0  550.0);
+}
+surfaceTension
+{
+    A     0.090197596;
+    B     0;
+    Tc    1153.85;
+    n     2.88806;
+    Tmin  200.0;
+    Tmax  550.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

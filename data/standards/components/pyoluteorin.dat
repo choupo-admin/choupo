@@ -1,0 +1,47 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Pyoluteorin  (C11H7Cl2NO3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        pyoluteorin;
+formula     C11H7Cl2NO3;
+InChIKey    JPGWTZORMBTNMF-UHFFFAOYSA-N;
+MW          272.081;      // g/mol
+Tc          927.72;      // K
+Pc          51.683;      // bar
+omega       1.3445;      // -
+Tb          702.58;      // K
+HvapTb      75791.3;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.4228923  2432.8021  -151.817);
+    Trange        (520.0  722.6);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1938.8478 -1.9258882 0.00064466516);
+    Trange        (520.0  702.6);
+}
+surfaceTension
+{
+    A     0.064822815;
+    B     0;
+    Tc    1080.89;
+    n     1.53665;
+    Tmin  520.0;
+    Tmax  702.6;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+}

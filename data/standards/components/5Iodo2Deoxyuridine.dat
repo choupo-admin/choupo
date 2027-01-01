@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 5-iodo-2'-deoxyuridine  (C9H11IN2O5)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        5Iodo2Deoxyuridine;
+formula     C9H11IN2O5;
+InChIKey    XQFRJNBWHJMXHO-RRKCRQDMSA-N;
+MW          354.100;      // g/mol
+surfaceTension
+{
+    A     0.24273131;
+    B     0;
+    Tc    1153.85;
+    n     4.27412;
+    Tmin  200.0;
+    Tmax  550.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+}

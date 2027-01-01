@@ -18,6 +18,7 @@
 
 name        furan;
 CAS         110-00-9;
+InChIKey    YLQBMQCUIZJEEH-UHFFFAOYSA-N;
 formula     C4H4O;
 reviewStatus autoPromoted;
 review      { by none; }   // DEV.md 4c C300 rule 4 (C297): nobody has reviewed it
@@ -121,8 +122,37 @@ uniquac
     q   2.1837;
 }
 
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -10.767474;
+        B     859.32019;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  304.5;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.4521422;
+        D     -0.00174394;
+        E     0;
+        Tmin  200.0;
+        Tmax  304.5;
+    }
+}
+
 provenance
 {
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
     uniquac
     {
         origin        predicted;

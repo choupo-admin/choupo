@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3-dimethylaminopropyl methacrylamide  (C9H18N2O, CAS 5205-93-6)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        3DimethylaminopropylMethacrylamide;
+formula     C9H18N2O;
+CAS         5205-93-6;
+InChIKey    GDFCSMCGLZFNFY-UHFFFAOYSA-N;
+MW          170.256;      // g/mol
+Tc          700.21;      // K
+Pc          26.004;      // bar
+omega       0.7474;      // -
+Tb          518.56;      // K
+HvapTb      50263.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-12.517 1.01086 -0.0006335 1.5396e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 2; } { group CH2; count 2; } { group CH2=C; count 1; } { group CH3N; count 1; } { group CONHCH2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 2; } { group CH2=C; count 1; } { group CH3N; count 1; } { group CONHCH2; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 3; } { group CH2; count 3; } { group dCH2; count 1; } { group dC; count 1; } { group CdO; count 1; } { group NH; count 1; } { group N; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "n-[3-(dimethylamino)propyl]-2-methyl-prop-2-enamide" "n-(3-(dimethylamino)propyl)methacrylamide" "n-[3-(dimethylamino)propyl]-2-methylprop-2-enamide" "2-propenamide, n-(3-(dimethylamino)propyl)-2-methyl-" "2-propenamide, n-[3-(dimethylamino)propyl]-2-methyl-" "n-((dimethylamino)propyl)methacrylamide" "n-[3-(dimethylamino)propyl]methacrylamide" "n-[3-(dimethylamino)propyl]-2-methylacrylamide" "3-dimethylaminopropyl-methylacrylamide" "dimethyl amino propyl methacrylamide" "n-(3-dimethylaminopropyl)methacrylamide" "u597" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -105030.0;      // J/mol ideal-gas
+    s_298     581.25;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=175440.0"; }
+}

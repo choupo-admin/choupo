@@ -1,0 +1,106 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: butanoic acid, 3-hydroxy-  (C4H8O3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        3HydroxybutyricAcid;
+formula     C4H8O3;
+CAS         300-85-6;
+InChIKey    WHBMMWSBFZVSSR-UHFFFAOYSA-N;
+MW          104.105;      // g/mol
+Tc          686.55;      // K
+Pc          50.086;      // bar
+omega       1.0837;      // -
+Tb          506.99;      // K
+HvapTb      61438.9;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (5.1324912  2105.2054  -96.361);
+    Trange        (330.0  527.0);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1475.1713 -1.1897829 0.00037077311);
+    Trange        (330.0  507.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.6844033  0.00214882  0);
+    Trange        (330.0  507.0);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -14.883863;
+        B     3502.1152;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  330.0;
+        Tmax  507.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.4767152;
+        D     -0.00096664;
+        E     0;
+        Tmin  330.0;
+        Tmax  507.0;
+    }
+}
+surfaceTension
+{
+    A     0.050301978;
+    B     0;
+    Tc    779.99;
+    n     0.721274;
+    Tmin  330.0;
+    Tmax  507.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (15.241186 0.43466145 -0.00023267903 4.0226245e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -633670.0;      // J/mol ideal-gas
+    s_298     406.3;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2; count 1; } { group CH; count 1; } { group OH; count 1; } { group COOH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 1; } { group CH; count 1; } { group COOH; count 1; } { group OH_s; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH2; count 1; } { group CH; count 1; } { group OH; count 1; } { group COOH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "3-oxidanylbutanoic acid" "3-hydroxybutanoic acid" "butanoic acid, 3-hydroxy-" "beta-hydroxybutyric acid" "dl-beta-hydroxybutyric acid" "beta-hydroxybuttersaeure" "butyric acid, 3-hydroxy-" "beta-hydroxy-n-butyric acid" "3-hydroxybuttersaeure" "(1)-3-hydroxybutyric acid" "3-oh-butyric acid" "3-hydroxy-butanoic acid" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence project; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-500370.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

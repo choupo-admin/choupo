@@ -1,0 +1,44 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pteridin-4(1H)-one, 6-methyl-  (C7H6N4O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        pteridin41HOne6Methyl;
+formula     C7H6N4O;
+InChIKey    JQDJTEVUGHCYPQ-UHFFFAOYSA-N;
+MW          162.152;      // g/mol
+Tc          945.16;      // K
+Pc          72.308;      // bar
+omega       0.8862;      // -
+Tb          664.80;      // K
+HvapTb      57400.9;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.8412686  2168.5553  -99.4184);
+    Trange        (200.0  684.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.2377953  0.00149078  0);
+    Trange        (200.0  664.8);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-15.003996 0.69963177 -0.0004743502 1.1320729e-07);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

@@ -1,0 +1,51 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: thiazolo[5,4-d]pyrimidine, 7-amino-5-methyl-  (C6H6N4S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        thiazolo54DPyrimidine7Amino5Methyl;
+formula     C6H6N4S;
+InChIKey    LPBAQFKQPJQMEZ-UHFFFAOYSA-N;
+MW          166.202;      // g/mol
+Tc          928.16;      // K
+Pc          63.491;      // bar
+omega       0.7375;      // -
+Tb          643.58;      // K
+HvapTb      56844.7;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.9931123  2217.9334  -87.3477);
+    Trange        (200.0  663.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.2481712  0.00150327  0);
+    Trange        (200.0  643.6);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -14.946157;
+        B     3364.241;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  643.6;
+    }
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+}

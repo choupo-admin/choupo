@@ -1,0 +1,92 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 5-Chloroquinoline  (C9H6ClN)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        5Chloroquinoline;
+formula     C9H6ClN;
+CAS         635-27-8;
+InChIKey    HJSRGOVAIOPERP-UHFFFAOYSA-N;
+MW          163.604;      // g/mol
+Tc          808.43;      // K
+Pc          41.250;      // bar
+omega       0.4503;      // -
+Tb          548.82;      // K
+HvapTb      52808.3;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.3765452  2086.106  -71.5416);
+    Trange        (310.0  568.8);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1597.4996 -1.2406811 0.0003730799);
+    Trange        (310.0  548.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.013174  0.00123673  0);
+    Trange        (310.0  548.8);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.654779;
+        B     1837.576;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  310.0;
+        Tmax  548.8;
+    }
+}
+surfaceTension
+{
+    A     0.061837073;
+    B     0;
+    Tc    844.34;
+    n     0.976029;
+    Tmin  310.0;
+    Tmax  548.8;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-43.289874 0.80903931 -0.0006670988 2.2093246e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   204090.0;      // J/mol ideal-gas
+    s_298     331.2;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group ACH; count 3; } { group C5H3N; count 1; } { group ACCl; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 5; } { group AC; count 1; } { group AC2HN; count 1; } { group ACCl; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group dCH_ring; count 6; } { group dC_ring; count 3; } { group Cl; count 1; } { group Nd_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "5-chloranylquinoline" "quinoline, 5-chloro-" "5-chloro-quinoline" "t244" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=299450.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

@@ -1,0 +1,54 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-phenylbenzimidazole  (C13H10N2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        2Phenylbenzimidazole;
+formula     C13H10N2;
+InChIKey    DWYHDSLIWMUSOO-UHFFFAOYSA-N;
+MW          194.237;      // g/mol
+Tc          960.37;      // K
+Pc          38.627;      // bar
+omega       0.6466;      // -
+Tb          679.85;      // K
+HvapTb      63698.4;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.0217744  2240.5392  -121.959);
+    Trange        (570.0  699.9);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -13.875994;
+        B     3053.5117;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  570.0;
+        Tmax  679.9;
+    }
+}
+surfaceTension
+{
+    A     0.051085056;
+    B     0;
+    Tc    1045.93;
+    n     1.09276;
+    Tmin  570.0;
+    Tmax  679.9;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+}

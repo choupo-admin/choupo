@@ -1,0 +1,94 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: D-proline  (C5H9NO2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        dProline;
+formula     C5H9NO2;
+CAS         344-25-2;
+InChIKey    ONIBWKKTOPOVIA-SCSAIBSYSA-N;
+MW          115.132;      // g/mol
+Tc          737.90;      // K
+Pc          50.730;      // bar
+omega       0.6617;      // -
+Tb          513.26;      // K
+HvapTb      60447.7;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (5.0504183  2123.2914  -92.3609);
+    Trange        (370.0  533.3);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -13.013805;
+        B     2992.4492;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  370.0;
+        Tmax  513.3;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.5822442;
+        D     -0.00092459;
+        E     0;
+        Tmin  370.0;
+        Tmax  513.3;
+    }
+}
+surfaceTension
+{
+    A     0.049341111;
+    B     0;
+    Tc    789.63;
+    n     0.500806;
+    Tmin  370.0;
+    Tmax  513.3;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -385963.0;      // J/mol ideal gas
+    s_298     402.853;      // J/(mol K) absolute
+    vaporisation { dH_298 80030.0; }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-40.62 0.6479 -0.0003876 8.29e-08);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH2; count 2; } { group CH; count 1; } { group CH2NH; count 1; } { group COOH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2NH; count 1; } { group COOH; count 1; } { group c-CH2; count 2; } { group c-CH; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2_ring; count 3; } { group CH_ring; count 1; } { group COOH; count 1; } { group NH_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "(2r)-pyrrolidine-2-carboxylic acid" "(r)-pyrrolidine-2-carboxylic acid" "proline" "h-d-pro-oh" "d-pro" "d-(+)-proline" "d-prolin" "d(+)-proline" "(2r)-2-carboxypyrrolidine" "d-2-pyrrolidinecarboxylic acid" "d-pyrrolidine-2-carboxylic acid" "r-proline" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    dH_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

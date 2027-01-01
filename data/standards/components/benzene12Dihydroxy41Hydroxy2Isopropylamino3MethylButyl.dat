@@ -1,0 +1,37 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: benzene, 1,2-dihydroxy-4-(1-hydroxy-2-isopropylamino-3-methyl)butyl-  (C14H23NO3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        benzene12Dihydroxy41Hydroxy2Isopropylamino3MethylButyl;
+formula     C14H23NO3;
+InChIKey    AWAFJOIACDJLEF-UHFFFAOYSA-N;
+MW          253.342;      // g/mol
+Tc          862.55;      // K
+Pc          31.002;      // bar
+omega       1.6077;      // -
+Tb          687.29;      // K
+HvapTb      68065.0;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.0866789  2212.7278  -145.08);
+    Trange        (200.0  707.3);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1640.6673 -1.8290172 0.00072027369);
+    Trange        (200.0  687.3);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+}

@@ -1,0 +1,106 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: methyl 2-(2,4,5-trichlorophenoxy)propionate  (C10H9Cl3O3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        245TpMethylEster;
+formula     C10H9Cl3O3;
+CAS         4841-20-7;
+InChIKey    YTAXYXOJOYIQQO-UHFFFAOYSA-N;
+MW          283.529;      // g/mol
+Tc          804.79;      // K
+Pc          24.826;      // bar
+omega       0.7658;      // -
+Tb          599.60;      // K
+HvapTb      58569.8;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.3121163  2179.3504  -93.5266);
+    Trange        (370.0  619.6);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1702.8567 -1.2011374 0.00032646337);
+    Trange        (370.0  599.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.5955505  0.00106133  0);
+    Trange        (370.0  599.6);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -13.834803;
+        B     2901.6074;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  370.0;
+        Tmax  599.6;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.9517534;
+        D     -0.00049658;
+        E     0;
+        Tmin  370.0;
+        Tmax  599.6;
+    }
+}
+surfaceTension
+{
+    A     0.055104473;
+    B     0;
+    Tc    922.46;
+    n     1.19592;
+    Tmin  370.0;
+    Tmax  599.6;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (22.973383 1.0049293 -0.00072114907 2.0428724e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -549610.0;      // J/mol ideal-gas
+    s_298     573.89;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group CH3; count 2; } { group ACH; count 2; } { group AC; count 1; } { group CH-O; count 1; } { group ACCl; count 3; } { group COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group ACH; count 2; } { group AC; count 1; } { group CH-O; count 1; } { group ACCl; count 3; } { group COO; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group CH; count 1; } { group dCH_ring; count 2; } { group dC_ring; count 4; } { group Cl; count 3; } { group O; count 1; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "methyl 2-[2,4,5-tris(chloranyl)phenoxy]propanoate" "propanoic acid, 2-(2,4,5-trichlorophenoxy)-, methyl ester" "methyl 2-(2,4,5-trichlorophenoxy)propanoate" "methyl 2-(2,4,5-trichlorophenoxy)propionate" "fenoprop-methyl" "silvex methyl ester" "silvex, methyl ester" "fenoprop-methyl [iso]" "silvex(r) methyl ester" "silvex&reg; methyl ester" "2-(2,4,5-trichlorophenoxy)propionic acid methyl ester" "propanoic acid,2-(2,4,5-trichlorophenoxy)-, methyl ester" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-336760.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

@@ -1,0 +1,51 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyrimidine, 5-carboxy-4-dimethylamino-2-methyl-  (C8H11N3O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        pyrimidine5Carboxy4Dimethylamino2Methyl;
+formula     C8H11N3O2;
+InChIKey    OVXVCMVJJWYHMF-UHFFFAOYSA-N;
+MW          181.195;      // g/mol
+Tc          903.67;      // K
+Pc          39.259;      // bar
+omega       0.9746;      // -
+Tb          669.23;      // K
+HvapTb      67337.2;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.2223108  2263.9882  -132.31);
+    Trange        (200.0  689.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.3575639  0.00148473  0);
+    Trange        (200.0  669.2);
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.4183686;
+        D     -0.00097082;
+        E     0;
+        Tmin  200.0;
+        Tmax  669.2;
+    }
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+}

@@ -1,0 +1,41 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 6-Azaheptanoic acid, 7-amino-2-benzoylamino-7-imino-  (C13H18N4O3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        6AzaheptanoicAcid7Amino2Benzoylamino7Imino;
+formula     C13H18N4O3;
+InChIKey    RSYYQCDERUOEFI-JTQLQIEISA-N;
+MW          278.312;      // g/mol
+Tb          486.00;      // K
+HvapTb      31185.0;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (2.8487242  1171.9967  -73.7585);
+    Trange        (200.0  506.0);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (2335.9678 -3.6287462 0.0019587132);
+    Trange        (200.0  486.0);
+}
+surfaceTension
+{
+    A     0.16978823;
+    B     0;
+    Tc    747.69;
+    n     2.07789;
+    Tmin  200.0;
+    Tmax  486.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+}

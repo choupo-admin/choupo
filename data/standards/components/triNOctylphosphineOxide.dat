@@ -1,0 +1,66 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: tri-n-Octylphosphine oxide  (C24H51OP)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        triNOctylphosphineOxide;
+formula     C24H51OP;
+InChIKey    ZMBHCYHQLYEYDV-UHFFFAOYSA-N;
+MW          386.645;      // g/mol
+Tb          734.78;      // K
+HvapTb      69745.6;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.8635861  2205.699  -163.043);
+    Trange        (200.0  754.8);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1142.3338 -1.0109798 0.00032983708);
+    Trange        (200.0  734.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  6.3792221  0.00117273  0);
+    Trange        (200.0  734.8);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -14.007133;
+        B     3139.9453;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  734.8;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.4721378;
+        D     -0.00111896;
+        E     0;
+        Tmin  200.0;
+        Tmax  734.8;
+    }
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+}

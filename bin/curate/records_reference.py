@@ -28,6 +28,7 @@ import json
 import re
 from pathlib import Path
 
+import catalogue
 import record_schemas as R
 
 COMPLETE_MAX_LINES = 70
@@ -201,6 +202,8 @@ def _read_keys(rec, schema):
 def examples(schemas):
     best = {}
     for path, rel in R.catalogue_files():
+        if "components/" in rel and catalogue.predicted(path.read_text(encoding="utf-8", errors="replace")):
+            continue                                 # the example is a reviewed record
         try:
             rec = R.parse_file(path)
         except Exception:                            # noqa: BLE001

@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: (2,2-dimethoxyethyl)dimethylamine  (C6H15NO2, CAS 38711-20-5)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        22DimethoxyethylDimethylamine;
+formula     C6H15NO2;
+CAS         38711-20-5;
+InChIKey    HUYAEQCJNXODLQ-UHFFFAOYSA-N;
+MW          133.191;      // g/mol
+Tc          561.65;      // K
+Pc          30.123;      // bar
+omega       0.4806;      // -
+Tb          393.72;      // K
+HvapTb      35425.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (36.061 0.57728 -0.0001964 -1.25e-08);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2; count 1; } { group CH; count 1; } { group CH3O; count 2; } { group CH3N; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 1; } { group CH; count 1; } { group CH3O; count 2; } { group CH3N; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 4; } { group CH2; count 1; } { group CH; count 1; } { group O; count 2; } { group N; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2,2-dimethoxy-n,n-dimethyl-ethanamine" "ethanamine, 2,2-dimethoxy-n,n-dimethyl-" "dimethylaminoacetaldehyde dimethylacetal" "dimethylaminoacetaldehyde dimethyl acetal" "(dimethylamino)acetaldehyde dimethyl acetal" "2,2-dimethoxy-n,n-dimethylethanamin" "2,2-dimethoxy-n,n-dimethylethanamine" "2-(dimethylamino)acetaldehyde dimethylacetal" "2,2-dimethoxyethyl(dimethyl)amine" "n-(2,2-dimethoxyethyl)dimethylamine" "ethanamine,2,2-dimethoxy-n,n-dimethyl-" "acetaldehyde,(dimethylamino)-, dimethyl acetal (6ci,7ci);(dimethylamino)acetaldehydedimethyl acetal;1,1-dimethoxy-2-(dimethylamino)ethane;2,2-dimethoxy-n,n-dimethylethylamine;2-(dimethylamino)acetaldehyde dimethylacetal;" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -369360.0;      // J/mol ideal-gas
+    s_298     418.82;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-102020.0"; }
+}

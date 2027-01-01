@@ -1,0 +1,47 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Picene  (C22H14)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        picene;
+formula     C22H14;
+CAS         213-46-7;
+InChIKey    GBROPGWFBFCKAG-UHFFFAOYSA-N;
+MW          278.354;      // g/mol
+surfaceTension
+{
+    A     0.050645131;
+    B     0;
+    Tc    1153.85;
+    n     1.29627;
+    Tmin  640.0;
+    Tmax  670.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-139.70535 1.8932802 -0.0015748845 5.3157854e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   468990.0;      // J/mol ideal-gas
+    s_298     452.44;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group ACH; count 14; } { group AC; count 8; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 14; } { group AC; count 8; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group dCH_ring; count 14; } { group dC_ring; count 8; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "3,4-benzchrysene" "pycene" "benzo(a)chrysene" "benzo[a]chrysene" "1,2:7,8-dibenzophenanthrene" "beta,beta-binaphthyleneethene" "dibenzo(a,i)phenanthrene" "1,2,7,8-dibenzphenanthrene" "dibenzo[a,i]phenanthrene" "1,8-dibenzophenanthrene" "1,7,8-dibenzphenanthrene" "a," "a-binaphthylene ethene" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=644480.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

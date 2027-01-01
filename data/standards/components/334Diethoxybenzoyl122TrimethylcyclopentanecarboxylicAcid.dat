@@ -1,0 +1,54 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3-(3,4-diethoxybenzoyl)-1,2,2-trimethylcyclopentanecarboxylic acid  (C20H28O5)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        334Diethoxybenzoyl122TrimethylcyclopentanecarboxylicAcid;
+formula     C20H28O5;
+InChIKey    RZGZMROQJGGYRE-UHFFFAOYSA-N;
+MW          348.439;      // g/mol
+Tc          922.10;      // K
+Pc          15.810;      // bar
+omega       1.1714;      // -
+Tb          740.90;      // K
+HvapTb      70979.5;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.0024474  2365.0776  -149.147);
+    Trange        (390.0  760.9);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1410.7624 -1.0539875 0.00028981326);
+    Trange        (390.0  740.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  6.3256879  0.0004147  0);
+    Trange        (390.0  740.9);
+}
+surfaceTension
+{
+    A     0.050360921;
+    B     0;
+    Tc    1139.85;
+    n     1.61488;
+    Tmin  390.0;
+    Tmax  740.9;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

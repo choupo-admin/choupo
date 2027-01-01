@@ -1,0 +1,71 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: tetramethylsilane  (C4H12Si)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        tetramethylsilane;
+formula     C4H12Si;
+CAS         75-76-3;
+InChIKey    CZDYPVPMEAXLPK-UHFFFAOYSA-N;
+MW          88.225;      // g/mol 
+// no Joback value: the groups below do not cover the whole molecule
+Tb          308.78;      // K
+HvapTb      23356.2;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.5124369  961.07259  -34.717);
+    Trange        (200.0  328.8);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (939.53262 -1.1180146 0.00052501441);
+    Trange        (200.0  308.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.9640865  0.00102463  0);
+    Trange        (200.0  308.8);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.455145;
+        B     1136.6139;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  308.8;
+    }
+}
+surfaceTension
+{
+    A     0.056069208;
+    B     0;
+    Tc    475.05;
+    n     1.61536;
+    Tmin  200.0;
+    Tmax  308.8;
+}
+groups
+{
+    unifac ( { group CH3; count 4; } { group Si; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group CH3; count 4; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "silane, tetramethyl-" "tetramethylsilicane" "silicon, tetramethyl-" "tetramethyl silane" "tetramethylsilane solution" "tetramethyl-silane" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "boiling point within 25 K for half of the compounds"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

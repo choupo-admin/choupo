@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: (methylthio)acetonitrile  (C3H5NS, CAS 35120-10-6)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        methylthioAcetonitrile;
+formula     C3H5NS;
+CAS         35120-10-6;
+InChIKey    ZRIGDBVSVFSVLL-UHFFFAOYSA-N;
+MW          87.14;      // g/mol
+Tc          659.05;      // K
+Pc          43.626;      // bar
+omega       0.3869;      // -
+Tb          439.10;      // K
+HvapTb      39567.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (36.761 0.21801 -6.82e-05 -9.4e-09);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH2CN; count 1; } { group CH3S; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2CN; count 1; } { group CH3S; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH2; count 1; } { group CN; count 1; } { group S; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2-methylsulfanylethanenitrile" "(methylthio)-acetonitrile" "acetonitrile, (methylthio)-" "methylthioacetonitrile" "2-methylsulfanylacetonitrile" "2-(methylsulfanyl)acetonitrile" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   101500.0;      // J/mol ideal-gas
+    s_298     340.36;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=140680.0"; }
+}

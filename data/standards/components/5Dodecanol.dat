@@ -1,0 +1,108 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 5-dodecanol  (C12H26O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        5Dodecanol;
+formula     C12H26O;
+CAS         10203-33-5;
+InChIKey    AVERNHDYEFYHIV-UHFFFAOYSA-N;
+MW          186.339;      // g/mol
+Tc          661.27;      // K
+Pc          19.407;      // bar
+omega       0.9959;      // -
+Tb          515.32;      // K
+HvapTb      58006.8;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.6044847  1853.5368  -112.265);
+    Trange        (200.0  535.3);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1103.1799 -1.0836345 0.00040731562);
+    Trange        (200.0  515.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.4714185  0.00219609  0);
+    Trange        (200.0  515.3);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -15.815188;
+        B     3361.8198;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  515.3;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.412825;
+        D     -0.0015023;
+        E     0;
+        Tmin  200.0;
+        Tmax  515.3;
+    }
+}
+surfaceTension
+{
+    A     0.05151271;
+    B     0;
+    Tc    792.79;
+    n     1.39751;
+    Tmin  200.0;
+    Tmax  515.3;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-42.408459 1.3633916 -0.00082168295 1.9621706e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -458142.0;      // J/mol ideal gas
+    s_298     660.827;      // J/(mol K) absolute
+    vaporisation { dH_298 85270.0; }
+}
+groups
+{
+    unifac ( { group CH3; count 2; } { group CH2; count 9; } { group CH; count 1; } { group OH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 9; } { group CH; count 1; } { group OH_s; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group CH2; count 9; } { group CH; count 1; } { group OH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "dodecan-5-ol" "1-octanol, butyl-" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    dH_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

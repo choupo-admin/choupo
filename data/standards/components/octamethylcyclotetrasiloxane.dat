@@ -1,0 +1,85 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: octamethylcyclotetrasiloxane  (C8H24O4Si4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        octamethylcyclotetrasiloxane;
+formula     C8H24O4Si4;
+CAS         556-67-2;
+InChIKey    HMMGMWAXVFQUOA-UHFFFAOYSA-N;
+MW          296.616;      // g/mol 
+// no Joback value: the groups below do not cover the whole molecule
+Tb          446.75;      // K
+HvapTb      41121.1;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.3011912  1714.5225  -47.6071);
+    Trange        (300.0  466.8);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1292.2949 -1.1140341 -0.00010612583);
+    Trange        (300.0  446.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.9588089  0.00105592  -3.605e-07);
+    Trange        (300.0  446.8);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.822281;
+        B     1706.0651;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  300.0;
+        Tmax  446.8;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.567394;
+        D     -0.0020427;
+        E     0;
+        Tmin  300.0;
+        Tmax  446.8;
+    }
+}
+surfaceTension
+{
+    A     0.050889509;
+    B     0;
+    Tc    687.31;
+    n     1.82323;
+    Tmin  300.0;
+    Tmax  446.8;
+}
+groups
+{
+    unifac ( { group CH3; count 8; } { group SiO; count 4; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group CH3; count 8; } { group O_ring; count 4; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2,2,4,4,6,6,8,8-octamethyl-1,3,5,7,2,4,6,8-tetraoxatetrasilocane" "cyclotetrasiloxane, octamethyl-" "oktamethylcyklotetrasiloxan" "omcts" "cyclic dimethylsiloxane tetramer" "oktamethylzyklotetrasiloxan" "2,2,4,4,6,6,8,8-octamethyl-1,3,5,7,2,4,6,8-tetroxatetrasilocane" "cyclotetrasiloxane, 2,2,4,4,6,6,8,8-octamethyl-" "agn-pc-03w6nd" "dimethylsiloxane cyclic tetramer" "hmmgmwaxvfquoa-uhfffaoysa-" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin fitted; method "GRAPPA anchored to published measurements"; source "doi:10.1021/je050173+ doi:10.1021/je100835n"; }
+    liquidDensity { origin fitted; method "law fitted to published measurements"; source "doi:10.1016/j.jct.2014.09.010 doi:10.1021/acs.jced.5b00820 doi:10.1021/je050173+"; }
+    liquidHeatCapacity { origin fitted; method "law fitted to published measurements"; source "doi:10.1021/je050173+"; }
+    liquidViscosity { origin fitted; method "law fitted to published measurements"; source "doi:10.1021/je050173+"; }
+    liquidThermalConductivity { origin fitted; method "law fitted to published measurements"; source "doi:10.1021/je050173+"; }
+    surfaceTension { origin fitted; method "law fitted to published measurements"; source "doi:10.1021/je050173+"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

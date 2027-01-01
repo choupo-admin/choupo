@@ -1,0 +1,51 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: acridine, 3-amino-9-chloro-  (C13H9ClN2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        acridine3Amino9Chloro;
+formula     C13H9ClN2;
+InChIKey    VUZMIFMWXDKGLV-UHFFFAOYSA-N;
+MW          228.679;      // g/mol
+Tc          1019.88;      // K
+Pc          35.899;      // bar
+omega       0.8069;      // -
+Tb          743.69;      // K
+HvapTb      59840.3;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.5693151  2247.0676  -113.127);
+    Trange        (200.0  763.7);
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -2.010048;
+        D     0.000237;
+        E     0;
+        Tmin  200.0;
+        Tmax  743.7;
+    }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-65.559926 1.2341808 -0.00098268701 3.1174418e-07);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

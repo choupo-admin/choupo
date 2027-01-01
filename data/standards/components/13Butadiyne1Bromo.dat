@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,3-butadiyne, 1-bromo-  (C4HBr, CAS 6088-90-0)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        13Butadiyne1Bromo;
+formula     C4HBr;
+CAS         6088-90-0;
+InChIKey    YTIPSWQGFYSLMS-UHFFFAOYSA-N;
+MW          128.956;      // g/mol
+Tc          589.34;      // K
+Pc          66.639;      // bar
+omega       0.1769;      // -
+Tb          356.40;      // K
+HvapTb      32943.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (38.78 0.1783 -0.00016899 6.787e-08);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group Br; count 1; } { group CH_C; count 1; } { group C_C; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group Br; count 1; } { group CHtripleC; count 1; } { group CtripleC; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group tCH; count 1; } { group tC; count 3; } { group Br; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1-bromanylbuta-1,3-diyne" "1-bromobuta-1,3-diyne" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   464640.0;      // J/mol ideal-gas
+    s_298     304.09;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=422990.0"; }
+}

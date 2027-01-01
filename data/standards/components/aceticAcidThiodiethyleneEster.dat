@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: acetic acid, thiodiethylene ester  (C8H14O4S, CAS 4275-28-9)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        aceticAcidThiodiethyleneEster;
+formula     C8H14O4S;
+CAS         4275-28-9;
+InChIKey    HWLINJPYLXLANY-UHFFFAOYSA-N;
+MW          206.256;      // g/mol
+Tc          763.68;      // K
+Pc          26.057;      // bar
+omega       0.7785;      // -
+Tb          567.86;      // K
+HvapTb      55033.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (66.034 0.64863 -0.000182 -5.78e-08);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH2; count 3; } { group CH3COO; count 2; } { group CH2S; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 3; } { group CH3COO; count 2; } { group CH2S; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group CH2; count 4; } { group COO; count 2; } { group S; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2-(2-acetyloxyethylsulfanyl)ethyl ethanoate" "2,2'-thiodiethanol diacetate" "2,2'-thiodiethyl diacetate" "ethanol, 2,2'-thiobis-, diacetate" "bis(beta-thioethyl acetate)" "ethanol, 2,2'-thiodi-, diacetate" "ethanol,2'-thiodi-, diacetate" "ethanol,2'-thiobis-, diacetate" "sulfanediyldiethane-2,1-diyl diacetate" "2-(2-acetyloxyethylsulfanyl)ethyl acetate" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -801140.0;      // J/mol ideal-gas
+    s_298     631.59;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-571140.0"; }
+}

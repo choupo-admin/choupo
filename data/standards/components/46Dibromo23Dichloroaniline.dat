@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4,6-dibromo-2,3-dichloroaniline  (C6H3Br2Cl2N, CAS 113571-15-6)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        46Dibromo23Dichloroaniline;
+formula     C6H3Br2Cl2N;
+CAS         113571-15-6;
+InChIKey    IPWGDMQXLGFBLC-UHFFFAOYSA-N;
+MW          319.805;      // g/mol
+Tc          937.62;      // K
+Pc          50.875;      // bar
+omega       0.7663;      // -
+Tb          663.19;      // K
+HvapTb      66155.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (69.38 0.4088 -0.00029264 8.33e-08);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group ACH; count 1; } { group AC; count 2; } { group ACNH2; count 1; } { group ACCl; count 2; } { group Br; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 1; } { group AC; count 2; } { group ACNH2; count 1; } { group ACCl; count 2; } { group Br; count 2; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group dCH_ring; count 1; } { group dC_ring; count 5; } { group Cl; count 2; } { group Br; count 2; } { group NH2; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "4,6-bis(bromanyl)-2,3-bis(chloranyl)aniline" "4,6-dibromo-2,3-dichlorophenylamine" "4,6-dibromo-2,3-dichloro-phenylamine" "benzenamine,4,6-dibromo-2,3-dichloro-" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   78450.0;      // J/mol ideal-gas
+    s_298     479.14;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence indicative; notes "Joback runs 40-60 K high here"; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=144760.0"; }
+}

@@ -1,0 +1,20 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Fucitol  (C6H14O5)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        fucitol;
+formula     C6H14O5;
+InChIKey    SKCKOFZKJLZSFA-KCDKBNATSA-N;
+MW          166.173;      // g/mol
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (38.879189 0.72979933 -0.00032517136 2.500557e-08);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

@@ -1,0 +1,24 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: prenyl formate  (C6H10O2, CAS 68480-28-4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        prenylFormate;
+formula     C6H10O2;
+CAS         68480-28-4;
+InChIKey    ZCROFVOAWLRGFY-UHFFFAOYSA-N;
+jobackIncomplete   true;   // group atoms do not close the formula
+MW          114.144;      // g/mol 
+// no Joback value: the groups below do not cover the whole molecule
+groups
+{
+    unifac ( { group CH3; count 2; } { group CH2; count 1; } { group CH=C; count 1; } { group HCOO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 1; } { group CH=C; count 1; } { group HCOO; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group CH2; count 1; } { group dCH; count 1; } { group dC; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "3-methylbut-2-enyl methanoate" "3-methylbut-2-enyl formate" "2-buten-1-ol, 3-methyl-, formate" "2-buten-1-ol, 3-methyl-, 1-formate" "3-methyl but-2-enyl formate" "3-methylbut-2-en-1-yl formate" "2-buten-1-ol,3-methyl-, 1-formate" "formic acid, 3-methyl-2-butenyl ester" "2-buten-1-ol,3-methyl-, formate (9ci);3-methyl-2-butenyl formate;" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

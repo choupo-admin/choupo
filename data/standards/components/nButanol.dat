@@ -164,8 +164,40 @@ hansen
     Tref  298.15 K;       // adopted: the thesis prints no temperature beside Table 2.1
 }
 
+InChIKey    LRHPLDYGYMQRHN-UHFFFAOYSA-N;
+Tm          183.70;      // K
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -13.721376;
+        B     2312.8977;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  390.8;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.433036;
+        D     -0.0015352;
+        E     0;
+        Tmin  200.0;
+        Tmax  390.8;
+    }
+}
+
 provenance
 {
+    Tm { origin measured; source "doi:10.1016/j.jct.2006.10.009"; }
+    liquidViscosity { origin fitted; method "law fitted to published measurements"; source "doi:10.1007/s10765-013-1469-0 doi:10.1016/j.fluid.2005.05.012 doi:10.1016/j.fluid.2006.02.023 doi:10.1016/j.fluid.2007.12.007 doi:10.1016/j.fluid.2013.06.021 doi:10.1016/j.fluid.2017.01.019 doi:10.1016/j.fluid.2018.05.028 doi:10.1016/j.fluid.2019.112304 doi:10.1016/j.jct.2005.06.011 doi:10.1016/j.jct.2005.10.022 doi:10.1016/j.jct.2005.12.010 doi:10.1016/j.jct.2006.03.010 doi:10.1016/j.jct.2006.03.018 doi:10.1016/j.jct.2007.05.016 doi:10.1016/j.jct.2007.06.009 doi:10.1016/j.jct.2009.06.023 doi:10.1016/j.jct.2011.12.003 doi:10.1016/j.jct.2012.01.013 doi:10.1016/j.jct.2012.10.008 doi:10.1016/j.jct.2013.08.007 doi:10.1016/j.jct.2013.09.005 doi:10.1016/j.jct.2015.04.027 doi:10.1016/j.jct.2016.07.005 doi:10.1016/j.jct.2016.07.008 doi:10.1016/j.jct.2016.12.036 doi:10.1016/j.jct.2017.03.006 doi:10.1016/j.jct.2019.02.010 doi:10.1016/j.tca.2009.02.005 doi:10.1016/j.tca.2009.02.022 doi:10.1016/j.tca.2011.06.003 doi:10.1021/acs.jced.5b00162 doi:10.1021/acs.jced.5b00216 doi:10.1021/acs.jced.6b00121 doi:10.1021/acs.jced.6b00563 doi:10.1021/acs.jced.7b00440 doi:10.1021/acs.jced.7b00621 doi:10.1021/acs.jced.8b00438 doi:10.1021/acs.jced.8b00499 doi:10.1021/je030133a doi:10.1021/je030226s doi:10.1021/je0341413 doi:10.1021/je034203p doi:10.1021/je049556i doi:10.1021/je049609w doi:10.1021/je0496140 doi:10.1021/je0498457 doi:10.1021/je049912x doi:10.1021/je050169y doi:10.1021/je050223a doi:10.1021/je0600808 doi:10.1021/je0601255 doi:10.1021/je200707b doi:10.1021/je201116t doi:10.1021/je201222n doi:10.1021/je301301j doi:10.1021/je4004806 doi:10.1021/je400630f doi:10.1021/je400968v doi:10.1021/je401036f doi:10.1021/je5005752 doi:10.1021/je5007696 doi:10.1021/je7007654 doi:10.1021/je8003194 doi:10.1021/je800930v doi:10.1021/je801006q doi:10.1021/je9004646 doi:10.1021/je9005129 doi:10.1021/je900722m"; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
     liquidHeatCapacity
     {
         origin        literature;

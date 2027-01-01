@@ -1,0 +1,20 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4-[(Benzylsulfonyl) amino]-benzoic acid  (C14H13NO4S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        4BenzylsulfonylAminoBenzoicAcid;
+formula     C14H13NO4S;
+InChIKey    ZOFLWJXPXAHZLI-UHFFFAOYSA-N;
+MW          291.321;      // g/mol
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-12.866085 1.2364007 -0.00084696994 2.2043371e-07);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

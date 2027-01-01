@@ -1,0 +1,31 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1-Propanesulfinic-acid, 3-phenyl-  (C9H12O2S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        1PropanesulfinicAcid3Phenyl;
+formula     C9H12O2S;
+InChIKey    CFSNYACSOSNGMO-UHFFFAOYSA-N;
+MW          184.253;      // g/mol
+Tb          606.16;      // K
+HvapTb      69792.8;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.7845132  2301.6766  -124.512);
+    Trange        (200.0  626.2);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1580.3666 -1.4915503 0.0005292764);
+    Trange        (200.0  606.2);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+}

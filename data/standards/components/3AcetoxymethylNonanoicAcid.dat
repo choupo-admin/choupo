@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3-(acetoxymethyl)nonanoic acid  (C12H22O4, CAS 68922-15-6)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        3AcetoxymethylNonanoicAcid;
+formula     C12H22O4;
+CAS         68922-15-6;
+InChIKey    GDROPORAYQUYKG-UHFFFAOYSA-N;
+MW          230.304;      // g/mol
+Tc          863.02;      // K
+Pc          19.441;      // bar
+omega       1.0710;      // -
+Tb          677.45;      // K
+HvapTb      66489.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (20.307 1.14574 -0.0006102 1.02e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2; count 7; } { group CH; count 1; } { group CH3COO; count 1; } { group COOH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 7; } { group CH; count 1; } { group CH3COO; count 1; } { group COOH; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group CH2; count 7; } { group CH; count 1; } { group COOH; count 1; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "3-(acetyloxymethyl)nonanoic acid" "3-[(acetoxy)methyl]nonan-1-oic acid" "3-((acetoxy)methyl)nonan-1-oic acid" "nonanoic acid, 3-((acetyloxy)methyl)-" "nonanoic acid, 3-[(acetyloxy)methyl]-" "3-acetoxymethylnonanoic acid" "nonanoic acid,3-[(acetyloxy)methyl]-" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -963840.0;      // J/mol ideal-gas
+    s_298     718.32;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence indicative; notes "Joback runs 40-60 K high here"; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-606560.0"; }
+}

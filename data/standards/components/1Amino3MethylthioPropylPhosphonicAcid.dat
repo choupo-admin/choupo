@@ -1,0 +1,24 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: (1-amino-3-(methylthio)propyl)phosphonic acid  (C4H12NO3PS)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        1Amino3MethylthioPropylPhosphonicAcid;
+formula     C4H12NO3PS;
+InChIKey    XKCSXHUCPYVQIW-UHFFFAOYSA-N;
+MW          185.178;      // g/mol
+Tb          706.46;      // K
+HvapTb      75775.5;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.3576586  2388.1591  -157.704);
+    Trange        (200.0  726.5);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+}

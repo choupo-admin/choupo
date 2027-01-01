@@ -1,0 +1,106 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Perhydrophenanthrene  (C14H24)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        phenanthreneTetradecahydro;
+formula     C14H24;
+CAS         5743-97-5;
+InChIKey    GNMCGMFNBARSIY-UHFFFAOYSA-N;
+MW          192.346;      // g/mol
+Tc          777.24;      // K
+Pc          23.114;      // bar
+omega       0.3957;      // -
+Tb          548.30;      // K
+HvapTb      49604.6;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.9749792  1828.0409  -87.7521);
+    Trange        (280.0  568.3);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1173.4936 -0.87265752 0.00025513241);
+    Trange        (280.0  548.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.2946522  0.00162177  0);
+    Trange        (280.0  548.3);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -13.430156;
+        B     2565.2944;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  280.0;
+        Tmax  548.3;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.8635876;
+        D     -0.00085742;
+        E     0;
+        Tmin  280.0;
+        Tmax  548.3;
+    }
+}
+surfaceTension
+{
+    A     0.051493112;
+    B     0;
+    Tc    843.54;
+    n     1.17648;
+    Tmin  280.0;
+    Tmax  548.3;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-180.23 1.712 -0.001111 2.756e-07);
+    Trange        (200 1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -165030.0;      // J/mol ideal-gas
+    s_298     487.8;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group CH2; count 10; } { group CH; count 4; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group c-CH2; count 10; } { group c-CH; count 4; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2_ring; count 10; } { group CH_ring; count 4; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1,2,3,4,4a,4b,5,6,7,8,8a,9,10,10a-tetradecahydrophenanthrene" "tetradecahydrophenanthrene" "perhydrophenanthrene" "cis,syn,cis-perhydrophenanthrene" "perhydrophenanthrene, (4a.alpha., 4b.alpha., 8a.alpha., 10a.beta.)-" "perhydrophenanthrene, (4a.alpha., 4b.alpha., 8a.beta., 10a.beta)-" "perhydrophenanthrene, (4a.alpha., 4b.beta., 8a.alpha., 10a.alpha)-" "perhydrophenanthrene, (4a.alpha., 4b.beta., 8a.alpha., 10a.beta.)-" "perhydrophenanthrene, (4a.alpha., 4b.beta., 8a.beta., 10a.alpha.)-" "trans,anti,trans-perhydrophenanthrene" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=181040.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

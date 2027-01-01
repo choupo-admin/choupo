@@ -1,0 +1,54 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: benzoic acid, 2,3,5,6-tetrafluoro-4-hydroxy-  (C7H2F4O3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        benzoicAcid2356Tetrafluoro4Hydroxy;
+formula     C7H2F4O3;
+InChIKey    FTLHGQOBAPTEHE-UHFFFAOYSA-N;
+MW          210.082;      // g/mol
+Tc          808.17;      // K
+Pc          41.039;      // bar
+omega       1.1696;      // -
+Tb          609.93;      // K
+HvapTb      71159.2;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.6554787  2163.9321  -144.547);
+    Trange        (200.0  629.9);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (2027.9787 -1.662471 0.00052725887);
+    Trange        (200.0  609.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.3244651  0.00145463  0);
+    Trange        (200.0  609.9);
+}
+surfaceTension
+{
+    A     0.07334369;
+    B     0;
+    Tc    938.36;
+    n     1.30586;
+    Tmin  200.0;
+    Tmax  609.9;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+}

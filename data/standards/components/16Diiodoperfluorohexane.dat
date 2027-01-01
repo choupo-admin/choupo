@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,6-diiodoperfluorohexane  (C6F12I2, CAS 375-80-4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        16Diiodoperfluorohexane;
+formula     C6F12I2;
+CAS         375-80-4;
+InChIKey    JOQDDLBOAIKFQX-UHFFFAOYSA-N;
+MW          553.8558;      // g/mol
+Tc          678.59;      // K
+Pc          19.510;      // bar
+omega       0.4951;      // -
+Tb          495.02;      // K
+HvapTb      30116.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-52.93 1.5482 -0.001693 6.386e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group I; count 2; } { group CF2; count 6; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group I; count 2; } { group CF2; count 6; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group C; count 6; } { group F; count 12; } { group I; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1,1,2,2,3,3,4,4,5,5,6,6-dodecakis(fluoranyl)-1,6-bis(iodanyl)hexane" "1,6-diiodododecafluorohexane" "dodecafluoro-1,6-diiodohexane" "1,6-diiododecafluorohexane" "perfluoro-1,6-diiodohexane" "1,1,2,2,3,3,4,4,5,5,6,6-dodecafluoro-1,6-diiodohexane" "hexane,1,1,2,2,3,3,4,4,5,5,6,6-dodecafluoro-1,6-diiodo-" "hexane,dodecafluoro-1,6-diiodo- (7ci,8ci);1,1,2,2,3,3,4,4,5,5,6,6-dodecafluoro-1,6-diiodohexane;1,6-diiodododecafluorohexane;1,6-diiodoperfluorohexane;dodecafluoro-1,6-diiodohexane;a,w-diiodoperfluorohexane;" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -2419250.0;      // J/mol ideal-gas
+    s_298     648.11;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-2204800.0"; }
+}

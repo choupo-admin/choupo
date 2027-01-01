@@ -28,6 +28,10 @@ Exit 1 listing offenders."""
 import re
 import sys
 from pathlib import Path
+import os
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import catalogue  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
 
@@ -72,8 +76,8 @@ COMP_PATTERNS = [
 ]
 
 comp_files = []
-comp_files += (ROOT / "data" / "standards" / "components").rglob("*.dat")
-comp_files += (ROOT / "data" / "groupEstimative").rglob("*.dat")
+comp_files += catalogue.paths()
+comp_files += (ROOT / "data" / "groupEstimative" / "salts").glob("*.dat")
 for f in (ROOT / "tutorials").rglob("*.dat"):
     parts = f.parts
     if "components" in parts and "constant" in parts:

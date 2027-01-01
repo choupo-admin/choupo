@@ -1,0 +1,106 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 11-Cyclopentylheneicosane  (C26H52)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        heneicosane11Cyclopentyl;
+formula     C26H52;
+CAS         6703-81-7;
+InChIKey    LEQBWYDHNLNMED-UHFFFAOYSA-N;
+MW          364.702;      // g/mol
+Tc          870.46;      // K
+Pc          8.043;      // bar
+omega       0.7440;      // -
+Tb          709.19;      // K
+HvapTb      67175.0;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.8069897  2071.2424  -164.313);
+    Trange        (320.0  729.2);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1080.243 -0.91512926 0.0002830814);
+    Trange        (320.0  709.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  6.2969895  0.00116439  0);
+    Trange        (320.0  709.2);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -13.928024;
+        B     2987.9062;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  320.0;
+        Tmax  709.2;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.5774414;
+        D     -0.00103173;
+        E     0;
+        Tmin  320.0;
+        Tmax  709.2;
+    }
+}
+surfaceTension
+{
+    A     0.05144448;
+    B     0;
+    Tc    1091.07;
+    n     2.03024;
+    Tmin  320.0;
+    Tmax  709.2;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-110.17461 2.7396626 -0.0017009249 4.2504613e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -524770.0;      // J/mol ideal-gas
+    s_298     1108.82;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group CH3; count 2; } { group CH2; count 22; } { group CH; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 18; } { group CH; count 1; } { group c-CH2; count 4; } { group c-CH; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group CH2; count 18; } { group CH; count 1; } { group CH2_ring; count 4; } { group CH_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "henicosan-11-ylcyclopentane" "cyclopentane, (1-decylundecyl)-" "11-cyclopentylheneicosane" "11-cyclopentylhenicosane" "cyclopentane,(1-decylundecyl)-" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=202150.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

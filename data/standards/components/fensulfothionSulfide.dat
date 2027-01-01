@@ -1,0 +1,62 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Fensulfothion sulfide  (C11H17O3PS2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        fensulfothionSulfide;
+formula     C11H17O3PS2;
+InChIKey    NYAZLCBHRWRNRY-UHFFFAOYSA-N;
+MW          292.348;      // g/mol
+Tb          607.60;      // K
+HvapTb      51597.3;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.7979686  1969.9216  -88.138);
+    Trange        (200.0  627.6);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1627.3062 -1.572211 0.0005679464);
+    Trange        (200.0  607.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.7587856  0.00116755  0);
+    Trange        (200.0  607.6);
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.854994;
+        D     -0.00045105;
+        E     0;
+        Tmin  200.0;
+        Tmax  607.6;
+    }
+}
+surfaceTension
+{
+    A     0.07177778;
+    B     0;
+    Tc    934.77;
+    n     1.68446;
+    Tmin  200.0;
+    Tmax  607.6;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+}

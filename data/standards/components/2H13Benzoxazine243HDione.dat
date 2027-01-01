@@ -1,0 +1,47 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2H-1,3-benzoxazine-2,4(3H )-dione  (C8H5NO3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        2H13Benzoxazine243HDione;
+formula     C8H5NO3;
+InChIKey    OAYRYNVEFFWSHK-UHFFFAOYSA-N;
+MW          163.132;      // g/mol
+Tc          871.07;      // K
+Pc          55.609;      // bar
+omega       0.8361;      // -
+Tb          618.80;      // K
+HvapTb      63195.6;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.3955135  2235.4189  -109.574);
+    Trange        (510.0  638.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.0541288  0.00161003  0);
+    Trange        (510.0  618.8);
+}
+surfaceTension
+{
+    A     0.060084401;
+    B     0;
+    Tc    952.01;
+    n     0.979601;
+    Tmin  510.0;
+    Tmax  618.8;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+}

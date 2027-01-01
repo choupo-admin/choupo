@@ -1,0 +1,94 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: allothreonine, O-methyl-  (C5H11NO3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        2s3s2Amino3MethoxybutanoicAcid;
+formula     C5H11NO3;
+CAS         104195-80-4;
+InChIKey    FYCWLJLGIAUCCL-IMJSIDKUSA-N;
+MW          133.147;      // g/mol
+Tc          726.48;      // K
+Pc          41.463;      // bar
+omega       0.8487;      // -
+Tb          527.44;      // K
+HvapTb      61774.9;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (5.0909835  2229.5152  -89.013);
+    Trange        (200.0  547.4);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1522.8745 -1.4193338 0.00050988157);
+    Trange        (200.0  527.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.0275171  0.00173537  0);
+    Trange        (200.0  527.4);
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.4865316;
+        D     -0.00103532;
+        E     0;
+        Tmin  200.0;
+        Tmax  527.4;
+    }
+}
+surfaceTension
+{
+    A     0.061504637;
+    B     0;
+    Tc    811.45;
+    n     1.04936;
+    Tmin  200.0;
+    Tmax  527.4;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (17.175712 0.60547887 -0.00030328376 4.0549073e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -592516.0;      // J/mol ideal gas
+    s_298     475.578;      // J/(mol K) absolute
+    vaporisation { dH_298 78816.0; }
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH; count 1; } { group CH3O; count 1; } { group CHNH2; count 1; } { group COOH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH; count 1; } { group CH3O; count 1; } { group CHNH2; count 1; } { group COOH; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group CH; count 2; } { group O; count 1; } { group COOH; count 1; } { group NH2; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "(2s,3s)-2-azanyl-3-methoxy-butanoic acid" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    dH_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

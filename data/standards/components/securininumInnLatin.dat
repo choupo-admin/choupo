@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: securininum [inn-latin]  (C13H15NO2, CAS 5610-40-2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        securininumInnLatin;
+formula     C13H15NO2;
+CAS         5610-40-2;
+InChIKey    SWZMSZQQJRKFBP-ZNVNOEFISA-N;
+MW          217.268;      // g/mol
+Tc          829.48;      // K
+Pc          30.592;      // bar
+omega       0.7022;      // -
+Tb          602.87;      // K
+HvapTb      54038.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-221.25 2.0584 -0.00207772 8.307e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH2; count 4; } { group CH; count 2; } { group C; count 1; } { group CH=CH; count 1; } { group CH=C; count 1; } { group CH2N; count 1; } { group COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH=CH; count 1; } { group CH=C; count 1; } { group CH2N; count 1; } { group COO; count 1; } { group c-CH2; count 4; } { group c-CH; count 2; } { group c-C; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2_ring; count 5; } { group CH_ring; count 2; } { group C_ring; count 1; } { group dCH_ring; count 3; } { group dC_ring; count 1; } { group COO; count 1; } { group N; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "securinine" "securinin" "securinine, (-)-" "securinan-11-one" "2-oxo-2,6,9,10,11,11a-hexahydro-8h-6,11b-methanofuro(2,3-c)pyrido(1,2-a)azepin" "securinina" "securininum" "(6s,11ar,11bs)-9,10,11,11a-tetrahydro-8h-6,11b-methanofuro(2,3-c)pyrido(1,2-a)azepin-2(6h)-one" "securinine [inn]" "securinan-11-one (9ci)" "7104-26-9 (nitrate)" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -130530.0;      // J/mol ideal-gas
+    s_298     399.66;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence indicative; notes "Joback runs 40-60 K high here"; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=154500.0"; }
+}

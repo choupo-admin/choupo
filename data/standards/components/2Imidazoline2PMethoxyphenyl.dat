@@ -1,0 +1,47 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-Imidazoline, 2-(p-methoxyphenyl)-  (C10H12N2O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        2Imidazoline2PMethoxyphenyl;
+formula     C10H12N2O;
+InChIKey    LPRQSQCAHSRGRZ-UHFFFAOYSA-N;
+MW          176.219;      // g/mol
+Tc          920.62;      // K
+Pc          38.151;      // bar
+omega       0.6164;      // -
+Tb          649.02;      // K
+HvapTb      67181.2;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.4147519  2333.4918  -119.768);
+    Trange        (200.0  669.0);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1542.2927 -1.4137603 0.0004846765);
+    Trange        (200.0  649.0);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   142911.5;      // J/mol ideal gas
+    s_298     480.609;      // J/(mol K) absolute
+    vaporisation { dH_298 88617.0; }
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    dH_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+}

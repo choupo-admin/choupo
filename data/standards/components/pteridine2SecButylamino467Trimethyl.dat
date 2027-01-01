@@ -1,0 +1,37 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pteridine, 2-sec-butylamino-4,6,7-trimethyl-  (C13H19N5)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        pteridine2SecButylamino467Trimethyl;
+formula     C13H19N5;
+InChIKey    AGHAMPHGPWHRMC-UHFFFAOYSA-N;
+MW          245.330;      // g/mol
+Tc          972.96;      // K
+Pc          23.496;      // bar
+omega       0.9539;      // -
+Tb          744.63;      // K
+HvapTb      65622.7;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.7486145  2266.1596  -139.172);
+    Trange        (200.0  764.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.97545  0.00079725  0);
+    Trange        (200.0  744.6);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+}

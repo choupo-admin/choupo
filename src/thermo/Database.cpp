@@ -36,6 +36,7 @@ License
 #include "liquidProperty/ExperimentsFile.H"
 
 #include <iostream>
+#include <map>
 #include <memory>
 #include <cstdlib>
 #include <filesystem>
@@ -211,6 +212,82 @@ LastLoad& lastLoad()
 }
 } // namespace
 
+int Database::confidenceRank(const std::string& w)
+{
+    static const char* words[] = { "project", "screening", "indicative" };
+    for (int i = 0; i < 3; ++i) if (w == words[i]) return i;
+    throw std::runtime_error("confidence '" + w + "' is not one of: project, screening, indicative.");
+}
+
+namespace {
+
+//  property -> the rank its provenance entry declares; a property that
+//  declares none is not in the map.
+std::map<std::string, int> confidences(const DictPtr& d)
+{
+    std::map<std::string, int> out;
+    if (!d->found("provenance") || !std::holds_alternative<DictPtr>(d->entryValue("provenance"))) return out;
+    const auto p = d->subDict("provenance");
+    for (const auto& k : p->keys())
+        if (std::holds_alternative<DictPtr>(p->entryValue(k)) && p->subDict(k)->found("confidence"))
+            out[k] = Database::confidenceRank(p->subDict(k)->lookupWord("confidence"));
+    return out;
+}
+
+bool isPrediction(const DictPtr& d, const std::string& property)
+{
+    if (!d->found("provenance")) return false;
+    const auto p = d->subDict("provenance");
+    if (!p->found(property) || !std::holds_alternative<DictPtr>(p->entryValue(property))) return false;
+    const Origin o = originFromWord(p->subDict(property)->lookupWordOrDefault("origin", ""));
+    //  `derived` here is a number computed from the record's other predictions.
+    return o == Origin::predictive || o == Origin::estimated
+        || (o == Origin::derived && p->subDict(property)->found("confidence"));
+}
+
+//  A MEASUREMENT OF ONE'S OWN BEATS A PREDICTION, property by property: where
+//  the catalogue's value is a prediction and data/local/ holds one that is not.
+void preferLocalMeasurements(const DictPtr& dict, const fs::path& local, const std::string& name)
+{
+    const auto l = Dictionary::fromFile(local.string());
+    std::string taken;
+    for (const auto& k : dict->keys())
+    {
+        if (!isPrediction(dict, k) || !l->found(k) || isPrediction(l, k)) continue;
+        dict->insert(k, l->entryValue(k));
+        dict->subDict("provenance")->erase(k);
+        if (l->found("provenance") && l->subDict("provenance")->found(k))
+            dict->subDict("provenance")->insert(k, l->subDict("provenance")->entryValue(k));
+        taken += " " + k;
+    }
+    if (!taken.empty() && announceOnce("localOverPredicted:" + name))
+        std::cerr << "[local] component '" << name << "': data/local/ gives, in place of the"
+                     " catalogue's prediction:" << taken << "\n";
+}
+
+void applyConfidence(const DictPtr& dict, const std::string& name)
+{
+    std::string used, refused;
+    for (const auto& [k, rank] : confidences(dict))
+    {
+        const std::string word = dict->subDict("provenance")->subDict(k)->lookupWord("confidence");
+        if (rank <= Database::acceptedConfidence()) { if (isPrediction(dict, k)) used += (used.empty() ? "" : ", ") + k + " (" + word + ")"; continue; }
+        refused += (refused.empty() ? "" : ", ") + k + " (" + word + ")";
+        //  The formation data are keys of one block; every other property is a key of the record.
+        if (!dict->found(k) && dict->found("standardThermochemistry")) dict->subDict("standardThermochemistry")->erase(k);
+        else dict->erase(k);
+    }
+    if (!used.empty() && announceOnce("predicted:" + name))
+        std::cerr << "[predicted] component '" << name << "': predicted values, with their confidence: " << used
+                  << ".  A value below `project` is for screening, not for a final design.\n";
+    if (!refused.empty() && announceOnce("notAccepted:" + name))
+        std::cerr << "[acceptedConfidence] component '" << name << "': absent from this case, below the"
+                     " confidence it accepts: " << refused << "\n";
+}
+
+} // namespace
+
+
 Component Database::loadComponent(const std::string& name) const
 {
     Component c;
@@ -336,9 +413,6 @@ DictPtr Database::componentDict(const std::string& name) const
     if (!sealed && caseLocal.empty() && !fs::exists(standard))
         for (const auto& t : speciesTables())
         {
-            //  The PREDICTED catalogue ranks below data/local/: whoever holds
-            //  measurements of their own keeps them.
-            if (t == predictedTable && fs::exists(proposed)) continue;
             const fs::path cand = tableHome(root_, t) / (name + ".dat");
             if (fs::exists(cand)) { standard = cand; tableHit = t; break; }
         }
@@ -364,15 +438,7 @@ DictPtr Database::componentDict(const std::string& name) const
     if (!tableHit.empty())
     {
         static std::set<std::string> said;
-        if (tableHit == predictedTable)
-        {
-            if (said.insert(name).second)
-                std::cerr << "[predicted] component '" << name << "' read from the PREDICTED catalogue"
-                          << " (data/groupEstimative/components/, declared by the case): each block of"
-                          << " the record says whether it is measured or predicted.  For screening, not"
-                          << " for a final design.\n";
-        }
-        else if (said.insert(name).second)
+        if (said.insert(name).second)
             std::cerr << "[thermoTable] component '" << name << "' read from the declared species table "
                       << tableHit << " (data/standards/thermoTables/" << tableHit
                       << "/, machine-transcribed, reviewStatus interim)\n";
@@ -400,7 +466,6 @@ DictPtr Database::componentDict(const std::string& name) const
         : hasCase ? "case copy " + rel(caseLocal)
                     + (hasBase ? " (on the catalogue record)" : std::string())
         : usingProposed ? "data/local (UNVERIFIED) " + proposed.string()
-        : tableHit == predictedTable ? "predicted catalogue data/groupEstimative/components/" + name + ".dat"
         : "catalogue data/standards/components/" + name + ".dat";
     if (!hasCase && !hasBase)
     {
@@ -507,63 +572,16 @@ DictPtr Database::componentDict(const std::string& name) const
             }
         }
 
-        //  THE REMEDY LOOKS FOR THE GROUPS INSTEAD OF ASKING FOR THEM.
-        //  `data/groupEstimative/` carries a structural decomposition for
-        //  ~28 800 molecules -- identity + UNIFAC + Joback groups, the half of
-        //  the lake Choupo cannot regenerate (it came from RDKit, a dependency
-        //  this project refuses).  Telling a student to "supply Joback groups"
-        //  while the repo already holds theirs is sending them to look up what
-        //  is one directory away.  So: look, and if it is there, PASTE IT.
-        std::string groupHint;
-        {
-            const fs::path lake = fs::path(root_) / "groupEstimative"
-                                / "components" / (name + ".dat");
-            if (fs::exists(lake))
-            {
-                std::ifstream f(lake.string());
-                std::string ln;
-                while (std::getline(f, ln))
-                {
-                    const auto j = ln.find("joback (");
-                    if (j == std::string::npos) continue;
-                    auto close = ln.rfind(");");
-                    if (close == std::string::npos || close <= j) break;
-                    //  The record's own line, minus its trailing comment.
-                    groupHint = ln.substr(j, close + 2 - j);
-                    break;
-                }
-            }
-        }
         throw std::runtime_error(
             "Database: component '" + name + "' not found.\n"
             + nearby +
             "  looked in: " + caseMsg + "\n"
             "         and: " + standard.string() + "  (verified)\n"
             "         and: " + proposed.string() + "  (proposed/unverified)\n"
-            + (groupHint.empty()
-               ? std::string(
+            +
                  "  remedy: if it is not curated data, create a case-local proposal — add\n"
                  "    to your propsDict an estimateComponent operation (component " + name + ";\n"
-                 "    groups ( ... );  // Joback groups, see docs/ai/components.md).\n")
-               : std::string(
-                 "  GOOD NEWS: '" + name + "' IS structurally known to Choupo --\n"
-                 "    data/groupEstimative/components/" + name + ".dat carries its group\n"
-                 "    decomposition (a FACT; the numbers there are estimates).  Paste this\n"
-                 "    into your propsDict and choupoProps builds a working component:\n"
-                 "\n"
-                 "      operations\n"
-                 "      (\n"
-                 "        { name est; type estimateComponent; model Joback;\n"
-                 "          component " + name + ";\n"
-                 "          groups ( " + groupHint.substr(8) + "\n"
-                 "          output { proposal auto; } }\n"
-                 "      );\n"
-                 "\n"
-                 "    You get Tc/Pc/omega (Joback), an ideal-gas Cp, Ambrose-Walton for\n"
-                 "    the vapour pressure and Rowlinson-Bondi for the liquid Cp -- enough\n"
-                 "    to FLASH it and to put it through an ENERGY BALANCE, with nothing\n"
-                 "    measured.  Every value is marked as an estimate and the file says so.\n")
-              ) +
+                 "    groups ( ... );  // Joback groups, see docs/ai/components.md).\n"
             "    NOTE: do NOT list '" + name + "' in thermoPackage's components yet --\n"
             "    it has no .dat, which is exactly what failed here.  estimateComponent\n"
             "    reads its groups from the propsDict, so keep an existing placeholder\n"
@@ -692,7 +710,9 @@ DictPtr Database::componentDict(const std::string& name) const
     else
     {
         dict = Dictionary::fromFile((hasCase ? caseLocal : base).string());
+        if (!hasCase && hasStd && hasProposed) preferLocalMeasurements(dict, proposed, name);
     }
+    applyConfidence(dict, name);
 
     //  The declaration keys are loader metadata, never thermo data (C413).
     for (const char* k : { "overlayOf", "variationOf", "distinctFrom", "variationReason" })

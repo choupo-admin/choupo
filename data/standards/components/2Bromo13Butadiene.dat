@@ -1,0 +1,99 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-Bromo-1,3-butadiene  (C4H5Br)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        2Bromo13Butadiene;
+formula     C4H5Br;
+CAS         1822-86-2;
+InChIKey    WWJSRLYOPQYXMZ-UHFFFAOYSA-N;
+MW          132.988;      // g/mol
+Tc          560.70;      // K
+Pc          47.959;      // bar
+omega       0.2558;      // -
+Tb          358.13;      // K
+HvapTb      32539.9;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.1420675  1291.0585  -46.0036);
+    Trange        (200.0  378.1);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1933.0604 -2.2351698 0.0010072012);
+    Trange        (200.0  358.1);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -10.540364;
+        B     855.42364;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  358.1;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.6642154;
+        D     -0.00219763;
+        E     0;
+        Tmin  200.0;
+        Tmax  358.1;
+    }
+}
+surfaceTension
+{
+    A     0.097639863;
+    B     0;
+    Tc    560.70;
+    n     1.72857;
+    Tmin  200.0;
+    Tmax  358.1;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-18.238049 0.48831887 -0.00039426015 1.3284671e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   141510.0;      // J/mol ideal-gas
+    s_298     349.49;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group CH2=CH; count 1; } { group CH2=C; count 1; } { group Br; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2=CH; count 1; } { group CH2=C; count 1; } { group Br; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group dCH2; count 2; } { group dCH; count 1; } { group dC; count 1; } { group Br; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2-bromanylbuta-1,3-diene" "2-bromo-buta-1,3-diene" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=164250.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

@@ -1,0 +1,37 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,2',4,4'-Biphenyltetrol, 6,6-dimethyl-  (C14H14O4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        2244Biphenyltetrol66Dimethyl;
+formula     C14H14O4;
+InChIKey    UAPCKNIXBVLMAU-UHFFFAOYSA-N;
+MW          246.262;      // g/mol
+Tc          965.84;      // K
+Pc          56.194;      // bar
+omega       1.6245;      // -
+Tb          745.87;      // K
+HvapTb      67635.8;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.7994704  2266.3831  -148.467);
+    Trange        (200.0  765.9);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (2052.546 -2.5471376 0.0010668466);
+    Trange        (200.0  745.9);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+}

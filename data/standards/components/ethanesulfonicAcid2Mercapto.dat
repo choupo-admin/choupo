@@ -1,0 +1,24 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: ethanesulfonic acid, 2-mercapto-  (C2H6O3S2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        ethanesulfonicAcid2Mercapto;
+formula     C2H6O3S2;
+InChIKey    ZNEWHQLOPFWXOF-UHFFFAOYSA-N;
+MW          142.187;      // g/mol
+Tb          628.38;      // K
+HvapTb      70516.3;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.7005736  2362.9267  -125.079);
+    Trange        (200.0  648.4);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+}

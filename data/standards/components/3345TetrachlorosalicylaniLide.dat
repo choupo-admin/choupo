@@ -1,0 +1,30 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3,3',4',5-Tetrachlorosalicylani-lide  (C13H7Cl4NO2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        3345TetrachlorosalicylaniLide;
+formula     C13H7Cl4NO2;
+InChIKey    SJQBHPJLLIJASD-UHFFFAOYSA-N;
+MW          351.004;      // g/mol
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (2024.9867 -2.0874142 0.00075829354);
+    Trange        (440.0  550.0);
+}
+surfaceTension
+{
+    A     0.098217299;
+    B     0;
+    Tc    1153.85;
+    n     2.8047;
+    Tmin  440.0;
+    Tmax  550.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+}

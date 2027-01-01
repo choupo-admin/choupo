@@ -1,0 +1,106 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: aniline, 4-chloro-N,N-dimethyl-  (C8H10ClN)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        4ChloroNNDimethylaniline;
+formula     C8H10ClN;
+CAS         698-69-1;
+InChIKey    IONGEXNDPXANJD-UHFFFAOYSA-N;
+MW          155.625;      // g/mol
+Tc          747.77;      // K
+Pc          34.239;      // bar
+omega       0.4075;      // -
+Tb          510.89;      // K
+HvapTb      51293.7;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.6019245  2057.9814  -63.1347);
+    Trange        (310.0  530.9);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1414.1357 -1.0996573 0.00033401767);
+    Trange        (310.0  510.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.053534  0.0012132  0);
+    Trange        (310.0  510.9);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.307863;
+        B     1531.2061;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  310.0;
+        Tmax  510.9;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.7367778;
+        D     -0.00101436;
+        E     0;
+        Tmin  310.0;
+        Tmax  510.9;
+    }
+}
+surfaceTension
+{
+    A     0.057621865;
+    B     0;
+    Tc    785.99;
+    n     0.992727;
+    Tmin  310.0;
+    Tmax  510.9;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-21.79 0.75614 -0.00050856 1.31e-07);
+    Trange        (200 1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   68400.0;      // J/mol ideal-gas
+    s_298     404.53;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group ACH; count 4; } { group AC; count 1; } { group CH3N; count 1; } { group ACCl; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group ACH; count 4; } { group AC; count 1; } { group CH3N; count 1; } { group ACCl; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group dCH_ring; count 4; } { group dC_ring; count 2; } { group Cl; count 1; } { group N; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "4-chloranyl-n,n-dimethyl-aniline" "benzenamine, 4-chloro-n,n-dimethyl-" "4-chloro-(dimethyl)aniline" "(4-chlorophenyl)dimethylamine" "benzenamine,4-chloro-n,n-dimethyl-" "n-(4-chlorophenyl)-n,n-dimethylamine" "aniline,p-chloro-n,n-dimethyl- (6ci,7ci,8ci); 1-chloro-4-(dimethylamino)benzene;4-(dimethylamino)chlorobenzene; 4-chloro-n,n-dimethylaniline;n,n-dimethyl-4-chloroaniline; n,n-dimethyl-p-chloroaniline;p-chloro-n,n-dimethylaniline; p-chlorophenyldimethylamine;p-n,n-dimethylaminochlorobenzene" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=218110.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

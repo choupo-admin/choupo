@@ -1,0 +1,108 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: heptafluoropropyl methyl ether  (C4H3F7O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        heptafluoropropylMethylEther;
+formula     C4H3F7O;
+CAS         375-03-1;
+InChIKey    NOPJRYAFUXTDLX-UHFFFAOYSA-N;
+MW          200.0558;      // g/mol
+Tc          444.34;      // K
+Pc          28.384;      // bar
+omega       0.3887;      // -
+Tb          307.32;      // K
+HvapTb      28766.5;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.1539567  1081.5896  -46.5821);
+    Trange        (200.0  327.3);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1708.5224 0.91532732 -0.0064592868);
+    Trange        (200.0  307.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.8038117  0.00254452  0);
+    Trange        (200.0  307.3);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.737017;
+        B     1185.7426;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  307.3;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.67944;
+        D     -0.0033923;
+        E     0;
+        Tmin  200.0;
+        Tmax  307.3;
+    }
+}
+surfaceTension
+{
+    A     0.038685856;
+    B     0;
+    Tc    444.34;
+    n     1.02988;
+    Tmin  200.0;
+    Tmax  307.3;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-4.0666268 0.78151187 -0.00074090295 2.6797374e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -1693531.5;      // J/mol ideal gas
+    s_298     452.166;      // J/(mol K) absolute
+    vaporisation { dH_298 27767.0; }
+}
+groups
+{
+    unifac ( { group CH3O; count 1; } { group CF3; count 1; } { group CF2; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3O; count 1; } { group CF3; count 1; } { group CF2; count 2; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group C; count 3; } { group F; count 7; } { group O; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1,1,1,2,2,3,3-heptakis(fluoranyl)-3-methoxy-propane" "1,1,1,2,2,3,3-heptafluoro-3-methoxypropane" "propane, 1,1,1,2,2,3,3-heptafluoro-3-methoxy-" "perfluoropropyl methyl ether" "r-e 347mcc1" "heptafluoro-1-methoxypropane" "1,1,2,2,3,3,3-heptafluoro-1-methoxypropane" "propane,1,1,1,2,2,3,3-heptafluoro-3-methoxy-" "ether,heptafluoropropyl methyl (7ci,8ci); 1,1,1,2,2,3,3-heptafluoro-3-methoxypropane;1,1,2,2,3,3,3-heptafluoro-1-methoxypropane;1-methoxy-1,1,2,2,3,3,3-heptafluoropropane; 1-methoxyperfluoropropane; e 347;hfe 301; hfe 347; hfe 347mcc; hfe 7000; heptafluoropropyl methyl ether; methylheptafluoropropyl ether; methyl perfluoropropyl ether; novec hfe 7000;perfluoropropyl methyl ether; r-e 347mcc1" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin fitted; method "GRAPPA anchored to published measurements"; source "doi:10.1021/je0497653"; }
+    liquidDensity { origin fitted; method "law fitted to published measurements"; source "doi:10.1016/j.jct.2014.05.017 doi:10.1021/acs.jced.5b00691 doi:10.1021/je0497653 doi:10.1021/je4004542"; }
+    liquidHeatCapacity { origin fitted; method "law fitted to published measurements"; source "doi:10.1016/j.fluid.2016.06.024"; }
+    liquidViscosity { origin fitted; method "law fitted to published measurements"; source "doi:10.1021/acs.jced.5b00499"; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin fitted; method "law fitted to published measurements"; source "doi:10.1021/acs.jced.5b00691 doi:10.1021/je4004542"; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    dH_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

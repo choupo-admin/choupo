@@ -1,0 +1,44 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,4,6-Cycloheptatrien-1-one, 3,5,7-tribromo-2-hydroxy-  (C7H3Br3O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        246Cycloheptatrien1One357Tribromo2Hydroxy;
+formula     C7H3Br3O2;
+InChIKey    LOZICHMYQGIQQC-UHFFFAOYSA-N;
+MW          358.811;      // g/mol
+Tc          925.46;      // K
+Pc          72.678;      // bar
+omega       1.0253;      // -
+Tb          663.16;      // K
+HvapTb      63374.8;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.203957  2341.5358  -105.415);
+    Trange        (200.0  683.2);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -12.48106;
+        B     2686.9299;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  663.2;
+    }
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+}

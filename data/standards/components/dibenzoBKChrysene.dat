@@ -1,0 +1,47 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Dibenzo[b,k]chrysene  (C26H16)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        dibenzoBKChrysene;
+formula     C26H16;
+CAS         217-54-9;
+InChIKey    DHCSBRKYHMINPB-UHFFFAOYSA-N;
+MW          328.414;      // g/mol
+surfaceTension
+{
+    A     0.048442446;
+    B     0;
+    Tc    1153.85;
+    n     1.58109;
+    Tmin  680.0;
+    Tmax  710.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-167.93424 2.2642717 -0.0018871664 6.3717083e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   420580.0;      // J/mol ideal gas
+    s_298     569.425;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group ACH; count 16; } { group AC; count 10; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 16; } { group AC; count 10; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group dCH_ring; count 16; } { group dC_ring; count 10; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "dibenzo(b,k)chrysene" "anth(2,1-a)anthrene" "anthraceno(2,1-a)anthracene" "2',1'-anthra-1,2-anthracene" "anthraceno(2',1':1,2)anthracene" "2',1'-anthra-1,2-anthracene;anth[2,1-a]anthrene;anthraceno(2',1':1,2)anthracene;anthraceno[2,1-a]anthracene;" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

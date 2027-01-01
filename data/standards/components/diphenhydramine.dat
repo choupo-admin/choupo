@@ -1,0 +1,106 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: benzene, (C-dimethylaminoethoxy-C-phenyl)methyl-  (C17H21NO)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        diphenhydramine;
+formula     C17H21NO;
+CAS         58-73-1;
+InChIKey    ZZVUWRFHKOJYTH-UHFFFAOYSA-N;
+MW          255.361;      // g/mol
+Tc          819.33;      // K
+Pc          20.680;      // bar
+omega       0.7237;      // -
+Tb          615.62;      // K
+HvapTb      60815.8;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.3179363  2218.4956  -101.151);
+    Trange        (200.0  635.6);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1330.634 -1.0792218 0.00033888328);
+    Trange        (200.0  615.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.72513  0.0011536  0);
+    Trange        (200.0  615.6);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -13.891079;
+        B     2849.6387;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  615.6;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.960928;
+        D     -0.00014515;
+        E     0;
+        Tmin  200.0;
+        Tmax  615.6;
+    }
+}
+surfaceTension
+{
+    A     0.058179816;
+    B     0;
+    Tc    947.11;
+    n     1.32749;
+    Tmin  200.0;
+    Tmax  615.6;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-74.686957 1.5932267 -0.0011215627 3.20144e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   8880.0;      // J/mol ideal-gas
+    s_298     623.18;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2; count 1; } { group ACH; count 10; } { group AC; count 1; } { group ACCH; count 1; } { group CH2O; count 1; } { group CH3N; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 1; } { group ACH; count 10; } { group AC; count 1; } { group ACCH; count 1; } { group CH2O; count 1; } { group CH3N; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group CH2; count 2; } { group CH; count 1; } { group dCH_ring; count 10; } { group dC_ring; count 2; } { group O; count 1; } { group N; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2-(diphenylmethyl)oxy-n,n-dimethyl-ethanamine" "benadryl" "alledryl" "diphenylhydramine" "benzhydramine" "dihidral" "probedryl" "antistominum" "benzhydraminum" "benzhydroamina" "diphantine" "allerdryl" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=320420.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

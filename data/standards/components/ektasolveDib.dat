@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: ektasolve dib  (C8H18O3, CAS 18912-80-6)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        ektasolveDib;
+formula     C8H18O3;
+CAS         18912-80-6;
+InChIKey    YJTIFIMHZHDNQZ-UHFFFAOYSA-N;
+MW          162.229;      // g/mol
+Tc          682.06;      // K
+Pc          27.127;      // bar
+omega       0.9967;      // -
+Tb          519.22;      // K
+HvapTb      54513.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (50.225 0.67734 -0.000223 -1.63e-08);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 2; } { group CH2; count 2; } { group CH; count 1; } { group CH2O; count 1; } { group C2H5O2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 3; } { group CH; count 1; } { group OH_p; count 1; } { group CH2O; count 2; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group CH2; count 5; } { group CH; count 1; } { group OH; count 1; } { group O; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2-[2-(2-methylpropoxy)ethoxy]ethanol" "o-isobutyldiglycol" "diethylene glycol monoisobutyl ether" "isobutoxy-2-ethoxy-2-ethanol" "2-(2-isobutoxyethoxy)ethanol" "2-(2-(2-methylpropoxy)ethoxy)ethanol" "ethanol, 2-(2-isobutoxyethoxy)-" "ethanol, 2-(2-(2-methylpropoxy)ethoxy)-" "ethanol, 2-[2-(2-methylpropoxy)ethoxy]-" "ethanol,2-[2-(2-methylpropoxy)ethoxy]-" "ethanol,2-(2-isobutoxyethoxy)- (6ci,8ci); diethylene glycol isobutyl ether; diethyleneglycol monoisobutyl ether; o-isobutyldiglycol" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -630400.0;      // J/mol ideal-gas
+    s_298     531.53;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-332780.0"; }
+}

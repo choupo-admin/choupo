@@ -1,0 +1,30 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Fluorene-2-azo-(2,4-diamino-5-methylbenzene)  (C20H18N4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        fluorene2Azo24Diamino5Methylbenzene;
+formula     C20H18N4;
+InChIKey    SZOQOYJZYJSCHN-UHFFFAOYSA-N;
+MW          314.392;      // g/mol
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  6.0464075  0.00080704  0);
+    Trange        (200.0  550.0);
+}
+surfaceTension
+{
+    A     0.10777583;
+    B     0;
+    Tc    1153.85;
+    n     2.76592;
+    Tmin  200.0;
+    Tmax  550.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+}

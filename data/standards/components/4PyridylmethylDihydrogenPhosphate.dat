@@ -1,0 +1,24 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4-Pyridylmethyl dihydrogen phosphate  (C6H8NO4P)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        4PyridylmethylDihydrogenPhosphate;
+formula     C6H8NO4P;
+InChIKey    HXFQXEUTLAEQGY-UHFFFAOYSA-N;
+MW          189.107;      // g/mol
+Tb          683.62;      // K
+HvapTb      69623.3;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.2376904  2301.5266  -139.782);
+    Trange        (200.0  703.6);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+}

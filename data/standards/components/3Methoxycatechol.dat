@@ -1,0 +1,92 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3-methoxycatechol  (C7H8O3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        3Methoxycatechol;
+formula     C7H8O3;
+CAS         934-00-9;
+InChIKey    LPYUENQFPVNPHY-UHFFFAOYSA-N;
+MW          140.138;      // g/mol
+Tc          795.98;      // K
+Pc          61.226;      // bar
+omega       0.8170;      // -
+Tb          560.25;      // K
+HvapTb      64428.9;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.8641824  2201.5477  -107.111);
+    Trange        (320.0  580.2);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1614.3595 -1.4149722 0.00046588668);
+    Trange        (320.0  560.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.0784442  0.00164291  0);
+    Trange        (320.0  560.2);
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.658182;
+        D     -0.00024815;
+        E     0;
+        Tmin  320.0;
+        Tmax  560.2;
+    }
+}
+surfaceTension
+{
+    A     0.061103226;
+    B     0;
+    Tc    861.92;
+    n     0.739644;
+    Tmin  320.0;
+    Tmax  560.2;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-29.72 0.83592 -0.00078992 3.09e-07);
+    Trange        (200 1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -438120.0;      // J/mol ideal-gas
+    s_298     386.46;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group ACH; count 3; } { group AC; count 1; } { group ACOH; count 2; } { group CH3O; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 3; } { group AC; count 1; } { group ACOH; count 2; } { group CH3O; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group dCH_ring; count 3; } { group dC_ring; count 3; } { group OH_phenol; count 2; } { group O; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "3-methoxybenzene-1,2-diol" "1,2-benzenediol, 3-methoxy-" "pyrocatechol, 3-methoxy-" "1,2-dihydroxy-3-methoxybenzene" "3-methoxypyrocatechol" "2,3-dihydroxyanisole" "pyrogallol 1-methyl ether" "3-methoxy-1,2-benzenediol" "pyrogallol 1-monomethyl ether" "6-methoxycatechol" "3-(methyloxy)benzene-1,2-diol" "benzenediol, methoxy-" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-293770.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

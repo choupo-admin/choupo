@@ -1,0 +1,44 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: cyclopropanecarboxylic acid, 2-(4-acetylaminophenyl)-  (C12H13NO3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        cyclopropanecarboxylicAcid24Acetylaminophenyl;
+formula     C12H13NO3;
+InChIKey    LYJKDRCAJMZJNT-WDEREUQCSA-N;
+MW          219.240;      // g/mol
+Tc          942.92;      // K
+Pc          31.140;      // bar
+omega       1.1403;      // -
+Tb          722.02;      // K
+HvapTb      79615.0;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.3948651  2414.9748  -171.804);
+    Trange        (200.0  742.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.7376061  0.00072958  0);
+    Trange        (200.0  722.0);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-27.826634 1.0997167 -0.00075682331 2.0369715e-07);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

@@ -1,0 +1,37 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Carnosine  (C9H14N4O3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        carnosine;
+formula     C9H14N4O3;
+InChIKey    CQOVPNPJLQNMDC-ZETCQYMHSA-N;
+MW          226.236;      // g/mol
+Tc          696.35;      // K
+Pc          41.303;      // bar
+omega       1.5731;      // -
+Tb          544.61;      // K
+HvapTb      32826.4;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (2.7979899  1348.7079  -61.5982);
+    Trange        (400.0  564.6);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (7.7398883 0.94979337 -0.00052349792 8.3790176e-08);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

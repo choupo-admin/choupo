@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: n3-(2-hydroxyethyl)-|a-alaninamide  (C5H12N2O2, CAS 27076-30-8)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        n32HydroxyethylAAlaninamide;
+formula     C5H12N2O2;
+CAS         27076-30-8;
+InChIKey    WRLAXUYIDLSRHV-UHFFFAOYSA-N;
+MW          132.163;      // g/mol
+Tc          768.06;      // K
+Pc          46.089;      // bar
+omega       1.2937;      // -
+Tb          582.75;      // K
+HvapTb      67226.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (16.274 0.6229 -0.0003519 7.056e-08);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH2; count 3; } { group OH; count 1; } { group CH2NH; count 1; } { group CONH2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 3; } { group OH_p; count 1; } { group CH2NH; count 1; } { group CONH2; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2; count 4; } { group OH; count 1; } { group CdO; count 1; } { group NH2; count 1; } { group NH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "3-(2-hydroxyethylamino)propanamide" "3-((2-hydroxyethyl)amino)propionamide" "n~3~-(2-hydroxyethyl)-beta-alaninamide" "propanamide, 3-((2-hydroxyethyl)amino)-" "propanamide, 3-[(2-hydroxyethyl)amino]-" "3-[(2-hydroxyethyl)amino]propionamide" "3-((2-hydroxyethyl)amino)propionamide;" "propanamide,3-[(2-hydroxyethyl)amino]-" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -324080.0;      // J/mol ideal-gas
+    s_298     520.61;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-118680.0"; }
+}

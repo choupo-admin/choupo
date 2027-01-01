@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,4-bis(2-cyanoethoxy)butane  (C10H16N2O2, CAS 18664-94-3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        14Bis2CyanoethoxyButane;
+formula     C10H16N2O2;
+CAS         18664-94-3;
+InChIKey    RCRNVWKZQROUJM-UHFFFAOYSA-N;
+MW          196.25;      // g/mol
+Tc          871.36;      // K
+Pc          19.544;      // bar
+omega       0.9772;      // -
+Tb          677.40;      // K
+HvapTb      63630.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (78.798 0.697 -0.0002362 -1.44e-08);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH2; count 4; } { group CH2O; count 2; } { group CH2CN; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 4; } { group CH2O; count 2; } { group CH2CN; count 2; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2; count 8; } { group O; count 2; } { group CN; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "3-[4-(2-cyanoethoxy)butoxy]propanenitrile" "1,4-butanediol bis(2-cyanoethyl) ether" "3,3'-(tetramethylenedioxy)dipropionitrile" "1,4-butylene glycol bis(2-cyanoethyl) ether" "3,3'-(butane-1,4-diylbis(oxy))bispropiononitrile" "1,4-butylenglykol-di-(2-cyanoaethyl)-aether [german]" "3,3'-[butane-1,4-diylbis(oxy)]bispropiononitrile" "4,9-dioxa-1,12-dodecanedinitrile" "1,4-butylenglykol-di-(2-cyanoaethyl)-aether" "propanenitrile, 3,3'-(1,4-butanediylbis(oxy))bis-" "propanenitrile,3,3'-[1,4-butanediylbis(oxy)]bis- (9ci)" "propionitrile, 3,3'-(tetramethylenedioxy)di- (6ci,7ci,8ci)" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -184410.0;      // J/mol ideal-gas
+    s_298     580.28;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence indicative; notes "Joback runs 40-60 K high here"; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=89680.0"; }
+}

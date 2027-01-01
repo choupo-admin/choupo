@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1-[(hexyloxy)methoxy]hexane  (C13H28O2, CAS 54815-12-2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        1HexyloxyMethoxyHexane;
+formula     C13H28O2;
+CAS         54815-12-2;
+InChIKey    SMBRWKSIANXXKZ-UHFFFAOYSA-N;
+MW          216.365;      // g/mol
+Tc          702.35;      // K
+Pc          16.000;      // bar
+omega       0.7724;      // -
+Tb          541.88;      // K
+HvapTb      49352.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (42.071 1.11244 -0.0004614 3.39e-08);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 2; } { group CH2; count 9; } { group CH2O; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 9; } { group CH2O; count 2; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group CH2; count 11; } { group O; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1-(hexoxymethoxy)hexane" "hexane, 1,1'-[methylenebis(oxy)]bis-" "1-(hexoxy-methoxy)-hexane" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -576090.0;      // J/mol ideal-gas
+    s_298     684.93;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-151420.0"; }
+}

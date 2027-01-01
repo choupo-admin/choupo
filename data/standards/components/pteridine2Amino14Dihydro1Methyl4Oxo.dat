@@ -1,0 +1,21 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pteridine, 2-amino-1,4-dihydro-1-methyl-4-oxo-  (C7H7N5O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        pteridine2Amino14Dihydro1Methyl4Oxo;
+formula     C7H7N5O;
+InChIKey    CMBXOXAGFAWTIY-UHFFFAOYSA-N;
+MW          177.167;      // g/mol
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   158745.0;      // J/mol ideal gas
+    s_298     449.425;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+}

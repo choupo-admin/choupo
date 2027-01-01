@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: jatamansone  (C15H26O, CAS 5090-54-0)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        jatamansone;
+formula     C15H26O;
+CAS         5090-54-0;
+InChIKey    HDVXJTYHXDVWQO-LRVUVFPRSA-N;
+MW          222.372;      // g/mol
+Tc          876.32;      // K
+Pc          20.699;      // bar
+omega       0.5005;      // -
+Tb          636.55;      // K
+HvapTb      50746.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-191.01 2.08718 -0.001816 7.006e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 4; } { group CH2; count 5; } { group CH; count 2; } { group C; count 2; } { group CH2CO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 4; } { group CH; count 1; } { group CH2CO; count 1; } { group c-CH2; count 5; } { group c-CH; count 1; } { group c-C; count 2; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 4; } { group CH; count 1; } { group CH2_ring; count 6; } { group CH_ring; count 1; } { group C_ring; count 2; } { group CdO_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "(7r)-4a,8a-dimethyl-7-propan-2-yl-3,4,5,6,7,8-hexahydro-2h-naphthalen-1-one" "(-)-valeranone" "1(2h)-naphthalenone, octahydro-7-beta-isopropyl-4a-alpha,8a-alpha-dimethyl-, (-)-" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -364810.0;      // J/mol ideal-gas
+    s_298     647.83;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence indicative; notes "Joback runs 40-60 K high here"; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=4800.0"; }
+}

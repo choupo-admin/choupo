@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: l-sorbitol tms  (C24H62O6Si6, CAS 14317-07-8)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        lSorbitolTms;
+formula     C24H62O6Si6;
+CAS         14317-07-8;
+InChIKey    USBJDBWAPKNPCK-UHFFFAOYSA-N;
+jobackIncomplete   true;   // group atoms do not close the formula
+MW          615.264;      // g/mol 
+// no Joback value: the groups below do not cover the whole molecule
+groups
+{
+    unifac ( { group CH3; count 18; } { group CH2O; count 2; } { group CH-O; count 4; } { group Si; count 6; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group CH3; count 18; } { group CH2; count 2; } { group CH; count 4; } { group O; count 6; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "trimethyl-[1,2,4,5,6-pentakis(trimethylsilyloxy)hexan-3-yloxy]silane" "altritol, tms" "allitol, tms" "iditol, tms" "trimethylsilyl-d-(+)-mannitol" "trimethylsilyl ether of glucitol" "mannitol, hexakis-o-(trimethylsilyl)-, d-" "1,2,3,4,5,6-hexakis-o-(trimethylsilyl)hexitol" "d-glucitol, 1,2,3,4,5,6-hexakis-o-(trimethylsilyl)-" "d-mannitol, 1,2,3,4,5,6-hexakis-o-(trimethylsilyl)-" "galactitol, 1,2,3,4,5,6-hexakis-o-(trimethylsilyl)-" "trimethylsilyldulcitol" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

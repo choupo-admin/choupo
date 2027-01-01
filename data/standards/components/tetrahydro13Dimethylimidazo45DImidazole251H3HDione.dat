@@ -1,0 +1,32 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: tetrahydro-1,3-dimethylimidazo[4,5-d]imidazole-2,5(1H,3H)-dione  (C6H10N4O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        tetrahydro13Dimethylimidazo45DImidazole251H3HDione;
+formula     C6H10N4O2;
+InChIKey    NVMPHBRFTZFQPS-UHFFFAOYSA-N;
+MW          170.172;      // g/mol
+Tc          742.11;      // K
+Pc          49.733;      // bar
+omega       0.8645;      // -
+Tb          533.32;      // K
+HvapTb      22560.3;      // J/mol
+Tm          529.79;      // K
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (2.0392258  998.09216  -42.4954);
+    Trange        (383.3  553.3);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    Tm { origin measured; source "doi:10.1016/j.jct.2015.05.028 doi:10.1016/j.tca.2014.04.012"; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+}

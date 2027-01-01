@@ -1,0 +1,30 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1-hydroxy-4-aminoanthraquinone  (C14H9NO3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        1Hydroxy4Aminoanthraquinone;
+formula     C14H9NO3;
+InChIKey    AQXYVFBSOOBBQV-UHFFFAOYSA-N;
+MW          239.230;      // g/mol
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.7328246  0.00092453  0);
+    Trange        (490.0  550.0);
+}
+surfaceTension
+{
+    A     0.095021287;
+    B     0;
+    Tc    1153.85;
+    n     2.26405;
+    Tmin  490.0;
+    Tmax  550.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+}

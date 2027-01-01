@@ -1,0 +1,38 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-aminoethanol; (9z,12z)-octadeca-9,12-dienoic acid  (C38H71NO5, CAS 68299-13-8)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        2Aminoethanol9z12zOctadeca912DienoicAcid;
+formula     C38H71NO5;
+CAS         68299-13-8;
+InChIKey    HBYKLXANDGKJGK-GRVYQHKQSA-N;
+MW          621.988;      // g/mol 
+// Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (14.236 3.47894 -0.001768 2.73e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 2; } { group CH2; count 25; } { group CH=CH; count 4; } { group OH; count 1; } { group CH2NH2; count 1; } { group COOH; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 25; } { group CH=CH; count 4; } { group OH_p; count 1; } { group CH2NH2; count 1; } { group COOH; count 2; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group CH2; count 26; } { group dCH; count 8; } { group OH; count 1; } { group COOH; count 2; } { group NH2; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2-azanylethanol;(9z,12z)-octadeca-9,12-dienoic acid" "9,12-octadecadienoic acid (9z,12z)-, dimer, compd. with 2-aminoethanol (1:?)" "(9z,12z)-octadeca-9,12-dienoic acid, dimer, compound with 2-aminoethanol" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -1400990.0;      // J/mol ideal-gas
+    s_298     2033.95;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-377750.0"; }
+}

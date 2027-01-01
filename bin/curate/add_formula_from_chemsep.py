@@ -41,6 +41,10 @@ import re
 import sys
 import xml.etree.ElementTree as ET
 from pathlib import Path
+import os
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import catalogue  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
 STD = ROOT / "data" / "standards" / "components"
@@ -141,7 +145,7 @@ def main() -> int:
     weights = atomic_weights()
     cs = chemsep_by_cas()
     written, refused, skipped = [], [], 0
-    for p in sorted(STD.glob("*.dat")):
+    for p in catalogue.paths():
         text = p.read_text(errors="ignore")
         if re.search(r"^\s*formula\s", text, re.M):
             skipped += 1

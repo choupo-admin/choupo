@@ -1,0 +1,30 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: ethane, 1,2-bisglycylamido-  (C6H14N4O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        ethane12Bisglycylamido;
+formula     C6H14N4O2;
+InChIKey    KRAFFEQXOLVGMI-UHFFFAOYSA-N;
+MW          174.204;      // g/mol
+Tc          540.79;      // K
+Pc          42.831;      // bar
+omega       1.3633;      // -
+Tb          414.76;      // K
+HvapTb      24346.1;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (2.7475909  1016.9544  -43.8586);
+    Trange        (200.0  434.8);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+}

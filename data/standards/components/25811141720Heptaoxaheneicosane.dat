@@ -1,0 +1,106 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,5,8,11,14,17,20-heptaoxaheneicosane  (C14H30O7)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        25811141720Heptaoxaheneicosane;
+formula     C14H30O7;
+CAS         1072-40-8;
+InChIKey    VMCIKMLQXFLKAX-UHFFFAOYSA-N;
+MW          310.387;      // g/mol
+Tc          831.98;      // K
+Pc          13.913;      // bar
+omega       1.0833;      // -
+Tb          669.52;      // K
+HvapTb      65990.3;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.2169828  2306.3181  -121.863);
+    Trange        (230.0  689.5);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1326.838 -1.018688 0.00030021355);
+    Trange        (230.0  669.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  6.062307  0.00109108  0);
+    Trange        (230.0  669.5);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -12.629479;
+        B     2311.179;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  230.0;
+        Tmax  669.5;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.7985368;
+        D     -0.00040591;
+        E     0;
+        Tmin  230.0;
+        Tmax  669.5;
+    }
+}
+surfaceTension
+{
+    A     0.056100191;
+    B     0;
+    Tc    1030.03;
+    n     1.43594;
+    Tmin  230.0;
+    Tmax  669.5;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (168.662 0.89144 3.92e-05 -2.282e-07);
+    Trange        (200 1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -1257830.0;      // J/mol ideal-gas
+    s_298     780.25;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group CH2; count 7; } { group CH3O; count 2; } { group CH2O; count 5; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 7; } { group CH3O; count 2; } { group CH2O; count 5; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group CH2; count 12; } { group O; count 7; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1-methoxy-2-[2-[2-[2-[2-(2-methoxyethoxy)ethoxy]ethoxy]ethoxy]ethoxy]ethane" "2,5,8,11,14,17,20-heptaoxahenicosane" "hexaethylene glycol dimethyl ether" "glyme 7;hexaethylene glycol, dimethyl ether; hexaglyme" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-668000.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

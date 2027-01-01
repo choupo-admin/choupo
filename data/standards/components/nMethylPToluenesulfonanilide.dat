@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: n-methyl-p-toluenesulfonanilide  (C14H15NO2S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        nMethylPToluenesulfonanilide;
+formula     C14H15NO2S;
+InChIKey    HEFFCQILGLLHQC-UHFFFAOYSA-N;
+MW          261.339;      // g/mol
+Tb          701.05;      // K
+HvapTb      64215.2;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.9271464  2253.2224  -126.462);
+    Trange        (200.0  721.1);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1593.132 -1.4348647 0.00047862204);
+    Trange        (200.0  701.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.5747333  0.00138059  0);
+    Trange        (200.0  701.1);
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.92591;
+        D     -0.00010225;
+        E     0;
+        Tmin  200.0;
+        Tmax  701.1;
+    }
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+}

@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-(2-prop-2-enoyloxyethoxy)ethyl 3-(diethylamino)propanoate  (C14H25NO5, CAS 73287-52-2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        22Prop2EnoyloxyethoxyEthyl3DiethylaminoPropanoate;
+formula     C14H25NO5;
+CAS         73287-52-2;
+InChIKey    CNHYJXIHRPPVEW-UHFFFAOYSA-N;
+MW          287.356;      // g/mol
+Tc          840.54;      // K
+Pc          15.635;      // bar
+omega       1.0362;      // -
+Tb          667.90;      // K
+HvapTb      65355.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (52.798 1.26494 -0.0005731 4.12e-08);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 2; } { group CH2; count 5; } { group CH2=CH; count 1; } { group CH2COO; count 1; } { group CH2O; count 1; } { group CH2N; count 1; } { group COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 5; } { group CH2=CH; count 1; } { group CH2COO; count 1; } { group CH2O; count 1; } { group CH2N; count 1; } { group COO; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group CH2; count 8; } { group dCH2; count 1; } { group dCH; count 1; } { group O; count 1; } { group COO; count 2; } { group N; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2-(2-((1-oxoallyl)oxy)ethoxy)ethyl n,n-diethyl-beta-alaninate" "2-(2-((3-(diethylamino)propionyl)oxy)ethoxy)ethyl 2-propenoate" ".beta.-alanine, n,n-diethyl-, 2-[2-[(1-oxo-2-propen-1-yl)oxy]ethoxy]ethyl ester" ".beta.-alanine, n,n-diethyl-, 2-[2-[(1-oxo-2-propenyl)oxy]ethoxy]ethyl ester" "beta-alanine, n,n-diethyl-, 2-(2-((1-oxo-2-propen-1-yl)oxy)ethoxy)ethyl ester" "beta-alanine, n,n-diethyl-, 2-(2-((1-oxo-2-propenyl)oxy)ethoxy)ethyl ester" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -906110.0;      // J/mol ideal-gas
+    s_298     826.65;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence indicative; notes "Joback runs 40-60 K high here"; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-460120.0"; }
+}

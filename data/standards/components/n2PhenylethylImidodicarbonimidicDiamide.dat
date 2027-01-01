@@ -1,0 +1,26 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: N-(2-phenylethyl)imidodicarbonimidic diamide  (C10H15N5)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        n2PhenylethylImidodicarbonimidicDiamide;
+formula     C10H15N5;
+InChIKey    ICFJFFQQTFMIBG-UHFFFAOYSA-N;
+MW          205.265;      // g/mol
+Tb          711.52;      // K
+HvapTb      82308.5;      // J/mol
+Tm          446.85;      // K
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.5098211  2388.8862  -181.14);
+    Trange        (446.9  731.5);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    Tm { origin measured; source "doi:10.1021/acs.jced.9b00844"; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+}

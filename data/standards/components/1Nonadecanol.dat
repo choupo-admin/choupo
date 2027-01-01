@@ -1,0 +1,106 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: nonadecanol  (C19H40O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        1Nonadecanol;
+formula     C19H40O;
+CAS         1454-84-8;
+InChIKey    XGFDHKJUZCCPKQ-UHFFFAOYSA-N;
+MW          284.528;      // g/mol
+Tc          793.60;      // K
+Pc          11.491;      // bar
+omega       1.0512;      // -
+Tb          645.89;      // K
+HvapTb      64801.6;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.0165833  1982.7261  -151.555);
+    Trange        (340.0  665.9);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1090.5065 -0.92163538 0.00028758216);
+    Trange        (340.0  645.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  6.0075008  0.00162853  0);
+    Trange        (340.0  645.9);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -14.476688;
+        B     3301.0093;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  340.0;
+        Tmax  645.9;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.3297334;
+        D     -0.00141468;
+        E     0;
+        Tmin  340.0;
+        Tmax  645.9;
+    }
+}
+surfaceTension
+{
+    A     0.052163723;
+    B     0;
+    Tc    993.68;
+    n     1.68527;
+    Tmin  340.0;
+    Tmax  645.9;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-9.092 1.84282 -0.0010402 2.247e-07);
+    Trange        (200 1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -587720.0;      // J/mol ideal-gas
+    s_298     946.98;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2; count 18; } { group OH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 18; } { group OH_p; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH2; count 18; } { group OH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "nonadecan-1-ol" "nonadecyl alcohol" "nonadecanol" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-27720.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

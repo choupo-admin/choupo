@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4-Quinazolinecarboxylic acid, 2-amino-5,6,7,8-tetrahydro-  (C9H11N3O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        4QuinazolinecarboxylicAcid2Amino5678Tetrahydro;
+formula     C9H11N3O2;
+InChIKey    VRWCLZQPQNNJAU-UHFFFAOYSA-N;
+MW          193.206;      // g/mol
+surfaceTension
+{
+    A     0.13349083;
+    B     0;
+    Tc    1153.85;
+    n     3.18986;
+    Tmin  200.0;
+    Tmax  550.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+}

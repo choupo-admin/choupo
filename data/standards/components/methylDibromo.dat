@@ -1,0 +1,45 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: methyl, dibromo-  (CHBr2, CAS 14362-13-1)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        methylDibromo;
+formula     CHBr2;
+CAS         14362-13-1;
+InChIKey    HFPGRVHMFSJMOL-UHFFFAOYSA-N;
+MW          172.827;      // g/mol
+Tc          575.10;      // K
+Pc          75.614;      // bar
+omega       0.2909;      // -
+Tb          356.88;      // K
+HvapTb      30669.0;      // J/mol
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (11.27 0.1852 -0.0002153 9.26e-08);
+    Trange        (200 1000);
+}
+groups
+{
+    joback ( { group dCH; count 1; } { group Br; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "chbr2" "bis(bromanyl)methane" "dibromomethyl radical" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   47300.0;      // J/mol ideal-gas
+    s_298     293.75;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=26290.0"; }
+}

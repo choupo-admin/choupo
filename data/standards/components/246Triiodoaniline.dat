@@ -1,0 +1,47 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,4,6-Triiodoaniline  (C6H4I3N)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        246Triiodoaniline;
+formula     C6H4I3N;
+InChIKey    GNOYQZRQXNVAKE-UHFFFAOYSA-N;
+MW          470.817;      // g/mol
+Tc          1063.59;      // K
+Pc          43.454;      // bar
+omega       0.5086;      // -
+Tb          727.67;      // K
+HvapTb      58520.8;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.631854  2277.7024  -99.5356);
+    Trange        (460.0  747.7);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (1.3848567 0.75132806 -0.00068039239 2.3902777e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   376728.5;      // J/mol ideal gas
+    s_298     434.713;      // J/(mol K) absolute
+    vaporisation { dH_298 93298.0; }
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    dH_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+}

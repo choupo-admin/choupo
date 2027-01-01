@@ -1,0 +1,38 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: benzyl anthranilate  (C14H13NO2, CAS 82185-41-9)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        benzylAnthranilate;
+formula     C14H13NO2;
+CAS         82185-41-9;
+InChIKey    ZHZPDMZPDWXVMJ-UHFFFAOYSA-N;
+MW          227.263;      // g/mol 
+// Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-31.449 1.1236 -0.00068196 1.354e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group ACH; count 9; } { group AC; count 1; } { group ACCH2; count 1; } { group ACNH2; count 1; } { group COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 9; } { group AC; count 1; } { group ACCH2; count 1; } { group ACNH2; count 1; } { group COO; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2; count 1; } { group dCH_ring; count 9; } { group dC_ring; count 3; } { group COO; count 1; } { group NH2; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "(phenylmethyl) 2-azanylbenzoate" "benzyl 2-aminobenzoate" "benzoic acid, 2-amino-, phenylmethyl ester" "benzyl-anthranilate" "phenylmethyl 2-aminobenzoate" "2-aminobenzoic acid (phenylmethyl) ester" "benzoic acid, 2-amino-,phenylmethyl ester" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -154190.0;      // J/mol ideal-gas
+    s_298     585.21;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=38270.0"; }
+}

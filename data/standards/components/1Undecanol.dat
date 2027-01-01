@@ -1,0 +1,108 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1-undecanol  (C11H24O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        1Undecanol;
+formula     C11H24O;
+CAS         112-42-5;
+InChIKey    KJIOQYGWTQBHNH-UHFFFAOYSA-N;
+MW          172.312;      // g/mol
+Tc          669.07;      // K
+Pc          21.003;      // bar
+omega       0.9927;      // -
+Tb          518.30;      // K
+HvapTb      56882.7;      // J/mol
+Tm          289.63;      // K
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.5165939  1839.7283  -110.457);
+    Trange        (289.6  538.3);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (954.55533 -0.17551392 -0.00082921095);
+    Trange        (289.6  518.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.1186391  0.00298887  0);
+    Trange        (289.6  518.3);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -15.615464;
+        B     3383.2253;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  289.6;
+        Tmax  518.3;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.390716;
+        D     -0.00147135;
+        E     0;
+        Tmin  289.6;
+        Tmax  518.3;
+    }
+}
+surfaceTension
+{
+    A     0.048462753;
+    B     0;
+    Tc    797.38;
+    n     1.22304;
+    Tmin  289.6;
+    Tmax  518.3;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-1.82 1.08282 -0.000605 1.295e-07);
+    Trange        (200 1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -422600.0;      // J/mol ideal-gas
+    s_298     635.36;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2; count 10; } { group OH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 10; } { group OH_p; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH2; count 10; } { group OH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "undecan-1-ol" "undecanol" "n-undecanol" "hendecyl alcohol" "1-hendecanol" "n-undecyl alcohol" "tip-nip" "hendecanoic alcohol" "n-undecan-1-ol" "alcohol c-11" "decyl carbinol" "n-hendecylenic alcohol" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin measured; source "doi:10.1016/j.fluid.2012.06.020"; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    Tm { origin measured; source "doi:10.1016/j.fluid.2005.07.009 doi:10.1016/j.fluid.2006.11.012"; }
+    vaporPressure { origin fitted; method "GRAPPA anchored to published measurements"; source "doi:10.1016/j.fluid.2012.06.020"; }
+    liquidDensity { origin fitted; method "law fitted to published measurements"; source "doi:10.1016/j.fluid.2012.06.020 doi:10.1016/j.jct.2011.10.023 doi:10.1021/acs.jced.8b00992 doi:10.1021/je0301895 doi:10.1021/je050200w doi:10.1021/je800497u"; }
+    liquidHeatCapacity { origin fitted; method "law fitted to published measurements"; source "doi:10.1016/j.fluid.2005.07.009"; }
+    liquidViscosity { origin fitted; method "law fitted to published measurements"; source "doi:10.1021/acs.jced.8b00992 doi:10.1021/je050200w doi:10.1021/je800497u"; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-95080.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

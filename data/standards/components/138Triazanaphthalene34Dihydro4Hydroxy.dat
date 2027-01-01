@@ -1,0 +1,51 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,3,8-Triazanaphthalene, 3,4-dihydro-4-hydroxy-  (C7H7N3O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        138Triazanaphthalene34Dihydro4Hydroxy;
+formula     C7H7N3O;
+InChIKey    DYGFZYIDNISMBG-UHFFFAOYSA-N;
+MW          149.153;      // g/mol
+Tc          996.87;      // K
+Pc          62.590;      // bar
+omega       1.0331;      // -
+Tb          721.64;      // K
+HvapTb      62147.8;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.7484099  2247.1618  -121.228);
+    Trange        (200.0  741.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.1910999  0.00147447  0);
+    Trange        (200.0  721.6);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -15.921777;
+        B     4037.4426;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  721.6;
+    }
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+}

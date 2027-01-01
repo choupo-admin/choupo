@@ -1,0 +1,48 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyridine-2(1H)-thione, 1-hydroxy-  (C5H5NOS)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        pyridine21HThione1Hydroxy;
+formula     C5H5NOS;
+InChIKey    YBBJKCMMCRQZMA-UHFFFAOYSA-N;
+MW          127.161;      // g/mol
+Tb          567.14;      // K
+HvapTb      59381.1;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.598927  2187.8696  -90.8173);
+    Trange        (200.0  587.1);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1702.7006 -1.5293024 0.00052754931);
+    Trange        (200.0  567.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.8056633  0.00190582  0);
+    Trange        (200.0  567.1);
+}
+surfaceTension
+{
+    A     0.07308765;
+    B     0;
+    Tc    872.53;
+    n     0.89333;
+    Tmin  200.0;
+    Tmax  567.1;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

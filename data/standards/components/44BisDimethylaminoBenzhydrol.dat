@@ -1,0 +1,75 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: diphenylcarbinol, 4,4'bisdimethylamino-  (C17H22N2O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        44BisDimethylaminoBenzhydrol;
+formula     C17H22N2O;
+CAS         119-58-4;
+InChIKey    YLZSIUVOIFJGQZ-UHFFFAOYSA-N;
+MW          270.376;      // g/mol
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1473.7797 -1.3148275 0.00043387797);
+    Trange        (380.0  550.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.9864067  0.00068713  0);
+    Trange        (380.0  550.0);
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.7464222;
+        D     -0.00027169;
+        E     0;
+        Tmin  380.0;
+        Tmax  550.0;
+    }
+}
+surfaceTension
+{
+    A     0.071865562;
+    B     0;
+    Tc    1153.85;
+    n     2.12426;
+    Tmin  380.0;
+    Tmax  550.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-69.55 1.62978 -0.00108812 2.764e-07);
+    Trange        (200 1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   33460.0;      // J/mol ideal-gas
+    s_298     666.53;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group CH3; count 2; } { group ACH; count 8; } { group AC; count 3; } { group ACCH; count 1; } { group OH; count 1; } { group CH3N; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group ACH; count 8; } { group AC; count 3; } { group ACCH; count 1; } { group CH3N; count 2; } { group OH_s; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 4; } { group CH; count 1; } { group dCH_ring; count 8; } { group dC_ring; count 4; } { group OH; count 1; } { group N; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "bis[4-(dimethylamino)phenyl]methanol" "michler's hydrol" "p,p'-michler's hydrol" "tetramethyldiaminobenzhydrol" "p,p'-bis(dimethylamino)benzhydrol" "bdc-oh" "bis(4-dimethylaminophenyl)methanol" "4,4'-bis(dimethylamino)benzohydrol" "4,4'-bis(dimethylamino)diphenylmethanol" "bis(4-(dimethylamino)phenyl)methanol" "benzhydrol, 4,4'-bis-(dimethylamino)-" "4,4'-bis(dimethylamino)diphenyl carbinol" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=380120.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

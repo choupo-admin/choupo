@@ -54,6 +54,8 @@ import subprocess
 import sys
 import tempfile
 from pathlib import Path
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import catalogue  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
 
@@ -140,7 +142,7 @@ for label, root in (("data/standards/components", components_dir),
         sys.exit(1)
 
 n_components = 0
-for p in sorted(components_dir.glob("*.dat")):
+for p in catalogue.paths():
     n_components += 1
     scan(p, f"data/standards/components/{p.name}", bad, pending,
              component=True, design=False)

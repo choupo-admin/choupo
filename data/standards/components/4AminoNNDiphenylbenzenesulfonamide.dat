@@ -1,0 +1,25 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4-amino-N,N-diphenylbenzenesulfonamide  (C18H16N2O2S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        4AminoNNDiphenylbenzenesulfonamide;
+formula     C18H16N2O2S;
+InChIKey    IMOHCLSKYHVGQC-UHFFFAOYSA-N;
+MW          324.398;      // g/mol
+Tm          452.60;      // K
+surfaceTension
+{
+    A     0.088982862;
+    B     0;
+    Tc    1153.85;
+    n     2.31529;
+    Tmin  452.6;
+    Tmax  550.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tm { origin measured; source "doi:10.1021/je500918t"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

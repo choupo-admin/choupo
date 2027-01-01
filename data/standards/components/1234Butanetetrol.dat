@@ -1,0 +1,78 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,2,3,4-Butanetetrol  (C4H10O4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        1234Butanetetrol;
+formula     C4H10O4;
+CAS         149-32-6;
+InChIKey    UNXHWFMMPAWVPI-UHFFFAOYSA-N;
+MW          122.120;      // g/mol
+Tc          811.17;      // K
+Pc          67.407;      // bar
+omega       2.3717;      // -
+Tb          651.75;      // K
+HvapTb      67331.1;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.3254018  2253.6906  -130.02);
+    Trange        (400.0  671.7);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1945.4683 -2.2310761 0.00086302258);
+    Trange        (400.0  651.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.8774499  -1.215e-05  0);
+    Trange        (400.0  651.7);
+}
+surfaceTension
+{
+    A     0.10642431;
+    B     0;
+    Tc    1002.68;
+    n     1.65576;
+    Tmin  400.0;
+    Tmax  651.7;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (32.992074 0.48565497 -0.00020747872 1.0994374e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -745370.0;      // J/mol ideal-gas
+    s_298     496.3;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group CH2; count 2; } { group CH; count 2; } { group OH; count 4; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 2; } { group CH; count 2; } { group OH_p; count 2; } { group OH_s; count 2; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2; count 2; } { group CH; count 2; } { group OH; count 4; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "butane-1,2,3,4-tetrol" "dl-threitol" "erythrite" "erythrol" "erythrol (van)" "dl-1,2,3,4-butanetetrol" "l-threitol" "butane-1,2,3,4-tetraol" "antierythrite" "paycite" "1,2,3,4-butanetetrol, (2r,3s)-rel-" "1,2,3,4-butanetetrol, [s-(r*,r*)]-" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin fitted; method "law fitted to published measurements"; source "doi:10.1016/j.jct.2017.08.004"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-569360.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

@@ -1,0 +1,30 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: diphenylantipyrylcarbinol, 4-dimethylamino-4'-methoxy-  (C27H29N3O3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        diphenylantipyrylcarbinol4Dimethylamino4Methoxy;
+formula     C27H29N3O3;
+InChIKey    YMUKXIDFDIFBBO-UHFFFAOYSA-N;
+MW          443.547;      // g/mol
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  6.7481615  1.66e-05  0);
+    Trange        (200.0  550.0);
+}
+surfaceTension
+{
+    A     0.16639113;
+    B     0;
+    Tc    1153.85;
+    n     4.40487;
+    Tmin  200.0;
+    Tmax  550.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

@@ -1,0 +1,106 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1-decanenitrile  (C10H19N)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        decanenitrile;
+formula     C10H19N;
+CAS         1975-78-6;
+InChIKey    HBZDPWBWBJMYRY-UHFFFAOYSA-N;
+MW          153.269;      // g/mol
+Tc          683.57;      // K
+Pc          20.605;      // bar
+omega       0.6617;      // -
+Tb          509.39;      // K
+HvapTb      52360.5;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.5772327  1982.7517  -75.672);
+    Trange        (260.0  529.4);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1111.2156 -1.0604917 0.00038409871);
+    Trange        (260.0  509.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.3060099  0.00156572  0);
+    Trange        (260.0  509.4);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.770007;
+        B     1694.0764;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  260.0;
+        Tmax  509.4;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.4477338;
+        D     -0.00158516;
+        E     0;
+        Tmin  260.0;
+        Tmax  509.4;
+    }
+}
+surfaceTension
+{
+    A     0.056006134;
+    B     0;
+    Tc    783.68;
+    n     1.39099;
+    Tmin  260.0;
+    Tmax  509.4;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-45.93617 1.1353891 -0.00072555543 1.8642808e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -84850.0;      // J/mol ideal-gas
+    s_298     551.63;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2; count 7; } { group CH2CN; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 7; } { group CH2CN; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH2; count 8; } { group CN; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "caprinitrile" "decanonitrile" "1-cyanononane" "n-decanenitrile" "nonyl cyanide" "decanoic acid nitrile" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence project; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=166500.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

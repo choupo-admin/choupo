@@ -1,0 +1,38 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: propane, 1-amidino-1-hydroxy-2-methyl-  (C5H12N2O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        propane1Amidino1Hydroxy2Methyl;
+formula     C5H12N2O;
+InChIKey    MJPKDCYCXRSMSC-UHFFFAOYSA-N;
+MW          116.164;      // g/mol
+Tb          595.98;      // K
+HvapTb      70644.7;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.9401348  2343.7079  -121.007);
+    Trange        (200.0  616.0);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1624.1941 -1.7244895 0.00067240695);
+    Trange        (200.0  596.0);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-4.5324489 0.66892329 -0.00036393222 6.4525297e-08);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

@@ -1,0 +1,24 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: methyl methacrylate-d8  (C5D8O2, CAS 35233-69-3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        methylMethacrylateD8;
+formula     C5D8O2;
+CAS         35233-69-3;
+InChIKey    VVQNEPGJFQJSBK-MGGKGRBPSA-N;
+jobackIncomplete   true;   // group atoms do not close the formula
+MW          108.165;      // g/mol 
+// no Joback value: the groups below do not cover the whole molecule
+groups
+{
+    unifac ( { group CH3; count 2; } { group CH2=C; count 1; } { group COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2=C; count 1; } { group COO; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group dCH2; count 1; } { group dC; count 1; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "trideuteriomethyl 3,3-dideuterio-2-(trideuteriomethyl)prop-2-enoate" "methyl-d3 methacrylate-d5" "perdeutero(methyl methacrylate)" "2-propenoic-3,3-d2 acid, 2-(methyl-d3)-, methyl-d3 ester" "de320" "methyl methacrylate-d8 99.50 atom % d" "(2h3)methyl (3,3,alpha,alpha,alpha-2h5)methacrylate" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

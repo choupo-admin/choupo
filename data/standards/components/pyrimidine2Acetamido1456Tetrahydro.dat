@@ -1,0 +1,54 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyrimidine, 2-acetamido-1,4,5,6-tetrahydro-  (C6H11N3O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        pyrimidine2Acetamido1456Tetrahydro;
+formula     C6H11N3O;
+InChIKey    WJTKODNAGPQUPZ-UHFFFAOYSA-N;
+MW          141.174;      // g/mol
+Tc          910.05;      // K
+Pc          48.698;      // bar
+omega       0.7213;      // -
+Tb          641.14;      // K
+HvapTb      74730.9;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.7518013  2372.0643  -141.346);
+    Trange        (200.0  661.1);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1637.8882 -1.6922501 0.00063767013);
+    Trange        (200.0  641.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.1555289  0.00158165  0);
+    Trange        (200.0  641.1);
+}
+surfaceTension
+{
+    A     0.084958393;
+    B     0;
+    Tc    986.37;
+    n     1.51001;
+    Tmin  200.0;
+    Tmax  641.1;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

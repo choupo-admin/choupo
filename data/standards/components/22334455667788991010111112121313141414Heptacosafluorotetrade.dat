@@ -1,0 +1,56 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,2,3,3,4,4,5,5,6,6,7,7,8,8,9,9,10,10,11,11,12,12,13,13,14,14,14-heptacosafluorotetradecan-1-ol  (C14H3F27O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        22334455667788991010111112121313141414Heptacosafluorotetrade;
+formula     C14H3F27O;
+InChIKey    WYCXYEWKMLSDBQ-UHFFFAOYSA-N;
+MW          700.1339;      // g/mol
+Tc          637.91;      // K
+Pc          8.460;      // bar
+omega       0.8161;      // -
+Tb          521.04;      // K
+HvapTb      55269.3;      // J/mol
+Tm          412.30;      // K
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.0230656  1517.7071  -143.252);
+    Trange        (412.3  541.0);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -14.134024;
+        B     3024.0317;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  412.3;
+        Tmax  521.0;
+    }
+}
+surfaceTension
+{
+    A     0.025851596;
+    B     0;
+    Tc    801.60;
+    n     0.575937;
+    Tmin  412.3;
+    Tmax  521.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    Tm { origin measured; source "doi:10.1016/j.jct.2016.07.037"; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+}

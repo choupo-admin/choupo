@@ -1,0 +1,75 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3-Oxa-5-azahexanoic acid, 5-methyl-4-oxo-  (C5H9NO4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        3Oxa5AzahexanoicAcid5Methyl4Oxo;
+formula     C5H9NO4;
+InChIKey    CRQLEJVKTYZWQZ-UHFFFAOYSA-N;
+MW          147.130;      // g/mol
+Tc          695.93;      // K
+Pc          38.771;      // bar
+omega       0.8748;      // -
+Tb          509.39;      // K
+HvapTb      39811.8;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.3412875  1388.2858  -93.1832);
+    Trange        (200.0  529.4);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1659.6835 -1.6036153 0.00059597134);
+    Trange        (200.0  509.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.9540317  0.00193903  0);
+    Trange        (200.0  509.4);
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.311888;
+        D     -0.0014093;
+        E     0;
+        Tmin  200.0;
+        Tmax  509.4;
+    }
+}
+surfaceTension
+{
+    A     0.072620655;
+    B     0;
+    Tc    783.68;
+    n     1.16205;
+    Tmin  200.0;
+    Tmax  509.4;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (29.326278 0.52885553 -0.00025631334 2.5921619e-08);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

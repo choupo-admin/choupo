@@ -1,0 +1,24 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: p-Acetylbenzenesulfonamide  (C8H9NO3S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        pAcetylbenzenesulfonamide;
+formula     C8H9NO3S;
+InChIKey    CSATVXJBGFVJES-UHFFFAOYSA-N;
+MW          199.224;      // g/mol
+Tb          695.66;      // K
+HvapTb      60565.5;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.7361003  2128.7559  -125.007);
+    Trange        (200.0  715.7);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+}

@@ -1,0 +1,30 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: N -[N -(N -[trifluoroacetyl]glycyl)glycyl]glycine methyl ester  (C9H12F3N3O5)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        nNNTrifluoroacetylGlycylGlycylGlycineMethylEster;
+formula     C9H12F3N3O5;
+InChIKey    JRPDARCFVAMKNG-UHFFFAOYSA-N;
+MW          299.205;      // g/mol
+Tc          566.95;      // K
+Pc          25.899;      // bar
+omega       1.5564;      // -
+Tb          454.78;      // K
+HvapTb      25303.3;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (2.5992976  1052.6149  -48.9229);
+    Trange        (200.0  474.8);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+}

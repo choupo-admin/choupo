@@ -1,0 +1,41 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: imidazole, 2-amino-  (C3H5N3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        imidazole2Amino;
+formula     C3H5N3;
+InChIKey    DEPDDPLQZYCHOH-UHFFFAOYSA-N;
+MW          83.094;      // g/mol
+Tb          653.44;      // K
+HvapTb      76087.6;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.7550442  2423.3467  -143.193);
+    Trange        (200.0  673.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.6219696  0.00171643  0);
+    Trange        (200.0  653.4);
+}
+surfaceTension
+{
+    A     0.1070106;
+    B     0;
+    Tc    1005.30;
+    n     1.60067;
+    Tmin  200.0;
+    Tmax  653.4;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

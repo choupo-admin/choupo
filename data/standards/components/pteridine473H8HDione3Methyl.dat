@@ -1,0 +1,20 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pteridine-4,7(3H,8H)-dione, 3-methyl-  (C7H6N4O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        pteridine473H8HDione3Methyl;
+formula     C7H6N4O2;
+InChIKey    MHEWCWVMNDDTSI-UHFFFAOYSA-N;
+MW          178.151;      // g/mol
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-0.91577321 0.63883569 -0.00041022474 8.6184376e-08);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

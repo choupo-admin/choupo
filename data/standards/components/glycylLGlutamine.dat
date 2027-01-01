@@ -1,0 +1,37 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: glycyl-l-glutamine  (C7H13N3O4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        glycylLGlutamine;
+formula     C7H13N3O4;
+InChIKey    PNMUAGGSDZXTHX-BYPYZUCNSA-N;
+MW          203.198;      // g/mol
+Tc          718.94;      // K
+Pc          42.166;      // bar
+omega       1.6498;      // -
+Tb          564.91;      // K
+HvapTb      41834.2;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.3086108  1593.186  -82.5499);
+    Trange        (470.0  584.9);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (27.730668 0.73260792 -0.00034973639 2.967695e-08);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

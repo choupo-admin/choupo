@@ -1,0 +1,32 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: dimethyl amidogen  (C2H6N, CAS 15337-44-7)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        dimethylAmidogen;
+formula     C2H6N;
+CAS         15337-44-7;
+InChIKey    MAUMSNABMVEOGP-UHFFFAOYSA-N;
+role        gasOnly;
+MW          44.077;      // g/mol
+Tc          505.52;      // K
+Pc          42.111;      // bar
+omega       0.1862;      // -
+Tb          319.96;      // K
+HvapTb      23381.0;      // J/mol
+groups
+{
+    joback ( { group CH3; count 2; } { group Nd; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "(methyl-$l^{2}-azanyl)methane" "dimethylamino" "(ch3)2n" "n,n-dimethylamino" );
+// formation datum unavailable (element entropy missing): dHf_298=-61000.0 dGf_298=None
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

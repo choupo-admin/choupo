@@ -188,7 +188,7 @@
     },
     "check_capability_index": {
       "exit": 0,
-      "claim": "check_capability_index: OK: 404 typed name(s) resolved against their registries, 431 path(s) present (326 witness case(s)), 489 untyped name(s) found in the tree; every concept names a typed name and a witness, the index region and docs/ai/catalogue.md are fresh (names only -- the prose about them is not checked); every brief and pack within its declared word budget; the ONE student prompt names only published URLs and existing packs, stay within 250 words and are carried verbatim by /llm/prompts.md, the landing and the Help module",
+      "claim": "check_capability_index: OK: 405 typed name(s) resolved against their registries, 430 path(s) present (326 witness case(s)), 491 untyped name(s) found in the tree; every concept names a typed name and a witness, the index region and docs/ai/catalogue.md are fresh (names only -- the prose about them is not checked); every brief and pack within its declared word budget; the ONE student prompt names only published URLs and existing packs, stay within 250 words and are carried verbatim by /llm/prompts.md, the landing and the Help module",
       "seconds": 4.6
     },
     "check_carried_kinds": {
@@ -208,7 +208,7 @@
     },
     "check_caveat_surface": {
       "exit": 0,
-      "claim": "check_caveat_surface: OK -- 2 named extrapolation(s) listed (flash01_benzene_toluene); all 2 block item(s) present in the result JSON; clean run states 'none raised' explicitly; outer-driver run gibbs04_wgs_temperature_sweep prints the block and names its pass (the LAST pass only); outer-driver run compressor02_designspec_pout prints the block and names its pass (the REPRESENTATIVE pass); a swept run's last-pass block lists all 7 once-per-process records its direct twin lists (cavett01_recycle_train); the dynamic driver's last-pass block keeps the once-per-process synthetic-record fact (ctrl20_bode_cstr); no advisory behind an announceOnce latch in 1334 source files (source scan, probe passed); all 5 binaries CALL the summary (source check of each main and the driver it delegates to, not an observed run).  The gate checks the SURFACE (named, silent when empty, agreeing with the JSON, present in every binary), never whether an advisory is JUSTIFIED -- that is curation, and check_cp_range_announced and check_review_status own those judgements.  DOMAIN: choupoSolve's own output on five corpus cases (cavett01 both directly and under a scratch 2-point sweep), choupoCtrl's on one, a source scan of the five binaries' main.cpp (and the driver two of them delegate to), and a source scan of src/ for an advisory behind an announceOnce latch.  LIMITS: arm (d) is a source check and cannot see an enclosing `if` -- which is how the outerDict silence survived it -- and arm (e) requires the block to RUN under an outer driver and to name its pass, never that the pass it names is the right one to report (that is a stated decision, recorded in main.cpp and in docs/design/three-silences-at-exit-zero.md); arm (h) sees `announceOnce` latches only, not a `static bool` or a once_flag; arm (g) cannot see a MISSING per-pass clear in the dynamic driver, because on ctrl20 the union and the last pass hold the same entry (docs/design/a-fact-raised-once-per-process.md).",
+      "claim": "check_caveat_surface: OK -- 2 named extrapolation(s) listed (flash01_benzene_toluene); all 2 block item(s) present in the result JSON; clean run states 'none raised' explicitly; outer-driver run gibbs04_wgs_temperature_sweep prints the block and names its pass (the LAST pass only); outer-driver run compressor02_designspec_pout prints the block and names its pass (the REPRESENTATIVE pass); a swept run's last-pass block lists all 7 once-per-process records its direct twin lists (cavett01_recycle_train); the dynamic driver's last-pass block keeps the once-per-process synthetic-record fact (ctrl20_bode_cstr); no advisory behind an announceOnce latch in 1335 source files (source scan, probe passed); all 5 binaries CALL the summary (source check of each main and the driver it delegates to, not an observed run).  The gate checks the SURFACE (named, silent when empty, agreeing with the JSON, present in every binary), never whether an advisory is JUSTIFIED -- that is curation, and check_cp_range_announced and check_review_status own those judgements.  DOMAIN: choupoSolve's own output on five corpus cases (cavett01 both directly and under a scratch 2-point sweep), choupoCtrl's on one, a source scan of the five binaries' main.cpp (and the driver two of them delegate to), and a source scan of src/ for an advisory behind an announceOnce latch.  LIMITS: arm (d) is a source check and cannot see an enclosing `if` -- which is how the outerDict silence survived it -- and arm (e) requires the block to RUN under an outer driver and to name its pass, never that the pass it names is the right one to report (that is a stated decision, recorded in main.cpp and in docs/design/three-silences-at-exit-zero.md); arm (h) sees `announceOnce` latches only, not a `static bool` or a once_flag; arm (g) cannot see a MISSING per-pass clear in the dynamic driver, because on ctrl20 the union and the last pass hold the same entry (docs/design/a-fact-raised-once-per-process.md).",
       "seconds": 11.6
     },
     "check_charge_balance": {
@@ -223,7 +223,7 @@
     },
     "check_chemsep_transport": {
       "exit": 0,
-      "claim": "check_chemsep_transport: OK -- all three ChemSep-form models (chemsepCp16 on both the ideal-gas and liquid rungs, chemsepEq101, chemsepEq16) are selectable through the engine and each returns EXACTLY what this script recomputes from the component record's own parameters (cp_l = 301.441 reproduced independently; cp_ig = 188.126 reproduced independently; mu = 0.00292937 reproduced independently; k = 0.154442 reproduced independently; Cp_liquid / Cp_ig = 1.6; fitted vs predictive conductivity 14.0 % apart; out-of-window extrapolation announced twice; chemsepEq16 refuses for methanol naming SatoRiedel; chemsepEq101 refuses for water naming andrade; predictive fallback still answers).  The J/kmol -> J/mol conversion is pinned by Cp_liquid > Cp_ig and by molar magnitude, and the unconverted conductivity by its W/(m.K) magnitude.  An out-of-window evaluation is ANNOUNCED twice -- at its site and in the caveat block -- and still returns its value (I4 announces, never enforces).  A component with no block makes each fitted model refuse BY NAME naming the predictive alternative, and that predictive route still answers.  NOT COVERED: any comparison against MEASURED data (the catalogue holds none for these properties -- the SatoRiedel cross-check is a correlation, and where the two disagree most it is the predictive one that is known to be weak), the gas-phase models, the Simpson quadratures chemsepCp16 uses for H and S, and every record this gate does not probe (reach rests on the emitter having one home, not on observed runs).",
+      "claim": "check_chemsep_transport: OK -- all three ChemSep-form models (chemsepCp16 on both the ideal-gas and liquid rungs, chemsepEq101, chemsepEq16) are selectable through the engine and each returns EXACTLY what this script recomputes from the component record's own parameters (cp_l = 301.441 reproduced independently; cp_ig = 188.126 reproduced independently; mu = 0.00292937 reproduced independently; k = 0.154442 reproduced independently; Cp_liquid / Cp_ig = 1.6; fitted vs predictive conductivity 14.0 % apart; out-of-window extrapolation announced twice; chemsepEq16 refuses for NaCl naming SatoRiedel; chemsepEq101 refuses for water naming andrade; predictive fallback still answers).  The J/kmol -> J/mol conversion is pinned by Cp_liquid > Cp_ig and by molar magnitude, and the unconverted conductivity by its W/(m.K) magnitude.  An out-of-window evaluation is ANNOUNCED twice -- at its site and in the caveat block -- and still returns its value (I4 announces, never enforces).  A component with no block makes each fitted model refuse BY NAME naming the predictive alternative, and that predictive route still answers.  NOT COVERED: any comparison against MEASURED data (the catalogue holds none for these properties -- the SatoRiedel cross-check is a correlation, and where the two disagree most it is the predictive one that is known to be weak), the gas-phase models, the Simpson quadratures chemsepCp16 uses for H and S, and every record this gate does not probe (reach rests on the emitter having one home, not on observed runs).",
       "seconds": 0.1
     },
     "check_citation": {
@@ -273,7 +273,7 @@
     },
     "check_component_name_hint": {
       "exit": 0,
-      "claim": "check_component_name_hint: OK -- 496 of 691 names carry an internal capital and none collide when folded, so a case-only miss has exactly one candidate; `ethylbenzene` behaves; `nButan` behaves; `methylglyoxalate` behaves; the happy path is unmoved.  NOT COVERED: species, parameter pairs, assets and utilities have no such hint; whether the catalogue's mixed conventions (`ethylBenzene` beside `1234Tetramethylbenzene`) SHOULD be regularised is a curation question this gate does not touch; and the containment filter is crude, not a spelling corrector -- a transposition or a dropped interior letter finds nothing and the message does not pretend otherwise.",
+      "claim": "check_component_name_hint: OK -- 36870 of 41061 names carry an internal capital and none collide when folded, so a case-only miss has exactly one candidate; `ethylbenzene` behaves; `nButan` behaves; `plutonylOxalate` behaves; the happy path is unmoved.  NOT COVERED: species, parameter pairs, assets and utilities have no such hint; whether the catalogue's mixed conventions (`ethylBenzene` beside `1234Tetramethylbenzene`) SHOULD be regularised is a curation question this gate does not touch; and the containment filter is crude, not a spelling corrector -- a transposition or a dropped interior letter finds nothing and the message does not pretend otherwise.",
       "seconds": 8.6
     },
     "check_composite_limits": {
@@ -323,7 +323,7 @@
     },
     "check_cosmo_scrub": {
       "exit": 0,
-      "claim": "cosmo-scrub: OK -- 360 external references (no values shipped), 483 open-licence profiles; 0 restricted values in the public tree; every variant-\"2002\" set names VT-2005 or a SYNTHETIC surrogate, every LVPP-HFTZVP-2018 set carries the engine's protocol, and no VT2005 set is installed (11348 records enumerated; an absent or collapsed scan root REFUSES).  NOT checked: a `source` string that lies about where its numbers came from, and whether a profile was really built under the protocol it declares (check_cosmo_lvpp_selection holds the shipped ones by result).",
+      "claim": "cosmo-scrub: OK -- 360 external references (no values shipped), 483 open-licence profiles; 0 restricted values in the public tree; every variant-\"2002\" set names VT-2005 or a SYNTHETIC surrogate, every LVPP-HFTZVP-2018 set carries the engine's protocol, and no VT2005 set is installed (51718 records enumerated; an absent or collapsed scan root REFUSES).  NOT checked: a `source` string that lies about where its numbers came from, and whether a profile was really built under the protocol it declares (check_cosmo_lvpp_selection holds the shipped ones by result).",
       "seconds": 0.8
     },
     "check_cost_provenance": {
@@ -468,7 +468,7 @@
     },
     "check_duplicate_keys": {
       "exit": 0,
-      "claim": "check_duplicate_keys: OK -- each of 15900 TRACKED dict file(s) declares each key once (standards, tutorials, design drafts); NOT judged: data/local/ and untracked files",
+      "claim": "check_duplicate_keys: OK -- each of 56270 TRACKED dict file(s) declares each key once (standards, tutorials, design drafts); NOT judged: data/local/ and untracked files",
       "seconds": 5.5
     },
     "check_duty_inversion": {
@@ -728,7 +728,7 @@
     },
     "check_floor_scale_ratchet": {
       "exit": 0,
-      "claim": "check_floor_scale_ratchet: OK -- 1334 files of src/ hold 32 division(s) by a quantity floored with a literal <= 1e-12 (std::max, two-argument either order or braced list, the literal bare or cast) in 21 file(s), each within its pin; none new; 8 must-catch and 9 must-not fixtures right.  NOT CLASSIFIED: whether a pinned site is harmless or a floor acting as a scale.  NOT CHECKED: a floor held by a named variable and divided by later, a floor above 1e-12 or spelled as a named constant, std::fmax, anything outside src/.",
+      "claim": "check_floor_scale_ratchet: OK -- 1335 files of src/ hold 32 division(s) by a quantity floored with a literal <= 1e-12 (std::max, two-argument either order or braced list, the literal bare or cast) in 21 file(s), each within its pin; none new; 8 must-catch and 9 must-not fixtures right.  NOT CLASSIFIED: whether a pinned site is harmless or a floor acting as a scale.  NOT CHECKED: a floor held by a named variable and divided by later, a floor above 1e-12 or spelled as a named constant, std::fmax, anything outside src/.",
       "seconds": 0.9
     },
     "check_forward_order": {
@@ -853,7 +853,7 @@
     },
     "check_header_numbers": {
       "exit": 0,
-      "claim": "check_header_numbers: OK -- 58 marked header number(s) agree with their golden rows; suspect header numbers 1527 in 307 case(s) held at the pinned debt (may only shrink)",
+      "claim": "check_header_numbers: OK -- 58 marked header number(s) agree with their golden rows; suspect header numbers 1524 in 307 case(s) held at the pinned debt (may only shrink)",
       "seconds": 3.6
     },
     "check_heavy_water": {
@@ -873,7 +873,7 @@
     },
     "check_ice_freezing": {
       "exit": 0,
-      "claim": "check_ice_freezing: OK -- the pure crystal is a Phase and nothing else changed.  f_solid/f_liquid for pure water is 0.952569 / 0.999903 / 1.049324 at 268.15 / 273.15 / 278.15 K -- it crosses 1 AT the melting point, each K equal to 1e-9 to p_ice/p_liq by Murphy & Koop 2005 eqs. (7) p. 1542 and (10) p. 1543, transcribed here and held to their Table C1 (p. 1561); the 1e-4 residual at 273.15 K is the law's own (eq. 7 is pinned at the triple point), not slop, and the ratio is the ice law alone, so the two phases are provably reaching Psat by the same call; the heat-capacity term the dHfus law omits is 0.0139 in ln a_w at 253.15 K and the engine carries it.  A non-crystallising component has fugacity exactly 0 (solute inclusion is not modelled, and the zero is a claim).  K_f = 1.862039 is now DERIVED from water's own triplePoint/MW/Hfus against its declared anchor 1.853 (0.49 % apart, two independent primaries, a finding and not an error), while a record with a K_f and no Hfus, one with an Hfus and no K_f, and ethanol (neither) all come back UNDERIVED and untouched.  Five refusals fire by name, each carrying a remedy, the sub-freezing Psat extrapolation is announced, a crystal still on the dHfus law (synthesised; water is the only record with an Hfus) follows that law to 1e-9 and states that it omits the liquid/solid heat-capacity term, and the ice, which carries it, does not.  The phase's case consumers are fpd01_nacl_freezing (the freezingPoint op, 2026-08-08) and the flash's SLE branch since S4b (flash21, whose identity is asserted by check_solid_service A10, not here); the solute side belongs to the activity model and is not gated; a 1 mol% ethanol liquor at 270.15, 268.15 and 258.15 K freezes to the closed-form a_water through the SLE flash, the published aEq_water being Murphy & Koop's (one home, SolidPhase::fusionGibbs), its Newton step held inside the liquid's inventory and the limit announced, while flash21 as shipped never binds it; the no-vapour-pressure guard is unreachable from a parsed record (readFromDict refuses first) and is NOT exercised here; ice enthalpy: dH = dG + T dS to 1e-12 and Gibbs-Helmholtz to 1e-9 at 6 temperatures; dH_fus(273.15) = 6001.9 J/mol against IAPWS 6008 (-0.10 %); ice at the liquid Cp is refused.",
+      "claim": "check_ice_freezing: OK -- the pure crystal is a Phase and nothing else changed.  f_solid/f_liquid for pure water is 0.952569 / 0.999903 / 1.049324 at 268.15 / 273.15 / 278.15 K -- it crosses 1 AT the melting point, each K equal to 1e-9 to p_ice/p_liq by Murphy & Koop 2005 eqs. (7) p. 1542 and (10) p. 1543, transcribed here and held to their Table C1 (p. 1561); the 1e-4 residual at 273.15 K is the law's own (eq. 7 is pinned at the triple point), not slop, and the ratio is the ice law alone, so the two phases are provably reaching Psat by the same call; the heat-capacity term the dHfus law omits is 0.0139 in ln a_w at 253.15 K and the engine carries it.  A non-crystallising component has fugacity exactly 0 (solute inclusion is not modelled, and the zero is a claim).  K_f = 1.862039 is now DERIVED from water's own triplePoint/MW/Hfus against its declared anchor 1.853 (0.49 % apart, two independent primaries, a finding and not an error), while a record with a K_f and no Hfus, one with an Hfus and no K_f, and ethanol (neither) all come back UNDERIVED and untouched.  Five refusals fire by name, each carrying a remedy, the sub-freezing Psat extrapolation is announced, a crystal still on the dHfus law (synthesised; water is the only record with an Hfus) follows that law to 1e-9 and states that it omits the liquid/solid heat-capacity term, and the ice, which carries it, does not.  The phase's case consumers are fpd01_nacl_freezing (the freezingPoint op, 2026-08-08) and the flash's SLE branch since S4b (flash21, whose identity is asserted by check_solid_service A10, not here); the solute side belongs to the activity model and is not gated; a 1 mol% ethanol liquor at 270.15, 268.15 and 258.15 K freezes to the closed-form a_water through the SLE flash, the published aEq_water being Murphy & Koop's (one home, SolidPhase::fusionGibbs), its Newton step held inside the liquid's inventory and the limit announced, while flash21 as shipped never binds it; ice enthalpy: dH = dG + T dS to 1e-12 and Gibbs-Helmholtz to 1e-9 at 6 temperatures; dH_fus(273.15) = 6001.9 J/mol against IAPWS 6008 (-0.10 %); ice at the liquid Cp is refused.",
       "seconds": 1.9
     },
     "check_if97_regions": {
@@ -933,7 +933,7 @@
     },
     "check_ion_pins": {
       "exit": 0,
-      "claim": "check_ion_pins: OK -- 3 dissolution anchor(s) (NaOH, NaCl, KCl) reproduce the aqueous ion tier to within 0.2 kJ/mol, and of 2324 component record(s) scanned (data/standards/components + every tutorial constant/components) the 83 carrying dissolutionEnthalpy declare no second, component-level standardThermochemistry block.  NOT CHECKED: whether any ion hfAq or solid Hf is RIGHT -- the anchors validate the arithmetic that relates them, never the published values; and the anchors above reach 4 ion(s) only, so an ion no anchor touches is unvalidated here.",
+      "claim": "check_ion_pins: OK -- 3 dissolution anchor(s) (NaOH, NaCl, KCl) reproduce the aqueous ion tier to within 0.2 kJ/mol, and of 42694 component record(s) scanned (data/standards/components + every tutorial constant/components) the 83 carrying dissolutionEnthalpy declare no second, component-level standardThermochemistry block.  NOT CHECKED: whether any ion hfAq or solid Hf is RIGHT -- the anchors validate the arithmetic that relates them, never the published values; and the anchors above reach 4 ion(s) only, so an ion no anchor touches is unvalidated here.",
       "seconds": 0.1
     },
     "check_iteration_budgets": {
@@ -1053,7 +1053,7 @@
     },
     "check_lookup_budget": {
       "exit": 0,
-      "claim": "check_lookup_budget: OK  8 cards from the two witnesses, largest 1517 of 2048 bytes; curated pair returns its source line and no coefficient, the unknown pair and unknown compound return no number, UNIFAC says ESTIMATE, the lake compound prints no estimated value; NOT checked: the GUI reading, the archive rung (slice b), the truth of a record's provenance",
+      "claim": "check_lookup_budget: OK  8 cards from the two witnesses, largest 1517 of 2048 bytes; curated pair returns its source line and no coefficient, the unknown pair and unknown compound return no number, UNIFAC says ESTIMATE, the predicted compound states its confidences and no value; NOT checked: the GUI reading, the archive rung (slice b), the truth of a record's provenance",
       "seconds": 0.1
     },
     "check_marcilla_lls": {
@@ -1178,7 +1178,7 @@
     },
     "check_origin_vocabulary": {
       "exit": 0,
-      "claim": "check_origin_vocabulary: OK -- 329 `origin <word>;` forms in 133 prose files all use a KNOWN word (16 words imported from check_origin_census, never copied), or one of 2 word(s) pinned in debt_registry with a stated exit (citedHeuristic, teachingSurrogate), or one of 6 sites exempt BY NAME (5 deliberate quotations, 1 English sentence).  SCANNED: docs, src, bin, gui/src, gui/schemas and the root *.md, every text file, read as one string so a line-wrapped form is seen.  NOT CHECKED: records under data/ (the census's domain) and case-local records under tutorials/ (nobody's); the engine's tolerance in core/Origin.H; whether a word is TRUE of its value; the backtick prose form with no semicolon.",
+      "claim": "check_origin_vocabulary: OK -- 330 `origin <word>;` forms in 133 prose files all use a KNOWN word (16 words imported from check_origin_census, never copied), or one of 2 word(s) pinned in debt_registry with a stated exit (citedHeuristic, teachingSurrogate), or one of 6 sites exempt BY NAME (5 deliberate quotations, 1 English sentence).  SCANNED: docs, src, bin, gui/src, gui/schemas and the root *.md, every text file, read as one string so a line-wrapped form is seen.  NOT CHECKED: records under data/ (the census's domain) and case-local records under tutorials/ (nobody's); the engine's tolerance in core/Origin.H; whether a word is TRUE of its value; the backtick prose form with no semicolon.",
       "seconds": 4.0
     },
     "check_overlay_aad_pinned": {
@@ -1573,7 +1573,7 @@
     },
     "check_seal_drift": {
       "exit": 0,
-      "claim": "check_seal_drift: OK -- 1964 sealed manifest(s) and 9107 embedded record(s) inspected; every sealed case still reproduces its own records under its declared sealSchema (9 cosmetic difference(s), which the parsed-content claim tolerates by design); the 0 copies debt_registry.SEALED_COPIES_ADOPTED lists are still adopted.  NOT CHECKED: whether any sealed value is RIGHT.  And divergence from the LIVE catalogue (2746 record(s), 1065 case(s) worth a curator's eye) is HISTORY, not a verdict -- this gate reports it, never fails on it, and never re-seals to make the number smaller.",
+      "claim": "check_seal_drift: OK -- 1964 sealed manifest(s) and 9107 embedded record(s) inspected; every sealed case still reproduces its own records under its declared sealSchema (9 cosmetic difference(s), which the parsed-content claim tolerates by design); the 0 copies debt_registry.SEALED_COPIES_ADOPTED lists are still adopted.  NOT CHECKED: whether any sealed value is RIGHT.  And divergence from the LIVE catalogue (2972 record(s), 1102 case(s) worth a curator's eye) is HISTORY, not a verdict -- this gate reports it, never fails on it, and never re-seals to make the number smaller.",
       "seconds": 38.5
     },
     "check_seal_growth": {
@@ -1868,7 +1868,7 @@
     },
     "check_unifac_gaps": {
       "exit": 0,
-      "claim": "check_unifac_gaps: OK -- 1132 of 2162 directed main-group pairs in play are absent, affecting 16895 of 105570 binary combinations (16.0 %); announced exactly once on the console; replayed in the caveat block; compare_vle_etoh_water stays silent; the announcement names the missing main-group pairs, the components carrying them, the athermal meaning of the a=0 fallback, and Hansen (1991) as where the gap actually is.  NOT COVERED: any a_mn VALUE against its primary (the table was imported wholesale and is read as given), whether UNIFAC is right where the table IS complete, and how large the error from an athermal pair actually is -- that would need measured data for a system nobody has parameters for, which is the same gap one level down.  Original/VLE table only: UnifacLLE and Modified UNIFAC are not implemented.",
+      "claim": "check_unifac_gaps: OK -- 1626 of 2756 directed main-group pairs in play are absent, affecting 168078925 of 401847075 binary combinations (41.8 %); announced exactly once on the console; replayed in the caveat block; compare_vle_etoh_water stays silent; the announcement names the missing main-group pairs, the components carrying them, the athermal meaning of the a=0 fallback, and Hansen (1991) as where the gap actually is.  NOT COVERED: any a_mn VALUE against its primary (the table was imported wholesale and is read as given), whether UNIFAC is right where the table IS complete, and how large the error from an athermal pair actually is -- that would need measured data for a system nobody has parameters for, which is the same gap one level down.  Original/VLE table only: UnifacLLE and Modified UNIFAC are not implemented.",
       "seconds": 0.1
     },
     "check_unifac_key": {
@@ -1923,7 +1923,7 @@
     },
     "check_validity_windows": {
       "exit": 0,
-      "claim": "check_validity_windows: OK -- 5016 declared window(s) across 11445 record(s); every one has hi > lo, except 0 pinned CoolProp liquid-Cp fits awaiting re-derivation of their regression domain (a curation act, not a guess)",
+      "claim": "check_validity_windows: OK -- 85897 declared window(s) across 51718 record(s); every one has hi > lo, except 0 pinned CoolProp liquid-Cp fits awaiting re-derivation of their regression domain (a curation act, not a guess)",
       "seconds": 1.8
     },
     "check_variant_same_values": {
@@ -2068,7 +2068,7 @@
     },
     "check_psat_derivatives": {
       "exit": 0,
-      "claim": "check_psat_derivatives: OK -- analytic d ln Psat/dT equals a 6th-order central difference of the value, relative < 1e-8, every record's law over its Trange and both continuations (AmbroseWalton 25 records/600 points 2.7e-12; AmbroseWalton:continued 25 records/158 points 6.3e-13; Antoine 516 records/12384 points 5.1e-12; Antoine:continued 516 records/6192 points 7.7e-13; Helmholtz 5 records/200 points 7.9e-12; IF97-region4 1 records/400 points 1.3e-11; Wagner 15 records/360 points 1.9e-12; Wagner:continued 15 records/180 points 5.4e-13)",
+      "claim": "check_psat_derivatives: OK -- analytic d ln Psat/dT equals a 6th-order central difference of the value, relative < 1e-8, every record's law over its Trange and both continuations (AmbroseWalton 14277 records/342648 points 5.4e-12; AmbroseWalton:continued 14277 records/91045 points 7.5e-13; Antoine 17486 records/419664 points 5.1e-12; Antoine:continued 17486 records/200585 points 8.7e-13; Helmholtz 5 records/200 points 7.9e-12; IF97-region4 1 records/400 points 1.3e-11; Wagner 15 records/360 points 1.9e-12; Wagner:continued 15 records/180 points 5.4e-13)",
       "seconds": 8.7
     },
     "check_pseudo_transient": {
@@ -2213,7 +2213,7 @@
     },
     "check_phase_transitions": {
       "exit": 0,
-      "claim": "check_phase_transitions: OK -- arm (c): 2324 records read, 769 name solids, anchor legality holds (5 rules proved on synthesised negatives); arm (d): Gibbs-Helmholtz on the door at 4108 (record, phase, T) points, 890 refused by name, 969 skipped where a law is extrapolated, 11 liquid legs KNOWN_OPEN by name; (a) 1260 V-L points on 434 volatiles: 12 within 1.0 J/mol, 1248 KNOWN_OPEN pinned; 2 records against the real vapour, 1 of their points KNOWN_OPEN with the vapour pressure's share and the rest pinned apart; 0 S-L triple points read; (a, copies) 165 stale case copies in 4 pinned groups, 4 copies carry the datum and are judged; (b) 9 double-home minerals bounded at 0.05 log K; 61 triple points set against Psat; (e) 1127 phase heat capacities positive over their scanned range; (f) 3 dissolution crystals: H against the records, G against logK25 where there is one, S(298.15 K) printed and bounded at 2.0 J/(mol K).  NOT covered: aragonite's anchor to calcite; the sublimation check; no record was edited, the residues are PINNED, not fixed",
+      "claim": "check_phase_transitions: OK -- arm (c): 42694 records read, 769 name solids, anchor legality holds (5 rules proved on synthesised negatives); arm (d): Gibbs-Helmholtz on the door at 4120 (record, phase, T) points, 122007 refused by name, 982 skipped where a law is extrapolated, 11 liquid legs KNOWN_OPEN by name; (a) 1260 V-L points on 434 volatiles: 12 within 1.0 J/mol, 1248 KNOWN_OPEN pinned; 2 records against the real vapour, 1 of their points KNOWN_OPEN with the vapour pressure's share and the rest pinned apart; 0 S-L triple points read; (a, copies) 165 stale case copies in 4 pinned groups, 4 copies carry the datum and are judged; (b) 9 double-home minerals bounded at 0.05 log K; 61 triple points set against Psat; (e) 50238 phase heat capacities positive over their scanned range; (f) 3 dissolution crystals: H against the records, G against logK25 where there is one, S(298.15 K) printed and bounded at 2.0 J/(mol K).  NOT covered: aragonite's anchor to calcite; the sublimation check; no record was edited, the residues are PINNED, not fixed",
       "seconds": 17.5
     },
     "check_optimisation_answers": {
@@ -2273,7 +2273,7 @@
     },
     "check_psat_at_boiling_point": {
       "exit": 0,
-      "claim": "check_psat_at_boiling_point: OK -- 464 records give 1 atm at their own Tb within 5 %, 19 named exceptions, 7 with a Tb that says it is nominal",
+      "claim": "check_psat_at_boiling_point: OK -- 31686 records give 1 atm at their own Tb within 5 %, 19 named exceptions, 7 with a Tb that says it is nominal",
       "seconds": 0.2
     },
     "check_assumed_enthalpy_datum": {
@@ -2338,7 +2338,7 @@
     },
     "check_predicted_catalogue": {
       "exit": 0,
-      "claim": "check_predicted_catalogue: OK -- refused undeclared, announced declared, never above another record; 41780 records within the accepted ranges",
+      "claim": "check_predicted_catalogue: OK -- announced with its confidence, refused below the accepted level, never above the case's own record; 40480 records within the accepted ranges",
       "seconds": 2.9
     },
     "check_predicted_formation": {

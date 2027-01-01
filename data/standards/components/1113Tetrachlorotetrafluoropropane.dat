@@ -1,0 +1,107 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: C3Cl4F4  (C3Cl4F4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        1113Tetrachlorotetrafluoropropane;
+formula     C3Cl4F4;
+CAS         2268-46-4;
+InChIKey    IQJADVFBZGJGSI-UHFFFAOYSA-N;
+MW          253.825;      // g/mol
+Tc          567.11;      // K
+Pc          31.668;      // bar
+omega       0.3269;      // -
+Tb          383.04;      // K
+HvapTb      34612.6;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.0395796  1320.5294  -55.6799);
+    Trange        (200.0  403.0);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (2421.3006 -2.7340402 0.0011981826);
+    Trange        (200.0  383.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.0128386  0.00136016  0);
+    Trange        (200.0  383.0);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.087144;
+        B     1311.9069;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  383.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.9254518;
+        D     -0.00217866;
+        E     0;
+        Tmin  200.0;
+        Tmax  383.0;
+    }
+}
+surfaceTension
+{
+    A     0.10405046;
+    B     0;
+    Tc    589.29;
+    n     2.10887;
+    Tmin  200.0;
+    Tmax  383.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (67.101412 0.48574024 -0.00058103354 2.4020133e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -956229.0;      // J/mol ideal gas
+    s_298     464.292;      // J/(mol K) absolute
+    vaporisation { dH_298 40080.0; }
+}
+groups
+{
+    unifac ( { group CCl3; count 1; } { group CF2; count 1; } { group CClF2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group C; count 3; } { group F; count 4; } { group Cl; count 4; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1,1,1,3-tetrakis(chloranyl)-2,2,3,3-tetrakis(fluoranyl)propane" "propane, 1,1,1,3-tetrachloro-2,2,3,3-tetrafluoro-" "1,1,1,3-tetrachloro-2,2,3,3-tetrafluoropropane" "1,3,3,3-tetrachloro-1,1,2,2-tetrafluoropropane" "propane,1,1,1,3-tetrachloro-2,2,3,3-tetrafluoro-" "2,2,3,3-tetrafluoro-1,1,1,3-tetrachloro propane" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    dH_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

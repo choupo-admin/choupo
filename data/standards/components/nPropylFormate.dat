@@ -107,6 +107,8 @@ groups
     unifacDortmund ( { group CH3; count 1; } { group CH2; count 2; } { group HCOO; count 1; } );   // from column modfac of data/groupEstimative/compounds.csv; the atoms add up to the formula
 }
 
+InChIKey    KFNNIILCVOLYIR-UHFFFAOYSA-N;
+
 provenance
 {
     uniquac

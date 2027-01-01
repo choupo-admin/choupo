@@ -1,0 +1,68 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: L-Cysteine, S-carboxymethyl-  (C5H9NO4S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        carbocistein;
+formula     C5H9NO4S;
+CAS         638-23-3;
+InChIKey    GBFLZEXEOZUWRN-VKHMYHEASA-N;
+MW          179.190;      // g/mol
+Tc          872.58;      // K
+Pc          48.360;      // bar
+omega       1.3710;      // -
+Tb          664.99;      // K
+HvapTb      81934.0;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.8305749  2405.3644  -166.451);
+    Trange        (200.0  685.0);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -15.644989;
+        B     4983.8286;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  665.0;
+    }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (48.721748 0.52419471 -0.00022293881 2.278689e-09);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -776690.0;      // J/mol ideal-gas
+    s_298     560.49;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group CH2; count 1; } { group CHNH2; count 1; } { group COOH; count 2; } { group CH2S; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 1; } { group CHNH2; count 1; } { group COOH; count 2; } { group CH2S; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2; count 2; } { group CH; count 1; } { group COOH; count 2; } { group NH2; count 1; } { group S; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "(2r)-2-azanyl-3-(2-hydroxy-2-oxoethylsulfanyl)propanoic acid" "carbocysteine" "s-carboxymethyl-l-cysteine" "s-(carboxymethyl)-l-cysteine" "carbocisteine" "mucodyne" "carbocisteina" "carbocisteinum" "carboxymethylenecysteine" "rhinathiol" "transbronchin" "lisomucil" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence project; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-599470.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

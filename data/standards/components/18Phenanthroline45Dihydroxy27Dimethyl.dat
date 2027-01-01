@@ -1,0 +1,30 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,8-Phenanthroline, 4,5-dihydroxy-2,7-dimethyl-  (C14H12N2O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        18Phenanthroline45Dihydroxy27Dimethyl;
+formula     C14H12N2O2;
+InChIKey    MZUVSEUBIHDXMY-UHFFFAOYSA-N;
+MW          240.262;      // g/mol
+surfaceTension
+{
+    A     0.12145232;
+    B     0;
+    Tc    1153.85;
+    n     3.07109;
+    Tmin  200.0;
+    Tmax  550.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-54.714909 1.3445763 -0.0009878309 2.8547734e-07);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

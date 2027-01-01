@@ -1,0 +1,105 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-Phenyl-1,3-dioxane  (C10H12O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        2Phenyl13Dioxane;
+formula     C10H12O2;
+CAS         772-01-0;
+InChIKey    LNEMDIUSUQPKIP-UHFFFAOYSA-N;
+MW          164.204;      // g/mol
+Tc          763.41;      // K
+Pc          36.290;      // bar
+omega       0.4310;      // -
+Tb          521.63;      // K
+HvapTb      53611.4;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.6458929  2092.1136  -70.7597);
+    Trange        (330.0  541.6);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1417.2423 -1.0903896 0.00032605027);
+    Trange        (330.0  521.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.1611131  0.00130546  0);
+    Trange        (330.0  521.6);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -12.194015;
+        B     1997.1687;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  330.0;
+        Tmax  521.6;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.8383644;
+        D     -0.00055883;
+        E     0;
+        Tmin  330.0;
+        Tmax  521.6;
+    }
+}
+surfaceTension
+{
+    A     0.057060544;
+    B     0;
+    Tc    802.51;
+    n     0.93899;
+    Tmin  330.0;
+    Tmax  521.6;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-29.827191 0.84291296 -0.00059485508 1.7048246e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -222880.0;      // J/mol ideal-gas
+    s_298     305.99;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group CH2; count 1; } { group ACH; count 5; } { group ACCH; count 1; } { group FCH2O; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group CH2_ring; count 3; } { group CH_ring; count 1; } { group dCH_ring; count 5; } { group dC_ring; count 1; } { group O_ring; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1,3-dioxane, 2-phenyl-" "2-phenyl-1,3-dioxan" "m-dioxane, 2-phenyl-" "2-phenyl-m-dioxane" "2-phenyl-[1,3]dioxane" "m-dioxane, 2-phenyl- (8ci)" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-2060.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

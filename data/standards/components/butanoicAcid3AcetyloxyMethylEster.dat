@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: butanoic acid, 3-(acetyloxy)-, methyl ester  (C7H12O4, CAS 89422-42-4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        butanoicAcid3AcetyloxyMethylEster;
+formula     C7H12O4;
+CAS         89422-42-4;
+InChIKey    GSQSJDKJUCRGGT-UHFFFAOYSA-N;
+MW          160.169;      // g/mol
+Tc          659.39;      // K
+Pc          28.536;      // bar
+omega       0.6201;      // -
+Tb          475.76;      // K
+HvapTb      45602.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (45.661 0.56516 -0.000171 -4.26e-08);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 2; } { group CH; count 1; } { group CH3COO; count 1; } { group CH2COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH; count 1; } { group CH3COO; count 1; } { group CH2COO; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 3; } { group CH2; count 1; } { group CH; count 1; } { group COO; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "methyl 3-acetyloxybutanoate" "methyl butanoate, 3-acetoxy" "butanoic acid, 3-(acetyloxy)-, methyl ester, (3r)-" "methyl 3-acetoxybutyrate" "(2e)-n-(3-methyl-1h-pyrazol-5-yl)-3-phenyl-2-propenamide" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -827650.0;      // J/mol ideal-gas
+    s_298     521.71;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-615120.0"; }
+}

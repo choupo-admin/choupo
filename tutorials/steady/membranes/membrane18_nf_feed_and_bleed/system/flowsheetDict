@@ -74,7 +74,7 @@
       feed.  It is the known price of feed-and-bleed, and the reason a
       large plant stages its modules instead.
       What this model does NOT show is why a loop is used at all.  The
-      single pass here takes 75 % recovery out of one element, so the flow
+      single pass here recovers three quarters in one element, so the flow
       leaving the element is a quarter of the flow entering it; a real
       element at that recovery would lose its cross-flow velocity, its film
       coefficient and its polarisation control, and element makers state a

@@ -1,0 +1,20 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyrimidine, 2,4,6-triamino-5-formyl-  (C5H7N5O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        pyrimidine246Triamino5Formyl;
+formula     C5H7N5O;
+InChIKey    IFXUSHCHGCXTED-UHFFFAOYSA-N;
+MW          153.145;      // g/mol
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (4.117168 0.48634235 -0.00026666364 3.5221848e-08);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

@@ -1,0 +1,107 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-Methyloxetane  (C4H8O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        oxetane2Methyl;
+formula     C4H8O;
+CAS         2167-39-7;
+InChIKey    FZIIBDOXPQOKBP-UHFFFAOYSA-N;
+MW          72.107;      // g/mol
+Tc          520.78;      // K
+Pc          47.171;      // bar
+omega       0.2308;      // -
+Tb          330.69;      // K
+HvapTb      31107.3;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.107631  1132.4197  -54.6208);
+    Trange        (200.0  350.7);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1298.7436 -1.8529042 0.00099724126);
+    Trange        (200.0  330.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.4568844  0.00156562  0);
+    Trange        (200.0  330.7);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.087446;
+        B     955.62573;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  330.7;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.1435342;
+        D     -0.00279544;
+        E     0;
+        Tmin  200.0;
+        Tmax  330.7;
+    }
+}
+surfaceTension
+{
+    A     0.10566393;
+    B     0;
+    Tc    520.78;
+    n     1.77744;
+    Tmin  200.0;
+    Tmax  330.7;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -124329.0;      // J/mol ideal gas
+    s_298     332.111;      // J/(mol K) absolute
+    vaporisation { dH_298 32336.0; }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-38.79 0.52212 -0.0003537 9.71e-08);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2; count 1; } { group CH; count 1; } { group FCH2O; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group CH3; count 1; } { group CH2_ring; count 2; } { group CH_ring; count 1; } { group O_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2-methyloxetane" "2-methyloxetan" "1-methyltrimethylene oxide" "butane, 1,3-epoxy-" "1,3-butylene oxide" "oxetane, 2-methyl- (9ci)" "81244-76-0 2-methyloxetane" "ht778" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    dH_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

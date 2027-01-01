@@ -1,0 +1,24 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: S-Isopropyl hydrogen methylphosphonothioate  (C4H11O2PS)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        sIsopropylHydrogenMethylphosphonothioate;
+formula     C4H11O2PS;
+InChIKey    FBRXCQXCBZOOBM-UHFFFAOYSA-N;
+MW          154.164;      // g/mol
+Tb          581.44;      // K
+HvapTb      64816.8;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.7976689  2292.929  -102.94);
+    Trange        (200.0  601.4);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+}

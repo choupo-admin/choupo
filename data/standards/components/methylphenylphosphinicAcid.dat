@@ -1,0 +1,26 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: methylphenylphosphinic acid  (C7H9O2P)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        methylphenylphosphinicAcid;
+formula     C7H9O2P;
+InChIKey    RMJCJLHZCBFPDN-UHFFFAOYSA-N;
+MW          156.121;      // g/mol
+Tb          611.01;      // K
+HvapTb      69141.0;      // J/mol
+Tm          409.35;      // K
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.7171898  2294.6751  -123.968);
+    Trange        (409.4  631.0);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    Tm { origin measured; source "doi:10.1021/je1009812"; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+}

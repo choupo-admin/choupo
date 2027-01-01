@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-isopropoxyphenol  (C9H12O2, CAS 4812-20-8)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        2Isopropoxyphenol;
+formula     C9H12O2;
+CAS         4812-20-8;
+InChIKey    ZNCUUYCDKVNVJH-UHFFFAOYSA-N;
+MW          152.193;      // g/mol
+Tc          759.54;      // K
+Pc          38.531;      // bar
+omega       0.6136;      // -
+Tb          534.80;      // K
+HvapTb      52940.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-24.3 0.87724 -0.00064556 1.992e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 2; } { group ACH; count 4; } { group AC; count 1; } { group ACOH; count 1; } { group CH-O; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group ACH; count 4; } { group AC; count 1; } { group ACOH; count 1; } { group CH-O; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group CH; count 1; } { group dCH_ring; count 4; } { group dC_ring; count 2; } { group OH_phenol; count 1; } { group O; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2-propan-2-yloxyphenol" "phenol, 2-(1-methylethoxy)-" "o-isopropoxyphenol" "2-(1-methylethoxy)phenol" "isopropyl catechol" "2-(methylethoxy)phenol" "2-(propan-2-yloxy)phenol" "phenol, (1-methylethoxy)-" "2-(propan-2-yl-oxy)phenol" "1,2-benzendiol, (1-methylethyl)-" "p679" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -307370.0;      // J/mol ideal-gas
+    s_298     428.37;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-124750.0"; }
+}

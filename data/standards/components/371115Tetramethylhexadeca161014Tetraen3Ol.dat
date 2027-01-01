@@ -1,0 +1,38 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3,7,11,15-tetramethylhexadeca-1,6,10,14-tetraen-3-ol  (C20H34O, CAS 1113-21-9)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        371115Tetramethylhexadeca161014Tetraen3Ol;
+formula     C20H34O;
+CAS         1113-21-9;
+InChIKey    IQDXAJNQKSIPGB-UHFFFAOYSA-N;
+MW          290.491;      // g/mol 
+// Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-79.084 2.1034 -0.0015476 4.735e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 5; } { group CH2; count 6; } { group C; count 1; } { group CH2=CH; count 1; } { group CH=C; count 3; } { group OH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 5; } { group CH2; count 6; } { group C; count 1; } { group CH2=CH; count 1; } { group CH=C; count 3; } { group OH_t; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 5; } { group CH2; count 6; } { group C; count 1; } { group dCH2; count 1; } { group dCH; count 4; } { group dC; count 3; } { group OH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "3,7,11,15-tetramethyl-1,6,10,14-hexadecatetraene-3-ol" "1,6,10,14-hexadecatetraen-3-ol,3,7,11,15-tetramethyl-" "3,7,11,15-tetramethyl-3-hydroxyl-1,6,10,14-hexadecatetraen" "1,6,10,14-hexadecatetraen-3-ol,3,7,11,15-tetramethyl-, (e,e)- (8ci);(e,e)-geranyllinalool;geranyllinalool;linalool, geranyl-;" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -169390.0;      // J/mol ideal-gas
+    s_298     910.24;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=286390.0"; }
+}

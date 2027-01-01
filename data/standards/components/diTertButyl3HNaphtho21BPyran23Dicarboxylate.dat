@@ -1,0 +1,30 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: di-tert-butyl-3H-naphtho[2,1-b]pyran-2,3-dicarboxylate  (C23H26O5)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        diTertButyl3HNaphtho21BPyran23Dicarboxylate;
+formula     C23H26O5;
+InChIKey    NFMOFCLVBHZDGD-UHFFFAOYSA-N;
+MW          382.456;      // g/mol
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  6.3658443  0.0004969  0);
+    Trange        (430.0  550.0);
+}
+surfaceTension
+{
+    A     0.057256297;
+    B     0;
+    Tc    1153.85;
+    n     1.7783;
+    Tmin  430.0;
+    Tmax  550.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+}

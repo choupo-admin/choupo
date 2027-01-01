@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: diguanide, N^1-isopropyl-N^5-phenyl-  (C11H17N5)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        diguanideN1IsopropylN5Phenyl;
+formula     C11H17N5;
+InChIKey    MBJBAEJPGXZCJH-UHFFFAOYSA-N;
+MW          219.292;      // g/mol
+surfaceTension
+{
+    A     0.15737496;
+    B     0;
+    Tc    1153.85;
+    n     3.45605;
+    Tmin  200.0;
+    Tmax  550.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

@@ -1,0 +1,39 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: betulinic acid  (C30H48O3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        betulinicAcid;
+formula     C30H48O3;
+InChIKey    QGJZLNKBHJESQX-FZFNOLFKSA-N;
+MW          456.711;      // g/mol
+Tc          782.73;      // K
+Pc          10.799;      // bar
+omega       1.0273;      // -
+Tb          638.74;      // K
+HvapTb      27788.5;      // J/mol
+Tm          588.45;      // K
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (2.068773  1196.3523  -58.8499);
+    Trange        (588.5  658.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  7.2073685  -0.00112955  0);
+    Trange        (588.5  638.7);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    Tm { origin measured; source "doi:10.1021/je200531k"; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+}

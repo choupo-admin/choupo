@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: (2s,3s)-3-methylpyrrolidine-2-carboxylic acid  (C6H11NO2, CAS 10512-89-7)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        2s3s3Methylpyrrolidine2CarboxylicAcid;
+formula     C6H11NO2;
+CAS         10512-89-7;
+InChIKey    CNPSFBUUYIVHAP-WHFBIAKZSA-N;
+MW          129.159;      // g/mol
+Tc          766.36;      // K
+Pc          42.552;      // bar
+omega       0.6796;      // -
+Tb          541.55;      // K
+HvapTb      52820.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-35.59 0.71642 -0.0003866 6.66e-08);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2; count 1; } { group CH; count 2; } { group CH2NH; count 1; } { group COOH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2NH; count 1; } { group COOH; count 1; } { group c-CH2; count 1; } { group c-CH; count 2; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH2_ring; count 2; } { group CH_ring; count 2; } { group COOH; count 1; } { group NH_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "(2s,3s)-3-methylpyrrolidine-2-carboxylicacid" "l-proline, 3-methyl-,(3s)-" "trans-3-methyl-l-proline" "h-l-trans-pro(3-me)-oh" "l-proline,3-methyl-, trans-; proline, 3-methyl-, l-trans- (8ci); (2s,3s)-3-methylproline;3s-methyl-l-proline; trans-3-methyl-l-proline" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -439490.0;      // J/mol ideal-gas
+    s_298     343.84;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-227720.0"; }
+}

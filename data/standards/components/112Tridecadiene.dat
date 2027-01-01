@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,12-tridecadiene  (C13H24, CAS 21964-48-7)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        112Tridecadiene;
+formula     C13H24;
+CAS         21964-48-7;
+InChIKey    BPHFKBMQSYYNGQ-UHFFFAOYSA-N;
+MW          180.335;      // g/mol
+Tc          656.40;      // K
+Pc          17.624;      // bar
+omega       0.5902;      // -
+Tb          490.40;      // K
+HvapTb      43192.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-14.911 1.1988 -0.0007292 1.783e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH2; count 9; } { group CH2=CH; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 9; } { group CH2=CH; count 2; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2; count 9; } { group dCH2; count 2; } { group dCH; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "trideca-1,12-diene" "tridecadiene-1,12" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -60790.0;      // J/mol ideal-gas
+    s_298     653.18;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=234260.0"; }
+}

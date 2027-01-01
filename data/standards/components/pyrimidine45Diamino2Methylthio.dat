@@ -1,0 +1,48 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyrimidine, 4,5-diamino-2-methylthio-  (C5H8N4S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        pyrimidine45Diamino2Methylthio;
+formula     C5H8N4S;
+InChIKey    POCJMDVPRFEHNI-UHFFFAOYSA-N;
+MW          156.207;      // g/mol
+Tb          744.03;      // K
+HvapTb      62504.7;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.6245669  2220.5485  -130.425);
+    Trange        (200.0  764.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.4632202  0.00121533  0);
+    Trange        (200.0  744.0);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (2.8620941 0.55109953 -0.00030961073 4.8443926e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   206773.0;      // J/mol ideal gas
+    s_298     370.028;      // J/(mol K) absolute
+    vaporisation { dH_298 62963.0; }
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    dH_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+}

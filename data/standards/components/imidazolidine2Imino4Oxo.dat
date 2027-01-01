@@ -1,0 +1,41 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: imidazolidine, 2-imino-4-oxo-  (C3H5N3O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        imidazolidine2Imino4Oxo;
+formula     C3H5N3O;
+InChIKey    TYKJILJOXAHUFO-UHFFFAOYSA-N;
+MW          99.093;      // g/mol
+Tb          674.85;      // K
+HvapTb      73259.5;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.4963093  2399.9558  -140.406);
+    Trange        (200.0  694.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.6732343  0.00186016  0);
+    Trange        (200.0  674.8);
+}
+surfaceTension
+{
+    A     0.11427968;
+    B     0;
+    Tc    1038.23;
+    n     1.61753;
+    Tmin  200.0;
+    Tmax  674.8;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+}

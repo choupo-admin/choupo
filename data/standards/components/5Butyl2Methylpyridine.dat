@@ -1,0 +1,94 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 5-butyl-2-methylpyridine  (C10H15N)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        5Butyl2Methylpyridine;
+formula     C10H15N;
+CAS         702-16-9;
+InChIKey    GSYSNSTWMPZEQK-UHFFFAOYSA-N;
+MW          149.237;      // g/mol
+Tc          692.85;      // K
+Pc          28.874;      // bar
+omega       0.4843;      // -
+Tb          487.75;      // K
+HvapTb      48184.6;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.4810239  1893.1571  -64.7297);
+    Trange        (200.0  507.8);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1230.8318 -1.2391797 0.00047894194);
+    Trange        (200.0  487.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.2256174  0.00141685  0);
+    Trange        (200.0  487.8);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.909674;
+        B     1676.9858;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  487.8;
+    }
+}
+surfaceTension
+{
+    A     0.061395729;
+    B     0;
+    Tc    750.39;
+    n     1.33809;
+    Tmin  200.0;
+    Tmax  487.8;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-48.949749 1.019807 -0.00070139884 1.9680473e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   5711.0;      // J/mol ideal gas
+    s_298     488.516;      // J/(mol K) absolute
+    vaporisation { dH_298 58570.0; }
+}
+groups
+{
+    unifac ( { group CH3; count 2; } { group CH2; count 3; } { group C5H3N; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 2; } { group ACH; count 2; } { group ACCH2; count 1; } { group AC2HN; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group CH2; count 3; } { group dCH_ring; count 3; } { group dC_ring; count 2; } { group Nd_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "5-butyl-2-methyl-pyridine" "2-methyl-5-butylpyridine" "pyridine, 5-butyl-2-methyl-" "2-methyl-5-butyl pyridine" "pyridine,5-butyl-2-methyl-" "2-picoline,5-butyl- (6ci,7ci,8ci); 2-methyl-5-butylpyridine; 5-butyl-2-methylpyridine;5-butyl-2-picoline" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    dH_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

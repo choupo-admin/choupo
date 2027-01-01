@@ -1,0 +1,31 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Benzylthiourea  (C8H10N2S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        benzylthiourea;
+formula     C8H10N2S;
+InChIKey    UCGFRIAOVLXVKL-UHFFFAOYSA-N;
+MW          166.242;      // g/mol
+Tb          623.40;      // K
+HvapTb      67261.0;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.5241289  2258.3563  -123.589);
+    Trange        (440.0  643.4);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1632.8158 -1.5628395 0.00052731717);
+    Trange        (440.0  623.4);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+}

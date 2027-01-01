@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: acetamide, N-(4-aminosulfonylphenyl)-  (C8H10N2O3S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        acetamideN4Aminosulfonylphenyl;
+formula     C8H10N2O3S;
+InChIKey    PKOFBDHYTMYVGJ-UHFFFAOYSA-N;
+MW          214.239;      // g/mol
+surfaceTension
+{
+    A     0.1224212;
+    B     0;
+    Tc    1153.85;
+    n     2.77522;
+    Tmin  500.0;
+    Tmax  550.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+}

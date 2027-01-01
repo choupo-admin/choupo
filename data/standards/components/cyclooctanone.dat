@@ -1,0 +1,106 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: cyclooctanone  (C8H14O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        cyclooctanone;
+formula     C8H14O;
+CAS         502-49-8;
+InChIKey    IIRFCWANHMSDCG-UHFFFAOYSA-N;
+MW          126.199;      // g/mol
+Tc          705.53;      // K
+Pc          36.159;      // bar
+omega       0.3379;      // -
+Tb          472.19;      // K
+HvapTb      43896.7;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.2551508  1755.9694  -58.9677);
+    Trange        (320.0  492.2);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1163.6474 -0.78394746 0.00021323747);
+    Trange        (320.0  472.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.8801859  0.00185249  0);
+    Trange        (320.0  472.2);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.196051;
+        B     1690.3467;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  320.0;
+        Tmax  472.2;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.6344004;
+        D     -0.00125043;
+        E     0;
+        Tmin  320.0;
+        Tmax  472.2;
+    }
+}
+surfaceTension
+{
+    A     0.050239996;
+    B     0;
+    Tc    726.45;
+    n     0.754229;
+    Tmin  320.0;
+    Tmax  472.2;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-49.74 0.7249 -0.000211 -5.1e-08);
+    Trange        (200 1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -283810.0;      // J/mol ideal-gas
+    s_298     440.54;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group CH2; count 6; } { group CH2CO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2CO; count 1; } { group c-CH2; count 6; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2_ring; count 7; } { group CdO_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "cyclooctyloxy" "cyclooctan-1-one" "cyclooctanon" "oxocyclooctane" "m223" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-98150.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

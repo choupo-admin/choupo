@@ -1,0 +1,51 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyridazine, 3-hydroxy-6-mercapto-  (C4H4N2OS)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        pyridazine3Hydroxy6Mercapto;
+formula     C4H4N2OS;
+InChIKey    SRYILVFXQKHDGZ-UHFFFAOYSA-N;
+MW          128.149;      // g/mol
+Tc          940.80;      // K
+Pc          89.675;      // bar
+omega       0.6129;      // -
+Tb          622.85;      // K
+HvapTb      60122.6;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.250675  2225.9781  -98.465);
+    Trange        (200.0  642.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.8738962  0.00165551  0);
+    Trange        (200.0  622.8);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -13.423723;
+        B     2760.4998;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  622.8;
+    }
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+}

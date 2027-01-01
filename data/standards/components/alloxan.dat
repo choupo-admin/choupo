@@ -1,0 +1,20 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Alloxan  (C4H2N2O4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        alloxan;
+formula     C4H2N2O4;
+InChIKey    HIMXGTXNXJYFGB-UHFFFAOYSA-N;
+MW          142.070;      // g/mol
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (2377.2218 -3.201346 0.0013804678);
+    Trange        (530.0  560.0);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+}

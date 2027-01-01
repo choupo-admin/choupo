@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: myrcenol  (C10H18O, CAS 543-39-5)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        myrcenol;
+formula     C10H18O;
+CAS         543-39-5;
+InChIKey    DUNCVNHORHNONW-UHFFFAOYSA-N;
+MW          154.253;      // g/mol
+Tc          686.16;      // K
+Pc          25.559;      // bar
+omega       0.7731;      // -
+Tb          510.59;      // K
+HvapTb      51977.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-31.057 1.07354 -0.0007705 2.261e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 2; } { group CH2; count 3; } { group C; count 1; } { group CH2=CH; count 1; } { group CH2=C; count 1; } { group OH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 3; } { group C; count 1; } { group CH2=CH; count 1; } { group CH2=C; count 1; } { group OH_t; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group CH2; count 3; } { group C; count 1; } { group dCH2; count 2; } { group dCH; count 1; } { group dC; count 1; } { group OH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2-methyl-6-methylidene-oct-7-en-2-ol" "7-octen-2-ol, 2-methyl-6-methylene-" "2-methyl-6-methyleneoct-7-en-2-ol" "3-methylene-7-methyl-1-octen-7-ol" "2-methyl-6-methylene-7-octen-2-ol" "2-methyl-6-methylideneoct-7-en-2-ol" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -169640.0;      // J/mol ideal-gas
+    s_298     544.17;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=66470.0"; }
+}

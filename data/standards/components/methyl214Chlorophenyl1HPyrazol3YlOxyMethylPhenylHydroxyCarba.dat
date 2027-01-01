@@ -1,0 +1,53 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: methyl (2-(((1-(4-chlorophenyl)-1H-pyrazol-3-yl)oxy)methyl)phenyl)(hydroxy)carbamate  (C18H16ClN3O4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        methyl214Chlorophenyl1HPyrazol3YlOxyMethylPhenylHydroxyCarba;
+formula     C18H16ClN3O4;
+InChIKey    GYSCXYJNCCOQOU-UHFFFAOYSA-N;
+MW          373.793;      // g/mol
+Tm          416.45;      // K
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1691.064 -1.6184616 0.00055890926);
+    Trange        (416.4  550.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  6.1799847  0.00092866  0);
+    Trange        (416.4  550.0);
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.872427;
+        D     -3.195e-05;
+        E     0;
+        Tmin  416.4;
+        Tmax  550.0;
+    }
+}
+surfaceTension
+{
+    A     0.094005416;
+    B     0;
+    Tc    1153.85;
+    n     2.83266;
+    Tmin  416.4;
+    Tmax  550.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tm { origin measured; source "doi:10.1016/j.jct.2018.07.025"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+}

@@ -1,0 +1,31 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Bensulide  (C14H24NO4PS3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        bensulide;
+formula     C14H24NO4PS3;
+InChIKey    RRNIZKPFKNDSRS-UHFFFAOYSA-N;
+MW          397.503;      // g/mol
+Tb          680.88;      // K
+HvapTb      46632.7;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.0761863  1794.3595  -96.4867);
+    Trange        (200.0  700.9);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1731.3339 -1.8313052 0.00069452518);
+    Trange        (200.0  680.9);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+}

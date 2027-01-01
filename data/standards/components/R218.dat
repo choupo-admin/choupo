@@ -15,6 +15,7 @@ name        R218;
 reviewStatus   interim;
 reviewReason   importedFromCoolProp720_notCheckedAgainstPrimaries;
 formula     C3F8;
+InChIKey    QYSGYZVSCZSLHT-UHFFFAOYSA-N;
 CAS         76-19-7;
 
 MW          188.0193;        // kg/kmol  [CoolProp]
@@ -75,8 +76,47 @@ groups { unifac ( { group CF3; count 2; } { group CF2; count 1; } ); joback ( { 
     unifacDortmund ( { group CF3; count 2; } { group CF2; count 1; } );   // from column modfac of data/groupEstimative/compounds.csv; the atoms add up to the formula
 }
 
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.195479;
+        B     842.03284;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  237.2;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.5146956;
+        D     -0.00466262;
+        E     0;
+        Tmin  200.0;
+        Tmax  237.2;
+    }
+}
+surfaceTension
+{
+    A     0.74965071;
+    B     0;
+    Tc    364.96;
+    n     3.36593;
+    Tmin  200.0;
+    Tmax  237.2;
+}
+
 provenance
 {
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
     uniquac
     {
         origin        definition;

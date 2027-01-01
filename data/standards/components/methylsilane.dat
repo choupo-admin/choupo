@@ -1,0 +1,24 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: methylsilane  (CH6Si)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        methylsilane;
+formula     CH6Si;
+InChIKey    UIUXUFNYAYAMOE-UHFFFAOYSA-N;
+MW          46.144;      // g/mol
+Tb          218.08;      // K
+HvapTb      13315.6;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (2.868895  560.53289  -22.3029);
+    Trange        (200.0  238.1);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "boiling point within 25 K for half of the compounds"; }
+}

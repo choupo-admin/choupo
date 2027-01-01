@@ -1,0 +1,37 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Glycophen  (C13H13Cl2N3O3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        glycophen;
+formula     C13H13Cl2N3O3;
+InChIKey    ONUFESLQCSAYKA-UHFFFAOYSA-N;
+MW          330.165;      // g/mol
+Tc          771.48;      // K
+Pc          26.958;      // bar
+omega       1.2943;      // -
+Tb          604.79;      // K
+HvapTb      34756.1;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (2.4181946  1172.6218  -118.727);
+    Trange        (200.0  624.8);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1744.6655 -1.7167772 0.00062957346);
+    Trange        (200.0  604.8);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+}

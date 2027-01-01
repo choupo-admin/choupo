@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 6-ethyl-2,4-xylidine  (C10H15N, CAS 40813-98-7)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        6Ethyl24Xylidine;
+formula     C10H15N;
+CAS         40813-98-7;
+InChIKey    VBOWSMQIENLDDN-UHFFFAOYSA-N;
+MW          149.237;      // g/mol
+Tc          761.77;      // K
+Pc          29.698;      // bar
+omega       0.5615;      // -
+Tb          542.55;      // K
+HvapTb      52757.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (9.281 0.75836 -0.00039368 6.96e-08);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group ACH; count 2; } { group ACCH3; count 2; } { group ACCH2; count 1; } { group ACNH2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group ACH; count 2; } { group ACCH3; count 2; } { group ACCH2; count 1; } { group ACNH2; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 3; } { group CH2; count 1; } { group dCH_ring; count 2; } { group dC_ring; count 4; } { group NH2; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2-ethyl-4,6-dimethyl-aniline" "2-ethyl-4,6-dimethylaniline" "2,4-xylidine, 6-ethyl-" "benzenamine,2-ethyl-4,6-dimethyl-" "2,4-xylidine,6-ethyl- (6ci); 2,4-dimethyl-6-ethylaniline; 2-ethyl-4,6-dimethylaniline;6-ethyl-2,4-xylidine" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -13820.0;      // J/mol ideal-gas
+    s_298     472.19;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=183290.0"; }
+}

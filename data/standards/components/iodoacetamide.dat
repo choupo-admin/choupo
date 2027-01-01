@@ -1,0 +1,99 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Todoacetamide  (C2H4INO)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        iodoacetamide;
+formula     C2H4INO;
+CAS         144-48-9;
+InChIKey    PGLTVOMIXTUURA-UHFFFAOYSA-N;
+MW          184.964;      // g/mol
+Tc          871.31;      // K
+Pc          58.094;      // bar
+omega       0.4548;      // -
+Tb          576.09;      // K
+HvapTb      63379.5;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.8140769  2317.7838  -94.056);
+    Trange        (370.0  596.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.5860671  0.00224839  0);
+    Trange        (370.0  576.1);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.433262;
+        B     2374.2288;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  370.0;
+        Tmax  576.1;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.677416;
+        D     -0.0006652;
+        E     0;
+        Tmin  370.0;
+        Tmax  576.1;
+    }
+}
+surfaceTension
+{
+    A     0.076134832;
+    B     0;
+    Tc    886.29;
+    n     0.753907;
+    Tmin  370.0;
+    Tmax  576.1;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (26.611 0.2667 -0.0001911 5.446e-08);
+    Trange        (200 1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -86530.0;      // J/mol ideal-gas
+    s_298     367.82;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group CH2; count 1; } { group I; count 1; } { group CONH2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 1; } { group I; count 1; } { group CONH2; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2; count 1; } { group I; count 1; } { group CdO; count 1; } { group NH2; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2-iodanylethanamide" "2-iodoacetamide" "surauto" "monoiodoacetamide" "alpha-iodoacetamide" "usaf d-1" "2-iodo-acetamide" "n-(3-methoxy-4-butoxybenzyl)thiobarbituric acid" "iodoacetoamide" "anti-mek" "sjyhcaviktp@" ".alpha.-iodoacetamide" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-38390.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

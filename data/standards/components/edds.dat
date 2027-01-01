@@ -1,0 +1,38 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: edds  (C10H16N2O8, CAS 20846-91-7)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        edds;
+formula     C10H16N2O8;
+CAS         20846-91-7;
+InChIKey    VKZRWSNIWNFCIQ-UHFFFAOYSA-N;
+MW          292.244;      // g/mol 
+// Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (6.414 1.3212 -0.0009142 2.398e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH2; count 2; } { group CH; count 2; } { group CH2NH; count 2; } { group COOH; count 4; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 2; } { group CH; count 2; } { group CH2NH; count 2; } { group COOH; count 4; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2; count 4; } { group CH; count 2; } { group COOH; count 4; } { group NH; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2-[2-[[1,4-bis(oxidanyl)-1,4-bis(oxidanylidene)butan-2-yl]amino]ethylamino]butanedioic acid" "edss" "n,n'-ethylenediaspartic acid" "l-aspartic acid, n,n'-1,2-ethanediylbis-" "l-ethylenediaminedisuccinic acid" "n,n'-ethylenedi-l-aspartic acid" "n,n'-ethylenediamine disuccinic acid" "ambotz20846-91-7" "aspartic acid, n,n'-ethylenedi-" "ethylenediamine-n,n'-disuccinic acid" "aspartic acid, n,n'-ethylenedi- (7ci)" "aspartic acid, n,n'-ethylenedi-, l,l-" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -1554430.0;      // J/mol ideal-gas
+    s_298     820.32;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-1168420.0"; }
+}

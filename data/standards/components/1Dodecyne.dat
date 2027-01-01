@@ -1,0 +1,108 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1-dodecyne  (C12H22)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        1Dodecyne;
+formula     C12H22;
+CAS         765-03-7;
+InChIKey    ZVDBUOGYYYNMQI-UHFFFAOYSA-N;
+MW          166.308;      // g/mol
+Tc          669.46;      // K
+Pc          20.254;      // bar
+omega       0.5237;      // -
+Tb          489.11;      // K
+HvapTb      48415.8;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.2764412  1725.3506  -85.1143);
+    Trange        (260.0  509.1);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1092.3757 -1.1879703 0.00047942884);
+    Trange        (260.0  489.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.38726  0.00162146  0);
+    Trange        (260.0  489.1);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.612636;
+        B     1501.6531;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  260.0;
+        Tmax  489.1;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.449113;
+        D     -0.00182385;
+        E     0;
+        Tmin  260.0;
+        Tmax  489.1;
+    }
+}
+surfaceTension
+{
+    A     0.056711268;
+    B     0;
+    Tc    752.48;
+    n     1.55639;
+    Tmin  260.0;
+    Tmax  489.1;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-60.403923 1.3329065 -0.00087470589 2.3689044e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -329.0;      // J/mol ideal gas
+    s_298     602.480;      // J/(mol K) absolute
+    vaporisation { dH_298 61151.0; }
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2; count 9; } { group CH_C; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 9; } { group CHtripleC; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH2; count 9; } { group tCH; count 1; } { group tC; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "dodec-1-yne" "dodec-1-in" "1-c12h22" "decylacetylene;n-decylacetylene;dodec-1-yne;dodec-1-in;dodec-1-yne;decylacetylene;" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence project; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    dH_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

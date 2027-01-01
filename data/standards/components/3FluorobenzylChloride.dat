@@ -1,0 +1,106 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3-Fluorobenzyl chloride  (C7H6ClF)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        3FluorobenzylChloride;
+formula     C7H6ClF;
+CAS         456-42-8;
+InChIKey    XBDXMDVEZLOGMC-UHFFFAOYSA-N;
+MW          144.573;      // g/mol
+Tc          680.28;      // K
+Pc          36.465;      // bar
+omega       0.3578;      // -
+Tb          457.12;      // K
+HvapTb      43469.9;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.3771971  1758.619  -54.8224);
+    Trange        (200.0  477.1);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1635.1578 -1.6031452 0.00061233044);
+    Trange        (200.0  457.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.9174837  0.00122503  0);
+    Trange        (200.0  457.1);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.200214;
+        B     1367.9142;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  457.1;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.7329982;
+        D     -0.00116169;
+        E     0;
+        Tmin  200.0;
+        Tmax  457.1;
+    }
+}
+surfaceTension
+{
+    A     0.075093656;
+    B     0;
+    Tc    703.26;
+    n     1.3334;
+    Tmin  200.0;
+    Tmax  457.1;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-33.776136 0.71824262 -0.00060116283 2.0569006e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -174600.0;      // J/mol ideal-gas
+    s_298     381.2;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group ACH; count 4; } { group AC; count 1; } { group CH2Cl; count 1; } { group ACF; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 4; } { group AC; count 1; } { group CH2Cl; count 1; } { group ACF; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2; count 1; } { group dCH_ring; count 4; } { group dC_ring; count 2; } { group F; count 1; } { group Cl; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1-(chloromethyl)-3-fluoranyl-benzene" "m-fluorobenzyl chloride" "1-(chloromethyl)-3-fluorobenzene" "alpha-chloro-3-fluorotoluene" "benzene, 1-(chloromethyl)-3-fluoro-" "fluorobenzyl-3 chloride" "alpha-chloro-m-fluorotoluene" "3-fluorobenzylchloride" "toluene, .alpha.-chloro-m-fluoro-" "a-chloro-m-fluorotoluene" "a-chloro-3-fluorotoluene" "3-(chloromethyl)-1-fluorobenzene" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-95900.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

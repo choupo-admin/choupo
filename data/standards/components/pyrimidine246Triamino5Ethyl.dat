@@ -1,0 +1,20 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyrimidine, 2,4,6-triamino-5-ethyl-  (C6H11N5)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        pyrimidine246Triamino5Ethyl;
+formula     C6H11N5;
+InChIKey    JMJXZCVZSCWVDV-UHFFFAOYSA-N;
+MW          153.189;      // g/mol
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-9.1035864 0.63180284 -0.00035570453 5.9892363e-08);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

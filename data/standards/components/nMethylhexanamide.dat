@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: n-methylhexanamide  (C7H15NO, CAS 3418-05-1)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        nMethylhexanamide;
+formula     C7H15NO;
+CAS         3418-05-1;
+InChIKey    RSPBQSYWXAROOO-UHFFFAOYSA-N;
+MW          129.203;      // g/mol
+Tc          644.20;      // K
+Pc          30.390;      // bar
+omega       0.6375;      // -
+Tb          463.80;      // K
+HvapTb      44358.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (2.674 0.71704 -0.0003869 7.356e-08);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2; count 4; } { group CONHCH3; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 4; } { group CONHCH3; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group CH2; count 4; } { group CdO; count 1; } { group NH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "hexanamide, n-methyl" "n-methylcaproamide" "n-methyl hexanamide" "n-methyl-hexanamide" "hexanamide, n-methyl-" "n-methyl hexanoyl amine" "caproamide, n-methyl- (4ci)" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -246920.0;      // J/mol ideal-gas
+    s_298     496.03;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-31470.0"; }
+}

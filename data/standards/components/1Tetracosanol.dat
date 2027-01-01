@@ -1,0 +1,108 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1-Tetracosanol  (C24H50O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        1Tetracosanol;
+formula     C24H50O;
+CAS         506-51-4;
+InChIKey    TYWMIZZBOVGFOV-UHFFFAOYSA-N;
+MW          354.663;      // g/mol
+Tc          907.28;      // K
+Pc          8.500;      // bar
+omega       0.7991;      // -
+Tb          739.59;      // K
+HvapTb      61713.9;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.4119333  1968.7485  -161.6);
+    Trange        (360.0  759.6);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1094.3014 -0.9120094 0.00027441384);
+    Trange        (360.0  739.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  6.295396  0.00138489  0);
+    Trange        (360.0  739.6);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -14.011335;
+        B     3260.2285;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  360.0;
+        Tmax  739.6;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.3040616;
+        D     -0.00142952;
+        E     0;
+        Tmin  360.0;
+        Tmax  739.6;
+    }
+}
+surfaceTension
+{
+    A     0.055819986;
+    B     0;
+    Tc    1137.83;
+    n     2.21332;
+    Tmin  360.0;
+    Tmax  739.6;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-92.112486 2.6574888 -0.0016064888 3.841932e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -685943.0;      // J/mol ideal gas
+    s_298     1140.950;      // J/(mol K) absolute
+    vaporisation { dH_298 149411.0; }
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2; count 23; } { group OH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 23; } { group OH_p; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH2; count 23; } { group OH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "tetracosan-1-ol" "lignoceryl alcohol" "n-tetracosanol" "lignocerol" "tetracosanol" "tetracosyl alcohol" "lignoceric alcohol" "lignoceryl alkohol" "1- paragraph signthorne(r)ea (1/4)" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence project; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    dH_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

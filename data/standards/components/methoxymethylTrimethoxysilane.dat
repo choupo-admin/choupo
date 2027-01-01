@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: (methoxymethyl)trimethoxysilane  (C5H14O4Si, CAS 22859-36-5)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        methoxymethylTrimethoxysilane;
+formula     C5H14O4Si;
+CAS         22859-36-5;
+InChIKey    IBMUMCCOQRVIMN-UHFFFAOYSA-N;
+jobackIncomplete   true;   // group atoms do not close the formula
+MW          166.248;      // g/mol 
+// no Joback value: the groups below do not cover the whole molecule
+groups
+{
+    unifac ( { group CH2; count 1; } { group CH3O; count 4; } { group Si; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group CH3; count 4; } { group CH2; count 1; } { group O; count 4; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "trimethoxy(methoxymethyl)silane" "methyl (trimethoxysilylmethyl) ether" "ether, methyl (trimethoxysilylmethyl)" "silane,trimethoxy(methoxymethyl)-" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

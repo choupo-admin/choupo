@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,1'-diphenyldiethyl ether  (C16H18O, CAS 93-96-9)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        11DiphenyldiethylEther;
+formula     C16H18O;
+CAS         93-96-9;
+InChIKey    WXAVSTZWKNIWCN-UHFFFAOYSA-N;
+MW          226.319;      // g/mol
+Tc          877.13;      // K
+Pc          22.828;      // bar
+omega       0.5833;      // -
+Tb          640.58;      // K
+HvapTb      57396.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-57.33 1.31464 -0.0008044 1.744e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 2; } { group ACH; count 10; } { group AC; count 1; } { group ACCH; count 1; } { group CH-O; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group ACH; count 10; } { group AC; count 1; } { group ACCH; count 1; } { group CH-O; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group CH; count 2; } { group dCH_ring; count 10; } { group dC_ring; count 2; } { group O; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1-(1-phenylethoxy)ethylbenzene" "bis(alpha-phenylethyl) ether" "ether, bis(.alpha.-methylbenzyl)" "alpha-methylbenzyl ether" "benzene, 1,1'-(oxydiethylidene)bis-" "alpha-methyl benzyl ether" "bis(alpha-phenylethyl)ether" "bis(alpha-methylbenzyl) ether" "ether, bis(alpha-methylbenzyl)" "1,1'-(oxydiethylidene)bisbenzene" ".alpha.-methyl benzyl ether" "bis(.alpha.-phenylethyl) ether" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -43290.0;      // J/mol ideal-gas
+    s_298     558.62;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence indicative; notes "Joback runs 40-60 K high here"; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=198780.0"; }
+}

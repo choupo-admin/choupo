@@ -1,0 +1,108 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Ethyl 2,3-dibromo-propionate  (C5H8Br2O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        ethyl23Dibromopropionate;
+formula     C5H8Br2O2;
+CAS         3674-13-3;
+InChIKey    OENICUBCLXKLJQ-UHFFFAOYSA-N;
+MW          259.925;      // g/mol
+Tc          718.32;      // K
+Pc          41.785;      // bar
+omega       0.6281;      // -
+Tb          503.93;      // K
+HvapTb      51320.4;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.6641746  2055.8334  -62.6198);
+    Trange        (200.0  523.9);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (2253.6065 -1.7280886 0.00053342138);
+    Trange        (200.0  503.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.1912456  0.00117601  0);
+    Trange        (200.0  503.9);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -12.616943;
+        B     2196.4751;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  503.9;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.9141752;
+        D     -0.00104314;
+        E     0;
+        Tmin  200.0;
+        Tmax  503.9;
+    }
+}
+surfaceTension
+{
+    A     0.070246879;
+    B     0;
+    Tc    775.28;
+    n     1.19384;
+    Tmin  200.0;
+    Tmax  503.9;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (23.740795 0.55863904 -0.00036538624 9.2946304e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -446269.5;      // J/mol ideal gas
+    s_298     500.071;      // J/(mol K) absolute
+    vaporisation { dH_298 63908.0; }
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2; count 2; } { group CH; count 1; } { group Br; count 2; } { group COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 2; } { group CH; count 1; } { group Br; count 2; } { group COO; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH2; count 2; } { group CH; count 1; } { group Br; count 2; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "ethyl 2,3-bis(bromanyl)propanoate" "ethyl 2,3-dibromopropanoate" "propanoic acid, 2,3-dibromo-, ethyl ester" "ethyl alpha,beta-dibromopropionate" "propionic acid, 2,3-dibromo-, ethyl ester" "propionic acid, 2,3-dibromo-, ethyl ester (6ci,7ci,8ci)" "ethyl-2,3-dibromopropionate" "2,3-dibromopropionic acid ethyl ester" "ethyl .alpha.,.beta.-dibromopropionate" "2,3-dibromo-propionic acid ethyl ester" "propanoic acid,3-dibromo-, ethyl ester" "propionic acid,3-dibromo-, ethyl ester" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    dH_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

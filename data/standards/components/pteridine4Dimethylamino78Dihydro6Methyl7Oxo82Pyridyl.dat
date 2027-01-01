@@ -1,0 +1,27 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pteridine, 4-dimethylamino-7,8-dihydro-6-methyl-7-oxo-8-(2-pyridyl)-  (C14H14N6O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        pteridine4Dimethylamino78Dihydro6Methyl7Oxo82Pyridyl;
+formula     C14H14N6O;
+InChIKey    AKNXRATZFDFGDS-UHFFFAOYSA-N;
+MW          282.307;      // g/mol
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -17.790422;
+        B     4792.8506;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  550.0;
+    }
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+}

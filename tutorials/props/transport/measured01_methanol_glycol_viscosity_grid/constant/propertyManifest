@@ -21,8 +21,8 @@ propertyManifest
     pins
     {
         "chemistry/aceticAcid-dissolution.dat"  "d4ba48829ce261df83d2cfc7f7661e1cd42d3020e0c1b87a1de5a611c4e29f72";
-        "components/ethyleneGlycol.dat"  "efc100a4c6de53077571baf09f219b0ca2adcb7127f32e89ddd10872c9c1a595";
-        "components/methanol.dat"  "a839408190a55d25f799bbf24bbe6f98b7fadbe390570d3223b2771b81b2ef4a";
+        "components/ethyleneGlycol.dat"  "6c676b7a86bea6cb4d65163b3b4987b0ed39a7227687b66ea78e66138973d509";
+        "components/methanol.dat"  "b2b57ca64a372a4de8475c998e9bde0a3e263f6864bf901bd1221668cc6bb3f8";
         "parameters/Henry/"  "relevant:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855";
         "parameters/solution/"  "relevant:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855";
     }

@@ -1,0 +1,70 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 9-ethyl-2,3,4,5,6,7,8,9-octahydro-1H-carbazole  (C14H21N)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        9Ethyl23456789Octahydro1HCarbazole;
+formula     C14H21N;
+InChIKey    SWLCQXGMRXJVKP-UHFFFAOYSA-N;
+MW          203.329;      // g/mol
+Tc          841.42;      // K
+Pc          25.303;      // bar
+omega       0.6298;      // -
+Tb          613.86;      // K
+HvapTb      56745.7;      // J/mol
+Tm          316.00;      // K
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.1517062  2185.285  -86.773);
+    Trange        (316.0  633.9);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1237.1318 -0.90604984 0.00025579315);
+    Trange        (316.0  613.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.4700217  0.00143887  0);
+    Trange        (316.0  613.9);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -14.918623;
+        B     3321.0127;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  316.0;
+        Tmax  613.9;
+    }
+}
+surfaceTension
+{
+    A     0.053311218;
+    B     0;
+    Tc    944.40;
+    n     1.2663;
+    Tmin  316.0;
+    Tmax  613.9;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    Tm { origin measured; source "doi:10.1021/acs.jced.5b00679"; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

@@ -1,0 +1,30 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1-Iodo-2,5-pyrrolidinedione  (C4H4INO2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        1Iodo25Pyrrolidinedione;
+formula     C4H4INO2;
+InChIKey    LQZMLBORDGWNPD-UHFFFAOYSA-N;
+MW          224.985;      // g/mol
+Tc          988.05;      // K
+Pc          53.435;      // bar
+omega       0.4918;      // -
+Tb          662.87;      // K
+HvapTb      52447.5;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.6447764  2124.0045  -79.1977);
+    Trange        (480.0  682.9);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+}

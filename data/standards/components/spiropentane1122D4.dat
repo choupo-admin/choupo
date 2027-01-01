@@ -1,0 +1,24 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: spiropentane-1,1,2,2-d4  (C5H4D4, CAS 14996-50-0)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        spiropentane1122D4;
+formula     C5H4D4;
+CAS         14996-50-0;
+InChIKey    OGNAOIGAPPSUMG-LNLMKGTHSA-N;
+jobackIncomplete   true;   // group atoms do not close the formula
+MW          72.143;      // g/mol 
+// no Joback value: the groups below do not cover the whole molecule
+groups
+{
+    unifac ( { group CH2; count 4; } { group C; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group c-CH2; count 4; } { group c-C; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2_ring; count 4; } { group C_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1,1,2,2-tetradeuteriospiro[2.2]pentane" "4,4,5,5-tetradeuteriospiro[2.2]pentane" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

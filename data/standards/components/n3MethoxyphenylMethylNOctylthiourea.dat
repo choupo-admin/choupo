@@ -1,0 +1,37 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: N -[(3-methoxyphenyl)methyl]-N ′-octylthiourea  (C17H28N2OS)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        n3MethoxyphenylMethylNOctylthiourea;
+formula     C17H28N2OS;
+InChIKey    PCVKRDDLUYQODM-UHFFFAOYSA-N;
+MW          308.484;      // g/mol
+Tc          927.61;      // K
+Pc          15.093;      // bar
+omega       0.9841;      // -
+Tb          735.36;      // K
+HvapTb      70335.8;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.0072103  2356.7902  -146.385);
+    Trange        (360.0  755.4);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1354.1874 -1.1849232 0.00037032301);
+    Trange        (360.0  735.4);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+}

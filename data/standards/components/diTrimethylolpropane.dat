@@ -1,0 +1,47 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3,3,7,7-tetrakis(hydroxymethyl)-5-oxanonane  (C12H26O5)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        diTrimethylolpropane;
+formula     C12H26O5;
+CAS         23235-61-2;
+InChIKey    WMYINDVYGQKYMI-UHFFFAOYSA-N;
+MW          250.335;      // g/mol
+surfaceTension
+{
+    A     0.10719968;
+    B     0;
+    Tc    1153.85;
+    n     2.81708;
+    Tmin  430.0;
+    Tmax  550.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-10.302 1.46824 -0.0009832 2.598e-07);
+    Trange        (200 1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -1049650.0;      // J/mol ideal-gas
+    s_298     760.5;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group CH3; count 2; } { group CH2; count 7; } { group C; count 2; } { group OH; count 4; } { group CH2O; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 7; } { group C; count 2; } { group OH_p; count 4; } { group CH2O; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group CH2; count 8; } { group C; count 2; } { group OH; count 4; } { group O; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2-[2,2-bis(hydroxymethyl)butoxymethyl]-2-ethyl-propane-1,3-diol" "2,2'-(oxydimethanediyl)bis(2-ethylpropane-1,3-diol)" "ditrimethylolpropane" "1,3-propanediol, 2,2'-(oxybis(methylene))bis(2-ethyl-" "1,3-propanediol, 2,2'-[oxybis(methylene)]bis[2-ethyl-" "2-ethyl-1h-imidazole-4-carboxylate" "2,2'-oxybis(methylene)bis(2-ethyl-1,3-propanediol)" "2,2'-(oxybis(methylene))bis(2-ethylpropane-1,3-diol)" "2-[2,2-bis(hydroxymethyl)butoxymethyl]-2-ethylpropane-1,3-diol" "2,2 inverted exclamation marka-oxybis(methylene)bis(2-ethyl-1,3-propanediol)" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-596440.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

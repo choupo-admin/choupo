@@ -1,0 +1,75 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: benzene, 1-bromo-4-(1-hydroxy-2-isopropylamino)ethyl-  (C11H16BrNO)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        benzene1Bromo41Hydroxy2IsopropylaminoEthyl;
+formula     C11H16BrNO;
+InChIKey    SLAJIRWOQJXNHK-UHFFFAOYSA-N;
+MW          258.159;      // g/mol
+Tc          788.67;      // K
+Pc          31.992;      // bar
+omega       1.1678;      // -
+Tb          604.51;      // K
+HvapTb      65576.0;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.6229053  2274.4087  -111.915);
+    Trange        (200.0  624.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.6606402  0.00124936  0);
+    Trange        (200.0  604.5);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -17.321114;
+        B     4342.6719;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  604.5;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.9330658;
+        D     -0.00017611;
+        E     0;
+        Tmin  200.0;
+        Tmax  604.5;
+    }
+}
+surfaceTension
+{
+    A     0.061396073;
+    B     0;
+    Tc    930.02;
+    n     1.24626;
+    Tmin  200.0;
+    Tmax  604.5;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

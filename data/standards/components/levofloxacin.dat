@@ -1,0 +1,15 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: levofloxacin  (C18H20FN3O4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        levofloxacin;
+formula     C18H20FN3O4;
+InChIKey    GSDSWSVVBLHKDQ-JTQLQIEISA-N;
+MW          361.373;      // g/mol
+Tm          503.60;      // K
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tm { origin measured; source "doi:10.1016/j.jct.2016.10.010"; }
+}

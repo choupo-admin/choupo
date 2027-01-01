@@ -1,0 +1,70 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: benzofuran-2-carboxylic acid  (C9H6O3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        benzofuran2CarboxylicAcid;
+formula     C9H6O3;
+InChIKey    OFFSPAZVIVZPHU-UHFFFAOYSA-N;
+MW          162.144;      // g/mol
+Tc          847.91;      // K
+Pc          44.326;      // bar
+omega       0.8308;      // -
+Tb          611.25;      // K
+HvapTb      66741.6;      // J/mol
+Tm          469.80;      // K
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.5511507  2214.3363  -124.095);
+    Trange        (469.8  631.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.045007  0.00166983  0);
+    Trange        (469.8  611.3);
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.8196108;
+        D     -0.00012371;
+        E     0;
+        Tmin  469.8;
+        Tmax  611.3;
+    }
+}
+surfaceTension
+{
+    A     0.057214976;
+    B     0;
+    Tc    940.39;
+    n     0.826081;
+    Tmin  469.8;
+    Tmax  611.3;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-23.383619 0.82459486 -0.00063942718 1.9689914e-07);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    Tm { origin measured; source "doi:10.1016/j.jct.2016.02.008"; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

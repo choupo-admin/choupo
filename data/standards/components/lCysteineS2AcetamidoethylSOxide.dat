@@ -1,0 +1,20 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: L-Cysteine, S-(2-acetamidoethyl)-S-oxide-  (C7H14N2O4S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        lCysteineS2AcetamidoethylSOxide;
+formula     C7H14N2O4S;
+InChIKey    KVCUBTNZMDHYAV-TZKMECQKSA-N;
+MW          222.259;      // g/mol
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (41.432267 0.75755153 -0.00034077342 1.8875198e-08);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

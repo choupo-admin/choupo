@@ -1,0 +1,38 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: oxymetholone  (C21H32O3, CAS 434-07-1)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        oxymetholone;
+formula     C21H32O3;
+CAS         434-07-1;
+InChIKey    ICMWWNHDUZJFDW-UHFFFAOYSA-N;
+MW          332.484;      // g/mol 
+// Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-316.82 3.17286 -0.0029843 1.2033e-06);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 3; } { group CH2; count 7; } { group CH; count 4; } { group C; count 3; } { group CH=C; count 1; } { group OH; count 2; } { group CH2CO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 3; } { group CH=C; count 1; } { group CH2CO; count 1; } { group c-CH2; count 7; } { group c-CH; count 4; } { group c-C; count 3; } { group OH_s; count 1; } { group OH_t; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 3; } { group dCH; count 1; } { group CH2_ring; count 8; } { group CH_ring; count 4; } { group C_ring; count 3; } { group dC_ring; count 1; } { group OH; count 2; } { group CdO_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "10,13,17-trimethyl-17-oxidanyl-2-(oxidanylmethylidene)-1,4,5,6,7,8,9,11,12,14,15,16-dodecahydrocyclopenta[a]phenanthren-3-one" "17-hydroxy-2-(hydroxymethylidene)-17-methylandrostan-3-one" "(5alpha,17beta)-17-hydroxy-2-(hydroxymethylidene)-17-methylandrostan-3-one" "17-hydroxy-2-(hydroxymethylidene)-10,13,17-trimethyl-1,4,5,6,7,8,9,11,12,14,15,16-dodecahydrocyclopenta[a]phenanthren-3-one" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -597800.0;      // J/mol ideal-gas
+    s_298     788.89;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-81930.0"; }
+}

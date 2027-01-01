@@ -1,0 +1,47 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1-Methyl-l-histidine  (C7H11N3O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        1MethylLHistidine;
+formula     C7H11N3O2;
+InChIKey    BRMWTNUJHUMWMS-LURJTMIESA-N;
+MW          169.184;      // g/mol
+Tc          910.97;      // K
+Pc          44.922;      // bar
+omega       1.0650;      // -
+Tb          675.89;      // K
+HvapTb      63409.4;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.0063517  2207.5596  -124.093);
+    Trange        (200.0  695.9);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-0.55380186 0.81845929 -0.00047269851 8.8137261e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -252838.0;      // J/mol ideal gas
+    s_298     553.253;      // J/(mol K) absolute
+    vaporisation { dH_298 107310.0; }
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    dH_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+}

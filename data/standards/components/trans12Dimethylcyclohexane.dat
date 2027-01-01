@@ -8,6 +8,7 @@
 
 name        trans12Dimethylcyclohexane;
 CAS         6876-23-9;
+InChIKey    KVZJLSYJROEPSQ-HTQZYQBOSA-N;
 formula     C8H16;      // counted from the ChemSep v8.3 structure formula "-CH(CH3)CH(CH3)(CH2)4-" (derived 2026-09-03; reproduces MW to 0.003 %)
 reviewStatus interim;
 MW          112.2126;      // kg/kmol [origin=ChemSep v8.3]
@@ -123,8 +124,19 @@ source
     review        { state pending; reviewer unassigned; }
 }
 
+surfaceTension
+{
+    A     0.074012587;
+    B     0;
+    Tc    596.30;
+    n     1.57549;
+    Tmin  200.0;
+    Tmax  395.9;
+}
+
 provenance
 {
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
     uniquac
     {
         origin        definition;

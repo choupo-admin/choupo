@@ -1,0 +1,73 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 7-hydroxy-2H-chromen-2-one  (C9H6O3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        7Hydroxycoumarin;
+formula     C9H6O3;
+CAS         93-35-6;
+InChIKey    ORHBXUUXSCNDEV-UHFFFAOYSA-N;
+MW          162.144;      // g/mol
+Tc          873.35;      // K
+Pc          48.360;      // bar
+omega       0.7699;      // -
+Tb          620.26;      // K
+HvapTb      68375.7;      // J/mol
+Tm          503.74;      // K
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.6232336  2296.7206  -122.864);
+    Trange        (503.7  640.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.158989  0.00154873  0);
+    Trange        (503.7  620.3);
+}
+surfaceTension
+{
+    A     0.062681845;
+    B     0;
+    Tc    954.24;
+    n     0.728368;
+    Tmin  503.7;
+    Tmax  620.3;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-21.546703 0.75981826 -0.00058919655 1.8143159e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -341540.0;      // J/mol ideal-gas
+    s_298     366.54;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group CH=CH; count 1; } { group ACH; count 3; } { group AC; count 2; } { group ACOH; count 1; } { group COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH=CH; count 1; } { group ACH; count 3; } { group AC; count 2; } { group ACOH; count 1; } { group COO; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group dCH_ring; count 5; } { group dC_ring; count 3; } { group OH_phenol; count 1; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "7-oxidanylchromen-2-one" "umbelliferone" "hydrangin" "skimmetin" "skimmetine" "7-oxycoumarin" "7-hydroxycoumarine" "umbelliferon" "hydrangine" "coumarin, 7-hydroxy-" "2h-1-benzopyran-2-one, 7-hydroxy-" "7-hydroxy-2h-1-benzopyran-2-one" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    Tm { origin measured; source "doi:10.1016/j.jct.2011.04.015"; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-226790.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

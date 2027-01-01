@@ -1,0 +1,37 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Disperse violet 4  (C15H12N2O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        disperseViolet4;
+formula     C15H12N2O2;
+InChIKey    ICVRBKCRXNVOJC-UHFFFAOYSA-N;
+MW          252.273;      // g/mol
+Tc          787.89;      // K
+Pc          31.633;      // bar
+omega       1.1693;      // -
+Tb          604.44;      // K
+HvapTb      32598.3;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (2.6265135  1473.7738  -42.1037);
+    Trange        (200.0  624.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.8683628  0.00075264  0);
+    Trange        (200.0  604.4);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+}

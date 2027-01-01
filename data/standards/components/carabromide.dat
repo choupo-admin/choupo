@@ -1,0 +1,92 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Diethylbromoacetamide  (C6H12BrNO)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        carabromide;
+formula     C6H12BrNO;
+CAS         511-70-6;
+InChIKey    ACEYAMOAGUDVAQ-UHFFFAOYSA-N;
+MW          194.072;      // g/mol
+Tc          764.89;      // K
+Pc          39.755;      // bar
+omega       0.6359;      // -
+Tb          539.33;      // K
+HvapTb      58401.8;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.8163778  2206.7253  -80.6181);
+    Trange        (350.0  559.3);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -14.144833;
+        B     3060.1914;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  350.0;
+        Tmax  539.3;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.8358002;
+        D     -0.00063259;
+        E     0;
+        Tmin  350.0;
+        Tmax  539.3;
+    }
+}
+surfaceTension
+{
+    A     0.051455048;
+    B     0;
+    Tc    829.74;
+    n     0.815021;
+    Tmin  350.0;
+    Tmax  539.3;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-3.1774756 0.71391694 -0.00043620209 1.0136881e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -228380.0;      // J/mol ideal-gas
+    s_298     480.18;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group CH3; count 2; } { group CH2; count 2; } { group C; count 1; } { group Br; count 1; } { group CONH2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 2; } { group C; count 1; } { group Br; count 1; } { group CONH2; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group CH2; count 2; } { group C; count 1; } { group Br; count 1; } { group CdO; count 1; } { group NH2; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2-bromanyl-2-ethyl-butanamide" "neuronal" "carbromide" "diethylbromoacetamide" "butanamide, 2-bromo-2-ethyl-" "butyramide, 2-bromo-2-ethyl-" "2-bromo-2-ethylbutyramide" "2-ethyl-2-bromobutyramide" "2-bromo-2,2-diethylacetamide" "2-bromo-2-ethylbutanamide" "bromodiethylacetamide" "butanamide,2-bromo-2-ethyl-" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-45670.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

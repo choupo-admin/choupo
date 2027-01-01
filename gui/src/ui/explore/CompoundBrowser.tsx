@@ -41,7 +41,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Badge, Box, Button, Chip, CloseButton, Group, ScrollArea, Stack, Text, TextInput, Tooltip, UnstyledButton } from "@mantine/core";
 import { IconArrowRight, IconFlask } from "@tabler/icons-react";
 
-import { predictedIndex, searchPredicted, type PredictedIndex } from "../../case/predictedCatalogue.js";
+import { packagedIndex, searchPackaged, type PackagedIndex } from "../../case/componentPackages.js";
 import { CATALOGUE, DATA_LOCAL_CATALOGUE, type ComponentMeta, formulaIfDistinct, searchCatalogue } from "../../case/catalogue.js";
 import { FIRST_PATH } from "../../cases/tutorials.js";
 import { familyOf, familyRank, type Family } from "../../case/family.js";
@@ -243,7 +243,7 @@ export function CompoundBrowser({
    *  stays "use it in the current task"; the two never compete, because one
    *  changes the SET and the other changes nothing. */
   onInspect?: (name: string) => void;
-  /** fetch the record of a compound of the predicted catalogue, before it joins the SET */
+  /** fetch the record of a compound read one at a time, before it joins the SET */
   onPredicted?: (name: string) => Promise<void>;
   /** "what unlocks next" — a structural fact shown under the SET chips
    *  (EXPLORER-ux-redesign §4); null when nothing further unlocks. */
@@ -339,20 +339,20 @@ export function CompoundBrowser({
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [q, filter, localNames, noUnifacOnly],
   );
-  //  The predicted catalogue: tens of thousands of compounds, so it is searched
+  //  The records the page does not carry: tens of thousands of compounds, so it is searched
   //  and never listed.  The index is read the first time a search needs it.
-  const [predicted, setPredicted] = useState<PredictedIndex | null>(null);
+  const [predicted, setPredicted] = useState<PackagedIndex | null>(null);
   const [predictedError, setPredictedError] = useState("");
   const wantPredicted = !!onPredicted && q.trim().length >= 3;
   useEffect(() => {
     if (!wantPredicted || predicted) return;
     let live = true;
-    predictedIndex().then((i) => { if (live) { setPredicted(i); setPredictedError(""); } },
+    packagedIndex().then((i) => { if (live) { setPredicted(i); setPredictedError(""); } },
       (e: unknown) => { if (live) setPredictedError(e instanceof Error ? e.message : String(e)); });
     return () => { live = false; };
   }, [wantPredicted, predicted]);
   const predictedHits = useMemo(() => wantPredicted && predicted
-    ? searchPredicted(predicted.rows, q, new Set([...stdNames, ...localNames, ...DATA_LOCAL_CATALOGUE.map((m) => m.name)]))
+    ? searchPackaged(predicted.rows, q, new Set([...stdNames, ...localNames, ...DATA_LOCAL_CATALOGUE.map((m) => m.name)]))
     : { hits: [], total: 0 }, [wantPredicted, predicted, q, stdNames, localNames]);
   const addPredicted = (name: string) => {
     onPredicted?.(name).then(() => { setPredictedError(""); onAdd(name); },
@@ -434,7 +434,7 @@ export function CompoundBrowser({
             )}
             {m.origin === "predicted" && (
               <Tooltip withArrow multiline w={250}
-                label="From the predicted catalogue: each block of the record says whether it is measured or predicted. For screening, not for a final design.">
+                label="Values from the prediction methods: the record states the origin and the confidence of each. For screening, not for a final design.">
                 <Badge size="xs" variant="light" color="orange">predicted</Badge>
               </Tooltip>
             )}
@@ -624,25 +624,24 @@ export function CompoundBrowser({
           {(q.trim().length > 0 || showDataLocal) && dataLocalResults.map((m) => renderRow(m, "dataLocal-"))}
           {predictedHits.total > 0 && (
             <Box mt={8} data-section="predicted">
-              <Text size="xs" fw={700} c="orange.6">
-                predicted catalogue: for screening ({predictedHits.total > predictedHits.hits.length
+              <Text size="xs" fw={700} c="dimmed">
+                more components, with predicted values ({predictedHits.total > predictedHits.hits.length
                   ? `first ${predictedHits.hits.length} of ${predictedHits.total}` : predictedHits.total})
               </Text>
-              {predictedHits.hits.map(([name, formula, , title, reviewed]) => (
-                <UnstyledButton key={`predicted-${name}`} onClick={() => (reviewed ? add(reviewed) : addPredicted(name))}
-                  title={reviewed ? `${title || name}: reviewed record ${reviewed}` : title || name} className="choupo-compound-row"
+              {predictedHits.hits.map(([name, formula, , title]) => (
+                <UnstyledButton key={`predicted-${name}`} onClick={() => addPredicted(name)}
+                  title={title || name} className="choupo-compound-row"
                   style={{ display: "block", width: "100%", padding: "3px 6px", borderRadius: 4 }}>
                   <Group justify="space-between" gap={6} wrap="nowrap">
                     <Text size="xs" truncate>{title || name}<Text span c="dimmed" size="xs">{" "}{formula}</Text></Text>
-                    {reviewed ? <Badge size="xs" variant="light" color="teal">= {reviewed}</Badge>
-                      : <Badge size="xs" variant="light" color="orange">predicted</Badge>}
+                    <Badge size="xs" variant="light" color="orange">predicted</Badge>
                   </Group>
                 </UnstyledButton>
               ))}
             </Box>
           )}
           {wantPredicted && predictedError && (
-            <Text size="xs" c="red.6" mt={6}>predicted catalogue not read: {predictedError}</Text>
+            <Text size="xs" c="red.6" mt={6}>component packages not read: {predictedError}</Text>
           )}
           {nothing && (
             <Stack gap={6} align="center" mt="sm">

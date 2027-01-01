@@ -1,0 +1,31 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Naphthalene, 1-(N-n-propyl)amidinomethyl-  (C15H18N2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        naphthalene1NNPropylAmidinomethyl;
+formula     C15H18N2;
+InChIKey    DZXPANOYWPGPTA-UHFFFAOYSA-N;
+MW          226.323;      // g/mol
+Tb          732.12;      // K
+HvapTb      66605.4;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.8651713  2294.8549  -137.512);
+    Trange        (200.0  752.1);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1456.3772 -1.2879159 0.00042022241);
+    Trange        (200.0  732.1);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+}

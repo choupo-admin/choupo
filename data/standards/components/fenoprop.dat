@@ -1,0 +1,85 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-(2,4,5-trichlorophenoxy)propanoic acid  (C9H7Cl3O3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        fenoprop;
+formula     C9H7Cl3O3;
+CAS         93-72-1;
+InChIKey    ZLSWBLPERHFHIS-UHFFFAOYSA-N;
+MW          269.502;      // g/mol
+Tc          812.95;      // K
+Pc          29.959;      // bar
+omega       0.9699;      // -
+Tb          612.81;      // K
+HvapTb      63217.6;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.4667921  2263.2708  -105.468);
+    Trange        (460.0  632.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.4991299  0.00127963  0);
+    Trange        (460.0  612.8);
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.8727474;
+        D     -0.00049703;
+        E     0;
+        Tmin  460.0;
+        Tmax  612.8;
+    }
+}
+surfaceTension
+{
+    A     0.0540657;
+    B     0;
+    Tc    942.78;
+    n     1.11306;
+    Tmin  460.0;
+    Tmax  612.8;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (29.786655 0.88412449 -0.00065184042 1.8880297e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -561960.0;      // J/mol ideal-gas
+    s_298     536.78;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group ACH; count 2; } { group AC; count 1; } { group CH-O; count 1; } { group COOH; count 1; } { group ACCl; count 3; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group ACH; count 2; } { group AC; count 1; } { group CH-O; count 1; } { group COOH; count 1; } { group ACCl; count 3; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH; count 1; } { group dCH_ring; count 2; } { group dC_ring; count 4; } { group Cl; count 3; } { group O; count 1; } { group COOH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2-[2,4,5-tris(chloranyl)phenoxy]propanoic acid" "silvex" "2-(2,4,5-trichlorophenoxy)propionic acid" "double strength" "fenormone" "propon" "kuran" "color-set" "aqua-vex" "sta-fast" "2,4,5-tp" "fruitone t" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-378720.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

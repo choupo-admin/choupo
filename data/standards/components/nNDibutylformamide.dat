@@ -1,0 +1,99 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: N,N-dibutylformamide  (C9H19NO)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        nNDibutylformamide;
+formula     C9H19NO;
+CAS         761-65-9;
+InChIKey    NZMAJUHVSZBJHL-UHFFFAOYSA-N;
+MW          157.257;      // g/mol 
+// no Joback value: the groups below do not cover the whole molecule
+Tc          701.97;      // K
+Pc          24.752;      // bar
+omega       0.6671;      // -
+Tb          515.91;      // K
+HvapTb      50202.2;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.1365928  1732.0574  -96.6162);
+    Trange        (220.0  535.9);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1149.6825 -1.0266716 0.00035574966);
+    Trange        (220.0  515.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.3213165  0.00151023  0);
+    Trange        (220.0  515.9);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -12.548863;
+        B     2015.599;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  220.0;
+        Tmax  515.9;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.4290056;
+        D     -0.00152922;
+        E     0;
+        Tmin  220.0;
+        Tmax  515.9;
+    }
+}
+surfaceTension
+{
+    A     0.057110813;
+    B     0;
+    Tc    793.71;
+    n     1.39964;
+    Tmin  220.0;
+    Tmax  515.9;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-25.962623 1.006592 -0.00060036853 1.3722743e-07);
+    Trange        (298.15  1000);
+}
+groups
+{
+    unifac ( { group CH3; count 2; } { group CH2; count 4; } { group CONCH3CH2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 4; } { group HCON_CH2_2; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group CH2; count 6; } { group N; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "n,n-dibutylmethanamide" "formamide, n,n-dibutyl-" "dibutylformamide" "n,n-di-n-butylformamide" "formamide, n,n-di-n-butyl-" "formamide, dibutyl-" "n-formyldibutylamine" "formamide,n-dibutyl-" "n,n-di-butylformamide" "formamide,n-di-n-butyl-" "dibutylamid kyseliny mravenci" "u184" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin fitted; method "law fitted to published measurements"; source "doi:10.1021/je400803f"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

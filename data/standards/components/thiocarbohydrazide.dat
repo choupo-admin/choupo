@@ -1,0 +1,44 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: thiocarbohydrazide  (CH6N4S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        thiocarbohydrazide;
+formula     CH6N4S;
+InChIKey    LJTFFORYSFGNCT-UHFFFAOYSA-N;
+MW          106.147;      // g/mol
+Tc          851.07;      // K
+Pc          66.857;      // bar
+omega       0.6802;      // -
+Tb          582.33;      // K
+HvapTb      66969.4;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.9244846  2345.4508  -105.494);
+    Trange        (200.0  602.3);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1900.5206 -2.4911265 0.0011443242);
+    Trange        (200.0  582.3);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (31.54553 0.29828802 -6.4179189e-05 -4.6295442e-08);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

@@ -1,0 +1,92 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,2-Naphthalenediol  (C10H8O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        naphthalene12Diol;
+formula     C10H8O2;
+CAS         574-00-5;
+InChIKey    NXPPAOGUKPJVDI-UHFFFAOYSA-N;
+MW          160.172;      // g/mol
+Tc          884.16;      // K
+Pc          58.809;      // bar
+omega       0.8497;      // -
+Tb          627.01;      // K
+HvapTb      63754.8;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.3242245  2201.6739  -117.187);
+    Trange        (340.0  647.0);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1593.0199 -1.335554 0.00041599476);
+    Trange        (340.0  627.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.2146854  0.00137863  0);
+    Trange        (340.0  627.0);
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.8174862;
+        D     -1.894e-05;
+        E     0;
+        Tmin  340.0;
+        Tmax  627.0;
+    }
+}
+surfaceTension
+{
+    A     0.058673013;
+    B     0;
+    Tc    964.63;
+    n     0.78328;
+    Tmin  340.0;
+    Tmax  627.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-89.39 1.1804 -0.00120084 4.806e-07);
+    Trange        (200 1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -176750.0;      // J/mol ideal-gas
+    s_298     383.15;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group ACH; count 6; } { group AC; count 2; } { group ACOH; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 6; } { group AC; count 2; } { group ACOH; count 2; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group dCH_ring; count 6; } { group dC_ring; count 4; } { group OH_phenol; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1,2-dihydroxynaphthalene" "1,2-naphthalenediol" "beta-naphthohydroquinone" "naphthalenediol" "1,2-naphthohydroquinone" "naphthalene-12-diol" "67293-06-5 ((monohydrate)" "d1n" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-56860.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

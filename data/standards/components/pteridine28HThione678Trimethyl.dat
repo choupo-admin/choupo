@@ -1,0 +1,38 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pteridine-2(8H)-thione, 6,7,8-trimethyl-  (C9H10N4S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        pteridine28HThione678Trimethyl;
+formula     C9H10N4S;
+InChIKey    NDOGLVKCNLAMGM-UHFFFAOYSA-N;
+MW          206.267;      // g/mol
+Tb          732.58;      // K
+HvapTb      60972.1;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.6293659  2212.6723  -121.956);
+    Trange        (200.0  752.6);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -17.143179;
+        B     4436.834;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  732.6;
+    }
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+}

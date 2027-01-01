@@ -1,0 +1,51 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 5-methyl-1,2,4-triazolo[3,4-b]benzothiazole  (C9H7N3S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        5Methyl124Triazolo34BBenzothiazole;
+formula     C9H7N3S;
+InChIKey    DQJCHOQLCLEDLL-UHFFFAOYSA-N;
+MW          189.236;      // g/mol
+Tc          989.59;      // K
+Pc          48.971;      // bar
+omega       0.6794;      // -
+Tb          692.15;      // K
+HvapTb      59692.1;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.8040018  2216.6912  -108.544);
+    Trange        (470.0  712.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.2984798  0.00136799  0);
+    Trange        (470.0  692.1);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -14.278268;
+        B     3114.4355;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  470.0;
+        Tmax  692.1;
+    }
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+}

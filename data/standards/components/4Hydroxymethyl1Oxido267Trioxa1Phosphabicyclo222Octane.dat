@@ -1,0 +1,36 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4-(hydroxymethyl)-1-oxido-2,6,7-trioxa-1-phosphabicyclo[2.2.2]octane  (C5H9O5P)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        4Hydroxymethyl1Oxido267Trioxa1Phosphabicyclo222Octane;
+formula     C5H9O5P;
+InChIKey    YASRHLDAFCMIPB-UHFFFAOYSA-N;
+MW          180.096;      // g/mol
+Tb          706.22;      // K
+HvapTb      62490.7;      // J/mol
+Tm          485.29;      // K
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.8869004  2301.6577  -113.188);
+    Trange        (485.3  726.2);
+}
+surfaceTension
+{
+    A     0.067404013;
+    B     0;
+    Tc    1086.49;
+    n     1.18507;
+    Tmin  485.3;
+    Tmax  706.2;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    Tm { origin measured; source "doi:10.1021/je4009816"; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+}

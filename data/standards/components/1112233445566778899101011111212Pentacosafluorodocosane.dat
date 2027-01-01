@@ -1,0 +1,68 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,1,1,2,2,3,3,4,4,5,5,6,6,7,7,8,8,9,9,10,10,11,11,12,12-pentacosafluorodocosane  (C22H21F25)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        1112233445566778899101011111212Pentacosafluorodocosane;
+formula     C22H21F25;
+InChIKey    YRBYBKZFEDWCDZ-UHFFFAOYSA-N;
+MW          760.3701;      // g/mol
+Tc          718.77;      // K
+Pc          5.597;      // bar
+omega       0.4038;      // -
+Tb          584.54;      // K
+HvapTb      57972.7;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.9451801  1751.1764  -140.019);
+    Trange        (370.0  604.5);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -12.273365;
+        B     2223.9844;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  370.0;
+        Tmax  584.5;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -2.434629;
+        D     7.37e-05;
+        E     0;
+        Tmin  370.0;
+        Tmax  584.5;
+    }
+}
+surfaceTension
+{
+    A     0.026970883;
+    B     0;
+    Tc    899.29;
+    n     0.673943;
+    Tmin  370.0;
+    Tmax  584.5;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+}

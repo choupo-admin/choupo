@@ -1,0 +1,40 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: acetic acid, 2-(4-carboxyphenyl)thio-  (C9H8O4S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        aceticAcid24CarboxyphenylThio;
+formula     C9H8O4S;
+InChIKey    ZKVIZDHFJPKQHV-UHFFFAOYSA-N;
+MW          212.219;      // g/mol
+Tc          916.14;      // K
+Pc          40.518;      // bar
+omega       1.2711;      // -
+Tb          698.96;      // K
+HvapTb      82300.7;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.6404399  2441.1636  -172.247);
+    Trange        (200.0  719.0);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -633860.5;      // J/mol ideal gas
+    s_298     524.211;      // J/(mol K) absolute
+    vaporisation { dH_298 137721.0; }
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    dH_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+}

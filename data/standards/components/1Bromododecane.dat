@@ -1,0 +1,106 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1-bromododecane  (C12H25Br)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        1Bromododecane;
+formula     C12H25Br;
+CAS         143-15-7;
+InChIKey    PBLNBZIONSLZBU-UHFFFAOYSA-N;
+MW          249.236;      // g/mol
+Tc          731.52;      // K
+Pc          18.887;      // bar
+omega       0.7127;      // -
+Tb          552.81;      // K
+HvapTb      54860.0;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.2684042  1937.8241  -98.2093);
+    Trange        (270.0  572.8);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1269.3984 -0.70862441 -0.00025316282);
+    Trange        (270.0  552.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.4418938  0.00213699  -1.004e-06);
+    Trange        (270.0  552.8);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.865896;
+        B     1843.625;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  270.0;
+        Tmax  552.8;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.7720268;
+        D     -0.00108811;
+        E     0;
+        Tmin  270.0;
+        Tmax  552.8;
+    }
+}
+surfaceTension
+{
+    A     0.051700302;
+    B     0;
+    Tc    850.48;
+    n     1.33945;
+    Tmin  270.0;
+    Tmax  552.8;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-44.579541 1.3699044 -0.00086246213 2.2086623e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -264680.0;      // J/mol ideal-gas
+    s_298     674.47;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2; count 11; } { group Br; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 11; } { group Br; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH2; count 11; } { group Br; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1-bromanyldodecane" "dodecyl bromide" "lauryl bromide" "n-dodecyl bromide" "dodecane, 1-bromo-" "bromododecane" "1-bromo-dodecane" "1-bromo-n-dodecane" "dodecane, 1-bromo-;lauryl bromide;1-bromo-dodecane;" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin fitted; method "law fitted to published measurements"; source "doi:10.1021/je700015t doi:10.1021/je900227j"; }
+    liquidHeatCapacity { origin fitted; method "law fitted to published measurements"; source "doi:10.1007/s10765-016-2064-y"; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence project; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=64480.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

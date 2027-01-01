@@ -1,0 +1,45 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Torelle  (C7H7Cl3NO4P)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        torelle;
+formula     C7H7Cl3NO4P;
+InChIKey    XCBOKUAJQWDYNI-UHFFFAOYSA-N;
+MW          306.460;      // g/mol
+Tb          633.68;      // K
+HvapTb      60148.8;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.1422421  2186.9528  -104.99);
+    Trange        (200.0  653.7);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1905.8409 -1.7859459 0.00062545872);
+    Trange        (200.0  633.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.6514976  0.00114702  0);
+    Trange        (200.0  633.7);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (83.651412 0.56267175 -0.00027686242 2.3480158e-08);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

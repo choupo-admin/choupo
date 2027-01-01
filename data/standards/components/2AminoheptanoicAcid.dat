@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-aminoheptanoic acid  (C7H15NO2, CAS 1115-90-8)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        2AminoheptanoicAcid;
+formula     C7H15NO2;
+CAS         1115-90-8;
+InChIKey    RDFMDVXONNIGBC-UHFFFAOYSA-N;
+MW          145.202;      // g/mol
+Tc          777.82;      // K
+Pc          33.182;      // bar
+omega       0.9001;      // -
+Tb          577.36;      // K
+HvapTb      58593.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (5.934 0.78742 -0.0004762 1.106e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2; count 4; } { group CHNH2; count 1; } { group COOH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 4; } { group CHNH2; count 1; } { group COOH; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH2; count 4; } { group CH; count 1; } { group COOH; count 1; } { group NH2; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2-azanylheptanoic acid" "2-aminoenanthic acid" "(+/-)-2-aminoheptanedioic acid" "2-amino-heptanoic acid" "n-amylglycine" "dl-homonorleucine" "alpha-aminoenanthic acid" "heptanoic acid, amino-" "(1)-2-aminoheptanoic acid" "alpha-dl-aminoheptanoic acid" "heptanoic acid, 2-amino-, dl-" "heptanoic acid, 2-amino-, (1)-" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -509570.0;      // J/mol ideal-gas
+    s_298     523.87;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-271840.0"; }
+}

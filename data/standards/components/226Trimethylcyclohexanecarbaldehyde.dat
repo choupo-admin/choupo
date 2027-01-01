@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,2,6-trimethylcyclohexanecarbaldehyde  (C10H18O, CAS 13155-57-2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        226Trimethylcyclohexanecarbaldehyde;
+formula     C10H18O;
+CAS         13155-57-2;
+InChIKey    MPLGIGIOVUTMJA-UHFFFAOYSA-N;
+MW          154.253;      // g/mol
+Tc          697.76;      // K
+Pc          27.127;      // bar
+omega       0.4183;      // -
+Tb          487.51;      // K
+HvapTb      43234.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-98.52 1.28936 -0.001016 3.569e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 3; } { group CH2; count 3; } { group CH; count 2; } { group C; count 1; } { group CHO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 3; } { group CHO; count 1; } { group c-CH2; count 3; } { group c-CH; count 2; } { group c-C; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 3; } { group CH2_ring; count 3; } { group CH_ring; count 2; } { group C_ring; count 1; } { group OdCH_al; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2,2,6-trimethylcyclohexane-1-carbaldehyde" "cyclohexanecarboxaldehyde, 2,2,6-trimethyl-" "cyclohexene-1-acetaldehyde, 2,6,6-trimethyl" "cyclohexanecarboxaldehyde, 2,2,6-trimethyl-, (1s,6r)-" "2,2,6-trimethylcyclohexanecarboxaldehyde" "2,2,6-trimethyl-cyclohexane-1-carbaldehyde" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -306430.0;      // J/mol ideal-gas
+    s_298     518.48;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-62660.0"; }
+}

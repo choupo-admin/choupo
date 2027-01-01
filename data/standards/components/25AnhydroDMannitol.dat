@@ -1,0 +1,37 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,5-anhydro-d-mannitol  (C6H12O5, CAS 41107-82-8)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        25AnhydroDMannitol;
+formula     C6H12O5;
+CAS         41107-82-8;
+InChIKey    MCHWWJLLPNDHGL-UHFFFAOYSA-N;
+MW          164.157;      // g/mol 
+// Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-6.748 0.759 -0.0003715 4.56e-08);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH2; count 2; } { group CH; count 3; } { group OH; count 4; } { group CH-O; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group CH2; count 2; } { group CH_ring; count 4; } { group OH; count 4; } { group O_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2,5-bis(hydroxymethyl)oxolane-3,4-diol" "2,5-bis(hydroxymethyl)tetrahydrofuran-3,4-diol(non-preferred name)" "d-mannitol,5-anhydro-" "2,5-anhydro-l-glucitol" "agn-pc-00h0xb" "(2s,3s,4s,5s)-2,5-bis(hydroxymethyl)oxolane-3,4-diol" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -908630.0;      // J/mol ideal-gas
+    s_298     364.44;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-620340.0"; }
+}

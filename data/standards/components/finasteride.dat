@@ -1,0 +1,49 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: finasteride  (C23H36N2O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        finasteride;
+formula     C23H36N2O2;
+InChIKey    DBEPLOCGEIEOCV-WSBQPABSSA-N;
+MW          372.553;      // g/mol
+Tc          616.84;      // K
+Pc          14.804;      // bar
+omega       0.9873;      // -
+Tb          489.85;      // K
+HvapTb      18073.4;      // J/mol
+Tm          525.00;      // K
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (1.857675  871.76978  -19.1227);
+    Trange        (339.9  509.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  6.8922108  -0.00081349  0);
+    Trange        (339.9  489.9);
+}
+surfaceTension
+{
+    A     0.069737921;
+    B     0;
+    Tc    753.62;
+    n     1.33466;
+    Tmin  339.9;
+    Tmax  489.9;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    Tm { origin measured; source "doi:10.1021/je900520a"; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+}

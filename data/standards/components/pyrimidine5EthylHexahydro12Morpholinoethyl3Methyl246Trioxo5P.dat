@@ -1,0 +1,51 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyrimidine, 5-ethyl-hexahydro-1-(2-morpholinoethyl)-3-methyl-2,4,6-trioxo-5-phenyl-  (C19H25N3O4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        pyrimidine5EthylHexahydro12Morpholinoethyl3Methyl246Trioxo5P;
+formula     C19H25N3O4;
+InChIKey    LSNSXDXBNYNZQH-UHFFFAOYSA-N;
+MW          359.426;      // g/mol
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1501.7987 -1.3308099 0.00045632246);
+    Trange        (200.0  550.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  6.2049012  0.00086284  0);
+    Trange        (200.0  550.0);
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.7814904;
+        D     -0.00025088;
+        E     0;
+        Tmin  200.0;
+        Tmax  550.0;
+    }
+}
+surfaceTension
+{
+    A     0.097634867;
+    B     0;
+    Tc    1153.85;
+    n     2.88494;
+    Tmin  200.0;
+    Tmax  550.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

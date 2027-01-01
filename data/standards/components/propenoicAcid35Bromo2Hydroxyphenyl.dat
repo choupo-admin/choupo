@@ -1,0 +1,57 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: propenoic acid, 3-(5-bromo-2-hydroxyphenyl)-  (C9H7BrO3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        propenoicAcid35Bromo2Hydroxyphenyl;
+formula     C9H7BrO3;
+InChIKey    UMKKBQOEMLWVAQ-RJRFIUFISA-N;
+MW          243.056;      // g/mol
+Tc          887.26;      // K
+Pc          50.514;      // bar
+omega       1.1356;      // -
+Tb          658.69;      // K
+HvapTb      73791.7;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.5709098  2345.971  -144.808);
+    Trange        (200.0  678.7);
+}
+surfaceTension
+{
+    A     0.079667966;
+    B     0;
+    Tc    1013.37;
+    n     1.368;
+    Tmin  200.0;
+    Tmax  658.7;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-7.320835 0.83709382 -0.00063511515 1.9061095e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -357659.5;      // J/mol ideal gas
+    s_298     498.654;      // J/(mol K) absolute
+    vaporisation { dH_298 107749.0; }
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    dH_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+}

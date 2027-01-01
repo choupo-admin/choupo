@@ -1,0 +1,101 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4-bromobenzaldehyde  (C7H5BrO)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        4Bromobenzaldehyde;
+formula     C7H5BrO;
+CAS         1122-91-4;
+InChIKey    ZRYZBQLXDKPBDU-UHFFFAOYSA-N;
+MW          185.020;      // g/mol 
+// no Joback value: the groups below do not cover the whole molecule
+Tc          757.71;      // K
+Pc          48.834;      // bar
+omega       0.5235;      // -
+Tb          515.23;      // K
+HvapTb      50733.2;      // J/mol
+Tm          334.20;      // K
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.4577566  1985.5102  -69.2489);
+    Trange        (334.2  535.2);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1994.0915 -1.5387158 0.00046145401);
+    Trange        (334.2  515.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.8602978  0.00143859  0);
+    Trange        (334.2  515.2);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.07676;
+        B     1598.8003;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  334.2;
+        Tmax  515.2;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.9223316;
+        D     -0.00060162;
+        E     0;
+        Tmin  334.2;
+        Tmax  515.2;
+    }
+}
+surfaceTension
+{
+    A     0.065990082;
+    B     0;
+    Tc    792.66;
+    n     0.842688;
+    Tmin  334.2;
+    Tmax  515.2;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-23.68038 0.6356447 -0.0005299708 1.7819598e-07);
+    Trange        (298.15  1000);
+}
+groups
+{
+    unifac ( { group ACH; count 4; } { group AC; count 2; } { group CHO; count 1; } { group Br; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 4; } { group AC; count 2; } { group CHO; count 1; } { group Br; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group dCH_ring; count 4; } { group dC_ring; count 2; } { group Br; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "4-bromanylbenzaldehyde" "p-bromobenzaldehyde" "benzaldehyde, 4-bromo-" "4-bromobenzylaldehyde" "benzaldehyde, p-bromo-" "p-bromo benzaldehyde" "4-bromo benzaldehyde" "4-bromo-benzaldehyde" "4-brombenzaldehyde" "agn-pc-0cq3uo" "4-bba" "benzaldehyde,4-bromo" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    Tm { origin measured; source "doi:10.1021/je700448v"; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

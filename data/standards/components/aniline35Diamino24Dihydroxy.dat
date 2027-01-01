@@ -1,0 +1,30 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: aniline, 3,5-diamino-2,4-dihydroxy-  (C6H9N3O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        aniline35Diamino24Dihydroxy;
+formula     C6H9N3O2;
+InChIKey    LAOFSPKFCIZXHB-UHFFFAOYSA-N;
+MW          155.157;      // g/mol
+Tc          978.08;      // K
+Pc          95.367;      // bar
+omega       1.4188;      // -
+Tb          721.17;      // K
+HvapTb      62586.0;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.7052172  2177.4075  -132.607);
+    Trange        (200.0  741.2);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+}

@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: n-(2-hydroxyethyl)undec-10-enamide  (C13H25NO2, CAS 51000-85-2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        n2HydroxyethylUndec10Enamide;
+formula     C13H25NO2;
+CAS         51000-85-2;
+InChIKey    ISTASGAHDLTQRU-UHFFFAOYSA-N;
+MW          227.348;      // g/mol
+Tc          861.89;      // K
+Pc          19.648;      // bar
+omega       1.3038;      // -
+Tb          689.94;      // K
+HvapTb      73723.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-0.48 1.301 -0.0007666 1.7216e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH2; count 9; } { group CH2=CH; count 1; } { group OH; count 1; } { group CONHCH2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 9; } { group CH2=CH; count 1; } { group OH_p; count 1; } { group CONHCH2; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2; count 10; } { group dCH2; count 1; } { group dCH; count 1; } { group OH; count 1; } { group CdO; count 1; } { group NH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "10-undecenamide, n-(2-hydroxyethyl)-" "undecylenoyl monoethanolamide" "undecylenamide mea" "n-(2-hydroxyethyl)undecenamide" "undecylenic acid monoethanolamide" "n-(2-hydroxyethyl)undecylenamide" "undecenamide, n-(2-hydroxyethyl)-" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -397560.0;      // J/mol ideal-gas
+    s_298     776.02;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence indicative; notes "Joback runs 40-60 K high here"; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-29930.0"; }
+}

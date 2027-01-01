@@ -51,7 +51,7 @@ void stampComponentIdentity(SimulationResult& r, const ThermoPackage& thermo)
         ComponentCoverage cc;
         cc.name        = c.name();
         cc.criticals   = c.Tc() > 0.0 && c.Pc() > 0.0;
-        cc.psat        = c.hasVaporPressure();
+        cc.psat        = c.recordsVaporPressure();
         cc.vliq        = c.Vliq() > 0.0;
         cc.cpIdealGas  = c.hasCpIdealGas();
         cc.gibbs       = c.hasS298();   // a formation enthalpy AND an entropy

@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 11-tetradecenyl acetate  (C16H30O2, CAS 20711-10-8)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        11TetradecenylAcetate;
+formula     C16H30O2;
+CAS         20711-10-8;
+InChIKey    YJINQJFQLQIYHX-UHFFFAOYSA-N;
+MW          254.414;      // g/mol
+Tc          797.99;      // K
+Pc          13.748;      // bar
+omega       0.8424;      // -
+Tb          628.06;      // K
+HvapTb      58575.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-0.429 1.48904 -0.0008358 1.695e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2; count 11; } { group CH=CH; count 1; } { group CH3COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 11; } { group CH=CH; count 1; } { group CH3COO; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group CH2; count 11; } { group dCH; count 2; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "tetradec-11-enyl ethanoate" "[(e)-tetradec-11-enyl] acetate" "11-tetradecen-1-ol, 1-acetate, (11e)-" "11-tetradecen-1-ol, 1-acetate, (11z)-" "tetradec-11-enyl acetate" "11-tetradecen-1-ol,1-acetate" "(z)-11-tetradecen-1-yl acetate" "11-tetradecen-1-ol,1-acetate, (11z)-" "11-tetradecen-1-ol,acetate (8ci,9ci); 11-tetradecenyl acetate; ao 81; ostramone;tetradec-11-en-1-yl acetate" "11-tetradecen-1-ol,acetate, (11z)- (9ci);11-tetradecen-1-ol, acetate, (z)- (8ci);(z)-11-tetradecen-1-ol acetate;(z)-11-tetradecen-1-yl acetate;(z)-11-tetradecenyl acetate;11-cis-tetradecen-1-yl acetate;hamaki-con;z11-14ac;cis-11-tetradecen-1-ol acetate;cis-11-tetradecen-1-yl acetate;cis-11-tetradecenyl acetate;" "11-tetradecenyl acetate;(11e)-tetradec-11-en-1-yl acetate;11-tetradecen-1-ol, acetate;(11e)-11-tetradecen-1-yl acetate;(11e)-11-tetradecenyl acetate;11-tetradecen-1-ol acetate;trans-11-tetradecen-1-yl acetate;" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -573630.0;      // J/mol ideal-gas
+    s_298     823.94;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence indicative; notes "Joback runs 40-60 K high here"; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-146310.0"; }
+}

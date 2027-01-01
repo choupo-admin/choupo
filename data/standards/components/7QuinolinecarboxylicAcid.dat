@@ -1,0 +1,101 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Quinoline-7-carboxylic acid  (C10H7NO2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        7QuinolinecarboxylicAcid;
+formula     C10H7NO2;
+CAS         1078-30-4;
+InChIKey    WXXVQWSDMOAHHV-UHFFFAOYSA-N;
+MW          173.171;      // g/mol
+Tc          901.50;      // K
+Pc          42.887;      // bar
+omega       0.8566;      // -
+Tb          653.69;      // K
+HvapTb      71091.4;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.5045301  2329.0454  -135.992);
+    Trange        (530.0  673.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.1131249  0.00164917  0);
+    Trange        (530.0  653.7);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -13.172775;
+        B     3098.3325;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  530.0;
+        Tmax  653.7;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.7687954;
+        D     -0.00027313;
+        E     0;
+        Tmin  530.0;
+        Tmax  653.7;
+    }
+}
+surfaceTension
+{
+    A     0.057930518;
+    B     0;
+    Tc    1005.68;
+    n     1.06945;
+    Tmin  530.0;
+    Tmax  653.7;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-36.542545 0.89600754 -0.00069234929 2.1156375e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -178304.5;      // J/mol ideal gas
+    s_298     425.167;      // J/(mol K) absolute
+    vaporisation { dH_298 106652.0; }
+}
+groups
+{
+    unifac ( { group ACH; count 3; } { group AC; count 1; } { group C5H3N; count 1; } { group COOH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 5; } { group AC; count 2; } { group AC2HN; count 1; } { group COOH; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group dCH_ring; count 6; } { group dC_ring; count 3; } { group COOH; count 1; } { group Nd_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "quinoline-7-carboxylic acid" "7-carboxyquinoline" "7-quinolinecarboxylicacid" "7-quinoline-carboxylic acid" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    dH_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pimeclone  (C12H21NO, CAS 534-84-9)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        pimeclone;
+formula     C12H21NO;
+CAS         534-84-9;
+InChIKey    PRFPQYGTPKDLHJ-UHFFFAOYSA-N;
+MW          195.306;      // g/mol
+Tc          828.47;      // K
+Pc          27.155;      // bar
+omega       0.5572;      // -
+Tb          593.92;      // K
+HvapTb      49591.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-114.309 1.3797 -0.0007614 1.333e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH2; count 8; } { group CH; count 1; } { group CH2CO; count 1; } { group CH2N; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 1; } { group CH2CO; count 1; } { group CH2N; count 1; } { group c-CH2; count 7; } { group c-CH; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2; count 1; } { group CH2_ring; count 9; } { group CH_ring; count 1; } { group CdO_ring; count 1; } { group N; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2-(piperidin-1-ylmethyl)cyclohexan-1-one" "2-(1-piperidinylmethyl)cyclohexanone" "2-(piperidin-1-ylmethyl)cyclohexanone" "na-66" "2-(piperidylmethyl)cyclohexan-1-one" "cyclohexanone, 2-(1-piperidinylmethyl)-" "2-(1-piperidinylmethyl)-cyclohexanone" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -226040.0;      // J/mol ideal-gas
+    s_298     522.17;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=107060.0"; }
+}

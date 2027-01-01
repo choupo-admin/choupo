@@ -1,0 +1,40 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,2,3,5,6-Pentathiepane  (C2H4S5)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        12356Pentathiepane;
+formula     C2H4S5;
+InChIKey    DZKOKXZNCDGVRY-UHFFFAOYSA-N;
+MW          188.354;      // g/mol
+Tc          1028.39;      // K
+Pc          72.185;      // bar
+omega       0.2313;      // -
+Tb          628.96;      // K
+HvapTb      59303.6;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.2520126  2302.6904  -86.678);
+    Trange        (340.0  649.0);
+}
+surfaceTension
+{
+    A     0.084674811;
+    B     0;
+    Tc    1028.39;
+    n     1.20455;
+    Tmin  340.0;
+    Tmax  629.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

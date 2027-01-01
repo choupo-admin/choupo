@@ -1,0 +1,38 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: benzene, hexaiodo-  (C6I6, CAS 608-74-2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        benzeneHexaiodo;
+formula     C6I6;
+CAS         608-74-2;
+InChIKey    QNMKKFHJKJJOMZ-UHFFFAOYSA-N;
+MW          833.4928;      // g/mol 
+// Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (105.17 0.4314 -0.000487 2.006e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group AC; count 6; } { group I; count 6; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group AC; count 6; } { group I; count 6; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group dC_ring; count 6; } { group I; count 6; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1,2,3,4,5,6-hexakis(iodanyl)benzene" "hexaiodobenzene" "benzene, 1,2,3,4,5,6-hexaiodo-" "periodobenzene" "p-iodoanil" "1,2,3,4,5,6-hexaiodobenzene" "benzene,1,2,3,4,5,6-hexaiodo-" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   473230.0;      // J/mol ideal-gas
+    s_298     586.15;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=412620.0"; }
+}

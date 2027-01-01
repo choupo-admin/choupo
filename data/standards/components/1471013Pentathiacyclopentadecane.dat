@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,4,7,10,13-pentathiacyclopentadecane  (C10H20S5)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        1471013Pentathiacyclopentadecane;
+formula     C10H20S5;
+InChIKey    JZVKYARMSUTTSV-UHFFFAOYSA-N;
+MW          300.570;      // g/mol
+surfaceTension
+{
+    A     0.087055674;
+    B     0;
+    Tc    1153.85;
+    n     2.16519;
+    Tmin  400.0;
+    Tmax  550.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

@@ -1,0 +1,106 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3,3'-thiodipropanenitrile  (C6H8N2S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        33Thiodipropionitrile;
+formula     C6H8N2S;
+CAS         111-97-7;
+InChIKey    NDVLTZFQVDXFAN-UHFFFAOYSA-N;
+MW          140.204;      // g/mol
+Tc          872.34;      // K
+Pc          29.959;      // bar
+omega       0.7148;      // -
+Tb          636.20;      // K
+HvapTb      62292.6;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.2835593  2276.4224  -104.059);
+    Trange        (200.0  656.2);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1481.458 -1.3502108 0.00046240852);
+    Trange        (200.0  636.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.1431712  0.00154795  0);
+    Trange        (200.0  636.2);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -12.793924;
+        B     2561.5024;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  636.2;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.518368;
+        D     -0.00064455;
+        E     0;
+        Tmin  200.0;
+        Tmax  636.2;
+    }
+}
+surfaceTension
+{
+    A     0.0806408;
+    B     0;
+    Tc    978.77;
+    n     1.32852;
+    Tmin  200.0;
+    Tmax  636.2;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-15.525723 0.72901802 -0.00048336396 1.2028104e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   204460.0;      // J/mol ideal-gas
+    s_298     463.32;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group CH2; count 1; } { group CH2CN; count 2; } { group CH2S; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 1; } { group CH2CN; count 2; } { group CH2S; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2; count 4; } { group CN; count 2; } { group S; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "3-(2-cyanoethylsulfanyl)propanenitrile" "propanenitrile, 3,3'-thiobis-" "dicyanoethyl sulfide" "2-cyanoethyl sulfide" "di(2-cyanoethyl)sulfide" "bis(2-cyanoethyl) sulfide" "usaf ha-5" "sulfide, bis(2-cyanoethyl)" "propionitrile, 3,3'-thiodi-" "3,3'-thiodipropiononitrile" "beta,beta'-thiodipropionitrile" "beta,beta'-dicyanodiethyl sulfide" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence project; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=299120.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

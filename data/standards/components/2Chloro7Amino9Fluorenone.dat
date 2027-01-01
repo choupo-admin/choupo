@@ -1,0 +1,37 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-chloro-7-amino-9-fluorenone  (C13H8ClNO)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        2Chloro7Amino9Fluorenone;
+formula     C13H8ClNO;
+InChIKey    JMLGUWZOSKMZKZ-UHFFFAOYSA-N;
+MW          229.663;      // g/mol
+Tc          1010.55;      // K
+Pc          34.765;      // bar
+omega       0.8589;      // -
+Tb          743.75;      // K
+HvapTb      62187.3;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.6749477  2292.7122  -118.9);
+    Trange        (200.0  763.7);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-65.897349 1.3397797 -0.0010884967 3.5301753e-07);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

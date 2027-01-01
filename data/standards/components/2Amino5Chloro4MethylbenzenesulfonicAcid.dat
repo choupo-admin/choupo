@@ -1,0 +1,24 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-amino-5-chloro-4-methylbenzenesulfonic acid  (C7H8ClNO3S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        2Amino5Chloro4MethylbenzenesulfonicAcid;
+formula     C7H8ClNO3S;
+InChIKey    VYZCFAPUHSSYCC-UHFFFAOYSA-N;
+MW          221.655;      // g/mol
+Tb          711.91;      // K
+HvapTb      68148.4;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.0548168  2334.3481  -135.403);
+    Trange        (470.0  731.9);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+}

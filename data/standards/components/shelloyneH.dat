@@ -1,0 +1,44 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: shelloyne h  (C14H18, CAS 51966-13-3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        shelloyneH;
+formula     C14H18;
+CAS         51966-13-3;
+InChIKey    YBNSWVHWZLAYSU-UHFFFAOYSA-N;
+MW          186.298;      // g/mol
+Tc          734.65;      // K
+Pc          24.654;      // bar
+omega       0.4890;      // -
+Tb          524.60;      // K
+HvapTb      44312.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-267.05 2.1716 -0.002023 7.58e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH2; count 4; } { group CH; count 10; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group c-CH2; count 4; } { group c-CH; count 10; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2_ring; count 4; } { group CH_ring; count 10; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "rj 5" "endo,endo-dihydrodi(norbornadiene)" "4,7-methano-2,3,8-methenocyclopent(a)indene, dodecahydro-, stereoisomer" "4,7-methano-2,3,8-methenocyclopent(a)indene, dodecahydro-" "4,7-methano-2,3,8-methenocyclopent[a]indene, dodecahydro-" "dodecahydro-4,7-methano-2,3,8-methenocyclopent(a)indene" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

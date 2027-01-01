@@ -124,8 +124,20 @@ liquidThermalConductivity
     }
 }
 
+InChIKey    YNQLUTRBYVCPMQ-UHFFFAOYSA-N;
+surfaceTension
+{
+    A     0.037221849;
+    B     0;
+    Tc    629.71;
+    n     0.376308;
+    Tmin  200.0;
+    Tmax  409.3;
+}
+
 provenance
 {
+    surfaceTension { origin fitted; method "law fitted to published measurements"; source "doi:10.1021/je060485s doi:10.1021/je500498m doi:10.1021/je8002699"; }
     uniquac
     {
         origin        definition;

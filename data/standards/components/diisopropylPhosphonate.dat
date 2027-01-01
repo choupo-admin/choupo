@@ -1,0 +1,62 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Diisopropyl phosphonate  (C6H15O3P)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        diisopropylPhosphonate;
+formula     C6H15O3P;
+InChIKey    BLKXLEPPVDUHBY-UHFFFAOYSA-N;
+MW          166.157;      // g/mol
+Tb          472.87;      // K
+HvapTb      49950.9;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.8328424  1996.9518  -59.1766);
+    Trange        (200.0  492.9);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1347.8893 -1.3054168 0.00049138035);
+    Trange        (200.0  472.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.3625616  0.00121046  0);
+    Trange        (200.0  472.9);
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.5925686;
+        D     -0.00151577;
+        E     0;
+        Tmin  200.0;
+        Tmax  472.9;
+    }
+}
+surfaceTension
+{
+    A     0.058826604;
+    B     0;
+    Tc    727.49;
+    n     1.45986;
+    Tmin  200.0;
+    Tmax  472.9;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

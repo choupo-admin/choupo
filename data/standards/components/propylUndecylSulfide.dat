@@ -1,0 +1,108 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: propyl undecyl sulfide  (C14H30S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        propylUndecylSulfide;
+formula     C14H30S;
+CAS         66826-84-4;
+InChIKey    ITNOZFAANYXVSG-UHFFFAOYSA-N;
+MW          230.454;      // g/mol
+Tc          740.88;      // K
+Pc          15.439;      // bar
+omega       0.7357;      // -
+Tb          570.72;      // K
+HvapTb      56879.4;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.2715107  1994.9847  -103.049);
+    Trange        (200.0  590.7);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1106.7436 -0.99955651 0.00034598606);
+    Trange        (200.0  570.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.7794146  0.00123937  0);
+    Trange        (200.0  570.7);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -12.16095;
+        B     1940.8987;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  570.7;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.5628638;
+        D     -0.00130046;
+        E     0;
+        Tmin  200.0;
+        Tmax  570.7;
+    }
+}
+surfaceTension
+{
+    A     0.055280124;
+    B     0;
+    Tc    878.03;
+    n     1.6159;
+    Tmin  200.0;
+    Tmax  570.7;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-49.285602 1.5863898 -0.000958528 2.2896259e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -291832.0;      // J/mol ideal gas
+    s_298     762.359;      // J/(mol K) absolute
+    vaporisation { dH_298 82769.0; }
+}
+groups
+{
+    unifac ( { group CH3; count 2; } { group CH2; count 11; } { group CH2S; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 11; } { group CH2S; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group CH2; count 12; } { group S; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1-propylsulfanylundecane" "undecane, 1-(propylthio)-" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence project; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    dH_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

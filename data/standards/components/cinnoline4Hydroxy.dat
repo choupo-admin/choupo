@@ -1,0 +1,47 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: cinnoline, 4-hydroxy-  (C8H6N2O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        cinnoline4Hydroxy;
+formula     C8H6N2O;
+InChIKey    UFMBERDMCRCVSM-UHFFFAOYSA-N;
+MW          146.149;      // g/mol
+Tc          899.59;      // K
+Pc          63.088;      // bar
+omega       0.6962;      // -
+Tb          619.75;      // K
+HvapTb      60332.2;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.2520712  2197.7014  -102.202);
+    Trange        (200.0  639.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.0910194  0.0015132  0);
+    Trange        (200.0  619.8);
+}
+surfaceTension
+{
+    A     0.073962868;
+    B     0;
+    Tc    953.46;
+    n     1.21921;
+    Tmin  200.0;
+    Tmax  619.8;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+}

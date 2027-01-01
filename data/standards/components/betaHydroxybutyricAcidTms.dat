@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: .beta.-hydroxybutyric acid (tms)  (C10H24O3Si2, CAS 55133-94-3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        betaHydroxybutyricAcidTms;
+formula     C10H24O3Si2;
+CAS         55133-94-3;
+InChIKey    YWRIHOYCAHATJN-UHFFFAOYSA-N;
+jobackIncomplete   true;   // group atoms do not close the formula
+MW          248.469;      // g/mol 
+// no Joback value: the groups below do not cover the whole molecule
+groups
+{
+    unifac ( { group CH3; count 7; } { group CH2COO; count 1; } { group CH-O; count 1; } { group Si; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group CH3; count 7; } { group CH2; count 1; } { group CH; count 1; } { group O; count 1; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "trimethylsilyl 3-trimethylsilyloxybutanoate" "butanoic acid, 3-[(trimethylsilyl)oxy]-, trimethylsilyl ester" "agn-pc-00npt1" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

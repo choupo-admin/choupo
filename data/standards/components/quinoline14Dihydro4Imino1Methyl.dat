@@ -1,0 +1,55 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: quinoline, 1,4-dihydro-4-imino-1-methyl-  (C10H10N2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        quinoline14Dihydro4Imino1Methyl;
+formula     C10H10N2;
+InChIKey    AZHUOPNKXMFIAA-UHFFFAOYSA-N;
+MW          158.204;      // g/mol
+Tb          672.62;      // K
+HvapTb      61240.4;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.9718775  2224.7939  -111.674);
+    Trange        (200.0  692.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.2057555  0.00136263  0);
+    Trange        (200.0  672.6);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -14.224924;
+        B     3256.8188;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  672.6;
+    }
+}
+surfaceTension
+{
+    A     0.068802298;
+    B     0;
+    Tc    1034.80;
+    n     1.21095;
+    Tmin  200.0;
+    Tmax  672.6;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

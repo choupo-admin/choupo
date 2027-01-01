@@ -1,0 +1,99 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: ethyl octyl ether  (C10H22O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        ethylOctylEther;
+formula     C10H22O;
+InChIKey    WJVJBXHEMGVIMM-UHFFFAOYSA-N;
+MW          158.285;      // g/mol
+Tc          627.00;      // K
+Pc          20.755;      // bar
+omega       0.5723;      // -
+Tb          460.75;      // K
+HvapTb      43700.6;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.0931972  1553.8147  -80.6073);
+    Trange        (230.0  480.7);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1111.2233 -1.2253518 0.00050876243);
+    Trange        (230.0  460.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.3635595  0.00150387  0);
+    Trange        (230.0  460.7);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.421734;
+        B     1357.3057;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  230.0;
+        Tmax  460.7;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.4481082;
+        D     -0.00191824;
+        E     0;
+        Tmin  230.0;
+        Tmax  460.7;
+    }
+}
+surfaceTension
+{
+    A     0.060829591;
+    B     0;
+    Tc    708.84;
+    n     1.65048;
+    Tmin  230.0;
+    Tmax  460.7;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-33.724162 1.1345157 -0.00068293602 1.6299082e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -372973.0;      // J/mol ideal gas
+    s_298     579.169;      // J/(mol K) absolute
+    vaporisation { dH_298 54964.0; }
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    dH_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+}

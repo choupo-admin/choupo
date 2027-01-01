@@ -106,8 +106,34 @@ uniquac
     q   2.8196;
 }
 
+InChIKey    KJRCEJOSASVSRA-UHFFFAOYSA-N;
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -10.793713;
+        B     861.35046;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  329.7;
+    }
+}
+surfaceTension
+{
+    A     0.072110861;
+    B     0;
+    Tc    525.16;
+    n     1.41808;
+    Tmin  200.0;
+    Tmax  329.7;
+}
+
 provenance
 {
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
     uniquac
     {
         origin        predicted;

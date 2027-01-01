@@ -1,0 +1,59 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: p-Cresyl diphenyl phosphate  (C19H17O4P)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        pCresylDiphenylPhosphate;
+formula     C19H17O4P;
+InChIKey    OJUZRFGUKHQNJX-UHFFFAOYSA-N;
+MW          340.315;      // g/mol
+Tb          740.81;      // K
+HvapTb      67733.4;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.9125289  2367.5738  -134.797);
+    Trange        (240.0  760.8);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1577.5279 -1.4427263 0.000477728);
+    Trange        (240.0  740.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.9469992  0.00115931  0);
+    Trange        (240.0  740.8);
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -2.07578;
+        D     0.0002965;
+        E     0;
+        Tmin  240.0;
+        Tmax  740.8;
+    }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-44.389957 1.5390828 -0.0010899826 3.0582738e-07);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

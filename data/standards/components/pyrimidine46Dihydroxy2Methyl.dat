@@ -1,0 +1,37 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyrimidine, 4,6-dihydroxy-2-methyl-  (C5H6N2O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        pyrimidine46Dihydroxy2Methyl;
+formula     C5H6N2O2;
+InChIKey    BPSGVKFIQZZFNH-UHFFFAOYSA-N;
+MW          126.115;      // g/mol
+Tc          833.14;      // K
+Pc          87.836;      // bar
+omega       0.8665;      // -
+Tb          577.11;      // K
+HvapTb      62246.4;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.6571512  2216.3006  -100.634);
+    Trange        (200.0  597.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.8979827  0.00183811  0);
+    Trange        (200.0  577.1);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+}

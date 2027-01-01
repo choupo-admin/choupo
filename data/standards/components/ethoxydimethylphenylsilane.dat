@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: ethoxydimethylphenylsilane  (C10H16OSi, CAS 1825-58-7)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        ethoxydimethylphenylsilane;
+formula     C10H16OSi;
+CAS         1825-58-7;
+InChIKey    FIHCECZPYHVEJO-UHFFFAOYSA-N;
+jobackIncomplete   true;   // group atoms do not close the formula
+MW          180.322;      // g/mol 
+// no Joback value: the groups below do not cover the whole molecule
+groups
+{
+    unifac ( { group CH3; count 3; } { group ACH; count 5; } { group AC; count 1; } { group CH2O; count 1; } { group Si; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group CH3; count 3; } { group CH2; count 1; } { group dCH_ring; count 5; } { group dC_ring; count 1; } { group O; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "ethoxy-dimethyl-phenyl-silane" "silane, ethoxydimethylphenyl-" "dimethylethoxyphenylsilane" "phenyl(dimethyl)ethoxysilane" "dimethylphenylethoxysilane" "dimethyl-fenyl-ethoxysilan" "silane, dimethylethoxyphenyl-" "ethoxy-fenyl-dimethylsilane" "ethoxy-dimethyl-phenylsilane" "benzene, (ethoxydimethylsilyl)-" "phenyldimethylethoxysilane" "dimethyl-ethoxy-phenylsilane" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyrimidine, 5-(p-chloro)phenyl-1,2-dihydro-2-imino-1-methyl-  (C11H10ClN3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        pyrimidine5PChloroPhenyl12Dihydro2Imino1Methyl;
+formula     C11H10ClN3;
+InChIKey    PWUKSMQFDGXHIC-UHFFFAOYSA-N;
+MW          219.672;      // g/mol
+surfaceTension
+{
+    A     0.11818574;
+    B     0;
+    Tc    1153.85;
+    n     2.97034;
+    Tmin  200.0;
+    Tmax  550.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+}

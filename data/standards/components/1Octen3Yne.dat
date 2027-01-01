@@ -1,0 +1,100 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1-Octen-3-yne  (C8H12)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        1Octen3Yne;
+formula     C8H12;
+CAS         17679-92-4;
+InChIKey    UEKPKVCWUZMBML-UHFFFAOYSA-N;
+MW          108.184;      // g/mol
+Tb          408.93;      // K
+HvapTb      40268.9;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.2814942  1453.4941  -68.9957);
+    Trange        (200.0  428.9);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1169.9359 -1.552403 0.00076557639);
+    Trange        (200.0  408.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.896057  0.00175861  0);
+    Trange        (200.0  408.9);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.183086;
+        B     1109.0193;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  408.9;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.3581622;
+        D     -0.00231134;
+        E     0;
+        Tmin  200.0;
+        Tmax  408.9;
+    }
+}
+surfaceTension
+{
+    A     0.081441697;
+    B     0;
+    Tc    629.13;
+    n     1.85191;
+    Tmin  200.0;
+    Tmax  408.9;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-46.324314 0.85789772 -0.00061269304 1.8338995e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   189280.0;      // J/mol ideal-gas
+    s_298     434.76;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2; count 3; } { group CH2=CH; count 1; } { group C_C; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 3; } { group CH2=CH; count 1; } { group CtripleC; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH2; count 3; } { group dCH2; count 1; } { group dCH; count 1; } { group tC; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "oct-1-en-3-yne" "n-c4h9c.$.cch=ch2" "n-c4h9c.equiv.cch=ch2" "oct-1-en-3-yne;n-c4h9c.equiv.cch=ch2;n-c4h9c.$.cch=ch2;" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=307120.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

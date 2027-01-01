@@ -1,0 +1,106 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Bicyclo[2.2.2]octane-1-carboxylic acid  (C9H14O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        bicyclo222Octane1CarboxylicAcid;
+formula     C9H14O2;
+CAS         699-55-8;
+InChIKey    PUNFICOCZAPAJV-UHFFFAOYSA-N;
+MW          154.209;      // g/mol
+Tc          764.38;      // K
+Pc          37.271;      // bar
+omega       0.6471;      // -
+Tb          542.62;      // K
+HvapTb      57434.7;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.6205588  2090.137  -89.6998);
+    Trange        (200.0  562.6);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1334.773 -0.92189532 0.000258554);
+    Trange        (200.0  542.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.9930543  0.00183671  0);
+    Trange        (200.0  542.6);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -13.213724;
+        B     2756.7393;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  542.6;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.7529952;
+        D     -0.00088899;
+        E     0;
+        Tmin  200.0;
+        Tmax  542.6;
+    }
+}
+surfaceTension
+{
+    A     0.053835959;
+    B     0;
+    Tc    834.79;
+    n     0.94817;
+    Tmin  200.0;
+    Tmax  542.6;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-161.41 1.4841 -0.0014186 5.607e-07);
+    Trange        (200 1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -430840.0;      // J/mol ideal-gas
+    s_298     488.55;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group CH2; count 6; } { group CH; count 1; } { group C; count 1; } { group COOH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group COOH; count 1; } { group c-CH2; count 6; } { group c-CH; count 1; } { group c-C; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2_ring; count 6; } { group CH_ring; count 1; } { group C_ring; count 1; } { group COOH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "bicyclo[2.2.2]octane-4-carboxylic acid" "bicyclo(2.2.2)octane-1-carboxylic acid" "agn-pc-00kgac" "bicyclo[2.2.2]octane-1-carboxylic acicd" "bicyclo[2.2.2]octane-l-carboxylic acid (222)" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-227200.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

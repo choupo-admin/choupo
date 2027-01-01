@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Benzylpenilloic acid  (C15H20N2O3S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        benzylpenilloicAcid;
+formula     C15H20N2O3S;
+InChIKey    LRWFMQCGNBOTQP-UHFFFAOYSA-N;
+MW          308.396;      // g/mol
+surfaceTension
+{
+    A     0.15044222;
+    B     0;
+    Tc    1153.85;
+    n     3.72016;
+    Tmin  200.0;
+    Tmax  550.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+}

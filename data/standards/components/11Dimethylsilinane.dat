@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,1-dimethylsilinane  (C7H16Si, CAS 4040-74-8)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        11Dimethylsilinane;
+formula     C7H16Si;
+CAS         4040-74-8;
+InChIKey    VPVXTYYXTKCTPM-UHFFFAOYSA-N;
+jobackIncomplete   true;   // group atoms do not close the formula
+MW          128.29;      // g/mol 
+// no Joback value: the groups below do not cover the whole molecule
+groups
+{
+    unifac ( { group CH3; count 2; } { group CH2; count 5; } { group Si; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group CH3; count 2; } { group CH2_ring; count 5; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "silacyclohexane, 1,1-dimethyl-" "cyclopentamethylenedimethylsilane" "dimethylsilacyclohexane" "1,1-dimethyl-1-silacyclohexane" "1,1-dimethylsilacyclohexane" "silacyclohexane,1-dimethyl-" "cyclopentamethylene dimethyl silane" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

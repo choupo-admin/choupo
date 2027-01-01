@@ -1,0 +1,30 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pteridine, 2-allylamino-4,6,7-trimethyl-  (C12H15N5)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        pteridine2Allylamino467Trimethyl;
+formula     C12H15N5;
+InChIKey    QTFWSECXGZLFQY-UHFFFAOYSA-N;
+MW          229.287;      // g/mol
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.8571982  0.0009299  0);
+    Trange        (200.0  550.0);
+}
+surfaceTension
+{
+    A     0.09911327;
+    B     0;
+    Tc    1153.85;
+    n     3.01797;
+    Tmin  200.0;
+    Tmax  550.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+}

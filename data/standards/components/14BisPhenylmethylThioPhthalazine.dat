@@ -1,0 +1,37 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,4-bis[(phenylmethyl)thio]phthalazine  (C22H18N2S2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        14BisPhenylmethylThioPhthalazine;
+formula     C22H18N2S2;
+InChIKey    WEQVXPGRKQWLRQ-UHFFFAOYSA-N;
+MW          374.520;      // g/mol
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -16.184183;
+        B     4202.1201;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  500.0;
+        Tmax  550.0;
+    }
+}
+surfaceTension
+{
+    A     0.080197573;
+    B     0;
+    Tc    1153.85;
+    n     2.59896;
+    Tmin  500.0;
+    Tmax  550.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+}

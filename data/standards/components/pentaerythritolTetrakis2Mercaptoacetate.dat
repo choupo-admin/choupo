@@ -1,0 +1,44 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Pentaerythritol tetrakis(2-mercaptoacetate)  (C13H20O8S4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        pentaerythritolTetrakis2Mercaptoacetate;
+formula     C13H20O8S4;
+InChIKey    RUDUCNPHDIMQCY-UHFFFAOYSA-N;
+MW          432.535;      // g/mol
+Tc          932.65;      // K
+Pc          21.217;      // bar
+omega       1.3979;      // -
+Tb          748.41;      // K
+HvapTb      59162.3;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.4313441  2126.9731  -127.508);
+    Trange        (200.0  768.4);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1964.1824 -2.293089 0.00091786345);
+    Trange        (200.0  748.4);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (113.72913 1.2309998 -0.00054386414 1.9665603e-08);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

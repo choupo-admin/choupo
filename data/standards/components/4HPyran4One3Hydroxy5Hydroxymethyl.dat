@@ -1,0 +1,54 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4H-pyran-4-one, 3-hydroxy-5-hydroxymethyl-  (C6H6O4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        4HPyran4One3Hydroxy5Hydroxymethyl;
+formula     C6H6O4;
+InChIKey    NHBDGROGUJAWGI-UHFFFAOYSA-N;
+MW          142.110;      // g/mol
+Tc          853.82;      // K
+Pc          65.884;      // bar
+omega       1.2160;      // -
+Tb          629.36;      // K
+HvapTb      63861.8;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.3325043  2223.0118  -115.584);
+    Trange        (200.0  649.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.1004341  0.00161965  0);
+    Trange        (200.0  629.4);
+}
+surfaceTension
+{
+    A     0.079060801;
+    B     0;
+    Tc    968.25;
+    n     1.04941;
+    Tmin  200.0;
+    Tmax  629.4;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (13.139342 0.48591067 -0.00031483354 7.4971859e-08);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

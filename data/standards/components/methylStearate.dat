@@ -89,8 +89,36 @@ liquidViscosity
     }
 }
 
+InChIKey    HPEUJPJOZXNMSJ-UHFFFAOYSA-N;
+Tm          311.84;      // K
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.5367014;
+        D     -0.00117138;
+        E     0;
+        Tmin  311.8;
+        Tmax  631.0;
+    }
+}
+surfaceTension
+{
+    A     0.042999958;
+    B     0;
+    Tc    785.00;
+    n     0.972582;
+    Tmin  311.8;
+    Tmax  631.0;
+}
+
 provenance
 {
+    Tm { origin measured; source "doi:10.1021/je0499364"; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
     uniquac
     {
         origin        definition;

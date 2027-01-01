@@ -1,0 +1,40 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: tyrosine, 3,5-dibromo-  (C9H9Br2NO3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        tyrosine35Dibromo;
+formula     C9H9Br2NO3;
+InChIKey    COESHZUDRKCEPA-ZETCQYMHSA-N;
+MW          338.983;      // g/mol
+Tc          932.26;      // K
+Pc          55.692;      // bar
+omega       1.5596;      // -
+Tb          716.52;      // K
+HvapTb      79882.8;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.4703858  2452.6151  -167.18);
+    Trange        (520.0  736.5);
+}
+surfaceTension
+{
+    A     0.070444963;
+    B     0;
+    Tc    1102.34;
+    n     1.80426;
+    Tmin  520.0;
+    Tmax  716.5;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

@@ -17,7 +17,7 @@ You are helping AUTHOR this Choupo **case** (the dicts under `system/` +
   azeotrope?*
 
 - **The result, measured 2026-08-12** (1 atm, predictive UNIFAC, isopropanol
-  from `data/groupEstimative/`):
+  from Joback groups, the case's own record):
 
   | | Luyben (2011) | Choupo | difference |
   |---|---|---|---|

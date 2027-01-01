@@ -1,0 +1,27 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: glycerol 2-phosphate  (C3H9O6P)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        glycerol2Phosphate;
+formula     C3H9O6P;
+InChIKey    DHCLVCXQIBBOPH-UHFFFAOYSA-N;
+MW          172.073;      // g/mol
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (2201.0652 -2.7411723 0.0012248993);
+    Trange        (200.0  550.0);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (73.621568 0.24184744 3.1632945e-05 -8.5792362e-08);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

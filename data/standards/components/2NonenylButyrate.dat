@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-nonenyl butyrate  (C13H24O2, CAS 68922-00-9)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        2NonenylButyrate;
+formula     C13H24O2;
+CAS         68922-00-9;
+InChIKey    JTZDGEKMDBKLAI-UHFFFAOYSA-N;
+MW          212.333;      // g/mol
+Tc          731.96;      // K
+Pc          17.232;      // bar
+omega       0.7435;      // -
+Tb          559.42;      // K
+HvapTb      51897.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (2.298 1.20404 -0.0006726 1.338e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 2; } { group CH2; count 7; } { group CH=CH; count 1; } { group CH2COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 7; } { group CH=CH; count 1; } { group CH2COO; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group CH2; count 8; } { group dCH; count 2; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "non-2-enyl butanoate" "(z)-non-2-enyl butyrate" "[(e)-non-2-enyl] butanoate" "butanoic acid, 2-nonen-1-yl ester" "[(z)-non-2-enyl] butanoate" "butanoic acid,2-nonen-1-yl ester" "butanoicacid, 2-nonenyl ester (9ci)" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -511710.0;      // J/mol ideal-gas
+    s_298     707.08;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-171570.0"; }
+}

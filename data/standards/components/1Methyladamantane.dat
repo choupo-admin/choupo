@@ -1,0 +1,106 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1-methyladamantane  (C11H18)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        1Methyladamantane;
+formula     C11H18;
+CAS         768-91-2;
+InChIKey    UZUCFTVAWGRMTQ-UHFFFAOYSA-N;
+MW          150.265;      // g/mol
+Tc          686.68;      // K
+Pc          29.313;      // bar
+omega       0.3364;      // -
+Tb          468.09;      // K
+HvapTb      41152.7;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.8339468  1493.8542  -77.8702);
+    Trange        (400.0  488.1);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1208.2326 -1.0059045 0.00031923358);
+    Trange        (400.0  468.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.9727837  0.00175302  0);
+    Trange        (400.0  468.1);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -12.431952;
+        B     1994.4478;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  400.0;
+        Tmax  468.1;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.7949376;
+        D     -0.00136042;
+        E     0;
+        Tmin  400.0;
+        Tmax  468.1;
+    }
+}
+surfaceTension
+{
+    A     0.045665982;
+    B     0;
+    Tc    720.14;
+    n     0.985263;
+    Tmin  400.0;
+    Tmax  468.1;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-207.01 1.75732 -0.001666 6.575e-07);
+    Trange        (200 1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -63230.0;      // J/mol ideal-gas
+    s_298     360.78;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2; count 6; } { group CH; count 3; } { group C; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group c-CH2; count 6; } { group c-CH; count 3; } { group c-C; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH2_ring; count 6; } { group CH_ring; count 3; } { group C_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "methyladamantane" "ambap768-91-2" "tricyclo[3.3.1.13,7]decane,1-methyl-" "tricyclo[3.3.1.1~3,7~]decane, 1-methyl-" "adamantane,1-methyl- (6ci,7ci,8ci);1-methyladamantane;" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=198690.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

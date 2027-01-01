@@ -1,0 +1,37 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Phenanthro [1,10,9,8-opqra]perylene  (C28H14)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        phenanthro11098OpqraPerylene;
+formula     C28H14;
+CAS         190-39-6;
+InChIKey    RYQHWGXLBQHJST-UHFFFAOYSA-N;
+MW          350.420;      // g/mol
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-183.39 2.4276 -0.00240196 9.326e-07);
+    Trange        (200 1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   747570.0;      // J/mol ideal-gas
+    s_298     333.54;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group ACH; count 14; } { group AC; count 14; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 14; } { group AC; count 14; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group dCH_ring; count 14; } { group dC_ring; count 14; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "phenanthro[1,10,9,8-opqra]perylene" "bisanthen" "bisanthene;naphthodianthrene; phenanthro[1,9,10,8-fghij]perylene; meso-naphthodianthrene" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=968780.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

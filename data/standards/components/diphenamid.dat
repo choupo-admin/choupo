@@ -1,0 +1,99 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: N ,N -dimethyl-2,2-diphenylacetamide  (C16H17NO)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        diphenamid;
+formula     C16H17NO;
+CAS         957-51-7;
+InChIKey    QAHFOPIILNICLA-UHFFFAOYSA-N;
+MW          239.318;      // g/mol
+Tc          873.75;      // K
+Pc          24.435;      // bar
+omega       0.7327;      // -
+Tb          648.85;      // K
+HvapTb      69394.4;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.4888859  2334.4647  -128.135);
+    Trange        (410.0  668.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.6281657  0.00119181  0);
+    Trange        (410.0  648.9);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -14.606229;
+        B     3374.9736;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  410.0;
+        Tmax  648.9;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.9641832;
+        D     5.456e-05;
+        E     0;
+        Tmin  410.0;
+        Tmax  648.9;
+    }
+}
+surfaceTension
+{
+    A     0.053237197;
+    B     0;
+    Tc    998.23;
+    n     1.11848;
+    Tmin  410.0;
+    Tmax  648.9;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-71.042774 1.4078341 -0.001029379 3.0524447e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   49160.0;      // J/mol ideal-gas
+    s_298     599.65;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group ACH; count 10; } { group AC; count 1; } { group ACCH; count 1; } { group CON_CH3_2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 10; } { group AC; count 1; } { group ACCH; count 1; } { group AM_CH3_2; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group CH; count 1; } { group dCH_ring; count 10; } { group dC_ring; count 2; } { group CdO; count 1; } { group N; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "n,n-dimethyl-2,2-diphenyl-ethanamide" "fenam" "n,n-dimethyl-2,2-diphenylacetamide" "difenamide" "diherbid" "trefmid" "rideon" "dimid" "dymid" "enide" "zarur" "enide 50w" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=288080.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

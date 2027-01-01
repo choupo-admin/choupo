@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: dimethyl dichloromalonate  (C5H6Cl2O4, CAS 29653-30-3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        dimethylDichloromalonate;
+formula     C5H6Cl2O4;
+CAS         29653-30-3;
+InChIKey    IELVZWLJMUPAEK-UHFFFAOYSA-N;
+MW          200.999;      // g/mol
+Tc          709.50;      // K
+Pc          32.916;      // bar
+omega       0.5717;      // -
+Tb          502.07;      // K
+HvapTb      49012.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (50.47 0.50864 -0.0002716 2.4e-08);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 2; } { group CCl2; count 1; } { group COO; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CCl2; count 1; } { group COO; count 2; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group C; count 1; } { group Cl; count 2; } { group COO; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "dimethyl 2,2-bis(chloranyl)propanedioate" "dimethyl dichloropropanedioate" "propanedioic acid, dichloro-, dimethyl ester" "malonic acid, dichloro-, dimethyl ester" "dimethyl 2,2-dichloropropanedioate" "2,2-dichloropropanedioic acid dimethyl ester" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -821320.0;      // J/mol ideal-gas
+    s_298     481.3;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-650540.0"; }
+}

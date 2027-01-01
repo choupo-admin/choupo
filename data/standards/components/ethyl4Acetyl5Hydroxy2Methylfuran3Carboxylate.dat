@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: ethyl 4-acetyl-5-hydroxy-2-methylfuran-3-carboxylate  (C10H12O5, CAS 62409-40-9)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        ethyl4Acetyl5Hydroxy2Methylfuran3Carboxylate;
+formula     C10H12O5;
+CAS         62409-40-9;
+InChIKey    AHIIYYOECDXXPF-UHFFFAOYSA-N;
+MW          212.201;      // g/mol
+Tc          853.30;      // K
+Pc          28.505;      // bar
+omega       1.2513;      // -
+Tb          664.07;      // K
+HvapTb      72052.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (41.511 0.80306 -0.000461 8.8e-08);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 3; } { group CH2; count 1; } { group OH; count 1; } { group C=C; count 2; } { group COO; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 3; } { group CH2; count 1; } { group C=C; count 2; } { group COO; count 2; } { group OH_t; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 3; } { group CH2; count 1; } { group dC; count 1; } { group dC_ring; count 3; } { group OH; count 1; } { group COO; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "ethyl 2-methyl-4-(1-oxidanylethylidene)-5-oxidanylidene-furan-3-carboxylate" "3-furancarboxylic acid, 4,5-dihydro-4-(1-hydroxyethylidene)-2-methyl-5-oxo-, ethyl ester" "ethyl 4-acetyl-5-hydroxy-2-methyl-furan-3-carboxylate" "4,5-dihydro-4-(1-hydroxyethylidene)-2-methyl-5-oxo-3-furancarboxylic acid ethyl ester" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -842300.0;      // J/mol ideal-gas
+    s_298     569.05;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence indicative; notes "Joback runs 40-60 K high here"; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-608170.0"; }
+}

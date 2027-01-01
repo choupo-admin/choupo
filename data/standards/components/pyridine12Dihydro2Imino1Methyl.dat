@@ -1,0 +1,62 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyridine, 1,2-dihydro-2-imino-1-methyl-  (C6H8N2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        pyridine12Dihydro2Imino1Methyl;
+formula     C6H8N2;
+InChIKey    SSDQZFNBHWFLIZ-UHFFFAOYSA-N;
+MW          108.144;      // g/mol
+Tb          574.30;      // K
+HvapTb      61171.1;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.6740865  2249.6569  -92.4097);
+    Trange        (200.0  594.3);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1479.247 -1.3863466 0.00049361911);
+    Trange        (200.0  574.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.7994402  0.00171891  0);
+    Trange        (200.0  574.3);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -13.498626;
+        B     2667.1091;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  574.3;
+    }
+}
+surfaceTension
+{
+    A     0.069094516;
+    B     0;
+    Tc    883.54;
+    n     0.997333;
+    Tmin  200.0;
+    Tmax  574.3;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+}

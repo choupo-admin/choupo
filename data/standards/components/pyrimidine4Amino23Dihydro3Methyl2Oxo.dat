@@ -1,0 +1,51 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyrimidine, 4-amino-2,3-dihydro-3-methyl-2-oxo-  (C5H7N3O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        pyrimidine4Amino23Dihydro3Methyl2Oxo;
+formula     C5H7N3O;
+InChIKey    KOLPWZCZXAMXKS-UHFFFAOYSA-N;
+MW          125.131;      // g/mol
+Tc          976.73;      // K
+Pc          55.942;      // bar
+omega       0.6355;      // -
+Tb          671.49;      // K
+HvapTb      67633.8;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.3067498  2361.11  -122.531);
+    Trange        (200.0  691.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.9773057  0.00165906  0);
+    Trange        (200.0  671.5);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -14.352831;
+        B     3377.3501;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  671.5;
+    }
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+}

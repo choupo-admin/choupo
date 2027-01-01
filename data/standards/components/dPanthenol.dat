@@ -1,0 +1,51 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: d-Panthenol  (C9H19NO4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        dPanthenol;
+formula     C9H19NO4;
+InChIKey    SNPLKNRPJHDVJA-ZETCQYMHSA-N;
+MW          205.254;      // g/mol
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1380.6859 -0.78905029 0.00018055275);
+    Trange        (430.0  550.0);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -35.341686;
+        B     12193.38;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  430.0;
+        Tmax  550.0;
+    }
+}
+surfaceTension
+{
+    A     0.12050017;
+    B     0;
+    Tc    1153.85;
+    n     2.92346;
+    Tmin  430.0;
+    Tmax  550.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (11.534591 0.99539324 -0.00051966282 8.3102787e-08);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidDensity { origin fitted; method "law fitted to published measurements"; source "doi:10.1016/j.jct.2017.10.014"; }
+    liquidViscosity { origin fitted; method "law fitted to published measurements"; source "doi:10.1016/j.jct.2017.10.014"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

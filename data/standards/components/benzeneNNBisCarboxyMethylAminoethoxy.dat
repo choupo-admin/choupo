@@ -1,0 +1,44 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: benzene, [N,N-bis(carboxy)methyl]aminoethoxy-  (C12H15NO5)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        benzeneNNBisCarboxyMethylAminoethoxy;
+formula     C12H15NO5;
+InChIKey    BIJRTAIPWVCDHS-UHFFFAOYSA-N;
+MW          253.254;      // g/mol
+Tc          860.72;      // K
+Pc          28.293;      // bar
+omega       1.4440;      // -
+Tb          681.09;      // K
+HvapTb      83168.2;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.7808756  2434.8879  -171.184);
+    Trange        (200.0  701.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.8570865  0.00103701  0);
+    Trange        (200.0  681.1);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (1.2154315 1.1315783 -0.00070144696 1.577722e-07);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

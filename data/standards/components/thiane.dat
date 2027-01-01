@@ -1,0 +1,106 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: thiacyclohexane  (C5H10S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        thiane;
+formula     C5H10S;
+CAS         1613-51-0;
+InChIKey    YPWFISCTZQNZAU-UHFFFAOYSA-N;
+MW          102.195;      // g/mol
+Tc          664.92;      // K
+Pc          46.530;      // bar
+omega       0.2081;      // -
+Tb          419.82;      // K
+HvapTb      38333.7;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.1728498  1528.5251  -53.016);
+    Trange        (300.0  439.8);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1255.7138 -0.98103384 0.00030662551);
+    Trange        (300.0  419.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.5769613  0.00168466  0);
+    Trange        (300.0  419.8);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -10.487026;
+        B     1210.9287;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  300.0;
+        Tmax  419.8;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.6747318;
+        D     -0.00147166;
+        E     0;
+        Tmin  300.0;
+        Tmax  419.8;
+    }
+}
+surfaceTension
+{
+    A     0.057581236;
+    B     0;
+    Tc    664.92;
+    n     0.889349;
+    Tmin  300.0;
+    Tmax  419.8;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-51.38 0.64181 -0.0004033 9.49e-08);
+    Trange        (200 1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -26610.0;      // J/mol ideal-gas
+    s_298     412.79;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group CH2; count 4; } { group CH2S; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group c-CH2; count 4; } { group CH2S; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2_ring; count 5; } { group S_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "pentamethylene sulfide" "tetrahydrothiopyran" "2h-thiopyran, tetrahydro-" "tetrahydro-2h-thiopyran" "thiacyclohexane" "tetrahydrothiopyrane" "penthiophane" "tetrahydrothiapyran" "tetrahydro-thiopyran" "pentamethyl ene sulfide" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=63240.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

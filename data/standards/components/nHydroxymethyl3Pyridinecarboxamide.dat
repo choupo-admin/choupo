@@ -1,0 +1,58 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: N -(hydroxymethyl)-3-pyridinecarboxamide  (C7H8N2O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        nHydroxymethyl3Pyridinecarboxamide;
+formula     C7H8N2O2;
+InChIKey    JRFKIOFLCXKVOT-UHFFFAOYSA-N;
+MW          152.153;      // g/mol
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1802.4942 -1.9805296 0.00075664223);
+    Trange        (430.0  550.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.3052847  0.00132428  0);
+    Trange        (430.0  550.0);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -16.811638;
+        B     4855.9966;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  430.0;
+        Tmax  550.0;
+    }
+}
+surfaceTension
+{
+    A     0.098229854;
+    B     0;
+    Tc    1153.85;
+    n     2.28966;
+    Tmin  430.0;
+    Tmax  550.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-7.9717526 0.62817025 -0.00041253197 9.9766546e-08);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

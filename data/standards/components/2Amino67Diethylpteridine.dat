@@ -1,0 +1,20 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-Amino-6,7-diethylpteridine  (C10H13N5)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        2Amino67Diethylpteridine;
+formula     C10H13N5;
+InChIKey    BTBIATCZGBXLGC-UHFFFAOYSA-N;
+MW          203.249;      // g/mol
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-33.861896 1.0370105 -0.00066931972 1.5640663e-07);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

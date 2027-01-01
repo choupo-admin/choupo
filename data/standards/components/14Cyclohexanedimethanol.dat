@@ -1,0 +1,94 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,4-bis(hydroxymethyl)cyclohexane  (C8H16O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        14Cyclohexanedimethanol;
+formula     C8H16O2;
+CAS         105-08-8;
+InChIKey    YIMQCDZDWXUDCA-UHFFFAOYSA-N;
+MW          144.214;      // g/mol
+Tc          800.30;      // K
+Pc          40.000;      // bar
+omega       0.5118;      // -
+Tb          551.50;      // K
+HvapTb      63526.0;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.7535676  2066.2213  -116.305);
+    Trange        (320.0  571.5);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1326.3782 -0.98064327 0.00028266277);
+    Trange        (320.0  551.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.3053306  0.00150522  0);
+    Trange        (320.0  551.5);
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.4468208;
+        D     -0.00088836;
+        E     0;
+        Tmin  320.0;
+        Tmax  551.5;
+    }
+}
+surfaceTension
+{
+    A     0.052794154;
+    B     0;
+    Tc    800.30;
+    n     0.833843;
+    Tmin  320.0;
+    Tmax  551.5;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-15.091381 0.84744566 -0.00050898234 1.1868741e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -469893.5;      // J/mol ideal gas
+    s_298     486.080;      // J/(mol K) absolute
+    vaporisation { dH_298 92676.0; }
+}
+groups
+{
+    unifac ( { group CH2; count 6; } { group CH; count 2; } { group OH; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 2; } { group OH_p; count 2; } { group c-CH2; count 4; } { group c-CH; count 2; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2; count 2; } { group CH2_ring; count 4; } { group CH_ring; count 2; } { group OH; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "[4-(hydroxymethyl)cyclohexyl]methanol" "trans-1,4-cyclohexanedimethanol" "1,4-bis(hydroxymethyl)cyclohexane" "chdm" "rikabinol dm" "cyclohexane-1,4-dimethanol" "1,4-chidm" "1,4-dimethylolcyclohexane" "cyclohex-1,4-ylenedimethanol" "cis-1,4-cyclohexanedimethanol" "1,4-cyclohexanedimethanol, cis-" "1,4-cyclohexamethylenebis methylol" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin measured; source "doi:10.1021/acs.jced.8b00298"; }
+    Pc { origin measured; source "doi:10.1021/acs.jced.8b00298"; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    dH_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

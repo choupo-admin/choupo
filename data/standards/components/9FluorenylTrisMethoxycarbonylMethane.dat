@@ -1,0 +1,47 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 9-fluorenyl-tris(methoxycarbonyl)methane  (C20H18O6)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        9FluorenylTrisMethoxycarbonylMethane;
+formula     C20H18O6;
+InChIKey    CIDNWBZSPGYMAW-UHFFFAOYSA-N;
+MW          354.358;      // g/mol
+Tc          899.26;      // K
+Pc          17.477;      // bar
+omega       1.1008;      // -
+Tb          713.14;      // K
+HvapTb      66455.7;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.9917325  2327.7938  -129.149);
+    Trange        (410.0  733.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  6.0661046  0.00101289  0);
+    Trange        (410.0  713.1);
+}
+surfaceTension
+{
+    A     0.056314303;
+    B     0;
+    Tc    1097.14;
+    n     1.37462;
+    Tmin  410.0;
+    Tmax  713.1;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+}

@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: methyltriphenylsilane  (C19H18Si, CAS 791-29-7)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        methyltriphenylsilane;
+formula     C19H18Si;
+CAS         791-29-7;
+InChIKey    GIGVICQLYWGMGW-UHFFFAOYSA-N;
+jobackIncomplete   true;   // group atoms do not close the formula
+MW          274.438;      // g/mol 
+// no Joback value: the groups below do not cover the whole molecule
+groups
+{
+    unifac ( { group CH3; count 1; } { group ACH; count 15; } { group AC; count 3; } { group Si; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group CH3; count 1; } { group dCH_ring; count 15; } { group dC_ring; count 3; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "methyl(triphenyl)silane" "silane, methyltriphenyl-" "triphenylmethylsilane" "methyl-tri(phenyl)silane" "methyl(triphenyl)silane;triphenylmethylsilane;silane, methyltriphenyl-;" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

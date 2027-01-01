@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,8-diazabicyclo[6.3.1]dodecane  (C10H20N2, CAS 100098-22-4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        18Diazabicyclo631Dodecane;
+formula     C10H20N2;
+CAS         100098-22-4;
+InChIKey    INBYVNOVCKAAGO-UHFFFAOYSA-N;
+MW          168.284;      // g/mol
+Tc          709.39;      // K
+Pc          32.430;      // bar
+omega       0.4697;      // -
+Tb          493.18;      // K
+HvapTb      43072.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-160.43 1.518 -0.001111 3.18e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH2; count 8; } { group CH2N; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2N; count 2; } { group c-CH2; count 8; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2_ring; count 10; } { group N; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1,8-diazabicyclo[6.3.1]dodecane(9ci)" "1,8-diazabicyclo(6.3.1)dodecane" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   46970.0;      // J/mol ideal-gas
+    s_298     561.57;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=343400.0"; }
+}

@@ -1,0 +1,47 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 5α-androstane-3-one-17β-ol  (C19H30O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        5Androstane3One17Ol;
+formula     C19H30O2;
+InChIKey    NVKAWKQGWWIWPM-ABEVXSGRSA-N;
+MW          290.447;      // g/mol
+Tc          828.84;      // K
+Pc          19.254;      // bar
+omega       0.9966;      // -
+Tb          646.32;      // K
+HvapTb      30389.0;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (2.2589814  1336.1351  -53.3405);
+    Trange        (460.0  666.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  6.295244  0.00012264  0);
+    Trange        (460.0  646.3);
+}
+surfaceTension
+{
+    A     0.045769216;
+    B     0;
+    Tc    994.34;
+    n     1.15682;
+    Tmin  460.0;
+    Tmax  646.3;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

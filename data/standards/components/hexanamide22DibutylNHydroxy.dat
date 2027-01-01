@@ -1,0 +1,99 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Hexanamide, 2,2-dibutyl-N-hydroxy  (C14H29NO2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        hexanamide22DibutylNHydroxy;
+formula     C14H29NO2;
+InChIKey    SYBUTYMIJPIFDK-UHFFFAOYSA-N;
+MW          243.391;      // g/mol
+Tc          744.09;      // K
+Pc          17.729;      // bar
+omega       1.2428;      // -
+Tb          596.74;      // K
+HvapTb      63245.7;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.4137547  2094.4829  -121.587);
+    Trange        (200.0  616.7);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1198.4655 -1.064046 0.0003607906);
+    Trange        (200.0  596.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.8503995  0.00145557  0);
+    Trange        (200.0  596.7);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -17.365957;
+        B     4357.0415;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  596.7;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.4442674;
+        D     -0.00121348;
+        E     0;
+        Tmin  200.0;
+        Tmax  596.7;
+    }
+}
+surfaceTension
+{
+    A     0.055286029;
+    B     0;
+    Tc    918.06;
+    n     1.58852;
+    Tmin  200.0;
+    Tmax  596.7;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-33.817714 1.4967332 -0.00087523616 1.925948e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -588588.5;      // J/mol ideal gas
+    s_298     719.139;      // J/(mol K) absolute
+    vaporisation { dH_298 108205.0; }
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    dH_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+}

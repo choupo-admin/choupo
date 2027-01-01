@@ -1,0 +1,48 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyrimidine, 5-chloro-1,2-dihydro-2-imino-1,4,6-trimethyl-  (C7H10ClN3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        pyrimidine5Chloro12Dihydro2Imino146Trimethyl;
+formula     C7H10ClN3;
+InChIKey    PHVZSBHKCCVSIA-UHFFFAOYSA-N;
+MW          171.628;      // g/mol
+Tb          690.08;      // K
+HvapTb      58668.6;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.7965402  2233.1028  -100.998);
+    Trange        (200.0  710.1);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1564.18 -1.3716932 0.00044945565);
+    Trange        (200.0  690.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.2682315  0.00141218  0);
+    Trange        (200.0  690.1);
+}
+surfaceTension
+{
+    A     0.073240602;
+    B     0;
+    Tc    1061.66;
+    n     1.72268;
+    Tmin  200.0;
+    Tmax  690.1;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+}

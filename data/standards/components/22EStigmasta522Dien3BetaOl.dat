@@ -1,0 +1,49 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: (22E)-stigmasta-5,22-dien-3.beta.-ol  (C29H48O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        22EStigmasta522Dien3BetaOl;
+formula     C29H48O;
+InChIKey    HCXVJBMSMIARIN-PHZDYDNGSA-N;
+MW          412.702;      // g/mol
+Tc          908.65;      // K
+Pc          9.908;      // bar
+omega       0.9131;      // -
+Tb          739.14;      // K
+HvapTb      39665.2;      // J/mol
+Tm          435.00;      // K
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (2.4112024  1525.7951  -104.84);
+    Trange        (435.0  759.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  6.8657259  -0.00052727  0);
+    Trange        (435.0  739.1);
+}
+surfaceTension
+{
+    A     0.045615917;
+    B     0;
+    Tc    1137.14;
+    n     1.92496;
+    Tmin  435.0;
+    Tmax  739.1;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    Tm { origin measured; source "doi:10.1021/je800395m"; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

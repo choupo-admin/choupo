@@ -1,0 +1,106 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: [1,1'-Biphenyl]-2,4'-diamine  (C12H12N2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        difenylin;
+formula     C12H12N2;
+CAS         492-17-1;
+InChIKey    RDMFEHLCCOQUMH-UHFFFAOYSA-N;
+MW          184.242;      // g/mol
+Tc          928.12;      // K
+Pc          37.916;      // bar
+omega       0.7460;      // -
+Tb          668.27;      // K
+HvapTb      54616.2;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.6526363  2081.9963  -97.3746);
+    Trange        (330.0  688.3);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1655.3095 -1.6817923 0.00060189765);
+    Trange        (330.0  668.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.4775088  0.0012197  0);
+    Trange        (330.0  668.3);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -15.220987;
+        B     3960.3848;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  330.0;
+        Tmax  668.3;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.7759384;
+        D     0.00019912;
+        E     0;
+        Tmin  330.0;
+        Tmax  668.3;
+    }
+}
+surfaceTension
+{
+    A     0.073624548;
+    B     0;
+    Tc    1028.10;
+    n     1.17512;
+    Tmin  330.0;
+    Tmax  668.3;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-63.480336 1.1521051 -0.0008560237 2.5540211e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   226690.0;      // J/mol ideal-gas
+    s_298     501.44;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group ACH; count 8; } { group AC; count 2; } { group ACNH2; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 8; } { group AC; count 2; } { group ACNH2; count 2; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group dCH_ring; count 8; } { group dC_ring; count 4; } { group NH2; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2-(4-aminophenyl)aniline" "2,4'-diaminobiphenyl" "2,4'-diphenyldiamine" "diphenyline" "o,p'-bianiline" "o,p'-dianiline" "2,4'-biphenyldiamine" "o,p'-diaminobiphenyl" "ortho,para'-bianiline" "2,4'-diaminodiphenyl" "ortho,para'-diaminobiphenyl" "2,4'-diamino-1,1'-biphenyl" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=388620.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

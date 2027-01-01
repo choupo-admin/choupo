@@ -1,0 +1,44 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: tyrosine, glycyl-  (C11H14N2O4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        tyrosineGlycyl;
+formula     C11H14N2O4;
+InChIKey    XBGGUPMXALFZOT-VIFPVBQESA-N;
+MW          238.243;      // g/mol
+Tc          883.84;      // K
+Pc          40.881;      // bar
+omega       1.6523;      // -
+Tb          695.78;      // K
+HvapTb      47292.1;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.0205432  1781.2622  -104.944);
+    Trange        (200.0  715.8);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (2292.9882 -3.2377523 0.0015124269);
+    Trange        (200.0  695.8);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-1.8758032 1.0669489 -0.00065634077 1.4323942e-07);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

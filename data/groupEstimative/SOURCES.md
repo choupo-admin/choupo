@@ -1,8 +1,8 @@
 # data/groupEstimative/ — provenance & licence manifest
 
-Most values here are MACHINE-ESTIMATED. A value marked `[origin=measured]` or a
-block marked `measured-fit` rests on published measurements. Cite the PRIMARY
-method per value; do not treat this tier as reference data.
+The component records are in `data/standards/components/`; the sources below apply
+to the values they hold that were predicted, and to the tables of this folder.
+Cite the PRIMARY method per value.
 
 ## compounds.csv (42078 rows)
 
@@ -55,20 +55,20 @@ method per value; do not treat this tier as reference data.
 
 ## Network-predicted records (2026-12-30)
 
-20361 records headed `PREDICTED TIER` carry property laws from networks
+The predicted records carry property laws from networks
 trained by this project and from GRAPPA (vapour pressure; Hoffmann, Hasse and
 Jirasek, MIT licence, doi:10.1016/j.ceja.2025.100750), as coefficients of
 laws the engine already reads. The training and the fits use measurements
 published in the scientific literature, from the NIST archive and from
-articles. Each block says which it is: `measured-fit`, `network, expected
-within the project tolerance` or `network, screening only`. A property the
+articles. The `provenance` entry of each property says its origin (`measured`,
+`fitted`, `predictive`) and its confidence (`project`, `screening`,
+`indicative`). A property the
 prediction is not trusted for has no block. The shape of the
 ideal-gas heat capacity follows from the composition (median 3.7 % against
 Joback on 5571 records held out). Formation data are
 predictions and carry `origin predictive;`.
 
-Every measured value names its source: `[origin=measured doi=...]` on a
-constant, a `// sources: doi:...` line in a fitted or anchored law. Values found
+Every measured value and every fitted law names its source in that entry. Values found
 only in handbooks, or only in large review compilations, are not here: those
 properties are predicted or absent. Many of the measurements were read through
 the NIST ThermoML Archive, whose authors ask for these two citations:

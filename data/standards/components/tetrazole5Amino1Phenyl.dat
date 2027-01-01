@@ -1,0 +1,31 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: tetrazole, 5-amino-1-phenyl-  (C7H7N5)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        tetrazole5Amino1Phenyl;
+formula     C7H7N5;
+InChIKey    ULIDRMKBVYYVIQ-UHFFFAOYSA-N;
+MW          161.168;      // g/mol
+Tb          742.28;      // K
+HvapTb      63279.8;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.6852149  2256.8096  -128.931);
+    Trange        (200.0  762.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.243539  0.0014448  0);
+    Trange        (200.0  742.3);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+}

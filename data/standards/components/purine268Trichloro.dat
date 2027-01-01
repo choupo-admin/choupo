@@ -1,0 +1,44 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: purine, 2,6,8-trichloro-  (C5HCl3N4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        purine268Trichloro;
+formula     C5HCl3N4;
+InChIKey    XPTCECRKQRKFLH-UHFFFAOYSA-N;
+MW          223.441;      // g/mol
+Tc          793.98;      // K
+Pc          58.183;      // bar
+omega       0.7639;      // -
+Tb          556.20;      // K
+HvapTb      39561.5;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.3589116  1683.3045  -54.2036);
+    Trange        (470.0  576.2);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -15.435215;
+        B     3771.1609;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  470.0;
+        Tmax  556.2;
+    }
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+}

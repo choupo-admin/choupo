@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: diethyl(methyl)(vinyl)silane  (C7H16Si, CAS 18292-29-0)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        diethylMethylVinylSilane;
+formula     C7H16Si;
+CAS         18292-29-0;
+InChIKey    BAVNDESSHRPRRF-UHFFFAOYSA-N;
+jobackIncomplete   true;   // group atoms do not close the formula
+MW          128.29;      // g/mol 
+// no Joback value: the groups below do not cover the whole molecule
+groups
+{
+    unifac ( { group CH3; count 3; } { group CH2; count 2; } { group CH2=CH; count 1; } { group Si; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group CH3; count 3; } { group CH2; count 2; } { group dCH2; count 1; } { group dCH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "ethenyl-diethyl-methyl-silane" "diethylmethylvinylsilane" "silane, diethylmethylvinyl-" "ethenyl(diethyl)methylsilane" "ethenyl-diethyl-methylsilane" "silane, ethenyldiethylmethyl-" "diethyl (methyl)(vinyl)silane" "silane,diethylmethylvinyl- (6ci,7ci,8ci);diethylmethylvinylsilane;methyldiethylvinylsilane;vinyl(diethyl)methylsilane;" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

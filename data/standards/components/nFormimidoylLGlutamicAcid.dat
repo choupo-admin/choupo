@@ -1,0 +1,41 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: N-Formimidoyl-L-glutamic acid  (C6H10N2O4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        nFormimidoylLGlutamicAcid;
+formula     C6H10N2O4;
+InChIKey    NRXIKWMTVXPVEF-BYPYZUCNSA-N;
+MW          174.156;      // g/mol
+Tb          698.54;      // K
+HvapTb      86916.4;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.7586631  2428.0204  -187.691);
+    Trange        (370.0  718.5);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (2228.7554 -2.9336462 0.001247506);
+    Trange        (370.0  698.5);
+}
+surfaceTension
+{
+    A     0.095072112;
+    B     0;
+    Tc    1074.67;
+    n     1.98751;
+    Tmin  370.0;
+    Tmax  698.5;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

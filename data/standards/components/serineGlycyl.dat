@@ -1,0 +1,37 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: serine, glycyl-  (C5H10N2O4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        serineGlycyl;
+formula     C5H10N2O4;
+InChIKey    BCCRXDTUTZHDEU-VKHMYHEASA-N;
+MW          162.145;      // g/mol
+Tc          895.90;      // K
+Pc          52.816;      // bar
+omega       1.7690;      // -
+Tb          701.67;      // K
+HvapTb      55835.4;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.4790175  2036.5591  -115.328);
+    Trange        (200.0  721.7);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (33.642162 0.53348326 -0.00023202284 6.6447139e-09);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

@@ -1,0 +1,108 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,11-dibromoundecane  (C11H22Br2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        111Dibromoundecane;
+formula     C11H22Br2;
+CAS         16696-65-4;
+InChIKey    SIBVHGAPHVRHMJ-UHFFFAOYSA-N;
+MW          314.105;      // g/mol
+Tc          783.71;      // K
+Pc          21.918;      // bar
+omega       0.7986;      // -
+Tb          591.94;      // K
+HvapTb      61000.2;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.442885  2165.1289  -103.986);
+    Trange        (280.0  611.9);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1685.7909 -1.2369601 0.00035415798);
+    Trange        (280.0  591.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.7937345  4.1312e-05  1.9457e-06);
+    Trange        (280.0  591.9);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -12.346024;
+        B     2233.9922;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  280.0;
+        Tmax  591.9;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -2.0101698;
+        D     -0.00064016;
+        E     0;
+        Tmin  280.0;
+        Tmax  591.9;
+    }
+}
+surfaceTension
+{
+    A     0.056987533;
+    B     0;
+    Tc    910.68;
+    n     1.29517;
+    Tmin  280.0;
+    Tmax  591.9;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-30.767846 1.2822574 -0.00082506942 2.1672761e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -230320.0;      // J/mol ideal gas
+    s_298     697.474;      // J/(mol K) absolute
+    vaporisation { dH_298 85971.0; }
+}
+groups
+{
+    unifac ( { group CH2; count 11; } { group Br; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 11; } { group Br; count 2; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2; count 11; } { group Br; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1,11-bis(bromanyl)undecane" "undecamethylene dibromide" "1,11-dibromo-undecane" "undecane, 1,11-dibromo-" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin fitted; method "law fitted to published measurements"; source "doi:10.1021/je201002j"; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence project; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    dH_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

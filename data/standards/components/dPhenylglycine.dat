@@ -1,0 +1,87 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: (d)-α-phenylglycine  (C8H9NO2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        dPhenylglycine;
+formula     C8H9NO2;
+CAS         875-74-1;
+InChIKey    ZGUNAGUHMKGQNY-SSDOTTSWSA-N;
+MW          151.165;      // g/mol
+Tc          774.70;      // K
+Pc          44.385;      // bar
+omega       0.8455;      // -
+Tb          559.58;      // K
+HvapTb      63793.8;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.8713183  2224.6616  -102.355);
+    Trange        (200.0  579.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.0346245  0.00170591  0);
+    Trange        (200.0  559.6);
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.694652;
+        D     -0.0004443;
+        E     0;
+        Tmin  200.0;
+        Tmax  559.6;
+    }
+}
+surfaceTension
+{
+    A     0.064988959;
+    B     0;
+    Tc    860.89;
+    n     0.879672;
+    Tmin  200.0;
+    Tmax  559.6;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-18.592196 0.74192335 -0.00051312287 1.3899998e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -249440.0;      // J/mol ideal gas
+    s_298     454.136;      // J/(mol K) absolute
+    vaporisation { dH_298 98879.0; }
+}
+groups
+{
+    unifac ( { group ACH; count 5; } { group AC; count 1; } { group CHNH2; count 1; } { group COOH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 5; } { group AC; count 1; } { group CHNH2; count 1; } { group COOH; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH; count 1; } { group dCH_ring; count 5; } { group dC_ring; count 1; } { group COOH; count 1; } { group NH2; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "(2r)-2-azanyl-2-phenyl-ethanoic acid" "d-2-phenylglycine" "d-(-)-alpha-phenylglycine" "(r)-(-)-2-phenylglycine" "(r)-phenylglycine" "h-d-phg-oh" "(r)-2-amino-2-phenylacetic acid" "(2r)-2-amino-2-phenylacetic acid" "(r)-(-)-alpha-aminophenylacetic acid" "phenylglycine" "d-(-)-alpha-aminophenylacetic acid" "benzeneacetic acid, alpha-amino-, (alphar)-" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    dH_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

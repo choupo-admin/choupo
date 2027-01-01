@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: quinazoline, 2,3-dihydro-2-imino-3-methyl-  (C9H9N3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        quinazoline23Dihydro2Imino3Methyl;
+formula     C9H9N3;
+InChIKey    MRTKNXVLFPFMNO-UHFFFAOYSA-N;
+MW          159.192;      // g/mol
+Tb          719.91;      // K
+HvapTb      64780.5;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.8721973  2289.7642  -127.699);
+    Trange        (200.0  739.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.1877171  0.00143528  0);
+    Trange        (200.0  719.9);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -14.754015;
+        B     3466.3916;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  719.9;
+    }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-39.586862 0.83243467 -0.00060075326 1.6867456e-07);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

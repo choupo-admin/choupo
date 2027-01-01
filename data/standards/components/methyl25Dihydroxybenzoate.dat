@@ -1,0 +1,94 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Methyl 2,5-dihydroxybenzoate  (C8H8O4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        methyl25Dihydroxybenzoate;
+formula     C8H8O4;
+CAS         2150-46-1;
+InChIKey    XGDPKUKRQHHZTH-UHFFFAOYSA-N;
+MW          168.148;      // g/mol
+Tc          807.28;      // K
+Pc          54.707;      // bar
+omega       0.9659;      // -
+Tb          584.39;      // K
+HvapTb      67351.2;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.8591988  2286.7589  -113.234);
+    Trange        (200.0  604.4);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1732.0593 -1.5293895 0.00051805262);
+    Trange        (200.0  584.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.1997985  0.00161964  0);
+    Trange        (200.0  584.4);
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.622978;
+        D     -0.0003055;
+        E     0;
+        Tmin  200.0;
+        Tmax  584.4;
+    }
+}
+surfaceTension
+{
+    A     0.068682091;
+    B     0;
+    Tc    899.07;
+    n     0.848632;
+    Tmin  200.0;
+    Tmax  584.4;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -631099.5;      // J/mol ideal gas
+    s_298     448.109;      // J/(mol K) absolute
+    vaporisation { dH_298 90035.0; }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-30.72 0.93932 -0.00086072 3.186e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group ACH; count 3; } { group AC; count 1; } { group ACOH; count 2; } { group COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group ACH; count 3; } { group AC; count 1; } { group ACOH; count 2; } { group COO; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group dCH_ring; count 3; } { group dC_ring; count 3; } { group OH_phenol; count 2; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "methyl 2,5-bis(oxidanyl)benzoate" "methyl gentisate" "gentisic acid, methyl ester" "benzoic acid, 2,5-dihydroxy-, methyl ester" "gentisic acid methyl ester" "methyl2,5-dihydroxybenzoate" "methyl-2,5-dihydroxybenzoate" "2,5-dihydroxybenzoic acid methyl ester" "methyl 3,6-dihydroxybenzoate" "m646" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    dH_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

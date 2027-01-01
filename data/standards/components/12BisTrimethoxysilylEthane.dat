@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,2-bis(trimethoxysilyl)ethane  (C8H22O6Si2, CAS 18406-41-2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        12BisTrimethoxysilylEthane;
+formula     C8H22O6Si2;
+CAS         18406-41-2;
+InChIKey    JCGDCINCKDQXDX-UHFFFAOYSA-N;
+jobackIncomplete   true;   // group atoms do not close the formula
+MW          270.428;      // g/mol 
+// no Joback value: the groups below do not cover the whole molecule
+groups
+{
+    unifac ( { group CH2; count 2; } { group CH3O; count 6; } { group Si; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group CH3; count 6; } { group CH2; count 2; } { group O; count 6; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "trimethoxy(2-trimethoxysilylethyl)silane" "hexamethoxydisilylethane" "3,3,6,6-tetramethoxy-2,7-dioxa-3,6-disilaoctane" "2,7-dioxa-3,6-disilaoctane, 3,3,6,6-tetramethoxy-" "1,2-ethylenebis(trimethoxysilane)" "1,4-disilabutane, 1,1,1,4,4,4-hexamethoxy-" "ethylenebis(trimethoxysilane)" "1,2-bis(trimethoxylsilyl)ethane" "1,2-bis(trimethoxysilyl)ethane (btmse)" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

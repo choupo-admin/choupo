@@ -1,0 +1,30 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: octane, 4,5-diamino-2,7-bishydroxyimino-3,3,6,6-tetramethyl-  (C12H26N4O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        octane45Diamino27Bishydroxyimino3366Tetramethyl;
+formula     C12H26N4O2;
+InChIKey    OLMPWLZYXNAVBS-UHFFFAOYSA-N;
+MW          258.366;      // g/mol
+Tc          862.19;      // K
+Pc          20.327;      // bar
+omega       1.4957;      // -
+Tb          698.65;      // K
+HvapTb      67524.8;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.0087121  2217.5838  -144.672);
+    Trange        (200.0  718.7);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+}

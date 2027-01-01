@@ -1,0 +1,24 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-Aminoethyl dihydrogen phosphate  (C2H8NO4P)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        2AminoethylDihydrogenPhosphate;
+formula     C2H8NO4P;
+InChIKey    SUHOOTKUPISOBE-UHFFFAOYSA-N;
+MW          141.063;      // g/mol
+Tb          620.70;      // K
+HvapTb      68962.1;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.6379823  2295.0534  -125.253);
+    Trange        (200.0  640.7);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+}

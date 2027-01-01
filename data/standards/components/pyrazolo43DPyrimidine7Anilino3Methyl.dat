@@ -1,0 +1,20 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyrazolo[4,3-d]pyrimidine, 7-anilino-3-methyl-  (C12H11N5)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        pyrazolo43DPyrimidine7Anilino3Methyl;
+formula     C12H11N5;
+InChIKey    FWWKXDIHDPNQAK-UHFFFAOYSA-N;
+MW          225.255;      // g/mol
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.8169418  0.0008993  0);
+    Trange        (200.0  550.0);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+}

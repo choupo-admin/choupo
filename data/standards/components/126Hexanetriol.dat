@@ -1,0 +1,92 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,2,6-trihydroxyhexane  (C6H14O3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        126Hexanetriol;
+formula     C6H14O3;
+CAS         106-69-4;
+InChIKey    ZWVMLYRJXORSEP-UHFFFAOYSA-N;
+MW          134.175;      // g/mol
+Tc          738.48;      // K
+Pc          43.858;      // bar
+omega       1.8380;      // -
+Tb          586.73;      // K
+HvapTb      66983.6;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.528041  2012.2816  -141.769);
+    Trange        (250.0  606.7);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1525.4835 -1.498695 0.00054478722);
+    Trange        (250.0  586.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.304441  0.00161693  0);
+    Trange        (250.0  586.7);
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -0.9327206;
+        D     -0.00151102;
+        E     0;
+        Tmin  250.0;
+        Tmax  586.7;
+    }
+}
+surfaceTension
+{
+    A     0.085810129;
+    B     0;
+    Tc    902.67;
+    n     1.49243;
+    Tmin  250.0;
+    Tmax  586.7;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (7.9908445 0.70412464 -0.00037210546 6.5316548e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -629140.0;      // J/mol ideal-gas
+    s_298     532.84;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group CH2; count 5; } { group CH; count 1; } { group OH; count 3; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 5; } { group CH; count 1; } { group OH_p; count 2; } { group OH_s; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2; count 5; } { group CH; count 1; } { group OH; count 3; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "hexane-1,2,6-triol" "1,2,6-trihydroxyhexane" "hexanetriol-1,2,6" "1,6-hexanetriol" "hexanetriol-1,6" "hexane-1,6-triol" "1,6-trihydroxyhexane" "agn-pc-0cjg1u" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-413260.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

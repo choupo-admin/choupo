@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-bromoacrolein  (C3H3BrO, CAS 14925-39-4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        2Bromoacrolein;
+formula     C3H3BrO;
+CAS         14925-39-4;
+InChIKey    MDSPECLCFVWIGQ-UHFFFAOYSA-N;
+MW          134.96;      // g/mol
+Tc          583.94;      // K
+Pc          57.742;      // bar
+omega       0.3809;      // -
+Tb          379.62;      // K
+HvapTb      34837.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (17.07 0.2814 -0.000229 7.57e-08);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH2=C; count 1; } { group CHO; count 1; } { group Br; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2=C; count 1; } { group CHO; count 1; } { group Br; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group dCH2; count 1; } { group dC; count 1; } { group Br; count 1; } { group OdCH_al; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2-bromanylprop-2-enal" "2-bromopropenal" "2-bromoacrylaldehyde" "alpha-bromoacrolein" "2-bromopropenaldehyde" "2-bromo-2-propenal" "2-bromoprop-2-enal" "2-bromo-acrylaldehyde" "2-propenal, 2-bromo-" "2-propenal, 2-bromo-(9ci)" "2-propenal, 2-bromo- (9ci)" "acrolein,2-bromo- (8ci); 2-bromoacrolein; 2-bromopropenal; a-bromoacrolein" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -48860.0;      // J/mol ideal-gas
+    s_298     333.78;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-31530.0"; }
+}

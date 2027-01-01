@@ -1,0 +1,37 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: purine, 6,9-dimethyl-2,8-bismethylthio-  (C9H12N4S2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        purine69Dimethyl28Bismethylthio;
+formula     C9H12N4S2;
+InChIKey    XQHJNRPJTVCCQA-UHFFFAOYSA-N;
+MW          240.343;      // g/mol
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1658.0366 -1.7634432 0.00069815584);
+    Trange        (200.0  550.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.7377618  0.00117795  0);
+    Trange        (200.0  550.0);
+}
+surfaceTension
+{
+    A     0.10378033;
+    B     0;
+    Tc    1153.85;
+    n     3.00159;
+    Tmin  200.0;
+    Tmax  550.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

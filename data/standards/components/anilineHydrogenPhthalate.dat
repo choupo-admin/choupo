@@ -1,0 +1,38 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: aniline hydrogen phthalate  (C14H13NO4, CAS 50930-79-5)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        anilineHydrogenPhthalate;
+formula     C14H13NO4;
+CAS         50930-79-5;
+InChIKey    QGPZXNSBZMHHSR-UHFFFAOYSA-N;
+MW          259.261;      // g/mol 
+// Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-6.84 1.0738 -0.00050696 3.13e-08);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group ACH; count 9; } { group AC; count 2; } { group ACNH2; count 1; } { group COOH; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 9; } { group AC; count 2; } { group ACNH2; count 1; } { group COOH; count 2; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group dCH_ring; count 9; } { group dC_ring; count 3; } { group COOH; count 2; } { group NH2; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "aniline;phthalic acid" "aniline phthalate solution" "phthalic acid aniline salt" "1,2-benzenedicarboxylic acid, compd. with benzenamine (1:1)" "aniline phthalate" "aniline; phthalic acid" "phthalic acid, compound with aniline (1:1)" "phthalic acid monoaniline salt" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -649070.0;      // J/mol ideal-gas
+    s_298     747.85;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-443940.0"; }
+}

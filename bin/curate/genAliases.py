@@ -19,6 +19,9 @@ Run from the repo root (or anywhere -- paths are resolved from this file).
 CI / bin/runTests re-runs it and fails if the committed ALIASES is stale.
 """
 import os, re, sys
+import sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import catalogue  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 COMP = os.path.join(ROOT, "data", "standards", "components")
@@ -27,10 +30,12 @@ OUT  = os.path.join(COMP, "ALIASES")
 ALIAS_RE = re.compile(r"^\s*aliases\s*\(\s*([^)]*)\)\s*;", re.M)
 
 def main():
-    stems = {f[:-4] for f in os.listdir(COMP) if f.endswith(".dat")}
+    stems = {f[:-4] for f in [p.name for p in catalogue.paths()] if f.endswith(".dat")}
     amap = {}            # alias -> canonical stem
     errors = []
-    for stem in sorted(stems):
+    #  The reviewed records only: a predicted record's other names are free text, for
+    #  the browser's search, and not words a case can write.
+    for stem in sorted(p.stem for p in catalogue.reviewed()):
         text = open(os.path.join(COMP, stem + ".dat"), encoding="utf-8", errors="replace").read()
         m = ALIAS_RE.search(text)
         if not m:

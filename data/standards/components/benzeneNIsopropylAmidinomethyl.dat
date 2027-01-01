@@ -1,0 +1,38 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: benzene, (N-isopropyl)amidinomethyl-  (C11H16N2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        benzeneNIsopropylAmidinomethyl;
+formula     C11H16N2;
+InChIKey    HGSPIGUIRLDHSH-UHFFFAOYSA-N;
+MW          176.263;      // g/mol
+Tb          606.72;      // K
+HvapTb      65425.2;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.5519003  2226.2618  -117.022);
+    Trange        (200.0  626.7);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1379.0531 -1.2192814 0.00041096381);
+    Trange        (200.0  606.7);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-47.990855 1.0775506 -0.00072880395 1.9654023e-07);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

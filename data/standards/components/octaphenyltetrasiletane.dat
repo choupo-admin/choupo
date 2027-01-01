@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: octaphenyltetrasiletane  (C48H40Si4, CAS 1065-95-8)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        octaphenyltetrasiletane;
+formula     C48H40Si4;
+CAS         1065-95-8;
+InChIKey    MHBOFSJQAKACCM-UHFFFAOYSA-N;
+jobackIncomplete   true;   // group atoms do not close the formula
+MW          729.188;      // g/mol 
+// no Joback value: the groups below do not cover the whole molecule
+groups
+{
+    unifac ( { group ACH; count 40; } { group AC; count 8; } { group Si; count 4; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group dCH_ring; count 40; } { group dC_ring; count 8; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1,1,2,2,3,3,4,4-octakis-phenyl-1,2,3,4-tetrasiletane" "cyclotetrasilane, octaphenyl-" "octaphenylcyclotetrasilane" "cyclotetrasilane, 1,1,2,2,3,3,4,4-octaphenyl-" "1,1,2,2,3,3,4,4-octakis-phenyltetrasiletane" "cyclotetrasilane,1,1,2,2,3,3,4,4-octaphenyl-" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

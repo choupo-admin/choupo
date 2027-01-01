@@ -1,0 +1,108 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: .gamma.-butyrolactone  (C4H6O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        gammaButyrolactone;
+formula     C4H6O2;
+CAS         96-48-0;
+InChIKey    YEJRWHAVMIAJKC-UHFFFAOYSA-N;
+MW          86.090;      // g/mol
+Tc          732.50;      // K
+Pc          51.000;      // bar
+omega       0.3542;      // -
+Tb          477.80;      // K
+HvapTb      48040.1;      // J/mol
+Tm          229.43;      // K
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.6831545  1991.3734  -52.1571);
+    Trange        (229.4  497.8);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (921.5419 2.2238331 -0.0052046148);
+    Trange        (229.4  477.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.5539694  0.00140648  0);
+    Trange        (229.4  477.8);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -10.948463;
+        B     1363.9496;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  229.4;
+        Tmax  477.8;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.4604052;
+        D     -0.00102564;
+        E     0;
+        Tmin  229.4;
+        Tmax  477.8;
+    }
+}
+surfaceTension
+{
+    A     0.064015152;
+    B     0;
+    Tc    732.50;
+    n     0.7607;
+    Tmin  229.4;
+    Tmax  477.8;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-31.52 0.5064 -0.0003748 1.068e-07);
+    Trange        (200 1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -350030.0;      // J/mol ideal-gas
+    s_298     315.19;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group CH2; count 2; } { group CH2COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2COO; count 1; } { group c-CH2; count 2; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2_ring; count 3; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "oxolan-2-one" "4-butyrolactone" "butyrolactone" "dihydrofuran-2(3h)-one" "1,4-butanolide" "4-butanolide" "2(3h)-furanone, dihydro-" "butyric acid lactone" "4-deoxytetronic acid" "4-hydroxybutyric acid lactone" "2-oxolanone" "butyrylactone" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin measured; source "doi:10.1021/je060269j"; }
+    Pc { origin measured; source "doi:10.1021/je060269j"; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin measured; source "doi:10.1021/acs.jced.6b00088"; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    Tm { origin measured; source "doi:10.1016/j.fluid.2018.05.033 doi:10.1016/j.jct.2008.05.012 doi:10.1021/je100803e"; }
+    vaporPressure { origin fitted; method "GRAPPA anchored to published measurements"; source "doi:10.1021/acs.jced.6b00088 doi:10.1021/acs.jced.7b00008 doi:10.1021/acs.jced.7b00584 doi:10.1021/je050317k doi:10.1021/je060269j doi:10.1021/je100803e"; }
+    liquidDensity { origin fitted; method "law fitted to published measurements"; source "doi:10.1016/j.fluid.2009.09.019 doi:10.1016/j.fluid.2018.05.033 doi:10.1016/j.jct.2006.10.005 doi:10.1016/j.jct.2008.05.004 doi:10.1016/j.jct.2012.05.026 doi:10.1016/j.jct.2014.03.025 doi:10.1016/j.jct.2015.08.014 doi:10.1016/j.jct.2015.09.017 doi:10.1016/j.jct.2017.02.009 doi:10.1021/acs.jced.5b00893 doi:10.1021/acs.jced.6b00088 doi:10.1021/acs.jced.8b01146 doi:10.1021/je100803e doi:10.1021/je900503p"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin fitted; method "law fitted to published measurements"; source "doi:10.1016/j.jct.2008.05.004 doi:10.1016/j.jct.2014.03.025 doi:10.1016/j.jct.2015.08.014 doi:10.1016/j.jct.2017.02.009 doi:10.1021/je100803e"; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-259110.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

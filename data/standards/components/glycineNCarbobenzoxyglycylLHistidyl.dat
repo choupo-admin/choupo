@@ -1,0 +1,30 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: glycine, N-carbobenzoxyglycyl-L-histidyl-  (C18H21N5O6)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        glycineNCarbobenzoxyglycylLHistidyl;
+formula     C18H21N5O6;
+InChIKey    HXXLHKVJQHEUJE-AWEZNQCLSA-N;
+MW          403.395;      // g/mol
+Tc          600.31;      // K
+Pc          23.749;      // bar
+omega       1.7542;      // -
+Tb          490.29;      // K
+HvapTb      21758.1;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (1.9637554  810.93632  -76.1375);
+    Trange        (200.0  510.3);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+}

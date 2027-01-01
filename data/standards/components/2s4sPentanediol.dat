@@ -1,0 +1,92 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: (2S,4S)-pentane-2,4-diol  (C5H12O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        2s4sPentanediol;
+formula     C5H12O2;
+CAS         72345-23-4;
+InChIKey    GTCCGKPBSJZVRZ-WHFBIAKZSA-N;
+MW          104.149;      // g/mol
+Tc          626.79;      // K
+Pc          44.563;      // bar
+omega       1.1852;      // -
+Tb          471.40;      // K
+HvapTb      57036.9;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.9012064  1787.5993  -106.25);
+    Trange        (280.0  491.4);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1368.3969 -1.3871838 0.00052977259);
+    Trange        (280.0  471.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.8052791  0.00256381  0);
+    Trange        (280.0  471.4);
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.4146058;
+        D     -0.00102861;
+        E     0;
+        Tmin  280.0;
+        Tmax  471.4;
+    }
+}
+surfaceTension
+{
+    A     0.056485708;
+    B     0;
+    Tc    725.24;
+    n     0.997937;
+    Tmin  280.0;
+    Tmax  471.4;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-0.83848716 0.61918226 -0.0003451449 7.038329e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -461550.0;      // J/mol ideal-gas
+    s_298     433.48;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group CH3; count 2; } { group CH2; count 1; } { group CH; count 2; } { group OH; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 1; } { group CH; count 2; } { group OH_s; count 2; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group CH2; count 1; } { group CH; count 2; } { group OH; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "(2s,4s)-pentane-2,4-diol" "(s,s)-(+)-2,4-pentanediol" "(2s,4s)-(+)-pentanediol" "(2s,4s)-(+)-2,4-pentanediol" "(2s,4s)-(+)-2,4-dihydroxypentane" ")]-(+)-2,4-pentanediol" "[s-(s" "[s-(s*,s*)]-(+)-2,4-pentanediol" "2,4-pentanediol,[s-(r*,r*)]- (9ci); (+)-(2s,4s)-pentanediol; (+)-2,4-pentanediol;(2s,4s)-(+)-2,4-pentanediol; (2s,4s)-2,4-pentanediol; (2s,4s)-pentanediol;(s,s)-(+)-2,4-pentanediol; (s,s)-2,4-pentanediol" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-287300.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

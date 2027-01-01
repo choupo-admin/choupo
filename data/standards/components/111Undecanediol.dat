@@ -1,0 +1,110 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,11-undecanediol  (C11H24O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        111Undecanediol;
+formula     C11H24O2;
+CAS         765-04-8;
+InChIKey    XSMIOONHPKRREI-UHFFFAOYSA-N;
+MW          188.311;      // g/mol
+Tc          722.85;      // K
+Pc          22.893;      // bar
+omega       1.4332;      // -
+Tb          578.88;      // K
+HvapTb      68319.3;      // J/mol
+Tm          334.10;      // K
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.5152033  1909.5937  -155.421);
+    Trange        (334.1  598.9);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1218.9063 -1.0412312 0.00033335376);
+    Trange        (334.1  578.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.5164622  0.00197382  0);
+    Trange        (334.1  578.9);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -18.015362;
+        B     4923.7881;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  334.1;
+        Tmax  578.9;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.1244024;
+        D     -0.00163713;
+        E     0;
+        Tmin  334.1;
+        Tmax  578.9;
+    }
+}
+surfaceTension
+{
+    A     0.058682636;
+    B     0;
+    Tc    890.59;
+    n     1.33815;
+    Tmin  334.1;
+    Tmax  578.9;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-25.985813 1.2373434 -0.00072190292 1.6138522e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -560676.0;      // J/mol ideal gas
+    s_298     679.085;      // J/(mol K) absolute
+    vaporisation { dH_298 159526.7; }
+}
+groups
+{
+    unifac ( { group CH2; count 11; } { group OH; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 11; } { group OH_p; count 2; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2; count 11; } { group OH; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "undecane-1,11-diol" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    Tm { origin measured; source "doi:10.1016/j.jct.2013.08.019"; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    dH_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

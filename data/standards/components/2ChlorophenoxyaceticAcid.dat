@@ -1,0 +1,108 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: acetic acid, 2-(2-chlorophenoxy)-  (C8H7ClO3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        2ChlorophenoxyaceticAcid;
+formula     C8H7ClO3;
+CAS         614-61-9;
+InChIKey    OPQYFNRLWBWCST-UHFFFAOYSA-N;
+MW          186.591;      // g/mol
+Tc          791.80;      // K
+Pc          37.408;      // bar
+omega       0.8292;      // -
+Tb          577.46;      // K
+HvapTb      65659.1;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.8303226  2263.2337  -108.363);
+    Trange        (430.0  597.5);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1708.6993 -1.4771258 0.0004672315);
+    Trange        (430.0  577.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.1954404  0.00165232  0);
+    Trange        (430.0  577.5);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -13.684849;
+        B     3080.0879;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  430.0;
+        Tmax  577.5;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.7563108;
+        D     -0.00037921;
+        E     0;
+        Tmin  430.0;
+        Tmax  577.5;
+    }
+}
+surfaceTension
+{
+    A     0.058026154;
+    B     0;
+    Tc    888.41;
+    n     0.890986;
+    Tmin  430.0;
+    Tmax  577.5;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (1.4707449 0.73189718 -0.00052965274 1.5132885e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -456700.0;      // J/mol ideal gas
+    s_298     495.231;      // J/(mol K) absolute
+    vaporisation { dH_298 96015.0; }
+}
+groups
+{
+    unifac ( { group ACH; count 4; } { group AC; count 1; } { group CH2O; count 1; } { group COOH; count 1; } { group ACCl; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 4; } { group AC; count 1; } { group CH2O; count 1; } { group COOH; count 1; } { group ACCl; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2; count 1; } { group dCH_ring; count 4; } { group dC_ring; count 2; } { group Cl; count 1; } { group O; count 1; } { group COOH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2-(2-chloranylphenoxy)ethanoic acid" "(2-chlorophenoxy)acetic acid" "o-chlorophenoxyacetic acid" "2-(2-chlorophenoxy)acetic acid" "acetic acid, (2-chlorophenoxy)-" "acetic acid, o-chlorophenoxy-" "acetic acid, o-(chlorophenoxy)-" "acide o-chlorophenoxyacetique [french]" "acide o-chlorophenoxyacetique" "(o-chlorophenoxy)acetic acid" "acetic acid, (chlorophenoxy)-" "opqyfnrlwbwcst-uhfffaoysa-" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    dH_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

@@ -1,0 +1,31 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Mesitylene phosphinous acid  (C9H13O2P)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        mesitylenePhosphinousAcid;
+formula     C9H13O2P;
+InChIKey    URXMWXKQTQWZQB-UHFFFAOYSA-N;
+MW          184.175;      // g/mol
+Tb          662.12;      // K
+HvapTb      67822.2;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.3324174  2316.6693  -126.684);
+    Trange        (200.0  682.1);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1529.3633 -1.4242317 0.00049255562);
+    Trange        (200.0  662.1);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+}

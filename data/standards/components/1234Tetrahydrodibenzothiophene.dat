@@ -1,0 +1,84 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,2,3,4-tetrahydrodibenzothiophene  (C12H12S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        1234Tetrahydrodibenzothiophene;
+formula     C12H12S;
+InChIKey    JCLPOPNXITXHOR-UHFFFAOYSA-N;
+MW          188.288;      // g/mol
+Tc          857.39;      // K
+Pc          34.480;      // bar
+omega       0.4857;      // -
+Tb          594.93;      // K
+HvapTb      55916.7;      // J/mol
+Tm          275.03;      // K
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.2367906  2169.3985  -82.1985);
+    Trange        (275.0  614.9);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1418.5795 -0.99727266 0.00027593828);
+    Trange        (275.0  594.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.2621578  0.00139908  0);
+    Trange        (275.0  594.9);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -13.292852;
+        B     2675.6946;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  275.0;
+        Tmax  594.9;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.9752578;
+        D     -0.00013356;
+        E     0;
+        Tmin  275.0;
+        Tmax  594.9;
+    }
+}
+surfaceTension
+{
+    A     0.059179225;
+    B     0;
+    Tc    915.27;
+    n     1.06201;
+    Tmin  275.0;
+    Tmax  594.9;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    Tm { origin measured; source "doi:10.1016/j.jct.2003.12.012"; }
+    vaporPressure { origin fitted; method "GRAPPA anchored to published measurements"; source "doi:10.1016/j.jct.2003.12.012"; }
+    liquidDensity { origin fitted; method "law fitted to published measurements"; source "doi:10.1016/j.jct.2003.12.012"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

@@ -1,0 +1,93 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-chlorotricyclo[3.3.1.1(3,7)]decane  (C10H15Cl)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        2Chloroadamantane;
+formula     C10H15Cl;
+CAS         7346-41-0;
+InChIKey    DPCLLPAHJSYBTE-UHFFFAOYSA-N;
+MW          170.680;      // g/mol
+Tc          736.63;      // K
+Pc          28.719;      // bar
+omega       0.3592;      // -
+Tb          505.69;      // K
+HvapTb      44411.0;      // J/mol
+Tm          468.10;      // K
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.9103453  1680.669  -75.2569);
+    Trange        (468.1  525.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.0817222  0.0014749  0);
+    Trange        (468.1  505.7);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -13.421528;
+        B     2564.9524;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  468.1;
+        Tmax  505.7;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.9257712;
+        D     -0.00077074;
+        E     0;
+        Tmin  468.1;
+        Tmax  505.7;
+    }
+}
+surfaceTension
+{
+    A     0.043617855;
+    B     0;
+    Tc    777.98;
+    n     0.7339;
+    Tmin  468.1;
+    Tmax  505.7;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-137.28 1.3507 -0.001044 3.284e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH2; count 5; } { group CH; count 4; } { group CHCl; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CHCl; count 1; } { group c-CH2; count 5; } { group c-CH; count 4; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2_ring; count 5; } { group CH_ring; count 5; } { group Cl; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2-chloranyladamantane" "adamantane, 2-chloro" "ambap7346-41-0" "2-chlorotricyclo(3.3.1.13,7)decane" "adamantane,2-chloro- (6ci,7ci,8ci);2-adamantyl chloride;2-chloradamantane;tricyclo[3.3.1.13,7]decane,2-chloro-;" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    Tm { origin measured; source "doi:10.1016/j.tca.2016.06.014"; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

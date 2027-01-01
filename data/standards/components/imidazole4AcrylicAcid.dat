@@ -1,0 +1,44 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Imidazole-4-acrylic acid  (C6H6N2O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        imidazole4AcrylicAcid;
+formula     C6H6N2O2;
+InChIKey    LOIYMIARKYCTBW-UHFFFAOYSA-N;
+MW          138.126;      // g/mol
+Tc          971.45;      // K
+Pc          54.305;      // bar
+omega       0.8302;      // -
+Tb          690.63;      // K
+HvapTb      75091.2;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.3799319  2326.7407  -158.705);
+    Trange        (510.0  710.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.1395476  0.00134607  0);
+    Trange        (510.0  690.6);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-4.4569124 0.61276022 -0.000408909 9.9072393e-08);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

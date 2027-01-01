@@ -1,0 +1,53 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: diethyl (S)-1-(2,4-dichlorophenyl)-5-methyl-4,5-dihydro-1H-pyrazole-3,5-dicarboxylate  (C16H18Cl2N2O4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        diethylS124Dichlorophenyl5Methyl45Dihydro1HPyrazole35Dicarbo;
+formula     C16H18Cl2N2O4;
+InChIKey    OPGCOAPTHCZZIW-INIZCTEOSA-N;
+MW          373.230;      // g/mol
+Tm          303.60;      // K
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1577.0384 -1.3744363 0.00045345859);
+    Trange        (303.6  550.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  6.2085914  0.00086351  0);
+    Trange        (303.6  550.0);
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.8483602;
+        D     -0.00022119;
+        E     0;
+        Tmin  303.6;
+        Tmax  550.0;
+    }
+}
+surfaceTension
+{
+    A     0.085823089;
+    B     0;
+    Tc    1153.85;
+    n     2.7567;
+    Tmin  303.6;
+    Tmax  550.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tm { origin measured; source "doi:10.1021/acs.jced.7b00819"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

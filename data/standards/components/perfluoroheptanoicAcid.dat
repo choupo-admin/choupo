@@ -1,0 +1,99 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: tridecafluoroheptanoic acid  (C7HF13O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        perfluoroheptanoicAcid;
+formula     C7HF13O2;
+CAS         375-85-9;
+InChIKey    ZWBAMYVPMDSJGQ-UHFFFAOYSA-N;
+MW          364.0622;      // g/mol
+Tc          585.04;      // K
+Pc          19.372;      // bar
+omega       0.8699;      // -
+Tb          449.83;      // K
+HvapTb      48247.5;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.3930519  1545.5259  -97.5618);
+    Trange        (300.0  469.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.545224  0.00174866  0);
+    Trange        (300.0  449.8);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -13.031597;
+        B     2434.8147;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  300.0;
+        Tmax  449.8;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -2.136572;
+        D     -0.0011717;
+        E     0;
+        Tmin  300.0;
+        Tmax  449.8;
+    }
+}
+surfaceTension
+{
+    A     0.049543059;
+    B     0;
+    Tc    692.05;
+    n     1.43197;
+    Tmin  300.0;
+    Tmax  449.8;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-66.53 1.6278 -0.0016736 6.043e-07);
+    Trange        (200 1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -3140010.0;      // J/mol ideal-gas
+    s_298     660.66;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group COOH; count 1; } { group CF3; count 1; } { group CF2; count 5; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group COOH; count 1; } { group CF3; count 1; } { group CF2; count 5; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group C; count 6; } { group F; count 13; } { group COOH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2,2,3,3,4,4,5,5,6,6,7,7,7-tridecakis(fluoranyl)heptanoic acid" "tridecafluoroheptanoic acid" "perfluoro-n-heptanoic acid" "perfluoroenanthic acid" "tridecafluoro-1-heptanoic acid" "2,2,3,3,4,4,5,5,6,6,7,7,7-tridecafluoroheptanoic acid" "heptanoic acid, 2,2,3,3,4,4,5,5,6,6,7,7,7-tridecafluoro-" "n-perfluoroheptanoic acid" "tridecafluoroenanthic acid" "ipc-pffa-7" "ipc-pffa-7 hg" "heptanoic acid, tridecafluoro-" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-2851340.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

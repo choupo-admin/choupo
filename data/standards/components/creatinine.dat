@@ -1,0 +1,41 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: creatinine  (C4H7N3O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        creatinine;
+formula     C4H7N3O;
+InChIKey    DDRJAANPRJIHGJ-UHFFFAOYSA-N;
+MW          113.120;      // g/mol
+Tb          669.54;      // K
+HvapTb      70877.2;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.4090305  2347.7917  -136.356);
+    Trange        (540.0  689.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.8069439  0.0017936  0);
+    Trange        (540.0  669.5);
+}
+surfaceTension
+{
+    A     0.071618103;
+    B     0;
+    Tc    1030.07;
+    n     1.2842;
+    Tmin  540.0;
+    Tmax  669.5;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+}

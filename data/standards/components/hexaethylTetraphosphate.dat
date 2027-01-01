@@ -1,0 +1,37 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Hexaethyl tetraphosphate  (C12H30O13P4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        hexaethylTetraphosphate;
+formula     C12H30O13P4;
+InChIKey    DAJYZXUXDOSMCG-UHFFFAOYSA-N;
+MW          506.255;      // g/mol
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1853.8361 -2.361268 0.0010607513);
+    Trange        (240.0  550.0);
+}
+surfaceTension
+{
+    A     0.096016846;
+    B     0;
+    Tc    1153.85;
+    n     3.05329;
+    Tmin  240.0;
+    Tmax  550.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (162.14048 0.94943769 -9.0602228e-05 -1.9052734e-07);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

@@ -1,0 +1,108 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: N -ethylhexadecylamine  (C18H39N)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        nEthylcetylamine;
+formula     C18H39N;
+CAS         5877-76-9;
+InChIKey    WMQYCVWUHCDVNS-UHFFFAOYSA-N;
+MW          269.517;      // g/mol
+Tc          775.57;      // K
+Pc          11.625;      // bar
+omega       0.8951;      // -
+Tb          621.87;      // K
+HvapTb      58616.4;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.8785124  1894.4366  -132.706);
+    Trange        (200.0  641.9);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1076.381 -1.0049103 0.00035204692);
+    Trange        (200.0  621.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  6.0101502  0.00131185  0);
+    Trange        (200.0  621.9);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -12.82897;
+        B     2338.2722;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  621.9;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.5153656;
+        D     -0.00119387;
+        E     0;
+        Tmin  200.0;
+        Tmax  621.9;
+    }
+}
+surfaceTension
+{
+    A     0.054512702;
+    B     0;
+    Tc    956.72;
+    n     1.68696;
+    Tmin  200.0;
+    Tmax  621.9;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -363657.0;      // J/mol ideal gas
+    s_298     899.364;      // J/(mol K) absolute
+    vaporisation { dH_298 101782.0; }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-14.684 1.79004 -0.001004 2.135e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 2; } { group CH2; count 15; } { group CH2NH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 15; } { group CH2NH; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group CH2; count 16; } { group NH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "n-ethylhexadecan-1-amine" "1-hexadecanamine, n-ethyl-" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    dH_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

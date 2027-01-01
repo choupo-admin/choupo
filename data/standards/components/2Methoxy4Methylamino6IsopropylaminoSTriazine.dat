@@ -1,0 +1,44 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-Methoxy-4-methylamino-6-isopropylamino-s-triazine  (C8H15N5O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        2Methoxy4Methylamino6IsopropylaminoSTriazine;
+formula     C8H15N5O;
+InChIKey    UDLNDEWOMCYEIA-UHFFFAOYSA-N;
+MW          197.242;      // g/mol
+Tc          931.80;      // K
+Pc          26.543;      // bar
+omega       0.8225;      // -
+Tb          695.91;      // K
+HvapTb      65227.3;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.9930554  2259.9052  -129.138);
+    Trange        (200.0  715.9);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1604.379 -1.7762419 0.00069412986);
+    Trange        (200.0  695.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.5474969  0.00134706  0);
+    Trange        (200.0  695.9);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+}

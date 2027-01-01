@@ -1,0 +1,44 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,2,3-Cyclohexanetrione trioxime  (C6H9N3O3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        123CyclohexanetrioneTrioxime;
+formula     C6H9N3O3;
+InChIKey    GKXJWSZPLIKUPS-UHFFFAOYSA-N;
+MW          171.156;      // g/mol
+Tc          839.50;      // K
+Pc          36.115;      // bar
+omega       1.8761;      // -
+Tb          675.41;      // K
+HvapTb      76781.4;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.5742482  2373.9783  -155.769);
+    Trange        (200.0  695.4);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1804.4234 -2.0063257 0.00079131595);
+    Trange        (200.0  675.4);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (15.255759 0.53625386 -0.00028414403 3.7454909e-08);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

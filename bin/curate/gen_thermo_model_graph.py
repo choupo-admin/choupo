@@ -78,6 +78,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "bin" / "curate"))
 from record_reader import Block, parse_file, strip_comments  # noqa: E402
+import catalogue
 
 STD = ROOT / "data" / "standards"
 PAR = STD / "parameters"
@@ -736,7 +737,7 @@ def read_species():
 def read_salt_components():
     out = {}
     names = set()
-    for fpath in sorted((STD / "components").glob("*.dat")):
+    for fpath in catalogue.paths():
         names.add(fpath.stem)
         t = strip_comments(fpath.read_text(encoding="utf-8"))
         m = re.search(r"^\s*dissociatesTo\s*\{([^}]*)\}", t, re.M)

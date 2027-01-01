@@ -1,0 +1,108 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Docosyl iodide  (C22H45I)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        docosane1Iodo;
+formula     C22H45I;
+CAS         62127-53-1;
+InChIKey    QQTWESGWRGHHPL-UHFFFAOYSA-N;
+MW          436.506;      // g/mol
+Tc          889.49;      // K
+Pc          8.900;      // bar
+omega       0.8072;      // -
+Tb          722.82;      // K
+HvapTb      69726.8;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.9461842  2227.4107  -157.549);
+    Trange        (330.0  742.8);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1244.9724 -1.0497354 0.00032186161);
+    Trange        (330.0  722.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  6.3297462  0.00122358  0);
+    Trange        (330.0  722.8);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -12.448352;
+        B     2482.2429;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  330.0;
+        Tmax  722.8;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.7415236;
+        D     -0.00071912;
+        E     0;
+        Tmin  330.0;
+        Tmax  722.8;
+    }
+}
+surfaceTension
+{
+    A     0.055424224;
+    B     0;
+    Tc    1112.02;
+    n     2.00209;
+    Tmin  330.0;
+    Tmax  722.8;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-86.743997 2.4715508 -0.001536311 3.8463037e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -421364.5;      // J/mol ideal gas
+    s_298     1076.130;      // J/(mol K) absolute
+    vaporisation { dH_298 129846.0; }
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2; count 21; } { group I; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 21; } { group I; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH2; count 21; } { group I; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1-iodanyldocosane" "agn-pc-00lpyz" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence project; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    dH_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

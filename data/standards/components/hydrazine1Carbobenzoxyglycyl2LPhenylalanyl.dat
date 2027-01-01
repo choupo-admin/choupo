@@ -1,0 +1,37 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: hydrazine, 1-carbobenzoxyglycyl-2-(L-phenylalanyl)-  (C19H22N4O4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        hydrazine1Carbobenzoxyglycyl2LPhenylalanyl;
+formula     C19H22N4O4;
+InChIKey    DKIOLQQQQNYMRL-INIZCTEOSA-N;
+MW          370.409;      // g/mol
+Tc          647.95;      // K
+Pc          21.734;      // bar
+omega       1.6024;      // -
+Tb          526.77;      // K
+HvapTb      25668.0;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (2.2846564  1074.8887  -55.1068);
+    Trange        (200.0  546.8);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-35.609575 1.7456781 -0.0011301971 2.7051939e-07);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

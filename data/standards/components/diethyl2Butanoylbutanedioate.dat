@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: diethyl 2-butanoylbutanedioate  (C12H20O5, CAS 41117-77-5)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        diethyl2Butanoylbutanedioate;
+formula     C12H20O5;
+CAS         41117-77-5;
+InChIKey    CZWWKAPYGDDMPF-UHFFFAOYSA-N;
+MW          244.287;      // g/mol
+Tc          827.01;      // K
+Pc          19.086;      // bar
+omega       0.9773;      // -
+Tb          644.03;      // K
+HvapTb      63478.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (48.475 1.01216 -0.0004243 7.86e-09);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 3; } { group CH2; count 3; } { group CH; count 1; } { group CH2CO; count 1; } { group CH2COO; count 1; } { group COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 3; } { group CH2; count 3; } { group CH; count 1; } { group CH2CO; count 1; } { group CH2COO; count 1; } { group COO; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 3; } { group CH2; count 5; } { group CH; count 1; } { group CdO; count 1; } { group COO; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2-butyryl-succinic acid diethyl ester" "butanedioic acid, (1-oxobutyl)-, diethyl ester" "butanedioic acid, 2-(1-oxobutyl)-, 1,4-diethyl ester" "diethyl butyryl succinate" "diethyl (1-oxobutyl)succinate" "2-butanoyl-butanedioic acid diethyl ester" "1,4-diethyl 2-butanoylbutanedioate" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -1043430.0;      // J/mol ideal-gas
+    s_298     743.17;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence indicative; notes "Joback runs 40-60 K high here"; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-701940.0"; }
+}

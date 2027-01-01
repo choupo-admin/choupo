@@ -1,0 +1,51 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: OCS-21693  (C11H9Cl4NO4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        oCS21693;
+formula     C11H9Cl4NO4;
+InChIKey    CWOBGOXHYZMVNY-UHFFFAOYSA-N;
+MW          360.996;      // g/mol
+Tc          920.98;      // K
+Pc          22.313;      // bar
+omega       1.0997;      // -
+Tb          718.10;      // K
+HvapTb      65250.7;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.9254192  2324.5731  -125.054);
+    Trange        (200.0  738.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.867853  0.00105498  0);
+    Trange        (200.0  718.1);
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.8752856;
+        D     -0.00054312;
+        E     0;
+        Tmin  200.0;
+        Tmax  718.1;
+    }
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+}

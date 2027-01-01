@@ -1,0 +1,48 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: methanedithioic acid, amino-  (CH3NS2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        methanedithioicAcidAmino;
+formula     CH3NS2;
+InChIKey    DKVNPHBNOWQYFE-UHFFFAOYSA-N;
+MW          93.162;      // g/mol
+Tb          437.74;      // K
+HvapTb      43946.9;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.6213966  1778.4063  -52.4462);
+    Trange        (200.0  457.7);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -10.978285;
+        B     1541.2356;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  437.7;
+    }
+}
+surfaceTension
+{
+    A     0.055451127;
+    B     0;
+    Tc    673.45;
+    n     0.258651;
+    Tmin  200.0;
+    Tmax  437.7;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

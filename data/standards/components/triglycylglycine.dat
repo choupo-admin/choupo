@@ -1,0 +1,30 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: triglycylglycine  (C8H14N4O5)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        triglycylglycine;
+formula     C8H14N4O5;
+InChIKey    BYTWFKPQHPLXLM-UHFFFAOYSA-N;
+MW          246.223;      // g/mol
+Tc          771.45;      // K
+Pc          42.663;      // bar
+omega       1.9388;      // -
+Tb          617.78;      // K
+HvapTb      40042.8;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (2.9919771  1627.2313  -72.8742);
+    Trange        (200.0  637.8);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+}
